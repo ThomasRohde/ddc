@@ -3,5 +3,5 @@ about "Four steps, from the rules to a passed test."
 
 step "Read the rules" "find the limits"
 step "Write an example" "use real words"
-step "Add it to the table" "one entry" focal
+step "Add it to the table" "one entry" focal "The only change to the program"
 step "Run the checker" "all examples pass"

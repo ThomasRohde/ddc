@@ -1,0 +1,10 @@
+steps "How to publish a study"
+about "Seven steps. The review takes most of the time."
+
+step "Ask one question"
+step "Read what is known" "at least 20 papers"
+step "Write the method" "before you collect data"
+step "Collect the data"
+step "Calculate the result" "use the method that you wrote"
+step "Send it for review" "two experts read it" focal "Takes 4 to 9 months"
+step "Publish"

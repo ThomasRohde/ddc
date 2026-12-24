@@ -1,0 +1,33 @@
+procedure-chart "Building permit"
+about "The application has two copies. One waits for the engineer, and one goes into the archive."
+
+office desk "Front desk"
+office eng "Engineer"
+office arch "Archive"
+document app "Application" copies 2 source "Citizen" final "Kept for 10 years"
+document plan "Site plan" source "Citizen"
+document permit "Permit" copies 1 final "Sent to the citizen"
+
+step "Receives the papers" by "Clerk" time "10 min"
+  create app at desk
+  create plan at desk
+step "Checks that all pages are there" by "Clerk"
+  inspect app "all 12 pages"
+  inspect plan
+step "Sends both to the engineer" by "Clerk"
+  move app to eng
+  move plan to eng
+step "Waits for the engineer" by "Engineer" time "6 weeks" focal "One engineer does all permits"
+  delay app "in the tray"
+  delay plan
+step "Writes the permit" by "Engineer" time "1 day"
+  create permit at eng
+  copy app to permit
+  copy plan to permit
+  destroy plan
+step "Signs and sends it" by "Engineer"
+  handle permit "signature"
+  move permit to desk
+step "Closes the case" by "Clerk"
+  move app to arch
+  file app

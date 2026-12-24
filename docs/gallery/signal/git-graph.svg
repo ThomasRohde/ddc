@@ -1,0 +1,27 @@
+<svg viewBox="0 0 736 236" width="736" height="236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="git-graph-title git-graph-desc">
+<title id="git-graph-title">Hotfix during a release</title>
+<desc id="git-graph-desc">A hotfix on the release branch goes back to main.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="24" y1="60" x2="692" y2="60" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="24" y="53" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">main</text>
+<line x1="156" y1="60" x2="676" y2="60" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="24" y1="124" x2="692" y2="124" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="24" y="117" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">release/1.2</text>
+<line x1="364" y1="124" x2="468" y2="124" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 260,60 L 260,112 Q 260,124 272,124 L 364,124" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 468,124 L 664,124 Q 676,124 676,112 L 676,60" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<circle cx="156" cy="60" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="260" cy="60" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="364" cy="124" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="468" cy="124" r="6" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="572" cy="60" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="676" cy="60" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="676" cy="60" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<rect x="442" y="138" width="52" height="20" rx="4" fill="#c81d4e"/>
+<text x="468" y="151" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">v1.2.1</text>
+<text x="468" y="176" fill="#c81d4e" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">hotfix</text>
+<text x="468" y="191" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Goes to</text>
+<text x="468" y="208" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">customers today</text>
+<text x="676" y="43" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">merge back</text>
+</svg>

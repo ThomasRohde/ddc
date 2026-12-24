@@ -1,0 +1,33 @@
+import type { Item, Model } from '../language/check.ts';
+import { snap, type Mark, type Pt } from '../scene.ts';
+import { lineHeight, tagSize, textWidth, wrap, type Style } from '../style.ts';
+import { block, isFocal, items, longest, middle, textMark, type Drawing } from './common.ts';
+
+export function gitGraph(m: Model, style: Style): Drawing {
+  const branches = items(m, 'branch'), commits = items(m, 'commit', 'merge'), id = new Map(commits.map((c, i) => [c.id!, i])), lane = (c: Item) => branches.findIndex(b => b.id === c.props.on), sh = lineHeight(style, 'sub'), oh = lineHeight(style, 'note');
+  const chip = (t: string) => { const { w, h } = tagSize(style, t); return { w: w + 8, h: h + 4 }; };
+  const PITCH = snap(Math.max(56, Math.min(104, Math.floor(880 / commits.length)), longest(style, 'sub', commits.map(c => c.args[0])) + 10, longest(style, 'note', commits.map(c => c.props.why)) + 10, ...commits.map(c => c.props.tag ? chip(c.props.tag).w + 10 : 0)), 8), x = (i: number) => i * PITCH;
+  const roomy = (i: number) => [i - 1, i + 1].every(k => !commits[k] || lane(commits[k]) !== lane(commits[i]) || !commits[k].args[0] && !commits[k].props.tag);
+  const text = commits.map((c, i) => ({ sub: c.args[0] ? wrap(style, 'sub', c.args[0], PITCH - 10) : [], why: c.props.why ? wrap(style, 'note', c.props.why, roomy(i) ? 132 : PITCH - 10) : [] })), tall = (i: number) => text[i].sub.length * sh + text[i].why.length * oh + (commits[i].props.tag ? chip(commits[i].props.tag).h + 6 : 0);
+
+  // Each line between two branches is vertical at its first commit, or at its last one. It must not go on top of a different branch line.
+  const links: { a: number; b: number; at: number; merge: boolean }[] = [];
+  for (const b of branches) { const a = id.get(b.props.from), to = commits.findIndex(c => c.props.on === b.id); if (a !== undefined && to >= 0) links.push({ a, b: to, at: a, merge: false }); }
+  commits.forEach((c, b) => { if (c.kind !== 'merge') return; const a = id.get(c.props.from)!, own = commits.some((k, i) => i > a && i < b && k.props.on === commits[a].props.on); links.push({ a, b, at: own ? a : b, merge: true }); });
+  // The text of a commit is on the side that has no vertical line.
+  const busy = (i: number, dir: number) => links.some(l => l.at === i && [l.a, l.b].some(k => { const other = lane(commits[k === l.a ? l.b : l.a]); return k === i && Math.sign(other - lane(commits[i])) === dir; }));
+  const down = commits.map((c, i) => busy(i, 1) && !busy(i, -1) ? false : busy(i, -1) || lane(c) > 0 || !busy(i, 1)), needs = (n: number, below: boolean) => Math.max(0, ...commits.map((c, i) => lane(c) === n && down[i] === below ? tall(i) + 10 : 0));
+  const y: number[] = []; branches.forEach((_, n) => { y[n] = n ? y[n - 1] + Math.max(64, snap(needs(n - 1, true) + needs(n, false) + 28)) : snap(needs(0, false)); });
+  const P = (i: number): Pt => ({ x: x(i), y: y[lane(commits[i])] }), left = -snap(Math.max(...branches.map(b => textWidth(style, 'name', b.args[0]))) + 32), marks: Mark[] = [], notes: Mark[] = [];
+
+  branches.forEach((b, n) => { const own = commits.flatMap((c, i) => c.props.on === b.id ? [i] : []); marks.push({ t: 'line', role: 'grid', points: [{ x: left, y: y[n] + 0 }, { x: x(commits.length - 1) + 16, y: y[n] }] }, textMark('name', b.args[0], left, y[n] - 7)); if (own.length > 1) marks.push({ t: 'line', role: 'branch', points: [P(own[0]), P(own.at(-1)!)] }); });
+  for (const l of links) { const a = P(l.a), b = P(l.b), turn = { x: x(l.at), y: l.at === l.a ? b.y : a.y }; marks.push({ t: 'line', role: 'branch', points: [a, turn, b] }); }
+  let right = x(commits.length - 1) + 16;
+  commits.forEach((c, i) => { const p = P(i), focal = isFocal(c), blocked = busy(i, down[i] ? 1 : -1); if (c.kind === 'merge') marks.push({ t: 'circle', role: 'ring', at: p, r: 10 }); marks.push({ t: 'circle', role: 'dot', focal, at: p, r: 6 });
+    // If there are lines on both sides, the text goes beside the line.
+    const cx = p.x + (blocked ? 8 : 0), anchor = blocked ? 'start' as const : 'middle' as const; let t = down[i] ? p.y + 14 : p.y - 14 - tall(i);
+    if (c.props.tag) { const k = chip(c.props.tag), box = { x: blocked ? cx : cx - k.w / 2, y: t, ...k }; notes.push({ t: 'box', role: 'chip', focal, box }, textMark('chip', c.props.tag, box.x + k.w / 2, middle(style, 'chip', t, k.h), { anchor: 'middle', in: { role: 'chip', focal } })); t += k.h + 6; }
+    notes.push(...block(style, 'sub', text[i].sub, cx, t, { anchor, focal }), ...block(style, 'note', text[i].why, cx, t + text[i].sub.length * sh, { anchor, focal: true }));
+    right = Math.max(right, cx + Math.max(0, ...text[i].sub.map(s => textWidth(style, 'sub', s)), ...text[i].why.map(s => textWidth(style, 'note', s))) / (blocked ? 1 : 2)); });
+  return { marks: [...marks, ...notes], area: { x: left, y: Math.min(0, y[0] - 16 - lineHeight(style, 'name')), w: right - left, h: y.at(-1)! + Math.max(12, needs(branches.length - 1, true) + 4) - Math.min(0, y[0] - 16 - lineHeight(style, 'name')) }, legend: [], notes: commits.map(c => ({ line: c.line })) };
+}
