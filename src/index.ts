@@ -1,5 +1,6 @@
 import { check, type Model, type Problem } from './language/check.ts';
 import { finish } from './layout/common.ts';
+import { explain } from './layout/note.ts';
 import { LAYOUTS } from './layout/index.ts';
 import { toHtml, toSvg, type Meta } from './paint.ts';
 import { toPptx } from './pptx.ts';
@@ -42,7 +43,7 @@ export function compile(source: string, options: Options = {}): Result {
   for (const x of [...model.items, ...model.links]) if (x.props.icon) warnings.push({ line: x.line, msg: `the icon "${x.props.icon}" is not drawn. This version has no icons.` });
   const drawing = layout(model, style); if (drawing.crowded) warnings.push({ line: 1, msg: `there is no clear space for ${drawing.crowded} arrow ${drawing.crowded === 1 ? 'label' : 'labels'}. Use shorter labels or fewer arrows.` });
   for (const msg of drawing.warnings ?? []) warnings.push({ line: 1, msg });
-  const scene = finish(drawing, style, options.legend !== false);
+  const scene = finish(explain(drawing, model, style), style, options.legend !== false);
   const meta: Meta = { type: model.type, title: model.title, about: model.about, slug: slugOf(options.slug ?? model.title) };
   return { ok: true, errors: [], warnings, scene, svg: toSvg(scene, style, meta), html: toHtml(scene, style, meta), pptx: () => toPptx(scene, style, meta) };
 }

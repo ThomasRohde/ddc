@@ -3,7 +3,7 @@ about "The budget grows from 240 to 286 million kroner. Cloud migration is the l
 unit "DKK million"
 
 total "2026 budget" 240
-change "Cloud migration" +64 focal
+change "Cloud migration" +64 focal "The largest cause"
 change "Licences" +12
 subtotal "Before savings" 316
 change "Old data centre" -30

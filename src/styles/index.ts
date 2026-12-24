@@ -13,6 +13,7 @@ export const editorial: Style = {
   text: {
     title: { font: 'title', size: 32, tracking: -0.02, color: 'ink' }, eyebrow: { font: 'mono', size: 10.5, weight: 500, tracking: 0.18, upper: true, color: 'muted' },
     name: { font: 'sans', size: 13, weight: 600, color: 'ink' }, sub: { font: 'mono', size: 10, color: 'muted' },
+    note: { font: 'sans', size: 11.5, weight: 500, color: 'accent' },
     label: { font: 'mono', size: 9, tracking: 0.06, upper: true, color: 'soft' }, zone: { font: 'mono', size: 8.5, tracking: 0.12, upper: true, color: 'soft' },
     lane: { font: 'mono', size: 9.5, weight: 500, tracking: 0.14, upper: true, color: 'muted' }, guard: { font: 'mono', size: 9.5, tracking: 0.04, color: 'muted' },
     tick: { font: 'mono', size: 9.5, color: 'muted' }, value: { font: 'mono', size: 11, weight: 600, color: 'ink' }, category: { font: 'sans', size: 12, weight: 600, color: 'ink' },
@@ -97,7 +98,7 @@ export const signal = extend(editorial, {
   palette: { paper: '#ffffff', surface: '#e9edf6', ink: '#14213d', muted: '#3f4d6b', soft: '#55617d', accent: '#c81d4e', link: '#0b6e8f' },
   fonts: { title: "'Geist', system-ui, sans-serif", mono: "'Geist', system-ui, sans-serif" }, officeFonts: { title: 'Arial', mono: 'Arial' }, em: { title: 0.6, mono: 0.58 },
   text: {
-    title: { size: 34, weight: 600 }, eyebrow: { size: 13, weight: 600, tracking: 0, upper: false, color: 'accent' }, name: { size: 15 }, sub: { size: 11.5 }, label: { size: 11, weight: 500, tracking: 0, upper: false, color: 'muted' },
+    title: { size: 34, weight: 600 }, eyebrow: { size: 13, weight: 600, tracking: 0, upper: false, color: 'accent' }, name: { size: 15 }, note: { size: 13 }, sub: { size: 11.5 }, label: { size: 11, weight: 500, tracking: 0, upper: false, color: 'muted' },
     zone: { size: 11.5, weight: 600, tracking: 0, upper: false, color: 'muted' }, lane: { size: 14, weight: 600, tracking: 0, upper: false, color: 'ink' }, guard: { size: 11.5, tracking: 0 }, tick: { size: 11 }, value: { size: 14 },
     category: { size: 13 }, row: { size: 13 }, month: { size: 12 }, legend: { size: 11.5 }, legendTitle: { size: 11.5, weight: 600, tracking: 0, upper: false }, heading: { size: 18 }, pointName: { size: 12, weight: 600 }, figure: { size: 64 }, chip: { size: 9.5, weight: 600, tracking: 0 },
   },

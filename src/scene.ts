@@ -9,7 +9,7 @@ export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', '
   'terminal', 'decision', 'hub', 'stage', 'band', 'artifact',
   'column', 'cell', 'tile', 'unit', 'blank', 'region', 'card'] as const;
 export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke'] as const;
-export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName'] as const;
+export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName'] as const;
 /** Shapes that are not boxes: bands, layers, the faces of a solid, dots, and the curves and areas of a chart. */
 export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring',
   'curve', 'ranks', 'wash', 'ridge', 'web', 'orbit', 'point', 'bubble', 'speck', 'clear'] as const;

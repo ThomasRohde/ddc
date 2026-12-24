@@ -4,7 +4,7 @@ about "An enzyme divides beta-carotene into two products."
 compartment "Cytosol"
   molecule bcar "Beta-carotene" focal
   molecule ccd "CCD1" "enzyme"
-  process v1 "v1" focal
+  process v1 "v1" focal "The enzyme cuts here"
   molecule apo "Beta-10-apo"
   molecule bio "Beta-ionone"
 
