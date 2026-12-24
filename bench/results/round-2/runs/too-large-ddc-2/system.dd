@@ -1,0 +1,31 @@
+architecture "Orders service in our system"
+about "A browser and a mobile app reach the Orders, Users and Search services through a CDN, a load balancer and a web server. Orders uses PostgreSQL and sends events to Kafka, which a reporting job reads."
+
+input clients "Browser, Mobile app" "2 separate clients"
+service entry "Web server" "via CDN, then load balancer"
+
+zone "Services"
+  service users "Users service"
+  service orders "Orders service" focal "Subject: it sends events to Kafka"
+  service search "Search service"
+
+zone "Data"
+  store pg "PostgreSQL"
+  store kafka "Kafka"
+  store es "Elasticsearch"
+
+service report "Reporting job"
+
+clients -> entry
+entry -> users
+entry -> orders
+entry -> search
+users -> pg
+orders -> pg
+orders -> kafka "EVENTS" async
+search -> es
+kafka -> report "EVENTS" async
+
+main clients -> entry -> orders -> kafka -> report
+rank users orders search
+rank pg kafka es
