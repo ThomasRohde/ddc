@@ -40,7 +40,7 @@
   },
   "files": [
     "dist",
-    "examples",
+    "examples/*.dd",
     "docs/REFERENCE.md",
     "docs/STYLES.md",
     "NOTICE.md",
