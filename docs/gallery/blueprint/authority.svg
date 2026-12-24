@@ -43,8 +43,6 @@
 <text x="520" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Store</text>
 <rect x="580" y="188" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1" stroke-dasharray="6,3"/>
 <text x="612" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External</text>
-<line x1="684" y1="194" x2="712" y2="194" stroke="#f2f7fd" stroke-width="1" marker-end="url(#authority-arrow)"/>
-<text x="720" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
-<line x1="768" y1="194" x2="796" y2="194" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#authority-arrow)"/>
-<text x="804" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
+<line x1="684" y1="194" x2="712" y2="194" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#authority-arrow)"/>
+<text x="720" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
 </svg>

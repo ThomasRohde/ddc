@@ -1,0 +1,29 @@
+<svg viewBox="0 0 900 448" width="900" height="448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scenarios-title scenarios-desc">
+<title id="scenarios-title">AI in our company, 2030</title>
+<desc id="scenarios-desc">The four futures depend on regulation and on model cost.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="scenarios-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto-start-reverse"><polygon points="0,1 11,5.13 0,9.25" fill="rgba(20,33,61,0.50)"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="80" y1="224" x2="792" y2="224" stroke="rgba(20,33,61,0.50)" stroke-width="1.5" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<line x1="436" y1="396" x2="436" y2="52" stroke="rgba(20,33,61,0.50)" stroke-width="1.5" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<text x="66" y="229" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Cheap</text>
+<text x="806" y="229" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expensive</text>
+<text x="436" y="42" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Regulated</text>
+<text x="436" y="419" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Free</text>
+<rect x="92" y="64" width="320" height="136" rx="14" fill="#e9edf6" data-scenario="top-left"/>
+<text x="112" y="95.21" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cheap · Regulated</text>
+<text x="112" y="123.93" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">Safe utility</text>
+<text x="112" y="149.11" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">AI is common and audited.</text>
+<rect x="460" y="64" width="320" height="136" rx="14" fill="#e9edf6" data-scenario="top-right"/>
+<text x="480" y="95.21" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expensive · Regulated</text>
+<text x="480" y="123.93" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expert tool</text>
+<text x="480" y="149.11" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">Few teams can use it.</text>
+<rect x="92" y="248" width="320" height="136" rx="14" fill="#c81d4e" data-scenario="bottom-left"/>
+<text x="112" y="279.21" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cheap · Free</text>
+<text x="112" y="307.93" fill="#ffffff" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">Wild growth</text>
+<text x="112" y="333.11" fill="#ffffff" font-size="13" font-family="'Geist', system-ui, sans-serif">All teams build agents.</text>
+<text x="112" y="359.8" fill="#ffffff" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">No rules and no cost</text>
+<rect x="460" y="248" width="320" height="136" rx="14" fill="#e9edf6" data-scenario="bottom-right"/>
+<text x="480" y="279.21" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expensive · Free</text>
+<text x="480" y="307.93" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">Big players</text>
+<text x="480" y="333.11" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">Large vendors decide.</text>
+</svg>

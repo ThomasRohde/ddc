@@ -1,0 +1,30 @@
+<svg viewBox="0 0 816 500" width="816" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="quadrant-title quadrant-desc">
+<title id="quadrant-title">What to do first</title>
+<desc id="quadrant-desc">The cache gives a large effect for little work.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="quadrant-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="rgba(45,49,66,0.25)"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="68" y="48" width="340" height="200" fill="rgba(191,69,32,0.06)"/>
+<line x1="68" y1="48" x2="748" y2="48" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="748" y1="48" x2="748" y2="448" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="748" y1="448" x2="68" y2="448" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="68" y1="448" x2="68" y2="48" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="68" y1="248" x2="748" y2="248" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#quadrant-arrow)"/>
+<line x1="408" y1="448" x2="408" y2="48" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#quadrant-arrow)"/>
+<text x="54" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Easy</text>
+<text x="762" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Hard</text>
+<text x="408" y="38" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Large</text>
+<text x="408" y="470" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Small</text>
+<circle cx="211.2" cy="97.6" r="7" fill="#f5f5f5"/>
+<circle cx="670.4" cy="135.2" r="6" fill="#f5f5f5"/>
+<circle cx="276.8" cy="398.4" r="6" fill="#f5f5f5"/>
+<circle cx="408" cy="323.2" r="6" fill="#f5f5f5"/>
+<circle cx="211.2" cy="97.6" r="7" fill="#bf4520" stroke="#bf4520" stroke-width="1" data-name="Cache"/>
+<circle cx="670.4" cy="135.2" r="6" fill="rgba(79,93,117,0.20)" stroke="#4f5d75" stroke-width="1" data-name="Rewrite"/>
+<circle cx="276.8" cy="398.4" r="6" fill="rgba(79,93,117,0.20)" stroke="#4f5d75" stroke-width="1" data-name="New logo"/>
+<circle cx="408" cy="323.2" r="6" fill="rgba(79,93,117,0.20)" stroke="#4f5d75" stroke-width="1" data-name="Dark mode"/>
+<text x="242.36" y="101.65" fill="#bf4520" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Cache" data-role="label">Cache</text>
+<text x="706.5" y="139.25" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Rewrite" data-role="label">Rewrite</text>
+<text x="316.2" y="402.45" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="New logo" data-role="label">New logo</text>
+<text x="450.73" y="327.25" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Dark mode" data-role="label">Dark mode</text>
+<text x="233.7" y="124" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Large effect, little work</text>
+</svg>

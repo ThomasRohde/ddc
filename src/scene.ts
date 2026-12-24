@@ -8,7 +8,7 @@ export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', '
   'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'protein', 'process', 'sink', 'compartment', 'tag',
   'terminal', 'decision', 'hub', 'stage', 'band', 'artifact',
   'column', 'cell', 'tile', 'unit', 'blank', 'region', 'card', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'] as const;
-export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke', 'ray', 'branch', 'limit'] as const;
+export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke', 'ray', 'trace', 'branch', 'limit'] as const;
 export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName', 'body'] as const;
 /** Shapes that are not boxes: bands, layers, the faces of a solid, dots, and the curves and areas of a chart. */
 export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring',

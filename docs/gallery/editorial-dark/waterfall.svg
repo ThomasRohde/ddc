@@ -1,56 +1,56 @@
-<svg viewBox="0 0 964 528" width="964" height="528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="waterfall-title waterfall-desc">
+<svg viewBox="0 0 964 532" width="964" height="532" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="waterfall-title waterfall-desc">
 <title id="waterfall-title">IT budget 2026 to 2027</title>
 <desc id="waterfall-desc">The budget grows from 240 to 286 million kroner. Cloud migration is the largest cause.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#2d3142"/>
-<text x="24" y="32" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">DKK MILLION</text>
-<line x1="52" y1="420" x2="940" y2="420" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
-<text x="44" y="423" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">0</text>
-<line x1="52" y1="330" x2="940" y2="330" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-<text x="44" y="333" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">100</text>
-<line x1="52" y1="240" x2="940" y2="240" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-<text x="44" y="243" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">200</text>
-<line x1="52" y1="150" x2="940" y2="150" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-<text x="44" y="153" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">300</text>
-<line x1="52" y1="60" x2="940" y2="60" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-<text x="44" y="63" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">400</text>
-<line x1="52" y1="60" x2="52" y2="420" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
-<line x1="184" y1="204" x2="232" y2="204" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="240"/>
-<line x1="328" y1="146" x2="376" y2="146" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="304"/>
-<line x1="472" y1="136" x2="520" y2="136" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="316"/>
-<line x1="616" y1="136" x2="664" y2="136" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="316"/>
-<line x1="760" y1="163" x2="808" y2="163" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="286"/>
-<rect x="88" y="204" width="96" height="216" fill="#2d3142"/><rect x="88" y="204" width="96" height="216" fill="rgba(245,245,245,0.08)" stroke="#f5f5f5" stroke-width="1" data-role="total" data-value="240" data-name="2026 budget"/>
-<rect x="121.5" y="186" width="29" height="13" rx="2" fill="#2d3142"/>
-<text x="136" y="196" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">240</text>
-<text x="136" y="444" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2026 budget</text>
-<rect x="232" y="146" width="96" height="58" fill="#2d3142"/><rect x="232" y="146" width="96" height="58" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8" data-role="delta" data-value="+64" data-name="Cloud migration"/>
-<rect x="265.5" y="128" width="29" height="13" rx="2" fill="#2d3142"/>
-<text x="280" y="138" fill="#f08a59" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+64</text>
-<text x="280" y="444" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cloud migration</text>
-<rect x="376" y="136" width="96" height="10" fill="#2d3142"/><rect x="376" y="136" width="96" height="10" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1" data-role="delta" data-value="+12" data-name="Licences"/>
-<rect x="409.5" y="118" width="29" height="13" rx="2" fill="#2d3142"/>
-<text x="424" y="128" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+12</text>
-<text x="424" y="444" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Licences</text>
-<rect x="520" y="136" width="96" height="284" fill="#2d3142"/><rect x="520" y="136" width="96" height="284" fill="rgba(245,245,245,0.08)" stroke="#f5f5f5" stroke-width="1" data-role="subtotal" data-value="316" data-name="Before savings"/>
-<rect x="553.5" y="118" width="29" height="13" rx="2" fill="#2d3142"/>
-<text x="568" y="128" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">316</text>
-<text x="568" y="444" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Before savings</text>
-<rect x="664" y="136" width="96" height="27" fill="#2d3142" stroke="#bfc0c0" stroke-width="1" data-role="delta" data-value="-30" data-name="Old data centre"/>
-<rect x="697.5" y="165" width="29" height="13" rx="2" fill="#2d3142"/>
-<text x="712" y="175" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">−30</text>
-<text x="712" y="444" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Old data centre</text>
-<rect x="808" y="163" width="96" height="257" fill="#2d3142"/><rect x="808" y="163" width="96" height="257" fill="rgba(245,245,245,0.08)" stroke="#f5f5f5" stroke-width="1" data-role="total" data-value="286" data-name="2027 budget"/>
-<rect x="841.5" y="145" width="29" height="13" rx="2" fill="#2d3142"/>
-<text x="856" y="155" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">286</text>
-<text x="856" y="444" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2027 budget</text>
-<text x="280" y="223" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The largest cause</text>
-<line x1="24" y1="476" x2="940" y2="476" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="24" y="501" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="100" y="492" width="20" height="12" fill="#2d3142"/><rect x="100" y="492" width="20" height="12" fill="rgba(245,245,245,0.08)" stroke="#f5f5f5" stroke-width="1"/>
-<text x="132" y="502" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Total</text>
-<rect x="192" y="492" width="20" height="12" fill="#2d3142"/><rect x="192" y="492" width="20" height="12" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1"/>
-<text x="224" y="502" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Increase</text>
-<rect x="300" y="492" width="20" height="12" fill="#2d3142" stroke="#bfc0c0" stroke-width="1"/>
-<text x="332" y="502" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Decrease</text>
+<text x="24" y="36" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">DKK million</text>
+<line x1="52" y1="424" x2="940" y2="424" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="44" y="427" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">0</text>
+<line x1="52" y1="334" x2="940" y2="334" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="44" y="337" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">100</text>
+<line x1="52" y1="244" x2="940" y2="244" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="44" y="247" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">200</text>
+<line x1="52" y1="154" x2="940" y2="154" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="44" y="157" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">300</text>
+<line x1="52" y1="64" x2="940" y2="64" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="44" y="67" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">400</text>
+<line x1="52" y1="64" x2="52" y2="424" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="184" y1="208" x2="232" y2="208" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="240"/>
+<line x1="328" y1="150" x2="376" y2="150" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="304"/>
+<line x1="472" y1="140" x2="520" y2="140" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="316"/>
+<line x1="616" y1="140" x2="664" y2="140" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="316"/>
+<line x1="760" y1="167" x2="808" y2="167" stroke="rgba(245,245,245,0.55)" stroke-width="1" data-carry="286"/>
+<rect x="88" y="208" width="96" height="216" fill="#2d3142"/><rect x="88" y="208" width="96" height="216" fill="rgba(245,245,245,0.80)" stroke="#f5f5f5" stroke-width="1" data-role="total" data-value="240" data-name="2026 budget"/>
+<rect x="121.5" y="190" width="29" height="13" rx="2" fill="#2d3142"/>
+<text x="136" y="200" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">240</text>
+<text x="136" y="448" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2026 budget</text>
+<rect x="232" y="150" width="96" height="58" fill="#f08a59" stroke="#f08a59" stroke-width="1.8" data-role="delta" data-value="+64" data-name="Cloud migration"/>
+<rect x="265.5" y="132" width="29" height="13" rx="2" fill="#2d3142"/>
+<text x="280" y="142" fill="#f08a59" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+64</text>
+<text x="280" y="448" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cloud migration</text>
+<rect x="376" y="140" width="96" height="10" fill="#2d3142"/><rect x="376" y="140" width="96" height="10" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1" data-role="delta" data-value="+12" data-name="Licences"/>
+<rect x="409.5" y="122" width="29" height="13" rx="2" fill="#2d3142"/>
+<text x="424" y="132" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+12</text>
+<text x="424" y="448" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Licences</text>
+<rect x="520" y="140" width="96" height="284" fill="#2d3142"/><rect x="520" y="140" width="96" height="284" fill="rgba(245,245,245,0.80)" stroke="#f5f5f5" stroke-width="1" data-role="subtotal" data-value="316" data-name="Before savings"/>
+<rect x="553.5" y="122" width="29" height="13" rx="2" fill="#2d3142"/>
+<text x="568" y="132" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">316</text>
+<text x="568" y="448" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Before savings</text>
+<rect x="664" y="140" width="96" height="27" fill="#2d3142" stroke="#bfc0c0" stroke-width="1.6" data-role="delta" data-value="-30" data-name="Old data centre"/>
+<rect x="697.5" y="169" width="29" height="13" rx="2" fill="#2d3142"/>
+<text x="712" y="179" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">−30</text>
+<text x="712" y="448" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Old data centre</text>
+<rect x="808" y="167" width="96" height="257" fill="#2d3142"/><rect x="808" y="167" width="96" height="257" fill="rgba(245,245,245,0.80)" stroke="#f5f5f5" stroke-width="1" data-role="total" data-value="286" data-name="2027 budget"/>
+<rect x="841.5" y="149" width="29" height="13" rx="2" fill="#2d3142"/>
+<text x="856" y="159" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">286</text>
+<text x="856" y="448" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2027 budget</text>
+<text x="280" y="227" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The largest cause</text>
+<line x1="24" y1="480" x2="940" y2="480" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="505" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="496" width="20" height="12" fill="#2d3142"/><rect x="100" y="496" width="20" height="12" fill="rgba(245,245,245,0.80)" stroke="#f5f5f5" stroke-width="1"/>
+<text x="132" y="506" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Total</text>
+<rect x="192" y="496" width="20" height="12" fill="#2d3142"/><rect x="192" y="496" width="20" height="12" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="224" y="506" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Increase</text>
+<rect x="300" y="496" width="20" height="12" fill="#2d3142" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="332" y="506" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Decrease</text>
 </svg>

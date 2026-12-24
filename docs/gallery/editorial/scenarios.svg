@@ -1,0 +1,29 @@
+<svg viewBox="0 0 892 444" width="892" height="444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scenarios-title scenarios-desc">
+<title id="scenarios-title">AI in our company, 2030</title>
+<desc id="scenarios-desc">The four futures depend on regulation and on model cost.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="scenarios-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><polygon points="0,1 8,4 0,7" fill="rgba(45,49,66,0.25)"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="76" y1="220" x2="788" y2="220" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<line x1="432" y1="392" x2="432" y2="48" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<text x="62" y="224" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Cheap</text>
+<text x="802" y="224" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expensive</text>
+<text x="432" y="38" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Regulated</text>
+<text x="432" y="414" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Free</text>
+<rect x="88" y="60" width="320" height="136" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-scenario="top-left"/>
+<text x="108" y="88.29" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CHEAP · REGULATED</text>
+<text x="108" y="114.22" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Safe utility</text>
+<text x="108" y="137.89" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif">AI is common and audited.</text>
+<rect x="456" y="60" width="320" height="136" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-scenario="top-right"/>
+<text x="476" y="88.29" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EXPENSIVE · REGULATED</text>
+<text x="476" y="114.22" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expert tool</text>
+<text x="476" y="137.89" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif">Few teams can use it.</text>
+<rect x="88" y="244" width="320" height="136" rx="6" fill="#f5f5f5"/><rect x="88" y="244" width="320" height="136" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8" data-scenario="bottom-left"/>
+<text x="108" y="272.29" fill="#bf4520" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CHEAP · FREE</text>
+<text x="108" y="298.23" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Wild growth</text>
+<text x="108" y="321.89" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif">All teams build agents.</text>
+<text x="108" y="346.84" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">No rules and no cost</text>
+<rect x="456" y="244" width="320" height="136" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-scenario="bottom-right"/>
+<text x="476" y="272.29" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EXPENSIVE · FREE</text>
+<text x="476" y="298.23" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Big players</text>
+<text x="476" y="321.89" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif">Large vendors decide.</text>
+</svg>

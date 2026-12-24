@@ -114,4 +114,7 @@ export const CHARTS: Maker[] = [
   below => { const n = below(101); return file('unit-grid', ['unit "systems"', `filled ${n} "${NAMES[below(9)]}"${n > 3 && below(2) ? ' focal 3 "The first one"' : ''}`]); },
   below => { const n = 1 + below(5), k = 3 + below(3), f = focus(below, n); return file('radar', ['scale 100', columns(k, 'Axis '), ...times(n, i => `series "${NAMES[i]}" ${row(below, k)}${f(i)}`)]); },
   below => { const n = 4 + below(5), f = focus(below, n); return file('polar', ['unit "t"', 'scale 100', ...times(n, i => `ray "${NAMES[i]}" ${row(below, 1)}${f(i)}`)]); },
+  below => { const n = 2 + below(11), f = focus(below, n); return file('quadrant', ['x "Easy" "Hard"', 'y "Small" "Large"', ...times(n, i => `item "${NAMES[i % NAMES.length]}${i < NAMES.length ? '' : ' B'}" x ${below(101) / 100} y ${below(101) / 100}${f(i)}`)]); },
+  below => { const f = focus(below, 4); return file('scenarios', ['x "Few rules" "Many rules"', 'y "Slow growth" "Fast growth"', ...['top-left', 'top-right', 'bottom-left', 'bottom-right'].map((at, i) => `scenario ${at} "${NAMES[i]}" "${'Each company does the work in a new way. '.repeat(1 + below(3)).trim()}"${f(i)}`)]); },
+  below => { const n = 2 + below(4), f = focus(below, n), pair = n > 3 && below(2); return file('exploded', times(n, i => `part "${NAMES[i]}"${below(2) ? ' "a sub text"' : ''} size ${20 + below(180)} ${20 + below(180)} ${2 + below(30)}${pair ? ` level ${i < 2 ? i + 1 : i}` : ''}${['', ' round', ' corner 8'][below(3)]}${f(i)}`)); },
 ];
