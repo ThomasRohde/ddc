@@ -67,13 +67,13 @@ export function contrast(a: string, b: string): number {
 }
 
 // ---------------------------------------------------------------- looks after `focal` and `optional`
-export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}), ...(focal && s.boxes[role].stroke === 'none' ? { stroke: 'none' } : {}) });
+export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? { name: undefined, sub: undefined, ...s.optional } : {}), ...(focal ? { name: undefined, sub: undefined, ...s.focal.box } : {}), ...(focal && s.boxes[role].stroke === 'none' ? { stroke: 'none' } : {}) });
 export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook => ({ ...s.lines[role], ...(focal ? s.focal.line : {}) });
 /** The colours of a shape that is not a box. */
 export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number }): AreaLook {
   const a = s.areas[m.role], focal = m.focal && !!a.focal; return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : a.fill, stroke: m.focal && a.focalStroke || a.stroke };
 }
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag'];
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'heading', 'leaf', 'level', 'focus'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {

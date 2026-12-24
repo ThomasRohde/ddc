@@ -58,3 +58,20 @@ export const OTHERS: Maker[] = [
   below => { const n = 2 + below(3), lines = ['compartment "Cell"', ...times(n + 1, i => `  molecule m${i} "${NAMES[i]}"`), '  molecule e "Enzyme"', ...times(n, i => `  process p${i} "v${i + 1}"`)];
     times(n, i => lines.push(`m${i} -> p${i}`, `p${i} -> m${i + 1}`)); lines.push(`e -> p${below(n)} modulates`); if (below(2)) lines.push(`m${n} -> p0${below(2) ? ' modulates' : ' return'}`); return file('sbgn', lines); },
 ];
+
+const words = (below: Below, n: number) => times(n, () => ['data', 'team', 'review', 'a', 'customer', 'of', 'infrastructure', 'plan', 'cost', 'WMS', 'every'][below(11)]).join(' ');
+const text = (below: Below) => `"${NAMES[below(10)]}${below(4) ? '' : ' ' + words(below, 1 + below(3))}"${below(2) ? ` "${words(below, 1 + below(4))}"` : ''}`;
+/** Lines of a hierarchy. The first item is at the top, and each item has at most `breadth` items below it. */
+const branches = (below: Below, n: number, depth: number, breadth: number, kind: (leaf: boolean) => string) => {
+  const parent = [-1], level = [0], kids = [0]; for (let i = 1; i < n; i++) { const free = parent.flatMap((_, k) => level[k] < depth - 1 && kids[k] < breadth ? [k] : []); if (!free.length) break; const p = free[below(free.length)]; parent.push(p); level.push(level[p] + 1); kids.push(0); kids[p]++; }
+  const show = (i: number): string[] => [`${'  '.repeat(level[i])}${kind(!kids[i])} ${text(below)}${i === 1 ? ' focal' : ''}`, ...parent.flatMap((p, k) => p === i ? show(k) : [])]; return show(0);
+};
+/** Makers for the types with a hierarchy, sets or layers. */
+export const SETS: Maker[] = [
+  below => file('tree', branches(below, 2 + below(18), 4, 5, () => 'node')),
+  below => file('org-chart', [...branches(below, 2 + below(10), 4, 5, leaf => leaf ? ['team', 'person', 'gap', 'gate'][below(4)] : 'team'), ...times(below(3), () => `note "${words(below, 4 + below(14))}"`)]),
+  below => file('nested', branches(below, 2 + below(9), 6, 4, () => 'level')),
+  below => { const n = 2 + below(2), sized = below(2); return file('venn', [...times(n, i => `set s${i} ${text(below)}${sized ? ` size ${1 + below(90)}` : ''}`), `overlap s0 s1 "${words(below, 2)}"${n === 2 ? ' focal' : ''}`, ...(n === 3 ? [`overlap s0 s1 s2 "${words(below, 3)}" focal`, `overlap s1 s2 "${words(below, 2)}"`] : [])]); },
+  below => file(below(2) ? 'pyramid' : 'layers', [...(below(2) ? [`axis "${words(below, 2)}"`] : []), ...times(3 + below(4), i => `layer ${text(below)}${i === 1 ? ' focal' : ''}`)]),
+  below => { let v = 100 + below(90000); return file('funnel', ['unit "users"', ...times(3 + below(4), i => { v = below(v + 1); return `stage "${NAMES[i]} ${words(below, below(4))}" ${v}${i === 2 ? ' focal' : ''}`; })]); },
+];

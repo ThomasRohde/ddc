@@ -1,7 +1,7 @@
 // Parts that all layouts use.
 import type { Item, Model } from '../language/check.ts';
 import { near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
-import { lineHeight, textLength, textWidth, type Style } from '../style.ts';
+import { lineHeight, tagSize, textLength, textWidth, wrap, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
@@ -54,3 +54,15 @@ function move(m: Mark, dx: number, dy: number): Mark {
   if (m.t === 'area') return { ...m, path: m.path.map(([c, ...v]) => c === 'A' ? [c, ...v.slice(0, 5), v[5] + dx, v[6] + dy] : [c, ...v.map((n, i) => n + (i % 2 ? dy : dx))]) };
   return m.t === 'box' ? { ...m, box: b(m.box) } : m.t === 'line' ? { ...m, points: m.points.map(p), hops: m.hops?.map(p) } : { ...m, at: p(m.at), mask: m.mask && b(m.mask) };
 }
+
+/** The text of a node with a fixed width, and the smallest height for it. */
+export function fit(s: Style, name: string, sub: string | null | undefined, w: number, tag?: string): { name: string[]; sub: string[]; h: number } {
+  const max = w - 2 * s.node.pad, lines = { name: wrap(s, 'name', name, max), sub: sub ? wrap(s, 'sub', sub, max) : [] };
+  return { ...lines, h: snap(lines.name.length * lineHeight(s, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(s, 'sub') : 0) + 2 * Math.min(s.node.pad, 12) + (tag ? tagSize(s, tag).h - 4 : 0)) };
+}
+/** The width of the longest word. A column must not be narrower. */
+export const longest = (s: Style, role: TextRole, texts: (string | null | undefined)[]) => Math.max(0, ...texts.flatMap(t => (t ?? '').split(/\s+/)).map(w => textWidth(s, role, w)));
+/** Lines of text below each other. `y` is the top of the first line. */
+export const block = (s: Style, role: TextRole, lines: string[], x: number, y: number, more: Partial<Extract<Mark, { t: 'text' }>> = {}): Mark[] => lines.map((t, i) => textMark(role, t, x, Math.round(y + (i + 0.8) * lineHeight(s, role)), more));
+/** An axis on the left of a drawing: an arrow that goes up, with its name above it. */
+export const upAxis = (s: Style, name: string, x: number, top: number, bottom: number): Mark[] => [{ t: 'line', role: 'flow', points: [{ x, y: bottom }, { x, y: top }], arrow: true }, textMark('zone', name, x, top - 10, { anchor: 'middle' })];

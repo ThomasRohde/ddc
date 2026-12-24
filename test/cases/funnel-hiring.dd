@@ -1,0 +1,10 @@
+funnel "Hiring in 2026"
+about "Most people stop after the first interview."
+unit "people"
+
+stage "Applications" 1840
+stage "Telephone interview with a recruiter" 410
+stage "Technical interview" 96 focal
+stage "Offer" 11
+stage "Start date agreed" 8
+stage "Still here after one year" 0

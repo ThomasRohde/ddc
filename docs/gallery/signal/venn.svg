@@ -1,0 +1,16 @@
+<svg viewBox="0 0 664 632" width="664" height="632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="venn-title venn-desc">
+<title id="venn-title">A good first feature</title>
+<desc id="venn-desc">Build what users want, what we can do, and what gives income.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="328.52" cy="217.11" r="194" fill="rgba(11,110,143,0.14)" stroke="#0b6e8f" stroke-width="2"/>
+<circle cx="216" cy="412" r="194" fill="rgba(11,110,143,0.14)" stroke="#0b6e8f" stroke-width="2"/>
+<circle cx="441.04" cy="412" r="194" fill="rgba(11,110,143,0.14)" stroke="#0b6e8f" stroke-width="2"/>
+<path d="M 409.12 393.57 A 194 194 0 0 1 247.92 393.57 A 194 194 0 0 1 328.52 253.96 A 194 194 0 0 1 409.12 393.57 Z" fill="rgba(200,29,78,0.24)" stroke="#c81d4e" stroke-width="3" stroke-linejoin="round"/>
+<text x="216" y="290" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Nice demo</text>
+<text x="328" y="352" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build this</text>
+<text x="328" y="371" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">first</text>
+<text x="328" y="138" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Users want it</text>
+<text x="140" y="458" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">We can build it</text>
+<text x="516" y="462" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">It pays</text>
+</svg>

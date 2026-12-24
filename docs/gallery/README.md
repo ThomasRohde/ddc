@@ -102,6 +102,26 @@ Source: [`db-schema.dd`](../../examples/db-schema.dd)
 
 ![db-schema in the signal style](signal/db-schema.svg)
 
+## funnel
+
+Source: [`funnel.dd`](../../examples/funnel.dd)
+
+**editorial**
+
+![funnel in the editorial style](editorial/funnel.svg)
+
+**editorial-dark**
+
+![funnel in the editorial-dark style](editorial-dark/funnel.svg)
+
+**blueprint**
+
+![funnel in the blueprint style](blueprint/funnel.svg)
+
+**signal**
+
+![funnel in the signal style](signal/funnel.svg)
+
 ## gantt
 
 Source: [`gantt.dd`](../../examples/gantt.dd)
@@ -121,6 +141,86 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 **signal**
 
 ![gantt in the signal style](signal/gantt.svg)
+
+## layers
+
+Source: [`layers.dd`](../../examples/layers.dd)
+
+**editorial**
+
+![layers in the editorial style](editorial/layers.svg)
+
+**editorial-dark**
+
+![layers in the editorial-dark style](editorial-dark/layers.svg)
+
+**blueprint**
+
+![layers in the blueprint style](blueprint/layers.svg)
+
+**signal**
+
+![layers in the signal style](signal/layers.svg)
+
+## nested
+
+Source: [`nested.dd`](../../examples/nested.dd)
+
+**editorial**
+
+![nested in the editorial style](editorial/nested.svg)
+
+**editorial-dark**
+
+![nested in the editorial-dark style](editorial-dark/nested.svg)
+
+**blueprint**
+
+![nested in the blueprint style](blueprint/nested.svg)
+
+**signal**
+
+![nested in the signal style](signal/nested.svg)
+
+## org-chart
+
+Source: [`org-chart.dd`](../../examples/org-chart.dd)
+
+**editorial**
+
+![org-chart in the editorial style](editorial/org-chart.svg)
+
+**editorial-dark**
+
+![org-chart in the editorial-dark style](editorial-dark/org-chart.svg)
+
+**blueprint**
+
+![org-chart in the blueprint style](blueprint/org-chart.svg)
+
+**signal**
+
+![org-chart in the signal style](signal/org-chart.svg)
+
+## pyramid
+
+Source: [`pyramid.dd`](../../examples/pyramid.dd)
+
+**editorial**
+
+![pyramid in the editorial style](editorial/pyramid.svg)
+
+**editorial-dark**
+
+![pyramid in the editorial-dark style](editorial-dark/pyramid.svg)
+
+**blueprint**
+
+![pyramid in the blueprint style](blueprint/pyramid.svg)
+
+**signal**
+
+![pyramid in the signal style](signal/pyramid.svg)
 
 ## sankey
 
@@ -242,6 +342,26 @@ Source: [`swimlane.dd`](../../examples/swimlane.dd)
 
 ![swimlane in the signal style](signal/swimlane.svg)
 
+## tree
+
+Source: [`tree.dd`](../../examples/tree.dd)
+
+**editorial**
+
+![tree in the editorial style](editorial/tree.svg)
+
+**editorial-dark**
+
+![tree in the editorial-dark style](editorial-dark/tree.svg)
+
+**blueprint**
+
+![tree in the blueprint style](blueprint/tree.svg)
+
+**signal**
+
+![tree in the signal style](signal/tree.svg)
+
 ## two-networks
 
 Source: [`two-networks.dd`](../../examples/two-networks.dd)
@@ -261,6 +381,26 @@ Source: [`two-networks.dd`](../../examples/two-networks.dd)
 **signal**
 
 ![two-networks in the signal style](signal/two-networks.svg)
+
+## venn
+
+Source: [`venn.dd`](../../examples/venn.dd)
+
+**editorial**
+
+![venn in the editorial style](editorial/venn.svg)
+
+**editorial-dark**
+
+![venn in the editorial-dark style](editorial-dark/venn.svg)
+
+**blueprint**
+
+![venn in the blueprint style](blueprint/venn.svg)
+
+**signal**
+
+![venn in the signal style](signal/venn.svg)
 
 ## waterfall
 

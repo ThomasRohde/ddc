@@ -4,6 +4,6 @@ about "All cases start at the front desk. Nobody owns night support yet."
 team "Front desk" "#support" scope "All new cases" focal
   team "Payments team" "#payments" scope "Cards, refunds"
     person "Ana" "@ana" scope "Refunds"
-  team "Accounts team" "#accounts" scope "Login, profile"
+  team "Accounts team" "#logins" scope "Login, profile"
   gap "Night support" scope "22:00 to 06:00"
 note "Refunds of more than 10,000 need a manager."

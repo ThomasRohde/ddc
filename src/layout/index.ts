@@ -4,12 +4,17 @@ import type { Layout } from './common.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
 import { dbSchema } from './db-schema.ts';
 import { gantt } from './gantt.ts';
+import { nested } from './nested.ts';
+import { funnel, layers, pyramid } from './pyramid.ts';
 import { sankey } from './sankey.ts';
 import { sbgn } from './sbgn.ts';
 import { sequence } from './sequence.ts';
 import { state } from './state.ts';
 import { streamgraph } from './streamgraph.ts';
 import { swimlane } from './swimlane.ts';
+import { orgChart, tree } from './tree.ts';
+import { venn } from './venn.ts';
 import { waterfall } from './waterfall.ts';
 
-export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan };
+export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan,
+  tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers };
