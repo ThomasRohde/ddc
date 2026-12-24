@@ -1,7 +1,7 @@
 name: Package
 on:
   pull_request:
-    paths: [package.json, package-lock.json, scripts/**, src/cli.ts, src/package.ts, tsconfig*.json, .github/workflows/**]
+    paths: [package.json, package-lock.json, scripts/**, examples/**, src/**, tsconfig*.json, .github/workflows/**]
   workflow_call:
 permissions: { contents: read }
 jobs:

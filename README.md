@@ -163,7 +163,7 @@ Some limits stay, because a larger drawing does not read well:
 
 - One or two `focal` items. If all is important, nothing is.
 - `venn` has two or three sets, and `scenarios` has four cards.
-- `sankey` has two to five stages, and a flow goes only to the next stage.
+- `sankey` has two to five stages.
 
 ## Work on the code
 
