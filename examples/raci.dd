@@ -1,0 +1,30 @@
+raci "Choose a new supplier"
+about "Who does the work, who answers for it, and who gives advice."
+
+role buyer "Purchasing"
+role it "IT"
+role legal "Legal"
+role cfo "Finance director"
+role ops "Operations"
+
+task "Write the requirements"
+  responsible it ops
+  accountable buyer
+  informed cfo
+task "Compare the offers"
+  responsible buyer
+  accountable buyer
+  consulted it ops
+task "Examine the contract"
+  responsible legal
+  accountable buyer
+  consulted cfo
+task "Sign the contract" focal "After this, a change is expensive"
+  responsible buyer
+  accountable cfo
+  consulted legal
+  informed it ops
+task "Start the service"
+  responsible it
+  accountable ops
+  informed buyer cfo

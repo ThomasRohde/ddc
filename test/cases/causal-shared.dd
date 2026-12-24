@@ -1,0 +1,25 @@
+causal-loop "Technical debt"
+about "Pressure gives speed now, and less speed later."
+
+factor pressure "Pressure to deliver"
+factor short "Shortcuts"
+factor speed "Features each month"
+factor debt "Technical debt"
+factor bugs "Bugs"
+factor morale "Morale"
+factor time "Time for repairs" focal "Nobody protects it now"
+
+pressure -> short same
+short -> speed same
+speed -> pressure opposite
+short -> debt same delay
+debt -> bugs same
+bugs -> speed opposite
+bugs -> morale opposite
+morale -> speed same
+pressure -> time opposite
+time -> debt opposite
+
+loop "Quick win" pressure short speed
+loop "Debt trap" pressure short debt bugs speed
+loop "No repairs" pressure time debt bugs speed

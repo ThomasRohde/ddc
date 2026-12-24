@@ -1,0 +1,37 @@
+capability-map "Retail bank"
+about "What the bank must be able to do, and how good it is at each thing now."
+
+scale "Maturity" 5
+group "Customers"
+  group "Know"
+    capability "Customer identification" level 4
+    capability "Segmentation" level 2
+    capability "Consent" level 3
+  group "Serve"
+    capability "Advice" level 3
+    capability "Complaints" level 2
+    capability "Self-service" level 4
+    capability "Contact centre" level 3
+group "Products"
+  capability "Product design" level 2
+  capability "Pricing" level 3
+  capability "Product catalogue" level 2
+group "Lending"
+  group "Decide"
+    capability "Credit scoring" level 4
+    capability "Affordability check" level 1 focal "A new law needs level 3 next year"
+    capability "Collateral valuation" level 2
+  group "Manage"
+    capability "Loan servicing" level 3
+    capability "Collections" level 3
+group "Payments"
+  capability "Domestic payments" level 5
+  capability "Instant payments" level 4
+  capability "Cross-border payments" level 3
+  capability "Card processing" level 4
+  capability "Reconciliation" level 2
+group "Risk and control"
+  capability "Fraud detection" level 3
+  capability "Financial crime" level 3
+  capability "Regulatory reporting" level 2
+  capability "Operational resilience" level 2

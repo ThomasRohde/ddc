@@ -1,0 +1,13 @@
+decision-tree "Insure the ship"
+about "Two options have the same value, and all values are losses."
+
+unit "million kroner"
+decision "Do we buy insurance for the ship and its cargo this year?"
+  option "Full insurance, with cargo and crew" cost 1.5
+    outcome "Paid in each case" p 1 value 0
+  option "No insurance"
+    outcome "Nothing happens" p 0.95 value 0
+    outcome "A small accident that we can repair in the harbour" p 0.04 value -12.5
+    outcome "Loss of the ship" p 0.01 value -100
+  option "Do not sail"
+    outcome "No income" p 1 value -9

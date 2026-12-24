@@ -1,0 +1,14 @@
+decision-tree "Build or buy the platform"
+about "The expected value of three options, after their cost."
+
+unit "thousand euro"
+decision "How do we get the platform?"
+  option "Build it" cost 400
+    outcome "On time" p 0.5 value 1200
+    outcome "One year late" p 0.5 value 500
+  option "Buy it" cost 250
+    outcome "Good fit" p 0.7 value 900
+    outcome "Poor fit" p 0.3 value 300
+  option "Keep the old one"
+    outcome "It holds" p 0.6 value 300
+    outcome "It fails" p 0.4 value -350

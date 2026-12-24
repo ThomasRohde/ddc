@@ -463,6 +463,25 @@ Limits: component: 2 to 9; arrows: up to 12.
 
 Examples: [wardley.dd](../examples/wardley.dd)
 
+### causal-loop
+
+Factors that change each other, in loops. The program finds which loops grow and which loops limit.
+
+```
+causal-loop "Title"
+factor id "text" [focal "why"]
+loop "text" id id ...
+from -> to same|opposite [delay]
+```
+
+Necessary: at least 2 `factor`; at least 1 `loop`.
+
+`a -> b same`: if a goes up, b goes up. `opposite`: if a goes up, b goes down. `delay`: the effect comes late. A factor is a quantity that can go up or down: "Trust", not "Trust is lost". A `loop` line gives a loop its name and its factors in the order of the arrows. The program writes R (reinforcing) or B (balancing), so do not write it.
+
+Limits: factor: 2 to 9; loop: 1 to 4; arrows: up to 14; focal: up to 1.
+
+Examples: [causal-loop.dd](../examples/causal-loop.dd)
+
 ## Time and order
 
 ### sequence
@@ -776,6 +795,43 @@ Limits: field: 1 to 9; focal: up to 1.
 
 Examples: [packet-structure.dd](../examples/packet-structure.dd)
 
+### raci
+
+Who does each task, who answers for it, who gives advice and who is told.
+
+```
+raci "Title"
+role id "text" ["text"]
+task "text" [focal "why"]
+  responsible|accountable|consulted|informed id id ...
+```
+
+Necessary: at least 2 `role`; at least 2 `task`.
+
+`responsible`: does the work. `accountable`: answers for the result, exactly one role for each task. `consulted`: gives advice before. `informed`: is told after. The same role can be `responsible` and `accountable`.
+
+Limits: role: 2 to 7; task: 2 to 12; focal: up to 1.
+
+Examples: [raci.dd](../examples/raci.dd)
+
+### comparison
+
+Options, compared on some criteria. The marks are from 0 to 4 quarters.
+
+```
+comparison "Title"
+option "text" ["text"] [focal "why"]
+criterion "text" ["text"] 10 20 ...
+```
+
+Necessary: at least 2 `option`; at least 2 `criterion`.
+
+Each criterion has one number for each option, in the order of the `option` lines. 4 is always good for the reader, so write "Low cost" and not "Cost". Put `focal` on the option that you choose.
+
+Limits: option: 2 to 6; criteria: 2 to 10; focal: up to 1.
+
+Examples: [comparison.dd](../examples/comparison.dd)
+
 ## Hierarchy and sets
 
 ### tree
@@ -883,6 +939,66 @@ Necessary: 1 `unit`; at least 3 `stage`.
 Limits: stage: 3 to 6; focal: up to 1.
 
 Examples: [funnel.dd](../examples/funnel.dd)
+
+### capability-map
+
+What an organisation must be able to do, in groups. All capabilities have the same size.
+
+```
+capability-map "Title"
+scale "text" 10
+group "text" [focal "why"]
+  group "text" [focal "why"]
+  capability "text" [level 10] [focal "why"]
+capability "text" [level 10] [focal "why"]
+```
+
+Necessary: at least 3 `capability`.
+
+A capability is a thing, not a task: "Credit scoring", not "Score the credit". `scale "Maturity" 5` gives each capability a level from 0 to 5. Leave out `level` if you do not know it.
+
+Limits: scale: up to 1; capabilities: 3 to 60; focal: up to 2.
+
+Examples: [capability-map.dd](../examples/capability-map.dd)
+
+### mindmap
+
+Ideas around one subject.
+
+```
+mindmap "Title"
+centre "text"
+branch "text" [focal "why"]
+  branch "text" [focal "why"]
+```
+
+Necessary: 1 `centre`; at least 3 `branch`.
+
+The order of the branches is clockwise from the top right. Write one to three words for each branch.
+
+Limits: branches: 3 to 40; focal: up to 1.
+
+Examples: [mindmap.dd](../examples/mindmap.dd)
+
+### decision-tree
+
+Options with uncertain results. The program calculates the expected values and marks the best option.
+
+```
+decision-tree "Title"
+unit "text"
+decision "text"
+  option "text" [cost 10]
+    outcome "text" p 10 value 10
+```
+
+Necessary: 1 `unit`; 1 `decision`; at least 2 `option`; at least 2 `outcome`.
+
+`p` is the probability, from 0 to 1, and `value` is the result in the unit. Write a loss as a negative number. `cost` is what the option costs in each case, and the program subtracts it. The values are facts: do not invent them.
+
+Limits: option: 2 to 5; outcome: 2 to 15.
+
+Examples: [decision-tree.dd](../examples/decision-tree.dd)
 
 ## Charts
 

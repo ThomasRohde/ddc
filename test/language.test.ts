@@ -48,6 +48,18 @@ const cases: [string, string | RegExp, string, RegExp][] = [
   ['process', 'at clean', 'at cleen', /Did you mean "clean"/],
   ['radar', '6 8 9 9 7', '6 8 9 9 17', /not between 0 and 10/],
   ['sequence', 'sequence "', 'sequnce "', /Did you mean "sequence"/],
+  ['raci', '  responsible legal\n', '', /nobody does/],
+  ['raci', 'accountable cfo', 'accountable cfo ops', /exactly one/],
+  ['raci', 'consulted it ops', 'consulted it buyer', /already "(accountable|responsible)"/],
+  ['comparison', '0 2 3 4', '0 2 3', /has 3 numbers, but there are 4 options/],
+  ['comparison', '0 2 3 4', '0 2 3 5', /from 0 to 4/],
+  ['capability-map', 'level 5', 'level 6', /from 0 to 5/],
+  ['capability-map', 'scale "Maturity" 5\n', '', /needs a scale/],
+  ['mindmap', 'branch "Weather"\n  branch', 'centre "Weather"\nbranch', /The limit is 1/],
+  ['decision-tree', 'p 0.7', 'p 0.8', /add up to 1.1/],
+  ['decision-tree', 'cost 250', 'cost -250', /cannot be less than 0/],
+  ['causal-loop', 'load speed joy', 'speed load joy', /there is no such arrow/],
+  ['causal-loop', 'users talk signups', 'talk signups', /"signups -> talk"/],
 ];
 
 for (const [name, from, to, want] of cases) test(`${name}: ${want.source}`, () => {

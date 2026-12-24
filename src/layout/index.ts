@@ -5,6 +5,12 @@ import { architectureDelta } from './architecture-delta.ts';
 import { scheduleNetwork } from './schedule-network.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
 import { bar, dumbbell, stackedBar } from './bar.ts';
+import { capabilityMap } from './capability-map.ts';
+import { causalLoop } from './causal-loop.ts';
+import { comparison } from './comparison.ts';
+import { decisionTree } from './decision-tree.ts';
+import { mindmap } from './mindmap.ts';
+import { raci } from './raci.ts';
 import type { Layout } from './common.ts';
 import { dbSchema } from './db-schema.ts';
 import { dependency } from './dependency.ts';
@@ -61,4 +67,5 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process, 'architecture-delta': architectureDelta, 'schedule-network': scheduleNetwork,
   timeline, 'route-strip': routeStrip, steps, 'git-graph': gitGraph, 'procedure-chart': procedureChart, 'event-modeling': eventModeling,
   heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
-  quadrant, scenarios, exploded };
+  quadrant, scenarios, exploded,
+  'capability-map': capabilityMap, raci, comparison, mindmap, 'decision-tree': decisionTree, 'causal-loop': causalLoop };

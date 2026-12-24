@@ -1,0 +1,37 @@
+<svg viewBox="0 0 872 232" width="872" height="232" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mindmap-title mindmap-desc">
+<title id="mindmap-title">A summer party</title>
+<desc id="mindmap-desc">All that we must think of before the party.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<path d="M 534.2 57.7 C 557.7 57.7 557.7 34.65 581.2 34.65 L 581.2 36.85 C 557.7 36.85 557.7 61.3 534.2 61.3 Z M 534.2 57.7 C 557.7 57.7 557.7 58.4 581.2 58.4 L 581.2 60.6 C 557.7 60.6 557.7 61.3 534.2 61.3 Z M 534.2 57.7 C 557.7 57.7 557.7 82.15 581.2 82.15 L 581.2 84.35 C 557.7 84.35 557.7 61.3 534.2 61.3 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 625.2 135.07 C 668.5 135.07 668.5 123.9 711.8 123.9 L 711.8 126.1 C 668.5 126.1 668.5 138.68 625.2 138.68 Z M 625.2 135.07 C 668.5 135.07 668.5 147.65 711.8 147.65 L 711.8 149.85 C 668.5 149.85 668.5 138.68 625.2 138.68 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 521.24 164.76 C 551.22 164.76 551.22 135.78 581.2 135.78 L 581.2 137.98 C 551.22 137.98 551.22 168.36 521.24 168.36 Z M 521.24 164.76 C 551.22 164.76 551.22 171.4 581.2 171.4 L 581.2 173.6 C 551.22 173.6 551.22 168.36 521.24 168.36 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 521.24 164.76 C 551.22 164.76 551.22 195.15 581.2 195.15 L 581.2 197.35 C 551.22 197.35 551.22 168.36 521.24 168.36 Z" fill="#f08a59"/>
+<path d="M 422 111.5 C 451 111.5 451 57.8 480 57.8 L 480 61.2 C 451 61.2 451 120.5 422 120.5 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 422 111.5 C 451 111.5 451 164.86 480 164.86 L 480 168.26 C 451 168.26 451 120.5 422 120.5 Z" fill="#f08a59"/>
+<path d="M 194.46 36.83 C 170.96 36.83 170.96 37.53 147.46 37.53 L 147.46 39.72 C 170.96 39.72 170.96 40.42 194.46 40.42 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 221.96 102.95 C 184.71 102.95 184.71 79.9 147.46 79.9 L 147.46 82.1 C 184.71 82.1 184.71 106.55 221.96 106.55 Z M 221.96 102.95 C 184.71 102.95 184.71 103.65 147.46 103.65 L 147.46 105.85 C 184.71 105.85 184.71 106.55 221.96 106.55 Z M 221.96 102.95 C 184.71 102.95 184.71 127.4 147.46 127.4 L 147.46 129.6 C 184.71 129.6 184.71 106.55 221.96 106.55 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 209 180.33 C 178.23 180.33 178.23 169.15 147.46 169.15 L 147.46 171.35 C 178.23 171.35 178.23 183.93 209 183.93 Z M 209 180.33 C 178.23 180.33 178.23 192.9 147.46 192.9 L 147.46 195.1 C 178.23 195.1 178.23 183.93 209 183.93 Z" fill="rgba(245,245,245,0.36)"/>
+<path d="M 314 111.5 C 285 111.5 285 36.92 256 36.92 L 256 40.33 C 285 40.33 285 120.5 314 120.5 Z M 314 111.5 C 285 111.5 285 103.05 256 103.05 L 256 106.45 C 285 106.45 285 120.5 314 120.5 Z M 314 111.5 C 285 111.5 285 180.43 256 180.43 L 256 183.83 C 285 183.83 285 120.5 314 120.5 Z" fill="rgba(245,245,245,0.36)"/>
+<text x="587.2" y="40" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Invitations</text>
+<text x="587.2" y="64" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Allergies</text>
+<text x="587.2" y="87" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Children</text>
+<text x="486" y="64" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Guests</text>
+<text x="717.8" y="129" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Charcoal</text>
+<text x="717.8" y="153" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Fish and vegetables</text>
+<text x="587.2" y="141" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Grill</text>
+<text x="587.2" y="177" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Salads</text>
+<text x="587.2" y="200" fill="#f08a59" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif">Cake</text>
+<text x="486" y="171" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Food</text>
+<text x="141.46" y="43" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Plan for rain</text>
+<text x="250" y="43" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Weather</text>
+<text x="141.46" y="85" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Music</text>
+<text x="141.46" y="109" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Garden games</text>
+<text x="141.46" y="133" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Bonfire</text>
+<text x="250" y="109" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Fun</text>
+<text x="141.46" y="174" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Tent</text>
+<text x="141.46" y="198" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Chairs and tables</text>
+<text x="250" y="187" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Place</text>
+<rect x="300" y="90" width="136" height="52" rx="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/><text x="368" y="121" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Summer party</text>
+<text x="626.92" y="200" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">Order it two weeks before</text>
+</svg>

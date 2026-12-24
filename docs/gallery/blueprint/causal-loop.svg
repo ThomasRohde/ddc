@@ -1,0 +1,57 @@
+<svg viewBox="0 0 580 360" width="580" height="360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="causal-loop-title causal-loop-desc">
+<title id="causal-loop-title">Why a product stops growing</title>
+<desc id="causal-loop-desc">Happy users bring new users, but more users also make the service slow.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="causal-loop-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="causal-loop-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#causal-loop-bg)"/>
+<path d="M 260.63,166.95 A 114.1,91.28 0 0 1 152.65,238.07" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="same"/>
+<path d="M 68.75,211.76 A 111.56,89.25 0 0 1 68.75,84.24" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="same"/>
+<path d="M 140.71,58.15 A 114.1,91.28 0 0 1 260.08,127.19" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="same"/>
+<path d="M 266.19,127.93 A 134.11,107.29 0 0 1 346.17,50.54" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="same"/>
+<path d="M 451.96,51.1 A 131.89,105.51 0 0 1 530.05,133.13" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="opposite"/>
+<path d="M 530.33,161.23 A 131.89,105.51 0 0 1 455.74,243.53" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="same"/>
+<path d="M 344.23,244.8 A 134.11,107.29 0 0 1 266.19,168.07" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#causal-loop-arrow)" data-effect="same"/>
+<line x1="513.88" y1="213.48" x2="501.79" y2="203" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="510.4" y1="217.32" x2="498.79" y2="206.32" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 135.91 123.34 A 17 17 0 1 1 133.13 145.5" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 130.84 139.96 L 136.83 143.98 L 129.43 147.03 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="147.24" y="142" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">R</text>
+<text x="147.24" y="172" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Growth</text>
+<path d="M 390.86 123.99 A 17 17 0 1 1 388.08 146.15" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 385.79 140.6 L 391.78 144.62 L 384.38 147.68 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="402.19" y="142" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">B</text>
+<text x="402.19" y="173" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Limit to growth</text>
+<text x="173.35" y="255" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<text x="32.45" y="113" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<text x="242.22" y="124" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<text x="326.14" y="50" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<text x="538.94" y="121" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">−</text>
+<text x="476.14" y="254" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<text x="282.36" y="181" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<rect x="203.91" y="132.5" width="119.04" height="31" fill="#173a63"/><rect x="203.91" y="132.5" width="119.04" height="31" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/><text x="263.43" y="152" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ACTIVE USERS</text>
+<text x="91.02" y="230" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WORD OF MOUTH</text>
+<text x="91.02" y="75" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NEW SIGN-UPS</text>
+<text x="399.59" y="39" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">LOAD ON THE</text>
+<text x="399.59" y="54" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SERVICE</text>
+<text x="531.35" y="152" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SPEED</text>
+<text x="399.59" y="258" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SATISFACTION</text>
+<line x1="24" y1="288" x2="556" y2="288" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="313" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="108" y="302" width="16" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="116" y="313" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">+</text>
+<text x="132" y="313" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Same direction</text>
+<rect x="252" y="302" width="16" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="260" y="313" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">−</text>
+<text x="276" y="313" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Opposite direction</text>
+<rect x="420" y="302" width="16" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="428" y="313" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">R</text>
+<text x="444" y="313" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Reinforcing loop</text>
+<rect x="108" y="322" width="16" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="116" y="333" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">B</text>
+<text x="132" y="333" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Balancing loop</text>
+<rect x="248" y="322" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="258" y="333" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">||</text>
+<text x="276" y="333" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Delay</text>
+<rect x="336" y="324" width="20" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
+<text x="368" y="333" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Both loops go through it</text>
+</svg>

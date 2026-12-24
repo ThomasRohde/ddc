@@ -6,7 +6,9 @@ import { check, compile, DRAWN, STYLES } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
 import { times } from '../src/layout/schedule-network.ts';
 import type { Mark } from '../src/scene.ts';
-import { randomDiagrams } from './random.ts';
+import { causalLoop, loopKind } from '../src/layout/causal-loop.ts';
+import { expected } from '../src/layout/decision-tree.ts';
+import { NEW, randomDiagrams } from './random.ts';
 
 const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
 
@@ -20,7 +22,7 @@ for (const d of examples) test(`${d.name} is the same as in the gallery`, () => 
 });
 
 test('the same text gives the same drawing', () => {
-  for (const text of [...cases.map(c => c.text), ...randomDiagrams(5, 6)]) assert.equal(draw(text).html, draw(text).html);
+  for (const text of [...cases.map(c => c.text), ...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW)]) assert.equal(draw(text).html, draw(text).html);
 });
 
 test('all arrow labels have a clear place', () => {
@@ -121,3 +123,18 @@ test('a cell in a table can have a reason for the focus', () => {
   const text = 'heatmap "A"\nabout "B."\nunit "calls"\ncolumns "08" "09" "10"\nrow "Mon" 1 9 2 focal "09" "The batch runs"\nrow "Tue" 1 2 3\nrow "Wed" 3 2 1';
   assert.match(draw(text).svg, /The batch runs/); assert.match(check(text.replace('The batch runs', 'x'.repeat(41))).errors[0].msg, /41 characters/);
 });
+
+test('a capability map has straight outer edges, and all capabilities have the same size', () => {
+  for (const text of [examples.find(e => e.name === 'capability-map')!.text, ...randomDiagrams(41, 20, [NEW[0]])]) {
+    const model = check(text).model, boxes = draw(text).scene.marks.flatMap(m => m.t === 'box' && ['zone', 'phase', 'tag', 'focus'].includes(m.role) && m.box.h > 12 ? [m] : []), leaves = boxes.filter(m => m.role === 'tag').map(m => m.box);
+    assert.equal(new Set(leaves.map(b => `${b.w} ${b.h}`)).size, 1); assert.equal(boxes.length, model.items.filter(x => x.kind !== 'scale').length);
+    // A row of groups fills the full width. Only a row with no group is in the middle.
+    const right = Math.max(...boxes.map(m => m.box.x + m.box.w)), left = Math.min(...boxes.map(m => m.box.x));
+    for (const g of boxes.filter(m => m.role === 'zone')) { const row = boxes.filter(m => m.box.y === g.box.y).map(m => m.box); assert.equal(Math.min(...row.map(b => b.x)), left); assert.equal(Math.max(...row.map(b => b.x + b.w)), right); }
+  }
+});
+test('the program calculates the best option and the kind of each loop', () => {
+  const tree = check(examples.find(e => e.name === 'decision-tree')!.text).model; assert.deepEqual(tree.items.filter(x => x.kind === 'option').map(expected), [450, 470, 40]);
+  const debt = check(cases.find(c => c.name === 'causal-shared')!.text).model; assert.deepEqual(debt.items.filter(x => x.kind === 'loop').map(l => loopKind(debt, l)), ['B', 'R', 'R']);
+});
+test('the factors, signs and names of a causal loop have a clear place', () => { for (const text of randomDiagrams(52, 24, [NEW[5]])) for (const style of ['editorial', 'signal']) assert.equal(causalLoop(check(text).model, STYLES[style]).crowded, 0, text); });
