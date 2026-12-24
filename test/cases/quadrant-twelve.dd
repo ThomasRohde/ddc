@@ -1,0 +1,17 @@
+quadrant "Which ideas do we start with?"
+about "Twelve ideas by work and by effect on the customers."
+x "Little work" "Much work"
+y "Small effect on customers" "Large effect on customers"
+
+item "One sign-in page" x 0.18 y 0.86 focal "Starts in January"
+item "Faster search" x 0.31 y 0.78
+item "New mobile app" x 0.92 y 0.9
+item "Chat with an adviser" x 0.71 y 0.71
+item "Dark mode" x 0.22 y 0.34
+item "New logo" x 0.12 y 0.08
+item "Move to a new data centre" x 0.95 y 0.22
+item "Better error texts" x 0.27 y 0.52
+item "Push messages" x 0.47 y 0.62
+item "PDF export" x 0.5 y 0.31
+item "Public API" x 0.78 y 0.55
+item "Voice control" x 0.83 y 0.12

@@ -4,10 +4,10 @@ import { lineHeight, textWidth, type Style } from '../style.ts';
 import { isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { bottomAxis, leftAxis, names, place, r2, scale, show, textLines, valueMark } from './chart.ts';
 
-type Dot = { x: Item; at: Pt; r: number };
-/** Puts names next to dots, where they touch no dot and no other name. `value` is a number that comes after the name. A name without a free place is left out, but the focal name is always there. */
-function dotNames(style: Style, dots: Dot[], area: Box, value: (x: Item) => string = () => ''): { marks: Mark[]; left: string[] } {
-  const h = Math.ceil(style.text.pointName.size * 1.3), taken: Box[] = [], marks: Mark[] = [], left: string[] = [], later: Dot[] = [];
+export type Dot = { x: Item; at: Pt; r: number };
+/** Puts names next to dots, where they touch no dot and no other name. `value` is a number that comes after the name. `blocked` are places for no name. A name without a free place is left out, but the focal name is always there. */
+export function dotNames(style: Style, dots: Dot[], area: Box, value: (x: Item) => string = () => '', blocked: Box[] = []): { marks: Mark[]; left: string[] } {
+  const h = Math.ceil(style.text.pointName.size * 1.3), taken: Box[] = [...blocked], marks: Mark[] = [], left: string[] = [], later: Dot[] = [];
   const touches = (b: Box, d: Dot) => Math.hypot(d.at.x - Math.min(Math.max(d.at.x, b.x), b.x + b.w), d.at.y - Math.min(Math.max(d.at.y, b.y), b.y + b.h)) < d.r + 1, outside = (b: Box) => b.x < area.x || b.y < area.y || b.x + b.w > area.x + area.w || b.y + b.h > area.y + area.h;
   // Bubbles have different sizes. The nearest centre must be the one of its own bubble, or a reader gives the name to a different one.
   const near = (b: Box, name: number, d: Dot) => { const far = (q: Dot) => Math.hypot(q.at.x - b.x - 3 - name / 2, q.at.y - b.y - h * 0.77); return !value(d.x) || dots.every(q => q === d || far(q) > far(d)); };
@@ -36,10 +36,10 @@ function dotNames(style: Style, dots: Dot[], area: Box, value: (x: Item) => stri
   }
   return { marks, left };
 }
-const missing = (left: string[]) => left.length ? [`There is no clear space for ${left.length === 1 ? 'the name' : 'the names'} ${left.map(t => `"${t}"`).join(', ')}. The drawing has the ${left.length === 1 ? 'dot' : 'dots'}, but not the ${left.length === 1 ? 'name' : 'names'}. Use shorter names or fewer points.`] : [];
+export const missing = (left: string[]) => left.length ? [`There is no clear space for ${left.length === 1 ? 'the name' : 'the names'} ${left.map(t => `"${t}"`).join(', ')}. The drawing has the ${left.length === 1 ? 'dot' : 'dots'}, but not the ${left.length === 1 ? 'name' : 'names'}. Use shorter names or fewer points.`] : [];
 
 /** The dot and its name together, for the reason of the focus. */
-const spot = (dots: Dot[], text: Mark[]) => dots.map(d => { const b = text.flatMap(t => t.t === 'text' && t.focal && t.mask ? [t.mask] : [])[0], x = Math.min(d.at.x - d.r, b?.x ?? Infinity), y = Math.min(d.at.y - d.r, b?.y ?? Infinity); return { line: d.x.line, at: { x, y, w: Math.max(d.at.x + d.r, b ? b.x + b.w : -Infinity) - x, h: Math.max(d.at.y + d.r, b ? b.y + b.h : -Infinity) - y } }; });
+export const spot = (dots: Dot[], text: Mark[]) => dots.map(d => { const b = text.flatMap(t => t.t === 'text' && t.focal && t.mask ? [t.mask] : [])[0], x = Math.min(d.at.x - d.r, b?.x ?? Infinity), y = Math.min(d.at.y - d.r, b?.y ?? Infinity); return { line: d.x.line, at: { x, y, w: Math.max(d.at.x + d.r, b ? b.x + b.w : -Infinity) - x, h: Math.max(d.at.y + d.r, b ? b.y + b.h : -Infinity) - y } }; });
 
 const W = 720, H = 380;
 export function scatter(m: Model, style: Style): Drawing {
