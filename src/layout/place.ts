@@ -102,7 +102,7 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
     c += best * 45;
   }
   // Side nodes are all below the main path, or all above it, so the drawing has no empty row.
-  let above = 0, below = 0; for (const e of p.edges) if ((e.side || e.detour || e.loose) && col[e.from] === col[e.to]) { if (row[e.to] < row[e.from]) above++; else below++; }
+  let above = 0, below = 0; for (const e of p.edges) if (e.kind === 'forward' && (e.side || e.detour || e.loose) && col[e.from] === col[e.to]) { if (row[e.to] < row[e.from]) above++; else below++; }
   c += Math.min(above, below) * 30 + (above ? 14 : 0);
   if (c > limit) return c;
   // Crossings, with straight lines between the cells.

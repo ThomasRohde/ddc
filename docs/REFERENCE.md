@@ -182,13 +182,13 @@ deployment "Title"
 zone "text"
   zone "text"
   host id "text" ["text"] [icon name] [copies 10] [focal "why"]
-    artifact "text" ["text"]
+    artifact [id] "text" ["text"] [focal "why"]
 from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `zone`; at least 1 `host`.
 
-A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts. An arrow starts at the host that acts, and its text says what it does: `worker -> queue "reads jobs"`, not `queue -> worker "jobs"`.
+A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts. An `artifact` is a program on the host. Give it an id if it has its own arrows, such as `artifact api "Orders API"`. Put `focal` on the program if the program is important, not its host. An arrow starts at the host or program that acts, and its text says what it does: `worker -> queue "reads jobs"`, not `queue -> worker "jobs"`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -354,7 +354,7 @@ from -> to 10 [focal "why"]
 
 Necessary: 1 `unit`; at least 2 `stage`; at least 3 `node`.
 
-A flow can go past a stage: do not invent a node such as "No treatment". Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.
+A flow can go past a stage: do not invent a node such as "No treatment". Each flow needs a quantity, and a middle node sends all that it receives, or it is an end and sends nothing. If you do not know how a quantity divides, ask. Do not invent it.
 
 Limits: stage: 2 to 5; node: 3 to 14 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); focal: up to 2.
 
@@ -368,7 +368,7 @@ Entities and their relations.
 er "Title"
 entity id "text" [focal "why"]
   field "text" [key] [ref]
-from -> to ["text"] from "text" to "text" [focal "why"]
+from -> to ["text"] [from "text"] [to "text"] [focal "why"]
 ```
 
 Necessary: at least 2 `entity`.
@@ -556,7 +556,7 @@ break 2027-01-15 to 2027-01-15
 
 Necessary: at least 2 `event`.
 
-`unit` is necessary only if you use numbers, not dates.
+Write each date as exactly as you know it: a day `2027-01-15`, a month `2027-01` or a year `2027`. Do not invent a day. `unit` is only for numbers that are not years, such as `unit "km"`.
 
 Limits: event: 2 to 14 (more than 9 gives a warning); span: up to 12 (more than 8 gives a warning); break: up to 2; focal: up to 1.
 
@@ -569,9 +569,9 @@ Places along a road, pipe or cable, to scale.
 ```
 route-strip "Title"
 unit "text"
-site "text" at 10 as terminal|station|junction|enclosure|chamber|support basis measured|surveyed|estimated [focal "why"]
-drop "text" at 10 basis measured|surveyed|estimated
-span 10 to 10 as buried|duct|aerial|surface|indoor|subsea basis measured|surveyed|estimated
+site "text" at 10 as terminal|station|junction|enclosure|chamber|support [basis measured|surveyed|estimated] [focal "why"]
+drop "text" at 10 [basis measured|surveyed|estimated]
+span 10 to 10 as buried|duct|aerial|surface|indoor|subsea [basis measured|surveyed|estimated]
 break 10 to 10
 ```
 
@@ -685,14 +685,14 @@ What a person does and feels.
 journey "Title"
 persona "text"
 stage "text" feeling high|good|neutral|poor|low [mood "text"]
-  action|touchpoint|note|pain "text"
+  action|touchpoint|note|pain|need "text"
 ```
 
 Necessary: 1 `persona`; at least 3 `stage`.
 
-`feeling` is the height of the curve: `high` is happy, `good` is satisfied, `poor` is a little annoyed, and `low` is very unhappy. `mood` is the word at that point, such as `feeling poor mood "A little annoyed"`. `pain` names the problem.
+`feeling` is the height of the curve: `high` is happy, `good` is satisfied, `poor` is a little annoyed, and `low` is very unhappy. `mood` is the word at that point, such as `feeling poor mood "A little annoyed"`. `pain` names the problem, and `need` says what must change, such as `need "Show the price first"`.
 
-Limits: stage: 3 to 8 (more than 6 gives a warning); pain: up to 2.
+Limits: stage: 3 to 8 (more than 6 gives a warning); pain: up to 2; need: up to 3.
 
 Examples: [journey.dd](../examples/journey.dd)
 
@@ -793,7 +793,7 @@ The causes of one effect.
 fishbone "Title"
 effect "text"
 category "text" [focal "why"]
-  cause "text"
+  cause "text" [focal "why"]
 ```
 
 Necessary: 1 `effect`; at least 2 `category`.
@@ -813,11 +813,11 @@ source "text"
 field "text" 10 [focal "why"]
 ```
 
-Necessary: 1 `bits`; 1 `source`; at least 1 `field`.
+Necessary: 1 `bits`; at least 1 `field`.
 
-`bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from, or "Illustrative".
+`bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from. Leave it out if you do not know it.
 
-Limits: field: 1 to 20 (more than 9 gives a warning); focal: up to 1.
+Limits: source: up to 1; field: 1 to 20 (more than 9 gives a warning); focal: up to 1.
 
 Examples: [packet-structure.dd](../examples/packet-structure.dd)
 
@@ -1174,11 +1174,11 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal "why"]
 ```
 
-Necessary: 1 `columns`; at least 4 `series`.
+Necessary: 1 `columns`; at least 3 `series`.
 
 The numbers are ranks. 1 is the first place. In each column, use each rank one time.
 
-Limits: series: 4 to 12 (more than 8 gives a warning); focal: up to 1.
+Limits: series: 3 to 12 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [bump.dd](../examples/bump.dd)
 
@@ -1193,11 +1193,11 @@ columns "text" "text" ...
 row "text" 10 20 ... [focal "text" ["why"]]
 ```
 
-Necessary: 1 `unit`; 1 `columns`; at least 3 `row`.
+Necessary: 1 `unit`; 1 `columns`; at least 2 `row`.
 
 `focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue". A reason can follow: `focal "Tue" "The new release"`.
 
-Limits: row: 3 to 14 (more than 7 gives a warning).
+Limits: row: 2 to 14 (more than 7 gives a warning).
 
 Examples: [heatmap.dd](../examples/heatmap.dd)
 
@@ -1212,9 +1212,9 @@ y "text"
 point "text" x 10 y 10 [focal "why"]
 ```
 
-Necessary: 1 `x`; 1 `y`; at least 5 `point`.
+Necessary: 1 `x`; 1 `y`; at least 3 `point`.
 
-Limits: point: 5 to 45 (more than 30 gives a warning); focal: up to 1.
+Limits: point: 3 to 45 (more than 30 gives a warning); focal: up to 1.
 
 Examples: [scatter.dd](../examples/scatter.dd)
 
@@ -1230,9 +1230,9 @@ size "text"
 point "text" x 10 y 10 size 10 [focal "why"]
 ```
 
-Necessary: 1 `x`; 1 `y`; 1 `size`; at least 5 `point`.
+Necessary: 1 `x`; 1 `y`; 1 `size`; at least 3 `point`.
 
-Limits: point: 5 to 20 (more than 15 gives a warning); focal: up to 1.
+Limits: point: 3 to 20 (more than 15 gives a warning); focal: up to 1.
 
 Examples: [bubble.dd](../examples/bubble.dd)
 
@@ -1280,9 +1280,9 @@ unit "text"
 part "text" 10 [focal "why"]
 ```
 
-Necessary: 1 `unit`; at least 4 `part`.
+Necessary: 1 `unit`; at least 3 `part`.
 
-Limits: part: 4 to 10 (more than 8 gives a warning); focal: up to 1.
+Limits: part: 3 to 10 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [treemap.dd](../examples/treemap.dd)
 
@@ -1384,7 +1384,7 @@ Four possible futures on two axes.
 scenarios "Title"
 x "text" "text"
 y "text" "text"
-scenario top-left|top-right|bottom-left|bottom-right "text" "text" [focal "why"]
+scenario top-left|top-right|bottom-left|bottom-right "text" ["text"] [focal "why"]
 ```
 
 Necessary: 1 `x`; 1 `y`; 4 `scenario`.

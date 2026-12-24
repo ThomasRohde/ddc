@@ -208,3 +208,37 @@ test('two branches from one commit go to different sides of the first branch', (
   const { scene } = draw('git-graph "Two"\nabout "Two."\nbranch main "main"\ncommit a "Start" on main\nbranch f "reports" from a\nbranch h "patch" from a\ncommit c "Report" on f\ncommit e "Close hole" on h focal\nmerge g "One" on main from e\nmerge i "Two" on main from c\n');
   const y = (t: string) => scene.marks.flatMap(m => m.t === 'text' && m.text === t ? [m.at.y] : [])[0]; assert.ok(y('patch') < y('main') && y('main') < y('reports'));
 });
+test('a flow of a sankey can end in a middle stage, but a node cannot lose a part without a word', () => {
+  const text = (last: string) => `sankey "Parcels"\nabout "Parcels."\nunit "parcels"\nstage "Arrive"\n  node a "Truck"\nstage "Sort"\n  node s "Machine"\n  node r "Refused"\nstage "Leave"\n  node v "Vans"\na -> s 90\na -> r 10\ns -> v ${last}\n`;
+  assert.match(draw(text('90')).svg, />Refused</); assert.match(check(text('80')).errors[0].msg, /receives 90, but sends 80.*the 10 that stay/);
+});
+test('an arrow and the focus can be on the software of a host', () => {
+  const text = 'deployment "Sensors"\nabout "Sensors."\nzone "House"\n  host g "Gateway"\n    artifact c "Collector" focal "Loses data"\n    artifact b "Buffer" "SQLite"\nzone "Cloud"\n  host d "Database"\nc -> d "writes"\n';
+  const { scene, svg } = draw(text), row = scene.marks.flatMap(m => m.t === 'box' && m.role === 'artifact' && m.focal ? [m.box] : []), line = scene.marks.flatMap(m => m.t === 'line' && m.role === 'flow' ? [m.points] : [])[0];
+  assert.equal(row.length, 1); assert.ok(line[0].y >= row[0].y && line[0].y <= row[0].y + row[0].h); assert.equal(line[0].x, row[0].x + row[0].w); assert.match(svg, />Loses data</);
+  assert.match(check(text + 'c -> b "keeps"\n').errors[0].msg, /same host/); assert.deepEqual(check(text.replace('artifact b ', 'artifact ')).errors, []);
+});
+test('the last state of a loop is below the state before it', () => {
+  const { scene } = draw('state "Lift"\nabout "A lift."\nstate a "Closed" initial\nstate b "Moves"\nstate c "Open"\nstate d "Shuts"\nmain a -> b -> c -> d\na -> b "button"\nb -> c "at the floor"\nc -> d "10 seconds"\nd -> a "shut" return\nd -> c "somebody enters" return\n');
+  const box = (n: string) => scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === n ? [m.box] : [])[0]; assert.ok(box('Shuts').y > box('Open').y); assert.ok(Math.abs(box('Shuts').x + box('Shuts').w / 2 - box('Open').x - box('Open').w / 2) < 2);
+});
+test('two branches with lines that cross go to different sides of the first branch', () => {
+  const { scene } = draw('git-graph "Two"\nabout "Two."\nbranch main "main"\ncommit a "Start" on main\nbranch t "tests" from a\ncommit c "Unit" on t\ncommit d "Search" on main\nbranch k "dark" from d\ncommit e "Colours" on k focal\nmerge g "One" on main from c\nmerge h "Two" on main from e\n');
+  const y = (t: string) => scene.marks.flatMap(m => m.t === 'text' && m.text === t ? [m.at.y] : [])[0]; assert.ok(y('dark') < y('main') && y('main') < y('tests'));
+});
+test('a timeline shows a date as exactly as the text gives it', () => {
+  const years = draw('timeline "Bakery"\nabout "A bakery."\nevent "Opens" 2015\nevent "Fire" 2019 focal\nevent "Award" 2024\n').svg; assert.match(years, />2019</); assert.doesNotMatch(years, /2,019|Jan/);
+  const months = draw('timeline "Move"\nabout "A move."\nevent "Plan" 2026-01\nevent "Permit" 2026-04-17\nspan "Work" 2026-05 to 2026-08\n').svg; assert.match(months, />17 Apr 2026</); assert.match(months, />Jan 2026</); assert.match(months, />May \u2013 Aug 2026</);
+  assert.match(check('timeline "Pipe"\nabout "A pipe."\nevent "A" 1\nevent "B" 5\n').errors[0].msg, /must have a unit/); assert.match(check('gantt "G"\nabout "G."\nphase "P"\n  task "T" 2026-05 to 2026-06-01\n').errors[0].msg, /has no day/); assert.match(check('timeline "T"\nabout "T."\nevent "A" 2026-13\nevent "B" 2027\n').errors[0].msg, /not a real date/);
+});
+test('a text that the author does not know can stay away', () => {
+  assert.doesNotMatch(draw('packet-structure "Message"\nabout "A message."\nbits 16\nfield "Type" 4\nfield "Length" 12\n').svg, /Source/);
+  assert.doesNotMatch(draw('route-strip "Pipe"\nabout "A pipe."\nunit "m"\nsite "Pump" at 0 as terminal\nsite "Farm" at 900 as terminal\nspan 0 to 900 as buried\n').svg, /undefined|null/);
+  assert.doesNotMatch(draw('er "Library"\nabout "A library."\nentity r "Reader"\nentity l "Loan"\nr -> l "makes"\n').svg, /undefined|null/);
+  assert.doesNotMatch(draw('scenarios "Farms"\nabout "Farms."\nx "Dry" "Wet"\ny "Closed" "Open"\nscenario top-left "A"\nscenario top-right "B" focal\nscenario bottom-left "C" "Food is expensive."\nscenario bottom-right "D"\n').svg, /undefined|null/);
+});
+test('a journey with one place of use has no row for it, and shows the need', () => {
+  const { svg } = draw('journey "Bicycle"\nabout "A bicycle."\npersona "Nadia"\nstage "Search" feeling good\n  action "Looks"\n  touchpoint "Phone"\nstage "Pay" feeling low\n  action "Sees the cost"\n  pain "80 euro more"\n  need "Show the full price"\nstage "Receive" feeling high\n  action "Rides"\n');
+  assert.match(svg, />Phone</); assert.doesNotMatch(svg, />Uses</i); assert.match(svg, />Need</i); assert.match(svg, />Show the full price</);
+});
+test('one cause of a fishbone can have the focus', () => { assert.match(draw('fishbone "Bread"\nabout "Bread."\neffect "Flat"\ncategory "Dough"\n  cause "Old yeast" focal "In 6 of 10 cases"\ncategory "Oven"\n  cause "Too cold"\n').svg, />In 6 of 10 cases</); });

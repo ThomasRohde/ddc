@@ -17,6 +17,7 @@ export function packetStructure(m: Model, style: Style): Drawing {
   let end = y(rows - 1) + H + 16; const lh = Math.max(nh, sh) + 4;
   if (notes.length) { const col = snap(Math.max(...notes.map(n => textWidth(style, 'name', n.key) + 12 + textWidth(style, 'body', n.text) + 12 + textWidth(style, 'sub', n.range))) + 32), across = Math.max(1, Math.floor(W / col));
     notes.forEach((n, i) => { const x = i % across * col, yy = end + Math.floor(i / across) * lh, tx = x + textWidth(style, 'name', n.key) + 12, base = Math.round(yy + 0.8 * nh); marks.push(textMark('name', n.key, x, base), textMark('body', n.text, tx, base), textMark('sub', n.range, tx + textWidth(style, 'body', n.text) + 12, base)); }); end += Math.ceil(notes.length / across) * lh + 8; }
-  marks.push(...block(style, 'legend', wrap(style, 'legend', `Source: ${items(m, 'source')[0].args[0]}. ${at} bits in total.`, W), 0, end)); const total = end + wrap(style, 'legend', `Source: ${items(m, 'source')[0].args[0]}. ${at} bits in total.`, W).length * lineHeight(style, 'legend');
+  const source = items(m, 'source')[0]?.args[0] as string | undefined, foot = wrap(style, 'legend', `${source ? `Source: ${source}. ` : ''}${at} bits in total.`, W);
+  marks.push(...block(style, 'legend', foot, 0, end)); const total = end + foot.length * lineHeight(style, 'legend');
   return { marks, area: { x: left, y: 0, w: W - left + 8, h: total }, legend: [] };
 }

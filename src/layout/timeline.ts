@@ -19,9 +19,11 @@ function ticks(lo: number, hi: number, dates: boolean, unit: string, room: (n: n
 
 export function timeline(m: Model, style: Style): Drawing {
   const events = items(m, 'event'), spans = items(m, 'span'), breaks = items(m, 'break').sort((a, b) => a.args[0] < b.args[0] ? -1 : 1), dates = typeof events[0].args[1] === 'string', unit: string = items(m, 'unit')[0]?.args[0] ?? '';
-  const v = (x: string | number) => typeof x === 'string' ? day(x) : x, show = (x: string | number, year = true) => { if (typeof x === 'number') return `${x < 0 ? '\u2212' : ''}${number(x)}${year ? ` ${unit}` : ''}`; const d = of(day(x)); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${year ? ` ${d.getUTCFullYear()}` : ''}`; };
+  // A year is at its first day, and a month too. A period goes to the end of its last month.
+  const v = (x: string | number) => typeof x === 'string' ? day(x + '-01-01'.slice(x.length - 4)) : x, end = (x: string | number) => { if (typeof x === 'number' || x.length !== 7) return v(x); const [y, k] = x.split('-').map(Number); return first(y, k); };
+  const show = (x: string | number, year = true) => { if (typeof x === 'number') return `${x < 0 ? '\u2212' : ''}${number(x)}${year ? ` ${unit}` : ''}`; const d = of(v(x)); if (x.length === 4) return x; return `${x.length === 7 ? '' : `${d.getUTCDate()} `}${MONTHS[d.getUTCMonth()]}${year ? ` ${d.getUTCFullYear()}` : ''}`; };
   const period = (a: string | number, b: string | number) => `${show(a, typeof a === 'string' && a.slice(0, 4) !== String(b).slice(0, 4))} \u2013 ${show(b)}`;
-  const all = [...events.map(e => v(e.args[1])), ...spans.flatMap(s => [v(s.args[1]), v(s.props.to)])], lo = Math.min(...all), hi = Math.max(...all), s = scale(lo, hi, breaks.map(b => [v(b.args[0]), v(b.props.to)]), W), marks: Mark[] = [];
+  const all = [...events.map(e => v(e.args[1])), ...spans.flatMap(s => [v(s.args[1]), end(s.props.to)])], lo = Math.min(...all), hi = Math.max(...all), s = scale(lo, hi, breaks.map(b => [v(b.args[0]), v(b.props.to)]), W), marks: Mark[] = [];
 
   const list: Flag[] = [...events.map(e => ({ x: s.X(v(e.args[1])), focal: isFocal(e), lines: [{ role: 'tick' as const, text: show(e.args[1]), focal: isFocal(e) }, { role: 'name' as const, text: e.args[0], focal: isFocal(e) }, ...(e.props.note ? [{ role: 'sub' as const, text: e.props.note }] : []), ...why(e)] })),
     ...breaks.map((b, i) => ({ x: (s.gaps[i].from + s.gaps[i].to) / 2, foot: -12, lines: [{ role: 'tick' as const, text: period(b.args[0], b.props.to) }, { role: 'sub' as const, text: 'Not shown' }] }))];
@@ -36,7 +38,7 @@ export function timeline(m: Model, style: Style): Drawing {
   // Periods are bars below the axis, in as few rows as possible.
   const rows: { bar: number; text: number }[] = [], BAR = 10, nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), top = snap(ty + 16); let bottom = snap(ty + 4);
   const texts = spans.map(x => wrap(style, 'name', x.args[0], 200)), ROW = snap(BAR + 8 + Math.max(1, ...texts.map(t => t.length)) * nh + 2 + sh + 14);
-  spans.map((x, i) => ({ x, i, a: s.X(v(x.args[1])), b: Math.max(s.X(v(x.props.to)), s.X(v(x.args[1])) + 4) })).sort((p, q) => p.a - q.a).forEach(({ x, i, a, b }) => {
+  spans.map((x, i) => ({ x, i, a: s.X(v(x.args[1])), b: Math.max(s.X(end(x.props.to)), s.X(v(x.args[1])) + 4) })).sort((p, q) => p.a - q.a).forEach(({ x, i, a, b }) => {
     const sub = period(x.args[1], x.props.to), end = a + Math.max(...texts[i].map(t => textWidth(style, 'name', t)), textWidth(style, 'sub', sub)); let r = rows.findIndex(e => e.bar <= a && e.text + 16 <= a); if (r < 0) r = rows.length; rows[r] = { bar: b, text: end }; right = Math.max(right, b, end); const y = top + r * ROW;
     for (const [p, q] of pieces(a, b, s.gaps)) marks.push({ t: 'box', role: 'task', box: { x: p, y, w: Math.max(4, q - p - 2), h: BAR } });
     marks.push(...slashes(s.gaps.filter(g => a < g.from && b > g.to), y + BAR / 2, 8), ...block(style, 'name', texts[i], a, y + BAR + 6), ...block(style, 'sub', [sub], a, y + BAR + 8 + texts[i].length * nh)); bottom = Math.max(bottom, y + ROW - 14); });
