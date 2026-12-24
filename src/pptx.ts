@@ -4,7 +4,7 @@
 import { chevron, corners, hides, lead, tagLook, type Meta } from './paint.ts';
 import { arcPath, unshift } from './scene.ts';
 import type { Box, BoxMark, CircleMark, LineMark, Mark, Path, Pt, Scene, TextMark, TextRole } from './scene.ts';
-import { areaLook, boxLook, color, lineLook, solid, textMiddle, textWidth, type BoxLook, type Palette, type Style } from './style.ts';
+import { areaLook, boxLook, color, lineLook, solid, textInk, textMiddle, textWidth, type BoxLook, type Palette, type Style } from './style.ts';
 import { zip } from './zip.ts';
 
 const EMU = 9525, PT = 0.75;                                                      // one px in EMU, and in points
@@ -146,7 +146,7 @@ function shapes(scene: Scene, style: Style): string {
   const shape = (u: Unit, look: string, body = '', isText = false) => `<p:sp><p:nvSpPr><p:cNvPr id="${u.id}" name="${esc(u.name)}"/><p:cNvSpPr${isText ? ' txBox="1"' : ''}/><p:nvPr/></p:nvSpPr><p:spPr>${look}</p:spPr>${body}</p:sp>`;
   const paragraph = (role: TextRole, text: string, align: string, paint: string, before = 0) => `<a:p><a:pPr algn="${align}">${before ? `<a:spcBef><a:spcPts val="${Math.round(before * s * PT * 100)}"/></a:spcBef>` : ''}</a:pPr><a:r>${font(style, role, s, paint, 'rPr')}<a:t>${esc(text)}</a:t></a:r></a:p>`;
   const body = (wrap: string, left: number, right: number, text: string, top = 0) => `<p:txBody><a:bodyPr wrap="${wrap}" lIns="${emu(left * s)}" tIns="${emu(Math.max(0, top) * s)}" rIns="${emu(right * s)}" bIns="${emu(Math.max(0, -top) * s)}" anchor="ctr"/><a:lstStyle/>${text}</p:txBody>`;
-  const textColor = (m: TextMark) => (m.in && boxLook(style, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name']) ?? (m.focal ? style.focal.text : style.text[m.role].color);
+  const textColor = (m: TextMark) => textInk(style, m) ?? style.text[m.role].color;
 
   const box = (u: Unit, m: BoxMark, texts: TextMark[], special?: BoxLook) => {
     const look = special ?? (m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional, m.level)), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));

@@ -6,24 +6,26 @@
 <path d="M 340,56 L 100,56 Q 92,56 92,64 L 92,136" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
 <path d="M 372,88 L 372,104 Q 372,112 364,112 L 176,112 Q 168,112 168,120 L 168,216 Q 168,224 160,224 L 124,224 Q 116,224 116,232 L 116,248" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
 <path d="M 244,200 L 244,272 Q 244,280 236,280 L 148,280" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
-<line x1="80" y1="200" x2="80" y2="248" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
+<line x1="68" y1="200" x2="68" y2="248" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
 <line x1="396" y1="88" x2="396" y2="248" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
 <path d="M 268,200 L 268,272 Q 268,280 276,280 L 340,280" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
-<line x1="104" y1="248" x2="104" y2="200" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#dependency-arrow1)"/>
-<rect x="111" y="208" width="40" height="12" rx="2" fill="#2d3142"/>
-<text x="131" y="217" fill="#f08a59" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CYCLE</text>
+<line x1="92" y1="248" x2="92" y2="200" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#dependency-arrow1)"/>
+<rect x="99" y="208" width="40" height="12" rx="2" fill="#2d3142"/>
+<text x="119" y="217" fill="#f08a59" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CYCLE</text>
 <rect x="340" y="24" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="396" y="61" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">web</text>
 <rect x="188" y="136" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="244" y="173" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">admin</text>
 <rect x="36" y="136" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="92" y="181" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">billing</text><rect x="108" y="144" width="32" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="124" y="152.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 IN</text>
 <rect x="36" y="248" width="112" height="64" rx="6" fill="#2d3142"/><rect x="36" y="248" width="112" height="64" rx="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8"/><text x="92" y="293" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">core</text><rect x="108" y="256" width="32" height="12" rx="2" fill="none" stroke="#f08a59" stroke-width="0.8"/><text x="124" y="264.5" fill="#f08a59" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">3 IN</text>
-<rect x="340" y="248" width="112" height="64" rx="6" fill="#2d3142"/><rect x="340" y="248" width="112" height="64" rx="6" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.30)" stroke-width="1"/><text x="396" y="293" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">react</text><rect x="348" y="256" width="52" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="374" y="264.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EXTERNAL</text><rect x="412" y="256" width="32" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="428" y="264.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 IN</text>
+<rect x="340" y="248" width="112" height="64" rx="6" fill="#2d3142"/><rect x="340" y="248" width="112" height="64" rx="6" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="6,4"/><text x="396" y="293" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">react</text><rect x="412" y="256" width="32" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="428" y="264.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 IN</text>
 <text x="36" y="331" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">Three packages need it</text>
 <line x1="24" y1="360" x2="464" y2="360" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="24" y="385" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<line x1="96" y1="382" x2="124" y2="382" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
-<text x="132" y="386" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Uses</text>
-<line x1="184" y1="382" x2="212" y2="382" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#dependency-arrow1)"/>
-<text x="220" y="386" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Closes a loop</text>
+<rect x="100" y="376" width="20" height="12" rx="3" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="132" y="386" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">External</text>
+<line x1="204" y1="382" x2="232" y2="382" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#dependency-arrow)"/>
+<text x="240" y="386" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Uses</text>
+<line x1="292" y1="382" x2="320" y2="382" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#dependency-arrow1)"/>
+<text x="328" y="386" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Closes a loop</text>
 <rect x="104" y="398" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
 <text x="114" y="409" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IN</text>
 <text x="132" y="410" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Number of items that use it</text>

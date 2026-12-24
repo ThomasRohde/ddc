@@ -24,6 +24,7 @@ function used(marks: Mark[], s: Style): Box[] {
     if (m.t !== 'text' && BEHIND.includes(m.role)) return [];
     if (m.t === 'circle') return [{ x: m.at.x - m.r, y: m.at.y - m.r, w: 2 * m.r, h: 2 * m.r }];
     if (m.t === 'text') { const w = textLength(s, m.role, m.text), h = lineHeight(s, m.role); return [m.mask ?? { x: m.at.x - (m.anchor === 'middle' ? w / 2 : m.anchor === 'end' ? w : 0), y: m.at.y - h * 0.8, w, h }]; }
+    if (m.role === 'ribbon') { const [, [, x1, a], [, , , , , x2, b], [, , c]] = [null, ...m.path] as [null, ...number[][]], h = c - b; return Array.from({ length: 24 }, (_, i) => { const at = (t: number) => a + (b - a) * (3 * t * t - 2 * t ** 3), y1 = at(i / 24), y2 = at((i + 1) / 24); return { x: x1 + (x2 - x1) * i / 24, y: Math.min(y1, y2), w: (x2 - x1) / 24, h: h + Math.abs(y2 - y1) }; }); }
     if (CURVES.includes(m.role) && m.path.every(([c]) => c !== 'A')) return along(m.path.flatMap(([c, ...v]) => c === 'Z' ? [] : [{ x: v.at(-2)!, y: v.at(-1)! }]));
     const xs: number[] = [], ys: number[] = []; for (const [c, ...v] of m.path) (c === 'A' ? v.slice(5) : v).forEach((n, i) => (i % 2 ? ys : xs).push(n));
     const x = Math.min(...xs), y = Math.min(...ys); return [{ x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }];
@@ -32,11 +33,12 @@ function used(marks: Mark[], s: Style): Box[] {
 
 type Place = { lines: string[]; box: Box; anchor: 'start' | 'middle' | 'end'; cost: number };
 /** The best clear place beside, below or above `at`. */
-export function clear(text: string, at: Box, d: Drawing, s: Style, role: TextRole = 'note', side?: 'right'): Place | null {
+export function clear(text: string, at: Box, d: Drawing, s: Style, role: TextRole = 'note', side?: 'right' | 'start'): Place | null {
   const full = used(d.marks, s), lh = lineHeight(s, role), wide = at.w > 2.5 * at.h, one = [text], two = wrap(s, role, text, Math.max(at.w, textWidth(s, role, text) * 0.62)), out: Place[] = [], right = d.area.x + d.area.w, bottom = d.area.y + d.area.h;
   for (const lines of two.length === 2 ? [one, two] : [one]) { const w = Math.ceil(Math.max(...lines.map(l => textWidth(s, role, l)))), h = Math.ceil(lines.length * lh), k = lines.length - 1, y = at.y + (at.h - h) / 2;
     const add = (x: number, y: number, anchor: Place['anchor'], cost: number) => { const box = { x, y, w, h }; if (full.some(o => overlaps(box, o, 4))) return;
       const over = Math.max(0, d.area.x - x) + Math.max(0, x + w - right) + 1.5 * (Math.max(0, d.area.y - y) + Math.max(0, y + h - bottom)); if (!(over && d.framed)) out.push({ lines, box, anchor, cost: cost + k * 6 + over * 0.6 }); };
+    if (side === 'start') { add(at.x, at.y + at.h + 6, 'start', 0); add(at.x, at.y - 6 - h, 'start', 4); continue; }
     add(at.x + at.w + 12, y, 'start', wide ? 0 : 14); if (side) continue; add(at.x - 12 - w, y, 'end', wide ? 20 : 24);
     for (const [y, c] of [[at.y + at.h + 8, 0], [at.y - 8 - h, 4]]) { add(at.x + (at.w - w) / 2, y, 'middle', c + 6); add(at.x, y, 'start', c + 8); add(at.x + at.w - w, y, 'end', c + 10); for (const far of [0, 14]) { add(at.x + at.w / 2 + 10, y + (c ? -far : far), 'start', c + far + 12); add(at.x + at.w / 2 - 10 - w, y + (c ? -far : far), 'end', c + far + 14); } } }
   return out.sort((a, b) => a.cost - b.cost)[0] ?? null;
@@ -57,7 +59,7 @@ export function explain(d: Drawing, m: Model, s: Style): Drawing {
       const x2 = Math.max(area.x + area.w, b.x + b.w), y2 = Math.max(area.y + area.h, b.y + b.h); area.x = Math.min(area.x, b.x); area.y = Math.min(area.y, b.y); area.w = x2 - area.x; area.h = snap(y2 - area.y); }
     if (!list.some(x => x.props.why)) continue;
     // A reason in the drawing also explains the colour, so the legend does not.
-    const mine = (e: LegendEntry) => 'focal' in e && !!e.focal && (link === 'line' in e || link && 'area' in e && !m.items.some(isFocal)), first = legend.find(mine);
+    const mine = (e: LegendEntry) => !e.keep && 'focal' in e && !!e.focal && (link === 'line' in e || link && 'area' in e && !m.items.some(isFocal)), first = legend.find(mine);
     if (left.length) { const text = left.join('. '); if (first) legend = legend.map(e => e === first ? { ...e, text: 'area' in e && e.area === 'layer' ? `${e.text}. ${text}` : text } : e); else legend.push(link ? { line: 'flow', focal: true, text } : { box: 'service', focal: true, text }); }
     else if (list.every(x => x.props.why)) legend = legend.filter(e => !mine(e) || 'area' in e && e.area === 'layer'); }
   return { ...d, marks, area, legend };

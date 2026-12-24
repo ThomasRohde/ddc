@@ -32,10 +32,11 @@
 <rect x="864" y="373.67" width="12" height="23.33" fill="#f2f7fd"/>
 <text x="888" y="382" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">FLAKY</text>
 <text x="888" y="397" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">1,000 minutes</text>
+<text x="636" y="442" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">1 minute in 12 is lost</text>
 <line x1="24" y1="508" x2="980" y2="508" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="533" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="104" y="526" width="16" height="8" fill="rgba(242,247,253,0.16)"/>
-<text x="132" y="533" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Flow, in minutes</text>
-<rect x="260" y="526" width="16" height="8" fill="rgba(255,209,102,0.45)"/>
-<text x="288" y="533" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">1 minute in 12 is lost</text>
+<rect x="104" y="526" width="16" height="8" fill="rgba(255,209,102,0.45)"/>
+<text x="132" y="533" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">From End-to-end tests to Flaky</text>
+<rect x="344" y="526" width="16" height="8" fill="rgba(242,247,253,0.16)"/>
+<text x="372" y="533" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Other flows, in minutes</text>
 </svg>

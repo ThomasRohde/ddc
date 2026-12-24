@@ -14,11 +14,14 @@ export function architecture(m: Model, style: Style): Drawing {
   const label = (t: unknown) => typeof t === 'string' ? t : null;
   const arrows = m.links.filter(l => !l.flags.has('peering')), endpoints = nodes.filter(x => x.kind === 'endpoint');
   const weight = (l: { from: string; to: string; flags: Set<string> }) => { const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], i = main.indexOf(l.from); return i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1; };
+  // A node with only one neighbour can be directly above or below it. A client stays on the left.
+  const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], alone = (x: string) => arrows.filter(q => q.from === x || q.to === x).length === 1 && !main.includes(x) && nodes[index.get(x)!].kind !== 'input';
+  const side = (l: { from: string; to: string }) => ![l.from, l.to].some(x => isFocal(nodes[index.get(x)!])) && (alone(l.to) || alone(l.from));
   const id = (list: string[]) => list.map(x => index.get(x)!);
   const g: Graph = {
-    nodes: [...nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: groupOf(x) })), ...empty.map(a => ({ id: '', w: 96, h: 40, group: areas.indexOf(a) }))],
+    nodes: [...nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: groupOf(x), tall: isFocal(x) })), ...empty.map(a => ({ id: '', w: 96, h: 40, group: areas.indexOf(a) }))],
     groups: areas.map(a => ({ parent: groupOf(a), kind: a.kind, title: a.args[0] })),
-    edges: [...arrows.map(l => ({ from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: label(l.args[0]), weight: weight(l), dashed: l.flags.has('return') || l.flags.has('async') })),
+    edges: [...arrows.map(l => ({ from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: label(l.args[0]), weight: weight(l), side: side(l), dashed: l.flags.has('return') || l.flags.has('async') })),
       ...endpoints.map(x => ({ from: index.get(x.id!)!, to: index.get(x.props.for)!, kind: 'free' as const, label: null, weight: 0, dashed: true }))],
     main: id(m.hints.find(h => h.kind === 'main')?.ids ?? []), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
     peerings: m.links.filter(l => l.flags.has('peering')).map(l => ({ a: areas.findIndex(a => a.id === l.from), b: areas.findIndex(a => a.id === l.to), label: label(l.args[0]) })).filter(p => p.a >= 0 && p.b >= 0),
@@ -44,7 +47,6 @@ export function architecture(m: Model, style: Style): Drawing {
   if (areas.some(a => a.kind === 'admin')) legend.push({ box: 'admin', text: 'Administrative area' });
   if (areas.some(a => a.kind === 'network')) legend.push({ box: 'network', text: 'Network' });
   if (arrows.some(isFocal) && !nodes.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important' });
-  if (used('flow') && (used('async') || endpoints.length)) legend.push({ line: 'flow', text: 'Call' });
   if (used('return')) legend.push({ line: 'return', text: 'Return' });
   if (used('async')) legend.push({ line: 'async', text: 'Event' });
   if (endpoints.length) legend.push({ line: 'private', text: 'Private link' });

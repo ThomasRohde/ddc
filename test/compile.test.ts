@@ -73,10 +73,13 @@ test('a long chain is not wider than a page', () => {
 test('a plan turns if a high building hides a room', () => {
   const r = compile(cases.find(c => c.name === 'axonometric-turn')!.text); assert.ok(r.ok); assert.match(r.warnings[0].msg, /turned by 180 degrees/);
 });
-test('the kind of a node is in the node or in the legend, but not in both', () => {
+test('the legend explains the kinds of the nodes', () => {
   const { text } = examples.find(d => d.name === 'architecture')!;
-  const original = draw(text).svg, signal = draw(text, { style: 'signal' }).svg;
-  assert.match(original, />EXTERNAL</); assert.doesNotMatch(original, />External</); assert.match(signal, />External</); assert.doesNotMatch(signal, />EXTERNAL</);
+  for (const style of Object.keys(STYLES)) { const { svg } = draw(text, { style }); assert.match(svg, />External system</); assert.doesNotMatch(svg, />EXTERNAL</); }
+});
+test('the most important node is as high as its neighbours, so the arrows are straight', () => {
+  const { scene } = draw('architecture "A"\nabout "B."\ninput a "One"\ninput b "Two"\nservice g "Gate" focal\nservice c "Three"\nservice d "Four"\na -> g "HTTPS"\nb -> g "HTTPS"\ng -> c\ng -> d\n');
+  assert.ok(scene.marks.every(m => m.t !== 'line' || m.points.length === 2));
 });
 test('no grid line goes through a value of a waterfall', () => {
   const { scene } = draw('waterfall "W"\nabout "A."\nunit "EUR"\ntotal "A" 120\nchange "B" +14\ntotal "C" 134\n'), values = scene.marks.filter(m => m.t === 'text' && m.role === 'value');

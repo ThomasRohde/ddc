@@ -35,7 +35,7 @@ const table = (row: string, extra: Partial<Type>): Partial<Type> => ({ stmts: [s
 
 export const TYPES: Record<string, Type> = {
   // ---------------------------------------------------------------- Boxes and arrows
-  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`.',
+  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`. An arrow starts at the item that acts: `worker -> queue "READ"`.',
     stmts: [s('zone text'), s('admin text', '', 'admin'), s('network id text', '', 'admin', 'network'), ...nodes('{focal optional}', '', 'zone', 'network'),
       s('managed id text text? [icon:word] {focal}', 'admin'), s('endpoint id text text? for:ref@managed {focal}', 'network')],
     link: '[text] {async focal return peering}', loop: true, hints: true, full: ['zone', 'admin'], links: [12, 24], label: [14, 22],
@@ -181,7 +181,7 @@ export const TYPES: Record<string, Type> = {
   scenarios: { family: P, from: 'quadrant', use: 'Four possible futures on two axes.', note: 'The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top.', stmts: [s('x text text'), s('y text text'), s('scenario top-left|top-right|bottom-left|bottom-right text text {focal}')], focal: 1, limits: [lim('x', 1, 1), lim('y', 1, 1), lim('scenario', 4, 4)] },
   exploded: { family: P, from: 'exploded', use: 'The parts of one object, from bottom to top. Sizes are width, depth and height.',
     stmts: [s('part text text? size:num,num,num [level:num] [corner:num] {round focal}'), s('detail text size:num,num,num at:num,num {round}', 'part')], focal: 1, limits: [lim('part', 2, 5)] },
-  'axonometric-plan': { family: P, from: 'axonometric-plan', use: 'A floor or a site. The positions are real positions, not layout.', note: '`at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know.',
+  'axonometric-plan': { family: P, from: 'axonometric-plan', use: 'A floor or a site. The positions are real positions, not layout.', note: '`at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know. A `rack` is a shelf or a cabinet with boards, and a `box` is any other furniture.',
     stmts: [s('unit text'), s('plate num num'), s('room text text? at:num,num size:num,num {focal}'), s('building text text? at:num,num size:num,num [height:num] {focal}'), s('box text? at:num,num size:num,num [height:num]', '', 'room'), s('rack text? at:num,num size:num,num [height:num]', '', 'room'), s('wall at:num,num to:num,num'), s('road at:num,num to:num,num'), s('tree at:num,num')],
     focal: 1, limits: [lim('plate', 1, 1), lim('room building', 1, 8, 'rooms or buildings'), lim('box rack building', 0, 40, 'boxes')] },
 };

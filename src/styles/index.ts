@@ -23,8 +23,8 @@ export const editorial: Style = {
     heading: { font: 'sans', size: 16, weight: 600, color: 'ink' }, pointName: { font: 'sans', size: 11, weight: 500, color: 'ink' }, figure: { font: 'sans', size: 56, weight: 600, tracking: -0.03, color: 'ink' },
   },
   boxes: {
-    input: { fill: 'muted@0.10', stroke: 'soft' }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'ink@0.05', stroke: 'muted' },
-    external: { fill: 'ink@0.03', stroke: 'ink@0.30' }, security: { fill: 'accent@0.05', stroke: 'accent@0.50', dash: '4,4' },
+    input: { fill: 'muted@0.10', stroke: 'soft', radius: 20 }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'ink@0.14', stroke: 'ink' },
+    external: { fill: 'none', stroke: 'muted', width: 1.2, dash: '6,4' }, security: { fill: 'link@0.06', stroke: 'link' },
     managed: { fill: 'ink@0.05', stroke: 'muted' }, endpoint: { fill: 'surface', stroke: 'ink' }, step: { fill: 'surface', stroke: 'ink' },
     zone: { fill: 'ink@0.02', stroke: 'ink@0.10', width: 0.8, radius: 8 }, admin: { fill: 'ink@0.02', stroke: 'ink@0.28', width: 0.8, dash: '4,4', radius: 4 },
     network: { fill: 'ink@0.02', stroke: 'ink@0.22', width: 0.8, radius: 8 }, phase: { fill: 'ink@0.02', stroke: 'ink@0.10', width: 0.8 },
@@ -55,7 +55,7 @@ export const editorial: Style = {
     set: { fill: 'ink@0.05', stroke: 'ink', width: 1.2 }, overlap: { fill: 'ink@0.08', focal: 'accent@0.20', stroke: 'none', focalStroke: 'accent', width: 1.6 },
     slab: { fill: 'ink@0.07', stroke: 'ink@0.45', focal: 'accent@0.16', focalStroke: 'accent' }, bridge: { fill: 'ink@0.05', focal: 'accent@0.08' }, stem: { fill: 'ink@0.36', focal: 'accent' }, symbol: { fill: 'surface', stroke: 'ink', width: 1.2, focal: 'accent@0.12', focalStroke: 'accent' },
   },
-  tones: ['ink@0.78', 'ink@0.62', 'ink@0.48', 'ink@0.36', 'ink@0.26', 'ink@0.17'],
+  tones: ['ink@0.80', 'ink@0.50', 'ink@0.30', 'ink@0.65', 'ink@0.40', 'ink@0.18'],
   series: ['#5e7a9b', '#7c8f6f', '#6e6479', '#b8915a', '#9c6b50'],
   lines: {
     flow: { stroke: 'muted', width: 1.2 }, return: { stroke: 'muted', width: 1.2, dash: '5,4' }, async: { stroke: 'muted', width: 1.2, dash: '2,3', arrow: 'open' },
@@ -65,9 +65,9 @@ export const editorial: Style = {
     trend: { stroke: 'ink@0.68', width: 1.2, focalWidth: 2.4 }, whisker: { stroke: 'ink@0.60', width: 1.2 }, median: { stroke: 'ink', width: 2 }, spoke: { stroke: 'ink@0.16', width: 0.8 }, ray: { stroke: 'muted', width: 2, focalWidth: 2.4 }, trace: { stroke: 'ink@0.30', width: 0.8, dash: '4,3' },
   },
   focal: { box: { fill: 'accent@0.18', stroke: 'accent', width: 1.8, dash: '' }, line: { stroke: 'accent', width: 1.6 }, text: 'accent' },
-  optional: { fill: 'ink@0.02', stroke: 'ink@0.20', dash: '4,3' },
+  optional: { fill: 'ink@0.02', stroke: 'ink@0.30', dash: '2,3' },
   shape: { radius: 6, bend: 8, head: 8 },
-  node: { width: 112, height: 64, pad: 14, maxText: 176, icon: 20, align: 'middle', tags: true },
+  node: { width: 112, height: 64, pad: 14, maxText: 176, icon: 20, align: 'middle', tags: false },
 };
 
 export const editorialDark = extend(editorial, {
@@ -85,7 +85,7 @@ export const blueprint = extend(editorial, {
   text: { title: { size: 24, weight: 500, tracking: 0.02 }, name: { size: 12, weight: 500, upper: true, tracking: 0.04 }, category: { size: 11, weight: 500 }, row: { size: 11, weight: 500 }, month: { size: 10 }, legend: { size: 9.5 }, body: { size: 11 } },
   boxes: {
     input: { fill: 'none', stroke: 'ink', shape: 'cut' }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, external: { fill: 'none', stroke: 'soft', dash: '6,3' },
-    security: { fill: 'none', stroke: 'accent', dash: '2,2' }, managed: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, endpoint: { fill: 'none', stroke: 'ink' }, step: { fill: 'surface', stroke: 'ink' },
+    security: { fill: 'none', stroke: 'ink', width: 2 }, managed: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, endpoint: { fill: 'none', stroke: 'ink' }, step: { fill: 'surface', stroke: 'ink' },
     zone: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, admin: { fill: 'none', stroke: 'soft', dash: '4,4', radius: 0 }, network: { fill: 'none', stroke: 'soft', radius: 0 }, phase: { fill: 'none', stroke: 'soft', radius: 0 },
     fragment: { fill: 'none', stroke: 'soft', radius: 0 }, tab: { stroke: 'soft', radius: 0 }, activation: { fill: 'surface', stroke: 'ink' }, total: { fill: 'ink@0.30', stroke: 'ink' }, increase: { fill: 'surface', stroke: 'ink' }, decrease: { fill: 'paper', stroke: 'ink', dash: '3,2' }, task: { fill: 'surface', stroke: 'ink', radius: 0 },
     chip: { stroke: 'soft', radius: 0 }, protein: { fill: 'ink@0.16', radius: 6 }, process: { radius: 0 }, compartment: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, tag: { fill: 'paper', stroke: 'ink', radius: 0 },
@@ -111,7 +111,7 @@ export const signal = extend(editorial, {
   },
   boxes: {
     input: { fill: 'surface', stroke: 'surface', shape: 'pill' }, service: { fill: 'ink', stroke: 'ink', name: '#ffffff', sub: '#d5dbe8' }, store: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' },
-    external: { fill: 'paper', stroke: 'soft', width: 2 }, security: { fill: 'paper', stroke: 'accent', width: 2, dash: '6,4' }, managed: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' }, endpoint: { fill: 'paper', stroke: 'link', width: 2 }, step: { fill: 'surface', stroke: 'surface' },
+    external: { fill: 'paper', stroke: 'soft', width: 2 }, security: { fill: 'paper', stroke: 'link', width: 2 }, managed: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' }, endpoint: { fill: 'paper', stroke: 'link', width: 2 }, step: { fill: 'surface', stroke: 'surface' },
     zone: { fill: 'surface@0.50', stroke: 'none', radius: 16 }, admin: { fill: 'none', stroke: 'soft', width: 1.5, dash: '6,5', radius: 16 }, network: { fill: 'surface@0.55', stroke: 'soft@0.40', width: 1.5, radius: 16 }, phase: { fill: 'surface@0.50', stroke: 'none', radius: 12 },
     fragment: { fill: 'surface@0.45', stroke: 'soft@0.50', width: 1.5, radius: 12 }, tab: { fill: 'surface', stroke: 'none', radius: 8 }, activation: { fill: 'ink', stroke: 'ink', radius: 4 },
     total: { fill: 'ink', stroke: 'ink', radius: 4 }, increase: { fill: 'link', stroke: 'link', radius: 4 }, decrease: { fill: 'paper', stroke: 'link', width: 2, radius: 4 }, task: { fill: 'link', stroke: 'link', radius: 12 },

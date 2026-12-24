@@ -5,11 +5,11 @@ import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, labelMark, labelSize, type LegendEntry } from './common.ts';
 import { placeLabels } from './labels.ts';
 import { place, type Cells, type Problem } from './place.ts';
-import { crossings, route, type Port } from './route.ts';
+import { crossings, ports, route, type Port } from './route.ts';
 
-export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
+export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The node becomes as high as the rows of its neighbours, so that the arrows are straight. */ tall?: boolean; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
 export type GraphGroup = { parent: number; kind: string; title: string; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
-export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** The end is in the next column, in the same row, if there is space. */ after?: boolean; /** Two nodes that send each other an arrow can be above each other. */ detour?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number] };
+export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** The end is in the next column, in the same row, if there is space. */ after?: boolean; /** Two nodes that send each other an arrow can be above each other. */ detour?: boolean; /** One node has no other neighbour, so it can be above or below the other node. */ side?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number] };
 export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; /** The arrows go down, not to the right. */ down?: boolean; /** The column of each node, if the type gives it, and the smallest width of each column. */ cols?: number[]; widths?: number[]; /** All groups are as high as the drawing. */ even?: boolean; peerings: { a: number; b: number; label: string | null }[] };
 export type Placed = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; paths: Pt[][]; hops: Pt[][]; labels: (Box | null)[]; ends: [Box | null, Box | null][]; peerings: { line: [Pt, Pt]; label: Box | null }[]; area: Box; /** Labels that touch a different thing. */ crowded: number; /** The number of places where two arrows cross. */ crossed: number };
 
@@ -53,14 +53,22 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   const x0: number[] = []; let x = need('c0', 0); for (let c = 0; c < C; c++) { x0.push(x); x += colW[c] + (c < C - 1 ? need('c1', c) + gapX[c] + need('c0', c + 1) : 0); }
   const right = x0[C - 1] + colW[C - 1] + need('c1', C - 1);
 
+  // Two nodes above each other need space for the label of their arrow.
+  const pairs = rows.map((_, r) => g.edges.some(e => e.label && col[e.from] === col[e.to] && Math.min(ri[e.from], ri[e.to]) === r && Math.max(ri[e.from], ri[e.to]) === r + 1));
   const y0: number[] = [], lanes: Box[] = []; let y = 0;
   const laneTitle = !g.lanes ? 0 : g.down ? snap(Math.max(...g.lanes.map(t => wrap(style, 'lane', t, h + 32).length)) * lineHeight(style, 'lane') * 1.2 + 20) : snap(Math.max(...g.lanes.map(t => Math.min(160, textWidth(style, 'lane', t)))) + 32), left = g.lanes ? -28 - extra - laneTitle : 0;
   if (g.lanes) { const pad = 28 + near(extra / 2); let r = 0;
     g.lanes.forEach((_, l) => { const top = y; y += pad; while (r < R && laneOf(rows[r]) === l) { y0.push(y); y += h; r++; if (r < R && laneOf(rows[r]) === l) y += 32; } y += pad; lanes.push({ x: left, y: top, w: right + 28 + extra - left, h: y - top }); }); }
-  else { y = need('r0', 0); for (let r = 0; r < R; r++) { y0.push(y); y += rowH[r] + (r < R - 1 ? need('r1', r) + (loops ? 64 : 40) + near(extra / 2) + need('r0', r + 1) : 0); } }
+  else { y = need('r0', 0); for (let r = 0; r < R; r++) { y0.push(y); y += rowH[r] + (r < R - 1 ? need('r1', r) + (loops ? 64 : pairs[r] ? 56 : 40) + near(extra / 2) + need('r0', r + 1) : 0); } }
   const bottom = g.lanes ? y : y0[R - 1] + rowH[R - 1] + need('r1', R - 1);
 
   const nodes = g.nodes.map((q, i): Box => { const x = x0[col[i]], y = y0[ri[i]], w = colW[col[i]]; return q.to !== undefined ? { x, y: y + (h - q.h) / 2, w: x0[last[i]] + colW[last[i]] - x, h: q.h } : q.fit === 'middle' ? { x: x + (w - q.w) / 2, y: y + (h - q.h) / 2, w: q.w, h: q.h } : { x, y: y + down[i], w, h: q.fit ? q.h : h }; });
+  g.nodes.forEach((q, i) => { if (!q.tall || g.lanes) return; const c = col[i];
+    const empty = (x: number, r: number) => !g.nodes.some((_, j) => j !== i && col[j] <= x && last[j] >= x && ri[j] === r), mine = (k: number) => { for (let j = q.group; j >= 0; j = g.groups[j].parent) if (j === k) return true; return false; };
+    const open = (r: number) => r >= 0 && r < R && empty(c, r) && box.every((b, k) => mine(k) ? r >= b.r0 && r <= b.r1 : c < b.c0 || c > b.c1 || r < b.r0 || r > b.r1);
+    const wanted = (r: number) => g.edges.some(e => { const o = e.from === i ? e.to : e.to === i ? e.from : -1; if (o < 0 || o === i || ri[o] !== r || col[o] === c) return false; for (let x = Math.min(c, col[o]) + 1; x < Math.max(c, col[o]); x++) if (!empty(x, r)) return false; return true; });
+    let a = ri[i], b = ri[i]; for (let r = a - 1; open(r); r--) if (wanted(r)) a = r; for (let r = b + 1; open(r); r++) if (wanted(r)) b = r;
+    nodes[i] = { ...nodes[i], y: y0[a], h: y0[b] + rowH[b] - y0[a] }; });
   const groups = box.map((b, k): Box => { const x = x0[b.c0] - inset(k, 'c0'), y = y0[b.r0] - inset(k, 'r0'); return { x, y, w: x0[b.c1] + colW[b.c1] + inset(k, 'c1') - x, h: y0[b.r1] + rowH[b.r1] + inset(k, 'r1') - y }; });
   // Groups that start or end in the same row get the same top or bottom.
   for (let a = 0; a < G; a++) for (let b = 0; b < G; b++) if (a !== b && g.groups[a].parent === g.groups[b].parent) { const A = groups[a], B = groups[b];
@@ -95,7 +103,7 @@ function center(edges: GraphEdge[], paths: Pt[][], nodes: Box[]): void {
     const flat = p[0].y === p[1].y, at = (o: Pt) => flat ? o.y : o.x; if (flat !== (q[0].y === q[1].y)) return;
     const a = nodes[e.from], b = nodes[e.to], lo = Math.max(flat ? a.y : a.x, flat ? b.y : b.x), hi = Math.min(flat ? a.y + a.h : a.x + a.w, flat ? b.y + b.h : b.x + b.w), move = Math.round((lo + hi - at(p[0]) - at(q[0])) / 2); if (!move || Math.abs(move) > 24) return;
     const next = [p, q].map(l => l.map(o => flat ? { x: o.x, y: o.y + move } : { x: o.x + move, y: o.y })), box = (l: Pt[], k: number): Box => ({ x: Math.min(l[k].x, l[k + 1].x), y: Math.min(l[k].y, l[k + 1].y), w: Math.abs(l[k].x - l[k + 1].x), h: Math.abs(l[k].y - l[k + 1].y) });
-    if (next.some(l => at(l[0]) < lo + 8 || at(l[0]) > hi - 8 || nodes.some(o => o !== a && o !== b && overlaps(box(l, 0), o, 9)) || paths.some((o, k) => k !== i && k !== j && o.slice(1).some((_, m) => overlaps(box(l, 0), box(o, m), 10))))) return;
+    if (next.some(l => at(l[0]) < lo + 8 || at(l[0]) > hi - 8 || nodes.some(o => o !== a && o !== b && overlaps(box(l, 0), o, 9)) || paths.some((o, k) => k !== i && k !== j && o.slice(1).some((_, m) => overlaps(box(l, 0), box(o, m), 14))))) return;
     paths[i] = next[0]; paths[j] = next[1]; });
 }
 
@@ -125,6 +133,9 @@ function endLabel(at: Pt, next: Pt, size: { w: number; h: number }, room: number
 }
 const strips = (p: Pt[]): Box[] => p.slice(1).map((q, i) => ({ x: Math.min(p[i].x, q.x), y: Math.min(p[i].y, q.y), w: Math.abs(p[i].x - q.x), h: Math.abs(p[i].y - q.y) }));
 
+/** A high node also has places for arrows beside each neighbour. */
+const tallPorts = (q: GraphNode, b: Box, o: Box): Port[] | undefined => !q.tall || b.h <= q.h * 1.6 ? undefined : [...ports(b).map(p => ({ ...p, off: p.off + 20 })), ...[0, 16, -16].map(d => ({ y: o.y + o.h / 2 + d, off: Math.abs(d) })).filter(p => p.y >= b.y + 12 && p.y <= b.y + b.h - 12).flatMap(({ y, off }): Port[] => [{ p: { x: b.x + b.w, y }, dir: 0, off }, { p: { x: b.x, y }, dir: 2, off }])];
+
 export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed)): Placed {
   // The ports of a drawing that goes down are given for the real box.
   const g: Graph = !real.down ? real : { ...real, nodes: real.nodes.map(q => ({ ...q, w: q.h, h: q.w })), edges: real.edges.map(e => { const port = (f?: (b: Box, o: Box) => Port[]) => f && ((b: Box, o: Box) => f(turn(b), turn(o)).map(turnPort)); return { ...e, out: port(e.out), in: port(e.in) }; }) };
@@ -139,7 +150,7 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
   for (const extra of [0, 24, 56, 96]) {
     for (const cells of all) {
       const f = geometry(g, cells, style, extra); let frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
-      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
+      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
       if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); frames = frames.map(turn); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
       g.edges.forEach((e, i) => { if (!isLoop(e)) return; const q = loop(f.nodes[e.from], sizes[i], paths, f.walls); paths[i] = q.path; if (!q.clear) tight++; });

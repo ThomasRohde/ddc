@@ -47,7 +47,11 @@ export function sankey(m: Model, style: Style): Drawing {
     const anchor = s === 0 ? 'end' as const : s === 1 ? 'middle' as const : 'start' as const, tx = s === 0 ? -12 : s === 1 ? SPAN + BAR / 2 : X[2] + BAR + 12; let ty = s === 1 ? y - block(lines.length) - 5 : y + h / 2 - block(lines.length) / 2;
     for (const t of lines) { marks.push(textMark('name', t, tx, Math.round(ty + nh * 0.78), { anchor })); ty += nh; } marks.push(textMark('sub', show(x.id!), tx, Math.round(ty + 2 + sh * 0.78), { anchor })); }));
 
-  const legend: LegendEntry[] = [{ area: 'ribbon', text: `Flow, in ${unit}` }]; if (flows.some(f => isFocal(f.l))) legend.push({ area: 'ribbon', focal: true, text: 'Most important flow' });
+  const hot = flows.filter(f => isFocal(f.l)), name = (id: string) => ordered.flat().find(x => x.id === id)!.args[0], shared = hot.length ? ordered.flat().filter(x => hot.every(f => f.from === x.id || f.to === x.id)).map(x => x.id!) : [];
+  // The name of the focal colour says which flow it is.
+  const title = hot.length === 1 ? `From ${name(hot[0].from)} to ${name(hot[0].to)}` : shared.length ? `${hot.every(f => f.from === shared[0]) ? 'From' : hot.every(f => f.to === shared[0]) ? 'To' : 'Through'} ${name(shared[0])}` : 'Most important flows';
+  const legend: LegendEntry[] = [{ area: 'ribbon', text: `${hot.length ? 'Other flows' : 'Flow'}, in ${unit}` }]; if (hot.length) legend.unshift({ area: 'ribbon', focal: true, keep: true, text: title });
+  const notes: Drawing['notes'] = hot.map(f => { const h = f.v * k, x1 = X[from(f)] + BAR, w = X[from(f) + 1] - x1; return { line: f.l.line, at: { x: x1 + w / 2 - 50, y: Math.min(along(f, 0.35), along(f, 0.65)), w: 100, h: h + Math.abs(along(f, 0.65) - along(f, 0.35)) } }; });
   const thin = flows.filter(f => f.v * k < THIN).length, warnings = thin ? [`${thin} ${thin === 1 ? 'flow is' : 'flows are'} too thin to see well. Put small quantities together in one node, such as "Other".`] : [];
-  return { marks, area: { x: -left, y: 0, w: left + X[2] + BAR + right, h: head + PLOT + 28 }, legend, warnings };
+  return { marks, area: { x: -left, y: 0, w: left + X[2] + BAR + right, h: head + PLOT + 28 }, legend, warnings, notes };
 }

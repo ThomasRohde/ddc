@@ -8,7 +8,9 @@ import { clear, placed } from './note.ts';
 /** One process: what it uses is on the left, what it makes is on the right, and what controls it is above or below. */
 function single(g: Graph, sizes: { w: number; h: number }[], kinds: string[], s: Style): Placed | null {
   const at = kinds.indexOf('process'), of = (f: (e: Graph['edges'][0]) => boolean) => g.edges.filter(f), uses = of(e => e.to === at && e.kind === 'forward').map(e => e.from), makes = of(e => e.from === at && e.kind === 'forward').map(e => e.to), rules = of(e => e.kind === 'free').map(e => e.from);
-  const all = [...uses, ...makes, ...rules]; if (kinds.filter(k => k === 'process').length !== 1 || g.main.length || g.ranks.length || !uses.length || !makes.length || uses.length > 3 || makes.length > 3 || rules.length > 2 || new Set(all).size !== all.length || all.length !== kinds.length - 1 || new Set(g.nodes.filter((_, i) => i !== at).map(n => n.group)).size !== 1 || g.nodes[at].group !== g.nodes[all[0]].group) return null;
+  const all = [...uses, ...makes, ...rules]; if (kinds.filter(k => k === 'process').length !== 1 || !uses.length || !makes.length || uses.length > 3 || makes.length > 3 || rules.length > 2 || new Set(all).size !== all.length || all.length !== kinds.length - 1 || new Set(g.nodes.filter((_, i) => i !== at).map(n => n.group)).size !== 1 || g.nodes[at].group !== g.nodes[all[0]].group) return null;
+  // The main path is the first line on each side.
+  for (const l of [uses, makes]) l.sort((a, b) => +g.main.includes(b) - +g.main.includes(a));
   const h = snap(Math.max(...all.map(i => sizes[i].h)), 8), P = PROCESS, step = h + 40, wide = (l: number[]) => snap(Math.max(...l.map(i => sizes[i].w)), 8), rows = Math.max(uses.length, makes.length), W1 = wide(uses), W2 = wide(makes), gap = Math.max(76, rules.length ? near(wide(rules) / 2 - P / 2 + (rows > 2 ? 44 : 32)) : 0), cx = W1 + gap + P / 2, side = P / 2 + (rows > 2 || rows * step - 40 > 2 * P ? 8 : 0);
   const nodes: Box[] = kinds.map(() => ({ x: 0, y: 0, w: 0, h: 0 })), box = (i: number, x: number, y: number, w: number) => { nodes[i] = kinds[i] === 'sink' ? { x: x + (w - SINK) / 2, y: y - SINK / 2, w: SINK, h: SINK } : { x, y: y - h / 2, w, h }; };
   uses.forEach((i, k) => box(i, 0, (k - (uses.length - 1) / 2) * step, W1)); makes.forEach((i, k) => box(i, cx + P / 2 + gap, (k - (makes.length - 1) / 2) * step, W2)); nodes[at] = { x: cx - P / 2, y: -P / 2, w: P, h: P };
@@ -46,9 +48,10 @@ export function sbgn(m: Model, style: Style): Drawing {
   const legend = d.legend, has = (k: string) => m.links.some(l => kind(l) === k), molecules = nodes.filter(x => x.kind === 'molecule');
   if (molecules.some(x => !protein(x))) legend.push({ box: 'molecule', text: 'Small molecule' });
   if (molecules.some(protein)) legend.push({ box: 'protein', text: 'Protein' });
-  legend.push({ box: 'process', text: 'Process' });
+  const steps = nodes.filter(x => x.kind === 'process'); legend.push({ box: 'process', square: true, focal: steps.every(isFocal), keep: true, text: 'Process' });
+  if (has('consumption') || has('production')) legend.push({ line: 'flow', text: 'Uses or makes' });
   if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: 'Catalysis or control' });
   if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: 'Reversible' });
-  if (nodes.some(isFocal)) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, focal: true, text: 'Most important' });
+  if (nodes.some(x => isFocal(x) && !(x.kind === 'process' && steps.every(isFocal)))) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: 'Most important' });
   return d;
 }

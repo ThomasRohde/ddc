@@ -25,7 +25,7 @@ export type BoxMark = { t: 'box'; role: BoxRole; box: Box; focal?: boolean; opti
 export type Arc = { rx: number; ry: number; back?: boolean };
 export type LineMark = { t: 'line'; role: LineRole; points: Pt[]; focal?: boolean; arrow?: boolean; /** The mark at the end is a circle, or there is an arrowhead at each end. */ head?: 'circle' | 'both'; hops?: Pt[]; /** A curve between two points: a part of an ellipse, clockwise. `back`: the other direction. */ arc?: Arc; /** A straight line to the centre of a loop. It can slope. */ spoke?: boolean; data?: Data };
 export type TextMark = { t: 'text'; role: TextRole; text: string; at: Pt; anchor?: 'start' | 'middle' | 'end'; focal?: boolean; 
-  /** An area below the text that hides the lines, and the boxes that this area is in. */ mask?: Box; on?: BoxRole[]; data?: Data; /** The text is in this box, so it takes the text colour of the box. */ in?: { role: BoxRole; focal?: boolean; level?: number } };
+  /** An area below the text that hides the lines, and the boxes that this area is in. */ mask?: Box; on?: BoxRole[]; data?: Data; /** The text is in this box, so it takes the text colour of the box. */ in?: { role: BoxRole; focal?: boolean; level?: number }; /** The text is on this area, so it is dark or light. */ over?: { role: AreaRole; focal?: boolean; tone?: number } };
 /** A path with absolute commands, for example ['M', 0, 0], ['L', 10, 0], ['Z']. */
 export type Path = [cmd: 'M' | 'L' | 'C' | 'A' | 'Z', ...numbers: number[]][];
 /** `tone`: the place of a layer in the `tones` of the style, for layers that need different colours. `series`: the place of a line in the `series` colours. */

@@ -24,7 +24,7 @@ export function streamgraph(m: Model, style: Style): Drawing {
   const marks: Mark[] = [textMark('zone', unit, 0, Math.round(lineHeight(style, 'zone') * 0.8))], size = sums.map((_, i) => i).filter(i => !isFocal(series[i])).sort((a, b) => sums[b] - sums[a] || a - b), tone = (i: number) => isFocal(series[i]) ? undefined : size.indexOf(i);
   // Each period has its name. If there is not enough space, the names use two or three rows.
   const rows = Math.min(3, Math.ceil(captions / (W / (n - 1)))), th = lineHeight(style, 'tick') + 2, foot = top + H + 24
-  for (let i = 0; i < n; i++) marks.push({ t: 'line', role: 'grid', points: [{ x: x(i), y: top - 8 }, { x: x(i), y: top + H + 8 + (i % rows) * th }] });
+  for (let i = 0; i < n; i++) marks.push({ t: 'line', role: 'grid', points: [{ x: x(i), y: Math.round(edges.at(-1)![i]) + 6 }, { x: x(i), y: top + H + 8 + (i % rows) * th }] });
   series.forEach((s, i) => { const a = edges[i], b = edges[i + 1]; marks.push({ t: 'area', role: 'layer', focal: isFocal(s), tone: tone(i), data: { layer: s.args[0], values: values[i].join(',') }, path: [['M', x(0), a[0]], ...curve(a, false), ['L', x(n - 1), b[n - 1]], ...curve(b, true), ['Z']] }); });
   columns.forEach((c, i) => { marks.push(textMark('tick', c, x(i), Math.round(foot + (i % rows) * th), { anchor: 'middle', data: { period: c, index: String(i) } })); });
   // The total at the first period, at the last one, and at the highest one.
@@ -35,6 +35,8 @@ export function streamgraph(m: Model, style: Style): Drawing {
   const lh = lineHeight(style, 'row') + 3, names = series.map((s, i) => ({ s, y: (edges[i][n - 1] + edges[i + 1][n - 1]) / 2 })), ys = names.map(q => q.y);
   for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + lh);
   const over = ys.at(-1)! - (top + H - lh / 2); if (over > 0) { ys[ys.length - 1] -= over; for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - lh); }
+  // The values between the two ends are on the layers, if there is space.
+  const vh = style.text.value.size; series.forEach((s, j) => { for (let i = 1; i < n - 1; i++) { const h = edges[j + 1][i] - edges[j][i], t = number(values[j][i]); if (h >= vh + 6 && textWidth(style, 'value', t) + 12 <= W / (n - 1)) marks.push(textMark('value', t, x(i), middle(style, 'value', edges[j][i], h), { anchor: 'middle', over: { role: 'layer', focal: isFocal(s), tone: tone(j) } })); } });
   // The values at the two ends. The names are at the right end too.
   const wide = Math.max(...series.map(s => textWidth(style, 'row', s.args[0]))) + 10, value = (v: number, x: number, y: number, s: Item, anchor: 'start' | 'end') => marks.push(textMark('value', number(v), x, middle(style, 'value', y - 8, 16), { anchor, focal: isFocal(s) }));
   const starts = series.map((_, i) => (edges[i][0] + edges[i + 1][0]) / 2); for (let i = 1; i < starts.length; i++) starts[i] = Math.max(starts[i], starts[i - 1] + lh);
@@ -46,5 +48,5 @@ export function streamgraph(m: Model, style: Style): Drawing {
   const below = series.filter((_, s) => values[s].slice(1).some((b, i) => { const v = values[s], a = v[i], p = a + (b - (v[i - 1] ?? a)) / 6, q = b - ((v[i + 2] ?? b) - a) / 6; return [0.25, 0.5, 0.75].some(t => ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t * t * q + t ** 3 * b) * k < -1); })).map(s => `"${s.args[0]}"`);
   if (below.length) warnings.push(`The smooth curve of ${below.join(', ').replace(/, ([^,]*)$/, ' and $1')} goes below zero next to a period with 0. Use longer periods, or put this quantity together with a different one.`);
   const legend: LegendEntry[] = series.map((s, i) => ({ area: 'layer', focal: isFocal(s), tone: tone(i), text: `${s.args[0]} · ${number(sums[i])}`, data: { layer: s.args[0], total: String(sums[i]) } }));
-  return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, legendTitle: `Total of ${n} periods`, warnings, notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 28, y: ys[i] - 8, w: right - 28, h: 16 } }] : []) };
+  return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, legendTitle: `Total of ${n} periods`, warnings, notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 28, y: ys[i] - 8, w: right - 28, h: 16 }, side: 'start' }] : []) };
 }
