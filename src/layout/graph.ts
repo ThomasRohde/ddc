@@ -103,7 +103,7 @@ function center(edges: GraphEdge[], paths: Pt[][], nodes: Box[]): void {
     const flat = p[0].y === p[1].y, at = (o: Pt) => flat ? o.y : o.x; if (flat !== (q[0].y === q[1].y)) return;
     const a = nodes[e.from], b = nodes[e.to], lo = Math.max(flat ? a.y : a.x, flat ? b.y : b.x), hi = Math.min(flat ? a.y + a.h : a.x + a.w, flat ? b.y + b.h : b.x + b.w), move = Math.round((lo + hi - at(p[0]) - at(q[0])) / 2); if (!move || Math.abs(move) > 24) return;
     const next = [p, q].map(l => l.map(o => flat ? { x: o.x, y: o.y + move } : { x: o.x + move, y: o.y })), box = (l: Pt[], k: number): Box => ({ x: Math.min(l[k].x, l[k + 1].x), y: Math.min(l[k].y, l[k + 1].y), w: Math.abs(l[k].x - l[k + 1].x), h: Math.abs(l[k].y - l[k + 1].y) });
-    if (next.some(l => at(l[0]) < lo + 8 || at(l[0]) > hi - 8 || nodes.some(o => o !== a && o !== b && overlaps(box(l, 0), o, 9)) || paths.some((o, k) => k !== i && k !== j && o.slice(1).some((_, m) => overlaps(box(l, 0), box(o, m), 10))))) return;
+    if (next.some(l => at(l[0]) < lo + 8 || at(l[0]) > hi - 8 || nodes.some(o => o !== a && o !== b && overlaps(box(l, 0), o, 9)) || paths.some((o, k) => k !== i && k !== j && o.slice(1).some((_, m) => overlaps(box(l, 0), box(o, m), 14))))) return;
     paths[i] = next[0]; paths[j] = next[1]; });
 }
 

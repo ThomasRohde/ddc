@@ -70,4 +70,4 @@ test('each shape has its own number, and all texts are on the slide', () => {
 
 test('the same text gives the same file', () => { const { text } = examples[0]; assert.deepEqual(draw(text).pptx(), draw(text).pptx()); });
 test('a table moves with its rows', () => assert.match(slides[all.find(d => d.name === 'db-schema-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="public\.orders"/));
-test('a node moves with its tag', () => assert.match(slides[all.find(d => d.name === 'architecture-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="API gateway"/));
+test('a node moves with its badge', () => assert.match(slides[all.find(d => d.name === 'dependency-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="core"/));
