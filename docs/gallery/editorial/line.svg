@@ -1,0 +1,52 @@
+<svg viewBox="0 0 772 444" width="772" height="444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="line-title line-desc">
+<title id="line-title">Active users</title>
+<desc id="line-desc">Mobile use passed web use in April.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="24" y="35" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">THOUSAND USERS</text>
+<line x1="48" y1="392" x2="648" y2="392" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<text x="38" y="395" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="48" y1="335.33" x2="648" y2="335.33" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="38" y="338.33" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="10">10</text>
+<line x1="48" y1="278.67" x2="648" y2="278.67" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="38" y="281.67" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="20">20</text>
+<line x1="48" y1="222" x2="648" y2="222" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="38" y="225" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="30">30</text>
+<line x1="48" y1="165.33" x2="648" y2="165.33" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="38" y="168.33" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="40">40</text>
+<line x1="48" y1="108.67" x2="648" y2="108.67" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="38" y="111.67" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="50">50</text>
+<line x1="48" y1="52" x2="648" y2="52" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="38" y="55" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="60">60</text>
+<path d="M 48 165.33 L 198 159.67 L 348 165.33 L 498 171 L 648 171" fill="none" stroke="#5e7a9b" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 48 267.33 L 198 233.33 L 348 193.67 L 498 154 L 648 103 L 648 392 L 48 392 Z" fill="rgba(191,69,32,0.08)"/>
+<path d="M 48 267.33 L 198 233.33 L 348 193.67 L 498 154 L 648 103" fill="none" stroke="#bf4520" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="48" cy="267.33" r="4" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<circle cx="198" cy="233.33" r="4" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<circle cx="348" cy="193.67" r="4" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<circle cx="498" cy="154" r="4" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<circle cx="648" cy="103" r="4" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<text x="59" y="258" fill="#bf4520" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">22</text>
+<text x="198" y="224" fill="#bf4520" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">28</text>
+<text x="348" y="184.34" fill="#bf4520" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">35</text>
+<text x="498" y="144.67" fill="#bf4520" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">42</text>
+<rect x="51" y="150.83" width="16" height="9.5" rx="2" fill="#f5f5f5"/>
+<text x="59" y="159" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">40</text>
+<rect x="190" y="145.17" width="16" height="9.5" rx="2" fill="#f5f5f5"/>
+<text x="198" y="153.34" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">41</text>
+<rect x="340" y="150.83" width="16" height="9.5" rx="2" fill="#f5f5f5"/>
+<text x="348" y="159" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">40</text>
+<rect x="490" y="156.5" width="16" height="9.5" rx="2" fill="#f5f5f5"/>
+<text x="498" y="164.67" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">39</text>
+<path d="M 655 171 L 672 171" fill="none" stroke="#5e7a9b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="694" y="175" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">39</text>
+<text x="704" y="175" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Web</text>
+<path d="M 655 103 L 672 103" fill="none" stroke="#bf4520" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="694" y="107" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">51</text>
+<text x="704" y="107" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Mobile</text>
+<text x="48" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Jan</text>
+<text x="198" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Feb</text>
+<text x="348" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Mar</text>
+<text x="498" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Apr</text>
+<text x="648" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">May</text>
+</svg>

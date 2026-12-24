@@ -1,0 +1,12 @@
+bar "Support cases by product area"
+about "Payments has the most cases of the eight areas."
+unit "cases per 1,000 customers"
+
+bar "Payments and refunds" 18.4 focal
+bar "Login" 12.1
+bar "Mobile application" 9.75
+bar "Search" 7
+bar "Notifications" 5.5
+bar "Reports" 3.2
+bar "Administration" 0.4
+bar "Other" 0

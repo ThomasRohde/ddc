@@ -8,7 +8,7 @@ const attrs = (o: Record<string, string | number | undefined>) => Object.entries
 const data = (d?: Data) => Object.entries(d ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
 
 /** A box that hides the lines below it, also if its fill is light or empty. */
-export const hides = (m: BoxMark) => !!m.name || ['total', 'increase', 'task', 'tab', 'activation', 'tag'].includes(m.role);
+export const hides = (m: BoxMark) => !!m.name || ['total', 'increase', 'task', 'tab', 'activation', 'tag', 'column', 'cell', 'tile', 'card'].includes(m.role);
 
 /** The look of the tag in a node: a chip with the border colour of its node if the node is focal. */
 export const tagLook = (style: Style, m: BoxMark, node: BoxLook): BoxLook => ({ ...style.boxes.chip, ...(m.focal ? { stroke: node.stroke, name: style.focal.text } : { name: node.sub ?? style.text.chip.color }) });
@@ -41,7 +41,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   };
 
   const box = (m: BoxMark) => {
-    const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { role: m.area.area, focal: m.area.focal, tone: m.area.tone }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional), b = m.box;
+    const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { role: m.area.area, focal: m.area.focal, tone: m.area.tone, series: m.area.series }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional, m.level), b = m.box;
     const radius = Math.min(look.radius ?? style.shape.radius, b.w / 2, b.h / 4);
     let s = shape(b, look, radius, data(m.data), hides(m));
     if (m.name) {
@@ -64,15 +64,15 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   };
 
   const area = (m: AreaMark) => { const look = areaLook(style, m), stroke = look.stroke && look.stroke !== 'none' ? look.stroke : undefined;
-    out.push(`<path d="${path(m.path)}"${attrs({ fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1), 'stroke-linejoin': stroke && m.role !== 'ribbon' ? 'round' : undefined })}${data(m.data)}/>`); };
+    out.push(`<path d="${path(m.path)}"${attrs({ fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1), 'stroke-linejoin': stroke && m.role !== 'ribbon' ? 'round' : undefined })}${data({ ...m.data, ...(m.base === undefined ? {} : { baseline: n(m.base) }) })}/>`); };
   const circle = (m: CircleMark) => { const look = areaLook(style, m), stroke = look.stroke && look.stroke !== 'none' ? look.stroke : undefined;
-    out.push(`<circle${attrs({ cx: m.at.x, cy: m.at.y, r: m.r, fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1) })}/>`); };
+    out.push(`<circle${attrs({ cx: m.at.x, cy: m.at.y, r: m.r, fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1) })}${data(m.data)}/>`); };
 
   const draw = (m: Mark): void => { if (m.t === 'box') box(m); else if (m.t === 'line') line(m); else if (m.t === 'area') area(m); else if (m.t === 'circle') circle(m); else if (m.t === 'group') {
     out.push(`<g${data({ ...m.data, ...(m.origin ? { origin: `${n(m.origin.x)} ${n(m.origin.y)}` } : {}) })}>`); m.marks.forEach(draw); out.push('</g>'); } else {
     if (m.mask) out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c('paper') })}/>`);
     if (m.mask) for (const role of m.on ?? []) { const fill = style.boxes[role].fill; if (fill !== 'none') out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c(fill) })}/>`); }
-    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.in ? boxLook(style, m.in.role, m.in.focal)[m.role === 'sub' ? 'sub' : 'name'] ?? (m.focal ? style.focal.text : undefined) : m.focal ? style.focal.text : undefined, data(m.data)));
+    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.in ? boxLook(style, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name'] ?? (m.focal ? style.focal.text : undefined) : m.focal ? style.focal.text : undefined, data(m.data)));
   } };
   scene.marks.forEach(draw);
 

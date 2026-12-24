@@ -1,0 +1,60 @@
+<svg viewBox="0 0 812 556" width="812" height="556" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bubble-title bubble-desc">
+<title id="bubble-title">Risky services</title>
+<desc id="bubble-desc">Checkout is slow, fails often and has much traffic.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="56" y1="56" x2="56" y2="436" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="56" y="455" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="x" data-value="0">0</text>
+<line x1="200" y1="56" x2="200" y2="436" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="200" y="455" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="x" data-value="200">200</text>
+<line x1="344" y1="56" x2="344" y2="436" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="344" y="455" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="x" data-value="400">400</text>
+<line x1="488" y1="56" x2="488" y2="436" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="488" y="455" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="x" data-value="600">600</text>
+<line x1="632" y1="56" x2="632" y2="436" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="632" y="455" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="x" data-value="800">800</text>
+<line x1="776" y1="56" x2="776" y2="436" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="776" y="455" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="x" data-value="1000">1,000</text>
+<line x1="56" y1="436" x2="776" y2="436" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="776" y="477" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">p95 latency, ms</text>
+<text x="24" y="37" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Error rate, %</text>
+<line x1="56" y1="436" x2="776" y2="436" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="46" y="440" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="56" y1="360" x2="776" y2="360" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="46" y="364" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="0.5">0.5</text>
+<line x1="56" y1="284" x2="776" y2="284" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="46" y="288" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="1">1</text>
+<line x1="56" y1="208" x2="776" y2="208" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="46" y="212" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="1.5">1.5</text>
+<line x1="56" y1="132" x2="776" y2="132" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="46" y="136" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="2">2</text>
+<line x1="56" y1="56" x2="776" y2="56" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="46" y="60" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="2.5">2.5</text>
+<circle cx="401.6" cy="116.8" r="44" fill="#ffffff"/>
+<circle cx="272" cy="375.2" r="38.8" fill="#ffffff"/>
+<circle cx="171.2" cy="405.6" r="29.33" fill="#ffffff"/>
+<circle cx="704" cy="284" r="6.56" fill="#ffffff"/>
+<circle cx="228.8" cy="390.4" r="17.96" fill="#ffffff"/>
+<circle cx="401.6" cy="116.8" r="44" fill="rgba(200,29,78,0.30)" stroke="#c81d4e" stroke-width="1.5" data-name="Checkout" data-x="480" data-y="2.1" data-size="900"/>
+<circle cx="272" cy="375.2" r="38.8" fill="rgba(11,110,143,0.30)" stroke="#0b6e8f" stroke-width="1.5" data-name="Search" data-x="300" data-y="0.4" data-size="700"/>
+<circle cx="171.2" cy="405.6" r="29.33" fill="rgba(11,110,143,0.30)" stroke="#0b6e8f" stroke-width="1.5" data-name="Login" data-x="160" data-y="0.2" data-size="400"/>
+<circle cx="228.8" cy="390.4" r="17.96" fill="rgba(11,110,143,0.30)" stroke="#0b6e8f" stroke-width="1.5" data-name="Profile" data-x="240" data-y="0.3" data-size="150"/>
+<circle cx="704" cy="284" r="6.56" fill="rgba(11,110,143,0.30)" stroke="#0b6e8f" stroke-width="1.5" data-name="Export" data-x="900" data-y="1" data-size="20"/>
+<text x="401.6" y="113.12" fill="#c81d4e" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Checkout" data-role="label">Checkout</text>
+<text x="401.6" y="129.12" fill="#c81d4e" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">900</text>
+<text x="272" y="371.52" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Search" data-role="label">Search</text>
+<text x="272" y="387.52" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">700</text>
+<text x="171.2" y="401.92" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Login" data-role="label">Login</text>
+<text x="171.2" y="417.92" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">400</text>
+<rect x="625.44" y="276" width="68" height="16" rx="2" fill="#ffffff"/>
+<text x="650.04" y="288.32" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Export" data-role="label">Export</text>
+<text x="684.06" y="288.32" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">20</text>
+<line x1="221.54" y1="372.88" x2="207.39" y2="338.7" stroke="#55617d" stroke-width="2"/>
+<rect x="166.39" y="321.7" width="82" height="16" rx="2" fill="#ffffff"/>
+<text x="194.59" y="334.02" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Profile" data-role="label">Profile</text>
+<text x="235.82" y="334.02" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">150</text>
+<line x1="24" y1="504" x2="788" y2="504" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="530" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<circle cx="108" cy="526" r="5" fill="rgba(11,110,143,0.30)" stroke="#0b6e8f" stroke-width="1.5"/>
+<text x="128" y="530" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Area and number: Requests per second</text>
+</svg>

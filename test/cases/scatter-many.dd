@@ -1,0 +1,23 @@
+scatter "Deployments and lead time"
+about "Teams that deploy often have a short lead time."
+x "Deployments per week"
+y "Lead time, days"
+
+point "Payments" x 18.4 y 4.4
+point "Accounts" x 13.6 y 12.8 focal
+point "Search" x 12.8 y 8.4
+point "Mobile app" x 13.4 y 9.1
+point "Risk" x 17.4 y 7.6
+point "Login" x 7.5 y 18.9
+point "Reports" x 13.3 y 9.7
+point "Ledger" x 17.0 y 9.3
+point "Catalogue" x 18.1 y 8.2
+point "Orders" x 13.9 y 11.3
+point "Invoices" x 12.9 y 11.3
+point "Support" x 19.8 y 3.3
+point "Data lake" x 3.5 y 21.8
+point "Identity" x 11.0 y 13.3
+point "Notifications" x 12.8 y 9.7
+point "Fraud" x 5.6 y 15.8
+point "Pricing" x 16.1 y 10.4
+point "Partners" x 14.5 y 7.2

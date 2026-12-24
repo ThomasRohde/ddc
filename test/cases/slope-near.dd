@@ -1,0 +1,13 @@
+slopegraph "Share of time on support"
+about "Payments spends more time on support. Most other teams spend less."
+unit "% of time"
+columns "January" "December"
+
+series "Payments and refunds" 12 31 focal
+series "Accounts" 13 12.5
+series "Search" 13.5 12
+series "Mobile application" 40 22
+series "Login" 38 21
+series "Reports" 37 20.5
+series "Administration" 5 5
+series "Notifications" 5 4
