@@ -1,0 +1,20 @@
+sequence "Return a product in a shop"
+about "The till checks the date of sale, then the customer gets the money back or the offer of a voucher."
+
+input customer "Customer"
+service clerk "Clerk"
+service till "Till"
+store sales "Sales system"
+
+customer -> clerk "give receipt"
+clerk -> till "scan receipt"
+till -> sales "ask for date"
+sales -> till "date" return
+till -> till "check date" focal "Decides between money and voucher"
+
+alt "less than 30 days"
+  till -> customer "pay money back"
+  clerk -> clerk "take product"
+else "more than 30 days"
+  till -> clerk "show refusal" return
+  clerk -> customer "offer voucher" return

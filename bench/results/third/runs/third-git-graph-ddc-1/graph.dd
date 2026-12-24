@@ -1,0 +1,14 @@
+git-graph "The colours branch goes into v3.0"
+about "Main receives the docs branch first, then the colours branch with the tag v3.0."
+
+branch main "main"
+commit start "Start" on main
+commit parser "Parser" on main
+branch docs "docs" from parser
+commit guide "Guide" on docs
+commit speed "Speed" on main
+branch colours "colours" from speed
+commit palette "Palette" on colours focal "New in v3.0"
+commit dark "Dark mode" on colours focal "New in v3.0"
+merge m1 "Merge docs" on main from guide
+merge m2 "Merge colours" on main from dark tag "v3.0"

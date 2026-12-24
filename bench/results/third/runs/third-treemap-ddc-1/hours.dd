@@ -1,0 +1,9 @@
+treemap "Meetings took 90 of our 500 team hours in one month"
+about "Of 500 team hours in one month, meetings took 90, which is 18% and more than before."
+unit "hours"
+
+part "Support" 180
+part "New features" 140
+part "Meetings" 90 focal "Takes more time than before"
+part "Tests" 60
+part "Documents" 30

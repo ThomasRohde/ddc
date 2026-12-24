@@ -1,0 +1,19 @@
+state "Parking gate: how it reaches Fault and recovers"
+about "A parking gate opens for a valid ticket and closes after the car; a motor stop puts it in Fault until a technician repairs it."
+
+state closed "Closed" initial
+state opening "Opening"
+state open "Open"
+state closing "Closing"
+state fault "Fault" focal "A technician must repair it"
+state off "Off" final
+
+closed -> opening "valid ticket read"
+opening -> open "gate is up"
+open -> closing "car has passed"
+closing -> closed "gate is down" return
+closing -> opening "gate is blocked" return
+opening -> fault "motor stops"
+fault -> closed "technician repairs" return
+closed -> off "operator switches off"
+main closed -> opening -> open -> closing

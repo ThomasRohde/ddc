@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby monitor requirement traceability</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; min-width: 0; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Requirement traceability · Baby monitor</p>
+    <h1>Nobody else can listen: no design and no test yet</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" data-diagram-type="requirement-traceability" aria-labelledby="out-title out-desc">
+<title id="out-title">Baby monitor requirement traceability</title>
+<desc id="out-desc">Requirements N1, N2 and N4 each trace to a design element and a test, while N3, nobody else can listen, has no design and no test yet.</desc>
+<rect width="1280" height="720" fill="#f5f5f5"/>
+<text x="64" y="44" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SOURCE</text>
+<text x="216" y="44" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">REQUIREMENT</text>
+<text x="640" y="44" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SATISFIED BY</text>
+<text x="944" y="44" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">VERIFIED BY</text>
+<line x1="48" y1="64" x2="1232" y2="64" stroke="#2d3142" stroke-width="1"/>
+<g data-trace-row="N1" data-trace-source="Brief N1">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="Brief N1" data-source-ref="Brief N1" data-trace-rel="derives" data-trace-from="Brief N1" data-trace-to="N1">
+<rect x="48" y="88" width="128" height="112" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="64" y="150" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">Brief N1</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="N1">
+<rect x="200" y="88" width="400" height="112" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="216" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">N1</text>
+<text x="216" y="150" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">The parent hears the baby in 1 second</text>
+<text x="216" y="180" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">FROM BRIEF N1</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="K1" data-trace-rel="satisfies" data-trace-from="K1" data-trace-to="N1">
+<rect x="624" y="88" width="280" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="640" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">K1</text>
+<text x="640" y="150" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Direct radio link</text>
+<text x="640" y="180" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">SATISFIES N1</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="P1" data-trace-rel="verifies" data-trace-from="P1" data-trace-to="N1">
+<rect x="928" y="88" width="304" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="944" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">P1</text>
+<text x="944" y="150" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Measure the delay</text>
+<text x="944" y="180" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">VERIFIES N1</text>
+</g>
+</g>
+<line x1="48" y1="216" x2="1232" y2="216" stroke="#bfc0c0" stroke-width="1"/>
+<g data-trace-row="N2" data-trace-source="Brief N2">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="Brief N2" data-source-ref="Brief N2" data-trace-rel="derives" data-trace-from="Brief N2" data-trace-to="N2">
+<rect x="48" y="232" width="128" height="112" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="64" y="294" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">Brief N2</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="N2">
+<rect x="200" y="232" width="400" height="112" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="216" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">N2</text>
+<text x="216" y="294" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">The battery lasts 12 hours</text>
+<text x="216" y="324" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">FROM BRIEF N2</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="K2" data-trace-rel="satisfies" data-trace-from="K2" data-trace-to="N2">
+<rect x="624" y="232" width="280" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="640" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">K2</text>
+<text x="640" y="294" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Sleep mode</text>
+<text x="640" y="324" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">SATISFIES N2</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="P2" data-trace-rel="verifies" data-trace-from="P2" data-trace-to="N2">
+<rect x="928" y="232" width="304" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="944" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">P2</text>
+<text x="944" y="294" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Run for 12 hours</text>
+<text x="944" y="324" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">VERIFIES N2</text>
+</g>
+</g>
+<line x1="48" y1="360" x2="1232" y2="360" stroke="#bfc0c0" stroke-width="1"/>
+<g data-trace-row="N3" data-trace-source="Brief N3">
+<rect x="36" y="368" width="1208" height="128" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="2"/>
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="Brief N3" data-source-ref="Brief N3" data-trace-rel="derives" data-trace-from="Brief N3" data-trace-to="N3">
+<rect x="48" y="376" width="128" height="112" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="64" y="438" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">Brief N3</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="N3">
+<rect x="200" y="376" width="400" height="112" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="216" y="408" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">N3</text>
+<text x="216" y="438" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Nobody else can listen</text>
+<text x="216" y="468" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">FROM BRIEF N3</text>
+</g>
+<g data-diagram-role="coverage-gap" data-trace-rel="satisfies" data-trace-missing="true" data-trace-to="N3">
+<rect x="624" y="376" width="280" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="640" y="408" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">OPEN GAP</text>
+<text x="640" y="438" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">No design yet</text>
+<text x="640" y="468" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">No linked element</text>
+</g>
+<g data-diagram-role="coverage-gap" data-trace-rel="verifies" data-trace-missing="true" data-trace-to="N3">
+<rect x="928" y="376" width="304" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="944" y="408" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">OPEN GAP</text>
+<text x="944" y="438" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">No test yet</text>
+<text x="944" y="468" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">No verification</text>
+</g>
+</g>
+<line x1="48" y1="504" x2="1232" y2="504" stroke="#bfc0c0" stroke-width="1"/>
+<g data-trace-row="N4" data-trace-source="Brief N4">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="Brief N4" data-source-ref="Brief N4" data-trace-rel="derives" data-trace-from="Brief N4" data-trace-to="N4">
+<rect x="48" y="520" width="128" height="112" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="64" y="582" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">Brief N4</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="N4">
+<rect x="200" y="520" width="400" height="112" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="216" y="552" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">N4</text>
+<text x="216" y="582" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">The parent sees the room temperature</text>
+<text x="216" y="612" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">FROM BRIEF N4</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="K4" data-trace-rel="satisfies" data-trace-from="K4" data-trace-to="N4">
+<rect x="624" y="520" width="280" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="640" y="552" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">K4</text>
+<text x="640" y="582" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Sensor</text>
+<text x="640" y="612" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">SATISFIES N4</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="P4" data-trace-rel="verifies" data-trace-from="P4" data-trace-to="N4">
+<rect x="928" y="520" width="304" height="112" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="944" y="552" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">P4</text>
+<text x="944" y="582" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Compare with a thermometer</text>
+<text x="944" y="612" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">VERIFIES N4</text>
+</g>
+</g>
+<line x1="48" y1="656" x2="1232" y2="656" stroke="#bfc0c0" stroke-width="1"/>
+<text x="48" y="688" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace">N1, N2 and N4 each have a design and a test. N3 has neither.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

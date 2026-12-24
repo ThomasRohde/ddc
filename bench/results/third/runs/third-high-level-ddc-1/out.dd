@@ -1,0 +1,31 @@
+high-level "How the library recommends books"
+about "Fivetran brings loans, catalogue and reviews into BigQuery. A model reads the loans and writes suggestions back. Looker serves the librarians and the website serves the readers."
+
+source loans "Loan system" icon clipboard
+source catalogue "Catalogue" icon search
+source reviews "Reader reviews" icon star
+
+platform "Library data platform"
+
+phase "Ingestion"
+  component fivetran "Fivetran" "brings data in" icon sync
+phase "Storage and model"
+  component bq "BigQuery" "stores all data" icon bigquery focal "Holds the data and the suggestions"
+  component model "Recommendation model" "suggests books" icon brain
+phase "Delivery"
+  component looker "Looker" "shows numbers" icon looker
+  component web "Website" "shows suggestions" icon browser
+
+consumer librarians "Librarians" icon users
+consumer readers "Readers" icon user
+
+loans -> fivetran
+catalogue -> fivetran
+reviews -> fivetran
+fivetran -> bq
+bq -> model "loans"
+model -> bq "suggestions" return
+bq -> looker "numbers"
+bq -> web "suggestions"
+looker -> librarians
+web -> readers

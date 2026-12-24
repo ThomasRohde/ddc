@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planning a school trip · User story map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Skin: diagram-design shipped default -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 832px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">User story map</p>
+    <h1>Planning a school trip</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 0 832 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">Planning a school trip</title>
+      <desc id="out-desc">Story map with three activities: choose the trip, tell the parents, travel. The first release, built now, has compare the prices, send a letter and list of pupils; the second release adds vote in the class, collect the permission and count at the bus.</desc>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Release slices -->
+      <rect x="32" y="104" width="784" height="88" fill="rgba(45,49,66,0.04)"/>
+      <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" letter-spacing="0.8">
+        <text x="48" y="142" fill="#2d3142" font-weight="600">FIRST RELEASE</text>
+        <text x="48" y="156" fill="#4f5d75">BUILD NOW</text>
+        <text x="48" y="243" fill="#4f5d75">SECOND RELEASE</text>
+      </g>
+
+      <!-- Backbone -->
+      <g fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1">
+        <rect x="152" y="24" width="200" height="64" rx="6"/>
+        <rect x="376" y="24" width="200" height="64" rx="6"/>
+        <rect x="600" y="24" width="200" height="64" rx="6"/>
+      </g>
+      <g font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142" text-anchor="middle">
+        <text x="252" y="52">Choose the trip</text>
+        <text x="476" y="52">Tell the parents</text>
+        <text x="700" y="52">Travel</text>
+      </g>
+      <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" letter-spacing="1.12" fill="#4f5d75" text-anchor="middle">
+        <text x="252" y="72">ACTIVITY 1</text>
+        <text x="476" y="72">ACTIVITY 2</text>
+        <text x="700" y="72">ACTIVITY 3</text>
+      </g>
+
+      <!-- Stories -->
+      <g fill="#ffffff" stroke="#2d3142" stroke-width="1">
+        <rect x="152" y="120" width="200" height="48" rx="4"/>
+        <rect x="376" y="120" width="200" height="48" rx="4"/>
+        <rect x="600" y="120" width="200" height="48" rx="4"/>
+        <rect x="152" y="216" width="200" height="48" rx="4"/>
+        <rect x="376" y="216" width="200" height="48" rx="4"/>
+        <rect x="600" y="216" width="200" height="48" rx="4"/>
+      </g>
+      <g font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142">
+        <text x="168" y="148">Compare the prices</text>
+        <text x="392" y="148">Send a letter</text>
+        <text x="616" y="148">List of pupils</text>
+        <text x="168" y="244">Vote in the class</text>
+        <text x="392" y="244">Collect the permission</text>
+        <text x="616" y="244">Count at the bus</text>
+      </g>
+
+      <!-- Release cut: the one accent -->
+      <line x1="32" y1="192" x2="816" y2="192" stroke="#bf4520" stroke-width="1.5"/>
+      <text x="800" y="184" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.8">RELEASE CUT</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

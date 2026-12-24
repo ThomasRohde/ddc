@@ -1,0 +1,15 @@
+kanban "Garden club"
+about "Two tasks fill this week's limit of 2, and the water pump is blocked because the club waits for a spare part."
+
+column "Wishes"
+  card "New pond"
+  card "Bee hotel"
+  card "Herb bed"
+column "This week" limit 2
+  card "Cut the hedge"
+  card "Repair the shed"
+column "Stopped"
+  card "Water pump" "Wait for a spare part" blocked
+column "Ready"
+  card "Plant the trees"
+  card "Paint the bench"
