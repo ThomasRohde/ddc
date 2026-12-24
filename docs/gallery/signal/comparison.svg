@@ -1,0 +1,68 @@
+<svg viewBox="0 0 688 440" width="688" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="comparison-title comparison-desc">
+<title id="comparison-title">Where to run the new service</title>
+<desc id="comparison-desc">Four ways to run the service, compared on five needs.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="430" y="24" width="108" height="312" rx="16" fill="rgba(200,29,78,0.06)" stroke="#c81d4e" stroke-width="2.5"/>
+<text x="244" y="51" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Own</text>
+<text x="244" y="70" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">servers</text>
+<text x="364" y="51" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Virtual</text>
+<text x="364" y="70" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">machines</text>
+<text x="484" y="70" fill="#c81d4e" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Containers</text>
+<text x="604" y="70" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Serverless</text>
+<line x1="24" y1="88" x2="664" y2="88" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="24" y="110" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Low cost at start</text>
+<text x="24" y="124" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">First year</text>
+<circle cx="244" cy="112" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="0"/>
+<circle cx="364" cy="112" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="2"/>
+<path d="M 364 112 L 364 102 A 10 10 0 0 1 364 122 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="484" cy="112" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="3"/>
+<path d="M 484 112 L 484 102 A 10 10 0 1 1 474 112 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="604" cy="112" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-score="4"/>
+<line x1="24" y1="136" x2="664" y2="136" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="24" y="158" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Low cost at scale</text>
+<text x="24" y="172" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Third year</text>
+<circle cx="244" cy="160" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-score="4"/>
+<circle cx="364" cy="160" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="2"/>
+<path d="M 364 160 L 364 150 A 10 10 0 0 1 364 170 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="484" cy="160" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="3"/>
+<path d="M 484 160 L 484 150 A 10 10 0 1 1 474 160 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="604" cy="160" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="1"/>
+<path d="M 604 160 L 604 150 A 10 10 0 0 1 614 160 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<line x1="24" y1="184" x2="664" y2="184" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="24" y="213" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Easy to operate</text>
+<circle cx="244" cy="208" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="0"/>
+<circle cx="364" cy="208" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="1"/>
+<path d="M 364 208 L 364 198 A 10 10 0 0 1 374 208 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="484" cy="208" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="3"/>
+<path d="M 484 208 L 484 198 A 10 10 0 1 1 474 208 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="604" cy="208" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-score="4"/>
+<line x1="24" y1="232" x2="664" y2="232" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="24" y="254" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Easy to move</text>
+<text x="24" y="268" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">To another supplier</text>
+<circle cx="244" cy="256" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-score="4"/>
+<circle cx="364" cy="256" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="3"/>
+<path d="M 364 256 L 364 246 A 10 10 0 1 1 354 256 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="484" cy="256" r="10" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" data-score="4"/>
+<circle cx="604" cy="256" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="1"/>
+<path d="M 604 256 L 604 246 A 10 10 0 0 1 614 256 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<line x1="24" y1="280" x2="664" y2="280" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="24" y="309" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Known by the team</text>
+<circle cx="244" cy="304" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="3"/>
+<path d="M 244 304 L 244 294 A 10 10 0 1 1 234 304 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="364" cy="304" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-score="4"/>
+<circle cx="484" cy="304" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="3"/>
+<path d="M 484 304 L 484 294 A 10 10 0 1 1 474 304 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="604" cy="304" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-score="1"/>
+<path d="M 604 304 L 604 294 A 10 10 0 0 1 614 304 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<line x1="24" y1="328" x2="664" y2="328" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="484" y="357" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Easy to operate and to move</text>
+<line x1="24" y1="388" x2="664" y2="388" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="414" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="104" y="402" width="16" height="16" rx="4" fill="#e9edf6"/>
+<text x="112" y="413" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">●</text>
+<text x="128" y="414" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Meets the need</text>
+<rect x="256" y="402" width="16" height="16" rx="4" fill="#e9edf6"/>
+<text x="264" y="413" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">○</text>
+<text x="280" y="414" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Does not meet the need</text>
+</svg>

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { compile, STYLES } from '../src/index.ts';
-import { BOARDS, CHARTS, ORDERS, OTHERS, SETS, randomDiagrams } from './random.ts';
+import { BOARDS, CHARTS, NEW, ORDERS, OTHERS, SETS, randomDiagrams } from './random.ts';
 
 const vendor = path.join(import.meta.dirname, 'vendor/diagram-design'), skill = 'skills/diagram-design/scripts', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-'));
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -20,7 +20,7 @@ const write = (name: string, text: string, style: string) => { const r = compile
 const known = [...examples, ...cases], styles = Object.keys(STYLES);
 for (const style of styles) fs.mkdirSync(path.join(dir, style));
 const files = known.flatMap(d => styles.map(style => ({ ...d, style, file: write(d.name, d.text, style) })));
-const random = [...randomDiagrams(20261224, 60), ...randomDiagrams(1868, 90, OTHERS), ...randomDiagrams(1843, CHARTS.length * 6, CHARTS), ...randomDiagrams(1943, 90, SETS), ...randomDiagrams(1984, 120, BOARDS), ...randomDiagrams(1969, 90, ORDERS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
+const random = [...randomDiagrams(2512, 48, NEW), ...randomDiagrams(20261224, 60), ...randomDiagrams(1868, 90, OTHERS), ...randomDiagrams(1843, CHARTS.length * 6, CHARTS), ...randomDiagrams(1943, 90, SETS), ...randomDiagrams(1984, 120, BOARDS), ...randomDiagrams(1969, 90, ORDERS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
 
 for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['random diagrams', random]] as const) {
   test(`self_check: ${what}`, () => run(`${skill}/self_check.py`, list));

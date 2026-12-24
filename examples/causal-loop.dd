@@ -1,0 +1,20 @@
+causal-loop "Why a product stops growing"
+about "Happy users bring new users, but more users also make the service slow."
+
+factor users "Active users" focal "Both loops go through it"
+factor talk "Word of mouth"
+factor signups "New sign-ups"
+factor load "Load on the service"
+factor speed "Speed"
+factor joy "Satisfaction"
+
+users -> talk same
+talk -> signups same
+signups -> users same
+users -> load same
+load -> speed opposite
+speed -> joy same delay
+joy -> users same
+
+loop "Growth" users talk signups
+loop "Limit to growth" users load speed joy

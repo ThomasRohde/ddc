@@ -104,6 +104,15 @@ The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://g
 - Positions: `quadrant`, `scenarios`
 - Space: `axonometric-plan`, `exploded`
 
+It also has types that are not in diagram-design:
+
+- `capability-map`: what an organisation must be able to do. The layout is CapViz Flush, from [CapViz](https://github.com/ThomasRohde/CapViz): all capabilities have the same size, and the outer edges are in line.
+- `raci`: who does each task, and who answers for it
+- `comparison`: options, compared on some criteria
+- `mindmap`: ideas around one subject
+- `decision-tree`: the program calculates the expected value of each option
+- `causal-loop`: the program finds which loops grow and which loops limit
+
 ## Limits of this version
 
 - It does not draw icons. It gives a warning for each one.

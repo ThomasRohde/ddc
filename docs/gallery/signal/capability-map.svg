@@ -1,0 +1,207 @@
+<svg viewBox="0 0 976 708" width="976" height="708" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="capability-map-title capability-map-desc">
+<title id="capability-map-title">Retail bank</title>
+<desc id="capability-map-desc">What the bank must be able to do, and how good it is at each thing now.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="764" height="264" rx="16" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="47" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Customers</text>
+<rect x="36" y="68" width="296" height="192" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="48" y="90" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Know</text>
+<rect x="48" y="112" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="58" y="131" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Customer</text>
+<text x="58" y="146" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">identification</text>
+<circle cx="61" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="71" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="81" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="91" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="101" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="188" y="112" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="198" y="131" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Segmentation</text>
+<circle cx="201" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="211" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="221" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="231" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="241" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="118" y="184" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="128" y="203" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Consent</text>
+<circle cx="131" cy="236" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="141" cy="236" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="151" cy="236" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="161" cy="236" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="171" cy="236" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="340" y="68" width="436" height="192" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="352" y="90" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Serve</text>
+<rect x="352" y="112" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="362" y="131" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Advice</text>
+<circle cx="365" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="375" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="385" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="395" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="405" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="492" y="112" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="502" y="131" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Complaints</text>
+<circle cx="505" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="515" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="525" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="535" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="545" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="632" y="112" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="642" y="131" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Self-service</text>
+<circle cx="645" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="655" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="665" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="675" cy="164" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="685" cy="164" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="492" y="184" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="502" y="203" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Contact centre</text>
+<circle cx="505" cy="236" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="515" cy="236" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="525" cy="236" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="535" cy="236" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="545" cy="236" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="796" y="24" width="156" height="264" rx="16" fill="rgba(233,237,246,0.50)"/>
+<text x="808" y="47" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Products</text>
+<rect x="808" y="68" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="87" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Product design</text>
+<circle cx="821" cy="120" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="120" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="120" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="851" cy="120" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="120" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="808" y="140" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="159" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Pricing</text>
+<circle cx="821" cy="192" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="192" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="192" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="851" cy="192" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="192" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="808" y="212" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="231" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Product</text>
+<text x="818" y="246" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">catalogue</text>
+<circle cx="821" cy="264" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="264" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="264" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="851" cy="264" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="264" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="24" y="296" width="460" height="336" rx="16" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="319" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Lending</text>
+<rect x="36" y="340" width="436" height="120" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="48" y="362" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Decide</text>
+<rect x="48" y="384" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="58" y="403" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Credit scoring</text>
+<circle cx="61" cy="436" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="71" cy="436" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="81" cy="436" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="91" cy="436" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="101" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="188" y="384" width="132" height="64" rx="16" fill="rgba(200,29,78,0.06)" stroke="#c81d4e" stroke-width="2.5"/>
+<text x="198" y="403" fill="#c81d4e" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Affordability</text>
+<text x="198" y="418" fill="#c81d4e" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">check</text>
+<circle cx="201" cy="436" r="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="211" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="221" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="231" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="241" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="328" y="384" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="338" y="403" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Collateral</text>
+<text x="338" y="418" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">valuation</text>
+<circle cx="341" cy="436" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="351" cy="436" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="361" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="371" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="381" cy="436" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="36" y="468" width="436" height="120" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="48" y="490" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Manage</text>
+<rect x="118" y="512" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="128" y="531" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Loan servicing</text>
+<circle cx="131" cy="564" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="141" cy="564" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="151" cy="564" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="161" cy="564" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="171" cy="564" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="258" y="512" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="268" y="531" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Collections</text>
+<circle cx="271" cy="564" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="281" cy="564" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="291" cy="564" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="301" cy="564" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="311" cy="564" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="492" y="296" width="296" height="336" rx="16" fill="rgba(233,237,246,0.50)"/>
+<text x="504" y="319" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Payments</text>
+<rect x="504" y="340" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="514" y="359" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Domestic</text>
+<text x="514" y="374" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">payments</text>
+<circle cx="517" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="527" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="537" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="547" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="557" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<rect x="644" y="340" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="654" y="359" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Instant</text>
+<text x="654" y="374" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">payments</text>
+<circle cx="657" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="667" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="677" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="687" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="697" cy="392" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="504" y="412" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="514" y="431" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cross-border</text>
+<text x="514" y="446" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">payments</text>
+<circle cx="517" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="527" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="537" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="547" cy="464" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="557" cy="464" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="644" y="412" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="654" y="431" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Card processing</text>
+<circle cx="657" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="667" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="677" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="687" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="697" cy="464" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="574" y="484" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="584" y="503" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Reconciliation</text>
+<circle cx="587" cy="536" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="597" cy="536" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="607" cy="536" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="617" cy="536" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="627" cy="536" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="796" y="296" width="156" height="336" rx="16" fill="rgba(233,237,246,0.50)"/>
+<text x="808" y="319" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Risk and control</text>
+<rect x="808" y="340" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="359" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Fraud detection</text>
+<circle cx="821" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="392" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="851" cy="392" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="392" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="808" y="412" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="431" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Financial crime</text>
+<circle cx="821" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="464" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="851" cy="464" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="464" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="808" y="484" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="503" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Regulatory</text>
+<text x="818" y="518" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">reporting</text>
+<circle cx="821" cy="536" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="536" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="536" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="851" cy="536" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="536" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="808" y="556" width="132" height="64" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="818" y="575" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Operational</text>
+<text x="818" y="590" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">resilience</text>
+<circle cx="821" cy="608" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="831" cy="608" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="841" cy="608" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="851" cy="608" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<circle cx="861" cy="608" r="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<text x="254" y="372" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A new law needs level 3 next year</text>
+<line x1="24" y1="656" x2="952" y2="656" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="682" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="84" y="670" width="36" height="16" rx="4" fill="#e9edf6"/>
+<text x="102" y="681" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">●●○○○</text>
+<text x="128" y="682" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Maturity: 2 of 5</text>
+</svg>

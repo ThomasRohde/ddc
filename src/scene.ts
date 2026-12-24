@@ -12,7 +12,7 @@ export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lif
 export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName', 'body'] as const;
 /** Shapes that are not boxes: bands, layers, the faces of a solid, dots, and the curves and areas of a chart. */
 export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring',
-  'curve', 'ranks', 'wash', 'ridge', 'web', 'orbit', 'point', 'bubble', 'speck', 'clear', 'bead', 'set', 'overlap', 'slab', 'bridge', 'symbol'] as const;
+  'curve', 'ranks', 'wash', 'ridge', 'web', 'orbit', 'point', 'bubble', 'speck', 'clear', 'bead', 'set', 'overlap', 'slab', 'bridge', 'stem', 'symbol'] as const;
 export type BoxRole = typeof BOX_ROLES[number];
 export type AreaRole = typeof AREA_ROLES[number];
 export type LineRole = typeof LINE_ROLES[number];
@@ -22,7 +22,8 @@ export type TextRole = typeof TEXT_ROLES[number];
 export type Data = Record<string, string>;
 
 export type BoxMark = { t: 'box'; role: BoxRole; box: Box; focal?: boolean; optional?: boolean; name?: string[]; sub?: string[]; /** The side of the text, if it is not the usual side of the style. */ align?: 'start' | 'middle'; /** The kind of the node, in its corner. */ tag?: string; /** A short value in the top right corner, such as x3. */ badge?: string; /** Height at the bottom that the layout uses for other marks, so the name stays above it. */ foot?: number; /** From 0 to 1: how strong the fill is, between `fill` and `deep` of the style. */ level?: number; group?: Data; data?: Data; /** Takes the colour of an area, for the legend. */ area?: { area: AreaRole; focal?: boolean; tone?: number; series?: number } };
-export type LineMark = { t: 'line'; role: LineRole; points: Pt[]; focal?: boolean; arrow?: boolean; /** The mark at the end is a circle, or there is an arrowhead at each end. */ head?: 'circle' | 'both'; hops?: Pt[]; /** A curve between two points: a part of an ellipse, clockwise. */ arc?: { rx: number; ry: number }; data?: Data };
+export type Arc = { rx: number; ry: number; back?: boolean };
+export type LineMark = { t: 'line'; role: LineRole; points: Pt[]; focal?: boolean; arrow?: boolean; /** The mark at the end is a circle, or there is an arrowhead at each end. */ head?: 'circle' | 'both'; hops?: Pt[]; /** A curve between two points: a part of an ellipse, clockwise. `back`: the other direction. */ arc?: Arc; data?: Data };
 export type TextMark = { t: 'text'; role: TextRole; text: string; at: Pt; anchor?: 'start' | 'middle' | 'end'; focal?: boolean; 
   /** An area below the text that hides the lines, and the boxes that this area is in. */ mask?: Box; on?: BoxRole[]; data?: Data; /** The text is in this box, so it takes the text colour of the box. */ in?: { role: BoxRole; focal?: boolean; level?: number } };
 /** A path with absolute commands, for example ['M', 0, 0], ['L', 10, 0], ['Z']. */
@@ -49,4 +50,4 @@ export function move(m: Mark, dx: number, dy: number): Mark {
 /** The marks of a group with its own coordinates, in the coordinates of the drawing. */
 export const unshift = (m: Mark): Mark => m.t !== 'group' ? m : { ...m, at: undefined, marks: m.marks.map(q => unshift(m.at ? move(q, m.at.x, m.at.y) : q)) };
 /** The path of a curved line. */
-export const arcPath = (p: Pt[], arc: { rx: number; ry: number }): Path => [['M', p[0].x, p[0].y], ['A', arc.rx, arc.ry, 0, 0, 1, p[1].x, p[1].y]];
+export const arcPath = (p: Pt[], arc: Arc): Path => [['M', p[0].x, p[0].y], ['A', arc.rx, arc.ry, 0, 0, arc.back ? 0 : 1, p[1].x, p[1].y]];
