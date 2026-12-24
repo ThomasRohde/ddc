@@ -8,9 +8,9 @@
 <line x1="156" y1="60" x2="676" y2="60" stroke="#3f4d6b" stroke-width="2"/>
 <line x1="24" y1="140" x2="692" y2="140" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
 <text x="24" y="133" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">release/1.2</text>
-<line x1="364" y1="140" x2="468" y2="140" stroke="#3f4d6b" stroke-width="2"/>
-<path d="M 260,60 L 260,128 Q 260,140 272,140 L 364,140" fill="none" stroke="#3f4d6b" stroke-width="2"/>
-<path d="M 468,140 L 664,140 Q 676,140 676,128 L 676,60" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="364" y1="140" x2="468" y2="140" stroke="#c81d4e" stroke-width="3"/>
+<path d="M 260,60 L 260,128 Q 260,140 272,140 L 364,140" fill="none" stroke="#c81d4e" stroke-width="3"/>
+<path d="M 468,140 L 664,140 Q 676,140 676,128 L 676,60" fill="none" stroke="#c81d4e" stroke-width="3"/>
 <circle cx="156" cy="60" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
 <circle cx="260" cy="60" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
 <circle cx="364" cy="140" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>

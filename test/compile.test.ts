@@ -187,3 +187,20 @@ test('a zone can be in a zone', () => {
   const { scene } = draw('deployment "Shop"\nabout "A shop."\nzone "Region"\n  zone "Cluster"\n    host a "Web" "POD"\n  host b "Data" "DB"\na -> b "SQL"\n');
   const zones = scene.marks.flatMap(m => m.t === 'box' && m.role === 'zone' ? [m.box] : []).sort((p, q) => q.w - p.w); assert.equal(zones.length, 2); const [o, i] = zones; assert.ok(o.x < i.x && o.y < i.y && o.x + o.w > i.x + i.w && o.y + o.h > i.y + i.h);
 });
+test('a flow of a sankey can go past a stage, and does not go behind a node there', () => {
+  const { scene, svg } = draw('sankey "Glass"\nabout "Glass."\nunit "tonnes"\nstage "A"\n  node home "Homes"\nstage "B"\n  node wash "Wash plant"\nstage "C"\n  node new "Bottles"\n  node road "Road"\nhome -> wash 60\nhome -> road 15\nwash -> new 60\n');
+  assert.match(svg, />15</); const bars = scene.marks.flatMap(m => m.t === 'box' && m.role === 'bar' && m.box.w === 12 ? [m.box] : []); assert.equal(bars.length, 4);
+  const wash = [...bars].sort((a, b) => a.x - b.x)[1], past = scene.marks.flatMap(m => m.t === 'area' && m.role === 'ribbon' && m.path.length > 5 ? [m.path] : []); assert.equal(past.length, 1);
+  const [, , y1] = past[0].filter(([c]) => c === 'L')[0] as [string, number, number]; assert.ok(y1 >= wash.y + wash.h || y1 + 15 * wash.h / 60 <= wash.y);
+});
+test('a stage of a sankey can have many nodes', () => {
+  const n = [...'abcdefghijkl']; assert.ok(draw(`sankey "Many"\nabout "Many."\nunit "u"\nstage "A"\n  node src "Source"\nstage "B"\n${n.map(c => `  node ${c} "Node ${c}"`).join('\n')}\n${n.map((c, i) => `src -> ${c} ${i + 5}`).join('\n')}\n`).ok);
+});
+test('an end state on the main path goes below its source if the drawing is wide', () => {
+  const { scene } = draw('state "Permit"\nabout "A permit."\nstate a "Asked" initial\nstate b "In review"\nstate c "Granted" focal "Work must start in 2 years"\nstate d "Expired" final\nstate e "Refused" final\nmain a -> b -> c -> d\na -> b "city reads it"\nb -> a "drawing missing" return\nb -> c "city agrees"\nc -> d "no work in 2 years"\nb -> e "breaks a rule"\nc -> b "plan changes" return\n');
+  const box = (n: string) => scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === n ? [m.box] : [])[0]; assert.ok(box('Expired').y > box('Granted').y); assert.equal(box('Expired').x, box('Granted').x);
+});
+test('two branches from one commit go to different sides of the first branch', () => {
+  const { scene } = draw('git-graph "Two"\nabout "Two."\nbranch main "main"\ncommit a "Start" on main\nbranch f "reports" from a\nbranch h "patch" from a\ncommit c "Report" on f\ncommit e "Close hole" on h focal\nmerge g "One" on main from e\nmerge i "Two" on main from c\n');
+  const y = (t: string) => scene.marks.flatMap(m => m.t === 'text' && m.text === t ? [m.at.y] : [])[0]; assert.ok(y('patch') < y('main') && y('main') < y('reports'));
+});

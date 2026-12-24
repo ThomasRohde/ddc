@@ -114,6 +114,7 @@ A data platform from sources to users, by phase.
 ```
 high-level "Title"
 source id "text" ["text"] [icon name]
+platform "text"
 phase "text"
   component id "text" ["text"] [icon name] [focal "why"]
 consumer|bar id "text" ["text"] [icon name]
@@ -123,11 +124,11 @@ from -> to ["text"] [async] [focal "why"] [return]
 
 Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
 
-A `consumer` is a user or a team, on the right of the platform. A tool that reads a store and writes back to it goes in the phase of the store, with two arrows: `store -> tool "raw data"` and `tool -> store "tables"`.
+A `consumer` is a user or a team, on the right of the platform. A tool that reads a store and writes back to it goes in the phase of the store, with two arrows: `store -> tool "raw data"` and `tool -> store "tables"`. `platform` is the name on the frame. Give each item an icon, if there is one that fits.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); consumer: up to 6 (more than 4 gives a warning); bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
+Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); consumer: up to 6 (more than 4 gives a warning); platform: up to 1; bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [high-level.dd](../examples/high-level.dd)
 
@@ -187,7 +188,7 @@ from -> to ["text"] [async] [focal "why"] [return]
 
 Necessary: at least 1 `zone`; at least 1 `host`.
 
-A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts.
+A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts. An arrow starts at the host that acts, and its text says what it does: `worker -> queue "reads jobs"`, not `queue -> worker "jobs"`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -260,6 +261,8 @@ from -> to ["text"] [focal "why"] [return]
 
 Necessary: at least 2 `state`.
 
+`main` is the usual path. An end that is not usual, such as "Lost" or "Cancelled", does not go in it: the drawing puts it below its source.
+
 Limits: state: 2 to 14 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 28 characters; focal: up to 2. This type has **hints**.
 
 Examples: [state.dd](../examples/state.dd)
@@ -295,7 +298,7 @@ from -> to ["text"] [async] [focal "why"] [return]
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
-`stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. `code` is a short name for the lane, if it has one.
+`stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. A task that uses what the task before it made needs an `in`. `code` is a short name for the lane, if it has one.
 
 Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 18 (more than 12 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
 
@@ -315,7 +318,7 @@ from -> to ["text"] [async] [focal "why"] [return]
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
-`stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. `code` is a short name for the lane, if it has one.
+`stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. A task that uses what the task before it made needs an `in`. `code` is a short name for the lane, if it has one.
 
 Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
 
@@ -351,7 +354,7 @@ from -> to 10 [focal "why"]
 
 Necessary: 1 `unit`; at least 2 `stage`; at least 3 `node`.
 
-Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.
+A flow can go past a stage: do not invent a node such as "No treatment". Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.
 
 Limits: stage: 2 to 5; node: 3 to 14 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); focal: up to 2.
 
@@ -514,7 +517,7 @@ from -> to "text" [async] [focal "why"] [return]
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
 
-An arrow from an item to itself is a step that it does alone, such as `door -> door "open"`. Do not draw such a step as an answer to a different item. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
+An arrow from an item to itself is a step that it does alone, such as `door -> door "open"`. Do not draw such a step as an answer to a different item. An item is active from a call until its answer, so give each call its `return`. Only an answer is a `return`: a command, such as "show red light", is a new call, also if it goes back. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -705,7 +708,7 @@ stage "text"
 
 Necessary: at least 4 `stage`.
 
-A stage needs only the lines that it has: an empty cell shows as a dash. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.
+A stage needs only the lines that it has: an empty cell shows as a dash. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system. If a stage has only one line, put it in the stage before or after it. Leave out `evidence` if only one stage has it.
 
 Limits: stage: 4 to 7 (more than 6 gives a warning); focal: up to 1.
 

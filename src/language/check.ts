@@ -249,7 +249,7 @@ const RULES: Record<string, Rule> = {
   state: (m, err, of) => { const i = of('state').filter(x => x.flags.has('initial')); if (i.length !== 1) err(i[1]?.line ?? 1, `${i.length} states are marked "initial". Mark exactly one.`); for (const x of of('state')) if (x.flags.has('final') && m.links.some(l => l.from === x.id)) err(x.line, 'a "final" state cannot have an outgoing arrow.'); },
   process: cells, 'data-flow': cells,
   sankey: (m, err, of) => { const st = of('stage'), at = (id: string) => st.findIndex(s => s.children.some(c => c.id === id)); const sum = (f: (l: Link) => boolean) => m.links.filter(f).reduce((a, l) => a + E6(l.args[0]), 0);
-    for (const l of m.links) { if (!(l.args[0] > 0)) err(l.line, 'a quantity must be more than 0.'); if (at(l.to) !== at(l.from) + 1) err(l.line, 'a flow must go to the next stage.'); }
+    for (const l of m.links) { if (!(l.args[0] > 0)) err(l.line, 'a quantity must be more than 0.'); if (at(l.to) <= at(l.from)) err(l.line, 'a flow must go to a later stage.'); }
     for (const n of st.slice(1, -1).flatMap(s => s.children)) { const i = sum(l => l.to === n.id), o = sum(l => l.from === n.id); if (i !== o) err(n.line, `"${n.id}" receives ${i / 1e6}, but sends ${o / 1e6}. The two values must be equal.`); } },
   'db-schema': (_m, err, of, warn) => { for (const t of of('table')) { const c = t.children.filter(x => x.kind === 'column'); many(c, [8, 14], 'columns', `Write "more ${c.length - 13}" for the others.`, err, warn); } many(of('column').filter(c => c.props.references), [6, 12], 'foreign keys', 'Make two diagrams.', err, warn);
     for (const c of of('column')) { const r = c.props.references; if (!r) { if (c.flags.has('cascade')) err(c.line, '"cascade" needs "references".'); continue; }

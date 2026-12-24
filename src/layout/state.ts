@@ -6,11 +6,17 @@ import { layoutGraph, type Graph } from './graph.ts';
 
 const DOT = 12, RING = 16, PAGE = 1060;
 /** The end ring of a side state can be on any clear side of it. Then it does not use the place of a different state. */
-export function state(m: Model, style: Style): Drawing { return draw(m, style, true) ?? draw(m, style, false)!; }
+export function state(m: Model, style: Style): Drawing {
+  const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], best = (path: string[]) => draw(m, style, true, path) ?? draw(m, style, false, path)!, usual = best(main), end = main.at(-1);
+  // If the drawing is wide and has a second row, the last end state can also be below its source.
+  const count = (d: Drawing) => new Set(d.marks.flatMap(q => q.t === 'box' && q.role === 'step' ? [q.box.y] : [])).size, rows = count(usual);
+  if (main.length < 4 || rows < 2 || usual.area.w < 3 * usual.area.h || !items(m, 'state').find(x => x.id === end)!.flags.has('final') || m.links.some(l => l.from === end || l.to === end && l.from !== main.at(-2))) return usual;
+  const other = best(main.slice(0, -1)); return other.area.w < usual.area.w && count(other) <= rows ? other : usual;
+}
 
-function draw(m: Model, style: Style, free: boolean): Drawing | null {
+function draw(m: Model, style: Style, free: boolean, main: string[]): Drawing | null {
   const states = items(m, 'state'), index = new Map(states.map((x, i) => [x.id!, i])), id = (l: string[]) => l.map(x => index.get(x)!), n = states.length;
-  const sizes = states.map(x => nodeSize(style, x.args[0], x.args[1])), main = m.hints.find(h => h.kind === 'main')?.ids ?? [], first = states.findIndex(x => x.flags.has('initial')), ends = states.flatMap((x, i) => x.flags.has('final') ? [i] : []);
+  const sizes = states.map(x => nodeSize(style, x.args[0], x.args[1])), first = states.findIndex(x => x.flags.has('initial')), ends = states.flatMap((x, i) => x.flags.has('final') ? [i] : []);
   // A state that only goes back to where it came from is a detour. It can be above or below that state.
   const aside = (l: Link) => !l.flags.has('return') && l.from !== l.to && !main.includes(l.to) && m.links.every(q => q === l || (q.from !== l.to && q.to !== l.to) || (q.from === l.to && q.to === l.from && q.flags.has('return'))) && m.links.some(q => q.from === l.to && q.to === l.from) && !states[index.get(l.to)!].flags.has('final');
   // A state that has only one neighbour, and is not on the main path, can also be directly below or above it.
