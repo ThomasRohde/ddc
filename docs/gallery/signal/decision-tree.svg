@@ -36,7 +36,7 @@
 <path d="M 556 214.63 L 571 206.63 L 571 222.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="580" y="220" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">300</text>
 <circle cx="378" cy="192.63" r="13" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
-<rect x="356" y="210.63" width="44" height="22" rx="5.5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.5"/>
+<rect x="356" y="210.63" width="44" height="22" rx="5.5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
 <text x="378" y="227" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">470</text>
 <text x="207" y="290" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Keep the old one</text>
 <text x="430" y="270" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">It holds</text>
@@ -60,6 +60,6 @@
 <text x="128" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Decision</text>
 <circle cx="220" cy="390" r="5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
 <text x="240" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Chance, with the expected value after the cost</text>
-<rect x="548" y="384" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.5"/>
+<rect x="548" y="384" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
 <text x="580" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Best value</text>
 </svg>

@@ -12,6 +12,11 @@
 <path d="M 508 111 C 686 111 686 105 864 105 L 864 268.33 C 686 268.33 686 274.33 508 274.33 Z" fill="rgba(242,247,253,0.16)" stroke="#173a63" stroke-width="1"/>
 <path d="M 508 316.33 C 686 316.33 686 268.33 864 268.33 L 864 361.67 C 686 361.67 686 409.67 508 409.67 Z" fill="rgba(242,247,253,0.16)" stroke="#173a63" stroke-width="1"/>
 <path d="M 508 409.67 C 686 409.67 686 373.67 864 373.67 L 864 397 C 686 397 686 433 508 433 Z" fill="rgba(255,209,102,0.45)" stroke="#173a63" stroke-width="1"/>
+<text x="318" y="196" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7,000</text>
+<text x="686" y="193" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7,000</text>
+<text x="318" y="357" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000</text>
+<text x="686" y="343" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4,000</text>
+<text x="686" y="407" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1,000</text>
 <rect x="128" y="111" width="12" height="280" fill="#f2f7fd"/>
 <text x="116" y="248" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.04em">CI MINUTES</text>
 <text x="116" y="263" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">12,000 minutes</text>

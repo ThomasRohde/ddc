@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { check, compile, DRAWN, STYLES } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
+import type { Mark } from '../src/scene.ts';
 import { causalLoop, loopKind } from '../src/layout/causal-loop.ts';
 import { expected } from '../src/layout/decision-tree.ts';
 import { NEW, randomDiagrams } from './random.ts';
@@ -78,6 +79,21 @@ test('the reason for the focus is near its item or in the legend', () => {
   assert.ok(draw(plan.replace(' "Decides the date"', '')).svg.includes('Most important task'));
   for (const { name, text } of examples) { const why = text.match(/focal "([^"]+)"/)?.[1]; if (!why) continue; for (const style of Object.keys(STYLES)) for (const word of why.split(' ')) assert.ok(draw(text, { style }).svg.split('</desc>')[1].includes(word), `${name} in ${style} does not show "${why}"`); }
   assert.match(check(plan.replace('Decides the date', 'x'.repeat(41))).errors[0].msg, /41 characters/);
+});
+
+test('the drawing shows the facts that the text has', () => {
+  const svg = (text: string) => draw(text).svg.split('</desc>')[1], has = (text: string, ...facts: string[]) => { for (const f of facts) assert.ok(svg(text).includes(`>${f}<`), f); };
+  has('gantt "A"\nabout "B."\nphase "C"\n  task "D" 2027-01-04 to 2027-01-15\nmarker "E" 2027-01-18', '4 Jan \u2013 15 Jan', 'E · 18 JAN');
+  has('sankey "A"\nabout "B."\nunit "GWh"\nstage "S"\n  node a "A1"\nstage "T"\n  node b "B1"\n  node c "C1"\nstage "U"\n  node d "D1"\na -> b 7\na -> c 5\nb -> d 7\nc -> d 5', '7', '5', '12 GWh');
+  has('streamgraph "A"\nabout "B."\nunit "u"\ncolumns "1" "2" "3"\nseries "X" 3 4 26\nseries "Y" 20 15 10', '3', '26', '20', '10', 'Total 23', 'Total 36');
+  has('axonometric-plan "A"\nabout "B."\nunit "cm"\nplate 600 400\nroom "R" at 0 0 size 600 400\n  box "Table" at 100 100 size 200 160', '600 × 400 cm', 'Table 200 × 160', 'Floor 600 × 400 cm');
+});
+
+test('one process has its inputs on the left, its outputs on the right and its enzyme above', () => {
+  const r = compile('sbgn "T"\nabout "A."\nmolecule a "Lactose"\nmolecule b "Water"\nmolecule e "Lactase"\nprocess p "Hydrolysis"\nmolecule c "Glucose"\nmolecule d "Galactose"\na -> p\nb -> p\np -> c\np -> d\ne -> p modulates\n'); assert.ok(r.ok);
+  const flat = (l: Mark[]): Mark[] => l.flatMap(m => m.t === 'group' ? flat(m.marks) : [m]), at = (n: string) => flat(r.scene.marks).flatMap(m => m.t === 'box' && m.name?.join(' ') === n ? [m] : [])[0];
+  assert.equal(at('Lactase').role, 'protein'); assert.equal(at('Water').role, 'molecule');
+  assert.ok(at('Lactose').box.x < at('Lactase').box.x && at('Lactase').box.x < at('Glucose').box.x && at('Lactose').box.y === at('Glucose').box.y && at('Lactase').box.y < at('Lactose').box.y);
 });
 
 // The original has a script for this type, but it needs fixed words ("64 complete") and one file format. This is its geometry check.

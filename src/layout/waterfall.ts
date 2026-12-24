@@ -16,7 +16,7 @@ export function waterfall(m: Model, style: Style): Drawing {
   const ticks: number[] = []; for (let v = floor; v <= top + step / 2; v += step) ticks.push(Math.round(v * E) / E);
   const H = 360, k = H / (top - floor), at = (v: number) => Math.round(H - (v - floor) * k), show = (v: number) => (v < 0 ? '\u2212' : '') + number(v);
   const left = Math.ceil(Math.max(...ticks.map(t => textWidth(style, 'tick', show(t)))) / 4) * 4 + 8, pitch = Math.max(112, Math.min(152, Math.round(880 / bars.length / 8) * 8)), w = Math.round(pitch * 0.66 / 8) * 8, W = pitch * bars.length + 24, x = (i: number) => 12 + pitch * i + (pitch - w) / 2;
-  const marks: Mark[] = [textMark('zone', unit, -left, -28)];
+  const marks: Mark[] = [textMark('category', unit, -left, -28)];
   for (const t of ticks) marks.push({ t: 'line', role: t === 0 ? 'axis' : 'grid', points: [{ x: 0, y: at(t) }, { x: W, y: at(t) }] }, textMark('tick', show(t), -8, at(t) + Math.round(style.text.tick.size * 0.35), { anchor: 'end' }));
   marks.push({ t: 'line', role: 'axis', points: [{ x: 0, y: 0 }, { x: 0, y: H }] });
   spans.slice(0, -1).forEach((s, i) => marks.push({ t: 'line', role: 'carry', points: [{ x: x(i) + w, y: at(s.to) }, { x: x(i + 1), y: at(s.to) }], data: { carry: String(s.to) } }));
@@ -31,7 +31,7 @@ export function waterfall(m: Model, style: Style): Drawing {
   const legend: LegendEntry[] = [{ box: 'total', text: 'Total' }];
   if (bars.some(b => b.kind === 'change' && b.args[1] > 0 && !isFocal(b))) legend.push({ box: 'increase', text: 'Increase' });
   if (bars.some(b => b.kind === 'change' && b.args[1] < 0 && !isFocal(b))) legend.push({ box: 'decrease', text: 'Decrease' });
-  const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: f.args[1] > 0 ? 'Most important (increase)' : 'Most important (decrease)' });
-  const head = 28 + Math.ceil(style.text.zone.size);
+  const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: 'Most important' });
+  const head = 28 + Math.ceil(style.text.category.size);
   return { marks, area: { x: -left, y: -head, w: left + W, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend, notes };
 }

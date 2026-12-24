@@ -6,7 +6,7 @@ import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from
 
 /** A footprint on the plate, with round corners of radius `r`. */
 export type Foot = { x0: number; y0: number; x1: number; y1: number; r: number };
-type Solid = { foot: Foot; z: number; h: number; kind: 'wall' | 'furniture' | 'building' | 'tree' | 'rack'; name?: string; label?: string; focal: boolean };
+type Solid = { foot: Foot; z: number; h: number; kind: 'wall' | 'furniture' | 'building' | 'tree' | 'rack'; name?: string; label?: string; size?: string; focal: boolean };
 
 const SPAN = 720, SLAB = 6, WALL = 22, TRUNK = 8, S2 = Math.SQRT2, S = Math.SQRT1_2, r2 = (v: number) => Math.round(v * 100) / 100;
 /** Two units to the side are one unit down, so the lines of the floor have the same slope in both directions. */
@@ -42,6 +42,10 @@ const touch = (a: Foot, b: Foot) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 &&
 /** The parts of `a` that are not in `b`. */
 const minus = (a: Foot, b: Foot): Foot[] => !touch(a, b) ? [a] : [{ ...a, x1: b.x0 }, { ...a, x0: b.x1 }, { ...a, x0: Math.max(a.x0, b.x0), x1: Math.min(a.x1, b.x1), y1: b.y0 }, { ...a, x0: Math.max(a.x0, b.x0), x1: Math.min(a.x1, b.x1), y0: b.y1 }].filter(p => p.x1 - p.x0 > 0.01 && p.y1 - p.y0 > 0.01);
 
+/** Is a point of the page on the solid? */
+const within = (c: Box, x: number, y: number, s: Solid) => { if (x < c.x || x > c.x + c.w || y < c.y || y > c.y + c.h) return false; const f = s.foot, left = iso(f.x0, f.y1, 0), back = iso(f.x0, f.y0, 0), right = iso(f.x1, f.y0, 0), front = iso(f.x1, f.y1, 0);
+  const top = x < back.x ? left.y - (x - left.x) / 2 : back.y + (x - back.x) / 2, low = x < front.x ? left.y + (x - left.x) / 2 : front.y - (x - front.x) / 2; return x >= left.x - 3 && x <= right.x + 3 && y >= top - s.z - s.h - 3 && y <= low - s.z + 3; };
+
 /** How much of the top of `f`, at the height `z`, is behind a solid. A solid that stands on `f` does not count. */
 function hidden(f: Foot, z: number, solids: Solid[]): number {
   const N = 8, others = solids.filter(s => !touch(s.foot, f)); let count = 0;
@@ -68,12 +72,14 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
     const side = (a: number, b: number, end: number) => { let lo = r2(Math.min(a, b) * k), hi = r2(Math.max(a, b) * k); if (hi - lo < min) { lo = Math.max(0, Math.min((lo + hi - min) / 2, end - min)); hi = lo + min; } return [lo, hi]; };
     const [x0, x1] = side(ax, bx, plate.x1), [y0, y1] = side(ay, by, plate.y1); return { x0, y0, x1, y1, r: 0 }; };
 
+  /** The size in the text, if there is a unit. */
+  const sized = (x: Item) => unit && x.props.size ? `${x.props.size[0]} \u00d7 ${x.props.size[1]}` : undefined;
   const rooms = items(m, 'room').map(x => ({ x, foot: foot(x) })), solids: Solid[] = [], walls: Foot[] = [];
   for (const w of items(m, 'wall')) { let parts = [foot(w, 4)]; for (const b of [...walls]) parts = parts.flatMap(p => minus(p, b)); walls.push(...parts); }
   for (const f of walls) solids.push({ foot: f, z: SLAB, h: WALL, kind: 'wall', focal: false });
   const high = (x: Item, usual: number) => 'height' in x.props ? Math.max(2, r2(x.props.height * k)) : usual;
   for (const x of items(m, 'building')) solids.push({ foot: foot(x), z: SLAB, h: high(x, 36), kind: 'building', name: x.args[0], focal: isFocal(x) });
-  for (const x of items(m, 'box', 'rack')) solids.push({ foot: foot(x), z: SLAB, h: high(x, x.kind === 'rack' ? 26 : 12), kind: x.kind === 'rack' ? 'rack' : 'furniture', label: x.args[0], focal: false });
+  for (const x of items(m, 'box', 'rack')) solids.push({ foot: foot(x), z: SLAB, h: high(x, x.kind === 'rack' ? 26 : 12), kind: x.kind === 'rack' ? 'rack' : 'furniture', label: x.args[0], size: sized(x), focal: false });
   for (const t of items(m, 'tree')) { const [cx, cy] = at(t.props.at).map(v => v * k), away = solids.map(({ foot: f }) => Math.max(f.x0 - cx, cx - f.x1, f.y0 - cy, cy - f.y1) - 1), r = r2(Math.max(3, Math.min(10, cx, cy, plate.x1 - cx, plate.y1 - cy, ...away)));
     const x0 = r2(cx - r), y0 = r2(cy - r); solids.push({ foot: { x0, y0, x1: x0 + 2 * r, y1: y0 + 2 * r, r }, z: SLAB + TRUNK, h: r2(r * 1.4), kind: 'tree', focal: false }); }
 
@@ -87,14 +93,12 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
   for (const s of order) { const f = s.foot, marks: Mark[] = [];
     if (s.kind === 'tree') { const c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, 0); marks.push({ t: 'line', role: 'rule', points: [{ x: c.x, y: c.y - SLAB }, { x: c.x, y: c.y - s.z }] }); }
     marks.push(...prism(f, s.z, s.z + s.h, s.focal));
-    if (s.label) { const c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, s.z + s.h), role = 'sub', w = textWidth(style, role, s.label);
-      if (w / 4 + style.text[role].size / 2 <= Math.min(f.x1 - f.x0, f.y1 - f.y0) / 2) marks.push(textMark(role, s.label, c.x, middle(style, role, c.y - 6, 12), { anchor: 'middle' })); else warnings.push(`The box "${s.label}" is too small for its name. The drawing has the box, but not the name.`); }
     ground.push({ t: 'group', data: { box: '', rect: rect(f), z: String(s.z), h: String(s.h), kind: s.kind, ...(s.name ? { name: s.name } : {}), ...(s.focal ? { focal: '' } : {}) }, marks }); }
 
   // Each name is in its room or on its roof, near the middle, where it hides the least.
   const nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), H = 32;
   const places = [...rooms.map(r => ({ x: r.x, foot: r.foot, z: SLAB, roof: undefined as Solid | undefined })), ...items(m, 'building').map(x => { const s = solids.find(s => s.name === x.args[0] && s.kind === 'building')!; return { x, foot: s.foot, z: s.z + s.h, roof: s }; })].sort((a, b) => a.x.line - b.x.line);
-  const tags = places.map(({ x, foot: f, z, roof }) => { const lines = wrap(style, 'name', x.args[0], 150), sub = x.args[1] ? wrap(style, 'sub', x.args[1], 170) : [], w = snap(Math.max(...lines.map(l => textWidth(style, 'name', l)), ...sub.map(l => textWidth(style, 'sub', l))) + 16), h = Math.max(H, Math.ceil(lines.length * nh + sub.length * sh + 8));
+  const tags = places.map(({ x, foot: f, z, roof }) => { const lines = wrap(style, 'name', x.args[0], 150), own = sized(x), sub = [...x.args[1] ? wrap(style, 'sub', x.args[1], 170) : [], ...own && !own.split(' \u00d7 ').every(n => String(x.args[1] ?? '').includes(n)) ? [`${own} ${unit}`] : []], w = snap(Math.max(...lines.map(l => textWidth(style, 'name', l)), ...sub.map(l => textWidth(style, 'sub', l))) + 16), h = Math.max(H, Math.ceil(lines.length * nh + sub.length * sh + 8));
     const spots = Array.from({ length: 81 }, (_, i) => { const u = (1 + i % 9) / 10, v = (1 + Math.floor(i / 9)) / 10, at = { x: r2(f.x0 + (f.x1 - f.x0) * u), y: r2(f.y0 + (f.y1 - f.y0) * v) }, p = iso(at.x, at.y, z), box = { x: p.x - w / 2, y: p.y - 16, w, h };
       const corners = [[0, 0], [w, 0], [0, h], [w, h]].filter(([a, b]) => { const X = box.x + a, Y = box.y + b + z, px = Y + X / 2, py = Y - X / 2; return px < f.x0 || px > f.x1 || py < f.y0 || py > f.y1; }).length;
       const hides = solids.reduce((a, s) => { if (s === roof) return a; const c = cover(s), o = Math.max(0, Math.min(c.x + c.w, box.x + w) - Math.max(c.x, box.x)) * Math.max(0, Math.min(c.y + c.h, box.y + h) - Math.max(c.y, box.y)); return a + o / (w * h) + (o ? 0.2 : 0); }, 0);
@@ -109,9 +113,19 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
     for (const l of t.lines) { marks.push(textMark('name', l, b.x + b.w / 2, Math.round(y + nh * 0.78), { anchor: 'middle', focal, in: inside, data: { role: 'name' } })); y += nh; } for (const l of t.sub) { marks.push(textMark('sub', l, b.x + b.w / 2, Math.round(y + sh * 0.78), { anchor: 'middle', in: inside })); y += sh; }
     ground.push({ t: 'group', data: { role: 'tag', name: t.x.args[0], at: `${t.best.at.x} ${t.best.at.y} ${r2(t.z)}` }, marks }); }
 
+  // The name of a box, and its size, are on its top if there is space. If not, they are on the floor near it.
+  const names: Box[] = [], onFloor = (b: Box) => [[0, 0], [b.w, 0], [0, b.h], [b.w, b.h]].every(([a, c]) => { const X = b.x + a, Y = b.y + c + SLAB, px = Y + X / 2, py = Y - X / 2; return px >= 0 && px <= plate.x1 && py >= 0 && py <= plate.y1; });
+  for (const s of solids) if (s.label) { const f = s.foot, c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, s.z + s.h), role = 'sub', full = s.size ? `${s.label} ${s.size}` : s.label, lh = style.text[role].size + 2, half = Math.min(f.x1 - f.x0, f.y1 - f.y0) / 2;
+    const fits = (t: string) => textWidth(style, role, t) / 4 + style.text[role].size / 2 + 2 <= half, own = cover(s), put = (t: string, x: number, y: number) => { names.push({ x: x - textWidth(style, role, t) / 2, y, w: textWidth(style, role, t), h: lh }); ground.push(textMark(role, t, x, middle(style, role, y, lh), { anchor: 'middle' })); };
+    if (fits(full) && !order.slice(order.indexOf(s) + 1).some(o => overlaps(cover(o), { x: c.x - 8, y: c.y - 6, w: 16, h: 12 }))) { put(full, c.x, c.y - lh / 2); continue; }
+    const w = textWidth(style, role, full); if (s.size && Math.max(textWidth(style, role, s.label), textWidth(style, role, s.size)) / 4 + lh + 2 <= half) { put(s.label, c.x, c.y - lh); put(s.size, c.x, c.y); continue; }
+    const spots = Array.from({ length: 13 * 17 }, (_, i) => { const x = own.x - w / 2 + (own.w + w) * (i % 13) / 12, y = own.y - lh - 6 + (own.h + lh + 14) * Math.floor(i / 13) / 16; return { x, y, box: { x: x - w / 2, y, w, h: lh }, far: Math.abs(x - own.x - own.w / 2) * 0.6 + Math.abs(y + lh / 2 - own.y - own.h / 2) + (y < own.y + own.h / 2 ? 12 : 0) }; }).sort((a, b) => a.far - b.far);
+    const free = (b: Box) => onFloor(b) && ![...names, ...tags.map(t => t.best.box)].some(o => overlaps(o, b, 3)) && !solids.some(o => overlaps(cover(o), b) && [[0, 0], [w / 2, 0], [w, 0], [0, lh], [w / 2, lh], [w, lh]].some(([a, c]) => within(cover(o), b.x + a, b.y + c, o)));
+    const spot = spots.find(q => free(q.box)); if (spot) put(full, spot.x, spot.y); else if (fits(s.label)) put(s.label, c.x, c.y - lh / 2); else warnings.push(`The box "${s.label}" is too small for its name. The drawing has the box, but not the name.`); }
+
   const boxes = [...solids.map(cover), ...tags.map(t => t.best.box), cover({ foot: plate, z: 0, h: SLAB, kind: 'wall', focal: false })], x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y)), area = { x, y, w: Math.max(...boxes.map(b => b.x + b.w)) - x, h: Math.max(...boxes.map(b => b.y + b.h)) - y };
   const legend: LegendEntry[] = []; if (places.some(p => isFocal(p.x))) legend.push({ area: places.find(p => isFocal(p.x))!.roof ? 'right' : 'floor', focal: true, text: places.find(p => isFocal(p.x))!.roof ? 'Most important building' : 'Most important room' });
-  if (items(m, 'road').length) legend.push({ area: 'road', text: 'Road' }); if (unit) legend.push({ area: 'solid', text: `Plate: ${PW} x ${PD} ${unit}` });
+  if (items(m, 'road').length) legend.push({ area: 'road', text: 'Road' }); if (unit) { const thick = new Set(items(m, 'wall').map(w => { const [a, b] = w.props.size ?? [w.props.to[0] - w.props.at[0], w.props.to[1] - w.props.at[1]]; return r2(Math.min(Math.abs(a), Math.abs(b))); })), wall = [...thick][0]; legend.push({ plain: true, text: `${rooms.length ? 'Floor' : 'Site'} ${PW} \u00d7 ${PD} ${unit}${thick.size === 1 && wall ? `, walls ${wall} ${unit}` : ''}` }); }
   const hides = places.filter(p => hidden(p.foot, p.z, solids) >= 0.7).map(p => p.x.args[0] as string);
   return { drawing: { marks: [{ t: 'group', data: { 'axo-plan': '' }, origin: { x: 0, y: 0 }, marks: ground }], area, legend, warnings }, hides };
 }

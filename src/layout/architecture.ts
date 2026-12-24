@@ -44,7 +44,7 @@ export function architecture(m: Model, style: Style): Drawing {
   if (areas.some(a => a.kind === 'admin')) legend.push({ box: 'admin', text: 'Administrative area' });
   if (areas.some(a => a.kind === 'network')) legend.push({ box: 'network', text: 'Network' });
   if (arrows.some(isFocal) && !nodes.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important' });
-  if (used('flow') && (used('return') || used('async') || endpoints.length)) legend.push({ line: 'flow', text: 'Call' });
+  if (used('flow') && (used('async') || endpoints.length)) legend.push({ line: 'flow', text: 'Call' });
   if (used('return')) legend.push({ line: 'return', text: 'Return' });
   if (used('async')) legend.push({ line: 'async', text: 'Event' });
   if (endpoints.length) legend.push({ line: 'private', text: 'Private link' });

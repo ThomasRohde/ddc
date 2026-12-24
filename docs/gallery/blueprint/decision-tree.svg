@@ -6,7 +6,7 @@
 <rect width="100%" height="100%" fill="url(#decision-tree-bg)"/>
 <path d="M 197,192.5 L 213,192.5 L 213,86.5 L 369,86.5" fill="none" stroke="#f2f7fd" stroke-width="1"/>
 <path d="M 197,192.5 L 213,192.5 L 213,298.5 L 369,298.5" fill="none" stroke="#f2f7fd" stroke-width="1"/>
-<line x1="197" y1="192.5" x2="369" y2="192.5" stroke="#ffd166" stroke-width="1.6"/>
+<line x1="197" y1="192.5" x2="369" y2="192.5" stroke="#ffd166" stroke-width="1.8"/>
 <path d="M 395,86.5 L 418,86.5 L 418,66.5 L 554,66.5" fill="none" stroke="#f2f7fd" stroke-width="1"/>
 <path d="M 395,86.5 L 418,86.5 L 418,106.5 L 554,106.5" fill="none" stroke="#f2f7fd" stroke-width="1"/>
 <path d="M 395,192.5 L 418,192.5 L 418,172.5 L 554,172.5" fill="none" stroke="#f2f7fd" stroke-width="1"/>
@@ -37,7 +37,7 @@
 <path d="M 554 212.5 L 569 204.5 L 569 220.5 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
 <text x="578" y="216" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">300</text>
 <circle cx="382" cy="192.5" r="13" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
-<rect x="362" y="210.5" width="40" height="22" fill="#173a63"/><rect x="362" y="210.5" width="40" height="22" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<rect x="362" y="210.5" width="40" height="22" fill="#173a63"/><rect x="362" y="210.5" width="40" height="22" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
 <text x="382" y="225" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">470</text>
 <text x="227" y="291" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Keep the old one</text>
 <text x="432" y="272" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">It holds</text>
@@ -61,6 +61,6 @@
 <text x="132" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Decision</text>
 <circle cx="220" cy="390" r="5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
 <text x="240" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Chance, with the expected value after the cost</text>
-<rect x="540" y="384" width="20" height="12" fill="#173a63"/><rect x="540" y="384" width="20" height="12" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<rect x="540" y="384" width="20" height="12" fill="#173a63"/><rect x="540" y="384" width="20" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
 <text x="572" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Best value</text>
 </svg>

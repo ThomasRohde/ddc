@@ -28,7 +28,7 @@
 <text x="538.94" y="121" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">−</text>
 <text x="476.14" y="254" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
 <text x="282.36" y="181" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
-<rect x="203.91" y="132.5" width="119.04" height="31" fill="#173a63"/><rect x="203.91" y="132.5" width="119.04" height="31" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/><text x="263.43" y="152" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ACTIVE USERS</text>
+<rect x="203.91" y="132.5" width="119.04" height="31" fill="#173a63"/><rect x="203.91" y="132.5" width="119.04" height="31" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/><text x="263.43" y="152" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ACTIVE USERS</text>
 <text x="91.02" y="230" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WORD OF MOUTH</text>
 <text x="91.02" y="75" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NEW SIGN-UPS</text>
 <text x="399.59" y="39" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">LOAD ON THE</text>
@@ -52,6 +52,6 @@
 <rect x="248" y="322" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
 <text x="258" y="333" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">||</text>
 <text x="276" y="333" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Delay</text>
-<rect x="336" y="324" width="20" height="12" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<rect x="336" y="324" width="20" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
 <text x="368" y="333" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Both loops go through it</text>
 </svg>
