@@ -2,6 +2,8 @@
 
 This is ddc before the drawings were improved with these results. The ddc drawings come from commit ca7a772 on main.
 
+The verdicts and scores for "architecture, over-limit" are not correct. Some of its pages have two drawings, and the judge saw only the first one. Without this request, the judge preferred the original 84 times and ddc 12 times.
+
 The rows "No correction after a check" were corrected by hand. The script also counted things that were not corrections, such as a script that an agent printed. The field `corrections` in runs.jsonl still has the numbers of the script.
 
 Two ddc drawings of the waterfall (repeat 2) use the `signal` style, because the agent chose it. The judge could see that difference, and preferred them 4 times out of 4.
