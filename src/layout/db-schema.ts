@@ -25,17 +25,20 @@ export function dbSchema(m: Model, style: Style): Drawing {
   const ports = (t: number, row: number) => (b: Box): Port[] => Array.from({ length: ends[t][row] }, (_, i, n = ends[t][row]) => (i - (n - 1) / 2) * 12).flatMap(d => { const y = b.y + rowY[t][row] + rowH[t][row] / 2 + d; return [{ p: { x: b.x + b.w, y }, dir: 0, off: Math.abs(d) }, { p: { x: b.x, y }, dir: 2, off: Math.abs(d) }]; });
   // A table that others refer to is on the left. A reference that closes a loop is a "back" arrow for the layout.
   const reaches = (a: number, b: number, list: GraphEdge[], seen = new Set<number>()): boolean => a === b || !seen.has(a) && (seen.add(a), list.some(e => e.kind === 'back' && e.to === a && reaches(e.from, b, list, seen)));
+  // A table with only one neighbour can be on the right side too, if the left side already has a table.
+  const near = (t: number) => new Set(keys.flatMap(k => k.from === t ? [k.to] : k.to === t ? [k.from] : [])), side = (k: typeof keys[0]) => near(k.to).size === 1 && near(k.from).size === 2 && [...near(k.from)].every(t => keys.some(q => q.from === k.from && q.to === t)) && keys.filter(q => q.from === k.from).at(-1)!.to === k.to;
   const edges: GraphEdge[] = [];
-  for (const k of keys) edges.push({ from: k.from, to: k.to, kind: k.from === k.to || reaches(k.from, k.to, edges) ? 'free' : 'back', label: k.c.flags.has('cascade') ? CASCADE : null, weight: k.c.flags.has('cascade') ? 2 : 1, dashed: false, out: ports(k.from, k.row), in: ports(k.to, k.toRow) });
+  for (const k of keys) edges.push({ from: k.from, to: k.to, kind: k.from === k.to || side(k) || reaches(k.from, k.to, edges) ? 'free' : 'back', after: side(k), label: k.c.flags.has('cascade') ? CASCADE : null, weight: k.c.flags.has('cascade') ? 2 : 1, dashed: false, out: ports(k.from, k.row), in: ports(k.to, k.toRow) });
   const g: Graph = { nodes: tables.map((t, i) => ({ id: t.id!, w: parts[i].w, h: parts[i].h, group: t.parent ? schemas.indexOf(t.parent) : -1, fit: 'top' })), groups: schemas.map(s => ({ parent: -1, kind: 'zone', title: s.args[0] })), edges, main: [], ranks: [], peerings: [], reversed: true };
 
   const p = layoutGraph(g, style), marks: Mark[] = [];
   schemas.forEach((s, i) => { const b = p.groups[i]; marks.push({ t: 'box', role: 'admin', box: b }, textMark('zone', s.args[0], b.x + 12, b.y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))); });
   const deletes = (k: typeof keys[0]) => k.c.flags.has('cascade'), on = (b: Box): BoxRole[] => p.groups.some(q => within(b, q)) ? ['admin'] : [];
   keys.forEach((k, i) => marks.push({ t: 'line', role: 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: deletes(k) }));
-  // The colour and the legend also tell the reader about the cascade, so a label without clear space is not necessary.
+  // A label without clear space is not drawn. Then the legend explains the colour.
   const clear = (b: Box, i: number) => !p.nodes.some(n => overlaps(b, n)) && !p.labels.some((o, j) => o && j < i && overlaps(b, o)) && !p.paths.some(l => l.slice(1).some((q, j) => overlaps(b, { x: Math.min(q.x, l[j].x), y: Math.min(q.y, l[j].y), w: Math.abs(q.x - l[j].x), h: Math.abs(q.y - l[j].y) })));
-  keys.forEach((k, i) => { const b = p.labels[i]; if (b && clear(b, i)) marks.push(labelMark(style, 'label', CASCADE, b, true, on(b))); });
+  const named = keys.map((_, i) => !!p.labels[i] && clear(p.labels[i]!, i));
+  keys.forEach((_, i) => { const b = p.labels[i]; if (b && named[i]) marks.push(labelMark(style, 'label', CASCADE, b, true, on(b))); });
   tables.forEach((t, i) => { const b = p.nodes[i], q = parts[i], focal = keys.some(k => k.from === i && deletes(k)), right = b.x + b.w - PAD, line = (y: number): Mark => ({ t: 'line', role: 'rule', points: [{ x: b.x, y }, { x: b.x + b.w, y }] });
     marks.push({ t: 'box', role: 'table', box: b }, { t: 'box', role: 'header', box: { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: HEAD - 1 }, focal }, line(b.y + HEAD), textMark('name', t.args[0], b.x + PAD, middle(style, 'name', b.y, HEAD), { in: { role: 'header', focal } }));
     let y = b.y + HEAD; const at = right - Math.ceil(q.types) - 8;
@@ -43,7 +46,6 @@ export function dbSchema(m: Model, style: Style): Drawing {
     if (q.more) { marks.push(textMark('sub', `+ ${q.more} more ${q.more === 1 ? 'column' : 'columns'}`, b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; }
     if (q.indexes.length) { y += 4; marks.push(line(y), textMark('zone', q.indexes.length === 1 ? 'Index' : 'Indexes', b.x + PAD, middle(style, 'zone', y, SMALL))); y += SMALL; for (const x of q.indexes) { marks.push(textMark('sub', x, b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; } } });
   const used = new Set(columns.flat().flatMap(codes)), legend: LegendEntry[] = (Object.keys(CODES) as (keyof typeof CODES)[]).filter(c => used.has(c)).map(c => ({ chip: c, text: CODES[c] }));
-  if (keys.some(k => !deletes(k))) legend.push({ line: 'flow', text: 'Refers to' });
-  if (keys.some(deletes)) legend.push({ line: 'flow', focal: true, text: 'Refers to, and is deleted with it' });
+  if (keys.some((k, i) => deletes(k) && !named[i])) legend.push({ line: 'flow', focal: true, text: 'Deleted with the row that it refers to' });
   return { marks, area: p.area, legend };
 }

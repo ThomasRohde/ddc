@@ -73,7 +73,7 @@ export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook =>
 export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number }): AreaLook {
   const a = s.areas[m.role], focal = m.focal && !!a.focal; return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : a.fill, stroke: m.focal && a.focalStroke || a.stroke };
 }
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact'];
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'protein', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {
