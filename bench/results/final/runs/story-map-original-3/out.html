@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe app, first release · User story map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142; padding: 3rem 2rem; }
+    .frame { max-width: 960px; margin: 0 auto; }
+    h1 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; padding-left: 40px; margin-bottom: 1rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Recipe app: story map</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 0 960 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">Recipe app: story map</title>
+      <desc id="out-desc">Under Find a recipe, Cook and Share, the first release, built now, has Search by name, See the ingredients, Step by step view and Send a link; the second release adds Filter by time, Timer and Post a photo.</desc>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <!-- Release bands -->
+      <rect x="40" y="96" width="880" height="140" rx="0" fill="rgba(45,49,66,0.03)"/>
+      <rect x="40" y="268" width="880" height="80" rx="0" fill="rgba(45,49,66,0.03)"/>
+      <!-- Row labels -->
+      <text x="48" y="57" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Activities</text>
+      <text x="48" y="141" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">First release</text>
+      <text x="48" y="161" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', system-ui, sans-serif">Build now</text>
+      <text x="48" y="313" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Second release</text>
+      <!-- Backbone -->
+      <rect x="168" y="24" width="232" height="56" rx="6" fill="rgba(45,49,66,0.08)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="284" y="58" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Find a recipe</text>
+      <rect x="420" y="24" width="232" height="56" rx="6" fill="rgba(45,49,66,0.08)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="536" y="58" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cook</text>
+      <rect x="672" y="24" width="232" height="56" rx="6" fill="rgba(45,49,66,0.08)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="788" y="58" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Share</text>
+      <!-- Stories -->
+      <rect x="168" y="112" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="184" y="142" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">Search by name</text>
+      <rect x="168" y="172" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="184" y="202" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">See the ingredients</text>
+      <rect x="420" y="112" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="436" y="142" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">Step by step view</text>
+      <rect x="672" y="112" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="688" y="142" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">Send a link</text>
+      <rect x="168" y="284" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="184" y="314" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">Filter by time</text>
+      <rect x="420" y="284" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="436" y="314" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">Timer</text>
+      <rect x="672" y="284" width="232" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="688" y="314" fill="#2d3142" font-size="16" font-weight="500" font-family="'Geist', system-ui, sans-serif">Post a photo</text>
+      <!-- Release cut -->
+      <line x1="40" y1="252" x2="808" y2="252" stroke="#bf4520" stroke-width="1.5"/>
+      <text x="920" y="256" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">RELEASE CUT</text>
+      <!-- Legend -->
+<line x1="40" y1="372" x2="920" y2="372" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <rect x="40" y="388" width="24" height="12" rx="2" fill="rgba(45,49,66,0.08)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="72" y="398" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif">Activity</text>
+      <rect x="168" y="388" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="200" y="398" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif">Story</text>
+      <line x1="280" y1="394" x2="304" y2="394" stroke="#bf4520" stroke-width="1.5"/>
+      <text x="312" y="398" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif">Release cut: stories above it ship first</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

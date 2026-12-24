@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcasts grew from 2 to 31 million listening hours</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Listening hours · 2020–2026</p>
+    <h1>Podcasts grew from 2 to 31 million listening hours</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Podcasts grew from 2 to 31 million listening hours</title>
+        <desc id="out-desc">Streamgraph of yearly listening hours in millions, 2020 to 2026: podcasts rise from 2 to 31, draw level with radio at 25 in 2025 and pass it in 2026, while radio falls from 40 to 22, music streaming grows from 22 to 37 and audiobooks from 3 to 10.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text letter-spacing="0.08em" x="40" y="40" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">MILLION LISTENING HOURS PER YEAR</text>
+        <path data-layer="Podcasts" data-values="2,4,8,13,19,25,31" d="M 80 122.8 C 101.33 121.73, 165.33 119.07, 208 116.4 C 250.67 113.73, 293.33 109.73, 336 106.8 C 378.67 103.87, 421.33 102, 464 98.8 C 506.67 95.6, 549.33 90.8, 592 87.6 C 634.67 84.4, 677.33 82.53, 720 79.6 C 762.67 76.67, 826.67 71.6, 848 70 L 848 169.2 C 826.67 167.6, 762.67 163.07, 720 159.6 C 677.33 156.13, 634.67 151.6, 592 148.4 C 549.33 145.2, 506.67 143.07, 464 140.4 C 421.33 137.73, 378.67 134.27, 336 132.4 C 293.33 130.53, 250.67 129.73, 208 129.2 C 165.33 128.67, 101.33 129.2, 80 129.2 Z" fill="#bf4520" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Radio" data-values="40,38,35,31,28,25,22" d="M 80 129.2 C 101.33 129.2, 165.33 128.67, 208 129.2 C 250.67 129.73, 293.33 130.53, 336 132.4 C 378.67 134.27, 421.33 137.73, 464 140.4 C 506.67 143.07, 549.33 145.2, 592 148.4 C 634.67 151.6, 677.33 156.13, 720 159.6 C 762.67 163.07, 826.67 167.6, 848 169.2 L 848 239.6 C 826.67 239.6, 762.67 239.87, 720 239.6 C 677.33 239.33, 634.67 238, 592 238 C 549.33 238, 506.67 238.53, 464 239.6 C 421.33 240.67, 378.67 242.53, 336 244.4 C 293.33 246.27, 250.67 248.67, 208 250.8 C 165.33 252.93, 101.33 256.13, 80 257.2 Z" fill="rgba(45,49,66,0.78)" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Music streaming" data-values="22,26,30,33,35,36,37" d="M 80 257.2 C 101.33 256.13, 165.33 252.93, 208 250.8 C 250.67 248.67, 293.33 246.27, 336 244.4 C 378.67 242.53, 421.33 240.67, 464 239.6 C 506.67 238.53, 549.33 238, 592 238 C 634.67 238, 677.33 239.33, 720 239.6 C 762.67 239.87, 826.67 239.6, 848 239.6 L 848 358 C 826.67 357.47, 762.67 356.13, 720 354.8 C 677.33 353.47, 634.67 351.6, 592 350 C 549.33 348.4, 506.67 346.8, 464 345.2 C 421.33 343.6, 378.67 342.27, 336 340.4 C 293.33 338.53, 250.67 336.13, 208 334 C 165.33 331.87, 101.33 328.67, 80 327.6 Z" fill="rgba(45,49,66,0.54)" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Audiobooks" data-values="3,3,4,5,7,8,10" d="M 80 327.6 C 101.33 328.67, 165.33 331.87, 208 334 C 250.67 336.13, 293.33 338.53, 336 340.4 C 378.67 342.27, 421.33 343.6, 464 345.2 C 506.67 346.8, 549.33 348.4, 592 350 C 634.67 351.6, 677.33 353.47, 720 354.8 C 762.67 356.13, 826.67 357.47, 848 358 L 848 390 C 826.67 388.4, 762.67 383.33, 720 380.4 C 677.33 377.47, 634.67 375.6, 592 372.4 C 549.33 369.2, 506.67 364.4, 464 361.2 C 421.33 358, 378.67 356.13, 336 353.2 C 293.33 350.27, 250.67 346.27, 208 343.6 C 165.33 340.93, 101.33 338.27, 80 337.2 Z" fill="rgba(45,49,66,0.30)" stroke="#f5f5f5" stroke-width="1"/>
+        <text text-anchor="end" x="72" y="129.5" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2</text>
+        <text font-weight="600" x="860" y="117.6" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Podcasts</text>
+        <text x="860" y="131.6" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">31</text>
+        <text text-anchor="end" x="72" y="196.7" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">40</text>
+        <text font-weight="600" x="860" y="202.4" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Radio</text>
+        <text x="860" y="216.4" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">22</text>
+        <text text-anchor="end" x="72" y="295.9" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">22</text>
+        <text font-weight="600" x="860" y="296.8" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Music streaming</text>
+        <text x="860" y="310.8" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">37</text>
+        <text text-anchor="end" x="72" y="335.9" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">3</text>
+        <text font-weight="600" x="860" y="372" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Audiobooks</text>
+        <text x="860" y="386" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">10</text>
+        <line x1="848" y1="48" x2="848" y2="66" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+        <text letter-spacing="0.08em" text-anchor="middle" x="848" y="40" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">PODCASTS PASS RADIO</text>
+        <text data-period="2020" data-index="0" letter-spacing="0.08em" text-anchor="middle" x="80" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2020</text>
+        <text data-period="2021" data-index="1" letter-spacing="0.08em" text-anchor="middle" x="208" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2021</text>
+        <text data-period="2022" data-index="2" letter-spacing="0.08em" text-anchor="middle" x="336" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2022</text>
+        <text data-period="2023" data-index="3" letter-spacing="0.08em" text-anchor="middle" x="464" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2023</text>
+        <text data-period="2024" data-index="4" letter-spacing="0.08em" text-anchor="middle" x="592" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2024</text>
+        <text data-period="2025" data-index="5" letter-spacing="0.08em" text-anchor="middle" x="720" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2025</text>
+        <text data-period="2026" data-index="6" letter-spacing="0.08em" text-anchor="middle" x="848" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">2026</text>
+        <line x1="40" y1="462" x2="960" y2="462" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text letter-spacing="0.18em" x="40" y="478" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">LEGEND</text>
+        <text letter-spacing="0.06em" text-anchor="end" x="960" y="478" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">YEARLY BUCKETS · SYMMETRIC BASELINE, HEIGHT = YEARLY TOTAL · KEY GIVES EACH SEVEN-YEAR SUM</text>
+        <rect x="40" y="488" width="16" height="8" fill="#bf4520"/>
+        <text data-layer="Podcasts" data-total="102" x="64" y="496" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Podcasts · 102 M hours</text>
+        <rect x="280" y="488" width="16" height="8" fill="rgba(45,49,66,0.78)"/>
+        <text data-layer="Radio" data-total="219" x="304" y="496" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Radio · 219 M hours</text>
+        <rect x="520" y="488" width="16" height="8" fill="rgba(45,49,66,0.54)"/>
+        <text data-layer="Music streaming" data-total="219" x="544" y="496" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Music streaming · 219 M hours</text>
+        <rect x="760" y="488" width="16" height="8" fill="rgba(45,49,66,0.30)"/>
+        <text data-layer="Audiobooks" data-total="40" x="784" y="496" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Audiobooks · 40 M hours</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

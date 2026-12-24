@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parcel pickup: what happens when a code is refused</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 730px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 584px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Sequence</p>
+<h1>Parcel pickup: what happens when a code is refused</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 584 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pickup-title pickup-desc">
+<title id="pickup-title">Parcel pickup: what happens when a code is refused</title>
+<desc id="pickup-desc">A customer enters a code at the locker, the parcel service checks it, and the locker opens the door or, after a refusal, shows a help number.</desc>
+<defs><marker id="pickup-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker><marker id="pickup-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="196" width="536" height="252" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<line x1="108" y1="88" x2="108" y2="480" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="292" y1="88" x2="292" y2="480" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="476" y1="88" x2="476" y2="480" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="288" y="128" width="8" height="304" fill="#f5f5f5"/><rect x="288" y="128" width="8" height="304" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="472" y="168" width="8" height="224" fill="#f5f5f5"/><rect x="472" y="168" width="8" height="224" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="24" y="196" width="36" height="20" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="42" y="209" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ALT</text>
+<line x1="24" y1="324" x2="560" y2="324" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="108" y1="132" x2="288" y2="132" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#pickup-arrow)"/>
+<line x1="296" y1="172" x2="472" y2="172" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#pickup-arrow)"/>
+<line x1="472" y1="260" x2="296" y2="260" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pickup-arrow)"/>
+<line x1="288" y1="300" x2="108" y2="300" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pickup-arrow)"/>
+<line x1="472" y1="388" x2="296" y2="388" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#pickup-arrow1)"/>
+<line x1="288" y1="428" x2="108" y2="428" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pickup-arrow)"/>
+<rect x="114" y="198" width="92" height="16" rx="2" fill="#f5f5f5"/>
+<rect x="114" y="198" width="92" height="16" rx="2" fill="rgba(45,49,66,0.02)"/>
+<text x="118" y="209" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[code valid]</text>
+<rect x="114" y="328" width="117" height="16" rx="2" fill="#f5f5f5"/>
+<rect x="114" y="328" width="117" height="16" rx="2" fill="rgba(45,49,66,0.02)"/>
+<text x="118" y="339" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[code not valid]</text>
+<rect x="160" y="113" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="196" y="122" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ENTER CODE</text>
+<rect x="346" y="153" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="382" y="162" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHECK CODE</text>
+<rect x="354" y="241" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<rect x="354" y="241" width="64" height="12" rx="2" fill="rgba(45,49,66,0.02)"/>
+<text x="386" y="250" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONFIRMED</text>
+<rect x="168" y="281" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<rect x="168" y="281" width="64" height="12" rx="2" fill="rgba(45,49,66,0.02)"/>
+<text x="200" y="290" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OPEN DOOR</text>
+<rect x="360" y="369" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<rect x="360" y="369" width="52" height="12" rx="2" fill="rgba(45,49,66,0.02)"/>
+<text x="386" y="378" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REFUSED</text>
+<rect x="162" y="409" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<rect x="162" y="409" width="76" height="12" rx="2" fill="rgba(45,49,66,0.02)"/>
+<text x="200" y="418" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HELP NUMBER</text>
+<rect x="36" y="24" width="144" height="64" rx="16" fill="#f5f5f5"/><rect x="36" y="24" width="144" height="64" rx="16" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="108" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer</text>
+<rect x="220" y="24" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="292" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Locker</text>
+<rect x="404" y="24" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="476" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Parcel service</text>
+<line x1="24" y1="504" x2="560" y2="504" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="529" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="526" x2="124" y2="526" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#pickup-arrow)"/>
+<text x="132" y="530" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Request</text>
+<line x1="200" y1="526" x2="228" y2="526" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pickup-arrow)"/>
+<text x="236" y="530" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Reply</text>
+<line x1="96" y1="550" x2="124" y2="550" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#pickup-arrow1)"/>
+<text x="132" y="554" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Code not valid: door stays closed</text>
+<rect x="340" y="542" width="24" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="352" y="553" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALT</text>
+<text x="372" y="554" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Only one case happens</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

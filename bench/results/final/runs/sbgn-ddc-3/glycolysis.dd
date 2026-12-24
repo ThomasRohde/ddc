@@ -1,0 +1,17 @@
+sbgn "Glycolysis, step 1: hexokinase"
+about "In the cytosol, hexokinase catalyses one reaction that turns glucose and ATP into glucose-6-phosphate and ADP."
+
+compartment "Cytosol"
+  molecule glc "Glucose"
+  molecule atp "ATP"
+  molecule hk "Hexokinase" "enzyme" protein
+  process v1 "Phosphorylation" focal "ATP gives a phosphate to glucose"
+  molecule g6p "Glucose-6-phosphate"
+  molecule adp "ADP"
+
+glc -> v1
+atp -> v1
+hk -> v1 modulates
+v1 -> g6p
+v1 -> adp
+main glc -> v1 -> g6p

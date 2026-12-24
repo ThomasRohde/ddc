@@ -1,0 +1,35 @@
+architecture "Orders service in the system"
+about "Browser and mobile requests pass a CDN, a load balancer and a web server to the Orders, Users and Search services; Orders sends events to Kafka for a reporting job."
+
+input browser "Browser"
+input mobile "Mobile app"
+service cdn "CDN"
+service lb "Load balancer"
+service web "Web server"
+
+service users "Users service"
+service orders "Orders service" focal "Sends events to Kafka"
+service search "Search service"
+
+store pg "PostgreSQL"
+store kafka "Kafka"
+store es "Elasticsearch"
+
+service report "Reporting job"
+
+browser -> cdn
+mobile -> cdn
+cdn -> lb
+lb -> web
+web -> users
+web -> orders
+web -> search
+users -> pg
+orders -> pg
+orders -> kafka "EVENTS" async
+search -> es
+kafka -> report "EVENTS" async
+
+main cdn -> lb -> web -> orders -> kafka -> report
+rank users orders search
+rank pg kafka es

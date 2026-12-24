@@ -1,0 +1,16 @@
+story-map "Recipe app: we build the first release now"
+about "A story map of a recipe app with three activities, Find a recipe, Cook and Share, and two releases. The first release is built now."
+
+release r1 "Release 1 (now)"
+release r2 "Release 2"
+
+activity "Find a recipe"
+  story "Search by name" in r1
+  story "See the ingredients" in r1
+  story "Filter by time" in r2
+activity "Cook"
+  story "Step by step view" in r1
+  story "Timer" in r2
+activity "Share"
+  story "Send a link" in r1
+  story "Post a photo" in r2

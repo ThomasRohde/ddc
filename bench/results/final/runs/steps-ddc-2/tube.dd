@@ -1,0 +1,8 @@
+steps "How to change a bicycle tube"
+about "Five steps to change a bicycle tube, with the step that people forget marked: look for glass in the tyre."
+
+step "Remove the wheel"
+step "Take the tyre off" "one side only"
+step "Pull out the old tube"
+step "Look for glass" "in the tyre" focal "The step that people forget"
+step "Put in the new tube" "then pump it"

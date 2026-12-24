@@ -1,0 +1,21 @@
+swimlane "Process an invoice"
+about "The Supplier sends an invoice, Finance registers it, the Buyer compares it with the order, and Finance pays it if it is correct."
+
+lane "Supplier"
+  step send "Send invoice"
+
+lane "Finance"
+  step register "Register invoice"
+  step pay "Pay invoice"
+
+lane "Buyer"
+  step compare "Compare with order" focal "Decides if the invoice can be paid"
+  step approve "Approve invoice"
+
+send -> register
+register -> compare
+compare -> approve "CORRECT"
+approve -> pay
+compare -> send "DIFFERENT" return
+
+main send -> register -> compare -> approve -> pay

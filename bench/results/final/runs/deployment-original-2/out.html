@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking site · Deployment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Deployment</p>
+    <h1>Where the booking site runs</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 0 960 524" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">Where the booking site runs</title>
+      <desc id="out-desc">In a Frankfurt cloud region, a Kubernetes cluster runs three copies of the Web app and two copies of the Booking API; the Web app calls the Booking API, which uses a managed PostgreSQL in the same region, and a Printer agent on a server in our own building calls the Booking API over a VPN.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Zones -->
+      <g fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.55)" stroke-width="0.8" stroke-dasharray="4,4">
+        <rect x="40" y="40" width="880" height="204" rx="8"/>
+        <rect x="64" y="80" width="516" height="140" rx="8"/>
+        <rect x="352" y="308" width="228" height="136" rx="8"/>
+      </g>
+      <g fill="#4f5d75" font-size="9" font-weight="500" font-family="'Geist Mono', monospace" letter-spacing="0.12em">
+        <text x="64" y="64">CLOUD REGION · FRANKFURT</text>
+        <text x="88" y="104">KUBERNETES CLUSTER</text>
+        <text x="376" y="332">OUR BUILDING</text>
+      </g>
+
+      <!-- Paths -->
+      <line x1="268" y1="160" x2="376" y2="160" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="556" y1="160" x2="716" y2="160" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="466" y1="348" x2="466" y2="196" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+      <!-- Path labels -->
+      <g font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">
+        <rect x="302" y="140" width="40" height="12" rx="2" fill="#ededee"/>
+        <text x="322" y="149" fill="#4f5d75">CALLS</text>
+        <rect x="616" y="140" width="40" height="12" rx="2" fill="#f1f1f1"/>
+        <text x="636" y="149" fill="#4f5d75">USES</text>
+        <rect x="474" y="270" width="88" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="518" y="279" fill="#2e5aa8">CALLS VIA VPN</text>
+      </g>
+
+      <!-- Web app -->
+      <rect x="88" y="124" width="180" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="96" y="132" width="36" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="114" y="143" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PODS</text>
+      <rect x="196" y="132" width="64" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="228" y="143" fill="#2d3142" font-size="9" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle">3 copies</text>
+      <text x="178" y="176" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Web app</text>
+
+      <!-- Booking API: the subject -->
+      <rect x="376" y="124" width="180" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="376" y="124" width="180" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+      <rect x="384" y="132" width="36" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="402" y="143" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PODS</text>
+      <rect x="484" y="132" width="64" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="516" y="143" fill="#2d3142" font-size="9" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle">2 copies</text>
+      <text x="466" y="176" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Booking API</text>
+
+      <!-- PostgreSQL -->
+      <rect x="716" y="124" width="180" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="716" y="124" width="180" height="72" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <rect x="724" y="132" width="96" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="772" y="143" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MANAGED SERVICE</text>
+      <text x="806" y="176" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PostgreSQL</text>
+
+      <!-- Printer agent -->
+      <rect x="376" y="348" width="180" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="384" y="356" width="48" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="408" y="367" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SERVER</text>
+      <text x="466" y="400" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Printer agent</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="468" x2="920" y2="468" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <g fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">
+        <text x="40" y="495" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="486" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/>
+        <text x="136" y="496">Subject of this diagram</text>
+        <line x1="288" y1="492" x2="316" y2="492" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="324" y="496">Inside the region</text>
+        <line x1="448" y1="492" x2="476" y2="492" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="484" y="496">Between sites, over the VPN</text>
+      </g>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

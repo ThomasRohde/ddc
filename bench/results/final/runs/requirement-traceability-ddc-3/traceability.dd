@@ -1,0 +1,11 @@
+requirement-traceability "R3 has no test yet"
+about "R1 and R2 each have a design and a test. R3, all logins are logged, has a design but no test."
+
+requirement "R1" "Users can reset a password" source ""
+  satisfied "D1" "Reset by email"
+  verified "T1" "Reset link works"
+requirement "R2" "Sessions end after 15 minutes" source ""
+  satisfied "D2" "Session timer"
+  verified "T2" "Session ends"
+requirement "R3" "All logins are logged" source "" focal "Has a design, but no test"
+  satisfied "D3" "Audit log"

@@ -1,0 +1,11 @@
+waterfall "Operating costs 2025 to 2026"
+about "Operating costs grow from 120 to 133 million euros. Salaries are the main cause."
+unit "EUR million"
+
+total "2025 costs" 120
+change "Salaries" +14 focal "The main cause"
+change "Licences" +5
+change "Training" +2
+change "Travel" -3
+change "Offices" -5
+total "2026 costs" 133

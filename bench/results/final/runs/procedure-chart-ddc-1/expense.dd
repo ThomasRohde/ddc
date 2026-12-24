@@ -1,0 +1,28 @@
+procedure-chart "Expense claim on paper"
+about "A paper claim form goes from the employee to the manager and then to accounting. It waits about 5 days at the manager, and that delay is the problem."
+
+office employee "Employee"
+office manager "Manager"
+office accounting "Accounting"
+document form "Claim form"
+document entry "Ledger entry"
+
+step "Fills in the claim form" by "Employee"
+  create form at employee
+step "Attaches the receipts" by "Employee"
+  handle form "+ receipts"
+step "Sends the form to the manager" by "Employee"
+  move form to manager
+step "Form waits at the manager" by "Manager" time "About 5 days" focal "This delay is the problem"
+  delay form
+step "Checks the form" by "Manager"
+  inspect form
+step "Signs the form" by "Manager"
+  handle form "Signed"
+step "Sends the form to accounting" by "Manager"
+  move form to accounting
+step "Enters the claim in the ledger" by "Accounting"
+  create entry at accounting
+  copy form to entry
+step "Files the form" by "Accounting"
+  file form

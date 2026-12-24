@@ -1,0 +1,16 @@
+process "Monthly sales report"
+about "Sales operations exports the orders from the CRM, data engineering cleans them with dbt, and analytics builds the report in Tableau."
+
+stage export "Export"
+stage clean "Clean"
+stage report "Report"
+
+lane "Sales operations" code "OPS"
+  task pull "Export orders" at export tool "CRM" in "Orders" out "CSV"
+lane "Data engineering" code "ENG"
+  task fix "Clean data" at clean tool "dbt" in "CSV" out "Clean tables" focal "Takes the most time"
+lane "Analytics" code "ANA"
+  task build "Build report" at report tool "Tableau" in "Clean tables" out "Sales report"
+
+pull -> fix "CSV file"
+fix -> build "Clean tables"

@@ -1,0 +1,21 @@
+journey "Hospital visit: the wait is what we must repair"
+about "The patient is satisfied after booking, a little irritated by parking, very frustrated by a 40-minute wait without news, and happy with the doctor."
+persona "Patient with a hospital visit"
+
+stage "Book" feeling high
+  action "Books in the app"
+  touchpoint "App"
+  note "Satisfied"
+stage "Travel" feeling neutral
+  action "Drives and looks for parking"
+  touchpoint "Car park"
+  note "A little irritated"
+stage "Wait" feeling low
+  action "Sits for 40 minutes"
+  touchpoint "Waiting room"
+  note "Very frustrated"
+  pain "Repair this: 40 minutes without news"
+stage "Consult" feeling high
+  action "Talks with the doctor"
+  touchpoint "Doctor"
+  note "Happy"

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conference plan, May to September 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Gantt chart</p>
+    <h1>Conference plan, May to September 2027</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Conference plan, May to September 2027</title>
+<desc id="out-desc">Gantt chart of a conference in three phases: prepare from 3 May to 11 June, sell from 14 June to 10 September, and run from 13 to 17 September 2027, with booking the speakers as the task that decides the date.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="12" y="72" width="936" height="112" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+<rect x="12" y="200" width="936" height="112" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+<rect x="12" y="328" width="936" height="112" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+<line x1="236" y1="56" x2="236" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="236" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >3</text>
+<line x1="271" y1="56" x2="271" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="271" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >10</text>
+<line x1="306" y1="56" x2="306" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="306" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >17</text>
+<line x1="341" y1="56" x2="341" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="341" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >24</text>
+<line x1="376" y1="56" x2="376" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="376" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >31</text>
+<line x1="411" y1="56" x2="411" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="411" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >7</text>
+<line x1="446" y1="56" x2="446" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="446" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >14</text>
+<line x1="481" y1="56" x2="481" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="481" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >21</text>
+<line x1="516" y1="56" x2="516" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="516" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >28</text>
+<line x1="551" y1="56" x2="551" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="551" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >5</text>
+<line x1="586" y1="56" x2="586" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="586" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >12</text>
+<line x1="621" y1="56" x2="621" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="621" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >19</text>
+<line x1="656" y1="56" x2="656" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="656" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >26</text>
+<line x1="691" y1="56" x2="691" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="691" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >2</text>
+<line x1="726" y1="56" x2="726" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="726" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >9</text>
+<line x1="761" y1="56" x2="761" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="761" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >16</text>
+<line x1="796" y1="56" x2="796" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="796" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >23</text>
+<line x1="831" y1="56" x2="831" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="831" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >30</text>
+<line x1="866" y1="56" x2="866" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="866" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >6</text>
+<line x1="901" y1="56" x2="901" y2="440" stroke="rgba(45,49,66,0.07)" stroke-width="1"/>
+<text x="901" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" >13</text>
+<text x="20" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WEEK STARTING MONDAY</text>
+<text x="236" y="28" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">May</text>
+<line x1="381" y1="16" x2="381" y2="36" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="381" y1="56" x2="381" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="387" y="28" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">June</text>
+<line x1="531" y1="16" x2="531" y2="36" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="531" y1="56" x2="531" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="537" y="28" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">July</text>
+<line x1="686" y1="16" x2="686" y2="36" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="686" y1="56" x2="686" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="28" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">August</text>
+<line x1="841" y1="16" x2="841" y2="36" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="841" y1="56" x2="841" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="847" y="28" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">September</text>
+<line x1="236" y1="56" x2="936" y2="56" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<line x1="446" y1="216" x2="446" y2="232" stroke="#2d3142" stroke-width="1"/>
+<text x="20" y="88" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">PREPARE</text>
+<text x="20" y="113" fill="#bf4520" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Book the speakers</text>
+<text x="20" y="127" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" >3 May – 11 Jun</text>
+<rect x="236" y="104" width="200" height="24" rx="4" fill="#f5f5f5"/>
+<rect x="236" y="104" width="200" height="24" rx="4" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1"/>
+<text x="20" y="153" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Book the hall</text>
+<text x="20" y="167" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" >10 May – 21 May</text>
+<rect x="271" y="144" width="60" height="24" rx="4" fill="#f5f5f5"/>
+<rect x="271" y="144" width="60" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+<text x="20" y="216" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">SELL</text>
+<text x="20" y="241" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Early tickets</text>
+<text x="20" y="255" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" >14 Jun – 16 Jul</text>
+<rect x="446" y="232" width="165" height="24" rx="4" fill="#f5f5f5"/>
+<rect x="446" y="232" width="165" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+<text x="20" y="281" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Normal tickets</text>
+<text x="20" y="295" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" >19 Jul – 10 Sep</text>
+<rect x="621" y="272" width="270" height="24" rx="4" fill="#f5f5f5"/>
+<rect x="621" y="272" width="270" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+<text x="20" y="344" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">RUN</text>
+<text x="20" y="369" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Build the stage</text>
+<text x="20" y="383" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" >13 Sep – 14 Sep</text>
+<rect x="901" y="360" width="10" height="24" rx="2" fill="#f5f5f5"/>
+<rect x="901" y="360" width="10" height="24" rx="2" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+<text x="20" y="409" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Conference</text>
+<text x="20" y="423" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" >15 Sep – 17 Sep</text>
+<rect x="911" y="400" width="15" height="24" rx="2" fill="#f5f5f5"/>
+<rect x="911" y="400" width="15" height="24" rx="2" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+<path d="M446 207 L451 212 L446 217 L441 212 Z" fill="#2d3142"/>
+<rect x="454" y="204" width="144" height="16" fill="#f1f1f1"/>
+<text x="458" y="215" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">TICKET SALES OPEN · 14 JUN</text>
+<rect x="464" y="104" width="248" height="24" fill="#f1f1f1"/>
+<line x1="440" y1="116" x2="464" y2="116" stroke="rgba(45,49,66,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="440" cy="116" r="2" fill="#2d3142"/>
+<text x="468" y="121" fill="#2d3142" font-size="14" font-family="'Instrument Serif', serif" font-style="italic">The speakers decide the date</text>
+<line x1="12" y1="460" x2="948" y2="460" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+<rect x="20" y="476" width="20" height="12" rx="3" fill="rgba(191,69,32,0.12)" stroke="#bf4520"/>
+<text x="48" y="486" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" >Task that decides the date</text>
+<rect x="196" y="476" width="20" height="12" rx="3" fill="rgba(79,93,117,0.15)" stroke="#4f5d75"/>
+<text x="224" y="486" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" >Task, first to last day</text>
+<path d="M357 477 L362 482 L357 487 L352 482 Z" fill="#2d3142"/>
+<text x="370" y="486" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" >Milestone</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+sequence "Login"
+about "The App asks the Risk service for a score, asks the Identity server for a token, then shows the home page or an error message, and writes a log entry."
+
+input user "User"
+service app "App"
+security ids "Identity server"
+service risk "Risk service"
+
+user -> app "Password"
+app -> risk "Get score"
+risk -> app "Score" return
+app -> ids "Get token"
+
+alt "password correct"
+  ids -> app "Token" return
+  app -> user "Home page" return
+else "password wrong"
+  ids -> app "Error" return
+  app -> user "Message" return
+
+app -> app "Write log"
