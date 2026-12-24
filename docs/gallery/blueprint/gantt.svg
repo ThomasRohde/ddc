@@ -45,7 +45,7 @@
 <text x="896" y="447" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FIRST RELEASE · 15 MAR</text>
 <text x="36" y="123" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Agree the syntax</text>
 <text x="36" y="137" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">4 Jan – 15 Jan</text>
-<rect x="208" y="114" width="118" height="24" fill="#173a63"/><rect x="208" y="114" width="118" height="24" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<rect x="208" y="114" width="118" height="24" fill="#173a63"/><rect x="208" y="114" width="118" height="24" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
 <text x="36" y="167" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Write the parser</text>
 <text x="36" y="181" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">11 Jan – 22 Jan</text>
 <rect x="277" y="158" width="119" height="24" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>

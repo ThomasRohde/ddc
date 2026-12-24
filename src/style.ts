@@ -8,9 +8,9 @@ export const PALETTE = ['paper', 'surface', 'ink', 'muted', 'soft', 'accent', 'l
 export type Palette = Record<typeof PALETTE[number], string>;
 export type FontRole = 'title' | 'sans' | 'mono';
 export type TextLook = { font: FontRole; size: number; weight?: number; tracking?: number; upper?: boolean; color: string };
-export type BoxLook = { fill: string; stroke: string; width?: number; dash?: string; radius?: number; shape?: 'rect' | 'pill' | 'cylinder' | 'cut' | 'diamond' | 'chevron'; name?: string; sub?: string };
-export type LineLook = { stroke: string; width?: number; dash?: string; arrow?: 'filled' | 'open' };
-export type AreaLook = { fill: string; stroke?: string; width?: number; /** Fill and stroke of a focal shape. */ focal?: string; focalStroke?: string };
+export type BoxLook = { fill: string; stroke: string; width?: number; dash?: string; radius?: number; shape?: 'rect' | 'pill' | 'cylinder' | 'cut' | 'diamond' | 'chevron'; name?: string; sub?: string; /** The strongest fill of a box that shows a quantity. `fill` is then the weakest one. Both have the same colour, with a different opacity. */ deep?: string; /** What changes if the box is focal, after the general changes. */ focal?: Omit<BoxLook, 'focal'> | Partial<BoxLook> };
+export type LineLook = { stroke: string; width?: number; dash?: string; arrow?: 'filled' | 'open'; /** Width if the line is focal. */ focalWidth?: number };
+export type AreaLook = { fill: string; stroke?: string; width?: number; /** Fill and stroke of a focal shape. */ focal?: string; focalStroke?: string; focalWidth?: number };
 export type Style = {
   name: string; description: string;
   palette: Palette;
@@ -28,6 +28,8 @@ export type Style = {
   areas: Record<AreaRole, AreaLook>;
   /** Fills for layers that touch, from the largest layer to the smallest one. A layer that is `focal` does not use them. */
   tones: string[];
+  /** Line colours for the series of a chart that are not `focal`. */
+  series: string[];
   /** What changes on an item that is `focal`, and on a node that is `optional`. */
   focal: { box: Partial<BoxLook>; line: Partial<LineLook>; text: string };
   optional: Partial<BoxLook>;
@@ -51,7 +53,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 export function color(style: Style, ref: string): string {
   if (ref === 'none' || HEX.test(ref)) return ref;
-  const [name, alpha] = ref.split('@'), hex = style.palette[name as keyof Palette];
+  const [name, alpha] = ref.split('@'), hex = HEX.test(name) ? name : style.palette[name as keyof Palette];
   if (!hex) throw new Error(`the colour "${ref}" is not known. Use one of: ${PALETTE.join(', ')}, or a hex value such as "#1b4f9c".`);
   return alpha ? `rgba(${rgb(hex).join(',')},${alpha})` : hex;
 }
@@ -67,11 +69,19 @@ export function contrast(a: string, b: string): number {
 }
 
 // ---------------------------------------------------------------- looks after `focal` and `optional`
-export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}), ...(focal && s.boxes[role].stroke === 'none' ? { stroke: 'none' } : {}) });
-export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook => ({ ...s.lines[role], ...(focal ? s.focal.line : {}) });
+export function boxLook(s: Style, role: BoxRole, focal?: boolean, optional?: boolean, level?: number): BoxLook {
+  const own = s.boxes[role], look: BoxLook = { ...own, ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}), ...(focal && own.stroke === 'none' ? { stroke: 'none' } : {}), ...(focal ? own.focal : {}) };
+  if (!own.deep || focal) return look;
+  // The text in a box that shows a quantity is dark or light: the one that is easier to read on this fill.
+  const opacity = (ref: string) => Number(ref.split('@')[1] ?? 1), a = opacity(own.fill), fill = level === undefined ? own.fill : `${own.fill.split('@')[0]}@${Math.round((a + (opacity(own.deep) - a) * level) * 1000) / 1000}`;
+  const under = solid(s, fill, s.palette.paper), name = contrast(s.palette.ink, under) >= contrast(s.palette.paper, under) ? 'ink' : 'paper';
+  return { ...look, fill, name: own.name ?? name, sub: own.sub ?? (name === 'ink' && contrast(s.palette.muted, under) >= 4.5 ? 'muted' : name) };
+}
+export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook => ({ ...s.lines[role], ...(focal ? s.focal.line : {}), ...(focal && s.lines[role].focalWidth ? { width: s.lines[role].focalWidth } : {}) });
 /** The colours of a shape that is not a box. */
-export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number }): AreaLook {
-  const a = s.areas[m.role], focal = m.focal && !!a.focal; return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : a.fill, stroke: m.focal && a.focalStroke || a.stroke };
+export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number; series?: number }): AreaLook {
+  const a = s.areas[m.role], focal = m.focal && !!a.focal, line = m.series !== undefined && !m.focal ? s.series[m.series % s.series.length] : undefined;
+  return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : line && a.fill !== 'none' ? `${line}@${a.fill.split('@')[1] ?? 1}` : a.fill, stroke: m.focal && a.focalStroke || line || a.stroke, width: m.focal && a.focalWidth || a.width };
 }
 const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'protein', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact'];
 
@@ -87,10 +97,12 @@ export function checkStyle(style: Style): string[] {
   const walk = (o: unknown, path: string): void => { if (isObject(o)) for (const [k, v] of Object.entries(o)) { const p = path ? `${path}.${k}` : k;
     if (typeof v === 'number' && !(Number.isFinite(v) && (v >= 0 || k === 'tracking'))) out.push(`${p} is not a correct number.`);
     if (typeof v === 'string' && k !== 'description' && k !== 'webFonts' && TEXT.test(v)) out.push(`${p} has a character that is not permitted.`);
-    if (['fill', 'stroke', 'color', 'focalStroke'].includes(k) || path.startsWith('areas') && k === 'focal' || (path.startsWith('boxes') || path === 'focal.box' || path === 'optional') && ['name', 'sub'].includes(k) || p === 'focal.text') seen(p, v);
+    if (['fill', 'stroke', 'color', 'focalStroke', 'deep'].includes(k) || path.startsWith('areas') && k === 'focal' || (path.startsWith('boxes') || path === 'focal.box' || path === 'optional') && ['name', 'sub'].includes(k) || p === 'focal.text') seen(p, v);
     walk(v, p); } };
   walk(style, '');
   if (!Array.isArray(style.tones) || style.tones.length < 6) out.push('tones must have 6 colours or more.'); else style.tones.forEach((t, i) => seen(`tones[${i}]`, t));
+  if (!Array.isArray(style.series) || style.series.length < 5) out.push('series must have 5 colours or more.'); else for (const [i, c] of style.series.entries()) if (!HEX.test(c) && !Object.hasOwn(style.palette, c)) out.push(`series[${i}] is "${c}". Write a palette colour or a hex value with 6 digits.`);
+  for (const [k, b] of Object.entries(style.boxes)) if (b.deep && b.deep.split('@')[0] !== b.fill.split('@')[0]) out.push(`boxes.${k}.deep must have the same colour as its fill, with a different opacity.`);
   if (style.webFonts && !/^https:\/\/[^\s"'<>]+$/.test(style.webFonts)) out.push('webFonts must be an https address.');
   if (out.length) return out;
 
@@ -99,6 +111,8 @@ export function checkStyle(style: Style): string[] {
   weak('focal.text', solid(style, style.focal.text, paper), paper, 4.5);
   for (const role of NODE_ROLES) for (const focal of role === 'hub' || role === 'stage' ? [false] : [false, true]) { const b = boxLook(style, role, focal), bg = solid(style, b.fill, paper), p = `boxes.${role}${focal ? ' (focal)' : ''}`;
     weak(`${p} name`, solid(style, b.name ?? style.text.name.color, bg), bg, 4.5); weak(`${p} sub`, solid(style, b.sub ?? style.text.sub.color, bg), bg, 4.5); }
+  style.series.slice(0, 5).forEach((c, i) => weak(`series[${i}]`, solid(style, c, paper), paper, 2.6));
+  for (const role of ['column', 'cell', 'tile', 'unit', 'card'] as const) for (const [focal, level] of [[false, 0], [false, 1], [true, 0]] as const) { const b = boxLook(style, role, focal, false, level), bg = solid(style, b.fill, paper); if (b.name) weak(`boxes.${role} name`, solid(style, b.name, bg), bg, 4.2); }
   for (const role of ['flow', 'return', 'async', 'private', 'peering'] as const) for (const focal of [false, true]) weak(`lines.${role}${focal ? ' (focal)' : ''}`, solid(style, lineLook(style, role, focal).stroke, paper), paper, 3);
   return out;
 }

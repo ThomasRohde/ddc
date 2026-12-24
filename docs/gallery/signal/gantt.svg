@@ -39,12 +39,12 @@
 <line x1="228" y1="72" x2="988" y2="72" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
 <line x1="228" y1="24" x2="228" y2="458" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
 <line x1="919" y1="72" x2="919" y2="472" stroke="#c81d4e" stroke-width="2" stroke-dasharray="4,3"/>
-<path d="M 919 456 L 925 462 L 919 468 L 913 462 Z" fill="#14213d" stroke="#14213d" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 919 456 L 925 462 L 919 468 L 913 462 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
 <rect x="836" y="474" width="152" height="16" rx="2" fill="#ffffff"/>
 <text x="912" y="486" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First release · 15 Mar</text>
 <text x="36" y="132" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agree the syntax</text>
 <text x="36" y="149" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">4 Jan – 15 Jan</text>
-<rect x="228" y="124" width="118" height="24" rx="6" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<rect x="228" y="124" width="118" height="24" rx="6" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
 <text x="36" y="180" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Write the parser</text>
 <text x="36" y="197" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">11 Jan – 22 Jan</text>
 <rect x="297" y="172" width="119" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>

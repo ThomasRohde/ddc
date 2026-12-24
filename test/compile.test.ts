@@ -85,3 +85,10 @@ test('the drawing shows the facts that the text has', () => {
   has('streamgraph "A"\nabout "B."\nunit "u"\ncolumns "1" "2" "3"\nseries "X" 3 4 26\nseries "Y" 20 15 10', '3', '26', '20', '10', 'Total 23', 'Total 36');
   has('axonometric-plan "A"\nabout "B."\nunit "cm"\nplate 600 400\nroom "R" at 0 0 size 600 400\n  box "Table" at 100 100 size 200 160', '600 × 400 cm', 'Table 200 × 160', 'Floor 600 × 400 cm');
 });
+
+test('one process has its inputs on the left, its outputs on the right and its enzyme above', () => {
+  const r = compile('sbgn "T"\nabout "A."\nmolecule a "Lactose"\nmolecule b "Water"\nmolecule e "Lactase"\nprocess p "Hydrolysis"\nmolecule c "Glucose"\nmolecule d "Galactose"\na -> p\nb -> p\np -> c\np -> d\ne -> p modulates\n'); assert.ok(r.ok);
+  const flat = (l: Mark[]): Mark[] => l.flatMap(m => m.t === 'group' ? flat(m.marks) : [m]), at = (n: string) => flat(r.scene.marks).flatMap(m => m.t === 'box' && m.name?.join(' ') === n ? [m] : [])[0];
+  assert.equal(at('Lactase').role, 'protein'); assert.equal(at('Water').role, 'molecule');
+  assert.ok(at('Lactose').box.x < at('Lactase').box.x && at('Lactase').box.x < at('Glucose').box.x && at('Lactose').box.y === at('Glucose').box.y && at('Lactase').box.y < at('Lactose').box.y);
+});

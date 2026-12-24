@@ -411,10 +411,10 @@ A biological process.
 ```
 sbgn "Title"
 compartment "text"
-  molecule id "text" ["text"] [focal "why"]
+  molecule id "text" ["text"] [protein] [focal "why"]
   process id "text" [focal "why"]
   sink id
-molecule id "text" ["text"] [focal "why"]
+molecule id "text" ["text"] [protein] [focal "why"]
 process id "text" [focal "why"]
 sink id
 from -> to [return] [reversible] [modulates]
@@ -422,7 +422,7 @@ from -> to [return] [reversible] [modulates]
 
 Necessary: at least 1 `molecule`; at least 1 `process`.
 
-An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`.
+An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`. A molecule that only modulates is drawn as a protein, and the others as small molecules. Add `protein` to other proteins.
 
 Limits: compartment: up to 1; molecule: 1 to 7; process: 1 to 6; sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
 

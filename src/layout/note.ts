@@ -29,7 +29,7 @@ export function clear(text: string, at: Box, d: Drawing, s: Style, role: TextRol
     const add = (x: number, y: number, anchor: Place['anchor'], cost: number) => { const box = { x, y, w, h }; if (full.some(o => overlaps(box, o, 4))) return;
       const over = Math.max(0, d.area.x - x) + Math.max(0, x + w - right) + 1.5 * (Math.max(0, d.area.y - y) + Math.max(0, y + h - bottom)); if (!(over && d.framed)) out.push({ lines, box, anchor, cost: cost + k * 6 + over * 0.6 }); };
     add(at.x + at.w + 12, y, 'start', wide ? 0 : 14); add(at.x - 12 - w, y, 'end', wide ? 20 : 24);
-    for (const [y, c] of [[at.y + at.h + 8, 0], [at.y - 8 - h, 4]]) { add(at.x + (at.w - w) / 2, y, 'middle', c + 6); add(at.x, y, 'start', c + 8); add(at.x + at.w - w, y, 'end', c + 10); for (const far of [0, 6]) { add(at.x + at.w / 2 + 10, y + (c ? -far : far), 'start', c + far + 12); add(at.x + at.w / 2 - 10 - w, y + (c ? -far : far), 'end', c + far + 14); } } }
+    for (const [y, c] of [[at.y + at.h + 8, 0], [at.y - 8 - h, 4]]) { add(at.x + (at.w - w) / 2, y, 'middle', c + 6); add(at.x, y, 'start', c + 8); add(at.x + at.w - w, y, 'end', c + 10); for (const far of [0, 14]) { add(at.x + at.w / 2 + 10, y + (c ? -far : far), 'start', c + far + 12); add(at.x + at.w / 2 - 10 - w, y + (c ? -far : far), 'end', c + far + 14); } } }
   return out.sort((a, b) => a.cost - b.cost)[0] ?? null;
 }
 

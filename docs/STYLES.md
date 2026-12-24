@@ -42,10 +42,11 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 | `webFonts` | Address of the web fonts for HTML pages. It can be empty. |
 | `background` | `plain`, `grid` or `dots`. |
 | `text` | Font, size, weight, tracking, capitals and colour of each text role. `note` is the reason for the focus. |
-| `boxes` | Fill, stroke, width, dash, radius and shape of each box role. |
-| `lines` | Stroke, width, dash and arrowhead of each line role. |
+| `boxes` | Fill, stroke, width, dash, radius and shape of each box role. In a chart, `deep` is the fill of the highest value: the same colour as `fill`, with a different opacity. `focal` is the look of the most important one. |
+| `lines` | Stroke, width, dash and arrowhead of each line role. `focalWidth` is the width of the most important line. |
 | `areas` | Fill, stroke and width of the shapes that are not boxes: bands, layers, the sides of a solid, and dots. `focal` and `focalStroke` are the colours of the most important one. |
 | `tones` | At least six colours for the layers of a streamgraph. The largest layer gets the first one. |
+| `series` | At least five colours for the lines of a chart with many series. The focal series always has the accent. |
 | `focal` | What changes on the most important items. |
 | `optional` | What changes on optional nodes. |
 | `shape` | Corner radius of boxes, corner radius of arrows, and arrowhead length. |

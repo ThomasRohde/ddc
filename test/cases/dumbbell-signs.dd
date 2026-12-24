@@ -1,0 +1,10 @@
+dumbbell "Result by country, plan and actual"
+about "Two countries have a loss."
+unit "EUR million"
+columns "Plan" "Actual"
+
+row "Denmark" 12 14.5
+row "Sweden" 8 -3
+row "Norway" 5 5
+row "Finland and the Baltic countries" -6 -5.6
+row "Germany" 0 9

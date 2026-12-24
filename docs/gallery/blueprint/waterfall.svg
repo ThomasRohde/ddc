@@ -25,7 +25,7 @@
 <rect x="121.5" y="186" width="29" height="13" rx="2" fill="#173a63"/>
 <text x="136" y="196" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">240</text>
 <text x="136" y="443" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2026 budget</text>
-<rect x="232" y="146" width="96" height="58" fill="#173a63"/><rect x="232" y="146" width="96" height="58" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="delta" data-value="+64" data-name="Cloud migration"/>
+<rect x="232" y="146" width="96" height="58" fill="#173a63"/><rect x="232" y="146" width="96" height="58" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-role="delta" data-value="+64" data-name="Cloud migration"/>
 <rect x="265.5" y="128" width="29" height="13" rx="2" fill="#173a63"/>
 <text x="280" y="138" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+64</text>
 <text x="280" y="443" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Cloud migration</text>

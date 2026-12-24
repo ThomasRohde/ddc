@@ -1,0 +1,60 @@
+<svg viewBox="0 0 812 548" width="812" height="548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bubble-title bubble-desc">
+<title id="bubble-title">Risky services</title>
+<desc id="bubble-desc">Checkout is slow, fails often and has much traffic.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<line x1="52" y1="52" x2="52" y2="432" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="52" y="450" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="0">0</text>
+<line x1="196" y1="52" x2="196" y2="432" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="196" y="450" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="200">200</text>
+<line x1="340" y1="52" x2="340" y2="432" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="340" y="450" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="400">400</text>
+<line x1="484" y1="52" x2="484" y2="432" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="484" y="450" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="600">600</text>
+<line x1="628" y1="52" x2="628" y2="432" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="628" y="450" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="800">800</text>
+<line x1="772" y1="52" x2="772" y2="432" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="772" y="450" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="1000">1,000</text>
+<line x1="52" y1="432" x2="772" y2="432" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="772" y="469" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">P95 LATENCY, MS</text>
+<text x="22" y="35" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ERROR RATE, %</text>
+<line x1="52" y1="432" x2="772" y2="432" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="42" y="435" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="52" y1="356" x2="772" y2="356" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="42" y="359" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0.5">0.5</text>
+<line x1="52" y1="280" x2="772" y2="280" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="42" y="283" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="1">1</text>
+<line x1="52" y1="204" x2="772" y2="204" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="42" y="207" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="1.5">1.5</text>
+<line x1="52" y1="128" x2="772" y2="128" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="42" y="131" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="2">2</text>
+<line x1="52" y1="52" x2="772" y2="52" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="42" y="55" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="2.5">2.5</text>
+<circle cx="397.6" cy="112.8" r="44" fill="#2d3142"/>
+<circle cx="268" cy="371.2" r="38.8" fill="#2d3142"/>
+<circle cx="167.2" cy="401.6" r="29.33" fill="#2d3142"/>
+<circle cx="700" cy="280" r="6.56" fill="#2d3142"/>
+<circle cx="224.8" cy="386.4" r="17.96" fill="#2d3142"/>
+<circle cx="397.6" cy="112.8" r="44" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.5" data-name="Checkout" data-x="480" data-y="2.1" data-size="900"/>
+<circle cx="268" cy="371.2" r="38.8" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-name="Search" data-x="300" data-y="0.4" data-size="700"/>
+<circle cx="167.2" cy="401.6" r="29.33" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-name="Login" data-x="160" data-y="0.2" data-size="400"/>
+<circle cx="224.8" cy="386.4" r="17.96" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-name="Profile" data-x="240" data-y="0.3" data-size="150"/>
+<circle cx="700" cy="280" r="6.56" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-name="Export" data-x="900" data-y="1" data-size="20"/>
+<text x="397.6" y="109.35" fill="#f08a59" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Checkout" data-role="label">Checkout</text>
+<text x="397.6" y="124.35" fill="#f08a59" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">900</text>
+<text x="268" y="367.75" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Search" data-role="label">Search</text>
+<text x="268" y="382.75" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">700</text>
+<text x="167.2" y="398.15" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Login" data-role="label">Login</text>
+<text x="167.2" y="413.15" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">400</text>
+<rect x="625.44" y="272.5" width="64" height="15" rx="2" fill="#2d3142"/>
+<text x="648.24" y="284.05" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Export" data-role="label">Export</text>
+<text x="680.55" y="284.05" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20</text>
+<line x1="217.54" y1="368.88" x2="205.68" y2="340.24" stroke="rgba(245,245,245,0.60)" stroke-width="1.2"/>
+<rect x="167.68" y="324.24" width="76" height="15" rx="2" fill="#2d3142"/>
+<text x="193.78" y="335.79" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Profile" data-role="label">Profile</text>
+<text x="231.85" y="335.79" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">150</text>
+<line x1="24" y1="496" x2="788" y2="496" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="521" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="112" cy="518" r="5" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="132" y="522" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Area and number: Requests per second</text>
+</svg>
