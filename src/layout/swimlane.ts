@@ -25,5 +25,5 @@ export function swimlane(m: Model, style: Style): Drawing {
   if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important handoff' });
   if (used('return')) legend.push({ line: 'return', text: 'Return' });
   if (used('async')) legend.push({ line: 'async', text: 'Event' });
-  return { marks, area: p.area, legend, crowded: p.crowded };
+  return { marks, area: p.area, legend, crowded: p.crowded, framed: true };
 }

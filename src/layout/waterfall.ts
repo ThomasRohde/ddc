@@ -20,10 +20,11 @@ export function waterfall(m: Model, style: Style): Drawing {
   for (const t of ticks) marks.push({ t: 'line', role: t === 0 ? 'axis' : 'grid', points: [{ x: 0, y: at(t) }, { x: W, y: at(t) }] }, textMark('tick', show(t), -8, at(t) + Math.round(style.text.tick.size * 0.35), { anchor: 'end' }));
   marks.push({ t: 'line', role: 'axis', points: [{ x: 0, y: 0 }, { x: 0, y: H }] });
   spans.slice(0, -1).forEach((s, i) => marks.push({ t: 'line', role: 'carry', points: [{ x: x(i) + w, y: at(s.to) }, { x: x(i + 1), y: at(s.to) }], data: { carry: String(s.to) } }));
-  let lines = 1;
+  let lines = 1; const notes: Drawing['notes'] = [];
   bars.forEach((b, i) => { const s = spans[i], v: number = b.args[1], y1 = at(Math.max(s.from, s.to)), y2 = at(Math.min(s.from, s.to)), change = b.kind === 'change', role: BoxRole = !change ? 'total' : v > 0 ? 'increase' : 'decrease', focal = isFocal(b), size = style.text.value.size;
     marks.push({ t: 'box', role, focal, box: { x: x(i), y: y1, w, h: Math.max(1, y2 - y1) }, data: { role: change ? 'delta' : b.kind, value: (change && v > 0 ? '+' : '') + v, name: b.args[0] } });
     const label = change ? signed(v) : show(v), y = change && v < 0 ? y2 + Math.max(12, 4 + Math.round(size * 0.73)) : y1 - 8, tw = Math.ceil(textWidth(style, 'value', label)) + 8;
+    if (focal) notes.push({ line: b.line, at: { x: x(i), y: Math.min(y1, y - size), w, h: Math.max(y2, y) - Math.min(y1, y - size) } });
     // The area behind the value hides a grid line that is at the same height.
     marks.push(textMark('value', label, x(i) + w / 2, y, { anchor: 'middle', focal, mask: { x: x(i) + (w - tw) / 2, y: Math.round(y - size * 0.8) - 1, w: tw, h: Math.round(size * 0.8) + 4 } }));
     const name = wrap(style, 'category', b.args[0], pitch - 8); lines = Math.max(lines, name.length); name.forEach((t, j) => marks.push(textMark('category', t, x(i) + w / 2, H + 12 + Math.round((j + 0.8) * lineHeight(style, 'category')), { anchor: 'middle', focal }))); });
@@ -32,5 +33,5 @@ export function waterfall(m: Model, style: Style): Drawing {
   if (bars.some(b => b.kind === 'change' && b.args[1] < 0 && !isFocal(b))) legend.push({ box: 'decrease', text: 'Decrease' });
   const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: f.args[1] > 0 ? 'Most important (increase)' : 'Most important (decrease)' });
   const head = 28 + Math.ceil(style.text.zone.size);
-  return { marks, area: { x: -left, y: -head, w: left + W, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend };
+  return { marks, area: { x: -left, y: -head, w: left + W, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend, notes };
 }

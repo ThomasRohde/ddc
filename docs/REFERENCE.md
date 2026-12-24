@@ -10,7 +10,7 @@ This file is made from `src/language/grammar.ts`. The command shows the same inf
 - An id has no quotes. It has letters, digits, `_` and `-`, and starts with a letter. Each id is unique in the file.
 - A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
 - There is one arrow: `a -> b`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks. Arrow labels are short: 14 characters in most types.
-- `async` (a dotted line) marks an event or a job: the sender does not wait. `return` (a dashed line) marks an arrow that goes back, such as an answer or a retry. `focal` (the accent colour) marks the most important item. Say why it is important in `about`, and also in a short text that the reader sees, such as the second text of the item.
+- `async` (a dotted line) marks an event or a job: the sender does not wait. `return` (a dashed line) marks an arrow that goes back, such as an answer or a retry. `focal` (the accent colour) marks the most important item. Write the reason after it, in 40 characters or fewer: `focal "Decides the date"`. The reader sees this text. Write a fact, not "most important".
 - A loop of arrows must have `return` on the arrow that goes back.
 - `#` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.
@@ -42,17 +42,17 @@ Components and their connections.
 ```
 architecture "Title"
 zone "text"
-  input|service|store|external|security id "text" ["text"] [icon name] [focal] [optional]
+  input|service|store|external|security id "text" ["text"] [icon name] [focal "why"] [optional]
 admin "text"
   admin "text"
   network id "text"
     network id "text"
-    input|service|store|external|security id "text" ["text"] [icon name] [focal] [optional]
-    endpoint id "text" ["text"] for managed-id [focal]
-  managed id "text" ["text"] [icon name] [focal]
+    input|service|store|external|security id "text" ["text"] [icon name] [focal "why"] [optional]
+    endpoint id "text" ["text"] for managed-id [focal "why"]
+  managed id "text" ["text"] [icon name] [focal "why"]
 network id "text"
-input|service|store|external|security id "text" ["text"] [icon name] [focal] [optional]
-from -> to ["text"] [async] [focal] [return] [peering]
+input|service|store|external|security id "text" ["text"] [icon name] [focal "why"] [optional]
+from -> to ["text"] [async] [focal "why"] [return] [peering]
 ```
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`, `managed`, `endpoint`.
@@ -71,8 +71,8 @@ The same system before and after a change.
 architecture-delta "Title"
 before "text"
 after "text"
-input|service|store|external|security id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
-from -> to ["text"] [was "text"] [async] [focal] [return] [added] [removed]
+input|service|store|external|security id "text" ["text"] [icon name] [was "text"] [focal "why"] [added] [removed] [moved]
+from -> to ["text"] [was "text"] [async] [focal "why"] [return] [added] [removed]
 ```
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`; 1 `before`; 1 `after`.
@@ -90,9 +90,9 @@ The current IT landscape and its problems.
 ```
 it-state "Title"
 zone "text"
-  input|service|store|external|security id "text" ["text"] [icon name] [focal]
+  input|service|store|external|security id "text" ["text"] [icon name] [focal "why"]
 footer "text" ["text"] [icon name]
-from -> to ["text"] [icon name] [async] [focal] [return]
+from -> to ["text"] [icon name] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `external`, `security`.
@@ -109,10 +109,10 @@ A data platform from sources to users, by phase.
 high-level "Title"
 source id "text" ["text"] [icon name]
 phase "text"
-  component id "text" ["text"] [icon name] [focal]
+  component id "text" ["text"] [icon name] [focal "why"]
 bar id "text" ["text"] [icon name]
 crosscut "text" ["text"] [icon name]
-from -> to ["text"] [icon name] [async] [focal] [return]
+from -> to ["text"] [icon name] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
@@ -129,10 +129,10 @@ What connects to a data platform, and with which protocol.
 dp-integration "Title"
 source id "text" ["text"] [icon name]
 platform "text"
-  bar|component id "text" ["text"] [icon name] [focal]
+  bar|component id "text" ["text"] [icon name] [focal "why"]
 consumer id "text" ["text"] [icon name]
 footer "text" ["text"] [icon name]
-from -> to ["text"] [icon name] [async] [focal] [return]
+from -> to ["text"] [icon name] [async] [focal "why"] [return]
 ```
 
 Necessary: 1 `platform`; at least 1 of `bar`, `component`.
@@ -147,11 +147,11 @@ Data tiers, from raw data to archive.
 
 ```
 medallion "Title"
-tier id "text" ["text"] [focal] [archive]
+tier id "text" ["text"] [focal "why"] [archive]
   tool|format|writer "text"
   example "text" "text" ...
 path "text" "text"
-from -> to ["text"] [focal] [async]
+from -> to ["text"] [focal "why"] [async]
 ```
 
 Necessary: at least 3 `tier`.
@@ -167,9 +167,9 @@ Where the software runs.
 ```
 deployment "Title"
 zone "text"
-  host id "text" ["text"] [copies 10] [focal]
+  host id "text" ["text"] [copies 10] [focal "why"]
     artifact "text" ["text"]
-from -> to ["text"] [icon name] [async] [focal] [return]
+from -> to ["text"] [icon name] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `zone`; at least 1 `host`.
@@ -184,9 +184,9 @@ What depends on what.
 
 ```
 dependency "Title"
-package id "text" ["text"] [focal]
+package id "text" ["text"] [focal "why"]
 external id "text" ["text"]
-from -> to ["text"] [return] [focal]
+from -> to ["text"] [return] [focal "why"]
 ```
 
 Necessary: at least 2 of `package`, `external`.
@@ -202,7 +202,7 @@ Dependencies along one line. The order of the lines is the order on the page.
 ```
 arc-diagram "Title"
 package id "text"
-from -> to ["text"] [return] [focal]
+from -> to ["text"] [return] [focal "why"]
 ```
 
 Necessary: at least 3 `package`.
@@ -218,11 +218,11 @@ Steps and decisions.
 ```
 flowchart "Title"
 start id "text"
-step id "text" ["text"] [focal]
-decision id "text" [focal]
+step id "text" ["text"] [focal "why"]
+decision id "text" [focal "why"]
 merge id
-end id "text" [focal]
-from -> to ["text"] [focal] [return]
+end id "text" [focal "why"]
+from -> to ["text"] [focal "why"] [return]
 ```
 
 Necessary: at least 2 of `start`, `step`, `decision`, `end`; 1 `start`; at least 1 `end`.
@@ -237,8 +237,8 @@ States and the events that change them.
 
 ```
 state "Title"
-state id "text" ["text"] [initial] [final] [focal]
-from -> to ["text"] [focal] [return]
+state id "text" ["text"] [initial] [final] [focal "why"]
+from -> to ["text"] [focal "why"] [return]
 ```
 
 Necessary: at least 2 `state`.
@@ -254,8 +254,8 @@ Who does which step.
 ```
 swimlane "Title"
 lane "text"
-  step id "text" ["text"] [focal]
-from -> to ["text"] [focal] [return] [async]
+  step id "text" ["text"] [focal "why"]
+from -> to ["text"] [focal "why"] [return] [async]
 ```
 
 Necessary: at least 2 `lane`; at least 2 `step`.
@@ -270,10 +270,10 @@ Who does what, with which data and tools.
 
 ```
 process "Title"
-stage id "text" [focal]
+stage id "text" [focal "why"]
 lane "text" code "text"
-  task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal]
-from -> to ["text"] [icon name] [async] [focal] [return]
+  task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal "why"]
+from -> to ["text"] [icon name] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
@@ -290,10 +290,10 @@ How data moves between roles. The syntax is the same as process.
 
 ```
 data-flow "Title"
-stage id "text" [focal]
+stage id "text" [focal "why"]
 lane "text" code "text"
-  task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal]
-from -> to ["text"] [icon name] [async] [focal] [return]
+  task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal "why"]
+from -> to ["text"] [icon name] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
@@ -311,7 +311,7 @@ A cycle that writes to a shared centre.
 ```
 loop "Title"
 hub "text" ["text"]
-station "text" ["text"] [writes "text"] [focal]
+station "text" ["text"] [writes "text"] [focal "why"]
 ```
 
 Necessary: 1 `hub`; at least 5 `station`.
@@ -329,7 +329,7 @@ sankey "Title"
 unit "text"
 stage "text"
   node id "text"
-from -> to 10 [focal]
+from -> to 10 [focal "why"]
 ```
 
 Necessary: 1 `unit`; 3 `stage`; at least 3 `node`.
@@ -346,9 +346,9 @@ Entities and their relations.
 
 ```
 er "Title"
-entity id "text" [focal]
+entity id "text" [focal "why"]
   field "text" [key] [ref]
-from -> to ["text"] from "text" to "text" [focal]
+from -> to ["text"] from "text" to "text" [focal "why"]
 ```
 
 Necessary: at least 2 `entity`.
@@ -387,11 +387,11 @@ Classes, their members and their relations.
 
 ```
 uml-class "Title"
-class id "text" [focal]
+class id "text" [focal "why"]
   field|method "text"
-abstract id "text" [focal]
+abstract id "text" [focal "why"]
   field|method "text"
-interface id "text" [focal]
+interface id "text" [focal "why"]
   method "text"
 from -> to extends|implements|owns|has|uses|knows ["text"] [from "text"] [to "text"]
 ```
@@ -411,11 +411,11 @@ A biological process.
 ```
 sbgn "Title"
 compartment "text"
-  molecule id "text" ["text"] [focal]
-  process id "text" [focal]
+  molecule id "text" ["text"] [focal "why"]
+  process id "text" [focal "why"]
   sink id
-molecule id "text" ["text"] [focal]
-process id "text" [focal]
+molecule id "text" ["text"] [focal "why"]
+process id "text" [focal "why"]
 sink id
 from -> to [return] [reversible] [modulates]
 ```
@@ -471,9 +471,9 @@ Messages in time order.
 
 ```
 sequence "Title"
-input|service|store|external|security id "text" ["text"] [icon name] [focal]
+input|service|store|external|security id "text" ["text"] [icon name] [focal "why"]
 alt|else|opt|loop "text"
-from -> to "text" [async] [focal] [return]
+from -> to "text" [async] [focal "why"] [return]
 ```
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
@@ -491,7 +491,7 @@ Tasks with dates.
 ```
 gantt "Title"
 phase "text"
-  task "text" 2027-01-15 to 2027-01-15 [focal]
+  task "text" 2027-01-15 to 2027-01-15 [focal "why"]
 marker "text" 2027-01-15
 ```
 
@@ -508,7 +508,7 @@ Events on a date line or a number line.
 ```
 timeline "Title"
 unit "text"
-event "text" 2027-01-15 [note "text"] [focal]
+event "text" 2027-01-15 [note "text"] [focal "why"]
 span "text" 2027-01-15 to 2027-01-15
 break 2027-01-15 to 2027-01-15
 ```
@@ -528,7 +528,7 @@ Places along a road, pipe or cable, to scale.
 ```
 route-strip "Title"
 unit "text"
-site "text" at 10 as terminal|station|junction|enclosure|chamber|support basis measured|surveyed|estimated [focal]
+site "text" at 10 as terminal|station|junction|enclosure|chamber|support basis measured|surveyed|estimated [focal "why"]
 drop "text" at 10 basis measured|surveyed|estimated
 span 10 to 10 as buried|duct|aerial|surface|indoor|subsea basis measured|surveyed|estimated
 break 10 to 10
@@ -546,7 +546,7 @@ A short method with numbered steps.
 
 ```
 steps "Title"
-step "text" ["text"] [icon name] [focal]
+step "text" ["text"] [icon name] [focal "why"]
 ```
 
 Necessary: at least 3 `step`.
@@ -562,8 +562,8 @@ Branches, commits and merges, in time order.
 ```
 git-graph "Title"
 branch id "text" [from commit-id]
-commit id ["text"] on branch-id [tag "text"] [focal]
-merge id ["text"] on branch-id from commit-id [tag "text"] [focal]
+commit id ["text"] on branch-id [tag "text"] [focal "why"]
+merge id ["text"] on branch-id from commit-id [tag "text"] [focal "why"]
 ```
 
 Necessary: at least 2 `branch`; at least 4 of `commit`, `merge`.
@@ -582,7 +582,7 @@ What happens to each document in an office procedure.
 procedure-chart "Title"
 office id "text"
 document id "text" [copies 10] [source "text"] [final "text"]
-step "text" by "text" [time "text"] [focal]
+step "text" by "text" [time "text"] [focal "why"]
   create document-id at office-id
   move document-id to office-id
   handle|inspect|delay|file|destroy document-id ["text"]
@@ -604,7 +604,7 @@ Commands, events and views, by stage.
 ```
 event-modeling "Title"
 stage "text"
-  command|event|view "text" [focal]
+  command|event|view "text" [focal "why"]
 ```
 
 Necessary: at least 2 `stage`.
@@ -660,7 +660,7 @@ What the customer sees, and what is behind it.
 ```
 service-blueprint "Title"
 stage "text"
-  evidence|customer|frontstage|backstage|support "text" ["text"] [focal]
+  evidence|customer|frontstage|backstage|support "text" ["text"] [focal "why"]
 ```
 
 Necessary: at least 4 `stage`.
@@ -695,7 +695,7 @@ Requirements, their design and their tests. A missing link shows as a gap.
 
 ```
 requirement-traceability "Title"
-requirement "text" "text" source "text" [citation "text"] [focal]
+requirement "text" "text" source "text" [citation "text"] [focal "why"]
   satisfied|verified "text" "text"
 ```
 
@@ -713,7 +713,7 @@ Which role has which access.
 dp-security-matrix "Title"
 role id "text" ["text"]
 component "text" ["text"]
-  access role-id full|rw|read|none ["text"] [focal]
+  access role-id full|rw|read|none ["text"] [focal "why"]
 ```
 
 Necessary: at least 2 `role`; at least 2 `component`.
@@ -731,7 +731,7 @@ Layers from top to bottom.
 ```
 layers "Title"
 axis "text"
-layer "text" ["text"] [tag "text"] [focal]
+layer "text" ["text"] [tag "text"] [focal "why"]
 ```
 
 Necessary: at least 3 `layer`.
@@ -747,7 +747,7 @@ The causes of one effect.
 ```
 fishbone "Title"
 effect "text"
-category "text" [focal]
+category "text" [focal "why"]
   cause "text"
 ```
 
@@ -765,7 +765,7 @@ The bit fields of a header.
 packet-structure "Title"
 bits 10
 source "text"
-field "text" 10 [focal]
+field "text" 10 [focal "why"]
 ```
 
 Necessary: 1 `bits`; 1 `source`; at least 1 `field`.
@@ -784,8 +784,8 @@ A hierarchy. The indent shows the parent.
 
 ```
 tree "Title"
-node "text" ["text"] [focal]
-  node "text" ["text"] [focal]
+node "text" ["text"] [focal "why"]
+  node "text" ["text"] [focal "why"]
 ```
 
 Necessary: at least 2 `node`.
@@ -800,15 +800,15 @@ Who is responsible for what.
 
 ```
 org-chart "Title"
-team "text" ["text"] [scope "text"] [focal]
-  team "text" ["text"] [scope "text"] [focal]
-  person "text" ["text"] [scope "text"] [focal]
-    team "text" ["text"] [scope "text"] [focal]
-    person "text" ["text"] [scope "text"] [focal]
-    gap|gate "text" ["text"] [scope "text"] [focal]
-  gap|gate "text" ["text"] [scope "text"] [focal]
-person "text" ["text"] [scope "text"] [focal]
-gap|gate "text" ["text"] [scope "text"] [focal]
+team "text" ["text"] [scope "text"] [focal "why"]
+  team "text" ["text"] [scope "text"] [focal "why"]
+  person "text" ["text"] [scope "text"] [focal "why"]
+    team "text" ["text"] [scope "text"] [focal "why"]
+    person "text" ["text"] [scope "text"] [focal "why"]
+    gap|gate "text" ["text"] [scope "text"] [focal "why"]
+  gap|gate "text" ["text"] [scope "text"] [focal "why"]
+person "text" ["text"] [scope "text"] [focal "why"]
+gap|gate "text" ["text"] [scope "text"] [focal "why"]
 note "text"
 ```
 
@@ -826,8 +826,8 @@ One thing in another thing.
 
 ```
 nested "Title"
-level "text" ["text"] [focal]
-  level "text" ["text"] [focal]
+level "text" ["text"] [focal "why"]
+  level "text" ["text"] [focal "why"]
 ```
 
 Necessary: at least 2 `level`.
@@ -843,7 +843,7 @@ What two or three sets have in common.
 ```
 venn "Title"
 set id "text" ["text"] [size 10]
-overlap id id ... "text" [focal]
+overlap id id ... "text" [focal "why"]
 ```
 
 Necessary: at least 2 `set`.
@@ -859,7 +859,7 @@ Levels, with the most important at the top.
 ```
 pyramid "Title"
 axis "text"
-layer "text" ["text"] [focal]
+layer "text" ["text"] [focal "why"]
 ```
 
 Necessary: at least 3 `layer`.
@@ -875,7 +875,7 @@ How many are left after each stage.
 ```
 funnel "Title"
 unit "text"
-stage "text" 10 [focal]
+stage "text" 10 [focal "why"]
 ```
 
 Necessary: 1 `unit`; at least 3 `stage`.
@@ -894,7 +894,7 @@ One value, or two values, for each category.
 bar "Title"
 unit "text"
 columns "text" "text" ...
-bar "text" 10 20 ... [focal]
+bar "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `unit`; at least 2 `bar`.
@@ -945,7 +945,7 @@ How a start total becomes an end total.
 waterfall "Title"
 unit "text"
 total|subtotal "text" 10
-change "text" +10 [focal]
+change "text" +10 [focal "why"]
 ```
 
 Necessary: 1 `unit`; at least 3 of `total`, `subtotal`, `change`.
@@ -962,7 +962,7 @@ A trend.
 line "Title"
 unit "text"
 columns "text" "text" ...
-series "text" 10 20 ... [focal]
+series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 1 `series`.
@@ -979,7 +979,7 @@ The change between two states.
 slopegraph "Title"
 unit "text"
 columns "text" "text" ...
-series "text" 10 20 ... [focal]
+series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 4 `series`.
@@ -996,7 +996,7 @@ One distribution for each series.
 ridgeline "Title"
 unit "text"
 columns "text" "text" ...
-series "text" 10 20 ... [focal]
+series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 3 `series`.
@@ -1013,7 +1013,7 @@ A total and its parts, over many periods.
 streamgraph "Title"
 unit "text"
 columns "text" "text" ...
-series "text" 10 20 ... [focal]
+series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 2 `series`.
@@ -1029,7 +1029,7 @@ Changes of rank.
 ```
 bump "Title"
 columns "text" "text" ...
-series "text" 10 20 ... [focal]
+series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `columns`; at least 4 `series`.
@@ -1067,7 +1067,7 @@ Two values for each item.
 scatter "Title"
 x "text"
 y "text"
-point "text" x 10 y 10 [focal]
+point "text" x 10 y 10 [focal "why"]
 ```
 
 Necessary: 1 `x`; 1 `y`; at least 5 `point`.
@@ -1085,7 +1085,7 @@ bubble "Title"
 x "text"
 y "text"
 size "text"
-point "text" x 10 y 10 size 10 [focal]
+point "text" x 10 y 10 size 10 [focal "why"]
 ```
 
 Necessary: 1 `x`; 1 `y`; 1 `size`; at least 5 `point`.
@@ -1102,7 +1102,7 @@ One dot for each measured value.
 beeswarm "Title"
 unit "text"
 values 10 20 ...
-point "text" 10 [focal]
+point "text" 10 [focal "why"]
 ```
 
 Necessary: 1 `unit`.
@@ -1118,7 +1118,7 @@ The spread of some groups.
 ```
 box-plot "Title"
 unit "text"
-box "text" low 10 q1 10 median 10 q3 10 high 10 [focal]
+box "text" low 10 q1 10 median 10 q3 10 high 10 [focal "why"]
   outliers 10 20 ...
 ```
 
@@ -1135,7 +1135,7 @@ The parts of a total, by area.
 ```
 treemap "Title"
 unit "text"
-part "text" 10 [focal]
+part "text" 10 [focal "why"]
 ```
 
 Necessary: 1 `unit`; at least 4 `part`.
@@ -1171,7 +1171,7 @@ Items with a score for each criterion.
 radar "Title"
 scale 10
 columns "text" "text" ...
-series "text" 10 20 ... [focal]
+series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `scale`; 1 `columns`; at least 1 `series`.
@@ -1188,7 +1188,7 @@ One value for each category of a cycle.
 polar "Title"
 unit "text"
 scale 10
-ray "text" 10 [focal]
+ray "text" 10 [focal "why"]
 ```
 
 Necessary: 1 `unit`; 1 `scale`; at least 4 `ray`.
@@ -1223,7 +1223,7 @@ Items on two axes. Values are from 0 to 1.
 quadrant "Title"
 x "text" "text"
 y "text" "text"
-item "text" x 10 y 10 [focal]
+item "text" x 10 y 10 [focal "why"]
 ```
 
 Necessary: 1 `x`; 1 `y`; at least 2 `item`.
@@ -1242,7 +1242,7 @@ Four possible futures on two axes.
 scenarios "Title"
 x "text" "text"
 y "text" "text"
-scenario top-left|top-right|bottom-left|bottom-right "text" "text" [focal]
+scenario top-left|top-right|bottom-left|bottom-right "text" "text" [focal "why"]
 ```
 
 Necessary: 1 `x`; 1 `y`; 4 `scenario`.
@@ -1259,7 +1259,7 @@ The parts of one object, from bottom to top. Sizes are width, depth and height.
 
 ```
 exploded "Title"
-part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [focal]
+part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [focal "why"]
   detail "text" size 10 10 10 at 10 10 [round]
 ```
 
@@ -1277,9 +1277,9 @@ A floor or a site. The positions are real positions, not layout.
 axonometric-plan "Title"
 unit "text"
 plate 10 10
-room "text" ["text"] at 10 10 size 10 10 [focal]
+room "text" ["text"] at 10 10 size 10 10 [focal "why"]
   box|rack ["text"] at 10 10 size 10 10 [height 10]
-building "text" ["text"] at 10 10 size 10 10 [height 10] [focal]
+building "text" ["text"] at 10 10 size 10 10 [height 10] [focal "why"]
 box|rack ["text"] at 10 10 size 10 10 [height 10]
 wall|road at 10 10 to 10 10
 tree at 10 10

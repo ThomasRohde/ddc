@@ -8,7 +8,7 @@ export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', '
   'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'process', 'sink', 'compartment', 'tag',
   'terminal', 'decision', 'hub', 'stage', 'band', 'artifact'] as const;
 export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule'] as const;
-export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip'] as const;
+export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip'] as const;
 /** Shapes that are not boxes: bands, layers, the faces of a solid, and dots. */
 export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring'] as const;
 export type BoxRole = typeof BOX_ROLES[number];

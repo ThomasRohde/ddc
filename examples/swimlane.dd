@@ -7,7 +7,7 @@ lane "Business owner"
 
 lane "Architecture"
   step fit "Check fit"
-  step decide "Decide" focal
+  step decide "Decide" focal "Both reviews end here"
 
 lane "Security"
   step risk "Assess risk"
