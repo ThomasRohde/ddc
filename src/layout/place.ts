@@ -2,9 +2,9 @@
 // arrangements and keeps the best ones. It uses its own random numbers with a fixed start, and
 // only simple arithmetic, so the result is the same on each computer.
 
-export type PNode = { id: string; group: number; lane?: number; /** The last column of a wide node. Its first one is in `cols`. */ to?: number; /** Above all the other nodes in its columns. */ top?: boolean };              // group: index in groups, or -1
+export type PNode = { id: string; group: number; lane?: number; /** The last column of a wide node. Its first one is in `cols`. */ to?: number; /** Above all the other nodes in its columns. */ top?: boolean; /** The node can use the free cells above and below it. */ tall?: boolean };              // group: index in groups, or -1
 export type PGroup = { parent: number; kind: string };
-export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean; after?: boolean; detour?: boolean };
+export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean; after?: boolean; detour?: boolean; side?: boolean };
 export type Problem = {
   nodes: PNode[]; groups: PGroup[]; edges: PEdge[];
   main: number[]; ranks: number[][];
@@ -85,15 +85,16 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
   const free = (x: number, y: number) => cells[(x - c0) * 64 + y - r0] === call ? 1 : 0;
   for (const e of p.edges) {
     if (c > limit) return c;
-    const a = e.from, b = e.to, xa = beside(a, b), xb = beside(b, a), dc = xb - xa, dr = Math.abs(row[b] - row[a]);
+    const a = e.from, b = e.to, xa = beside(a, b), xb = beside(b, a), dc = xb - xa, reach = p.nodes[a].tall ? [a, b] : p.nodes[b].tall ? [b, a] : null;
+    let dr = Math.abs(row[b] - row[a]); if (reach && dc && dr && dr < 3) { const [t, o] = reach, up = Math.sign(row[o] - row[t]); let clear = true; for (let y = row[t] + up; y !== row[o] + up; y += up) if (free(col[t], y)) clear = false; if (clear) dr = 0; }
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
-    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : e.detour || stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; if (e.detour && (dc || dr !== 1)) c += 24; }
+    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : e.detour || e.side || stacked(p, a, b)) ? (e.side ? 0 : 14) : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; if (e.detour && (dc || dr !== 1)) c += 24; }
     else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * (p.turns ? 40 : 9) + Math.abs(dc) * 11;
     if (e.after && (dc !== 1 || dr)) c += 40;
     // Count the nodes that are in the way, on the best simple path.
     const lo = Math.min(xa, xb), hi = Math.max(xa, xb), ylo = Math.min(row[a], row[b]), yhi = Math.max(row[a], row[b]);
     let best = 99;
-    if (dr === 0) { best = 0; for (let x = lo + 1; x < hi; x++) best += free(x, row[a]); }
+    if (dr === 0) { best = 0; const y = reach ? row[reach[1]] : row[a]; for (let x = lo + 1; x < hi; x++) best += free(x, y); }
     else if (dc === 0) { best = 0; for (let y = ylo + 1; y < yhi; y++) best += free(xa, y); }
     else { const left = xa < xb ? a : b, right = left === a ? b : a;
       for (let g = lo; g < hi; g++) { let k = 0; for (let x = lo + 1; x <= g; x++) k += free(x, row[left]); for (let x = g + 1; x < hi; x++) k += free(x, row[right]); best = Math.min(best, k); }

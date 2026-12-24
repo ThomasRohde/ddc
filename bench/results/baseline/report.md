@@ -2,6 +2,8 @@
 
 This is ddc before the drawings were improved with these results. The ddc drawings come from commit ca7a772 on main.
 
+The request "architecture, over-limit" was judged again. Some of its pages have two drawings, and the judge saw only the first one before. The new verdicts are the same: the original won 6 of 6. The scores changed.
+
 The rows "No correction after a check" were corrected by hand. The script also counted things that were not corrections, such as a script that an agent printed. The field `corrections` in runs.jsonl still has the numbers of the script.
 
 Two ddc drawings of the waterfall (repeat 2) use the `signal` style, because the agent chose it. The judge could see that difference, and preferred them 4 times out of 4.
@@ -74,13 +76,13 @@ Better drawing, original / ddc / equal: 90 / 12 / 0
 
 | Mean, 1 to 5 | diagram-design | ddc |
 | --- | --- | --- |
-| correct | 4.70 | 4.03 |
-| readable | 4.42 | 3.73 |
-| look | 4.16 | 3.65 |
+| correct | 4.75 | 4.13 |
+| readable | 4.42 | 3.71 |
+| look | 4.17 | 3.60 |
 
 ## Findings
 
 - waterfall-ddc-2: verify-waterfall.py
 - waterfall-edit-ddc-2: verify-waterfall.py
 
-Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.040, judge $3.820.
+Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.040, judge $3.982.

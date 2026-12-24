@@ -52,14 +52,14 @@
 <text x="274.2" y="179" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-role="name">Open office</text>
 <text x="274.2" y="194" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">24 desks</text>
 </g>
-<g data-role="tag" data-name="Meeting room" data-at="369.36 162 6">
-<rect x="457.36" y="271.68" width="124" height="42" rx="8" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
-<text x="519.36" y="291" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-role="name">Meeting room</text>
-<text x="519.36" y="306" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">12 seats</text>
+<g data-role="tag" data-name="Meeting room" data-at="353.7 162 6">
+<rect x="441.7" y="263.85" width="124" height="42" rx="8" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
+<text x="503.7" y="283" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-role="name">Meeting room</text>
+<text x="503.7" y="298" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">12 seats</text>
 </g>
 </g>
 <line x1="24" y1="416" x2="744" y2="416" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="442" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <rect x="100" y="434" width="16" height="8" rx="2" fill="rgba(200,29,78,0.12)"/>
-<text x="128" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The only closed room</text>
+<text x="128" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Meeting room: The only closed room</text>
 </svg>

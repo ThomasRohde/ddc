@@ -1,7 +1,7 @@
 // Makes SVG and HTML from a scene and a style. pptx.ts makes PowerPoint from the same parts.
 import type { AreaMark, Box, BoxMark, CircleMark, Data, LineMark, Mark, Path, Pt, Scene, TextMark } from './scene.ts';
 import { icon } from './icons.ts';
-import { areaLook, boxLook, color, iconRoom, lineHeight, lineLook, tagSize, textMiddle, type BoxLook, type Style } from './style.ts';
+import { areaLook, boxLook, color, iconRoom, lineHeight, lineLook, tagSize, textInk, textMiddle, type BoxLook, type Style } from './style.ts';
 
 const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => String(Math.round(v * 100) / 100);
@@ -92,7 +92,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     out.push(`<g${data({ ...m.data, ...(m.origin ? { origin: `${n(m.origin.x)} ${n(m.origin.y)}` } : {}) })}${m.at ? ` transform="translate(${n(m.at.x)} ${n(m.at.y)})"` : ''}>`); m.marks.forEach(draw); out.push('</g>'); } else {
     if (m.mask) out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c('paper') })}/>`);
     if (m.mask) for (const role of m.on ?? []) { const fill = style.boxes[role].fill; if (fill !== 'none') out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c(fill) })}/>`); }
-    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.in ? boxLook(style, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name'] ?? (m.focal ? style.focal.text : undefined) : m.focal ? style.focal.text : undefined, data(m.data)));
+    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, textInk(style, m), data(m.data)));
   } };
   scene.marks.forEach(draw);
 

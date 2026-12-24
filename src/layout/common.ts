@@ -6,8 +6,8 @@ import { symbol } from './symbol.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
-export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; /** Values on the drawing itself. The function gets the final position of the point 0 0. */ data?: Data | ((x: number, y: number) => Data); /** Values on the background, for a checker. */ background?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. `side`: the reason can only be on this side. Without `at`, the layout shows the reason itself. */ notes?: { line: number; at?: Box; side?: 'right' }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Used in place of "Legend". */ legendTitle?: string; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
-export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The symbol at the end, or at the start if it is a diamond. */ end?: LineEnd; /** The line has no arrow. */ bare?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string } | { symbol: string } | { /** Only a text, such as a scale. */ plain: true });
+export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; /** Values on the drawing itself. The function gets the final position of the point 0 0. */ data?: Data | ((x: number, y: number) => Data); /** Values on the background, for a checker. */ background?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. `side`: the reason can only be on this side, or only start at the left side of `at`. Without `at`, the layout shows the reason itself. */ notes?: { line: number; at?: Box; side?: 'right' | 'start' }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Used in place of "Legend". */ legendTitle?: string; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
+export type LegendEntry = { text: string; /** The reason of the focus does not replace this entry. */ keep?: boolean } & ({ box: BoxRole; /** The box is a square in the drawing. */ square?: boolean; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The symbol at the end, or at the start if it is a diamond. */ end?: LineEnd; /** The line has no arrow. */ bare?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string } | { symbol: string } | { /** Only a text, such as a scale. */ plain: true });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
 /** Baseline of a text that is in the middle of `y`..`y + h`. */
@@ -25,7 +25,7 @@ export const items = (m: Model, ...kinds: string[]): Item[] => m.items.filter(x 
 export const within = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
 
 /** The kinds of nodes: the tag in the node, and the text in the legend. */
-export const KINDS = { input: ['INPUT', 'User or input'], service: ['SERVICE', 'Service'], store: ['STORE', 'Store'], external: ['EXTERNAL', 'External'], security: ['SECURITY', 'Security'], managed: ['CLOUD', 'Cloud service'], endpoint: ['ENDPOINT', 'Private endpoint'] } as const;
+export const KINDS = { input: ['CLIENT', 'User or client'], service: ['SERVICE', 'Service'], store: ['DATA', 'Store or queue'], external: ['EXTERNAL', 'External system'], security: ['SECURITY', 'Security'], managed: ['CLOUD', 'Cloud service'], endpoint: ['ENDPOINT', 'Private endpoint'] } as const;
 export const kindTag = (s: Style, kind: string) => s.node.tags ? KINDS[kind as keyof typeof KINDS][0] : undefined;
 
 /** Wide boxes below a drawing, for the services that all its parts use. */
@@ -47,7 +47,7 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
     let max = width - MARGIN - left; const least = Math.max(...d.legend.map(size)), n = rows(max); while (n > 1 && max - 8 >= least && rows(max - 8) === n) max -= 8;
     for (const e of d.legend) { const w = size(e);
       if (x > left && x + w > left + max) { x = left; y += lh; }
-      if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional, level: e.level });
+      if ('box' in e) out.push({ t: 'box', role: e.box, box: e.square ? { x: x + 8, y, w: 12, h: 12 } : { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional, level: e.level });
       else if ('dot' in e) out.push({ t: 'circle', role: e.dot, at: { x: x + 16, y: y + 6 }, r: 5, focal: e.focal });
       else if ('symbol' in e) out.push(symbol(e.symbol, x + 16, y + 6, 6, { role: 'dot' }));
       else if ('mark' in e) out.push({ t: 'line', role: e.mark, points: e.mark === 'median' ? [{ x: x + 16, y: y - 1 }, { x: x + 16, y: y + 13 }] : [{ x: x + 2, y: y + 6 }, { x: x + key, y: y + 6 }] });

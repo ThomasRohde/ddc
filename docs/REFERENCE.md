@@ -57,7 +57,7 @@ from -> to ["text"] [async] [focal "why"] [return] [peering]
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`, `managed`, `endpoint`.
 
-A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`.
+A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`. An arrow starts at the item that acts: `worker -> queue "READ"`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -1419,7 +1419,7 @@ tree at 10 10
 
 Necessary: 1 `plate`; at least 1 of `room`, `building`.
 
-`at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know.
+`at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know. A `rack` is a shelf or a cabinet with boards, and a `box` is any other furniture.
 
 Limits: rooms or buildings: 1 to 8; boxes: up to 40; focal: up to 1.
 

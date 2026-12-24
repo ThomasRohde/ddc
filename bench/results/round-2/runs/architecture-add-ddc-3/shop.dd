@@ -1,0 +1,27 @@
+architecture "Web shop architecture"
+about "The web shop and the mobile app call an API gateway, which calls the Catalogue and Basket services. Basket calls the Payment service, keeps state in Redis and sends order events to a queue that an external Warehouse system reads."
+
+input web "Web shop"
+input app "Mobile app"
+
+zone "Shop backend"
+  service gw "API gateway" focal "Both apps enter here"
+  service cat "Catalogue"
+  service basket "Basket"
+  store redis "Redis" "basket state"
+  store queue "Order queue"
+  service pay "Payment"
+
+external wh "Warehouse" "another company"
+
+web -> gw "HTTPS"
+app -> gw "HTTPS"
+gw -> cat
+gw -> basket
+basket -> redis "STATE"
+basket -> queue "ORDER PLACED" async
+basket -> pay
+queue -> wh "ORDER EVENT" async
+
+main gw -> basket -> queue -> wh
+rank web app

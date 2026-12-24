@@ -20,7 +20,7 @@
 <text x="336" y="171" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Orders</text>
 <text x="336" y="189" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Teams release alone</text>
 <line x1="336" y1="204" x2="544" y2="204" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="336" y="221" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="odb">ADDED STORE</text>
+<text x="336" y="221" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="odb">ADDED STORE OR QUEUE</text>
 <text x="336" y="236" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Orders DB</text>
 <line x1="336" y1="251" x2="544" y2="251" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="336" y="268" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="r2">ADDED ARROW</text>
