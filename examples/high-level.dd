@@ -1,0 +1,24 @@
+high-level "Data platform"
+about "Data goes through four phases to dashboards. Airflow controls the work."
+
+source pg "PostgreSQL" "orders" icon database
+source sftp "SFTP drop" "partner files"
+
+phase "Ingestion"
+  component nifi "NiFi" "collect"
+phase "Storage"
+  component minio "MinIO" "object store" focal
+phase "Transformation"
+  component trino "Trino" "SQL"
+phase "Visualization"
+  component superset "Superset" "dashboards"
+
+bar airflow "Orchestration" "Airflow"
+crosscut "Security" "Keycloak"
+
+pg -> nifi
+sftp -> nifi
+nifi -> minio focal
+minio -> trino
+trino -> superset
+airflow -> nifi async

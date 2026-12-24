@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { test } from 'node:test';
+import { cases, examples } from '../scripts/drawable.ts';
+import { check, compile, DRAWN, STYLES } from '../src/index.ts';
+import { randomDiagrams } from './random.ts';
+
+const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
+
+test('the first five types can be drawn', () => assert.deepEqual([...DRAWN].sort(), ['architecture', 'gantt', 'sequence', 'swimlane', 'waterfall']));
+
+for (const d of examples) test(`${d.name} is the same as in the gallery`, () => {
+  for (const style of Object.keys(STYLES)) {
+    const saved = fs.readFileSync(new URL(`../docs/gallery/${style}/${d.name}.svg`, import.meta.url), 'utf8');
+    assert.ok(draw(d.text, { style, slug: d.name }).svg === saved, `${style}: the drawing changed. Look at it. If the change is correct, run "npm run gallery".`);
+  }
+});
+
+test('the same text gives the same drawing', () => {
+  for (const text of [...cases.map(c => c.text), ...randomDiagrams(5, 6)]) assert.equal(draw(text).html, draw(text).html);
+});
+
+test('all arrow labels have a clear place', () => {
+  for (const c of [...examples, ...cases]) for (const style of Object.keys(STYLES)) assert.deepEqual(draw(c.text, { style }).warnings.filter(w => /clear space/.test(w.msg)), [], `${c.name}, ${style}`);
+});
+
+test('special characters are safe in the SVG', () => {
+  const { svg } = draw('architecture "<script>&"\nabout "A < B"\n\nservice a "<b>x</b>"\nservice b "Q & \\"A\\""\n\na -> b "<i>"\n');
+  assert.doesNotMatch(svg, /<script|<b>|<i>|& /);
+});
+
+test('a type without a layout gives an error', () => {
+  const text = fs.readFileSync(new URL('../examples/flowchart.dd', import.meta.url), 'utf8');
+  assert.deepEqual(check(text).errors, []);
+  const r = compile(text); assert.equal(r.ok, false); assert.match(r.errors[0].msg, /cannot draw "flowchart"/);
+});
+
+test('a broken limit gives an error with a line number', () => {
+  const nodes = Array.from({ length: 10 }, (_, i) => `service n${i} "Service ${i}"`), arrows = nodes.slice(1).map((_, i) => `n${i} -> n${i + 1}`);
+  const r = compile(['architecture "Too big"', 'about "Ten nodes."', ...nodes, ...arrows].join('\n'));
+  assert.equal(r.ok, false); assert.ok(r.errors.some(e => /9/.test(e.msg) && e.line > 0), JSON.stringify(r.errors));
+});
+
+test('options change only their part', () => {
+  const text = examples.find(e => e.name === 'architecture')!.text;
+  assert.match(draw(text).html, /https:\/\//); assert.doesNotMatch(draw(text, { webFonts: false }).html, /(href|src|url)[="(]+https?:/);
+  assert.ok(draw(text, { legend: false }).scene.height < draw(text).scene.height);
+});

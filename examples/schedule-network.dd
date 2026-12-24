@@ -1,0 +1,13 @@
+schedule-network "Release plan"
+about "Build and test set the finish date. Documentation has free time."
+unit "days"
+
+task scope "Scope" 2
+task build "Build" 5
+task docs "Documentation" 2
+task test "Test" 3
+
+scope -> build
+scope -> docs
+build -> test
+docs -> test

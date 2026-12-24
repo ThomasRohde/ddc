@@ -1,0 +1,15 @@
+architecture-delta "Move orders to its own service"
+about "Orders leaves the monolith and gets its own database."
+before "2026.4"
+after "2027.1"
+
+input web "Web shop"
+service mono "Monolith" "v9" was "v8"
+service orders "Orders" "new service" added focal
+store db "Main DB"
+store odb "Orders DB" added
+
+web -> mono "HTTPS"
+mono -> orders "PLACE" added
+mono -> db "SQL"
+orders -> odb "SQL" added

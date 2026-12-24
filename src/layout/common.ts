@@ -1,0 +1,41 @@
+// Parts that all layouts use.
+import type { Item, Model } from '../language/check.ts';
+import { near, snap, type Box, type BoxRole, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
+import { lineHeight, textWidth, type Style } from '../style.ts';
+
+export type Layout = (model: Model, style: Style) => Drawing;
+/** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
+export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Record<string, string>; crowded?: number };
+export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean } | { line: LineRole; focal?: boolean });
+
+export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
+/** Baseline of a text that is in the middle of `y`..`y + h`. */
+export const middle = (s: Style, role: TextRole, y: number, h: number) => Math.round(y + h / 2 + s.text[role].size * 0.35);
+export const textMark = (role: TextRole, text: string, x: number, y: number, more: Partial<Extract<Mark, { t: 'text' }>> = {}): Mark => ({ t: 'text', role, text, at: { x, y }, ...more });
+export const labelMark = (s: Style, role: TextRole, text: string, b: Box, focal?: boolean, on?: BoxRole[]): Mark => textMark(role, text, b.x + b.w / 2, middle(s, role, b.y, b.h), { anchor: 'middle', mask: b, focal, on });
+export const isFocal = (x: { flags: Set<string> }) => x.flags.has('focal');
+export const items = (m: Model, ...kinds: string[]): Item[] => m.items.filter(x => kinds.includes(x.kind));
+
+export const within = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
+
+const MARGIN = 24;
+export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
+  const legend = withLegend && d.legend.length > 0, inner = Math.max(snap(d.area.w), legend ? 440 : 0);          // a narrow diagram still needs space for its legend
+  const dx = MARGIN + near((inner - d.area.w) / 2) - near(d.area.x), dy = MARGIN - near(d.area.y), width = inner + 2 * MARGIN; let height = snap(d.area.h) + 2 * MARGIN;
+  const marks = d.marks.map(m => move(m, dx, dy));
+  if (legend) {
+    const lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', 'Legend') + 28), key = 28; let x = left, y = height + 16;
+    marks.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', 'Legend', MARGIN, middle(style, 'legendTitle', y, 12)));
+    for (const e of d.legend) { const w = key + 8 + textWidth(style, 'legend', e.text);
+      if (x > left && x + w > width - MARGIN) { x = left; y += lh; }
+      if ('box' in e) marks.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional });
+      else marks.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker'].includes(e.line), focal: e.focal });
+      marks.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12))); x += snap(w + 24); }
+    height = y + 12 + MARGIN;
+  }
+  return { width, height: snap(height), marks, data: d.data };
+}
+function move(m: Mark, dx: number, dy: number): Mark {
+  const b = (x: Box): Box => ({ ...x, x: x.x + dx, y: x.y + dy }), p = (q: { x: number; y: number }) => ({ x: q.x + dx, y: q.y + dy });
+  return m.t === 'box' ? { ...m, box: b(m.box) } : m.t === 'line' ? { ...m, points: m.points.map(p), hops: m.hops?.map(p) } : { ...m, at: p(m.at), mask: m.mask && b(m.mask) };
+}

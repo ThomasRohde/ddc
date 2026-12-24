@@ -1,0 +1,19 @@
+dp-security-matrix "Data platform access"
+about "Only administrators can change sign-in. Scientists cannot read raw data."
+
+role adm "Administrators" "AD-ADM"
+role eng "Engineers" "AD-ENG"
+role sci "Scientists" "AD-SCI"
+
+component "Keycloak" "SSO"
+  access adm full
+  access eng none
+  access sci none
+component "MinIO raw" "S3"
+  access adm full
+  access eng rw "R/W"
+  access sci none "No PII" focal
+component "Trino" "SQL"
+  access adm full
+  access eng rw
+  access sci read "SELECT"

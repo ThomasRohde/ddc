@@ -1,0 +1,14 @@
+event-modeling "Place an order"
+about "A customer places an order, pays it, and sees its status."
+
+stage "Order"
+  command "Place order"
+  event "Order placed"
+  view "Open orders"
+stage "Pay"
+  command "Pay order"
+  event "Payment received" focal
+  view "Paid orders"
+stage "Ship"
+  command "Ship order"
+  event "Order shipped"

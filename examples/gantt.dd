@@ -1,0 +1,15 @@
+gantt "Diagram compiler plan"
+about "The language comes first. The five diagram types follow in three phases."
+
+phase "Language"
+  task "Agree the syntax" 2027-01-04 to 2027-01-15 focal
+  task "Write the parser" 2027-01-11 to 2027-01-22
+
+phase "Grid types"
+  task "Waterfall and Gantt" 2027-01-25 to 2027-02-05
+  task "Sequence and swimlane" 2027-02-01 to 2027-02-19
+
+phase "Graph types"
+  task "Architecture" 2027-02-15 to 2027-03-12
+
+marker "First release" 2027-03-15

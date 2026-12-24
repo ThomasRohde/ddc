@@ -1,0 +1,15 @@
+er "Shop data model"
+about "A customer places orders. Each order has one or more lines."
+
+entity customer "Customer"
+  field "id" key
+  field "email"
+entity order "Order" focal
+  field "id" key
+  field "customer_id" ref
+entity line "Order line"
+  field "order_id" ref
+  field "quantity"
+
+customer -> order "PLACES" from "1" to "0..*"
+order -> line "HAS" from "1" to "1..*"

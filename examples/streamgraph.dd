@@ -1,0 +1,8 @@
+streamgraph "Build minutes by pipeline"
+about "The total doubles, and mobile causes most of the growth."
+unit "hours"
+columns "Week 1" "Week 2" "Week 3" "Week 4" "Week 5"
+
+series "Web" 10 11 10 12 11
+series "API" 8 8 9 9 10
+series "Mobile" 5 9 14 20 26 focal

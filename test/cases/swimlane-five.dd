@@ -1,0 +1,28 @@
+swimlane "Insurance claim"
+about "Five teams work on a claim. The decision about fraud has the most effect on time."
+
+lane "Customer"
+  step file "File the claim" "web or phone"
+  step money "Receive the money"
+lane "Customer service centre"
+  step register "Register claim"
+  step missing "Ask for missing information"
+lane "Claims"
+  step assess "Assess the damage"
+  step decide "Decide" focal
+lane "Fraud team"
+  step fraud "Check for fraud" "model + person"
+lane "Finance"
+  step pay "Pay"
+  step book "Book in ledger" "SAP"
+
+file -> register "CLAIM"
+register -> missing "NOT COMPLETE"
+missing -> file "QUESTIONS" return
+register -> assess "COMPLETE"
+assess -> fraud "ABOVE 50.000"
+assess -> decide "BELOW 50.000"
+fraud -> decide "RISK SCORE" focal
+decide -> pay "APPROVED"
+pay -> money "TRANSFER"
+pay -> book "POSTING" async

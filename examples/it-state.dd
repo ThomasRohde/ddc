@@ -1,0 +1,17 @@
+it-state "Reporting before the platform"
+about "Analysts copy files by hand between three departments."
+
+zone "Collection"
+  service survey "Survey tool" "PostgreSQL" icon postgres
+  external registry "Civil registry"
+zone "Processing"
+  store share "Shared drive" "no version control" focal
+  service excel "Analyst machines" "Excel, SAS"
+zone "Reports"
+  service portal "Old portal" "manual upload" focal
+
+survey -> share "CSV"
+registry -> share "EMAIL"
+share -> excel "COPY"
+excel -> portal "UPLOAD"
+footer "Active Directory" "sign-in"

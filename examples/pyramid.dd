@@ -1,0 +1,8 @@
+pyramid "Test pyramid"
+about "Write many unit tests and few end-to-end tests."
+axis "Slower"
+
+layer "End-to-end" "minutes" focal
+layer "Integration" "seconds"
+layer "Contract" "seconds"
+layer "Unit" "milliseconds"

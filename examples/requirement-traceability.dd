@@ -1,0 +1,11 @@
+requirement-traceability "Login requirements"
+about "Two requirements have a design and a test. The third has no test."
+
+requirement "REQ-1" "Lock after 5 attempts" source "Security policy" citation "4.2"
+  satisfied "DES-4" "Attempt counter"
+  verified "TST-9" "Lockout test"
+requirement "REQ-2" "Use two factors" source "Security policy" citation "4.3"
+  satisfied "DES-5" "Passkey"
+  verified "TST-10" "Passkey test"
+requirement "REQ-3" "Log each sign-in" source "Audit" focal
+  satisfied "DES-7" "Audit log"

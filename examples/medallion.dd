@@ -1,0 +1,23 @@
+medallion "Survey data tiers"
+about "Survey data becomes cleaner in each tier and ends in an archive."
+
+tier raw "Raw" "raw-bucket"
+  tool "NiFi"
+  format "CSV"
+  writer "Data engineer"
+  example "Q1 dump" "original export"
+tier clean "Clean" "clean-bucket"
+  tool "Trino"
+  format "Iceberg"
+  writer "Data engineer"
+tier gold "Indicators" "gold-bucket" focal
+  tool "Trino"
+  writer "Data scientist"
+tier cold "Archive" "cold-bucket" archive
+  tool "MinIO lifecycle"
+
+raw -> clean "REMOVE PII"
+clean -> gold "AGGREGATE" focal
+gold -> cold "AFTER 1 YEAR" async
+
+path "SQL" "Trino INSERT INTO ... SELECT"

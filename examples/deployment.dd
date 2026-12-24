@@ -1,0 +1,14 @@
+deployment "Payments in production"
+about "Two API pods run in the cluster. The database is a managed service."
+
+zone "Edge"
+  host cdn "CDN" "MANAGED"
+zone "Production, eu-west-1"
+  host api "API pods" "POD" copies 3
+    artifact "payments-api" "v2.4.1"
+    artifact "envoy" "1.31"
+  host db "Ledger DB" "MANAGED" focal
+    artifact "PostgreSQL" "17"
+
+cdn -> api "HTTPS:443"
+api -> db "TLS:5432"

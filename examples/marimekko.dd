@@ -1,0 +1,8 @@
+marimekko "CI minutes by pipeline and system"
+about "Mobile on macOS uses the most minutes."
+unit "minutes"
+columns "Linux" "macOS"
+
+group "Web" 3000 200
+group "API" 2400 0
+group "Mobile" 900 4100 focal "macOS"

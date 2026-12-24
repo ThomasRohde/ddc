@@ -1,0 +1,21 @@
+flowchart "Do we need a design review?"
+about "A change with new data or a new vendor goes to a design review."
+
+start begin "Change request"
+decision data "New personal data?"
+decision vendor "New vendor?"
+step review "Design review" "weekly forum" focal
+step record "Record decision"
+merge join
+end done "Build"
+
+begin -> data
+data -> review "YES"
+data -> vendor "NO"
+vendor -> review "YES"
+vendor -> join "NO"
+review -> record
+record -> join
+join -> done
+
+main begin -> data -> vendor -> join -> done

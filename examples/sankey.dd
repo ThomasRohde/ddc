@@ -1,0 +1,18 @@
+sankey "Where CI minutes go"
+about "Most of the 12,000 minutes end in a passed test. Flaky tests use 1,000 minutes."
+unit "minutes"
+
+stage "Budget"
+  node ci "CI minutes"
+stage "Test stage"
+  node unit "Unit tests"
+  node e2e "End-to-end tests"
+stage "Result"
+  node pass "Passed"
+  node flaky "Flaky"
+
+ci -> unit 7000
+ci -> e2e 5000
+unit -> pass 7000
+e2e -> pass 4000
+e2e -> flaky 1000 focal

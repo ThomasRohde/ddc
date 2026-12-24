@@ -1,0 +1,19 @@
+architecture "Design authority flow"
+about "A proposal goes through an automatic check and a weekly forum before it is recorded."
+
+input architect "Solution architect"
+service repo "Proposal repo" "git"
+service guard "Guardrail check" "ci job"
+service forum "Design authority" "weekly forum" focal
+store log "Decision log" "sqlite"
+external wiki "Wiki" "confluence"
+
+architect -> repo "SUBMIT"
+repo -> guard "TRIGGER"
+guard -> forum "REPORT"
+forum -> log "RECORD" focal
+log -> wiki "PUBLISH"
+guard -> architect "REWORK" return
+forum -> architect "REJECT" return
+
+main architect -> repo -> guard -> forum -> log -> wiki

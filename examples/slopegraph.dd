@@ -1,0 +1,9 @@
+slopegraph "Response time, 2025 and 2026"
+about "Checkout became much slower. The others changed little."
+unit "ms"
+columns "2025" "2026"
+
+series "Checkout" 210 480 focal
+series "Search" 340 300
+series "Login" 150 160
+series "Profile" 260 240

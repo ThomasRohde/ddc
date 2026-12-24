@@ -1,0 +1,12 @@
+architecture "Payments in Azure"
+about "The payment service reaches its database through a private endpoint."
+
+admin "Subscription: Payments"
+  network vnet "VNet 10.0.0.0/16"
+    network app "Subnet: app"
+      service pay "Payments" "AKS"
+    network data "Subnet: data"
+      endpoint dbep "DB endpoint" "10.0.2.4" for db
+  managed db "Ledger DB" "Azure SQL" focal
+
+pay -> dbep "TLS 1433"

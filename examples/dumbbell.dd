@@ -1,0 +1,9 @@
+dumbbell "Build time before and after the cache"
+about "All builds are faster. The mobile build improved the most."
+unit "minutes"
+columns "Before" "After"
+
+row "Web" 12 7
+row "API" 9 6
+row "Mobile" 31 14
+row "Docs" 4 3

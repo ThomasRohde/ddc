@@ -1,0 +1,12 @@
+fishbone "Why did the release fail?"
+about "The main cause was a missing check of the database change."
+effect "Release 4.2 failed"
+
+category "Process" focal
+  cause "No check of the migration"
+  cause "Friday release"
+category "People"
+  cause "New team member alone"
+category "Tools"
+  cause "No test database"
+  cause "Slow alerts"

@@ -1,0 +1,34 @@
+import type { Model } from '../language/check.ts';
+import type { BoxRole, Mark } from '../scene.ts';
+import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
+import { isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
+
+/** 1234567.5 becomes "1,234,567.5". */
+export const number = (v: number) => { const [i, f] = String(Math.abs(v)).split('.'); return i.replace(/\B(?=(\d{3})+$)/g, ',') + (f ? '.' + f : ''); };
+export const signed = (v: number) => (v < 0 ? '\u2212' : '+') + number(v);
+/** A step of 1, 2, 2.5 or 5 (times 10, 100, ...) that gives 4 to 6 parts. */
+export function niceStep(range: number): number { let p = 1; while (p * 10 <= range) p *= 10; while (p > range) p /= 10; for (const k of [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5]) if (range / (p * k) <= 6) return p < 1 ? Math.round(p * k * 1e9) / 1e9 : p * k; return p; }
+
+export function waterfall(m: Model, style: Style): Drawing {
+  const bars = items(m, 'total', 'subtotal', 'change'), unit: string = items(m, 'unit')[0].args[0], E = 1e6;
+  let run = 0; const spans = bars.map(b => { const v = Math.round(b.args[1] * E), from = b.kind === 'change' ? run : 0; run = b.kind === 'change' ? run + v : v; return { from: from / E, to: run / E }; });
+  const max = Math.max(0, ...spans.flatMap(s => [s.from, s.to])), min = Math.min(0, ...spans.flatMap(s => [s.from, s.to])), step = niceStep(max - min), top = Math.ceil(max / step - 1e-9) * step, floor = Math.floor(min / step + 1e-9) * step;
+  const ticks: number[] = []; for (let v = floor; v <= top + step / 2; v += step) ticks.push(Math.round(v * E) / E);
+  const H = 360, k = H / (top - floor), at = (v: number) => Math.round(H - (v - floor) * k), show = (v: number) => (v < 0 ? '\u2212' : '') + number(v);
+  const left = Math.ceil(Math.max(...ticks.map(t => textWidth(style, 'tick', show(t)))) / 4) * 4 + 8, pitch = Math.max(112, Math.min(152, Math.round(880 / bars.length / 8) * 8)), w = Math.round(pitch * 0.66 / 8) * 8, W = pitch * bars.length + 24, x = (i: number) => 12 + pitch * i + (pitch - w) / 2;
+  const marks: Mark[] = [textMark('zone', unit, -left, -28)];
+  for (const t of ticks) marks.push({ t: 'line', role: t === 0 ? 'axis' : 'grid', points: [{ x: 0, y: at(t) }, { x: W, y: at(t) }] }, textMark('tick', show(t), -8, at(t) + Math.round(style.text.tick.size * 0.35), { anchor: 'end' }));
+  marks.push({ t: 'line', role: 'axis', points: [{ x: 0, y: 0 }, { x: 0, y: H }] });
+  spans.slice(0, -1).forEach((s, i) => marks.push({ t: 'line', role: 'carry', points: [{ x: x(i) + w, y: at(s.to) }, { x: x(i + 1), y: at(s.to) }], data: { carry: String(s.to) } }));
+  let lines = 1;
+  bars.forEach((b, i) => { const s = spans[i], v: number = b.args[1], y1 = at(Math.max(s.from, s.to)), y2 = at(Math.min(s.from, s.to)), change = b.kind === 'change', role: BoxRole = !change ? 'total' : v > 0 ? 'increase' : 'decrease', focal = isFocal(b), size = style.text.value.size;
+    marks.push({ t: 'box', role, focal, box: { x: x(i), y: y1, w, h: Math.max(1, y2 - y1) }, data: { role: change ? 'delta' : b.kind, value: (change && v > 0 ? '+' : '') + v, name: b.args[0] } });
+    marks.push(textMark('value', change ? signed(v) : show(v), x(i) + w / 2, change && v < 0 ? y2 + 4 + Math.max(8, size) : y1 - 8, { anchor: 'middle', focal }));
+    const name = wrap(style, 'category', b.args[0], pitch - 8); lines = Math.max(lines, name.length); name.forEach((t, j) => marks.push(textMark('category', t, x(i) + w / 2, H + 12 + Math.round((j + 0.8) * lineHeight(style, 'category')), { anchor: 'middle', focal }))); });
+  const legend: LegendEntry[] = [{ box: 'total', text: 'Total' }];
+  if (bars.some(b => b.kind === 'change' && b.args[1] > 0 && !isFocal(b))) legend.push({ box: 'increase', text: 'Increase' });
+  if (bars.some(b => b.kind === 'change' && b.args[1] < 0 && !isFocal(b))) legend.push({ box: 'decrease', text: 'Decrease' });
+  const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: f.args[1] > 0 ? 'Most important (increase)' : 'Most important (decrease)' });
+  const head = 28 + Math.ceil(style.text.zone.size);
+  return { marks, area: { x: -left, y: -head, w: left + W, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend };
+}

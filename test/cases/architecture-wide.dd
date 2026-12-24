@@ -1,0 +1,17 @@
+architecture "支払いプラットフォーム"
+about "Names in Japanese, a very long name, and characters such as < & > in the text."
+
+input user "利用者" "ブラウザ"
+service a "Settlement and reconciliation orchestration service" "java:8080 <a&b>" focal
+security idp "Identity provider" "OIDC"
+service b "Fees & \"charges\"" optional
+store c "台帳"
+
+user -> a "HTTPS"
+user -> idp "LOG IN"
+a -> idp "CHECK"
+idp -> a "TOKEN" return
+a -> b "A < B & C"
+a -> c "書き込み"
+b -> c
+a -> user "RESULT" return

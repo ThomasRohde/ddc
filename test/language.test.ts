@@ -1,0 +1,67 @@
+// Each wrong change must give the expected error, and a damaged file must never stop the checker with a crash.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { test } from 'node:test';
+import { check } from '../src/index.ts';
+
+const dir = new URL('../examples/', import.meta.url), names = fs.readdirSync(dir).filter(f => f.endsWith('.dd'));
+const example = (name: string) => fs.readFileSync(new URL(name.replace(/(\.dd)?$/, '.dd'), dir), 'utf8');
+const cases: [string, string | RegExp, string, RegExp][] = [
+  ['flowchart', 'data -> vendor "NO"', 'data -> vendor', /must have a label/],
+  ['state', ' initial', '', /Mark exactly one/],
+  ['medallion', 'raw -> clean', 'raw -> gold', /next tier/],
+  ['sankey', 'e2e -> pass 4000', 'e2e -> pass 4100', /receives 5000, but sends 5100/],
+  ['db-schema', 'references customers id', 'references customers key', /has no column "key"/],
+  ['sbgn', 'v1 -> bio', 'bcar -> bio', /Put a process between/],
+  ['schedule-network', 'docs -> test', 'docs -> test\ntest -> scope', /cannot have a loop/],
+  ['dependency', ' return focal', ' focal', /Add "return"/],
+  ['arc-diagram', 'cart -> pricing', 'pricing -> cart', /Change the order/],
+  ['git-graph', 'on main from h1', 'on main from c2', /different branch/],
+  ['git-graph', 'on main from h1', 'on main from rel', /this must be the id of a commit or a merge/],
+  ['procedure-chart', 'create voucher at finance', 'handle voucher', /does not exist yet/],
+  ['packet-structure', '"Checksum" 16', '"Checksum" 12', /"Reserved" field of 4 bits/],
+  ['packet-structure', '"Source port" 16', '"Source port" 20', /only 12 bits left/],
+  ['dp-security-matrix', '  access sci read "SELECT"\n', '', /no line for the role "sci"/],
+  ['dp-security-matrix', 'access eng rw\n', 'access eng write\n', /not correct here/],
+  ['bump', '"zod" 4 2 1 1', '"zod" 4 2 1 2', /Use each rank/],
+  ['heatmap', '1 0 2 1', '1 0 2', /has 3 values, but there are 4 columns/],
+  ['heatmap', 'focal "Sprint 3"', 'focal "Sprint 5"', /is not a column/],
+  ['box-plot', 'median 150', 'median 50', /must increase/],
+  ['funnel', '900', '1900', /more than the stage before/],
+  ['waterfall', '"2027 budget" 286', '"2027 budget" 290', /the bars before it give 286/],
+  ['gantt', 'to 2027-01-15', 'to 2027-01-02', /before the start/],
+  ['gantt', '2027-01-15', '2027-02-30', /not a real date/],
+  ['timeline', '2026-10-01', '40', /dates only, or numbers only/],
+  ['route-strip', 'at 1900', 'at 1200', /in the break/],
+  ['nested', '"Leaked key" focal', '"Leaked key" focal\nlevel "Other"', /only one item at the top/],
+  ['kanban', 'column "Done"\n  card "Remove', 'card "Remove', /cannot be at the top level/],
+  ['service-blueprint', '  frontstage "Card form"\n', '', /has no "frontstage"/],
+  ['axonometric-plan', 'at 40 120 size 80', 'at 40 60 size 80', /overlaps the box/],
+  ['containment', 'for db', 'for pay', /must be the id of a managed/],
+  ['quadrant', 'y 0.9', 'y 9', /from 0 to 1/],
+  ['process', 'at clean', 'at cleen', /Did you mean "clean"/],
+  ['radar', '6 8 9 9 7', '6 8 9 9 17', /not between 0 and 10/],
+  ['sequence', 'sequence "', 'sequnce "', /Did you mean "sequence"/],
+];
+
+for (const [name, from, to, want] of cases) test(`${name}: ${want.source}`, () => {
+  const text = example(name), changed = text.replace(from, to);
+  assert.notEqual(changed, text, 'the change did nothing');
+  const errors = check(changed).errors.map(e => e.msg);
+  assert.ok(errors.some(e => want.test(e)), `got ${JSON.stringify(errors)}`);
+});
+
+test('all examples are correct', () => { for (const f of names) assert.deepEqual(check(example(f)).errors, [], f); });
+
+test('a damaged file never stops the checker', () => {
+  for (const f of names) {
+    const lines = example(f).split('\n');
+    lines.forEach((line, i) => {
+      const words = line.split(' ');
+      for (const damaged of [null, line + ' 5', '  ' + line, line.replace(/"/, ''), words.slice(0, -1).join(' '), [...words].reverse().join(' '), line.trimStart(), line + '\n' + line]) {
+        const copy = [...lines]; if (damaged === null) copy.splice(i, 1); else copy[i] = damaged;
+        try { check(copy.join('\n')); } catch (e) { assert.fail(`${f}:${i + 1} ${JSON.stringify(damaged)}: ${(e as Error).stack}`); }
+      }
+    });
+  }
+});

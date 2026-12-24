@@ -1,0 +1,10 @@
+waterfall "Cash in the first quarter"
+about "The cash goes below zero before the new loan arrives."
+unit "DKK"
+
+total "Opening cash balance on the first of January" 1250000.5
+change "Salaries" -1400000.25
+subtotal "Low point" -149999.75
+change "New loan" +900000 focal
+change "Small invoices" +1250.1
+total "Closing cash" 751250.35

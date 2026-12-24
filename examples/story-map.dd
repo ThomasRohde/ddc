@@ -1,0 +1,14 @@
+story-map "Online shop, first release"
+about "The first release lets a customer find a product and buy it."
+
+release mvp "MVP"
+release next "Release 2"
+
+activity "Find a product"
+  step "Search"
+  story "Search by name" in mvp
+  story "Filter by price" in next
+activity "Buy it"
+  step "Pay"
+  story "Pay with a card" in mvp risk
+  story "Save the card" in next

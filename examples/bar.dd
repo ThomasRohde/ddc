@@ -1,0 +1,8 @@
+bar "Incidents by team"
+about "Payments had more incidents than the other teams."
+unit "incidents"
+
+bar "Payments" 14 focal
+bar "Accounts" 6
+bar "Search" 4
+bar "Mobile" 3

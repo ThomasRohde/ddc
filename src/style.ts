@@ -1,0 +1,119 @@
+// A style is plain data: it gives each role in a scene its look. It can be a JSON file.
+//
+// Colours are the name of a palette colour ("ink"), a palette colour with an opacity ("ink@0.05"),
+// a hex value ("#1b4f9c") or "none".
+import { BOX_ROLES, LINE_ROLES, TEXT_ROLES, snap, type BoxRole, type LineRole, type TextRole } from './scene.ts';
+
+export const PALETTE = ['paper', 'surface', 'ink', 'muted', 'soft', 'accent', 'link'] as const;
+export type Palette = Record<typeof PALETTE[number], string>;
+export type FontRole = 'title' | 'sans' | 'mono';
+export type TextLook = { font: FontRole; size: number; weight?: number; tracking?: number; upper?: boolean; color: string };
+export type BoxLook = { fill: string; stroke: string; width?: number; dash?: string; radius?: number; shape?: 'rect' | 'pill' | 'cylinder' | 'cut'; name?: string; sub?: string };
+export type LineLook = { stroke: string; width?: number; dash?: string; arrow?: 'filled' | 'open' };
+export type Style = {
+  name: string; description: string;
+  palette: Palette;
+  fonts: Record<FontRole, string>;
+  /** Average width of one character, in em. A layout uses it to give each text sufficient space. */
+  em: Record<FontRole, number>;
+  /** Address of the web fonts. Leave it empty to use only the fonts on the computer of the reader. */
+  webFonts: string;
+  background: 'plain' | 'grid' | 'dots';
+  text: Record<TextRole, TextLook>;
+  boxes: Record<BoxRole, BoxLook>;
+  lines: Record<LineRole, LineLook>;
+  /** What changes on an item that is `focal`, and on a node that is `optional`. */
+  focal: { box: Partial<BoxLook>; line: Partial<LineLook>; text: string };
+  optional: Partial<BoxLook>;
+  /** `radius`: corners of a box. `bend`: corners of an arrow. `head`: length of an arrowhead. */
+  shape: { radius: number; bend: number; head: number };
+  /** Smallest node, and the space between its border and its text. */
+  node: { width: number; height: number; pad: number; maxText: number; align: 'middle' | 'start' };
+};
+
+type Deep<T> = { [K in keyof T]?: T[K] extends object ? Deep<T[K]> : T[K] };
+export type StyleChange = Deep<Style>;
+
+const isObject = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+export function extend(base: Style, change: StyleChange): Style {
+  const merge = (a: any, b: any): any => { const out = { ...a }; for (const k of Object.keys(b)) if (b[k] !== undefined) out[k] = isObject(a?.[k]) && isObject(b[k]) ? merge(a[k], b[k]) : b[k]; return out; };
+  return merge(base, change);
+}
+
+// ---------------------------------------------------------------- colours
+const HEX = /^#[0-9a-f]{6}$/i;
+const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+export function color(style: Style, ref: string): string {
+  if (ref === 'none' || HEX.test(ref)) return ref;
+  const [name, alpha] = ref.split('@'), hex = style.palette[name as keyof Palette];
+  if (!hex) throw new Error(`the colour "${ref}" is not known. Use one of: ${PALETTE.join(', ')}, or a hex value such as "#1b4f9c".`);
+  return alpha ? `rgba(${rgb(hex).join(',')},${alpha})` : hex;
+}
+/** The colour that the reader sees when `ref` is on top of `under`. */
+function solid(style: Style, ref: string, under: string): string {
+  const c = color(style, ref); if (c === 'none') return under; if (HEX.test(c)) return c;
+  const [r, g, b, a] = c.slice(5, -1).split(',').map(Number), u = rgb(under);
+  return '#' + [r, g, b].map((v, i) => Math.round(v * a + u[i] * (1 - a)).toString(16).padStart(2, '0')).join('');
+}
+export function contrast(a: string, b: string): number {
+  const lum = (h: string) => { const [r, g, b] = rgb(h).map(v => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05);
+}
+
+// ---------------------------------------------------------------- looks after `focal` and `optional`
+export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}) });
+export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook => ({ ...s.lines[role], ...(focal ? s.focal.line : {}) });
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step'];
+
+/** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
+export function checkStyle(style: Style): string[] {
+  const out: string[] = [];
+  const TEXT = /[<>"&{}\\]/;
+  for (const [k, v] of Object.entries(style.palette)) { if (!(PALETTE as readonly string[]).includes(k)) out.push(`palette.${k} is not a palette colour. Use: ${PALETTE.join(', ')}.`); if (!HEX.test(v)) out.push(`palette.${k} is "${v}". Write a hex value with 6 digits, such as "#1b4f9c".`); }
+  if (out.length) return out;
+  const groups = [['boxes', BOX_ROLES], ['lines', LINE_ROLES], ['text', TEXT_ROLES]] as const;
+  for (const [group, roles] of groups) for (const k of Object.keys(style[group])) if (!(roles as readonly string[]).includes(k)) out.push(`${group}.${k} is not known. Use: ${roles.join(', ')}.`);
+  const seen = (path: string, ref: unknown) => { try { color(style, String(ref)); return true; } catch (e) { out.push(`${path}: ${(e as Error).message}`); return false; } };
+  const walk = (o: unknown, path: string): void => { if (isObject(o)) for (const [k, v] of Object.entries(o)) { const p = path ? `${path}.${k}` : k;
+    if (typeof v === 'number' && !(Number.isFinite(v) && (v >= 0 || k === 'tracking'))) out.push(`${p} is not a correct number.`);
+    if (typeof v === 'string' && k !== 'description' && k !== 'webFonts' && TEXT.test(v)) out.push(`${p} has a character that is not permitted.`);
+    if (['fill', 'stroke', 'color'].includes(k) || (path.startsWith('boxes') || path === 'focal.box' || path === 'optional') && ['name', 'sub'].includes(k) || p === 'focal.text') seen(p, v);
+    walk(v, p); } };
+  walk(style, '');
+  if (style.webFonts && !/^https:\/\/[^\s"'<>]+$/.test(style.webFonts)) out.push('webFonts must be an https address.');
+  if (out.length) return out;
+
+  const paper = style.palette.paper, weak = (path: string, fg: string, bg: string, min: number) => { const c = contrast(fg, bg); if (c < min) out.push(`${path} is too weak: contrast ${c.toFixed(1)}, and the minimum is ${min}. Make it darker or lighter.`); };
+  for (const [k, t] of Object.entries(style.text)) weak(`text.${k}`, solid(style, t.color, paper), paper, 4.5);
+  weak('focal.text', solid(style, style.focal.text, paper), paper, 4.5);
+  for (const role of NODE_ROLES) for (const focal of [false, true]) { const b = boxLook(style, role, focal), bg = solid(style, b.fill, paper), p = `boxes.${role}${focal ? ' (focal)' : ''}`;
+    weak(`${p} name`, solid(style, b.name ?? style.text.name.color, bg), bg, 4.5); weak(`${p} sub`, solid(style, b.sub ?? style.text.sub.color, bg), bg, 4.5); }
+  for (const role of ['flow', 'return', 'async', 'private', 'peering'] as const) for (const focal of [false, true]) weak(`lines.${role}${focal ? ' (focal)' : ''}`, solid(style, lineLook(style, role, focal).stroke, paper), paper, 3);
+  return out;
+}
+
+// ---------------------------------------------------------------- text size
+const WIDE = /[\u1100-\u115f\u2e80-\u303e\u3041-\u33ff\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]|\p{Extended_Pictographic}|[\u{20000}-\u{3fffd}]/u;
+const ZERO = /\p{Mn}|\p{Me}|\u200d|\ufe0f/u;
+/** Width of a text in px. It is a budget, not a measurement, so it is the same on each computer. */
+export function textWidth(style: Style, role: TextRole, text: string): number {
+  const t = style.text[role], em = style.em[t.font], bold = (t.weight ?? 400) >= 700 ? 1.04 : 1; let w = 0;
+  for (const c of t.upper ? text.toUpperCase() : text) w += ZERO.test(c) ? 0 : (WIDE.test(c) ? 1 : em * bold * (t.upper && t.font !== 'mono' ? 1.12 : 1)) + (t.tracking ?? 0);
+  return w * t.size;
+}
+/** Divides a text into lines that are not wider than `max`, at the spaces. */
+export function wrap(style: Style, role: TextRole, text: string, max: number): string[] {
+  const lines: string[] = []; let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) { const next = line ? `${line} ${word}` : word; if (line && textWidth(style, role, next) > max) { lines.push(line); line = word; } else line = next; }
+  if (line) lines.push(line); return lines.length ? lines : [''];
+}
+export const lineHeight = (style: Style, role: TextRole) => style.text[role].size * 1.25;
+
+export type NodeText = { name: string[]; sub: string[] };
+/** The size that a node needs for its text. */
+export function nodeSize(style: Style, name: string, sub?: string | null): NodeText & { w: number; h: number } {
+  const n = style.node, lines = { name: wrap(style, 'name', name, n.maxText), sub: sub ? wrap(style, 'sub', sub, n.maxText) : [] };
+  const text = Math.max(...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
+  const height = lines.name.length * lineHeight(style, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(style, 'sub') : 0);
+  return { ...lines, w: Math.max(n.width, snap(text + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad, 8)) };
+}

@@ -1,0 +1,124 @@
+// Makes SVG and HTML from a scene and a style. This is the only file that writes markup.
+import type { Box, BoxMark, Data, LineMark, Pt, Scene, TextMark } from './scene.ts';
+import { boxLook, color, lineHeight, lineLook, type BoxLook, type Style } from './style.ts';
+
+const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const attrs = (o: Record<string, string | number | undefined>) => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => ` ${k}="${typeof v === 'number' ? n(v) : esc(v!)}"`).join('');
+const data = (d?: Data) => attrs(Object.fromEntries(Object.entries(d ?? {}).map(([k, v]) => [`data-${k}`, v])));
+
+export type Meta = { type: string; title: string; about: string; slug: string };
+
+/** `embed` puts the web fonts in the SVG, for a file that is used alone. */
+export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): string {
+  const c = (ref: string) => color(style, ref), out: string[] = [], id = meta.slug, heads = new Map<string, string>();
+
+  const text = (role: TextMark['role'], s: string, x: number, y: number, anchor = 'start', col?: string) => {
+    const t = style.text[role];
+    return `<text${attrs({ x, y, fill: c(col ?? t.color), 'font-size': t.size, 'font-weight': t.weight, 'font-family': style.fonts[t.font], 'text-anchor': anchor === 'start' ? undefined : anchor, 'letter-spacing': t.tracking ? `${t.tracking}em` : undefined })}>${esc(t.upper ? s.toUpperCase() : s)}</text>`;
+  };
+  const head = (stroke: string, open: boolean, width: number) => {
+    const key = `${stroke} ${open} ${width}`; let name = heads.get(key); if (name) return name;
+    heads.set(key, name = `${id}-arrow${heads.size || ''}`); return name;
+  };
+  const shape = (b: Box, look: BoxLook, radius: number, extra: string, isNode: boolean): string => {
+    const paint = attrs({ fill: c(look.fill), stroke: look.stroke === 'none' ? undefined : c(look.stroke), 'stroke-width': look.stroke === 'none' ? undefined : look.width ?? 1, 'stroke-dasharray': look.dash });
+    const mask = isNode && look.fill.includes('@') || isNode && look.fill === 'none';
+    const draw = (p: string) => {
+      const kind = look.shape ?? 'rect', { x, y, w, h } = b;
+      if (kind === 'cylinder') { const r = Math.min(6, h / 5); return `<path d="M ${n(x)},${n(y + r)} A ${n(w / 2)},${r} 0 0 1 ${n(x + w)},${n(y + r)} V ${n(y + h - r)} A ${n(w / 2)},${r} 0 0 1 ${n(x)},${n(y + h - r)} Z"${p}/>${p === paint ? `<path d="M ${n(x)},${n(y + r)} A ${n(w / 2)},${r} 0 0 0 ${n(x + w)},${n(y + r)}"${attrs({ fill: 'none', stroke: c(look.stroke), 'stroke-width': look.width ?? 1 })}/>` : ''}`; }
+      if (kind === 'cut') { const r = Math.min(10, h / 4); return `<path d="M ${n(x + r)},${n(y)} H ${n(x + w)} V ${n(y + h - r)} L ${n(x + w - r)},${n(y + h)} H ${n(x)} V ${n(y + r)} Z"${p}/>`; }
+      return `<rect${attrs({ x, y, width: w, height: h, rx: kind === 'pill' ? h / 2 : radius || undefined })}${p}/>`;
+    };
+    return (mask ? draw(` fill="${c('paper')}"`) : '') + draw(paint + extra);
+  };
+
+  const box = (m: BoxMark) => {
+    const look = boxLook(style, m.role, m.focal, m.optional), b = m.box, isNode = !!m.name;
+    const radius = Math.min(look.radius ?? style.shape.radius, b.w / 2, b.h / 4);
+    let s = shape(b, look, radius, data(m.data), isNode || ['total', 'increase', 'task', 'tab', 'activation'].includes(m.role));
+    if (m.name) {
+      const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
+      const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
+      let y = b.y + (b.h - total) / 2 + (look.shape === 'cylinder' ? 4 : 0);
+      for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
+      for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
+    }
+    out.push(m.group ? `<g${data(m.group)}>${s}</g>` : s);
+  };
+
+  const line = (m: LineMark) => {
+    const look = lineLook(style, m.role, m.focal), w = look.width ?? 1, stroke = c(look.stroke), p = m.points;
+    const at = attrs({ stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, look.arrow === 'open', w)})` : undefined }) + data(m.data);
+    if (p.length === 2 && !m.hops?.length) { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
+    out.push(`<path d="${route(p, style.shape.bend, m.hops ?? [])}" fill="none"${at}/>`);
+  };
+
+  for (const m of scene.marks) if (m.t === 'box') box(m); else if (m.t === 'line') line(m); else {
+    if (m.mask) out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c('paper') })}/>`);
+    if (m.mask) for (const role of m.on ?? []) { const fill = style.boxes[role].fill; if (fill !== 'none') out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c(fill) })}/>`); }
+    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.focal ? style.focal.text : undefined));
+  }
+
+  const L = style.shape.head, H = L * 0.75;
+  const markers = [...heads].map(([key, name]) => { const [stroke, open, width] = [key.split(' ')[0], key.includes(' true '), Number(key.split(' ').at(-1))];
+    return `<marker id="${name}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(H + 2)}" refX="${n(L)}" refY="${n(H / 2 + 1)}" orient="auto">${open ? `<polyline points="1,1 ${n(L)},${n(H / 2 + 1)} 1,${n(H + 1)}" fill="none" stroke="${stroke}" stroke-width="${width}"/>` : `<polygon points="0,1 ${n(L)},${n(H / 2 + 1)} 0,${n(H + 1)}" fill="${stroke}"/>`}</marker>`; });
+  const paper = c('paper'), ink = style.palette.ink;
+  const pattern = style.background === 'grid' ? `<pattern id="${id}-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="${ink}" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="${ink}" stroke-opacity="0.12" stroke-width="1"/></pattern>`
+    : style.background === 'dots' ? `<pattern id="${id}-bg" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="${ink}" fill-opacity="0.10"/></pattern>` : '';
+  const fonts = embed && style.webFonts ? `<style>@import url('${esc(style.webFonts)}');</style>` : '';
+  return [`<svg viewBox="0 0 ${n(scene.width)} ${n(scene.height)}"${embed ? ` width="${n(scene.width)}" height="${n(scene.height)}"` : ''} xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${id}-title ${id}-desc"${data(scene.data)}>`,
+    `<title id="${id}-title">${esc(meta.title)}</title>`, `<desc id="${id}-desc">${esc(meta.about)}</desc>`,
+    `<defs>${fonts}${embed ? pattern : ''}${markers.join('')}</defs>`,
+    (embed || !pattern) && `<rect width="100%" height="100%" fill="${paper}"/>`, embed && pattern && `<rect width="100%" height="100%" fill="url(#${id}-bg)"/>`,
+    ...out, '</svg>'].filter(Boolean).join('\n') + '\n';
+}
+
+/** A path with round corners, and with a small arc where it goes over a different arrow. */
+function route(p: Pt[], bend: number, hops: Pt[]): string {
+  let d = `M ${n(p[0].x)},${n(p[0].y)}`;
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1], b = p[i], z = p[i + 1], len = Math.abs(b.x - a.x) + Math.abs(b.y - a.y), ux = Math.sign(b.x - a.x), uy = Math.sign(b.y - a.y), R = 6;
+    const along = hops.filter(h => ux ? h.y === a.y && (h.x - a.x) * ux > 0 && (b.x - h.x) * ux > 0 : h.x === a.x && (h.y - a.y) * uy > 0 && (b.y - h.y) * uy > 0).sort((h, k) => (h.x - k.x) * ux + (h.y - k.y) * uy);
+    for (const h of along) d += ` L ${n(h.x - ux * R)},${n(h.y - uy * R)} A ${R},${R} 0 0 ${ux > 0 || uy > 0 ? 1 : 0} ${n(h.x + ux * R)},${n(h.y + uy * R)}`;
+    if (!z) { d += ` L ${n(b.x)},${n(b.y)}`; break; }
+    const r = Math.min(bend, len / 2, (Math.abs(z.x - b.x) + Math.abs(z.y - b.y)) / 2);
+    d += r ? ` L ${n(b.x - ux * r)},${n(b.y - uy * r)} Q ${n(b.x)},${n(b.y)} ${n(b.x + Math.sign(z.x - b.x) * r)},${n(b.y + Math.sign(z.y - b.y) * r)}` : ` L ${n(b.x)},${n(b.y)}`;
+  }
+  return d;
+}
+
+/** A page with a title above the diagram. */
+export function toHtml(scene: Scene, style: Style, meta: Meta): string {
+  const c = (ref: string) => color(style, ref), W = scene.width;
+  const ink = (a: number) => c(`ink@${a}`), grid = (step: number, a: number) => [`linear-gradient(${ink(a)} 1px, transparent 1px) 0 0 / ${step}px ${step}px`, `linear-gradient(90deg, ${ink(a)} 1px, transparent 1px) 0 0 / ${step}px ${step}px`];
+  const layers = style.background === 'grid' ? [...grid(80, 0.07), ...grid(16, 0.05)] : style.background === 'dots' ? [`radial-gradient(${ink(0.1)} 1px, transparent 1px) 0 0 / 22px 22px`] : [];
+  const css = (role: 'title' | 'eyebrow') => { const t = style.text[role]; return `font-family: ${style.fonts[t.font]}; font-size: ${t.size}px; font-weight: ${t.weight ?? 400}; letter-spacing: ${t.tracking ?? 0}em; color: ${c(t.color)};${t.upper ? ' text-transform: uppercase;' : ''}`; };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(meta.title)}</title>
+${style.webFonts ? `<link href="${esc(style.webFonts)}" rel="stylesheet">\n` : ''}<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: ${[...layers, c('paper')].join(', ')}; color: ${c('ink')}; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: ${n(Math.max(W * 1.25, 480))}px; }
+.eyebrow { ${css('eyebrow')} margin-bottom: 8px; }
+h1 { ${css('title')} line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: ${n(W)}px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">${esc(meta.type.replace(/-/g, ' ').replace(/^./, x => x.toUpperCase()))}</p>
+<h1>${esc(meta.title)}</h1>
+<div class="diagram-container">
+${toSvg(scene, style, meta, false)}</div>
+</div>
+</body>
+</html>
+`;
+}

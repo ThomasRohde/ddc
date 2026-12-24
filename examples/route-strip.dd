@@ -1,0 +1,11 @@
+route-strip "Fibre route"
+about "The cable goes from the exchange to the harbour. Eight hundred metres are not shown."
+unit "m"
+
+site "Exchange" at 0 as terminal basis surveyed
+site "Joint A" at 400 as junction basis measured
+site "Harbour" at 1900 as terminal basis surveyed focal
+drop "School" at 150 basis estimated
+span 0 to 400 as buried basis measured
+span 400 to 1900 as duct basis surveyed
+break 700 to 1500

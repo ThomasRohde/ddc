@@ -1,0 +1,16 @@
+process "Monthly report"
+about "Finance collects the numbers, IT cleans them, and management approves the report."
+
+stage collect "Collect"
+stage clean "Clean"
+stage approve "Approve" focal
+
+lane "Finance" code "FIN"
+  task gather "Get numbers" at collect tool "SAP" out "CSV"
+lane "IT" code "IT"
+  task fix "Clean data" "remove duplicates" at clean tool "Trino" in "CSV" out "TABLE"
+lane "Management" code "MGT"
+  task sign "Approve report" at approve in "TABLE" focal
+
+gather -> fix
+fix -> sign focal

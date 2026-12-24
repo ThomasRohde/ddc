@@ -1,0 +1,15 @@
+data-flow "From raw files to reports"
+about "Engineers load and clean the data. Scientists use it, and consumers read the results."
+
+stage store "Store"
+stage transform "Transform"
+stage publish "Publish" focal
+
+lane "Data engineers" code "ENG"
+  task raw "Raw store" at store tool "MinIO" in "FILE" out "FILE"
+  task stage1 "Clean and stage" at transform tool "Trino" in "FILE" out "TABLE"
+lane "Data scientists" code "SCI"
+  task model "Publish findings" at publish tool "Superset" in "TABLE" out "REPORT" focal
+
+raw -> stage1
+stage1 -> model "ANON DATA" focal
