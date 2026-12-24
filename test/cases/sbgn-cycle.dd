@@ -1,0 +1,32 @@
+sbgn "Citric acid cycle, simplified"
+about "Six processes make a closed cycle. The last one makes oxaloacetate, which starts the cycle again."
+
+compartment "Mitochondrion"
+  molecule coa "Acetyl-CoA" "2 carbon" focal
+  molecule oaa "Oxaloacetate" "4 carbon"
+  molecule cit "Citrate" "6 carbon"
+  molecule iso "Isocitrate"
+  molecule akg "Ketoglutarate" "5 carbon"
+  molecule suc "Succinate"
+  molecule mal "Malate"
+  process p1 "v1"
+  process p2 "v2"
+  process p3 "v3"
+  process p4 "v4"
+  process p5 "v5"
+  process p6 "v6"
+
+coa -> p1
+oaa -> p1
+p1 -> cit
+cit -> p2 reversible
+p2 -> iso
+iso -> p3
+p3 -> akg
+akg -> p4
+p4 -> suc
+suc -> p5
+p5 -> mal
+mal -> p6
+p6 -> oaa return
+cit -> p1 modulates

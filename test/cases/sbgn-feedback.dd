@@ -1,0 +1,16 @@
+sbgn "Two enzymes and a feedback"
+about "The product slows the first process."
+
+molecule a "Substrate"
+molecule b "Intermediate"
+molecule c "Product" focal
+molecule e1 "Enzyme 1"
+process p "v1"
+process q "v2"
+
+a -> p
+p -> b
+b -> q
+q -> c
+e1 -> p modulates
+c -> p modulates

@@ -1,16 +1,21 @@
-import type { Model } from '../language/check.ts';
+import type { Item, Model } from '../language/check.ts';
 import type { Mark, Path } from '../scene.ts';
 import { lineHeight, textWidth, type Style } from '../style.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { number } from './waterfall.ts';
 
 const H = 300;
+/** The largest layers are in the middle, and the small ones are at the edges, where the curves are strong. */
+function inside(series: Item[]): Item[] {
+  const size = (s: Item) => (s.args[1] as number[]).reduce((a, v) => a + Math.round(v * 1e6), 0), out: Item[] = [];
+  [...series].sort((a, b) => size(b) - size(a) || a.line - b.line).forEach((s, i) => { if (i % 2) out.push(s); else out.unshift(s); }); return out;
+}
 export function streamgraph(m: Model, style: Style): Drawing {
-  const columns: string[] = items(m, 'columns')[0].args[0], unit: string = items(m, 'unit')[0].args[0], series = items(m, 'series'), n = columns.length;
+  const columns: string[] = items(m, 'columns')[0].args[0], unit: string = items(m, 'unit')[0].args[0], series = inside(items(m, 'series')), n = columns.length;
   const values = series.map(s => s.args[1] as number[]), exact = (list: number[]) => Math.round(list.reduce((a, v) => a + Math.round(v * 1e6), 0)) / 1e6, totals = columns.map((_, i) => exact(values.map(v => v[i]))), sums = values.map(exact);
   const captions = Math.max(...columns.map(c => textWidth(style, 'tick', c))) + 8, W = Math.max(720, Math.min(920, Math.ceil(captions * (n - 1) / 2)));
   const k = H / Math.max(...totals, 1e-9), x = (i: number) => i * W / (n - 1), top = Math.ceil(lineHeight(style, 'zone') + lineHeight(style, 'value') + 20), mid = top + H / 2;
-  // The first series is at the top. The total is the same height above and below the middle.
+  // The total is the same height above and below the middle.
   const edges: number[][] = [totals.map(t => mid - t * k / 2)]; values.forEach((v, s) => edges.push(v.map((a, i) => edges[s][i] + a * k)));
 
   // A smooth line through the points: each control point comes from the points on its two sides.
@@ -35,7 +40,7 @@ export function streamgraph(m: Model, style: Style): Drawing {
   const warnings: string[] = []; if (captions > rows * W / (n - 1)) warnings.push('The names of the periods are too long, and some are on top of others. Use shorter names.');
   // The curve is smooth, so a layer that starts or ends quickly can go below zero between two periods.
   const below = series.filter((_, s) => values[s].slice(1).some((b, i) => { const v = values[s], a = v[i], p = a + (b - (v[i - 1] ?? a)) / 6, q = b - ((v[i + 2] ?? b) - a) / 6; return [0.25, 0.5, 0.75].some(t => ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t * t * q + t ** 3 * b) * k < -1); })).map(s => `"${s.args[0]}"`);
-  if (below.length) warnings.push(`The smooth curve of ${below.join(', ').replace(/, ([^,]*)$/, ' and $1')} goes below zero next to a period with 0. Use "stacked-bar" for a quantity that starts and stops.`);
+  if (below.length) warnings.push(`The smooth curve of ${below.join(', ').replace(/, ([^,]*)$/, ' and $1')} goes below zero next to a period with 0. Use longer periods, or put this quantity together with a different one.`);
   const legend: LegendEntry[] = series.map((s, i) => ({ area: 'layer', focal: isFocal(s), tone: tone(i), text: `${s.args[0]} · ${number(sums[i])} ${unit}`, data: { layer: s.args[0], total: String(sums[i]) } }));
   return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, warnings };
 }

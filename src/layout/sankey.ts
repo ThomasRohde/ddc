@@ -4,7 +4,7 @@ import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { number } from './waterfall.ts';
 
-const BAR = 12, PLOT = 408, THIN = 2;
+const BAR = 12, PLOT = 408, THIN = 4;
 function orders(n: number): number[][] { if (!n) return [[]]; return orders(n - 1).flatMap(o => Array.from({ length: n }, (_, i) => [...o.slice(0, n - 1 - i), n - 1, ...o.slice(n - 1 - i)])); }
 
 export function sankey(m: Model, style: Style): Drawing {

@@ -103,11 +103,13 @@ The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://g
 
 - It does not draw icons. It gives a warning for each one.
 - The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
-- A long chain of nodes makes a wide drawing. A `state` diagram can turn into a new row, but not if it has a `main` path.
-- `sbgn` cannot show a cycle. The language has no `return` arrow for this type.
-- `sankey` has exactly three stages, and a flow cannot jump over a stage.
-- The curve of a `streamgraph` is smooth between the periods, as in the original. A layer that stops suddenly can go below zero there. The program gives a warning.
-- `axonometric-plan` uses real positions and heights. A high building at the front can hide a room behind it, and a name can hide a very small building. The program gives a warning for the second problem only.
+- An `architecture` diagram with areas, and a `swimlane` diagram, can still be wider than a page. The other types with arrows turn into a new row.
+- `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
+
+Two limits are there on purpose. They are design rules of diagram-design:
+
+- `sankey` has exactly three stages. For more stages, make two diagrams.
+- A `streamgraph` shows exact values at each period, with a smooth curve between them. A layer that stops suddenly can go below zero there, and the program gives a warning.
 
 ## Work on the code
 

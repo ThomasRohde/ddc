@@ -11,7 +11,7 @@ export function sbgn(m: Model, style: Style): Drawing {
   const kind = (l: Link) => l.flags.has('modulates') ? 'modulation' : l.flags.has('reversible') ? 'reversible' : nodes[index.get(l.to)!].kind === 'process' ? 'consumption' : 'production';
   const g: Graph = {
     nodes: nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: x.parent ? 0 : -1, fit: x.kind === 'molecule' ? undefined : 'middle' })), groups: area ? [{ parent: -1, kind: 'zone', title: area.args[0], closed: nodes.every(x => x.parent) }] : [], peerings: [],
-    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('modulates') ? 'free' as const : 'forward' as const, label: null, weight: i >= 0 && main[i + 1] === l.to ? 3 : l.flags.has('modulates') ? 1 : 2, dashed: false }; }),
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('modulates') ? 'free' as const : l.flags.has('return') ? 'back' as const : 'forward' as const, label: null, weight: i >= 0 && main[i + 1] === l.to ? 3 : l.flags.has('modulates') ? 1 : 2, dashed: false }; }),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const p = layoutGraph(g, style), marks: Mark[] = [];

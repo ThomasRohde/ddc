@@ -8,12 +8,12 @@ import { crossings, route, type Port } from './route.ts';
 
 export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top' };
 export type GraphGroup = { parent: number; kind: string; title: string; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
-export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; /** Places where the arrow can start and end. */ out?: (b: Box) => Port[]; in?: (b: Box) => Port[] };
-export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; turns?: boolean; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; peerings: { a: number; b: number; label: string | null }[] };
+export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box) => Port[]; in?: (b: Box) => Port[] };
+export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; peerings: { a: number; b: number; label: string | null }[] };
 export type Placed = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; paths: Pt[][]; hops: Pt[][]; labels: (Box | null)[]; peerings: { line: [Pt, Pt]; label: Box | null }[]; area: Box; /** Labels that touch a different thing. */ crowded: number };
 
 type Frame = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; xs: number[]; ys: number[]; mids: { x: number[]; y: number[] }; walls: Box[] };
-const PAD = 16;
+const PAD = 16, PAGE = 1040;
 
 function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   const { col, row } = cells, n = g.nodes.length, C = Math.max(...col) + 1, grid = g.nodes.some(x => x.fit === 'middle') ? 8 : 4, h = snap(Math.max(...g.nodes.map(x => x.h)), grid), loops = g.edges.some(isLoop), header = snap(lineHeight(style, 'zone') + 18);
@@ -89,11 +89,14 @@ function peer(a: Box, b: Box, paths: Pt[][], walls: Box[]): [Pt, Pt] {
 }
 
 export function layoutGraph(g: Graph, style: Style): Placed {
-  const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, turns: g.turns };
+  const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length };
   const sizes = [...g.edges.map(e => e.label ? labelSize(style, 'label', e.label) : null), ...g.peerings.map(p => p.label ? labelSize(style, 'label', p.label) : null)];
   const inGroup = (i: number, k: number) => { for (let q = g.nodes[i].group; q >= 0; q = g.groups[q].parent) if (q === k) return true; return false; };
   const arrows = g.edges.filter(e => !isLoop(e)); let best: { score: number; placed: Placed } | null = null;
-  const all = place(problem, 6);
+  // Arrows go to the right. If that is too wide (a little more is permitted with a main path) for a page, the program also tries drawings that turn into a new row.
+  const straight = place(problem, 6), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
+  const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * PAGE && g.groups.every(q => q.closed);
+  const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => place({ ...problem, turns: k }, 7))] : straight;
   for (const extra of [0, 24, 56, 96]) {
     for (const cells of all) {
       const f = geometry(g, cells, style, extra), frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
@@ -107,7 +110,7 @@ export function layoutGraph(g: Graph, style: Style): Placed {
       const labels = placeLabels({ paths: [...paths, ...peerings], sizes, boxes: f.nodes, walls: f.walls, frames });
       const points = [...paths.flat(), ...frames.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...f.nodes.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...labels.at.flatMap(b => b ? [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }] : [])];
       const x = Math.floor(Math.min(...points.map(p => p.x)) / 4) * 4, y = Math.floor(Math.min(...points.map(p => p.y)) / 4) * 4, area = { x, y, w: Math.max(...points.map(p => p.x)) - x, h: Math.max(...points.map(p => p.y)) - y };
-      const score = r.cost + labels.cost * 1.5 + labels.missing * 600 + tight * 600 + cells.cost + area.w * 0.2 + Math.max(0, area.w - 1100) * 0.6 + area.h * 0.35;
+      const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + cells.cost + area.w * 0.2 + Math.max(0, area.w - PAGE) * (turns ? 8 : 0.6) + area.h * 0.35;
       if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing } };
       (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000;
     }

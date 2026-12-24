@@ -1,0 +1,24 @@
+state "Life of an insurance claim"
+about "Nine states in one long chain. The main path is too long for one row."
+
+state new "New" initial
+state reg "Registered" "claim number"
+state assess "In assessment" focal
+state docs "Waits for documents"
+state approved "Approved"
+state pay "Payment ordered"
+state paid "Paid" "bank transfer"
+state archive "Archived" final
+state rejected "Rejected" final
+
+new -> reg "customer sends form"
+reg -> assess "assign handler"
+assess -> docs "document missing"
+docs -> assess "document received" return
+assess -> approved "claim is covered"
+assess -> rejected "not covered"
+approved -> pay "amount agreed"
+pay -> paid "bank confirms"
+paid -> archive "after 5 years"
+pay -> approved "bank refuses" return
+main new -> reg -> assess -> approved -> pay -> paid -> archive

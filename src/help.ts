@@ -19,7 +19,7 @@ export const RULES = `- The first line is the diagram type and the title: \`arch
 - \`#\` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.`;
 export const NOTATION = 'In the forms below, `[ ]` means optional and `a|b` means one of these words. Do not write the brackets. `branch-id` means the id of a branch. Values with a name, such as `at 10 10`, and words such as `focal` can be in any order at the end of the line.';
-export const HINTS = 'can also have `main a -> b -> c` (put these in one straight line) and `rank a b c` (put these at the same distance from the start).';
+export const HINTS = 'can also have `main a -> b -> c` (put these in one straight line, which turns only if it is too long for a page) and `rank a b c` (put these at the same distance from the start).';
 export const SAMPLE = `architecture "Payments"
 about "A web client pays through one service."
 

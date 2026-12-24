@@ -56,5 +56,5 @@ export const OTHERS: Maker[] = [
   below => { const w = 100 + below(900), d = 100 + below(900), n = 1 + below(8), cols = Math.ceil(Math.sqrt(n)), cw = Math.floor(w / cols), cd = Math.floor(d / Math.ceil(n / cols));
     return file('axonometric-plan', [`plate ${w} ${d}`, ...times(n, i => { const x = i % cols * cw, y = Math.floor(i / cols) * cd; return below(2) ? `room "${NAMES[i]}" "Detail" at ${x} ${y} size ${cw} ${cd}\n  box at ${x + 5} ${y + 5} size ${Math.floor(cw / 3)} ${Math.floor(cd / 3)}` : `building "${NAMES[i]}" at ${x + 2} ${y + 2} size ${cw - 9} ${cd - 9} height ${1 + below(Math.floor(w / 3))}`; }), `wall at ${cw - 5} 0 to ${cw - 1} ${cd}`]); },
   below => { const n = 2 + below(3), lines = ['compartment "Cell"', ...times(n + 1, i => `  molecule m${i} "${NAMES[i]}"`), '  molecule e "Enzyme"', ...times(n, i => `  process p${i} "v${i + 1}"`)];
-    times(n, i => lines.push(`m${i} -> p${i}`, `p${i} -> m${i + 1}`)); lines.push(`e -> p${below(n)} modulates`); return file('sbgn', lines); },
+    times(n, i => lines.push(`m${i} -> p${i}`, `p${i} -> m${i + 1}`)); lines.push(`e -> p${below(n)} modulates`); if (below(2)) lines.push(`m${n} -> p0${below(2) ? ' modulates' : ' return'}`); return file('sbgn', lines); },
 ];

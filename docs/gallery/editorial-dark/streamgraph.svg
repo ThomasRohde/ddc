@@ -9,9 +9,9 @@
 <line x1="404" y1="55" x2="404" y2="371" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
 <line x1="584" y1="55" x2="584" y2="371" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
 <line x1="764" y1="55" x2="764" y2="371" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
-<path d="M 44 139.6 C 74 136.94 164 128.96 224 123.64 C 284 118.32 344 114.6 404 107.68 C 464 100.77 524 89.6 584 82.15 C 644 74.7 734 66.19 764 63 L 764 133.21 C 734 137.47 644 152.36 584 158.74 C 524 165.13 464 165.66 404 171.51 C 344 177.36 284 188.53 224 193.85 C 164 199.17 74 201.83 44 203.43 Z" fill="rgba(245,245,245,0.78)" stroke="#2d3142" stroke-width="1" stroke-linejoin="round" data-layer="Web" data-values="10,11,10,12,11"/>
-<path d="M 44 203.43 C 74 201.83 164 199.17 224 193.85 C 284 188.53 344 177.36 404 171.51 C 464 165.66 524 165.13 584 158.74 C 644 152.36 734 137.47 764 133.21 L 764 197.04 C 734 200.23 644 210.87 584 216.19 C 524 221.51 464 224.17 404 228.96 C 344 233.74 284 240.66 224 244.91 C 164 249.17 74 252.89 44 254.49 Z" fill="rgba(245,245,245,0.62)" stroke="#2d3142" stroke-width="1" stroke-linejoin="round" data-layer="API" data-values="8,8,9,9,10"/>
-<path d="M 44 254.49 C 74 252.89 164 249.17 224 244.91 C 284 240.66 344 233.74 404 228.96 C 464 224.17 524 221.51 584 216.19 C 644 210.87 734 200.23 764 197.04 L 764 363 C 734 359.81 644 351.3 584 343.85 C 524 336.4 464 325.23 404 318.32 C 344 311.4 284 307.68 224 302.36 C 164 297.04 74 289.06 44 286.4 Z" fill="#f08a59" stroke="#2d3142" stroke-width="1" stroke-linejoin="round" data-layer="Mobile" data-values="5,9,14,20,26"/>
+<path d="M 44 139.6 C 74 136.94 164 128.96 224 123.64 C 284 118.32 344 114.6 404 107.68 C 464 100.77 524 89.6 584 82.15 C 644 74.7 734 66.19 764 63 L 764 126.83 C 734 128.96 644 133.21 584 139.6 C 524 145.98 464 159.28 404 165.13 C 344 170.98 284 170.45 224 174.7 C 164 178.96 74 188 44 190.66 Z" fill="rgba(245,245,245,0.62)" stroke="#2d3142" stroke-width="1" stroke-linejoin="round" data-layer="API" data-values="8,8,9,9,10"/>
+<path d="M 44 190.66 C 74 188 164 178.96 224 174.7 C 284 170.45 344 170.98 404 165.13 C 464 159.28 524 145.98 584 139.6 C 644 133.21 734 128.96 764 126.83 L 764 292.79 C 734 288.53 644 273.64 584 267.26 C 524 260.87 464 260.34 404 254.49 C 344 248.64 284 237.47 224 232.15 C 164 226.83 74 224.17 44 222.57 Z" fill="#f08a59" stroke="#2d3142" stroke-width="1" stroke-linejoin="round" data-layer="Mobile" data-values="5,9,14,20,26"/>
+<path d="M 44 222.57 C 74 224.17 164 226.83 224 232.15 C 284 237.47 344 248.64 404 254.49 C 464 260.34 524 260.87 584 267.26 C 644 273.64 734 288.53 764 292.79 L 764 363 C 734 359.81 644 351.3 584 343.85 C 524 336.4 464 325.23 404 318.32 C 344 311.4 284 307.68 224 302.36 C 164 297.04 74 289.06 44 286.4 Z" fill="rgba(245,245,245,0.78)" stroke="#2d3142" stroke-width="1" stroke-linejoin="round" data-layer="Web" data-values="10,11,10,12,11"/>
 <text x="44" y="387" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 1" data-index="0">Week 1</text>
 <text x="224" y="387" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 2" data-index="1">Week 2</text>
 <text x="404" y="387" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 3" data-index="2">Week 3</text>
@@ -19,18 +19,18 @@
 <text x="764" y="387" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 5" data-index="4">Week 5</text>
 <text x="44" y="130" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">23</text>
 <text x="764" y="53" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">47</text>
-<line x1="770" y1="98.11" x2="786" y2="98.11" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="792" y="102" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Web</text>
-<line x1="770" y1="165.13" x2="786" y2="165.13" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="792" y="169" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">API</text>
-<line x1="770" y1="280.02" x2="786" y2="280.02" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="792" y="284" fill="#f08a59" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Mobile</text>
+<line x1="770" y1="94.91" x2="786" y2="94.91" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="792" y="99" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">API</text>
+<line x1="770" y1="209.81" x2="786" y2="209.81" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="792" y="214" fill="#f08a59" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Mobile</text>
+<line x1="770" y1="327.89" x2="786" y2="327.89" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="792" y="332" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Web</text>
 <line x1="24" y1="420" x2="840" y2="420" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="24" y="445" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="100" y="438" width="16" height="8" fill="rgba(245,245,245,0.78)"/>
-<text x="128" y="445" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif" data-layer="Web" data-total="54">Web · 54 hours</text>
-<rect x="232" y="438" width="16" height="8" fill="rgba(245,245,245,0.62)"/>
-<text x="260" y="445" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif" data-layer="API" data-total="44">API · 44 hours</text>
-<rect x="364" y="438" width="16" height="8" fill="#f08a59"/>
-<text x="392" y="445" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif" data-layer="Mobile" data-total="74">Mobile · 74 hours</text>
+<rect x="100" y="438" width="16" height="8" fill="rgba(245,245,245,0.62)"/>
+<text x="128" y="445" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif" data-layer="API" data-total="44">API · 44 hours</text>
+<rect x="232" y="438" width="16" height="8" fill="#f08a59"/>
+<text x="260" y="445" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif" data-layer="Mobile" data-total="74">Mobile · 74 hours</text>
+<rect x="380" y="438" width="16" height="8" fill="rgba(245,245,245,0.78)"/>
+<text x="408" y="445" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif" data-layer="Web" data-total="54">Web · 54 hours</text>
 </svg>

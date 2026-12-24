@@ -19,7 +19,7 @@ The text goes through four steps. Each step knows nothing about the next one.
 
 `src/cli.ts` is the command and `src/help.ts` has its help pages. A type page comes from `grammar.ts` and `examples`, so a new type has help automatically. The command must work as one file: get package files only through `src/package.ts`.
 
-Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed.
+Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed. If a drawing without areas is wider than a page, `graph.ts` also tries drawings that turn into a new row.
 
 ## Rules
 
