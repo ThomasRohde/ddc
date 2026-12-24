@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where 1,500 support requests go in one month</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sankey · Support requests</p>
+    <h1>Where 1,500 support requests go in one month</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Where 1,500 support requests go in one month</title>
+        <desc id="out-desc">Of 900 emails and 600 calls, the chat robot takes 500 and agents take 1,000; the robot solves 300 and hands 200 to a specialist, while agents solve 850 and hand over 150.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+
+        <text x="166" y="52" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">CHANNEL</text>
+        <text x="480" y="52" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">FIRST HANDLER</text>
+        <text x="794" y="52" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">OUTCOME</text>
+        <path d="M172,104 C323,104 323,104 474,104 L474,224 C323,224 323,224 172,224 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M172,224 C323,224 323,272 474,272 L474,368 C323,368 323,320 172,320 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M172,368 C323,368 323,368 474,368 L474,512 C323,512 323,512 172,512 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M486,152 C637,152 637,236 788,236 L788,308 C637,308 637,224 486,224 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M486,272 C637,272 637,152 788,152 L788,188 C637,188 637,308 486,308 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M486,308 C637,308 637,308 788,308 L788,512 C637,512 637,512 486,512 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M486,104 C637,104 637,104 788,104 L788,152 C637,152 637,152 486,152 Z" fill="rgba(191,69,32,0.28)"/>
+        <rect x="160" y="104" width="12" height="216" fill="#2d3142"/>
+        <rect x="160" y="368" width="12" height="144" fill="#2d3142"/>
+        <rect x="474" y="104" width="12" height="120" fill="#2d3142"/>
+        <rect x="474" y="272" width="12" height="240" fill="#2d3142"/>
+        <rect x="788" y="104" width="12" height="84" fill="#2d3142"/>
+        <rect x="788" y="236" width="12" height="276" fill="#2d3142"/>
+        <text x="144" y="208" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Email</text>
+        <text x="144" y="224" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">900 requests</text>
+        <text x="144" y="436" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Phone</text>
+        <text x="144" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">600 requests</text>
+        <text x="480" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Chat robot</text>
+        <text x="480" y="92" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">500 requests</text>
+        <text x="480" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Agents</text>
+        <text x="480" y="260" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">1,000 requests</text>
+        <text x="816" y="140" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Specialist</text>
+        <text x="816" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">350 requests</text>
+        <text x="816" y="368" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Solved</text>
+        <text x="816" y="384" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">1,150 requests</text>
+        <text x="323" y="167" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">500</text>
+        <text x="323" y="299" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">400</text>
+        <text x="323" y="443" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">600</text>
+        <text x="561" y="200" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">300</text>
+        <text x="561" y="281" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">150</text>
+        <text x="561" y="413" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">850</text>
+        <text x="637" y="131" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">200 handed over</text>
+        <line x1="40" y1="536" x2="920" y2="536" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="40" y="556" width="16" height="8" fill="rgba(79,93,117,0.18)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="64" y="564" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Requests, width to scale</text>
+        <rect x="200" y="556" width="16" height="8" fill="rgba(191,69,32,0.28)" stroke="#bf4520" stroke-width="1"/>
+        <text x="224" y="564" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Robot to specialist</text>
+        <text x="920" y="564" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">The robot hands over 40% of what it gets; agents hand over 15%.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

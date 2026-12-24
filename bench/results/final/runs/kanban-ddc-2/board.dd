@@ -1,0 +1,13 @@
+kanban "Office team"
+about "Two tasks are in progress, which is the limit, and painting the hall is blocked because the paint is not delivered."
+
+column "To do"
+  card "Order chairs"
+  card "New door sign"
+column "In progress" limit 2
+  card "Repair the heating"
+  card "Plan the party"
+column "Waiting"
+  card "Paint the hall" "Paint is not delivered" blocked
+column "Done"
+  card "Replace the lamps" done

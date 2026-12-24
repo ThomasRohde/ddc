@@ -119,6 +119,36 @@ It also has types that are not in diagram-design:
 - `decision-tree`: the program calculates the expected value of each option
 - `causal-loop`: the program finds which loops grow and which loops limit
 
+## Benchmark against diagram-design
+
+Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` is much cheaper and faster. The skill still makes better drawings for many types.
+
+In the 25 new requests and 2 changes, each drawn 3 times on each side:
+
+| Median | diagram-design | ddc |
+| --- | --- | --- |
+| API price, new diagram | $0.55 | $0.15 |
+| API price, change to a diagram | $0.33 | $0.20 |
+| Time, new diagram | 55 s | 20 s |
+| Time, change to a diagram | 31 s | 27 s |
+| Output tokens, new diagram | 5,624 | 1,222 |
+
+A judge, which is also a Claude model, compared the drawings and did not know which tool made them:
+
+| Requests | Judge preferred diagram-design | Judge preferred ddc |
+| --- | --- | --- |
+| First version of `ddc`: 12 diagrams, 5 changes | 90 | 12 |
+| This version, the same requests | 18 | 84 |
+| This version, new requests, same types | 31 | 47 |
+| This version, new requests, other types | 60 | 24 |
+
+We improved `ddc` with the results of the first requests, so the new requests are the fair test. There, diagram-design won 91 of 162 verdicts.
+
+- `ddc` won all 6 verdicts of the new requests for `architecture`, `waterfall`, `gantt`, `db-schema`, `streamgraph`, `sbgn`, `nested` and `procedure-chart`.
+- diagram-design won all 6 for `sequence`, `state`, `sankey`, `journey`, `process`, `service-blueprint`, `heatmap`, `high-level`, `requirement-traceability` and `story-map`.
+
+The benchmark has 25 of the 54 types. The [method, its limits and all results](bench/README.md) are in `bench`.
+
 ## Limits of this version
 
 - The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.

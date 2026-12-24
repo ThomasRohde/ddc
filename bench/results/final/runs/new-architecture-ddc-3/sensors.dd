@@ -1,0 +1,22 @@
+architecture "Sensor platform"
+about "Sensors send readings through a message broker to a stream processor, which feeds a time series database and an alert service."
+
+zone "Our sensor platform"
+  input sensors "Sensors"
+  store broker "Message broker"
+  service stream "Stream processor" focal "Feeds the database and the alerts"
+  store tsdb "Time series database"
+  service dash "Dashboard"
+  service alert "Alert service"
+
+external sms "SMS provider" "another company"
+
+sensors -> broker "MQTT"
+broker -> stream "READINGS"
+stream -> tsdb "WRITE"
+tsdb -> dash "READ"
+stream -> alert "WARNINGS"
+alert -> sms "CALL"
+
+main sensors -> broker -> stream -> tsdb -> dash
+rank tsdb alert

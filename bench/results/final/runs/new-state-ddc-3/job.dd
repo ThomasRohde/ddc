@@ -1,0 +1,16 @@
+state "Life of a print job"
+about "A print job is queued, prints, pauses while there is no paper, and ends as done or cancelled."
+
+state queued "Queued" initial
+state printing "Printing"
+state paused "Paused" focal "The printer has no paper"
+state done "Done" final
+state cancelled "Cancelled" final
+
+queued -> printing "printer is free"
+printing -> paused "paper ends"
+paused -> printing "somebody adds paper" return
+printing -> done "last page is out"
+queued -> cancelled "user cancels"
+paused -> cancelled "user cancels"
+main queued -> printing -> done

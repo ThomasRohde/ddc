@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>An expense claim waits about 5 days at the manager · Procedure chart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1120px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Procedure chart · Expense claim on paper</p>
+    <h1>An expense claim waits about 5 days at the manager</h1>
+    <div class="diagram-container">
+        <svg viewBox="0 0 1120 944" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-labelledby="out-title out-desc" data-diagram="procedure-chart">
+          <title id="out-title">An expense claim waits about 5 days at the manager</title>
+          <desc id="out-desc">The employee fills in the form and attaches receipts, the manager checks and signs it, and accounting enters it in the ledger and files it; the form sits idle for about 5 days at the manager before the check.</desc>
+          <defs>
+            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+            </pattern>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          </defs>
+          <rect width="100%" height="100%" fill="#f5f5f5"/>
+          <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+          <g data-role="columns">
+            <rect data-proc-column="personnel" data-proc-column-id="personnel" data-proc-column-label="Personnel" x="64" y="64" width="240" height="752" fill="rgba(45,49,66,0.03)"/>
+            <text x="76" y="84" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.18em">PERSONNEL</text>
+            <rect data-proc-column="element" data-proc-column-id="employee" data-proc-column-label="Employee" x="304" y="64" width="256" height="752" fill="none"/>
+            <text x="316" y="84" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.18em">EMPLOYEE</text>
+            <rect data-proc-column="element" data-proc-column-id="manager" data-proc-column-label="Manager" x="560" y="64" width="256" height="752" fill="rgba(45,49,66,0.03)"/>
+            <text x="572" y="84" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.18em">MANAGER</text>
+            <rect data-proc-column="element" data-proc-column-id="accounting" data-proc-column-label="Accounting" x="816" y="64" width="280" height="752" fill="none"/>
+            <text x="828" y="84" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.18em">ACCOUNTING</text>
+            <line x1="304" y1="64" x2="304" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <line x1="560" y1="64" x2="560" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <line x1="816" y1="64" x2="816" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <line x1="24" y1="96" x2="1096" y2="96" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <text x="44" y="139" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">01</text>
+            <text x="44" y="219" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">02</text>
+            <text x="44" y="299" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">03</text>
+            <text x="44" y="379" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">04</text>
+            <text x="44" y="459" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">05</text>
+            <text x="44" y="539" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">06</text>
+            <text x="44" y="619" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">07</text>
+            <text x="44" y="699" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">08</text>
+            <text x="44" y="779" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">09</text>
+          </g>
+          <g data-proc-kind="procedure" data-block-id="EXP-001" data-block-name="Expense claim on paper" data-proc-date="2026-12-24" data-proc-analyst="not named" data-proc-elapsed-total-min="7200">
+            <text x="24" y="40" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', sans-serif">Expense claim on paper</text>
+            <text data-proc-label="header" x="1096" y="40" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.06em">EXP-001 · charted 2026-12-24 · analyst not named · charted time 5 d</text>
+          </g>
+          <g data-role="flow">
+            <line data-proc-connector="flow" data-from="EXP-001-01" data-to="EXP-001-03" x1="92" y1="148" x2="92" y2="204" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-01:EXP-001-03"/>
+            <line data-proc-connector="flow" data-from="EXP-001-03" data-to="EXP-001-05" x1="92" y1="228" x2="92" y2="284" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-03:EXP-001-05"/>
+            <line data-proc-connector="flow" data-from="EXP-001-05" data-to="EXP-001-08" x1="92" y1="308" x2="92" y2="444" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-05:EXP-001-08"/>
+            <line data-proc-connector="flow" data-from="EXP-001-08" data-to="EXP-001-10" x1="92" y1="468" x2="92" y2="524" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-08:EXP-001-10"/>
+            <line data-proc-connector="flow" data-from="EXP-001-10" data-to="EXP-001-12" x1="92" y1="548" x2="92" y2="604" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-10:EXP-001-12"/>
+            <line data-proc-connector="flow" data-from="EXP-001-12" data-to="EXP-001-14" x1="92" y1="628" x2="92" y2="684" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-12:EXP-001-14"/>
+            <line data-proc-connector="flow" data-from="EXP-001-14" data-to="EXP-001-16" x1="92" y1="708" x2="92" y2="764" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-14:EXP-001-16"/>
+            <line data-proc-connector="flow" data-from="EXP-001-02" data-to="EXP-001-04" x1="332" y1="146" x2="332" y2="206" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-02:EXP-001-04"/>
+            <line data-proc-connector="flow" data-from="EXP-001-04" data-to="EXP-001-06" x1="332" y1="226" x2="332" y2="286" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-04:EXP-001-06"/>
+            <line data-proc-connector="flow" data-from="EXP-001-07" data-to="EXP-001-09" x1="588" y1="386" x2="588" y2="446" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-07:EXP-001-09"/>
+            <line data-proc-connector="flow" data-from="EXP-001-09" data-to="EXP-001-11" x1="588" y1="466" x2="588" y2="526" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-09:EXP-001-11"/>
+            <line data-proc-connector="flow" data-from="EXP-001-11" data-to="EXP-001-13" x1="588" y1="546" x2="588" y2="606" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-11:EXP-001-13"/>
+            <line data-proc-connector="flow" data-from="EXP-001-15" data-to="EXP-001-17" x1="844" y1="706" x2="844" y2="766" stroke="#4f5d75" stroke-width="1.2" data-proc-connector-id="flow:EXP-001-15:EXP-001-17"/>
+          </g>
+          <g data-role="handoffs">
+            <path data-proc-connector="handoff" data-proc-connector-id="EXP-H1" data-from="EXP-001-06" data-to="EXP-001-07" data-proc-artifact="EXP-001-A1" d="M 332,306 V 328 Q 332,336 340,336 H 580 Q 588,336 588,344 V 366" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+            <path data-proc-connector="handoff" data-proc-connector-id="EXP-H2" data-from="EXP-001-13" data-to="EXP-001-15" data-proc-artifact="EXP-001-A1" d="M 588,626 V 648 Q 588,656 596,656 H 836 Q 844,656 844,664 V 686" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+            <g data-proc-label-for="EXP-H1">
+              <rect x="416" y="316" width="160" height="14" rx="2" fill="#f5f5f5"/>
+              <text x="572" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">EXP-H1 Employee → Manager</text>
+            </g>
+            <g data-proc-label-for="EXP-H2">
+              <rect x="659" y="636" width="173" height="14" rx="2" fill="#f5f5f5"/>
+              <text x="828" y="646" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">EXP-H2 Manager → Accounting</text>
+            </g>
+          </g>
+          <g data-role="take-offs">
+          </g>
+          <g data-role="activities">
+            <g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="EXP-001-01" data-block-parent="EXP-001" data-block-name="Fills in claim form" data-proc-step="1" data-proc-at="92 136" data-proc-role="employee">
+              <circle data-role="mark" cx="92" cy="136" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="137" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Fills in claim form</text>
+              <text x="114" y="152" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">employee</tspan> · <tspan data-proc-label="meta">EXP-001-01</tspan></text>
+            </g>
+            <g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="EXP-001-02" data-block-parent="EXP-001" data-block-name="Form filled in" data-proc-step="1" data-proc-at="332 136" data-proc-column="employee" data-proc-artifact="EXP-001-A1">
+              <rect data-role="mark" x="324" y="128" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="352" y="137" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Form filled in</text>
+              <text x="352" y="152" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-02</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="EXP-001-03" data-block-parent="EXP-001" data-block-name="Attaches receipts" data-proc-step="2" data-proc-at="92 216" data-proc-role="employee">
+              <circle data-role="mark" cx="92" cy="216" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="217" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Attaches receipts</text>
+              <text x="114" y="232" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">employee</tspan> · <tspan data-proc-label="meta">EXP-001-03</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="paperwork" data-block-id="EXP-001-04" data-block-parent="EXP-001" data-block-name="Receipts attached" data-proc-step="2" data-proc-at="332 216" data-proc-column="employee" data-proc-artifact="EXP-001-A1">
+              <circle data-role="mark" cx="332" cy="216" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="352" y="217" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Receipts attached</text>
+              <text x="352" y="232" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-04</tspan></text>
+            </g>
+            <g data-proc-symbol="move" data-proc-track="personnel" data-block-id="EXP-001-05" data-block-parent="EXP-001" data-block-name="Sends form to manager" data-proc-step="3" data-proc-at="92 296" data-proc-role="employee">
+              <polygon data-role="mark" points="87,285 97,285 97,295 103,295 92,307 81,295 87,295" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="297" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Sends form to manager</text>
+              <text x="114" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">employee</tspan> · <tspan data-proc-label="meta">EXP-001-05</tspan></text>
+            </g>
+            <g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="EXP-001-06" data-block-parent="EXP-001" data-block-name="Form sent" data-proc-step="3" data-proc-at="332 296" data-proc-column="employee" data-proc-artifact="EXP-001-A1">
+              <polygon data-role="mark" points="327,286 337,286 337,295 342,295 332,306 322,295 327,295" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="352" y="297" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Form sent</text>
+              <text x="352" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-06</tspan></text>
+            </g>
+            <g data-proc-symbol="delay" data-proc-track="paperwork" data-block-id="EXP-001-07" data-block-parent="EXP-001" data-block-name="Form waited about 5 days" data-proc-step="4" data-proc-at="588 376" data-proc-column="manager" data-proc-artifact="EXP-001-A1" data-proc-elapsed-min="7200">
+              <path data-role="mark" d="M 580,367 H 588 A 9,9 0 0,1 588,385 H 580 Z" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="608" y="377" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', sans-serif">Form waited about 5 days</text>
+              <text x="608" y="392" fill="#bf4520" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-07 · 5 d</tspan></text>
+            </g>
+            <g data-proc-symbol="inspection" data-proc-track="personnel" data-block-id="EXP-001-08" data-block-parent="EXP-001" data-block-name="Checks form" data-proc-step="5" data-proc-at="92 456" data-proc-role="manager">
+              <polygon data-role="mark" points="92,445 103,456 92,467 81,456" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="457" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Checks form</text>
+              <text x="114" y="472" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">manager</tspan> · <tspan data-proc-label="meta">EXP-001-08</tspan></text>
+            </g>
+            <g data-proc-symbol="inspection" data-proc-track="paperwork" data-block-id="EXP-001-09" data-block-parent="EXP-001" data-block-name="Form checked" data-proc-step="5" data-proc-at="588 456" data-proc-column="manager" data-proc-artifact="EXP-001-A1">
+              <polygon data-role="mark" points="588,446 598,456 588,466 578,456" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="608" y="457" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Form checked</text>
+              <text x="608" y="472" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-09</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="EXP-001-10" data-block-parent="EXP-001" data-block-name="Signs form" data-proc-step="6" data-proc-at="92 536" data-proc-role="manager">
+              <circle data-role="mark" cx="92" cy="536" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="537" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Signs form</text>
+              <text x="114" y="552" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">manager</tspan> · <tspan data-proc-label="meta">EXP-001-10</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="paperwork" data-block-id="EXP-001-11" data-block-parent="EXP-001" data-block-name="Form signed" data-proc-step="6" data-proc-at="588 536" data-proc-column="manager" data-proc-artifact="EXP-001-A1">
+              <circle data-role="mark" cx="588" cy="536" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="608" y="537" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Form signed</text>
+              <text x="608" y="552" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-11</tspan></text>
+            </g>
+            <g data-proc-symbol="move" data-proc-track="personnel" data-block-id="EXP-001-12" data-block-parent="EXP-001" data-block-name="Sends form to accounting" data-proc-step="7" data-proc-at="92 616" data-proc-role="manager">
+              <polygon data-role="mark" points="87,605 97,605 97,615 103,615 92,627 81,615 87,615" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="617" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Sends form to accounting</text>
+              <text x="114" y="632" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">manager</tspan> · <tspan data-proc-label="meta">EXP-001-12</tspan></text>
+            </g>
+            <g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="EXP-001-13" data-block-parent="EXP-001" data-block-name="Form sent" data-proc-step="7" data-proc-at="588 616" data-proc-column="manager" data-proc-artifact="EXP-001-A1">
+              <polygon data-role="mark" points="583,606 593,606 593,615 598,615 588,626 578,615 583,615" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="608" y="617" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Form sent</text>
+              <text x="608" y="632" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-13</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="EXP-001-14" data-block-parent="EXP-001" data-block-name="Enters claim in ledger" data-proc-step="8" data-proc-at="92 696" data-proc-role="accounting">
+              <circle data-role="mark" cx="92" cy="696" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="697" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Enters claim in ledger</text>
+              <text x="114" y="712" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">accounting</tspan> · <tspan data-proc-label="meta">EXP-001-14</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="paperwork" data-block-id="EXP-001-15" data-block-parent="EXP-001" data-block-name="Claim entered in ledger" data-proc-step="8" data-proc-at="844 696" data-proc-column="accounting" data-proc-artifact="EXP-001-A1">
+              <circle data-role="mark" cx="844" cy="696" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="864" y="697" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Claim entered in ledger</text>
+              <text x="864" y="712" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-15</tspan></text>
+            </g>
+            <g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="EXP-001-16" data-block-parent="EXP-001" data-block-name="Files form" data-proc-step="9" data-proc-at="92 776" data-proc-role="accounting">
+              <circle data-role="mark" cx="92" cy="776" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="114" y="777" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Files form</text>
+              <text x="114" y="792" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">accounting</tspan> · <tspan data-proc-label="meta">EXP-001-16</tspan></text>
+            </g>
+            <g data-proc-symbol="file" data-proc-track="paperwork" data-block-id="EXP-001-17" data-block-parent="EXP-001" data-block-name="Form filed" data-proc-step="9" data-proc-at="844 776" data-proc-column="accounting" data-proc-artifact="EXP-001-A1">
+              <polygon data-role="mark" points="834,767 854,767 844,785" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text data-proc-label="comment" x="864" y="777" fill="#2d3142" font-size="13" font-family="'Geist', sans-serif">Form filed</text>
+              <text x="864" y="792" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">EXP-001-17</tspan></text>
+            </g>
+          </g>
+          <g data-role="artifacts">
+            <text x="24" y="836" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.18em">DOCUMENT</text>
+            <g data-proc-kind="artifact" data-block-id="EXP-001-A1" data-block-parent="EXP-001" data-block-name="Expense claim form with receipts" data-proc-copies="1" data-proc-source="employee" data-proc-disposition="file">
+              <text data-proc-label="artifact" x="24" y="852" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace">EXP-001-A1 Expense claim form with receipts · 1 copy · source employee · filed</text>
+            </g>
+          </g>
+          <g data-role="legend">
+            <line x1="24" y1="880" x2="1096" y2="880" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <text x="24" y="896" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.18em">SYMBOLS</text>
+            <text x="1096" y="896" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">diamond = a check, not a decision</text>
+            <g data-proc-legend="origination" data-proc-at="36 916">
+              <rect data-role="mark" x="28" y="908" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text x="54" y="919" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Origination</text>
+            </g>
+            <g data-proc-legend="operation" data-proc-at="186 916">
+              <circle data-role="mark" cx="186" cy="916" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text x="204" y="919" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Operation</text>
+            </g>
+            <g data-proc-legend="move" data-proc-at="336 916">
+              <polygon data-role="mark" points="331,906 341,906 341,915 346,915 336,926 326,915 331,915" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text x="354" y="919" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Move</text>
+            </g>
+            <g data-proc-legend="delay" data-proc-at="486 916">
+              <path data-role="mark" d="M 478,907 H 486 A 9,9 0 0,1 486,925 H 478 Z" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text x="504" y="919" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Delay</text>
+            </g>
+            <g data-proc-legend="file" data-proc-at="636 916">
+              <polygon data-role="mark" points="626,907 646,907 636,925" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text x="654" y="919" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">File</text>
+            </g>
+            <g data-proc-legend="inspection" data-proc-at="786 916">
+              <polygon data-role="mark" points="786,906 796,916 786,926 776,916" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+              <text x="804" y="919" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Inspection</text>
+            </g>
+          </g>
+        </svg>
+    </div>
+  </div>
+</body>
+</html>

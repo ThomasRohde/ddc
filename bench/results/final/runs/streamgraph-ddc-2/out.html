@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support tickets by channel</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1135px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 908px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Streamgraph</p>
+<h1>Support tickets by channel</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 908 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tickets-title tickets-desc">
+<title id="tickets-title">Support tickets by channel</title>
+<desc id="tickets-desc">Chat grows from 3 to 26 thousand tickets a quarter, phone halves from 20 to 10, and email stays near 12.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="52" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">THOUSAND TICKETS</text>
+<line x1="52" y1="334" x2="52" y2="377" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="196" y1="338" x2="196" y2="377" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="340" y1="350" x2="340" y2="377" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="484" y1="353" x2="484" y2="377" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="628" y1="363" x2="628" y2="377" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="772" y1="375" x2="772" y2="377" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<path d="M 52 109.63 C 76 109.1 148 109.1 196 106.5 C 244 103.9 292 96.6 340 94 C 388 91.4 436 92.96 484 90.88 C 532 88.79 580 85.15 628 81.5 C 676 77.85 748 71.08 772 69 L 772 144 C 748 145.04 676 146.6 628 150.25 C 580 153.9 532 161.71 484 165.88 C 436 170.04 388 172.65 340 175.25 C 292 177.85 244 179.94 196 181.5 C 148 183.06 76 184.1 52 184.63 Z" fill="rgba(45,49,66,0.50)" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round" data-layer="Email" data-values="12,12,13,12,11,12"/>
+<path d="M 52 184.63 C 76 184.1 148 183.06 196 181.5 C 244 179.94 292 177.85 340 175.25 C 388 172.65 436 170.04 484 165.88 C 532 161.71 580 153.9 628 150.25 C 676 146.6 748 145.04 772 144 L 772 206.5 C 748 209.63 676 217.44 628 225.25 C 580 233.06 532 244 484 253.38 C 436 262.75 388 274.73 340 281.5 C 292 288.27 244 289.31 196 294 C 148 298.69 76 307.02 52 309.63 Z" fill="rgba(45,49,66,0.80)" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round" data-layer="Phone" data-values="20,18,17,14,12,10"/>
+<path d="M 52 309.63 C 76 307.02 148 298.69 196 294 C 244 289.31 292 288.27 340 281.5 C 388 274.73 436 262.75 484 253.38 C 532 244 580 233.06 628 225.25 C 676 217.44 748 209.63 772 206.5 L 772 369 C 748 366.92 676 360.15 628 356.5 C 580 352.85 532 349.21 484 347.13 C 436 345.04 388 346.6 340 344 C 292 341.4 244 334.1 196 331.5 C 148 328.9 76 328.9 52 328.38 Z" fill="#bf4520" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round" data-layer="Chat" data-values="3,6,10,15,21,26"/>
+<text x="52" y="393" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Q1" data-index="0">Q1</text>
+<text x="196" y="393" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Q2" data-index="1">Q2</text>
+<text x="340" y="393" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Q3" data-index="2">Q3</text>
+<text x="484" y="393" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Q4" data-index="3">Q4</text>
+<text x="628" y="393" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Q5" data-index="4">Q5</text>
+<text x="772" y="393" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Q6" data-index="5">Q6</text>
+<text x="52" y="100" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Total 35</text>
+<text x="772" y="59" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Total 48</text>
+<text x="196" y="148" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12</text>
+<text x="340" y="138" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">13</text>
+<text x="484" y="132" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12</text>
+<text x="628" y="120" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">11</text>
+<text x="196" y="242" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">18</text>
+<text x="340" y="232" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">17</text>
+<text x="484" y="213" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">14</text>
+<text x="628" y="192" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12</text>
+<text x="196" y="317" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">6</text>
+<text x="340" y="317" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10</text>
+<text x="484" y="304" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">15</text>
+<text x="628" y="295" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">21</text>
+<text x="42" y="151" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">12</text>
+<text x="847.44" y="110" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">12</text>
+<text x="42" y="251" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">20</text>
+<text x="847.44" y="179" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">10</text>
+<text x="42" y="323" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3</text>
+<text x="847.44" y="292" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">26</text>
+<line x1="778" y1="106.5" x2="794" y2="106.5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="800" y="111" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Email</text>
+<line x1="778" y1="175.25" x2="794" y2="175.25" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="800" y="179" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Phone</text>
+<line x1="778" y1="287.75" x2="794" y2="287.75" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="800" y="292" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Chat</text>
+<text x="800" y="313" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">From 3 to 26</text>
+<text x="800" y="327" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">thousand a</text>
+<text x="800" y="342" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">quarter</text>
+<line x1="24" y1="428" x2="884" y2="428" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="453" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">TOTAL OF 6 PERIODS</text>
+<rect x="188" y="446" width="16" height="8" fill="rgba(45,49,66,0.50)"/>
+<text x="216" y="454" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif" data-layer="Email" data-total="72">Email · 72</text>
+<rect x="304" y="446" width="16" height="8" fill="rgba(45,49,66,0.80)"/>
+<text x="332" y="454" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif" data-layer="Phone" data-total="91">Phone · 91</text>
+<rect x="420" y="446" width="16" height="8" fill="#bf4520"/>
+<text x="448" y="454" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif" data-layer="Chat" data-total="81">Chat · 81</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

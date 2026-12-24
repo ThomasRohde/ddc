@@ -1,0 +1,8 @@
+heatmap "Library visitors by weekday and time of day"
+about "Library visitors from Monday to Friday, by morning, afternoon and evening, with the peak of 88 on Wednesday afternoon."
+unit "visitors"
+columns "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
+
+row "Morning" 32 28 41 30 22
+row "Afternoon" 55 60 88 58 47 focal "Wednesday" "Peak: 88 visitors"
+row "Evening" 20 24 35 26 9

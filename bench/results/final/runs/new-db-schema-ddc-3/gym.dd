@@ -1,0 +1,16 @@
+db-schema "Gym schema"
+about "Members book classes, and when a member is deleted, the bookings of the member are deleted too."
+
+table members "members"
+  column id "uuid" key
+  column email "text" required unique
+  column joined_on "date" required
+table bookings "bookings"
+  column id "uuid" key
+  column member_id "uuid" required references members id cascade
+  column class_id "uuid" required references classes id
+  column booked_at "timestamptz" required
+table classes "classes"
+  column id "uuid" key
+  column name "text" required
+  column seats "int4" required

@@ -1,0 +1,16 @@
+gantt "Conference plan"
+about "A conference in three phases, prepare, sell and run, from 2027-05-03 to 2027-09-17. The speakers decide the date."
+
+phase "Prepare"
+  task "Book the speakers" 2027-05-03 to 2027-06-11 focal "The speakers decide the date"
+  task "Book the hall" 2027-05-10 to 2027-05-21
+
+phase "Sell"
+  task "Early tickets" 2027-06-14 to 2027-07-16
+  task "Normal tickets" 2027-07-19 to 2027-09-10
+
+phase "Run"
+  task "Build the stage" 2027-09-13 to 2027-09-14
+  task "Conference" 2027-09-15 to 2027-09-17
+
+marker "Ticket sales open" 2027-06-14
