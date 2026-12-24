@@ -30,7 +30,7 @@ export const editorial: Style = {
     network: { fill: 'ink@0.02', stroke: 'ink@0.22', width: 0.8, radius: 8 }, phase: { fill: 'ink@0.02', stroke: 'ink@0.10', width: 0.8 },
     fragment: { fill: 'ink@0.02', stroke: 'ink@0.22', radius: 4 }, tab: { fill: 'paper', stroke: 'ink@0.22', radius: 2 }, activation: { fill: 'ink@0.06', stroke: 'muted', width: 0.8, radius: 0 },
     total: { fill: 'ink@0.80', stroke: 'ink', radius: 0 }, increase: { fill: 'muted@0.45', stroke: 'muted', radius: 0, focal: { fill: 'accent' } }, decrease: { fill: 'paper', stroke: 'muted', width: 1.6, radius: 0, focal: { fill: 'accent@0.25' } },
-    task: { fill: 'muted@0.15', stroke: 'muted', radius: 4 },
+    task: { fill: 'muted@0.35', stroke: 'muted', radius: 4, focal: { fill: 'accent' } },
     bar: { fill: 'ink', stroke: 'none', radius: 0 }, table: { fill: 'surface', stroke: 'ink' }, header: { fill: 'ink@0.05', stroke: 'none' }, chip: { fill: 'none', stroke: 'ink@0.35', width: 0.8, radius: 2 },
     molecule: { fill: 'surface', stroke: 'ink', shape: 'pill' }, protein: { fill: 'ink@0.07', stroke: 'ink', radius: 10 }, process: { fill: 'surface', stroke: 'ink', radius: 2 }, sink: { fill: 'none', stroke: 'none' }, compartment: { fill: 'ink@0.02', stroke: 'ink@0.20', width: 0.8, radius: 8 },
     tag: { fill: 'surface', stroke: 'ink@0.12', width: 0.8, radius: 2 },
