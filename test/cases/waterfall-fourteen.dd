@@ -1,0 +1,17 @@
+waterfall "Budget 2027"
+about "A test text at the maximum size."
+
+unit "DKK million"
+total "2026 budget" 240
+change "Payments" +64 focal "The largest cause"
+change "Customer accounts" +12
+subtotal "Subtotal 2" 316
+change "Mobile app" -30
+change "Data platform" +18
+change "Checkout" +9
+change "Orders" -14
+subtotal "Subtotal 7" 299
+change "Shipping" -22
+change "Returns" +6
+change "Reporting" -8
+total "2027 budget" 275

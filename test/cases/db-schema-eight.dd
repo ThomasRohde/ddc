@@ -1,0 +1,41 @@
+db-schema "Shop tables"
+about "A test text at the maximum size."
+
+table customers "public.customers"
+  column id "uuid" key
+  column name "text" required
+table orders "public.orders"
+  column id "uuid" key
+  column customer_id "uuid" required references customers id
+  column address_id "uuid" references addresses id
+  column f0 "text"
+  column f1 "text"
+  column f2 "text"
+  column f3 "text"
+  column f4 "text"
+  column f5 "text"
+  column f6 "text"
+  column f7 "text"
+  column f8 "text"
+  column f9 "text"
+table order_lines "public.order_lines"
+  column id "uuid" key
+  column order_id "uuid" references orders id cascade
+  column product_id "uuid" references products id
+table products "public.products"
+  column id "uuid" key
+  column category_id "uuid" references categories id
+  column price "numeric(12,2)"
+table categories "public.categories"
+  column id "uuid" key
+  column name "text" required
+table payments "public.payments"
+  column id "uuid" key
+  column order_id "uuid" references orders id
+table refunds "public.refunds"
+  column id "uuid" key
+  column payment_id "uuid" references payments id
+table addresses "public.addresses"
+  column id "uuid" key
+  column customer_id "uuid" references customers id cascade
+  column city "text"

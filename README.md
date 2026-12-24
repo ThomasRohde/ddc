@@ -120,10 +120,11 @@ It also has types that are not in diagram-design:
 - More than 9 nodes, or many arrows, give a warning: such a drawing is correct, but slower to read. There is an error only when the drawing becomes difficult to read, for example above 16 nodes. `ddc help <type>` shows both numbers.
 - `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
 
-Two limits are there on purpose. They are design rules of diagram-design:
+Some limits stay, because a larger drawing does not read well:
 
-- `sankey` has exactly three stages. For more stages, make two diagrams.
-- A `streamgraph` shows exact values at each period, with a smooth curve between them. A layer that stops suddenly can go below zero there, and the program gives a warning.
+- One or two `focal` items. If all is important, nothing is.
+- `venn` has two or three sets, and `scenarios` has four cards.
+- `sankey` has two to five stages, and a flow goes only to the next stage.
 
 ## Work on the code
 

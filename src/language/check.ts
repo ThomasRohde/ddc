@@ -1,6 +1,6 @@
 // Reads a diagram file and checks it against grammar.ts. It does not draw.
 import { ALIASES, iconGroups, iconName } from '../icons.ts';
-import { soft, TYPES, type Type } from './grammar.ts';
+import { soft, TYPES, type Soft, type Type } from './grammar.ts';
 
 type Tok = { k: 'text' | 'num' | 'date' | 'word' | 'arrow'; v: string };
 export type Item = { kind: string; line: number; id?: string; args: any[]; props: Record<string, any>; flags: Set<string>; parent: Item | null; children: Item[]; depth: number };
@@ -182,7 +182,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
   else if (m.links.length > arrows.good) warn(m.links[arrows.good].line, `${m.links.length} arrows. ${arrows.good} or fewer are easier to read.`);
   for (const x of of(...(T.full ?? []))) if (!x.children.length && !(x as any).messages) err(x.line, `this "${x.kind}" block is empty. Add lines below it, with an indent, or remove it.`);
 
-  if (bound) { graph(m, T, ids, err); if (enough) RULES[m.type]?.(m, err, of); }
+  if (bound) { graph(m, T, ids, err); if (enough) RULES[m.type]?.(m, err, of, warn); }
   for (const list of [errors, warnings]) list.sort((a, b) => a.line - b.line);
   return { model: m, errors, warnings };
 }
@@ -215,20 +215,24 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
 }
 
 // ---------------------------------------------------------------- rules for one type
-type Rule = (m: Model, err: (line: number, msg: string) => void, of: (...k: string[]) => Item[]) => void;
+type Fail = (line: number, msg: string) => void;
+type Rule = (m: Model, err: Fail, of: (...k: string[]) => Item[], warn: Fail) => void;
 const E6 = (x: number) => Math.round(x * 1e6);
-const tableRule = (row: string, cols: [number, number] | null, more?: Rule): Rule => (m, err, of) => {
+const tableRule = (row: string, cols: [number, number] | null, more?: Rule): Rule => (m, err, of, warn) => {
   const c = of('columns')[0], want = c?.args[0].length ?? 1;
   if (c && cols && (want < cols[0] || want > cols[1])) err(c.line, `${want} columns. ${cols[0] === cols[1] ? `Write exactly ${cols[0]}.` : `Write ${cols[0]} to ${cols[1]}.`}`);
   for (const r of of(row)) { const got = r.args[1].length; if (got !== want) err(r.line, `"${r.args[0]}" has ${got} values, but there ${want === 1 ? 'is 1 column' : `are ${want} columns`}.${c ? '' : ' Add a "columns" line, or write one value.'}`); }
-  more?.(m, err, of);
+  more?.(m, err, of, warn);
 };
 const inRange = (kind: string, keys: string[], max = () => 1): Rule => (_m, err, of) => { for (const x of of(kind)) for (const k of keys) if (k in x.props && (x.props[k] < 0 || x.props[k] > max())) err(x.line, `${k} is ${x.props[k]}. Write a value from 0 to ${max()}.`); };
 const positive = (kind: string, arg = 1): Rule => (_m, err, of) => { for (const x of of(kind)) if (![x.args[arg]].flat().every((v: number) => v >= 0)) err(x.line, 'a value cannot be less than 0 in this diagram type.'); };
 const focalColumn = (kind: string): Rule => (_m, err, of) => { const c = of('columns')[0]?.args[0] ?? [], f = of(kind).filter(x => 'focal' in x.props);
   if (f.length > 1) err(f[1].line, 'there can be only one focal cell.'); for (const x of f) if (!c.includes(x.props.focal)) err(x.line, `"${x.props.focal}" is not a column.${near(x.props.focal, c)}`); };
-const all = (...r: Rule[]): Rule => (m, err, of) => r.forEach(f => f(m, err, of));
-const kids = (parent: string, kind: string, max: number): Rule => (_m, err, of) => { for (const p of of(parent)) { const n = p.children.filter(c => c.kind === kind); if (n.length > max) err(n[max].line, `${n.length} "${kind}" lines in one ${parent}. The limit is ${max}.`); } };
+const all = (...r: Rule[]): Rule => (m, err, of, warn) => r.forEach(f => f(m, err, of, warn));
+/** Too many lines give an error. Many lines, more than the first number of a `Soft`, give a warning. */
+const many = (list: { line: number }[], limit: number | Soft, noun: string, fix: string, err: Fail, warn: Fail) => { const { good, max } = soft(limit), n = list.length;
+  if (n > max) err(list[max].line, `${n} ${noun}. The limit is ${max}. ${fix}`.trim()); else if (n > good) warn(list[good].line, `${n} ${noun}. ${good} or fewer are easier to read.`); };
+const kids = (parent: string, kind: string, limit: number | Soft): Rule => (_m, err, of, warn) => { for (const p of of(parent)) many(p.children.filter(c => c.kind === kind), limit, `"${kind}" lines in one ${parent}`, '', err, warn); };
 const depthMax = (max: number, breadth?: number): Rule => (m, err) => { for (const x of m.items) { if (x.depth >= max) err(x.line, `this is level ${x.depth + 1}. The limit is ${max} levels.`); if (breadth && x.children.length > breadth) err(x.children[breadth].line, `${x.children.length} children. The limit is ${breadth}. Put them in groups.`); } };
 const roots = (kind: string[]): Rule => (_m, err, of) => { const r = of(...kind).filter(x => !x.parent); if (r.length > 1) err(r[1].line, 'there can be only one item at the top. Indent this line below another item.'); };
 const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(kind)) { const a = kind === 'task' || (kind === 'span' && typeof x.args[1] !== 'undefined') ? x.args[1] : x.args[0]; if (x.props.to <= a && !(kind === 'task' && x.props.to === a)) err(x.line, 'the end is before the start, or equal to it.'); } };
@@ -246,17 +250,17 @@ const RULES: Record<string, Rule> = {
   process: cells, 'data-flow': cells,
   sankey: (m, err, of) => { const st = of('stage'), at = (id: string) => st.findIndex(s => s.children.some(c => c.id === id)); const sum = (f: (l: Link) => boolean) => m.links.filter(f).reduce((a, l) => a + E6(l.args[0]), 0);
     for (const l of m.links) { if (!(l.args[0] > 0)) err(l.line, 'a quantity must be more than 0.'); if (at(l.to) !== at(l.from) + 1) err(l.line, 'a flow must go to the next stage.'); }
-    for (const n of st[1]?.children ?? []) { const i = sum(l => l.to === n.id), o = sum(l => l.from === n.id); if (i !== o) err(n.line, `"${n.id}" receives ${i / 1e6}, but sends ${o / 1e6}. The two values must be equal.`); } },
-  'db-schema': (_m, err, of) => { let n = 0; for (const t of of('table')) { const c = t.children.filter(x => x.kind === 'column'); if (c.length > 8) err(c[8].line, `${c.length} columns. The limit is 8. Write "more ${c.length - 7}" for the others.`); }
-    for (const c of of('column')) { const r = c.props.references; if (!r) { if (c.flags.has('cascade')) err(c.line, '"cascade" needs "references".'); continue; } n++;
-      const t = of('table').find(x => x.id === r[0]); if (!t) err(c.line, `the table "${r[0]}" is not declared.${near(r[0], of('table').map(x => x.id!))}`); else { const cols = t.children.filter(x => x.kind === 'column').map(x => x.args[0]); if (!cols.includes(r[1])) err(c.line, `the table "${r[0]}" has no column "${r[1]}".${near(r[1], cols)}`); if (t === c.parent && r[1] === c.args[0]) err(c.line, `the column "${r[1]}" refers to itself. Refer to a different column.`); } if (n === 7) err(c.line, 'more than 6 foreign keys. Make two diagrams.'); } },
-  'uml-class': (_m, err, of) => { for (const c of of('class', 'abstract', 'interface')) for (const k of ['field', 'method']) { const n = c.children.filter(x => x.kind === k); if (n.length > 5) err(n[5].line, `${n.length} ${k}s. The limit is 5. Show only the important ones.`); } },
+    for (const n of st.slice(1, -1).flatMap(s => s.children)) { const i = sum(l => l.to === n.id), o = sum(l => l.from === n.id); if (i !== o) err(n.line, `"${n.id}" receives ${i / 1e6}, but sends ${o / 1e6}. The two values must be equal.`); } },
+  'db-schema': (_m, err, of, warn) => { for (const t of of('table')) { const c = t.children.filter(x => x.kind === 'column'); many(c, [8, 14], 'columns', `Write "more ${c.length - 13}" for the others.`, err, warn); } many(of('column').filter(c => c.props.references), [6, 12], 'foreign keys', 'Make two diagrams.', err, warn);
+    for (const c of of('column')) { const r = c.props.references; if (!r) { if (c.flags.has('cascade')) err(c.line, '"cascade" needs "references".'); continue; }
+      const t = of('table').find(x => x.id === r[0]); if (!t) err(c.line, `the table "${r[0]}" is not declared.${near(r[0], of('table').map(x => x.id!))}`); else { const cols = t.children.filter(x => x.kind === 'column').map(x => x.args[0]); if (!cols.includes(r[1])) err(c.line, `the table "${r[0]}" has no column "${r[1]}".${near(r[1], cols)}`); if (t === c.parent && r[1] === c.args[0]) err(c.line, `the column "${r[1]}" refers to itself. Refer to a different column.`); } } },
+  'uml-class': (_m, err, of, warn) => { for (const c of of('class', 'abstract', 'interface')) for (const k of ['field', 'method']) many(c.children.filter(x => x.kind === k), [5, 9], `${k}s`, 'Show only the important ones.', err, warn); },
   sbgn: (m, err, of) => { const p = new Set(of('process').map(x => x.id)); for (const l of m.links) if (p.has(l.from) === p.has(l.to)) err(l.line, p.has(l.from) ? 'an arrow cannot connect two processes. Put a molecule between them.' : 'an arrow cannot connect two molecules. Put a process between them.'); },
   'schedule-network': (_m, err, of) => { for (const t of of('task')) if (!(t.args[1] > 0)) err(t.line, 'a duration must be more than 0.'); },
   wardley: all(inRange('component', ['visible', 'evolution', 'to']), (_m, err, of) => { const c = of('component').filter(x => 'to' in x.props); if (c.length > 2) err(c[2].line, 'more than 2 moving components. Show the 2 important ones.'); for (const x of c) if (x.props.to <= x.props.evolution) err(x.line, '"to" must be more than "evolution".'); }),
 
-  sequence: (m, err, of) => { m.links.forEach((e, i) => { if (e.flags.has('return') && !m.links.slice(0, i).some(p => !p.flags.has('return') && p.from === e.to && p.to === e.from)) err(e.line, `"${e.from} -> ${e.to}" is marked "return", but ${e.to} did not call ${e.from} before this line.`); });
-    const f = of('alt', 'opt', 'loop'); if (f.length > 2 || (f.length === 2 && f.some(x => x.kind === 'alt'))) err(f[1].line, 'too many blocks. The limit is one "alt", or two "opt" or "loop". Make an overview diagram and a detail diagram.');
+  sequence: (m, err, of, warn) => { m.links.forEach((e, i) => { if (e.flags.has('return') && !m.links.slice(0, i).some(p => !p.flags.has('return') && p.from === e.to && p.to === e.from)) err(e.line, `"${e.from} -> ${e.to}" is marked "return", but ${e.to} did not call ${e.from} before this line.`); });
+    many(of('alt', 'opt', 'loop'), [2, 4], 'blocks', 'Make an overview diagram and a detail diagram.', err, warn);
     for (const x of of('alt', 'else')) { const next = m.items[m.items.indexOf(x) + 1], prev = m.items[m.items.indexOf(x) - 1]; if (x.kind === 'alt' && next?.kind !== 'else') err(x.line, 'an "alt" must have an "else". Use "opt" if there is only one case.'); if (x.kind === 'else' && prev?.kind !== 'alt') err(x.line, '"else" must follow an "alt" block.'); } },
   gantt: ordered('task'),
   timeline: all(ordered('span'), ordered('break'), (_m, err, of) => { const w = [...of('event').map(x => [x.args[1], x.line]), ...of('span').map(x => [x.args[1], x.line]), ...of('break').map(x => [x.args[0], x.line])] as [any, number][]; const t = typeof w[0]?.[0]; for (const [v, l] of w) if (typeof v !== t) { err(l, 'use dates only, or numbers only.'); return; }
@@ -270,15 +274,15 @@ const RULES: Record<string, Rule> = {
       else if (!where.has(d)) { err(x.line, `"${d}" does not exist yet. Add: create ${d} at an office.`); where.set(d, ''); } else if (x.kind === 'move') { if (where.get(d) === x.props.to) err(x.line, `"${d}" is already at "${x.props.to}".`); where.set(d, x.props.to); } } },
   'event-modeling': (_m, err, of) => { for (const s of of('stage')) for (const k of ['command', 'event', 'view']) { const n = s.children.filter(c => c.kind === k).length; if (n > 1) err(s.line, `${n} "${k}" lines in one stage. The limit is 1. Make another stage.`); } },
 
-  kanban: all(kids('column', 'card', 4), (_m, err, of) => { const b = of('card').filter(c => c.flags.has('blocked')); if (b.length > 2) err(b[2].line, 'more than 2 blocked cards. Show the 2 important ones.'); for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); }),
+  kanban: all(kids('column', 'card', [4, 7]), (_m, err, of) => {  for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); }),
   journey: all(kids('stage', 'action', 1), kids('stage', 'touchpoint', 1), kids('stage', 'note', 1)),
   'service-blueprint': (_m, err, of) => { for (const s of of('stage')) for (const k of ['customer', 'frontstage', 'backstage']) if (!s.children.some(c => c.kind === k)) err(s.line, `this stage has no "${k}" line. Write "Not applicable" if there is nothing.`); },
-  'story-map': all(kids('activity', 'step', 2), (_m, err, of) => { const r = of('story').filter(s => s.flags.has('risk')); if (r.length > 1) err(r[1].line, 'mark only one story as "risk".'); for (const x of of('release')) { const n = of('story').filter(s => s.props.in === x.id); if (n.length > 4) err(n[4].line, `${n.length} stories in "${x.id}". The limit is 4.`); } }),
+  'story-map': all(kids('activity', 'step', 2), (_m, err, of, warn) => { const r = of('story').filter(s => s.flags.has('risk')); if (r.length > 1) err(r[1].line, 'mark only one story as "risk".'); for (const x of of('release')) { many(of('story').filter(s => s.props.in === x.id), [4, 10], `stories in "${x.id}"`, '', err, warn); } }),
   'requirement-traceability': all(kids('requirement', 'satisfied', 1), kids('requirement', 'verified', 1)),
   'dp-security-matrix': (_m, err, of) => { for (const c of of('component')) { const got = c.children.map(x => x.args[0]); for (const r of of('role')) if (!got.includes(r.id)) err(c.line, `"${c.args[0]}" has no line for the role "${r.id}". Add: access ${r.id} none`); got.forEach((g, i) => { if (got.indexOf(g) !== i) err(c.children[i].line, `the role "${g}" is written two times.`); }); } },
-  fishbone: kids('category', 'cause', 3),
+  fishbone: kids('category', 'cause', [3, 5]),
   'packet-structure': (_m, err, of) => { const w = of('bits')[0].args[0]; if (![8, 16, 32, 64].includes(w)) err(of('bits')[0].line, 'write 8, 16, 32 or 64 bits.'); let at = 0; for (const f of of('field')) { const n = f.args[1]; if (!(n > 0) || !Number.isInteger(n)) { err(f.line, 'the width must be a whole number, more than 0.'); return; } if (at % w + n > w) { err(f.line, `"${f.args[0]}" is ${n} bits, but this row has only ${w - at % w} bits left. Divide the field into two parts.`); return; } at += n; }
-    if (at % w) err(of('field').at(-1)!.line, `the last row has ${at % w} bits. Add a "Reserved" field of ${w - at % w} bits.`); if (at / w > 6) err(1, 'more than 6 rows. Make two diagrams.'); },
+    if (at % w) err(of('field').at(-1)!.line, `the last row has ${at % w} bits. Add a "Reserved" field of ${w - at % w} bits.`); if (at / w > 10) err(1, 'more than 10 rows. Make two diagrams.'); },
 
   raci: (_m, err, of) => { for (const t of of('task')) { const by = new Map<string, string>(), who = (k: string): string[] => t.children.filter(c => c.kind === k).flatMap(c => c.args[0]), a = who('accountable');
     if (a.length !== 1) err(t.line, `"${t.args[0]}" has ${a.length} accountable roles. Write exactly one. A role that helps is "responsible" or "consulted".`); if (!who('responsible').length) err(t.line, `nobody does "${t.args[0]}". Add: responsible role-id`);
@@ -295,7 +299,7 @@ const RULES: Record<string, Rule> = {
   'capability-map': (_m, err, of) => { const s = of('scale')[0], max = s?.args[1]; if (s && ![2, 3, 4, 5].includes(max)) err(s.line, 'the scale must end at 2, 3, 4 or 5.');
     for (const c of of('capability')) if ('level' in c.props) { if (!s) err(c.line, 'a level needs a scale. Add: scale "Maturity" 5'); else if (!Number.isInteger(c.props.level) || c.props.level < 0 || c.props.level > max) err(c.line, `the level is ${c.props.level}. Write a whole number from 0 to ${max}.`); }
     if (s && !of('capability').some(c => 'level' in c.props)) err(s.line, 'no capability has a level. Add levels, or remove the scale.'); for (const g of of('group')) if (g.depth > 2) err(g.line, 'this is group level 4. The limit is 3. Make a second map for the details.'); },
-  tree: all(roots(['node']), depthMax(4, 5)), nested: all(roots(['level']), depthMax(6)), 'org-chart': all(roots(['team', 'person', 'gap', 'gate']), depthMax(4, 5)),
+  tree: all(roots(['node']), depthMax(5, 8)), nested: all(roots(['level']), depthMax(6)), 'org-chart': all(roots(['team', 'person', 'gap', 'gate']), depthMax(5, 8)),
   venn: (_m, err, of) => { for (const x of of('overlap')) if (new Set(x.args[0]).size < 2) err(x.line, 'an overlap must have 2 or 3 different sets.'); },
   funnel: (_m, err, of) => { const s = of('stage'); s.slice(1).forEach((x, i) => { if (x.args[1] > s[i].args[1]) err(x.line, `${x.args[1]} is more than the stage before it (${s[i].args[1]}).`); }); },
 
