@@ -94,8 +94,8 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   const fonts = embed && style.webFonts ? `<style>@import url('${esc(style.webFonts)}');</style>` : '';
   return [`<svg viewBox="0 0 ${n(scene.width)} ${n(scene.height)}"${embed ? ` width="${n(scene.width)}" height="${n(scene.height)}"` : ''} xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${id}-title ${id}-desc"${data(scene.data)}>`,
     `<title id="${id}-title">${esc(meta.title)}</title>`, `<desc id="${id}-desc">${esc(meta.about)}</desc>`,
-    `<defs>${fonts}${embed ? pattern : ''}${markers.join('')}</defs>`,
-    (embed || !pattern) && `<rect width="100%" height="100%" fill="${paper}"/>`, embed && pattern && `<rect width="100%" height="100%" fill="url(#${id}-bg)"/>`,
+    (embed || markers.length > 0) && `<defs>${fonts}${embed ? pattern : ''}${markers.join('')}</defs>`,
+    (embed || !pattern) && `<rect${data(scene.background)} width="100%" height="100%" fill="${paper}"/>`, embed && pattern && `<rect width="100%" height="100%" fill="url(#${id}-bg)"/>`,
     ...out, '</svg>'].filter(Boolean).join('\n') + '\n';
 }
 

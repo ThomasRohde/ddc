@@ -81,4 +81,10 @@ export const CHARTS: Maker[] = [
   below => { const n = 5 + below(6), f = focus(below, n); return file('bubble', ['x "a"', 'y "b"', 'size "c"', ...times(n, i => `point "${NAMES[i]}" x ${below(900) / 10} y ${below(9000)} size ${1 + below(500)}${f(i)}`)]); },
   below => { const n = below(4), f = focus(below, n); return file('beeswarm', ['unit "t"', `values ${times(20 + below(80), () => below(500) + below(500)).join(' ')}`, ...times(n, i => `point "${NAMES[i]}" ${below(1200)}${f(i)}`)]); },
   below => { const n = 2 + below(7), f = focus(below, n); return file('box-plot', ['unit "t"', ...times(n, i => { let v = below(100); const [low, q1, median, q3, high] = times(5, () => v += below(60)); return `box "${NAMES[i]}" low ${low} q1 ${q1} median ${median} q3 ${q3} high ${high}${f(i)}`; })]); },
+  below => { const n = 3 + below(5), k = 3 + below(6), hot = below(n + 1); return file('heatmap', ['unit "t"', columns(k), ...times(n, i => `row "${NAMES[i]}" ${row(below, k)}${i === hot ? ` focal "C${1 + below(k)}" "The most calls"` : ''}`)]); },
+  below => { const n = 4 + below(5), f = focus(below, n); return file('treemap', [`unit "${below(2) ? 'kB' : 'DKK thousand'}"`, ...times(n, i => `part "${NAMES[i]}" ${below(4) ? 20 + below(300) : 1 + below(1000)}${f(i)}`)]); },
+  below => { const n = 3 + below(6), k = 2 + below(4), hot = below(n + 1); return file('marimekko', ['unit "t"', columns(k), ...times(n, i => `group "${NAMES[i]}" ${1 + below(90)} ${row(below, k - 1)}${i === hot ? ' focal "C1" "It is new"' : ''}`)]); },
+  below => { const n = below(101); return file('unit-grid', ['unit "systems"', `filled ${n} "${NAMES[below(9)]}"${n > 3 && below(2) ? ' focal 3 "The first one"' : ''}`]); },
+  below => { const n = 1 + below(5), k = 3 + below(3), f = focus(below, n); return file('radar', ['scale 100', columns(k, 'Axis '), ...times(n, i => `series "${NAMES[i]}" ${row(below, k)}${f(i)}`)]); },
+  below => { const n = 4 + below(5), f = focus(below, n); return file('polar', ['unit "t"', 'scale 100', ...times(n, i => `ray "${NAMES[i]}" ${row(below, 1)}${f(i)}`)]); },
 ];

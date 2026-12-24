@@ -49,4 +49,5 @@
 <text x="348" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Mar</text>
 <text x="498" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Apr</text>
 <text x="648" y="412" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">May</text>
+<text x="748" y="81" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">More than the web since April</text>
 </svg>

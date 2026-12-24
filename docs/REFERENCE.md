@@ -1048,12 +1048,12 @@ A value for each row and column.
 heatmap "Title"
 unit "text"
 columns "text" "text" ...
-row "text" 10 20 ... [focal "text"]
+row "text" 10 20 ... [focal "text" ["why"]]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 3 `row`.
 
-`focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue".
+`focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue". A reason can follow: `focal "Tue" "The new release"`.
 
 Limits: row: 3 to 7.
 
@@ -1152,12 +1152,12 @@ A total that is divided in two ways.
 marimekko "Title"
 unit "text"
 columns "text" "text" ...
-group "text" 10 20 ... [focal "text"]
+group "text" 10 20 ... [focal "text" ["why"]]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 3 `group`.
 
-`focal "macOS"` at the end of a group marks one cell: this group, in the column "macOS".
+`focal "macOS"` at the end of a group marks one cell: this group, in the column "macOS". A reason can follow: `focal "macOS" "Slow builds"`.
 
 Limits: group: 3 to 8.
 
@@ -1204,7 +1204,7 @@ A count out of 100.
 ```
 unit-grid "Title"
 unit "text"
-filled 10 "text" [focal 10]
+filled 10 "text" [focal 10 ["why"]]
 ```
 
 Necessary: 1 `unit`; 1 `filled`.

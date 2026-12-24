@@ -1,0 +1,11 @@
+heatmap "When do the calls come?"
+about "Calls to the service desk by day and hour. Monday morning is the peak."
+unit "calls per hour, average of 12 weeks"
+columns "08" "09" "10" "11" "12" "13" "14" "15"
+
+row "Monday" 64 118 96 71 40 52 61 33 focal "09"
+row "Tuesday" 41 66 58 47 31 44 48 29
+row "Wednesday" 38 59 55 44 28 41 45 27
+row "Thursday" 36 61 52 45 30 39 47 24
+row "Friday" 29 48 43 38 22 27 20 9
+row "Weekend, on call" 0 1 2 1 0 1 0 0

@@ -2,7 +2,7 @@ box-plot "Latency by service"
 about "Checkout has the largest spread."
 unit "ms"
 
-box "Checkout" low 90 q1 160 median 240 q3 420 high 780 focal
+box "Checkout" low 90 q1 160 median 240 q3 420 high 780 focal "The largest spread"
   outliers 1200 1450
 box "Search" low 80 q1 120 median 150 q3 190 high 280
 box "Login" low 40 q1 60 median 75 q3 90 high 130

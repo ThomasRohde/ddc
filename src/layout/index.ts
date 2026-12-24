@@ -1,4 +1,5 @@
 // To draw a new diagram type, write a layout and add it here.
+import { heatmap, marimekko, treemap, unitGrid } from './area.ts';
 import { architecture } from './architecture.ts';
 import { bar, dumbbell, stackedBar } from './bar.ts';
 import type { Layout } from './common.ts';
@@ -8,6 +9,7 @@ import { dependency } from './dependency.ts';
 import { flowchart } from './flowchart.ts';
 import { gantt } from './gantt.ts';
 import { bump, line, ridgeline, slopegraph } from './line.ts';
+import { polar, radar } from './round.ts';
 import { sankey } from './sankey.ts';
 import { sbgn } from './sbgn.ts';
 import { beeswarm, boxPlot, scatter } from './scatter.ts';
@@ -19,4 +21,5 @@ import { waterfall } from './waterfall.ts';
 
 export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,
-  scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot };
+  scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
+  heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar };

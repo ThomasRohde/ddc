@@ -29,12 +29,13 @@ export function line(m: Model, style: Style): Drawing {
   for (const { s: q, i } of [...order].reverse()) if (isFocal(q) || series.length * n <= 24) points[i].slice(0, -1).forEach((p, k) => { const v = show(nums(q)[k]), w = Math.ceil(textWidth(style, 'tick', v)) + 4, x0 = Math.max(p.x - w / 2, 3), a = isFocal(q) ? 8 : 5, spot = [0, w / 2 + 2, -w / 2 - 2].flatMap(dx => [p.y - a - th, p.y + a].map(y => ({ x: x0 + dx, y, w, h: th }))).find(b => b.x >= 3 && b.y > -th && b.y + th < H - 3 && !steps.some(c => c.x > b.x - 1 && c.x < b.x + w + 1 && c.y > b.y - 2 && c.y < b.y + th + 2) && !taken.some(t => overlaps(b, t, 2)));
     if (spot) { taken.push(spot); marks.push(textMark('tick', v, r2(spot.x + w / 2), r2(spot.y + th * 0.86), { anchor: 'middle', focal: isFocal(q), mask: isFocal(q) ? undefined : spot })); } });
   const text = names(style, series.map(q => q.args[0]), 160), last = series.map((_, i) => points[i].at(-1)!.y), gap = Math.max(text.height, lineHeight(style, 'value')) + 5, ys = spread(last, gap, gap / 2, H - gap / 2), values = series.map(q => show(nums(q).at(-1)!)), vw = Math.ceil(Math.max(...values.map(v => textWidth(style, 'value', v))));
+  const notes: Drawing['notes'] = [];
   series.forEach((q, i) => { const focal = isFocal(q), a = W + 7, b = W + 24, yy = r2(ys[i]), flat = Math.abs(yy - last[i]) < 1, ink = focal ? undefined : plain.indexOf(q);
     marks.push({ t: 'area', role: 'curve', focal, series: ink, path: through(flat ? [{ x: a, y: last[i] }, { x: b, y: last[i] }] : [{ x: a, y: last[i] }, { x: b - 5, y: yy }, { x: b, y: yy }]) });
-    marks.push(textMark('value', values[i], b + 8 + vw, yy + Math.round(style.text.value.size * 0.35), { anchor: 'end', focal }), ...textLines(style, text.lines[i], b + 18 + vw, yy, { focal })); });
+    marks.push(textMark('value', values[i], b + 8 + vw, yy + Math.round(style.text.value.size * 0.35), { anchor: 'end', focal }), ...textLines(style, text.lines[i], b + 18 + vw, yy, { focal })); if (focal) notes.push({ line: q.line, at: { x: b, y: yy - gap / 2, w: 18 + vw + text.width, h: gap } }); });
   const c = columnNames(style, columns, x, H + 10 + style.text.tick.size); marks.push(...c.marks);
   const left = Math.max(axis.left, Math.ceil(c.half));
-  return { marks, area: { x: -left, y: -axis.head, w: left + W + 42 + vw + text.width, h: axis.head + H + 14 + Math.ceil(c.rows * (lineHeight(style, 'tick') + 2)) }, legend: [] };
+  return { marks, area: { x: -left, y: -axis.head, w: left + W + 42 + vw + text.width, h: axis.head + H + 14 + Math.ceil(c.rows * (lineHeight(style, 'tick') + 2)) }, legend: [], notes };
 }
 
 /** Two axes with the same scale. The names and the values are at the two ends of each line. */
@@ -44,15 +45,15 @@ export function slopegraph(m: Model, style: Style): Drawing {
   const vw = Math.ceil(Math.max(...all.map(v => textWidth(style, 'value', show(v)))));
   for (const { s } of inFront(series)) { const [a, b] = nums(s), focal = isFocal(s), r = focal ? 4 : 3; marks.push({ t: 'line', role: 'trend', focal, points: [{ x: 0, y: y(a) }, { x: W, y: y(b) }], data: { series: s.args[0], from: String(a), to: String(b) } }, { t: 'circle', role: 'dot', focal, at: { x: 0, y: y(a) }, r }, { t: 'circle', role: 'dot', focal, at: { x: W, y: y(b) }, r }); }
   // Names that are near each other move apart, and a thin line goes to the point. The points do not move.
-  let least = H;
+  let least = H; const notes: Drawing['notes'] = [];
   ([0, 1] as const).forEach(k => { const side = k ? 1 : -1, x0 = k * W, want = series.map(s => y(nums(s)[k])), order = series.map((_, i) => i).sort((a, b) => want[a] - want[b] || nums(series[a])[1 - k] < nums(series[b])[1 - k] ? -1 : 1), ys: number[] = []; const at = spread(order.map(i => want[i]), gap, 10, H - 10); order.forEach((i, j) => { ys[i] = at[j]; }); least = Math.min(least, ...at);
     series.forEach((s, i) => { const focal = isFocal(s), anchor = k ? 'start' : 'end', a = want[i], b = r2(ys[i]), data: Data = { series: s.args[0], end: k ? 'to' : 'from' };
       if (Math.abs(a - b) >= 1) marks.push({ t: 'area', role: 'edge', path: through([{ x: x0 + side * 8, y: a }, { x: x0 + side * 20, y: b }]) });
       marks.push(textMark('value', show(nums(s)[k]), x0 + side * 24, b + Math.round(style.text.value.size * 0.35), { anchor, focal, data }));
-      const lines = text.lines[i]; marks.push(...textLines(style, lines, x0 + side * (34 + vw), b, { anchor, focal, data: { ...data, role: 'name' } })); }); });
+      const lines = text.lines[i]; marks.push(...textLines(style, lines, x0 + side * (34 + vw), b, { anchor, focal, data: { ...data, role: 'name' } })); if (focal && k) notes.push({ line: s.line, at: { x: x0 + 24, y: b - gap / 2, w: 10 + vw + text.width, h: gap } }); }); });
   const foot = H + 14 + style.text.month.size; marks.push(...[from, to].map((c, k) => textMark('month', c, k * W, foot, { anchor: 'middle', data: { axis: k ? 'to' : 'from', state: c } })));
   const side = Math.max(34 + vw + text.width, Math.ceil(Math.max(textWidth(style, 'month', from), textWidth(style, 'month', to)) / 2)), head = Math.ceil(lineHeight(style, 'zone')) + 18; marks.push(textMark('zone', unit, W / 2, -14, { anchor: 'middle' }));
-  return { marks, area: { x: -side, y: -head, w: W + 2 * side, h: head + foot + 6 }, legend: [] };
+  return { marks, area: { x: -side, y: -head, w: W + 2 * side, h: head + foot + 6 }, legend: [], notes };
 }
 
 /** One vertical line for each period, and one row for each rank. */
@@ -63,7 +64,7 @@ export function bump(m: Model, style: Style): Drawing {
   for (const s of series) for (const k of [0, 1]) { const r = nums(s).at(k ? -1 : 0)!, side = k ? 1 : -1, x = k * W, focal = isFocal(s), data: Data = { series: s.args[0], end: k ? 'last' : 'first' }, anchor = k ? 'start' : 'end';
     marks.push(textMark('value', `#${r}`, x + side * 16, y(r) + Math.round(style.text.value.size * 0.35), { anchor, focal, data: { ...data, role: 'rank' } }), ...textLines(style, text.lines[series.indexOf(s)], x + side * (28 + rw), y(r), { anchor, focal, data: { ...data, role: 'name' } })); }
   const foot = H + 30 + style.text.month.size; columns.forEach((c, i) => marks.push(textMark('month', c, i * step, foot, { anchor: 'middle', data: { axis: String(i), state: c } })));
-  const side = 28 + rw + text.width; return { marks, area: { x: -side, y: -24, w: W + 2 * side, h: 24 + foot + 6 }, legend: [] };
+  const side = 28 + rw + text.width, notes = series.filter(isFocal).map(s => ({ line: s.line, at: { x: W + 16, y: y(nums(s).at(-1)!) - text.height / 2, w: 12 + rw + text.width, h: text.height } })); return { marks, area: { x: -side, y: -24, w: W + 2 * side, h: 24 + foot + 6 }, legend: [], notes };
 }
 
 /** One distribution for each row. All rows have the same scale, so their heights can be compared. */
@@ -73,12 +74,15 @@ export function ridgeline(m: Model, style: Style): Drawing {
   const every = Math.ceil(Math.max(...columns.map(c => textWidth(style, 'tick', c) + 12)) / step), shown = columns.map((_, i) => i).filter(i => i % every === 0), H = base(series.length - 1), top = Math.min(...series.map((s, i) => base(i) - Math.max(...nums(s)) / max * A));
   /** The columns where a series is more than zero. */
   const ranges = series.map(s => { const some = nums(s).flatMap((v, i) => v > 0 ? [columns[i]] : []); return !some.length ? 'none' : some.length === 1 ? some[0] : `${some[0]}\u2013${some.at(-1)}`; });
+  const peaks = series.map(s => `highest ${show(Math.max(...nums(s)))}`), rangeW = Math.ceil(Math.max(...ranges.map(c => textWidth(style, 'sub', c))));
   for (const i of shown) marks.push({ t: 'line', role: 'grid', points: [{ x: x(i), y: top }, { x: x(i), y: H + 8 }] });
   series.forEach((s, i) => { const focal = isFocal(s), y = base(i), v = nums(s), data: Data = { ridge: s.args[0] }, p = v.map((q, j) => ({ x: x(j), y: r2(y - q / max * A) })), closed = [...v[0] ? [{ x: 0, y }] : [], ...p, ...v.at(-1) ? [{ x: W, y }] : []];
     marks.push({ t: 'line', role: 'axis', points: [{ x: 0, y }, { x: W, y }], data: { ...data, role: 'baseline' } }, { t: 'area', role: 'ridge', focal, path: [...through(closed), ['Z']], base: y, data: { ...data, bins: v.join(',') } });
     marks.push(...textLines(style, text.lines[i], -16, y - 6, { anchor: 'end', focal, data: { ...data, role: 'name' } }));
+    // The largest number gives the scale.
+    marks.push(textMark('sub', peaks[i], W + 28 + rangeW, y - 6 + Math.round(style.text.sub.size * 0.35), { focal }));
     marks.push(textMark('sub', ranges[i], W + 16, y - 6 + Math.round(style.text.sub.size * 0.35), { data: { ...data, role: 'range' } })); });
   const foot = H + 14 + style.text.tick.size; marks.push(...shown.map(i => textMark('tick', columns[i], x(i), foot, { anchor: 'middle', data: { tick: String(i), bin: columns[i] } })));
-  const right = 16 + Math.ceil(Math.max(...ranges.map(c => textWidth(style, 'sub', c)))), left = 16 + text.width, head = Math.ceil(lineHeight(style, 'zone')) + 10; marks.push(textMark('zone', unit, 0, top - 10));
-  return { marks, area: { x: -left, y: top - head, w: left + W + right, h: head - top + foot + 6 }, legend: [] };
+  const right = 28 + rangeW + Math.ceil(Math.max(...peaks.map(c => textWidth(style, 'sub', c)))), left = 16 + text.width, head = Math.ceil(lineHeight(style, 'zone')) + 10; marks.push(textMark('zone', unit, 0, top - 10));
+  return { marks, area: { x: -left, y: top - head, w: left + W + right, h: head - top + foot + 6 }, legend: [], notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 16, y: base(i) - 6 - text.height / 2, w: right - 16, h: text.height } }] : []) };
 }
