@@ -18,7 +18,9 @@ import json, sys, zipfile, xml.dom.minidom as xml
 out = {}
 for f in sys.argv[1:]:
     z = zipfile.ZipFile(f); assert z.testzip() is None, f
-    for n in z.namelist(): xml.parseString(z.read(n))
+    for n in z.namelist():
+        xml.parseString(z.read(n))
+        assert b'\${' not in z.read(n), f + ': ' + n
     out[f] = z.read('ppt/slides/slide1.xml').decode()
 print(json.dumps(out))`;
 const all = [...examples, ...cases].flatMap(d => Object.keys(STYLES).map(style => ({ name: `${d.name}-${style}`, ...draw(d.text, style) })))
@@ -68,3 +70,4 @@ test('each shape has its own number, and all texts are on the slide', () => {
 
 test('the same text gives the same file', () => { const { text } = examples[0]; assert.deepEqual(draw(text).pptx(), draw(text).pptx()); });
 test('a table moves with its rows', () => assert.match(slides[all.find(d => d.name === 'db-schema-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="public\.orders"/));
+test('a node moves with its tag', () => assert.match(slides[all.find(d => d.name === 'architecture-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="API gateway"/));

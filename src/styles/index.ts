@@ -12,13 +12,13 @@ export const editorial: Style = {
   webFonts: GOOGLE, background: 'plain',
   text: {
     title: { font: 'title', size: 32, tracking: -0.02, color: 'ink' }, eyebrow: { font: 'mono', size: 10.5, weight: 500, tracking: 0.18, upper: true, color: 'muted' },
-    name: { font: 'sans', size: 12, weight: 600, color: 'ink' }, sub: { font: 'mono', size: 9, color: 'muted' },
-    label: { font: 'mono', size: 8, tracking: 0.06, upper: true, color: 'soft' }, zone: { font: 'mono', size: 7, tracking: 0.14, upper: true, color: 'soft' },
-    lane: { font: 'mono', size: 8, weight: 500, tracking: 0.18, upper: true, color: 'muted' }, guard: { font: 'mono', size: 8, tracking: 0.04, color: 'muted' },
-    tick: { font: 'mono', size: 8, color: 'muted' }, value: { font: 'mono', size: 8, color: 'muted' }, category: { font: 'sans', size: 11, weight: 600, color: 'ink' },
-    row: { font: 'sans', size: 11, weight: 600, color: 'ink' }, month: { font: 'sans', size: 9, weight: 600, color: 'ink' },
-    legend: { font: 'sans', size: 8.5, color: 'muted' }, legendTitle: { font: 'mono', size: 8, tracking: 0.18, upper: true, color: 'muted' },
-    chip: { font: 'mono', size: 7, tracking: 0.06, color: 'muted' },
+    name: { font: 'sans', size: 13, weight: 600, color: 'ink' }, sub: { font: 'mono', size: 10, color: 'muted' },
+    label: { font: 'mono', size: 9, tracking: 0.06, upper: true, color: 'soft' }, zone: { font: 'mono', size: 8.5, tracking: 0.12, upper: true, color: 'soft' },
+    lane: { font: 'mono', size: 9.5, weight: 500, tracking: 0.14, upper: true, color: 'muted' }, guard: { font: 'mono', size: 9.5, tracking: 0.04, color: 'muted' },
+    tick: { font: 'mono', size: 9.5, color: 'muted' }, value: { font: 'mono', size: 11, weight: 600, color: 'ink' }, category: { font: 'sans', size: 12, weight: 600, color: 'ink' },
+    row: { font: 'sans', size: 12, weight: 600, color: 'ink' }, month: { font: 'sans', size: 11, weight: 600, color: 'ink' },
+    legend: { font: 'sans', size: 10.5, color: 'muted' }, legendTitle: { font: 'mono', size: 9, tracking: 0.18, upper: true, color: 'muted' },
+    chip: { font: 'mono', size: 7.5, tracking: 0.06, color: 'muted' },
   },
   boxes: {
     input: { fill: 'muted@0.10', stroke: 'soft' }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'ink@0.05', stroke: 'muted' },
@@ -34,7 +34,7 @@ export const editorial: Style = {
     tag: { fill: 'surface', stroke: 'ink@0.12', width: 0.8, radius: 2 },
   },
   areas: {
-    ribbon: { fill: 'muted@0.18', focal: 'accent@0.28' }, layer: { fill: 'ink@0.6', stroke: 'paper', focal: 'accent' },
+    ribbon: { fill: 'muted@0.18', stroke: 'paper', focal: 'accent@0.28' }, layer: { fill: 'ink@0.6', stroke: 'paper', focal: 'accent' },
     solid: { fill: 'surface', stroke: 'ink', width: 1.2, focalStroke: 'accent' }, left: { fill: 'ink@0.07', focal: 'accent@0.20' }, right: { fill: 'ink@0.15', focal: 'accent@0.32' }, edge: { fill: 'none', stroke: 'ink@0.55', width: 0.8, focalStroke: 'accent@0.70' },
     floor: { fill: 'none', stroke: 'ink@0.22', width: 0.8, focal: 'accent@0.12', focalStroke: 'accent@0.50' }, road: { fill: 'ink@0.07' },
     dot: { fill: 'ink', stroke: 'ink' }, ring: { fill: 'paper', stroke: 'ink' },
@@ -46,10 +46,10 @@ export const editorial: Style = {
     grid: { stroke: 'ink@0.08', width: 0.8 }, subgrid: { stroke: 'ink@0.05', width: 0.6 }, axis: { stroke: 'ink@0.25' }, divider: { stroke: 'ink@0.20', dash: '4,3' },
     carry: { stroke: 'ink@0.55' }, marker: { stroke: 'muted', dash: '4,3' }, rule: { stroke: 'ink@0.12', width: 0.8 },
   },
-  focal: { box: { fill: 'accent@0.08', stroke: 'accent', dash: '' }, line: { stroke: 'accent', width: 1.4 }, text: 'accent' },
+  focal: { box: { fill: 'accent@0.12', stroke: 'accent', dash: '' }, line: { stroke: 'accent', width: 1.4 }, text: 'accent' },
   optional: { fill: 'ink@0.02', stroke: 'ink@0.20', dash: '4,3' },
   shape: { radius: 6, bend: 8, head: 8 },
-  node: { width: 112, height: 64, pad: 14, maxText: 176, align: 'middle' },
+  node: { width: 112, height: 64, pad: 14, maxText: 176, align: 'middle', tags: true },
 };
 
 export const editorialDark = extend(editorial, {
@@ -63,7 +63,7 @@ export const blueprint = extend(editorial, {
   name: 'blueprint', description: 'A technical drawing: white lines on blue grid paper, square corners and capitals.',
   palette: { paper: '#173a63', surface: '#1f4877', ink: '#f2f7fd', muted: '#c4d8ee', soft: '#a9c4e2', accent: '#ffd166', link: '#8fd3ff' },
   fonts: { title: "'Geist Mono', ui-monospace, monospace", sans: "'Geist Mono', ui-monospace, monospace" }, officeFonts: { title: 'Consolas', sans: 'Consolas' }, em: { title: 0.62, sans: 0.62 }, background: 'grid',
-  text: { title: { size: 24, weight: 500, tracking: 0.02 }, name: { size: 11, weight: 500, upper: true, tracking: 0.04 }, category: { size: 10, weight: 500 }, row: { size: 10, weight: 500 }, zone: { size: 8 }, label: { size: 8.5 }, legend: { size: 8 } },
+  text: { title: { size: 24, weight: 500, tracking: 0.02 }, name: { size: 12, weight: 500, upper: true, tracking: 0.04 }, category: { size: 11, weight: 500 }, row: { size: 11, weight: 500 }, month: { size: 10 }, legend: { size: 9.5 } },
   boxes: {
     input: { fill: 'none', stroke: 'ink', shape: 'cut' }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, external: { fill: 'none', stroke: 'soft', dash: '6,3' },
     security: { fill: 'none', stroke: 'accent', dash: '2,2' }, managed: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, endpoint: { fill: 'none', stroke: 'ink' }, step: { fill: 'surface', stroke: 'ink' },
@@ -74,7 +74,7 @@ export const blueprint = extend(editorial, {
   areas: { ribbon: { fill: 'ink@0.16', focal: 'accent@0.45' }, solid: { stroke: 'ink', width: 1 }, left: { fill: 'paper@0.35' }, right: { fill: 'paper@0.65' }, floor: { stroke: 'soft' }, road: { fill: 'ink@0.14' } },
   lines: { flow: { stroke: 'ink', width: 1 }, return: { stroke: 'ink', width: 1 }, async: { stroke: 'ink', width: 1 }, lifeline: { stroke: 'ink@0.45' }, grid: { stroke: 'ink@0.20' }, subgrid: { stroke: 'ink@0.12' }, axis: { stroke: 'ink@0.60' }, divider: { stroke: 'soft' }, rule: { stroke: 'ink@0.35' } },
   focal: { box: { fill: 'accent@0.14', width: 1.6 }, line: { width: 1.6 } }, optional: { fill: 'none', stroke: 'soft', dash: '2,3' },
-  shape: { radius: 0, bend: 0 }, node: { width: 120 },
+  shape: { radius: 0, bend: 0 }, node: { width: 120, tags: false },
 });
 
 export const signal = extend(editorial, {
@@ -83,7 +83,7 @@ export const signal = extend(editorial, {
   fonts: { title: "'Geist', system-ui, sans-serif", mono: "'Geist', system-ui, sans-serif" }, officeFonts: { title: 'Arial', mono: 'Arial' }, em: { title: 0.6, mono: 0.58 },
   text: {
     title: { size: 34, weight: 600 }, eyebrow: { size: 13, weight: 600, tracking: 0, upper: false, color: 'accent' }, name: { size: 15 }, sub: { size: 11.5 }, label: { size: 11, weight: 500, tracking: 0, upper: false, color: 'muted' },
-    zone: { size: 11.5, weight: 600, tracking: 0, upper: false, color: 'muted' }, lane: { size: 14, weight: 600, tracking: 0, upper: false, color: 'ink' }, guard: { size: 11.5, tracking: 0 }, tick: { size: 11 }, value: { size: 13, weight: 600, color: 'ink' },
+    zone: { size: 11.5, weight: 600, tracking: 0, upper: false, color: 'muted' }, lane: { size: 14, weight: 600, tracking: 0, upper: false, color: 'ink' }, guard: { size: 11.5, tracking: 0 }, tick: { size: 11 }, value: { size: 14 },
     category: { size: 13 }, row: { size: 13 }, month: { size: 12 }, legend: { size: 11.5 }, legendTitle: { size: 11.5, weight: 600, tracking: 0, upper: false }, chip: { size: 9.5, weight: 600, tracking: 0 },
   },
   boxes: {
@@ -99,7 +99,7 @@ export const signal = extend(editorial, {
   tones: ['ink', 'link', 'link@0.72', 'soft@0.60', 'link@0.38', 'soft@0.30'],
   lines: { flow: { width: 2 }, return: { width: 2, dash: '7,5' }, async: { width: 2, dash: '2,5' }, private: { width: 2, dash: '7,5' }, peering: { width: 2 }, lifeline: { stroke: 'soft@0.50', width: 1.5, dash: '' }, grid: { stroke: 'ink@0.10', width: 1 }, axis: { stroke: 'ink@0.50', width: 1.5 }, carry: { width: 1.5 }, divider: { width: 1.5 }, marker: { stroke: 'accent', width: 2 } },
   focal: { box: { fill: 'accent', stroke: 'accent', name: '#ffffff', sub: '#ffe3eb' }, line: { width: 3 } }, optional: { fill: 'paper', stroke: 'soft', width: 2, dash: '6,5', name: 'ink', sub: 'muted' },
-  shape: { radius: 12, bend: 12, head: 11 }, node: { width: 136, height: 72, pad: 16, maxText: 200, align: 'middle' },
+  shape: { radius: 12, bend: 12, head: 11 }, node: { width: 136, height: 72, pad: 16, maxText: 200, align: 'middle', tags: false },
 });
 
 export const STYLES: Record<string, Style> = Object.fromEntries([editorial, editorialDark, blueprint, signal].map(s => [s.name, s]));

@@ -34,7 +34,7 @@ export type Style = {
   /** `radius`: corners of a box. `bend`: corners of an arrow. `head`: length of an arrowhead. */
   shape: { radius: number; bend: number; head: number };
   /** Smallest node, and the space between its border and its text. */
-  node: { width: number; height: number; pad: number; maxText: number; align: 'middle' | 'start' };
+  node: { width: number; height: number; pad: number; maxText: number; align: 'middle' | 'start'; /** Write the kind of a node, such as STORE, in its corner. Then the legend does not have the kinds. */ tags: boolean };
 };
 
 type Deep<T> = { [K in keyof T]?: T[K] extends object ? Deep<T[K]> : T[K] };
@@ -67,7 +67,7 @@ export function contrast(a: string, b: string): number {
 }
 
 // ---------------------------------------------------------------- looks after `focal` and `optional`
-export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}) });
+export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}), ...(focal && s.boxes[role].stroke === 'none' ? { stroke: 'none' } : {}) });
 export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook => ({ ...s.lines[role], ...(focal ? s.focal.line : {}) });
 /** The colours of a shape that is not a box. */
 export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number }): AreaLook {
@@ -106,12 +106,18 @@ export function checkStyle(style: Style): string[] {
 // ---------------------------------------------------------------- text size
 const WIDE = /[\u1100-\u115f\u2e80-\u303e\u3041-\u33ff\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]|\p{Extended_Pictographic}|[\u{20000}-\u{3fffd}]/u;
 const ZERO = /\p{Mn}|\p{Me}|\u200d|\ufe0f/u;
-/** Width of a text in px. It is a budget, not a measurement, so it is the same on each computer. */
-export function textWidth(style: Style, role: TextRole, text: string): number {
-  const t = style.text[role], em = style.em[t.font], bold = (t.weight ?? 400) >= 700 ? 1.04 : 1; let w = 0;
-  for (const c of t.upper ? text.toUpperCase() : text) w += ZERO.test(c) ? 0 : (WIDE.test(c) ? 1 : em * bold * (t.upper && t.font !== 'mono' ? 1.12 : 1)) + (t.tracking ?? 0);
+const MONO = /mono|consol|courier|menlo|monaco/i;
+/** Width of a letter, compared with a usual small letter. The values fit Geist, Arial and similar fonts. */
+const letter = (c: string) => /[ijlI.,:;'|!\u00b7 ]/.test(c) ? 0.55 : /[frt()[\]\-1/"]/.test(c) ? 0.76 : /[mwMW@%\u00e6\u00c6]/.test(c) ? 1.5 : /\p{Lu}/u.test(c) ? 1.2 : 1;
+function width(style: Style, role: TextRole, text: string, scale: (c: string) => number): number {
+  const t = style.text[role], em = style.em[t.font], bold = (t.weight ?? 400) >= 700 ? 1.04 : 1, mono = MONO.test(style.fonts[t.font]); let w = 0;
+  for (const c of t.upper ? text.toUpperCase() : text) w += ZERO.test(c) ? 0 : (WIDE.test(c) ? 1 : em * bold * (mono ? 1 : scale(c))) + (t.tracking ?? 0);
   return w * t.size;
 }
+/** The nearest estimate of the width of a text in px, for the space between texts. */
+export const textLength = (style: Style, role: TextRole, text: string) => width(style, role, text, letter);
+/** Width of a text in px. It is a budget, not a measurement, so it is the same on each computer. A narrow letter gets the space of a usual one, because the font of the reader can be different. */
+export const textWidth = (style: Style, role: TextRole, text: string) => Math.max(width(style, role, text, () => 1), textLength(style, role, text));
 /** Divides a text into lines that are not wider than `max`, at the spaces. */
 export function wrap(style: Style, role: TextRole, text: string, max: number): string[] {
   const lines: string[] = []; let line = '';
@@ -120,11 +126,16 @@ export function wrap(style: Style, role: TextRole, text: string, max: number): s
 }
 export const lineHeight = (style: Style, role: TextRole) => style.text[role].size * 1.25;
 
+/** The small box with the kind of a node. It is 8 px from the top left corner. */
+export const tagSize = (style: Style, tag: string) => ({ w: snap(textWidth(style, 'chip', tag) + 8), h: snap(style.text.chip.size + 4) });
+/** The middle of the text in a node. The text goes down a little if there is a tag above it. */
+export const textMiddle = (style: Style, b: { y: number; h: number }, tag?: string) => b.y + b.h / 2 + (tag ? (tagSize(style, tag).h + 4) / 2 : 0);
+
 export type NodeText = { name: string[]; sub: string[] };
 /** The size that a node needs for its text. */
-export function nodeSize(style: Style, name: string, sub?: string | null): NodeText & { w: number; h: number } {
+export function nodeSize(style: Style, name: string, sub?: string | null, tag?: string): NodeText & { w: number; h: number } {
   const n = style.node, lines = { name: wrap(style, 'name', name, n.maxText), sub: sub ? wrap(style, 'sub', sub, n.maxText) : [] };
-  const text = Math.max(...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
+  const text = Math.max(tag ? tagSize(style, tag).w - 2 * n.pad + 16 : 0, ...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
   const height = lines.name.length * lineHeight(style, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(style, 'sub') : 0);
-  return { ...lines, w: Math.max(n.width, snap(text + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad, 8)) };
+  return { ...lines, w: Math.max(n.width, snap(text + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad + (tag ? tagSize(style, tag).h - 4 : 0), 8)) };
 }

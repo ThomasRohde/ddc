@@ -1,37 +1,37 @@
-<svg viewBox="0 0 864 472" width="864" height="472" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="streamgraph-title streamgraph-desc">
+<svg viewBox="0 0 868 480" width="868" height="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="streamgraph-title streamgraph-desc">
 <title id="streamgraph-title">Build minutes by pipeline</title>
 <desc id="streamgraph-desc">The total doubles, and mobile causes most of the growth.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="streamgraph-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#streamgraph-bg)"/>
-<text x="44" y="32" fill="#a9c4e2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">HOURS</text>
-<line x1="44" y1="56" x2="44" y2="372" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="224" y1="56" x2="224" y2="372" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="404" y1="56" x2="404" y2="372" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="584" y1="56" x2="584" y2="372" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="764" y1="56" x2="764" y2="372" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<path d="M 44 140.6 C 74 137.94 164 129.96 224 124.64 C 284 119.32 344 115.6 404 108.68 C 464 101.77 524 90.6 584 83.15 C 644 75.7 734 67.19 764 64 L 764 127.83 C 734 129.96 644 134.21 584 140.6 C 524 146.98 464 160.28 404 166.13 C 344 171.98 284 171.45 224 175.7 C 164 179.96 74 189 44 191.66 Z" fill="rgba(242,247,253,0.62)" stroke="#173a63" stroke-width="1" stroke-linejoin="round" data-layer="API" data-values="8,8,9,9,10"/>
-<path d="M 44 191.66 C 74 189 164 179.96 224 175.7 C 284 171.45 344 171.98 404 166.13 C 464 160.28 524 146.98 584 140.6 C 644 134.21 734 129.96 764 127.83 L 764 293.79 C 734 289.53 644 274.64 584 268.26 C 524 261.87 464 261.34 404 255.49 C 344 249.64 284 238.47 224 233.15 C 164 227.83 74 225.17 44 223.57 Z" fill="#ffd166" stroke="#173a63" stroke-width="1" stroke-linejoin="round" data-layer="Mobile" data-values="5,9,14,20,26"/>
-<path d="M 44 223.57 C 74 225.17 164 227.83 224 233.15 C 284 238.47 344 249.64 404 255.49 C 464 261.34 524 261.87 584 268.26 C 644 274.64 734 289.53 764 293.79 L 764 364 C 734 360.81 644 352.3 584 344.85 C 524 337.4 464 326.23 404 319.32 C 344 312.4 284 308.68 224 303.36 C 164 298.04 74 290.06 44 287.4 Z" fill="rgba(242,247,253,0.78)" stroke="#173a63" stroke-width="1" stroke-linejoin="round" data-layer="Web" data-values="10,11,10,12,11"/>
-<text x="44" y="388" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 1" data-index="0">Week 1</text>
-<text x="224" y="388" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 2" data-index="1">Week 2</text>
-<text x="404" y="388" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 3" data-index="2">Week 3</text>
-<text x="584" y="388" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 4" data-index="3">Week 4</text>
-<text x="764" y="388" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 5" data-index="4">Week 5</text>
-<text x="44" y="131" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">23</text>
-<text x="764" y="54" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">47</text>
-<line x1="770" y1="95.91" x2="786" y2="95.91" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="792" y="99" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">API</text>
-<line x1="770" y1="210.81" x2="786" y2="210.81" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="792" y="214" fill="#ffd166" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Mobile</text>
-<line x1="770" y1="328.89" x2="786" y2="328.89" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="792" y="332" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Web</text>
-<line x1="24" y1="420" x2="840" y2="420" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="24" y="445" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="100" y="438" width="16" height="8" fill="rgba(242,247,253,0.62)"/>
-<text x="128" y="445" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" data-layer="API" data-total="44">API · 44 hours</text>
-<rect x="232" y="438" width="16" height="8" fill="#ffd166"/>
-<text x="260" y="445" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Mobile" data-total="74">Mobile · 74 hours</text>
-<rect x="380" y="438" width="16" height="8" fill="rgba(242,247,253,0.78)"/>
-<text x="408" y="445" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Web" data-total="54">Web · 54 hours</text>
+<text x="44" y="33" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">HOURS</text>
+<line x1="44" y1="61" x2="44" y2="377" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="224" y1="61" x2="224" y2="377" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="404" y1="61" x2="404" y2="377" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="584" y1="61" x2="584" y2="377" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="764" y1="61" x2="764" y2="377" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<path d="M 44 145.6 C 74 142.94 164 134.96 224 129.64 C 284 124.32 344 120.6 404 113.68 C 464 106.77 524 95.6 584 88.15 C 644 80.7 734 72.19 764 69 L 764 132.83 C 734 134.96 644 139.21 584 145.6 C 524 151.98 464 165.28 404 171.13 C 344 176.98 284 176.45 224 180.7 C 164 184.96 74 194 44 196.66 Z" fill="rgba(242,247,253,0.62)" stroke="#173a63" stroke-width="1" stroke-linejoin="round" data-layer="API" data-values="8,8,9,9,10"/>
+<path d="M 44 196.66 C 74 194 164 184.96 224 180.7 C 284 176.45 344 176.98 404 171.13 C 464 165.28 524 151.98 584 145.6 C 644 139.21 734 134.96 764 132.83 L 764 298.79 C 734 294.53 644 279.64 584 273.26 C 524 266.87 464 266.34 404 260.49 C 344 254.64 284 243.47 224 238.15 C 164 232.83 74 230.17 44 228.57 Z" fill="#ffd166" stroke="#173a63" stroke-width="1" stroke-linejoin="round" data-layer="Mobile" data-values="5,9,14,20,26"/>
+<path d="M 44 228.57 C 74 230.17 164 232.83 224 238.15 C 284 243.47 344 254.64 404 260.49 C 464 266.34 524 266.87 584 273.26 C 644 279.64 734 294.53 764 298.79 L 764 369 C 734 365.81 644 357.3 584 349.85 C 524 342.4 464 331.23 404 324.32 C 344 317.4 284 313.68 224 308.36 C 164 303.04 74 295.06 44 292.4 Z" fill="rgba(242,247,253,0.78)" stroke="#173a63" stroke-width="1" stroke-linejoin="round" data-layer="Web" data-values="10,11,10,12,11"/>
+<text x="44" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 1" data-index="0">Week 1</text>
+<text x="224" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 2" data-index="1">Week 2</text>
+<text x="404" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 3" data-index="2">Week 3</text>
+<text x="584" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 4" data-index="3">Week 4</text>
+<text x="764" y="393" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-period="Week 5" data-index="4">Week 5</text>
+<text x="44" y="136" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">23</text>
+<text x="764" y="59" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">47</text>
+<line x1="770" y1="100.91" x2="786" y2="100.91" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="792" y="105" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">API</text>
+<line x1="770" y1="215.81" x2="786" y2="215.81" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="792" y="220" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Mobile</text>
+<line x1="770" y1="333.89" x2="786" y2="333.89" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="792" y="338" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Web</text>
+<line x1="24" y1="428" x2="844" y2="428" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="453" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="446" width="16" height="8" fill="rgba(242,247,253,0.62)"/>
+<text x="132" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="API" data-total="44">API · 44 hours</text>
+<rect x="248" y="446" width="16" height="8" fill="#ffd166"/>
+<text x="276" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Mobile" data-total="74">Mobile · 74 hours</text>
+<rect x="412" y="446" width="16" height="8" fill="rgba(242,247,253,0.78)"/>
+<text x="440" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Web" data-total="54">Web · 54 hours</text>
 </svg>

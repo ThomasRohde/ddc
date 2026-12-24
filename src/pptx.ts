@@ -1,9 +1,9 @@
 // Makes a PowerPoint file from a scene and a style: one slide, with shapes, connectors and text that a person can edit.
 // A node is one shape with its text in it. An arrow is a connector that stays attached when the person moves a node.
 // The palette becomes the colour theme of the file, so a different theme in PowerPoint gives the diagram different colours.
-import { hides, type Meta } from './paint.ts';
+import { hides, tagLook, type Meta } from './paint.ts';
 import type { Box, BoxMark, CircleMark, LineMark, Mark, Path, Pt, Scene, TextMark, TextRole } from './scene.ts';
-import { areaLook, boxLook, color, lineLook, solid, textWidth, type BoxLook, type Palette, type Style } from './style.ts';
+import { areaLook, boxLook, color, lineLook, solid, tagSize, textMiddle, textWidth, type BoxLook, type Palette, type Style } from './style.ts';
 import { zip } from './zip.ts';
 
 const EMU = 9525, PT = 0.75;                                                      // one px in EMU, and in points
@@ -95,7 +95,7 @@ const union = (list: Box[]) => around(list.flatMap(b => [{ x: b.x, y: b.y }, { x
 
 // ---------------------------------------------------------------- units: what a person selects and moves
 /** One shape, with the texts that are in it, or a group of units. */
-type Unit = { id: number; name: string } & ({ mark: Exclude<Mark, { t: 'group' }>; texts: TextMark[] } | { units: Unit[] });
+type Unit = { id: number; name: string } & ({ mark: Exclude<Mark, { t: 'group' }>; texts: TextMark[]; /** A look that is not the look of the role. */ look?: BoxLook } | { units: Unit[] });
 const TITLE_ID = 2, words = (role: string) => role.replace(/[A-Z]/g, c => ' ' + c.toLowerCase()).replace(/^./, c => c.toUpperCase()), inside = (a: Box, b: Box) => a.x >= b.x - 1 && a.y >= b.y - 1 && a.x + a.w <= b.x + b.w + 1 && a.y + a.h <= b.y + b.h + 1;
 
 /** Puts together what must move together: a box and its text, the rows of a table, and circles with the same middle. */
@@ -110,6 +110,9 @@ function arrange(marks: Mark[], style: Style): Unit[] {
       // The rows come immediately after the table. The box alone is the first unit of the group.
       if (m.t === 'box' && m.role === 'table') { const n = rest.findIndex(q => !inside(area(q), m.box)), rows = n < 0 ? rest : rest.slice(0, n), title = rows.find(q => q.t === 'text'); i += rows.length; const own = ++id, table: Unit = { id: ++id, name: 'Table', mark: m, texts: [] }; out.push({ id: own, name: title?.text ?? 'Table', units: [table, ...walk(rows)] }); continue; }
       if (m.t === 'circle' && rest[0]?.t === 'circle' && near(m.at.x, rest[0].at.x) && near(m.at.y, rest[0].at.y)) { i++; out.push({ id: ++id, name: 'End', units: [m, rest[0]].map((mark, k) => ({ id: ++id, name: k ? 'Dot' : 'Ring', mark, texts: [] })) }); continue; }
+      if (m.t === 'box' && m.name && m.tag) { const name = m.name.join(' '), own = ++id, size = tagSize(style, m.tag), at = { x: m.box.x + 8, y: m.box.y + 8 }, look = tagLook(style, m, boxLook(style, m.role, m.focal, m.optional));
+        const text: TextMark = { t: 'text', role: 'chip', text: m.tag, at: { x: at.x + size.w / 2, y: at.y + size.h / 2 + style.text.chip.size * 0.35 }, anchor: 'middle' };
+        out.push({ id: own, name, units: [{ id: ++id, name, mark: m, texts: [] }, { id: ++id, name: 'Kind', mark: { t: 'box', role: 'chip', box: { ...at, ...size } }, texts: [text], look }] }); continue; }
       let texts: TextMark[] = [];
       if (m.t === 'box' && !m.name) {
         const n = rest.findIndex(q => q.t !== 'text' || q.anchor !== 'middle' || q.mask || Math.abs(q.at.x - m.box.x - m.box.w / 2) > 1 || !inside(area(q), m.box)), found = (n < 0 ? rest : rest.slice(0, n)) as TextMark[], b = found.length ? union(found.map(area)) : null;
@@ -137,18 +140,18 @@ function shapes(scene: Scene, style: Style): string {
   };
   const shape = (u: Unit, look: string, body = '', isText = false) => `<p:sp><p:nvSpPr><p:cNvPr id="${u.id}" name="${esc(u.name)}"/><p:cNvSpPr${isText ? ' txBox="1"' : ''}/><p:nvPr/></p:nvSpPr><p:spPr>${look}</p:spPr>${body}</p:sp>`;
   const paragraph = (role: TextRole, text: string, align: string, paint: string, before = 0) => `<a:p><a:pPr algn="${align}">${before ? `<a:spcBef><a:spcPts val="${Math.round(before * s * PT * 100)}"/></a:spcBef>` : ''}</a:pPr><a:r>${font(style, role, s, paint, 'rPr')}<a:t>${esc(text)}</a:t></a:r></a:p>`;
-  const body = (wrap: string, left: number, right: number, text: string) => `<p:txBody><a:bodyPr wrap="${wrap}" lIns="${emu(left * s)}" tIns="0" rIns="${emu(right * s)}" bIns="0" anchor="ctr"/><a:lstStyle/>${text}</p:txBody>`;
+  const body = (wrap: string, left: number, right: number, text: string, top = 0) => `<p:txBody><a:bodyPr wrap="${wrap}" lIns="${emu(left * s)}" tIns="${emu(top * s)}" rIns="${emu(right * s)}" bIns="0" anchor="ctr"/><a:lstStyle/>${text}</p:txBody>`;
   const textColor = (m: TextMark) => (m.in && boxLook(style, m.in.role, m.in.focal)[m.role === 'sub' ? 'sub' : 'name']) ?? (m.focal ? style.focal.text : style.text[m.role].color);
 
-  const box = (u: Unit, m: BoxMark, texts: TextMark[]) => {
-    const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));
+  const box = (u: Unit, m: BoxMark, texts: TextMark[], special?: BoxLook) => {
+    const look = special ?? (m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional)), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));
     // Nothing must show through a node. Thus a light tint becomes one solid colour, and the text on it keeps its own colour in all themes.
     const tint = covers && look.fill !== 'none' ? solid(style, look.fill, paper) : null, ink = (ref: string) => tint ? hex(solid(style, ref, tint)) : fill(style, ref);
     const { align, pad } = style.node, start = align === 'start', side = start ? 'l' : 'ctr', paint = place(onSlide(m.box)) + outline(m.box, look, style) + (tint ? hex(tint) : fill(style, covers ? 'paper' : look.fill)) + stroke(look);
-    if (m.name) return shape(u, paint, body('square', start ? pad : pad / 2, pad / 2, paragraph('name', m.name.join(' '), side, ink(look.name ?? style.text.name.color)) + (m.sub?.length ? paragraph('sub', m.sub.join(' '), side, ink(look.sub ?? style.text.sub.color), 5) : '')));
+    if (m.name) return shape(u, paint, body('square', start ? pad : pad / 2, pad / 2, paragraph('name', m.name.join(' '), side, ink(look.name ?? style.text.name.color)) + (m.sub?.length ? paragraph('sub', m.sub.join(' '), side, ink(look.sub ?? style.text.sub.color), 5) : ''), 2 * (textMiddle(style, m.box, m.tag) - m.box.y - m.box.h / 2)));
     // Lines of the same role are one text that was too long for one line.
     const joined = texts.reduce<{ mark: TextMark; text: string }[]>((a, t) => { const last = a.at(-1); if (last?.mark.role === t.role) last.text += ' ' + t.text; else a.push({ mark: t, text: t.text }); return a; }, []);
-    return shape(u, paint, joined.length ? body(texts.length > joined.length ? 'square' : 'none', 0, 0, joined.map(t => paragraph(t.mark.role, t.text, 'ctr', ink(textColor(t.mark)))).join('')) : '');
+    return shape(u, paint, joined.length ? body(texts.length > joined.length ? 'square' : 'none', 0, 0, joined.map(t => paragraph(t.mark.role, t.text, 'ctr', ink(special?.name ?? textColor(t.mark)))).join('')) : '');
   };
 
   const units = arrange(scene.marks, style), flat = (list: Unit[]): Unit[] => list.flatMap(u => 'units' in u ? flat(u.units) : [u]);
@@ -191,7 +194,7 @@ function shapes(scene: Scene, style: Style): string {
       const b = onSlide(union(flat(u.units).flatMap(q => 'units' in q ? [] : [extent(q.mark, style)]))), size = (name: string, end: string) => `<a:${name} x="${emu(b.x)}" y="${emu(b.y)}"/><a:${end} cx="${emu(b.w)}" cy="${emu(b.h)}"/>`;
       return `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="${u.id}" name="${esc(u.name)}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm>${size('off', 'ext')}${size('chOff', 'chExt')}</a:xfrm></p:grpSpPr>${u.units.map(draw).join('')}</p:grpSp>`;
     }
-    const m = u.mark; if (m.t === 'box') return box(u, m, u.texts); if (m.t === 'line') return line(u, m); if (m.t === 'text') return text(u, m);
+    const m = u.mark; if (m.t === 'box') return box(u, m, u.texts, u.look); if (m.t === 'line') return line(u, m); if (m.t === 'text') return text(u, m);
     const look = areaLook(style, m); return shape(u, (m.t === 'circle' ? place(onSlide(round(m))) + preset('ellipse') : freeform(m.path, at)) + fill(style, look.fill) + stroke(look));
   };
   return units.map(draw).join('');

@@ -45,6 +45,5 @@ export function dbSchema(m: Model, style: Style): Drawing {
   const used = new Set(columns.flat().flatMap(codes)), legend: LegendEntry[] = (Object.keys(CODES) as (keyof typeof CODES)[]).filter(c => used.has(c)).map(c => ({ chip: c, text: CODES[c] }));
   if (keys.some(k => !deletes(k))) legend.push({ line: 'flow', text: 'Refers to' });
   if (keys.some(deletes)) legend.push({ line: 'flow', focal: true, text: 'Refers to, and is deleted with it' });
-  if (schemas.length) legend.push({ box: 'admin', text: 'Schema' });
   return { marks, area: p.area, legend };
 }
