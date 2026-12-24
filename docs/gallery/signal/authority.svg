@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1420 236" width="1420" height="236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="authority-title authority-desc">
+<title id="authority-title">Design authority flow</title>
+<desc id="authority-desc">A proposal goes through an automatic check and a weekly forum before it is recorded.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="authority-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="authority-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="224" y1="104" x2="300" y2="104" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>
+<line x1="452" y1="104" x2="536" y2="104" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>
+<line x1="704" y1="104" x2="780" y2="104" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>
+<line x1="956" y1="104" x2="1032" y2="104" stroke="#c81d4e" stroke-width="3" marker-end="url(#authority-arrow1)"/>
+<line x1="1176" y1="104" x2="1260" y2="104" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>
+<path d="M 620,68 L 620,58 Q 620,48 610,48 L 134,48 Q 124,48 124,58 L 124,68" fill="none" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
+<path d="M 868,140 L 868,150 Q 868,160 858,160 L 134,160 Q 124,160 124,150 L 124,140" fill="none" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
+<rect x="234" y="81" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="258" y="93" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SUBMIT</text>
+<rect x="462" y="81" width="56" height="16" rx="2" fill="#ffffff"/>
+<text x="490" y="93" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TRIGGER</text>
+<rect x="714" y="81" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="738" y="93" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">REPORT</text>
+<rect x="966" y="81" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="990" y="93" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RECORD</text>
+<rect x="1186" y="81" width="56" height="16" rx="2" fill="#ffffff"/>
+<text x="1214" y="93" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PUBLISH</text>
+<rect x="348" y="25" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="372" y="37" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">REWORK</text>
+<rect x="472" y="137" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="496" y="149" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">REJECT</text>
+<rect x="24" y="68" width="200" height="72" rx="36" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="124" y="109" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Solution architect</text>
+<rect x="300" y="68" width="152" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="376" y="100" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Proposal repo</text><text x="376" y="120" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">git</text>
+<rect x="536" y="68" width="168" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="620" y="100" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Guardrail check</text><text x="620" y="120" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ci job</text>
+<rect x="780" y="68" width="176" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="868" y="100" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Design authority</text><text x="868" y="120" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">weekly forum</text>
+<rect x="1032" y="68" width="144" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="1104" y="100" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Decision log</text><text x="1104" y="120" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sqlite</text>
+<rect x="1260" y="68" width="136" height="72" rx="12" fill="#ffffff" stroke="#55617d" stroke-width="2"/><text x="1328" y="100" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Wiki</text><text x="1328" y="120" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">confluence</text>
+<line x1="24" y1="184" x2="1396" y2="184" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="210" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="200" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="128" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<rect x="256" y="200" width="20" height="12" rx="6" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/>
+<text x="288" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">User or input</text>
+<rect x="408" y="200" width="20" height="12" rx="3" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<text x="440" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Service</text>
+<rect x="520" y="200" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="552" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Store</text>
+<rect x="616" y="200" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2"/>
+<text x="648" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External</text>
+<line x1="728" y1="206" x2="756" y2="206" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
+<text x="764" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
+</svg>

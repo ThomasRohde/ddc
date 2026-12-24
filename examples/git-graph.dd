@@ -1,0 +1,11 @@
+git-graph "Hotfix during a release"
+about "A hotfix on the release branch goes back to main."
+
+branch main "main"
+commit c0 on main
+commit c1 on main
+branch rel "release/1.2" from c1
+commit r1 on rel
+commit h1 "hotfix" on rel tag "v1.2.1" focal
+commit c2 on main
+merge m1 "merge back" on main from h1

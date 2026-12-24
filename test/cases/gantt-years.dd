@@ -1,0 +1,13 @@
+gantt "Core system replacement"
+about "The replacement takes four years. The data move is the most important task."
+
+phase "Foundation"
+  task "Select the vendor and sign the contract for all regions" 2026-03-01 to 2026-09-30
+  task "Build" 2026-10-01 to 2028-05-31
+phase "Move"
+  task "Move the data" 2028-02-01 to 2029-06-30 focal
+  task "One day" 2029-07-01 to 2029-07-01
+
+marker "Board decision" 2026-10-01
+marker "Go live" 2029-07-01
+marker "Old system off" 2029-09-15

@@ -1,0 +1,15 @@
+db-schema "Orders schema"
+about "When an order is deleted, its lines are deleted too."
+
+table customers "public.customers"
+  column id "uuid" key
+  column email "text" unique required
+table orders "public.orders"
+  column id "uuid" key
+  column customer_id "uuid" required references customers id
+  column total "numeric(12,2)"
+  more 4
+  index "idx_orders_customer_id"
+table lines "public.order_lines"
+  column order_id "uuid" references orders id cascade
+  column quantity "int4" required

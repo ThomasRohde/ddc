@@ -1,0 +1,7 @@
+nested "What a leaked key can reach"
+about "A leaked project key can reach one project, not the full company."
+
+level "Company"
+  level "Cloud account"
+    level "Project" "payments"
+      level "Leaked key" focal

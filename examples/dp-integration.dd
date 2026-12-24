@@ -1,0 +1,24 @@
+dp-integration "What connects to the platform"
+about "Three sources and two consumers use the platform through standard protocols."
+
+source db "Databases" "MariaDB"
+source files "SFTP drops"
+source mail "Email" "attachments"
+
+platform "Data platform"
+  bar trino "Trino" "federated query" focal
+  component nifi "NiFi" "ingest"
+  component minio "MinIO" "object store"
+
+consumer bi "BI and reports" "Power BI"
+consumer api "API gateway" "partners"
+
+footer "Active Directory" "LDAP, SSO"
+
+db -> nifi "JDBC"
+files -> nifi "SFTP"
+mail -> nifi "IMAP"
+nifi -> minio "WRITE"
+minio -> trino "READ"
+trino -> bi "ODBC"
+trino -> api "REST"

@@ -1,0 +1,9 @@
+packet-structure "UDP header"
+about "The UDP header has four fields of 16 bits."
+bits 32
+source "RFC 768"
+
+field "Source port" 16
+field "Destination port" 16
+field "Length" 16 focal
+field "Checksum" 16

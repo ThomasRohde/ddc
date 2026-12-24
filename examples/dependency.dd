@@ -1,0 +1,16 @@
+dependency "Package dependencies"
+about "Three packages use the core package. Core also uses billing, which makes a loop."
+
+package web "web"
+package admin "admin"
+package billing "billing"
+package core "core" focal
+external react "react"
+
+web -> billing
+web -> core
+admin -> core
+billing -> core
+web -> react
+admin -> react
+core -> billing "CYCLE" return focal

@@ -1,0 +1,14 @@
+arc-diagram "Imports that skip layers"
+about "Checkout imports auth directly and skips three packages."
+
+package checkout "checkout"
+package cart "cart"
+package pricing "pricing"
+package catalog "catalog"
+package auth "auth"
+
+checkout -> cart
+cart -> pricing
+pricing -> catalog
+catalog -> auth
+checkout -> auth focal

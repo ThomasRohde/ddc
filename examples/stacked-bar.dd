@@ -1,0 +1,8 @@
+stacked-bar "Cloud cost by quarter"
+about "The total increases because storage increases."
+unit "DKK thousand"
+columns "Compute" "Storage"
+
+bar "Q1" 200 80
+bar "Q2" 210 120
+bar "Q3" 205 190

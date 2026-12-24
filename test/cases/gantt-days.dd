@@ -1,0 +1,8 @@
+gantt "Release weekend"
+about "The team moves the service in one weekend."
+
+phase "Weekend"
+  task "Copy" 2027-05-01 to 2027-05-01
+  task "Test" 2027-05-02 to 2027-05-02 focal
+marker "Start" 2027-05-01
+marker "Start of support" 2027-05-02

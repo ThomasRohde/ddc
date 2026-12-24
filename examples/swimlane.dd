@@ -1,0 +1,21 @@
+swimlane "Approve a new system"
+about "A business owner asks for a system. Architecture and security review it before purchase."
+
+lane "Business owner"
+  step ask "Request system"
+  step sign "Sign contract"
+
+lane "Architecture"
+  step fit "Check fit"
+  step decide "Decide" focal
+
+lane "Security"
+  step risk "Assess risk"
+
+ask -> fit
+fit -> risk "HANDOFF" focal
+risk -> decide
+decide -> sign "APPROVED"
+decide -> ask "REWORK" return
+
+main ask -> fit -> risk -> decide -> sign

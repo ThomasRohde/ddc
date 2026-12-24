@@ -1,0 +1,1346 @@
+# Language reference
+
+This file is made from `src/language/grammar.ts`.
+
+## Rules
+
+- The first line is the diagram type and the title: `architecture "Payments"`.
+- The second line is `about "One sentence that describes the diagram."`. It is necessary in all types.
+- Write one statement on each line. All texts have double quotes. Use `\"` for a quote in a text.
+- An id has no quotes. It has letters, digits, `_` and `-`, and starts with a letter. Each id is unique in the file.
+- A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
+- There is one arrow: `a -> b`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks.
+- `async` marks an event. `return` marks an arrow that goes back. `focal` marks the most important item. Say why it is important in `about`.
+- A loop of arrows must have `return` on the arrow that goes back.
+- `#` starts a comment.
+- There are no colours, fonts or page positions. A separate style sets them.
+
+In the forms below, `[ ]` means optional and `a|b` means one of these words. Do not write the brackets. `branch-id` means the id of a branch. Values with a name, such as `at 10 10`, and words such as `focal` can be in any order at the end of the line.
+
+Types with **hints** can also have `main a -> b -> c` (put these in one straight line) and `rank a b c` (put these at the same distance from the start).
+
+```
+architecture "Payments"
+about "A web client pays through one service."
+
+input web "Web client"
+zone "Core"
+  service pay "Payments" "java:8080" focal
+  store db "Ledger DB"
+
+web -> pay "HTTPS"
+pay -> db "WRITE"
+main web -> pay -> db
+```
+
+## Boxes and arrows
+
+### architecture
+
+Components and their connections.
+
+```
+architecture "Title"
+zone "text"
+  input id "text" ["text"] [icon name] [focal] [optional]
+  service id "text" ["text"] [icon name] [focal] [optional]
+  store id "text" ["text"] [icon name] [focal] [optional]
+  external id "text" ["text"] [icon name] [focal] [optional]
+  security id "text" ["text"] [icon name] [focal] [optional]
+admin "text"
+  admin "text"
+  network id "text"
+    network id "text"
+    input id "text" ["text"] [icon name] [focal] [optional]
+    service id "text" ["text"] [icon name] [focal] [optional]
+    store id "text" ["text"] [icon name] [focal] [optional]
+    external id "text" ["text"] [icon name] [focal] [optional]
+    security id "text" ["text"] [icon name] [focal] [optional]
+    endpoint id "text" ["text"] for managed-id [focal]
+  managed id "text" ["text"] [icon name] [focal]
+network id "text"
+input id "text" ["text"] [icon name] [focal] [optional]
+service id "text" ["text"] [icon name] [focal] [optional]
+store id "text" ["text"] [icon name] [focal] [optional]
+external id "text" ["text"] [icon name] [focal] [optional]
+security id "text" ["text"] [icon name] [focal] [optional]
+from -> to ["text"] [async] [focal] [return] [peering]
+```
+
+Necessary: `input` or `service` or `store` or `external` or `security` or `managed` or `endpoint`.
+
+A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network.
+
+Limits: nodes: 2 to 9; zone: up to 3; admin: up to 2; network: up to 4; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+
+Examples: [architecture.dd](../examples/architecture.dd), [authority.dd](../examples/authority.dd), [containment.dd](../examples/containment.dd), [two-networks.dd](../examples/two-networks.dd)
+
+### architecture-delta
+
+The same system before and after a change.
+
+```
+architecture-delta "Title"
+before "text"
+after "text"
+input id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
+service id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
+store id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
+external id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
+security id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
+from -> to ["text"] [was "text"] [async] [focal] [return] [added] [removed]
+```
+
+Necessary: `input` or `service` or `store` or `external` or `security`, `before`, `after`.
+
+`before` and `after` are the names of the two versions. An item with no flag did not change. If an arrow goes to a new place, mark the old arrow `removed` and the new arrow `added`.
+
+Limits: nodes: 2 to 8; arrows: up to 10; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+
+Examples: [architecture-delta.dd](../examples/architecture-delta.dd)
+
+### it-state
+
+The current IT landscape and its problems.
+
+```
+it-state "Title"
+zone "text"
+  input id "text" ["text"] [icon name] [focal]
+  service id "text" ["text"] [icon name] [focal]
+  store id "text" ["text"] [icon name] [focal]
+  external id "text" ["text"] [icon name] [focal]
+  security id "text" ["text"] [icon name] [focal]
+footer "text" ["text"] [icon name]
+from -> to ["text"] [icon name] [async] [focal] [return]
+```
+
+Necessary: `zone`, `input` or `service` or `store` or `external` or `security`.
+
+Limits: zone: 2 to 4; nodes: 2 to 20; footer: up to 3; arrows: up to 12; arrow label: 8 characters; focal: up to 2.
+
+Examples: [it-state.dd](../examples/it-state.dd)
+
+### high-level
+
+A data platform from sources to users, by phase.
+
+```
+high-level "Title"
+source id "text" ["text"] [icon name]
+phase "text"
+  component id "text" ["text"] [icon name] [focal]
+bar id "text" ["text"] [icon name]
+crosscut "text" ["text"] [icon name]
+from -> to ["text"] [icon name] [async] [focal] [return]
+```
+
+Necessary: `source`, `phase`, `component`.
+
+Limits: source: 1 to 4; phase: 2 to 6; component: 2 to 9; bar: up to 1; crosscut: up to 3; arrows: up to 14; arrow label: 14 characters; focal: up to 2.
+
+Examples: [high-level.dd](../examples/high-level.dd)
+
+### dp-integration
+
+What connects to a data platform, and with which protocol.
+
+```
+dp-integration "Title"
+source id "text" ["text"] [icon name]
+platform "text"
+  bar id "text" ["text"] [icon name] [focal]
+  component id "text" ["text"] [icon name] [focal]
+consumer id "text" ["text"] [icon name]
+footer "text" ["text"] [icon name]
+from -> to ["text"] [icon name] [async] [focal] [return]
+```
+
+Necessary: `platform`, `bar` or `component`.
+
+Limits: source: up to 6; consumer: up to 6; platform items: 1 to 6; footer: up to 3; arrows: up to 24; arrow label: 14 characters; focal: up to 2.
+
+Examples: [dp-integration.dd](../examples/dp-integration.dd)
+
+### medallion
+
+Data tiers, from raw data to archive.
+
+```
+medallion "Title"
+tier id "text" ["text"] [focal] [archive]
+  tool "text"
+  format "text"
+  writer "text"
+  example "text" "text" ...
+path "text" "text"
+from -> to ["text"] [focal] [async]
+```
+
+Necessary: `tier`.
+
+Limits: tier: 3 to 6; path: up to 2; arrows: up to 5; arrow label: 14 characters; focal: up to 2.
+
+Examples: [medallion.dd](../examples/medallion.dd)
+
+### deployment
+
+Where the software runs.
+
+```
+deployment "Title"
+zone "text"
+  host id "text" ["text"] [copies 10] [focal]
+    artifact "text" ["text"]
+from -> to ["text"] [icon name] [async] [focal] [return]
+```
+
+Necessary: `zone`, `host`.
+
+Limits: zone: 1 to 3; host: 1 to 6; artifact: up to 9; arrows: up to 8; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+
+Examples: [deployment.dd](../examples/deployment.dd)
+
+### dependency
+
+What depends on what.
+
+```
+dependency "Title"
+package id "text" ["text"] [focal]
+external id "text" ["text"]
+from -> to ["text"] [return] [focal]
+```
+
+Necessary: `package` or `external`.
+
+Limits: nodes: 2 to 9; arrows: up to 14; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+
+Examples: [dependency.dd](../examples/dependency.dd)
+
+### arc-diagram
+
+Dependencies along one line. The order of the lines is the order on the page.
+
+```
+arc-diagram "Title"
+package id "text"
+from -> to ["text"] [return] [focal]
+```
+
+Necessary: `package`.
+
+Limits: package: 3 to 9; arrows: up to 14; arrow label: 14 characters; focal: up to 1.
+
+Examples: [arc-diagram.dd](../examples/arc-diagram.dd)
+
+### flowchart
+
+Steps and decisions.
+
+```
+flowchart "Title"
+start id "text"
+step id "text" ["text"] [focal]
+decision id "text" [focal]
+merge id
+end id "text" [focal]
+from -> to ["text"] [focal] [return]
+```
+
+Necessary: `start` or `step` or `decision` or `end`, `start`, `end`.
+
+Limits: nodes: 2 to 9; end: 1 or more; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+
+Examples: [flowchart.dd](../examples/flowchart.dd)
+
+### state
+
+States and the events that change them.
+
+```
+state "Title"
+state id "text" ["text"] [initial] [final] [focal]
+from -> to ["text"] [focal] [return]
+```
+
+Necessary: `state`.
+
+Limits: state: 2 to 9; arrows: up to 12; arrow label: 28 characters; focal: up to 2. This type has **hints**.
+
+Examples: [state.dd](../examples/state.dd)
+
+### swimlane
+
+Who does which step.
+
+```
+swimlane "Title"
+lane "text"
+  step id "text" ["text"] [focal]
+from -> to ["text"] [focal] [return] [async]
+```
+
+Necessary: `lane`, `step`.
+
+Limits: lane: 2 to 5; step: 2 to 9; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+
+Examples: [swimlane.dd](../examples/swimlane.dd)
+
+### process
+
+Who does what, with which data and tools.
+
+```
+process "Title"
+stage id "text" [focal]
+lane "text" code "text"
+  task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal]
+from -> to ["text"] [icon name] [async] [focal] [return]
+```
+
+Necessary: `lane`, `stage`, `task`.
+
+`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "FIN". `in` and `out` are the data that a task receives and makes.
+
+Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 12; arrows: up to 12; arrow label: 14 characters; focal: up to 3.
+
+Examples: [process.dd](../examples/process.dd)
+
+### data-flow
+
+How data moves between roles. The syntax is the same as process.
+
+```
+data-flow "Title"
+stage id "text" [focal]
+lane "text" code "text"
+  task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal]
+from -> to ["text"] [icon name] [async] [focal] [return]
+```
+
+Necessary: `lane`, `stage`, `task`.
+
+`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "ENG". `in` and `out` are the data that a task receives and makes.
+
+Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 9; arrows: up to 12; arrow label: 14 characters; focal: up to 3.
+
+Examples: [data-flow.dd](../examples/data-flow.dd)
+
+### loop
+
+A cycle that writes to a shared centre.
+
+```
+loop "Title"
+hub "text" ["text"]
+station "text" ["text"] [writes "text"] [focal]
+```
+
+Necessary: `hub`, `station`.
+
+Limits: station: 5 to 8; focal: up to 1.
+
+Examples: [loop.dd](../examples/loop.dd)
+
+### sankey
+
+Where a quantity goes.
+
+```
+sankey "Title"
+unit "text"
+stage "text"
+  node id "text"
+from -> to 10 [focal]
+```
+
+Necessary: `unit`, `stage`, `node`.
+
+Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.
+
+Limits: stage: 3; node: 3 to 8; arrows: up to 12; focal: up to 2.
+
+Examples: [sankey.dd](../examples/sankey.dd)
+
+### er
+
+Entities and their relations.
+
+```
+er "Title"
+entity id "text" [focal]
+  field "text" [key] [ref]
+from -> to ["text"] from "text" to "text" [focal]
+```
+
+Necessary: `entity`.
+
+A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.
+
+Limits: entity: 2 to 8; arrows: up to 12; arrow label: 14 characters; focal: up to 1. This type has **hints**.
+
+Examples: [er.dd](../examples/er.dd)
+
+### db-schema
+
+Tables, columns and foreign keys.
+
+```
+db-schema "Title"
+schema "text"
+  table id "text"
+    column name "text" [references name name] [key] [unique] [required] [cascade]
+    more 10
+    index "text"
+table id "text"
+```
+
+Necessary: `table`.
+
+The text of a column is its SQL type. `references books id` means the column `id` in the table `books`. `cascade` means that these rows are deleted with the row they refer to. A column name can be used again in a different table.
+
+Limits: table: 1 to 5; focal: up to 2.
+
+Examples: [db-schema.dd](../examples/db-schema.dd)
+
+### uml-class
+
+Classes, their members and their relations.
+
+```
+uml-class "Title"
+class id "text" [focal]
+  field "text"
+  method "text"
+abstract id "text" [focal]
+  field "text"
+  method "text"
+interface id "text" [focal]
+  method "text"
+from -> to extends|implements|owns|has|uses|knows ["text"] [from "text"] [to "text"]
+```
+
+Necessary: `class` or `abstract` or `interface`.
+
+Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.
+
+Limits: classes: 2 to 7; arrows: up to 8; arrow label: 14 characters; focal: up to 1. This type has **hints**.
+
+Examples: [uml-class.dd](../examples/uml-class.dd)
+
+### sbgn
+
+A biological process.
+
+```
+sbgn "Title"
+compartment "text"
+  molecule id "text" ["text"] [focal]
+  process id "text" [focal]
+  sink id
+molecule id "text" ["text"] [focal]
+process id "text" [focal]
+sink id
+from -> to [reversible] [modulates]
+```
+
+Necessary: `molecule`, `process`.
+
+Limits: compartment: up to 1; molecule: 1 to 7; process: 1 to 6; sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
+
+Examples: [sbgn.dd](../examples/sbgn.dd)
+
+### schedule-network
+
+Task order. The program calculates the critical path.
+
+```
+schedule-network "Title"
+unit "text"
+task id "text" 10
+from -> to
+```
+
+Necessary: `unit`, `task`.
+
+Limits: task: 2 to 8; arrows: up to 12.
+
+Examples: [schedule-network.dd](../examples/schedule-network.dd)
+
+### wardley
+
+How visible and how mature each component is. Values are from 0 to 1.
+
+```
+wardley "Title"
+component id "text" ["text"] visible 10 evolution 10 [to 10]
+from -> to
+```
+
+Necessary: `component`.
+
+`visible 1` is near the user. `evolution 0` is new, and `evolution 1` is a common product. `to` is where the component moves.
+
+Limits: component: 2 to 9; arrows: up to 12.
+
+Examples: [wardley.dd](../examples/wardley.dd)
+
+## Time and order
+
+### sequence
+
+Messages in time order.
+
+```
+sequence "Title"
+input id "text" ["text"] [icon name] [focal]
+service id "text" ["text"] [icon name] [focal]
+store id "text" ["text"] [icon name] [focal]
+external id "text" ["text"] [icon name] [focal]
+security id "text" ["text"] [icon name] [focal]
+alt "text"
+else "text"
+opt "text"
+loop "text"
+from -> to "text" [async] [focal] [return]
+```
+
+Necessary: `input` or `service` or `store` or `external` or `security`.
+
+An arrow from an item to itself is a step that it does alone. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
+
+Limits: participants: 2 to 5; arrows: up to 12; arrow label: 14 characters; focal: up to 2.
+
+Examples: [sequence.dd](../examples/sequence.dd)
+
+### gantt
+
+Tasks with dates.
+
+```
+gantt "Title"
+phase "text"
+  task "text" 2027-01-15 to 2027-01-15 [focal]
+marker "text" 2027-01-15
+```
+
+Necessary: `task`.
+
+Limits: task: 1 to 12; focal: up to 1.
+
+Examples: [gantt.dd](../examples/gantt.dd)
+
+### timeline
+
+Events on a date line or a number line.
+
+```
+timeline "Title"
+unit "text"
+event "text" 2027-01-15 [note "text"] [focal]
+span "text" 2027-01-15 to 2027-01-15
+break 2027-01-15 to 2027-01-15
+```
+
+Necessary: `event`.
+
+`unit` is necessary only if you use numbers, not dates.
+
+Limits: event: 2 to 9; span: up to 8; break: up to 2; focal: up to 1.
+
+Examples: [timeline.dd](../examples/timeline.dd)
+
+### route-strip
+
+Places along a road, pipe or cable, to scale.
+
+```
+route-strip "Title"
+unit "text"
+site "text" at 10 as terminal|station|junction|enclosure|chamber|support basis measured|surveyed|estimated [focal]
+drop "text" at 10 basis measured|surveyed|estimated
+span 10 to 10 as buried|duct|aerial|surface|indoor|subsea basis measured|surveyed|estimated
+break 10 to 10
+```
+
+Necessary: `unit`, `site`, `span`.
+
+Limits: site: 2 to 9; span: 1 to 8; drop: up to 6; break: up to 2; focal: up to 1.
+
+Examples: [route-strip.dd](../examples/route-strip.dd)
+
+### steps
+
+A short method with numbered steps.
+
+```
+steps "Title"
+step "text" ["text"] [icon name] [focal]
+```
+
+Necessary: `step`.
+
+Limits: step: 3 to 7; focal: up to 1.
+
+Examples: [steps.dd](../examples/steps.dd)
+
+### git-graph
+
+Branches, commits and merges, in time order.
+
+```
+git-graph "Title"
+branch id "text" [from commit-id]
+commit id ["text"] on branch-id [tag "text"] [focal]
+merge id ["text"] on branch-id from commit-id [tag "text"] [focal]
+```
+
+Necessary: `branch`, `commit` or `merge`.
+
+`from` needs the id of a commit or a merge, not of a branch. The order of the lines is the order in time. A merge goes on the receiving branch.
+
+Limits: branch: 2 to 5; commits: 4 to 16; focal: up to 2.
+
+Examples: [git-graph.dd](../examples/git-graph.dd)
+
+### procedure-chart
+
+What happens to each document in an office procedure.
+
+```
+procedure-chart "Title"
+office id "text"
+document id "text" [copies 10] [source "text"] [final "text"]
+step "text" by "text" [time "text"] [focal]
+  create document-id at office-id
+  move document-id to office-id
+  handle document-id ["text"]
+  inspect document-id ["text"]
+  delay document-id ["text"]
+  file document-id ["text"]
+  destroy document-id ["text"]
+  copy document-id to document-id
+```
+
+Necessary: `office`, `document`, `step`, `create` or `move` or `handle` or `inspect` or `delay` or `file` or `destroy` or `copy`.
+
+`by` is the role of the person who does the step. The document moves only when there is a `move` line. `copy a to b` writes data from one document in another.
+
+Limits: office: 1 to 4; document: 1 to 3; step: 2 to 12; move: up to 6; activities: 1 to 24; focal: up to 2.
+
+Examples: [procedure-chart.dd](../examples/procedure-chart.dd)
+
+### event-modeling
+
+Commands, events and views, by stage.
+
+```
+event-modeling "Title"
+stage "text"
+  command "text" [focal]
+  event "text" [focal]
+  view "text" [focal]
+```
+
+Necessary: `stage`.
+
+Limits: stage: 2 to 6; focal: up to 2.
+
+Examples: [event-modeling.dd](../examples/event-modeling.dd)
+
+## Blocks and boards
+
+### kanban
+
+Work by state.
+
+```
+kanban "Title"
+column "text" [limit 10]
+  card "text" ["text"] [blocked] [waiting] [done]
+  more 10
+```
+
+Necessary: `column`, `card`.
+
+`limit` is the largest permitted number of cards. The second text of a card is its number, its owner or a reason. `more 9` means nine more cards that are not shown.
+
+Limits: column: 2 to 5; card: 1 to 12.
+
+Examples: [kanban.dd](../examples/kanban.dd)
+
+### journey
+
+What a person does and feels.
+
+```
+journey "Title"
+persona "text"
+stage "text" feeling high|neutral|low
+  action "text"
+  touchpoint "text"
+  note "text"
+  pain "text"
+```
+
+Necessary: `persona`, `stage`.
+
+`high` means happy, and `low` means annoyed or sad. `pain` names the problem.
+
+Limits: stage: 3 to 6; pain: up to 2.
+
+Examples: [journey.dd](../examples/journey.dd)
+
+### service-blueprint
+
+What the customer sees, and what is behind it.
+
+```
+service-blueprint "Title"
+stage "text"
+  evidence "text" ["text"] [focal]
+  customer "text" ["text"] [focal]
+  frontstage "text" ["text"] [focal]
+  backstage "text" ["text"] [focal]
+  support "text" ["text"] [focal]
+```
+
+Necessary: `stage`.
+
+Each stage must have `customer`, `frontstage` and `backstage`. Write "Not applicable" if there is nothing. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.
+
+Limits: stage: 4 to 6; focal: up to 1.
+
+Examples: [service-blueprint.dd](../examples/service-blueprint.dd)
+
+### story-map
+
+User stories by activity and release.
+
+```
+story-map "Title"
+release id "text"
+activity "text"
+  step "text"
+  story "text" ["text"] in release-id [risk]
+```
+
+Necessary: `release`, `activity`, `story`.
+
+Limits: release: 1 to 3; activity: 1 to 5; story: 1 to 12.
+
+Examples: [story-map.dd](../examples/story-map.dd)
+
+### requirement-traceability
+
+Requirements, their design and their tests. A missing link shows as a gap.
+
+```
+requirement-traceability "Title"
+requirement "text" "text" source "text" [citation "text"] [focal]
+  satisfied "text" "text"
+  verified "text" "text"
+```
+
+Necessary: `requirement`.
+
+Limits: requirement: 1 to 6; focal: up to 1.
+
+Examples: [requirement-traceability.dd](../examples/requirement-traceability.dd)
+
+### dp-security-matrix
+
+Which role has which access.
+
+```
+dp-security-matrix "Title"
+role id "text" ["text"]
+component "text" ["text"]
+  access role-id full|rw|read|none ["text"] [focal]
+```
+
+Necessary: `role`, `component`.
+
+Each component needs one line for each role. `rw` is read and write. The second text replaces the usual word in the cell.
+
+Limits: role: 2 to 6; component: 2 to 12; focal: up to 1.
+
+Examples: [dp-security-matrix.dd](../examples/dp-security-matrix.dd)
+
+### layers
+
+Layers from top to bottom.
+
+```
+layers "Title"
+axis "text"
+layer "text" ["text"] [tag "text"] [focal]
+```
+
+Necessary: `layer`.
+
+Limits: layer: 3 to 6; axis: up to 1; focal: up to 1.
+
+Examples: [layers.dd](../examples/layers.dd)
+
+### fishbone
+
+The causes of one effect.
+
+```
+fishbone "Title"
+effect "text"
+category "text" [focal]
+  cause "text"
+```
+
+Necessary: `effect`, `category`.
+
+Limits: category: 2 to 6; focal: up to 1.
+
+Examples: [fishbone.dd](../examples/fishbone.dd)
+
+### packet-structure
+
+The bit fields of a header.
+
+```
+packet-structure "Title"
+bits 10
+source "text"
+field "text" 10 [focal]
+```
+
+Necessary: `bits`, `source`, `field`.
+
+`bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from, or "Illustrative".
+
+Limits: field: 1 to 9; focal: up to 1.
+
+Examples: [packet-structure.dd](../examples/packet-structure.dd)
+
+## Hierarchy and sets
+
+### tree
+
+A hierarchy. The indent shows the parent.
+
+```
+tree "Title"
+node "text" ["text"] [focal]
+  node "text" ["text"] [focal]
+```
+
+Necessary: `node`.
+
+Limits: node: 2 or more; focal: up to 1.
+
+Examples: [tree.dd](../examples/tree.dd)
+
+### org-chart
+
+Who is responsible for what.
+
+```
+org-chart "Title"
+team "text" ["text"] [scope "text"] [focal]
+  team "text" ["text"] [scope "text"] [focal]
+  person "text" ["text"] [scope "text"] [focal]
+    team "text" ["text"] [scope "text"] [focal]
+    person "text" ["text"] [scope "text"] [focal]
+    gap "text" ["text"] [scope "text"] [focal]
+    gate "text" ["text"] [scope "text"] [focal]
+  gap "text" ["text"] [scope "text"] [focal]
+  gate "text" ["text"] [scope "text"] [focal]
+person "text" ["text"] [scope "text"] [focal]
+gap "text" ["text"] [scope "text"] [focal]
+gate "text" ["text"] [scope "text"] [focal]
+note "text"
+```
+
+Necessary: `team` or `person` or `gap` or `gate`.
+
+`gap` is a responsibility that nobody has. Teams and people can be below a team or a person.
+
+Limits: nodes: 2 to 12; note: up to 2; focal: up to 1.
+
+Examples: [org-chart.dd](../examples/org-chart.dd)
+
+### nested
+
+One thing in another thing.
+
+```
+nested "Title"
+level "text" ["text"] [focal]
+  level "text" ["text"] [focal]
+```
+
+Necessary: `level`.
+
+Limits: level: 2 or more; focal: up to 1.
+
+Examples: [nested.dd](../examples/nested.dd)
+
+### venn
+
+What two or three sets have in common.
+
+```
+venn "Title"
+set id "text" ["text"] [size 10]
+overlap id id ... "text" [focal]
+```
+
+Necessary: `set`.
+
+Limits: set: 2 to 3; focal: up to 1.
+
+Examples: [venn.dd](../examples/venn.dd)
+
+### pyramid
+
+Levels, with the most important at the top.
+
+```
+pyramid "Title"
+axis "text"
+layer "text" ["text"] [focal]
+```
+
+Necessary: `layer`.
+
+Limits: layer: 3 to 6; focal: up to 1.
+
+Examples: [pyramid.dd](../examples/pyramid.dd)
+
+### funnel
+
+How many are left after each stage.
+
+```
+funnel "Title"
+unit "text"
+stage "text" 10 [focal]
+```
+
+Necessary: `unit`, `stage`.
+
+Limits: stage: 3 to 6; focal: up to 1.
+
+Examples: [funnel.dd](../examples/funnel.dd)
+
+## Charts
+
+### bar
+
+One value, or two values, for each category.
+
+```
+bar "Title"
+unit "text"
+columns "text" "text" ...
+bar "text" 10 20 ... [focal]
+```
+
+Necessary: `unit`, `bar`.
+
+Limits: bar: 2 to 8; focal: up to 1.
+
+Examples: [bar-grouped.dd](../examples/bar-grouped.dd), [bar.dd](../examples/bar.dd)
+
+### stacked-bar
+
+A total and its parts, for each category.
+
+```
+stacked-bar "Title"
+unit "text"
+columns "text" "text" ...
+bar "text" 10 20 ...
+```
+
+Necessary: `unit`, `columns`, `bar`.
+
+Limits: bar: 2 to 8.
+
+Examples: [stacked-bar.dd](../examples/stacked-bar.dd)
+
+### dumbbell
+
+The distance between two values.
+
+```
+dumbbell "Title"
+unit "text"
+columns "text" "text" ...
+row "text" 10 20 ...
+```
+
+Necessary: `unit`, `columns`, `row`.
+
+Limits: row: 4 to 8.
+
+Examples: [dumbbell.dd](../examples/dumbbell.dd)
+
+### waterfall
+
+How a start total becomes an end total.
+
+```
+waterfall "Title"
+unit "text"
+total "text" 10
+subtotal "text" 10
+change "text" +10 [focal]
+```
+
+Necessary: `unit`, `total` or `subtotal` or `change`.
+
+Limits: bars: 3 to 8; subtotal: up to 1; focal: up to 1.
+
+Examples: [waterfall.dd](../examples/waterfall.dd)
+
+### line
+
+A trend.
+
+```
+line "Title"
+unit "text"
+columns "text" "text" ...
+series "text" 10 20 ... [focal]
+```
+
+Necessary: `unit`, `columns`, `series`.
+
+Limits: series: 1 to 5; focal: up to 1.
+
+Examples: [line.dd](../examples/line.dd)
+
+### slopegraph
+
+The change between two states.
+
+```
+slopegraph "Title"
+unit "text"
+columns "text" "text" ...
+series "text" 10 20 ... [focal]
+```
+
+Necessary: `unit`, `columns`, `series`.
+
+Limits: series: 4 to 10; focal: up to 1.
+
+Examples: [slopegraph.dd](../examples/slopegraph.dd)
+
+### ridgeline
+
+One distribution for each series.
+
+```
+ridgeline "Title"
+unit "text"
+columns "text" "text" ...
+series "text" 10 20 ... [focal]
+```
+
+Necessary: `unit`, `columns`, `series`.
+
+Limits: series: 3 to 12; focal: up to 1.
+
+Examples: [ridgeline.dd](../examples/ridgeline.dd)
+
+### streamgraph
+
+A total and its parts, over many periods.
+
+```
+streamgraph "Title"
+unit "text"
+columns "text" "text" ...
+series "text" 10 20 ... [focal]
+```
+
+Necessary: `unit`, `columns`, `series`.
+
+Limits: series: 2 to 6; focal: up to 1.
+
+Examples: [streamgraph.dd](../examples/streamgraph.dd)
+
+### bump
+
+Changes of rank.
+
+```
+bump "Title"
+columns "text" "text" ...
+series "text" 10 20 ... [focal]
+```
+
+Necessary: `columns`, `series`.
+
+The numbers are ranks. 1 is the first place. In each column, use each rank one time.
+
+Limits: series: 4 to 8; focal: up to 1.
+
+Examples: [bump.dd](../examples/bump.dd)
+
+### heatmap
+
+A value for each row and column.
+
+```
+heatmap "Title"
+unit "text"
+columns "text" "text" ...
+row "text" 10 20 ... [focal "text"]
+```
+
+Necessary: `unit`, `columns`, `row`.
+
+`focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue".
+
+Limits: row: 3 to 7.
+
+Examples: [heatmap.dd](../examples/heatmap.dd)
+
+### scatter
+
+Two values for each item.
+
+```
+scatter "Title"
+x "text"
+y "text"
+point "text" x 10 y 10 [focal]
+```
+
+Necessary: `x`, `y`, `point`.
+
+Limits: point: 5 to 30; focal: up to 1.
+
+Examples: [scatter.dd](../examples/scatter.dd)
+
+### bubble
+
+Three values for each item.
+
+```
+bubble "Title"
+x "text"
+y "text"
+size "text"
+point "text" x 10 y 10 size 10 [focal]
+```
+
+Necessary: `x`, `y`, `size`, `point`.
+
+Limits: point: 5 to 15; focal: up to 1.
+
+Examples: [bubble.dd](../examples/bubble.dd)
+
+### beeswarm
+
+One dot for each measured value.
+
+```
+beeswarm "Title"
+unit "text"
+values 10 20 ...
+point "text" 10 [focal]
+```
+
+Necessary: `unit`.
+
+Limits: point: up to 6; focal: up to 1.
+
+Examples: [beeswarm.dd](../examples/beeswarm.dd)
+
+### box-plot
+
+The spread of some groups.
+
+```
+box-plot "Title"
+unit "text"
+box "text" low 10 q1 10 median 10 q3 10 high 10 [focal]
+  outliers 10 20 ...
+```
+
+Necessary: `unit`, `box`.
+
+Limits: box: 2 to 8; focal: up to 1.
+
+Examples: [box-plot.dd](../examples/box-plot.dd)
+
+### treemap
+
+The parts of a total, by area.
+
+```
+treemap "Title"
+unit "text"
+part "text" 10 [focal]
+```
+
+Necessary: `unit`, `part`.
+
+Limits: part: 4 to 8; focal: up to 1.
+
+Examples: [treemap.dd](../examples/treemap.dd)
+
+### marimekko
+
+A total that is divided in two ways.
+
+```
+marimekko "Title"
+unit "text"
+columns "text" "text" ...
+group "text" 10 20 ... [focal "text"]
+```
+
+Necessary: `unit`, `columns`, `group`.
+
+`focal "macOS"` at the end of a group marks one cell: this group, in the column "macOS".
+
+Limits: group: 3 to 8.
+
+Examples: [marimekko.dd](../examples/marimekko.dd)
+
+### radar
+
+Items with a score for each criterion.
+
+```
+radar "Title"
+scale 10
+columns "text" "text" ...
+series "text" 10 20 ... [focal]
+```
+
+Necessary: `scale`, `columns`, `series`.
+
+Limits: series: 1 to 5; focal: up to 1.
+
+Examples: [radar.dd](../examples/radar.dd)
+
+### polar
+
+One value for each category of a cycle.
+
+```
+polar "Title"
+unit "text"
+scale 10
+ray "text" 10 [focal]
+```
+
+Necessary: `unit`, `scale`, `ray`.
+
+Limits: ray: 4 to 8; focal: up to 1.
+
+Examples: [polar.dd](../examples/polar.dd)
+
+### unit-grid
+
+A count out of 100.
+
+```
+unit-grid "Title"
+unit "text"
+filled 10 "text" [focal 10]
+```
+
+Necessary: `unit`, `filled`.
+
+Limits: none.
+
+Examples: [unit-grid.dd](../examples/unit-grid.dd)
+
+## Positions and shapes
+
+### quadrant
+
+Items on two axes. Values are from 0 to 1.
+
+```
+quadrant "Title"
+x "text" "text"
+y "text" "text"
+item "text" x 10 y 10 [focal]
+```
+
+Necessary: `x`, `y`, `item`.
+
+The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. 0 is left or bottom, and 1 is right or top.
+
+Limits: item: 2 to 12; focal: up to 1.
+
+Examples: [quadrant.dd](../examples/quadrant.dd)
+
+### scenarios
+
+Four possible futures on two axes.
+
+```
+scenarios "Title"
+x "text" "text"
+y "text" "text"
+scenario top-left|top-right|bottom-left|bottom-right "text" "text" [focal]
+```
+
+Necessary: `x`, `y`, `scenario`.
+
+The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top.
+
+Limits: scenario: 4; focal: up to 1.
+
+Examples: [scenarios.dd](../examples/scenarios.dd)
+
+### exploded
+
+The parts of one object, from bottom to top. Sizes are width, depth and height.
+
+```
+exploded "Title"
+part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [focal]
+  detail "text" size 10 10 10 at 10 10 [round]
+```
+
+Necessary: `part`.
+
+Limits: part: 2 to 5; focal: up to 1.
+
+Examples: [exploded.dd](../examples/exploded.dd)
+
+### axonometric-plan
+
+A floor or a site. The positions are real positions, not layout.
+
+```
+axonometric-plan "Title"
+unit "text"
+plate 10 10
+room "text" ["text"] at 10 10 size 10 10 [focal]
+  box ["text"] at 10 10 size 10 10 [height 10]
+  rack ["text"] at 10 10 size 10 10 [height 10]
+building "text" ["text"] at 10 10 size 10 10 [height 10] [focal]
+box ["text"] at 10 10 size 10 10 [height 10]
+rack ["text"] at 10 10 size 10 10 [height 10]
+wall at 10 10 to 10 10
+road at 10 10 to 10 10
+tree at 10 10
+```
+
+Necessary: `plate`, `room` or `building`.
+
+`at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know.
+
+Limits: rooms or buildings: 1 to 8; boxes: up to 40; focal: up to 1.
+
+Examples: [axonometric-plan.dd](../examples/axonometric-plan.dd)
+

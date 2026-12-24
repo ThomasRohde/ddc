@@ -1,0 +1,18 @@
+architecture "The database is not in the subnet"
+about "The checkout service in one network reaches its database and its secrets through private endpoints in a second network."
+
+admin "Subscription"
+  admin "Resource group"
+    managed sql "SQL" "managed"
+    managed kv "Key Vault" "managed"
+    network hub "VNet hub"
+      network snetapp "Subnet: app"
+        service app "Checkout API" "container" focal
+    network spoke "VNet spoke"
+      network snetpe "Subnet: endpoints"
+        endpoint pesql "SQL endpoint" "10.1.2.4" for sql
+        endpoint pekv "Vault endpoint" "10.1.2.5" for kv
+
+app -> pesql "SQL:1433" focal
+app -> pekv "HTTPS"
+hub -> spoke "PEERING" peering

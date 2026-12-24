@@ -1,0 +1,28 @@
+architecture "Payments platform"
+about "A web client calls a gateway. The gateway sends payments to the core services."
+
+input web "Web client" "browser"
+service gw "API gateway" "https:443" focal
+
+zone "Core services"
+  service pay "Payments" "java:8080"
+  service ledger "Ledger" "java:8081"
+  service fraud "Fraud check" "python:9000"
+
+zone "Data"
+  store db "Ledger DB" "postgres:5432"
+  store bus "Event bus" "kafka:9092"
+
+external psp "Card network" "iso 20022"
+
+web -> gw "HTTPS"
+gw -> pay "POST /pay" focal
+gw -> ledger "GET /bal"
+pay -> fraud "SCORE"
+pay -> ledger "BOOK"
+pay -> psp "AUTHORISE"
+pay -> bus "EVENT" async
+ledger -> db "WRITE"
+
+main web -> gw -> pay -> ledger -> db
+rank fraud ledger psp

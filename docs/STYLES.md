@@ -1,0 +1,53 @@
+# Styles
+
+A style controls the look of a diagram. The text of the diagram does not name a style. You select it when you run the program:
+
+```sh
+ddc diagram.dd --style blueprint
+ddc diagram.dd --style our-brand.json
+```
+
+| Style | Look |
+| --- | --- |
+| `editorial` | The original diagram-design look: quiet paper, thin lines and one orange accent. |
+| `editorial-dark` | The original look on dark paper. |
+| `blueprint` | A technical drawing: white lines on blue grid paper, square corners and capitals. |
+| `signal` | A bold look for slides: solid colours, thick lines, round corners and large text. |
+
+## Make a style
+
+Write a JSON file. `extends` names the style that you start from. Then write only the parts that change:
+
+```json
+{
+  "extends": "signal",
+  "name": "our-brand",
+  "palette": { "accent": "#005f73", "link": "#5b3f8c" },
+  "fonts": { "title": "Georgia, serif" },
+  "shape": { "radius": 2 },
+  "boxes": { "store": { "shape": "cylinder" } }
+}
+```
+
+`ddc` examines the style first. An unknown name, a wrong colour and text that is too weak to read are errors.
+
+## Parts
+
+| Part | Controls |
+| --- | --- |
+| `palette` | Seven colours: `paper`, `surface`, `ink`, `muted`, `soft`, `accent`, `link`. Write each one as a hex value with 6 digits. |
+| `fonts` | Font lists for `title`, `sans` and `mono`. |
+| `em` | Average width of a character for each font, in em. Change it if your font is wide or narrow. |
+| `webFonts` | Address of the web fonts for HTML pages. It can be empty. |
+| `background` | `plain`, `grid` or `dots`. |
+| `text` | Font, size, weight, tracking, capitals and colour of each text role. |
+| `boxes` | Fill, stroke, width, dash, radius and shape of each box role. |
+| `lines` | Stroke, width, dash and arrowhead of each line role. |
+| `focal` | What changes on the most important items. |
+| `optional` | What changes on optional nodes. |
+| `shape` | Corner radius of boxes, corner radius of arrows, and arrowhead length. |
+| `node` | Smallest size of a node, the space around its text, and the alignment. |
+
+A colour is a palette name (`"ink"`), a palette name with an opacity (`"ink@0.05"`), a hex value or `"none"`. A shape is `rect`, `pill`, `cylinder` or `cut`.
+
+The names of all roles are at the top of `src/scene.ts`. The full base style is in `src/styles/index.ts`.

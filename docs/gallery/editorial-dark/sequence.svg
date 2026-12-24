@@ -1,0 +1,63 @@
+<svg viewBox="0 0 488 632" width="488" height="632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-title sequence-desc">
+<title id="sequence-title">Pay with a card</title>
+<desc id="sequence-desc">The shop asks the bank to approve a card, then tells the shopper the result.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="sequence-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker><marker id="sequence-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f08a59"/></marker></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<rect x="48" y="196" width="392" height="244" rx="4" fill="rgba(245,245,245,0.04)" stroke="rgba(245,245,245,0.22)" stroke-width="1"/>
+<line x1="92" y1="88" x2="92" y2="536" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="244" y1="88" x2="244" y2="536" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="396" y1="88" x2="396" y2="536" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="240" y="128" width="8" height="296" fill="#2d3142"/><rect x="240" y="128" width="8" height="296" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+<rect x="392" y="168" width="8" height="216" fill="#2d3142"/><rect x="392" y="168" width="8" height="216" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+<rect x="48" y="196" width="32" height="16" rx="2" fill="#2d3142" stroke="rgba(245,245,245,0.22)" stroke-width="1"/>
+<text x="64" y="207" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ALT</text>
+<line x1="48" y1="320" x2="440" y2="320" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="92" y1="132" x2="240" y2="132" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+<line x1="248" y1="172" x2="392" y2="172" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+<line x1="392" y1="256" x2="248" y2="256" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
+<line x1="240" y1="296" x2="92" y2="296" stroke="#f08a59" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#sequence-arrow1)"/>
+<line x1="392" y1="380" x2="248" y2="380" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
+<line x1="240" y1="420" x2="92" y2="420" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
+<path d="M 244,484 L 260,484 Q 268,484 268,492 L 268,500 Q 268,508 260,508 L 244,508" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+<rect x="84" y="198" width="96" height="12" rx="2" fill="#2d3142"/>
+<rect x="84" y="198" width="96" height="12" rx="2" fill="rgba(245,245,245,0.04)"/>
+<text x="88" y="207" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[card approved]</text>
+<rect x="56" y="324" width="90" height="12" rx="2" fill="#2d3142"/>
+<rect x="56" y="324" width="90" height="12" rx="2" fill="rgba(245,245,245,0.04)"/>
+<text x="60" y="333" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[card refused]</text>
+<rect x="134" y="113" width="60" height="12" rx="2" fill="#2d3142"/>
+<text x="164" y="122" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POST /PAY</text>
+<rect x="288" y="153" width="60" height="12" rx="2" fill="#2d3142"/>
+<text x="318" y="162" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AUTHORISE</text>
+<rect x="296" y="237" width="52" height="12" rx="2" fill="#2d3142"/>
+<rect x="296" y="237" width="52" height="12" rx="2" fill="rgba(245,245,245,0.04)"/>
+<text x="322" y="246" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APPROVED</text>
+<rect x="142" y="277" width="52" height="12" rx="2" fill="#2d3142"/>
+<rect x="142" y="277" width="52" height="12" rx="2" fill="rgba(245,245,245,0.04)"/>
+<text x="168" y="286" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">201 PAID</text>
+<rect x="298" y="361" width="48" height="12" rx="2" fill="#2d3142"/>
+<rect x="298" y="361" width="48" height="12" rx="2" fill="rgba(245,245,245,0.04)"/>
+<text x="322" y="370" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REFUSED</text>
+<rect x="154" y="401" width="28" height="12" rx="2" fill="#2d3142"/>
+<rect x="154" y="401" width="28" height="12" rx="2" fill="rgba(245,245,245,0.04)"/>
+<text x="168" y="410" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">402</text>
+<rect x="276" y="490" width="60" height="12" rx="2" fill="#2d3142"/>
+<text x="306" y="499" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WRITE LOG</text>
+<rect x="36" y="24" width="112" height="64" rx="6" fill="#2d3142"/><rect x="36" y="24" width="112" height="64" rx="6" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/><text x="92" y="60" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shopper</text>
+<rect x="188" y="24" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="244" y="60" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shop API</text>
+<rect x="340" y="24" width="112" height="64" rx="6" fill="#2d3142"/><rect x="340" y="24" width="112" height="64" rx="6" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.30)" stroke-width="1"/><text x="396" y="60" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bank</text>
+<line x1="24" y1="560" x2="464" y2="560" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="585" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="96" y="576" width="20" height="12" rx="3" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/>
+<text x="128" y="585" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">User or input</text>
+<rect x="224" y="576" width="20" height="12" rx="3" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="256" y="585" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Service</text>
+<rect x="320" y="576" width="20" height="12" rx="3" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.30)" stroke-width="1"/>
+<text x="352" y="585" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">External</text>
+<line x1="92" y1="602" x2="120" y2="602" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+<text x="128" y="605" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Call</text>
+<line x1="176" y1="602" x2="204" y2="602" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
+<text x="212" y="605" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Return</text>
+<line x1="268" y1="602" x2="296" y2="602" stroke="#f08a59" stroke-width="1.4" marker-end="url(#sequence-arrow1)"/>
+<text x="304" y="605" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Most important message</text>
+</svg>

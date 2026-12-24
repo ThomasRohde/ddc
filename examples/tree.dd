@@ -1,0 +1,10 @@
+tree "Payment system parts"
+about "The payment system has two parts: a front and a core."
+
+node "Payments"
+  node "Front"
+    node "Checkout page"
+    node "Card form"
+  node "Core"
+    node "Ledger" "books all money" focal
+    node "Fraud check"

@@ -1,0 +1,10 @@
+scatter "Team size and lead time"
+about "Larger teams need more time. One small team is an exception."
+x "People in the team"
+y "Lead time, days"
+
+point "Payments" x 5 y 4
+point "Accounts" x 7 y 6
+point "Search" x 9 y 9
+point "Mobile" x 12 y 14
+point "Risk" x 4 y 13 focal

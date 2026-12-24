@@ -1,0 +1,9 @@
+quadrant "What to do first"
+about "The cache gives a large effect for little work."
+x "Easy" "Hard"
+y "Small" "Large"
+
+item "Cache" x 0.2 y 0.9 focal
+item "Rewrite" x 0.9 y 0.8
+item "New logo" x 0.3 y 0.1
+item "Dark mode" x 0.5 y 0.3

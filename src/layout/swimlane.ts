@@ -1,0 +1,29 @@
+import type { Model } from '../language/check.ts';
+import type { LineRole, Mark } from '../scene.ts';
+import { lineHeight, nodeSize, wrap, type Style } from '../style.ts';
+import { isFocal, items, labelMark, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { layoutGraph, type Graph } from './graph.ts';
+
+export function swimlane(m: Model, style: Style): Drawing {
+  const lanes = items(m, 'lane'), steps = items(m, 'step'), index = new Map(steps.map((x, i) => [x.id!, i])), id = (l: string[]) => l.map(x => index.get(x)!);
+  const sizes = steps.map(x => nodeSize(style, x.args[0], x.args[1])), main = m.hints.find(h => h.kind === 'main')?.ids ?? [];
+  const g: Graph = {
+    nodes: steps.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1, lane: lanes.indexOf(x.parent!) })), groups: [], peerings: [],
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') || l.flags.has('async') }; }),
+    main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)), lanes: lanes.map(l => l.args[0]),
+  };
+  const p = layoutGraph(g, style), marks: Mark[] = [], first = p.lanes[0], last = p.lanes.at(-1)!, line = (role: LineRole, x1: number, y1: number, x2: number, y2: number): Mark => ({ t: 'line', role, points: [{ x: x1, y: y1 }, { x: x2, y: y2 }] });
+  p.lanes.forEach((b, i) => { marks.push(line(i ? 'rule' : 'axis', b.x, b.y, b.x + b.w, b.y)); const text = wrap(style, 'lane', lanes[i].args[0], p.laneTitle - 24), lh = lineHeight(style, 'lane') * 1.2;
+    text.forEach((t, k) => marks.push(textMark('lane', t, b.x + 12, middle(style, 'lane', b.y + b.h / 2 - text.length * lh / 2 + k * lh, lh)))); });
+  marks.push(line('axis', last.x, last.y + last.h, last.x + last.w, last.y + last.h), line('axis', first.x + p.laneTitle, first.y, first.x + p.laneTitle, last.y + last.h));
+  const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : 'flow';
+  m.links.forEach((l, i) => marks.push({ t: 'line', role: role(l.flags), points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) }));
+  m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
+  steps.forEach((x, i) => marks.push({ t: 'box', role: 'step', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x) }));
+  const legend: LegendEntry[] = [], used = (k: string) => m.links.some(l => !isFocal(l) && role(l.flags) === k);
+  if (steps.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important step' });
+  if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important handoff' });
+  if (used('return')) legend.push({ line: 'return', text: 'Return' });
+  if (used('async')) legend.push({ line: 'async', text: 'Event' });
+  return { marks, area: p.area, legend, crowded: p.crowded };
+}

@@ -1,0 +1,36 @@
+# Notes for people and agents who change this code
+
+```sh
+npm run typecheck
+npm test            # needs Python 3 for the scripts in test/vendor
+npm run gallery     # after a change to a drawing: look at docs/gallery, then commit it
+npm run reference   # after a change to src/language/grammar.ts
+```
+
+## Structure
+
+The text goes through four steps. Each step knows nothing about the next one.
+
+1. `src/language`: `grammar.ts` is the language as data. `check.ts` reads the text, finds errors and makes a model.
+2. `src/layout`: one file for each diagram type. It changes the model into marks: boxes, lines and texts. A mark has a role, such as `store` or `return`. It never has a colour.
+3. `src/style.ts` and `src/styles`: a style is data. It gives each role its look. Layouts read only sizes from it.
+4. `src/paint.ts`: writes the marks as SVG or HTML with the style.
+
+Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them.
+
+## Rules
+
+- The same text must give the same drawing on all computers. Do not use `Math.random`, the date, the locale or measured text. Use `textWidth`.
+- A broken limit is an error with a line number and a correction. Do not repair the text silently.
+- No dependencies at run time.
+- A drawing can pass all tests and still read badly. Look at it.
+
+## Add a diagram type
+
+The language already has the type. Write `src/layout/<type>.ts` and add it to `src/layout/index.ts`. Use roles that exist, if they fit. If you add a role in `src/scene.ts`, TypeScript shows each place in the base style that needs it. Then run `npm run gallery` and look at the result in all styles.
+
+If diagram-design has a `verify-*` script for the type, copy it to `test/vendor` and add it to `test/original.test.ts`.
+
+## Why there is no layout library
+
+`beautiful-mermaid` uses ELK. ELK is 1.6 MB, and neither has a main path, swimlanes, Gantt or waterfall. A diagram here has 9 nodes at most, so a program can try many positions and keep the best one.

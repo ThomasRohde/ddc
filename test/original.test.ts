@@ -1,0 +1,34 @@
+// Examines the drawings with the scripts from diagram-design. They need Python 3.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, test } from 'node:test';
+import { cases, examples } from '../scripts/drawable.ts';
+import { compile, STYLES } from '../src/index.ts';
+import { randomDiagrams } from './random.ts';
+
+const vendor = path.join(import.meta.dirname, 'vendor/diagram-design'), skill = 'skills/diagram-design/scripts', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-'));
+after(() => fs.rmSync(dir, { recursive: true, force: true }));
+const run = (script: string, files: string[]) => {
+  assert.ok(files.length); const r = spawnSync('python3', ['-B', path.join(vendor, script), ...files], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.error?.message ?? `${r.stdout}\n${r.stderr}`.split('\n').filter(l => !/^OK/.test(l)).join('\n'));
+};
+const write = (name: string, text: string, style: string) => { const r = compile(text, { style, slug: name }); assert.ok(r.ok, JSON.stringify(r.errors)); const f = path.join(dir, style, `${name}.html`); fs.writeFileSync(f, r.html); return f; };
+
+const known = [...examples, ...cases], styles = Object.keys(STYLES);
+for (const style of styles) fs.mkdirSync(path.join(dir, style));
+const files = known.flatMap(d => styles.map(style => ({ ...d, style, file: write(d.name, d.text, style) })));
+const random = randomDiagrams(20261224, 60).map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
+
+for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['random diagrams', random]] as const) {
+  test(`self_check: ${what}`, () => run(`${skill}/self_check.py`, list));
+  test(`verify_geometry: ${what}`, () => run(`${skill}/verify_geometry.py`, list));
+}
+// The scripts below examine the original look itself, for example its corner radius and its colours. Thus they do not apply to the other styles.
+const original = files.filter(f => f.style === 'editorial');
+// The original does not permit a total below zero. This language does, so that case is not in the list.
+test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && f.name !== 'waterfall-numbers').map(f => f.file)));
+test('verify-architecture-containment', () => run('scripts/verify-architecture-containment.py', original.filter(f => /^(containment|two-networks)$/.test(f.name)).map(f => f.file)));
+test('lint-skin', () => run('scripts/lint-skin.py', original.map(f => f.file)));

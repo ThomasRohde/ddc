@@ -1,0 +1,170 @@
+// The language as data. The checker reads this table, and REFERENCE.md is made from it.
+//
+// Pattern notation
+//   id            a new id                 ref / refs     an id (or more) that is declared elsewhere
+//   ref@a+b       the id must be kind a or b   text, num, signed, date, when (a date or a number), word
+//   x?            optional                 a|b|c          one of these words
+//   key:atom      a named value            [key:atom]     an optional named value
+//   {a b}         optional flags
+// Named values and flags can be in any order after the first values.
+
+export type Stmt = { p: string; in?: string[] };          // `in` is the list of permitted parents; '' is the top level
+export type Limit = { of: string[]; max?: number; min?: number; noun?: string; fix?: string };
+export type Type = {
+  family: string; from: string; use: string; note?: string;               // `from` is the reference file in diagram-design
+  stmts: Stmt[]; link?: string; loop?: boolean; hints?: boolean;
+  full?: string[];                                         // blocks that must not be empty
+  links?: number; label?: number; focal?: number; limits?: Limit[];
+};
+
+const s = (p: string, ...parents: string[]): Stmt => ({ p, in: parents.length ? parents : [''] });
+const SPLIT = 'Make an overview diagram and a detail diagram.';
+const lim = (of: string, min: number | undefined, max?: number, noun?: string, fix = SPLIT): Limit => ({ of: of.split(' '), min, max, noun, fix });
+const FLOW = '[text] [icon:word] {async focal return}';
+const nodes = (tail: string, ...parents: string[]) => ['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] ${tail}`, ...parents));
+const NODES = 'input service store external security';
+
+const G = 'Boxes and arrows', T = 'Time and order', B = 'Blocks and boards', H = 'Hierarchy and sets', D = 'Charts', P = 'Positions and shapes';
+
+const table = (row: string, extra: Partial<Type>): Partial<Type> => ({ stmts: [s('unit text'), s('columns texts'), s(row)], focal: 1, ...extra });
+
+export const TYPES: Record<string, Type> = {
+  // ---------------------------------------------------------------- Boxes and arrows
+  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network.',
+    stmts: [s('zone text'), s('admin text', '', 'admin'), s('network id text', '', 'admin', 'network'), ...nodes('{focal optional}', '', 'zone', 'network'),
+      s('managed id text text? [icon:word] {focal}', 'admin'), s('endpoint id text text? for:ref@managed {focal}', 'network')],
+    link: '[text] {async focal return peering}', loop: true, hints: true, full: ['zone', 'admin'], links: 12, label: 14,
+    limits: [lim(NODES + ' managed endpoint', 2, 9, 'nodes'), lim('zone', 0, 3), lim('admin', 0, 2), lim('network', 0, 4)] },
+  'architecture-delta': { family: G, from: 'architecture-delta', use: 'The same system before and after a change.', note: '`before` and `after` are the names of the two versions. An item with no flag did not change. If an arrow goes to a new place, mark the old arrow `removed` and the new arrow `added`.',
+    stmts: [s('before text'), s('after text'), ...nodes('[was:text] {focal added removed moved}', '')],
+    link: '[text] [was:text] {async focal return added removed}', loop: true, hints: true, links: 10, label: 14,
+    limits: [lim(NODES, 2, 8, 'nodes'), lim('before', 1, 1), lim('after', 1, 1)] },
+  'it-state': { family: G, from: 'it-state', use: 'The current IT landscape and its problems.',
+    stmts: [s('zone text'), ...nodes('{focal}', 'zone'), s('footer text text? [icon:word]')], link: FLOW, full: ['zone'], links: 12, label: 8,
+    limits: [lim('zone', 2, 4), lim(NODES, 2, 20, 'nodes'), lim('footer', 0, 3)] },
+  'high-level': { family: G, from: 'high-level', use: 'A data platform from sources to users, by phase.',
+    stmts: [s('source id text text? [icon:word]'), s('phase text'), s('component id text text? [icon:word] {focal}', 'phase'), s('bar id text text? [icon:word]'), s('crosscut text text? [icon:word]')],
+    link: FLOW, full: ['phase'], links: 14, label: 14, limits: [lim('source', 1, 4), lim('phase', 2, 6), lim('component', 2, 9), lim('bar', 0, 1), lim('crosscut', 0, 3)] },
+  'dp-integration': { family: G, from: 'dp-integration', use: 'What connects to a data platform, and with which protocol.',
+    stmts: [s('source id text text? [icon:word]'), s('platform text'), s('bar id text text? [icon:word] {focal}', 'platform'), s('component id text text? [icon:word] {focal}', 'platform'), s('consumer id text text? [icon:word]'), s('footer text text? [icon:word]')],
+    link: FLOW, full: ['platform'], links: 24, label: 14, limits: [lim('source', 0, 6), lim('consumer', 0, 6), lim('platform', 1, 1), lim('bar component', 1, 6, 'platform items'), lim('footer', 0, 3)] },
+  medallion: { family: G, from: 'medallion', use: 'Data tiers, from raw data to archive.',
+    stmts: [s('tier id text text? {focal archive}'), s('tool text', 'tier'), s('format text', 'tier'), s('writer text', 'tier'), s('example texts', 'tier'), s('path text text')],
+    link: '[text] {focal async}', links: 5, label: 14, focal: 2, limits: [lim('tier', 3, 6), lim('path', 0, 2)] },
+  deployment: { family: G, from: 'deployment', use: 'Where the software runs.',
+    stmts: [s('zone text'), s('host id text text? [copies:num] {focal}', 'zone'), s('artifact text text?', 'host')], link: FLOW, loop: true, hints: true, full: ['zone'], links: 8, label: 14,
+    limits: [lim('zone', 1, 3), lim('host', 1, 6), lim('artifact', 0, 9)] },
+  dependency: { family: G, from: 'dependency', use: 'What depends on what.',
+    stmts: [s('package id text text? {focal}'), s('external id text text?')], link: '[text] {return focal}', loop: true, hints: true, links: 14, label: 14,
+    limits: [lim('package external', 2, 9, 'nodes')] },
+  'arc-diagram': { family: G, from: 'dependency', use: 'Dependencies along one line. The order of the lines is the order on the page.',
+    stmts: [s('package id text')], link: '[text] {return focal}', links: 14, label: 14, focal: 1, limits: [lim('package', 3, 9)] },
+  flowchart: { family: G, from: 'flowchart', use: 'Steps and decisions.',
+    stmts: [s('start id text'), s('step id text text? {focal}'), s('decision id text {focal}'), s('merge id'), s('end id text {focal}')], link: '[text] {focal return}', loop: true, hints: true, links: 12, label: 14,
+    limits: [lim('start step decision end', 2, 9, 'nodes'), lim('start', 1, 1), lim('end', 1)] },
+  state: { family: G, from: 'state', use: 'States and the events that change them.',
+    stmts: [s('state id text text? {initial final focal}')], link: '[text] {focal return}', loop: true, hints: true, links: 12, label: 28, limits: [lim('state', 2, 9)] },
+  swimlane: { family: G, from: 'swimlane', use: 'Who does which step.',
+    stmts: [s('lane text'), s('step id text text? {focal}', 'lane')], link: '[text] {focal return async}', loop: true, hints: true, full: ['lane'], links: 12, label: 14, limits: [lim('lane', 2, 5), lim('step', 2, 9)] },
+  process: { family: G, from: 'process', use: 'Who does what, with which data and tools.', note: '`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "FIN". `in` and `out` are the data that a task receives and makes.',
+    stmts: [s('stage id text {focal}'), s('lane text code:text'), s('task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}', 'lane')], link: FLOW, full: ['lane'], links: 12, label: 14, focal: 3,
+    limits: [lim('lane', 1, 6), lim('stage', 2, 12), lim('task', 2, 12)] },
+  'data-flow': { family: G, from: 'data-flow', use: 'How data moves between roles. The syntax is the same as process.', note: '`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "ENG". `in` and `out` are the data that a task receives and makes.',
+    stmts: [s('stage id text {focal}'), s('lane text code:text'), s('task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}', 'lane')], link: FLOW, full: ['lane'], links: 12, label: 14, focal: 3,
+    limits: [lim('lane', 1, 4), lim('stage', 2, 6), lim('task', 2, 9)] },
+  loop: { family: G, from: 'loop', use: 'A cycle that writes to a shared centre.',
+    stmts: [s('hub text text?'), s('station text text? [writes:text] {focal}')], focal: 1, limits: [lim('hub', 1, 1), lim('station', 5, 8)] },
+  sankey: { family: G, from: 'sankey', use: 'Where a quantity goes.', note: 'Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.',
+    stmts: [s('unit text'), s('stage text'), s('node id text', 'stage')], link: 'num {focal}', full: ['stage'], links: 12, focal: 2, limits: [lim('unit', 1, 1), lim('stage', 3, 3), lim('node', 3, 8)] },
+  er: { family: G, from: 'er', use: 'Entities and their relations.', note: 'A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.',
+    stmts: [s('entity id text {focal}'), s('field text {key ref}', 'entity')], link: '[text] from:text to:text {focal}', hints: true, links: 12, label: 14, focal: 1, limits: [lim('entity', 2, 8)] },
+  'db-schema': { family: G, from: 'db-schema', use: 'Tables, columns and foreign keys.', note: 'The text of a column is its SQL type. `references books id` means the column `id` in the table `books`. `cascade` means that these rows are deleted with the row they refer to. A column name can be used again in a different table.',
+    stmts: [s('schema text'), s('table id text', '', 'schema'), s('column word text [references:word,word] {key unique required cascade}', 'table'), s('more num', 'table'), s('index text', 'table')],
+    full: ['table', 'schema'], limits: [lim('table', 1, 5)] },
+  'uml-class': { family: G, from: 'uml-class', use: 'Classes, their members and their relations.', note: 'Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.',
+    stmts: [s('class id text {focal}'), s('abstract id text {focal}'), s('interface id text {focal}'), s('field text', 'class', 'abstract'), s('method text', 'class', 'abstract', 'interface')],
+    link: 'extends|implements|owns|has|uses|knows [text] [from:text] [to:text]', hints: true, links: 8, label: 14, focal: 1, limits: [lim('class abstract interface', 2, 7, 'classes')] },
+  sbgn: { family: G, from: 'sbgn', use: 'A biological process.',
+    stmts: [s('compartment text'), s('molecule id text text? {focal}', '', 'compartment'), s('process id text {focal}', '', 'compartment'), s('sink id', '', 'compartment')], link: '{reversible modulates}', loop: true, hints: true, links: 16,
+    limits: [lim('compartment', 0, 1), lim('molecule', 1, 7), lim('process', 1, 6), lim('sink', 0, 2)] },
+  'schedule-network': { family: G, from: 'schedule-network', use: 'Task order. The program calculates the critical path.',
+    stmts: [s('unit text'), s('task id text num')], link: '', loop: true, links: 12, focal: 0, limits: [lim('unit', 1, 1), lim('task', 2, 8)] },
+  wardley: { family: G, from: 'wardley', use: 'How visible and how mature each component is. Values are from 0 to 1.', note: '`visible 1` is near the user. `evolution 0` is new, and `evolution 1` is a common product. `to` is where the component moves.',
+    stmts: [s('component id text text? visible:num evolution:num [to:num]')], link: '', links: 12, focal: 0, limits: [lim('component', 2, 9)] },
+
+  // ---------------------------------------------------------------- Time and order
+  sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
+    stmts: [...['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] {focal}`)), s('alt text'), s('else text'), s('opt text'), s('loop text')],
+    link: 'text {async focal return}', full: ['alt', 'else', 'opt', 'loop'], links: 12, label: 14, limits: [lim(NODES, 2, 5, 'participants')] },
+  gantt: { family: T, from: 'gantt', use: 'Tasks with dates.',
+    stmts: [s('phase text'), s('task text date to:date {focal}', 'phase'), s('marker text date')], full: ['phase'], focal: 1, limits: [lim('task', 1, 12)] },
+  timeline: { family: T, from: 'timeline', use: 'Events on a date line or a number line.', note: '`unit` is necessary only if you use numbers, not dates.',
+    stmts: [s('unit text'), s('event text when [note:text] {focal}'), s('span text when to:when'), s('break when to:when')], focal: 1, limits: [lim('event', 2, 9), lim('span', 0, 8), lim('break', 0, 2)] },
+  'route-strip': { family: T, from: 'timeline', use: 'Places along a road, pipe or cable, to scale.',
+    stmts: [s('unit text'), s('site text at:num as:terminal|station|junction|enclosure|chamber|support basis:measured|surveyed|estimated {focal}'), s('drop text at:num basis:measured|surveyed|estimated'), s('span num to:num as:buried|duct|aerial|surface|indoor|subsea basis:measured|surveyed|estimated'), s('break num to:num')], focal: 1,
+    limits: [lim('unit', 1, 1), lim('site', 2, 9), lim('span', 1, 8), lim('drop', 0, 6), lim('break', 0, 2)] },
+  steps: { family: T, from: 'steps', use: 'A short method with numbered steps.', stmts: [s('step text text? [icon:word] {focal}')], focal: 1, limits: [lim('step', 3, 7)] },
+  'git-graph': { family: T, from: 'git-graph', use: 'Branches, commits and merges, in time order.', note: '`from` needs the id of a commit or a merge, not of a branch. The order of the lines is the order in time. A merge goes on the receiving branch.',
+    stmts: [s('branch id text [from:ref@commit+merge]'), s('commit id text? on:ref@branch [tag:text] {focal}'), s('merge id text? on:ref@branch from:ref@commit+merge [tag:text] {focal}')], limits: [lim('branch', 2, 5), lim('commit merge', 4, 16, 'commits')] },
+  'procedure-chart': { family: T, from: 'procedure-chart', use: 'What happens to each document in an office procedure.', note: '`by` is the role of the person who does the step. The document moves only when there is a `move` line. `copy a to b` writes data from one document in another.',
+    stmts: [s('office id text'), s('document id text [copies:num] [source:text] [final:text]'), s('step text by:text [time:text] {focal}'),
+      s('create ref@document at:ref@office', 'step'), s('move ref@document to:ref@office', 'step'), ...['handle', 'inspect', 'delay', 'file', 'destroy'].map(k => s(`${k} ref@document text?`, 'step')), s('copy ref@document to:ref@document', 'step')],
+    limits: [lim('office', 1, 4), lim('document', 1, 3), lim('step', 2, 12), lim('move', 0, 6), lim('create move handle inspect delay file destroy copy', 1, 24, 'activities')] },
+  'event-modeling': { family: T, from: 'event-modeling', use: 'Commands, events and views, by stage.',
+    stmts: [s('stage text'), s('command text {focal}', 'stage'), s('event text {focal}', 'stage'), s('view text {focal}', 'stage')], full: ['stage'], limits: [lim('stage', 2, 6)] },
+
+  // ---------------------------------------------------------------- Blocks and boards
+  kanban: { family: B, from: 'kanban', use: 'Work by state.', note: '`limit` is the largest permitted number of cards. The second text of a card is its number, its owner or a reason. `more 9` means nine more cards that are not shown.', stmts: [s('column text [limit:num]'), s('card text text? {blocked waiting done}', 'column'), s('more num', 'column')], focal: 0, limits: [lim('column', 2, 5), lim('card', 1, 12)] },
+  journey: { family: B, from: 'journey', use: 'What a person does and feels.', note: '`high` means happy, and `low` means annoyed or sad. `pain` names the problem.',
+    stmts: [s('persona text'), s('stage text feeling:high|neutral|low'), s('action text', 'stage'), s('touchpoint text', 'stage'), s('note text', 'stage'), s('pain text', 'stage')], full: ['stage'], focal: 0, limits: [lim('persona', 1, 1), lim('stage', 3, 6), lim('pain', 0, 2)] },
+  'service-blueprint': { family: B, from: 'service-blueprint', use: 'What the customer sees, and what is behind it.', note: 'Each stage must have `customer`, `frontstage` and `backstage`. Write "Not applicable" if there is nothing. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.',
+    stmts: [s('stage text'), ...['evidence', 'customer', 'frontstage', 'backstage', 'support'].map(k => s(`${k} text text? {focal}`, 'stage'))], full: ['stage'], focal: 1, limits: [lim('stage', 4, 6)] },
+  'story-map': { family: B, from: 'story-map', use: 'User stories by activity and release.',
+    stmts: [s('release id text'), s('activity text'), s('step text', 'activity'), s('story text text? in:ref@release {risk}', 'activity')], full: ['activity'], focal: 0, limits: [lim('release', 1, 3), lim('activity', 1, 5), lim('story', 1, 12)] },
+  'requirement-traceability': { family: B, from: 'requirement-traceability', use: 'Requirements, their design and their tests. A missing link shows as a gap.',
+    stmts: [s('requirement text text source:text [citation:text] {focal}'), s('satisfied text text', 'requirement'), s('verified text text', 'requirement')], focal: 1, limits: [lim('requirement', 1, 6)] },
+  'dp-security-matrix': { family: B, from: 'dp-security-matrix', use: 'Which role has which access.', note: 'Each component needs one line for each role. `rw` is read and write. The second text replaces the usual word in the cell.',
+    stmts: [s('role id text text?'), s('component text text?'), s('access ref@role full|rw|read|none text? {focal}', 'component')], full: ['component'], focal: 1, limits: [lim('role', 2, 6), lim('component', 2, 12)] },
+  layers: { family: B, from: 'layers', use: 'Layers from top to bottom.', stmts: [s('axis text'), s('layer text text? [tag:text] {focal}')], focal: 1, limits: [lim('layer', 3, 6), lim('axis', 0, 1)] },
+  fishbone: { family: B, from: 'fishbone', use: 'The causes of one effect.', stmts: [s('effect text'), s('category text {focal}'), s('cause text', 'category')], full: ['category'], focal: 1, limits: [lim('effect', 1, 1), lim('category', 2, 6)] },
+  'packet-structure': { family: B, from: 'packet-structure', use: 'The bit fields of a header.', note: '`bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from, or "Illustrative".', stmts: [s('bits num'), s('source text'), s('field text num {focal}')], focal: 1, limits: [lim('bits', 1, 1), lim('source', 1, 1), lim('field', 1, 9)] },
+
+  // ---------------------------------------------------------------- Hierarchy and sets
+  tree: { family: H, from: 'tree', use: 'A hierarchy. The indent shows the parent.', stmts: [s('node text text? {focal}', '', 'node')], focal: 1, limits: [lim('node', 2)] },
+  'org-chart': { family: H, from: 'org-chart', use: 'Who is responsible for what.', note: '`gap` is a responsibility that nobody has. Teams and people can be below a team or a person.', stmts: ['team', 'person', 'gap', 'gate'].map(k => s(`${k} text text? [scope:text] {focal}`, '', 'team', 'person')).concat(s('note text')), focal: 1, limits: [lim('team person gap gate', 2, 12, 'nodes'), lim('note', 0, 2)] },
+  nested: { family: H, from: 'nested', use: 'One thing in another thing.', stmts: [s('level text text? {focal}', '', 'level')], focal: 1, limits: [lim('level', 2)] },
+  venn: { family: H, from: 'venn', use: 'What two or three sets have in common.', stmts: [s('set id text text? [size:num]'), s('overlap refs text {focal}')], focal: 1, limits: [lim('set', 2, 3)] },
+  pyramid: { family: H, from: 'pyramid', use: 'Levels, with the most important at the top.', stmts: [s('axis text'), s('layer text text? {focal}')], focal: 1, limits: [lim('layer', 3, 6)] },
+  funnel: { family: H, from: 'pyramid', use: 'How many are left after each stage.', stmts: [s('unit text'), s('stage text num {focal}')], focal: 1, limits: [lim('unit', 1, 1), lim('stage', 3, 6)] },
+
+  // ---------------------------------------------------------------- Charts
+  bar: { family: D, from: 'bar', use: 'One value, or two values, for each category.', ...table('bar text nums {focal}', { limits: [lim('unit', 1, 1), lim('bar', 2, 8)] }) } as Type,
+  'stacked-bar': { family: D, from: 'bar', use: 'A total and its parts, for each category.', ...table('bar text nums', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('bar', 2, 8)] }), focal: 0 } as Type,
+  dumbbell: { family: D, from: 'bar', use: 'The distance between two values.', ...table('row text nums', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('row', 4, 8)] }), focal: 0 } as Type,
+  waterfall: { family: D, from: 'waterfall', use: 'How a start total becomes an end total.',
+    stmts: [s('unit text'), s('total text num'), s('subtotal text num'), s('change text signed {focal}')], focal: 1, limits: [lim('unit', 1, 1), lim('total subtotal change', 3, 8, 'bars', 'Put the small changes in one "Other" bar.'), lim('subtotal', 0, 1)] },
+  line: { family: D, from: 'line', use: 'A trend.', ...table('series text nums {focal}', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('series', 1, 5)] }) } as Type,
+  slopegraph: { family: D, from: 'line', use: 'The change between two states.', ...table('series text nums {focal}', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('series', 4, 10)] }) } as Type,
+  ridgeline: { family: D, from: 'line', use: 'One distribution for each series.', ...table('series text nums {focal}', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('series', 3, 12)] }) } as Type,
+  streamgraph: { family: D, from: 'line', use: 'A total and its parts, over many periods.', ...table('series text nums {focal}', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('series', 2, 6)] }) } as Type,
+  bump: { family: D, from: 'line', use: 'Changes of rank.', note: 'The numbers are ranks. 1 is the first place. In each column, use each rank one time.', stmts: [s('columns texts'), s('series text nums {focal}')], focal: 1, limits: [lim('columns', 1, 1), lim('series', 4, 8)] },
+  heatmap: { family: D, from: 'heatmap', use: 'A value for each row and column.', note: '`focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue".', stmts: [s('unit text'), s('columns texts'), s('row text nums [focal:text]')], focal: 0, limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('row', 3, 7)] },
+  scatter: { family: D, from: 'scatter', use: 'Two values for each item.', stmts: [s('x text'), s('y text'), s('point text x:num y:num {focal}')], focal: 1, limits: [lim('x', 1, 1), lim('y', 1, 1), lim('point', 5, 30)] },
+  bubble: { family: D, from: 'scatter', use: 'Three values for each item.', stmts: [s('x text'), s('y text'), s('size text'), s('point text x:num y:num size:num {focal}')], focal: 1, limits: [lim('x', 1, 1), lim('y', 1, 1), lim('size', 1, 1), lim('point', 5, 15)] },
+  beeswarm: { family: D, from: 'scatter', use: 'One dot for each measured value.', stmts: [s('unit text'), s('values nums'), s('point text num {focal}')], focal: 1, limits: [lim('unit', 1, 1), lim('point', 0, 6)] },
+  'box-plot': { family: D, from: 'scatter', use: 'The spread of some groups.', stmts: [s('unit text'), s('box text low:num q1:num median:num q3:num high:num {focal}'), s('outliers nums', 'box')], focal: 1, limits: [lim('unit', 1, 1), lim('box', 2, 8)] },
+  treemap: { family: D, from: 'treemap', use: 'The parts of a total, by area.', stmts: [s('unit text'), s('part text num {focal}')], focal: 1, limits: [lim('unit', 1, 1), lim('part', 4, 8, undefined, 'Put the small parts in one "Other" part.')] },
+  marimekko: { family: D, from: 'treemap', use: 'A total that is divided in two ways.', note: '`focal "macOS"` at the end of a group marks one cell: this group, in the column "macOS".', ...table('group text nums [focal:text]', { limits: [lim('unit', 1, 1), lim('columns', 1, 1), lim('group', 3, 8)] }), focal: 0 } as Type,
+  radar: { family: D, from: 'radar', use: 'Items with a score for each criterion.', stmts: [s('scale num'), s('columns texts'), s('series text nums {focal}')], focal: 1, limits: [lim('scale', 1, 1), lim('columns', 1, 1), lim('series', 1, 5)] },
+  polar: { family: D, from: 'polar', use: 'One value for each category of a cycle.', stmts: [s('unit text'), s('scale num'), s('ray text num {focal}')], focal: 1, limits: [lim('unit', 1, 1), lim('scale', 1, 1), lim('ray', 4, 8)] },
+  'unit-grid': { family: D, from: 'unit-grid', use: 'A count out of 100.', stmts: [s('unit text'), s('filled num text [focal:num]')], focal: 0, limits: [lim('unit', 1, 1), lim('filled', 1, 1)] },
+
+  // ---------------------------------------------------------------- Positions and shapes
+  quadrant: { family: P, from: 'quadrant', use: 'Items on two axes. Values are from 0 to 1.', note: 'The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. 0 is left or bottom, and 1 is right or top.', stmts: [s('x text text'), s('y text text'), s('item text x:num y:num {focal}')], focal: 1, limits: [lim('x', 1, 1), lim('y', 1, 1), lim('item', 2, 12)] },
+  scenarios: { family: P, from: 'quadrant', use: 'Four possible futures on two axes.', note: 'The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top.', stmts: [s('x text text'), s('y text text'), s('scenario top-left|top-right|bottom-left|bottom-right text text {focal}')], focal: 1, limits: [lim('x', 1, 1), lim('y', 1, 1), lim('scenario', 4, 4)] },
+  exploded: { family: P, from: 'exploded', use: 'The parts of one object, from bottom to top. Sizes are width, depth and height.',
+    stmts: [s('part text text? size:num,num,num [level:num] [corner:num] {round focal}'), s('detail text size:num,num,num at:num,num {round}', 'part')], focal: 1, limits: [lim('part', 2, 5)] },
+  'axonometric-plan': { family: P, from: 'axonometric-plan', use: 'A floor or a site. The positions are real positions, not layout.', note: '`at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know.',
+    stmts: [s('unit text'), s('plate num num'), s('room text text? at:num,num size:num,num {focal}'), s('building text text? at:num,num size:num,num [height:num] {focal}'), s('box text? at:num,num size:num,num [height:num]', '', 'room'), s('rack text? at:num,num size:num,num [height:num]', '', 'room'), s('wall at:num,num to:num,num'), s('road at:num,num to:num,num'), s('tree at:num,num')],
+    focal: 1, limits: [lim('plate', 1, 1), lim('room building', 1, 8, 'rooms or buildings'), lim('box rack building', 0, 40, 'boxes')] },
+};

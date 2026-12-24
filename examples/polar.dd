@@ -1,0 +1,10 @@
+polar "Support cases by weekday"
+about "Monday has twice as many cases as Friday."
+unit "cases"
+scale 100
+
+ray "Mon" 88 focal
+ray "Tue" 61
+ray "Wed" 55
+ray "Thu" 52
+ray "Fri" 44

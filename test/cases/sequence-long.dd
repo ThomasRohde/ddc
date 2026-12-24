@@ -1,0 +1,21 @@
+sequence "Bearer call with refresh"
+about "The client calls the API with a token. If the token is too old, the client gets a new token and tries again."
+
+input client "Client" "SPA and SDK"
+service api "Resource API" "bearer gate" focal
+security auth "Identity provider" "token and refresh"
+store cache "Session cache" "redis"
+external audit "Audit service" "partner"
+
+client -> api "GET /RESOURCE"
+api -> cache "LOOK UP TOKEN"
+cache -> api "SESSION" return
+opt "the session is too old, or it was removed by an administrator"
+  client -> auth "POST /TOKEN"
+  auth -> auth "CHECK SECRET"
+  auth -> client "200 NEW TOKEN" return
+loop "for each page"
+  client -> api "GET /PAGE"
+  api -> client "200 PAGE" return focal
+api -> audit "AUDIT EVENT" async
+audit -> audit "STORE FOR 5 YR"

@@ -1,0 +1,11 @@
+kanban "Platform team"
+about "One card is blocked, and the Doing column is full."
+
+column "To do"
+  card "Upgrade Kafka" "PLT-14"
+  more 9
+column "Doing" limit 2
+  card "Move secrets to vault" "PLT-9, Ana" blocked
+  card "New login page" "PLT-11, Bo"
+column "Done"
+  card "Remove old VPN" "PLT-3" done

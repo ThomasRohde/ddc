@@ -1,0 +1,16 @@
+journey "Open a bank account"
+about "The customer is happy until the identity check."
+persona "New customer, 24 years"
+
+stage "Find" feeling neutral
+  action "Compares banks"
+  touchpoint "Search engine"
+stage "Apply" feeling high
+  action "Fills in a short form"
+  touchpoint "App"
+stage "Prove identity" feeling low
+  action "Takes a photo of a passport"
+  touchpoint "App"
+  pain "Photo rejected 3 times"
+stage "Use" feeling high
+  action "Makes a first payment"

@@ -1,0 +1,23 @@
+procedure-chart "Expense claim"
+about "The claim waits two days for approval. Then finance files it."
+
+office requester "Requester"
+office approver "Approver"
+office finance "Finance office"
+document claim "Expense claim" copies 1 final "Filed for 5 years"
+document voucher "Payment voucher"
+
+step "Completes claim" by "Employee"
+  create claim at requester
+step "Takes claim to approver" by "Employee"
+  move claim to approver
+step "Waits for a signature" by "Manager" time "2 days" focal
+  delay claim
+step "Checks receipt" by "Manager"
+  inspect claim
+step "Sends to finance" by "Manager"
+  move claim to finance
+step "Writes voucher" by "Clerk"
+  create voucher at finance
+  copy claim to voucher
+  file claim

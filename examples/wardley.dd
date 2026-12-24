@@ -1,0 +1,13 @@
+wardley "AI assistant"
+about "Agent orchestration moves from custom work to a product."
+
+component answer "Answer in the flow of work" visible 0.95 evolution 0.4
+component chat "Chat UI" visible 0.8 evolution 0.65
+component agent "Agent orchestration" visible 0.55 evolution 0.3 to 0.55
+component llm "LLM API" visible 0.35 evolution 0.7
+component gpu "GPU compute" visible 0.1 evolution 0.9
+
+answer -> chat
+chat -> agent
+agent -> llm
+llm -> gpu

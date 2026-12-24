@@ -1,0 +1,39 @@
+<svg viewBox="0 0 576 460" width="576" height="460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="swimlane-title swimlane-desc">
+<title id="swimlane-title">Approve a new system</title>
+<desc id="swimlane-desc">A business owner asks for a system. Architecture and security review it before purchase.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="swimlane-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="swimlane-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="swimlane-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#ffd166"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#swimlane-bg)"/>
+<line x1="24" y1="24" x2="552" y2="24" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<text x="36" y="87" fill="#c4d8ee" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">BUSINESS OWNER</text>
+<line x1="24" y1="144" x2="552" y2="144" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="36" y="207" fill="#c4d8ee" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">ARCHITECTURE</text>
+<line x1="24" y1="264" x2="552" y2="264" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="36" y="327" fill="#c4d8ee" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">SECURITY</text>
+<line x1="24" y1="384" x2="552" y2="384" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<line x1="148" y1="24" x2="148" y2="384" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<line x1="248" y1="116" x2="248" y2="172" stroke="#f2f7fd" stroke-width="1" marker-end="url(#swimlane-arrow)"/>
+<line x1="248" y1="236" x2="248" y2="292" stroke="#ffd166" stroke-width="1.6" marker-end="url(#swimlane-arrow1)"/>
+<path d="M 320,324 L 456,324 L 456,236" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#swimlane-arrow)"/>
+<line x1="456" y1="172" x2="456" y2="116" stroke="#f2f7fd" stroke-width="1" marker-end="url(#swimlane-arrow)"/>
+<path d="M 388,204 L 356,204 L 356,84 L 320,84" fill="none" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#swimlane-arrow)"/>
+<rect x="255" y="243" width="52" height="12" rx="2" fill="#173a63"/>
+<text x="281" y="252" fill="#ffd166" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HANDOFF</text>
+<rect x="463" y="153" width="56" height="12" rx="2" fill="#173a63"/>
+<text x="491" y="162" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APPROVED</text>
+<rect x="363" y="138" width="44" height="12" rx="2" fill="#173a63"/>
+<text x="385" y="147" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REWORK</text>
+<rect x="176" y="52" width="144" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="248" y="88" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REQUEST SYSTEM</text>
+<rect x="388" y="52" width="136" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="456" y="88" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SIGN CONTRACT</text>
+<rect x="176" y="172" width="144" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="248" y="208" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CHECK FIT</text>
+<rect x="388" y="172" width="136" height="64" fill="#173a63"/><rect x="388" y="172" width="136" height="64" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/><text x="456" y="208" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">DECIDE</text>
+<rect x="176" y="292" width="144" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="248" y="328" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ASSESS RISK</text>
+<line x1="24" y1="408" x2="552" y2="408" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="433" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="96" y="424" width="20" height="12" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<text x="128" y="433" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Most important step</text>
+<line x1="248" y1="430" x2="276" y2="430" stroke="#ffd166" stroke-width="1.6" marker-end="url(#swimlane-arrow1)"/>
+<text x="284" y="433" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Most important handoff</text>
+<line x1="420" y1="430" x2="448" y2="430" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#swimlane-arrow)"/>
+<text x="456" y="433" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
+</svg>

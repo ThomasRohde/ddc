@@ -1,0 +1,5 @@
+unit-grid "Migration progress"
+about "64 of 100 services use the new platform."
+unit "services"
+
+filled 64 "On the new platform"

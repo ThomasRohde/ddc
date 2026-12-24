@@ -1,0 +1,18 @@
+sequence "Pay with a card"
+about "The shop asks the bank to approve a card, then tells the shopper the result."
+
+input shopper "Shopper"
+service shop "Shop API"
+external bank "Bank"
+
+shopper -> shop "POST /pay"
+shop -> bank "AUTHORISE"
+
+alt "card approved"
+  bank -> shop "APPROVED" return
+  shop -> shopper "201 PAID" return focal
+else "card refused"
+  bank -> shop "REFUSED" return
+  shop -> shopper "402" return
+
+shop -> shop "WRITE LOG"

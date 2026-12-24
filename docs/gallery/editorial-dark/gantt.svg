@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1000 464" width="1000" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gantt-title gantt-desc">
+<title id="gantt-title">Diagram compiler plan</title>
+<desc id="gantt-desc">The language comes first. The five diagram types follow in three phases.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<rect x="24" y="76" width="952" height="98" rx="6" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<text x="36" y="89" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LANGUAGE</text>
+<rect x="24" y="186" width="952" height="98" rx="6" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<text x="36" y="199" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">GRID TYPES</text>
+<rect x="24" y="296" width="952" height="62" rx="6" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<text x="36" y="309" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">GRAPH TYPES</text>
+<text x="342" y="33" fill="#f5f5f5" font-size="9" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Jan 2027</text>
+<line x1="480" y1="24" x2="480" y2="366" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="618.5" y="33" fill="#f5f5f5" font-size="9" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Feb</text>
+<line x1="757" y1="24" x2="757" y2="366" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="860.5" y="33" fill="#f5f5f5" font-size="9" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Mar</text>
+<text x="207" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">4</text>
+<line x1="273" y1="60" x2="273" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="276" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">11</text>
+<line x1="342" y1="60" x2="342" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="345" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">18</text>
+<line x1="411" y1="60" x2="411" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="414" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">25</text>
+<line x1="480" y1="60" x2="480" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="483" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">1</text>
+<line x1="549" y1="60" x2="549" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="552" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">8</text>
+<line x1="619" y1="60" x2="619" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="622" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">15</text>
+<line x1="688" y1="60" x2="688" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="691" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">22</text>
+<line x1="757" y1="60" x2="757" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="760" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">1</text>
+<line x1="826" y1="60" x2="826" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="829" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">8</text>
+<line x1="895" y1="60" x2="895" y2="366" stroke="rgba(245,245,245,0.05)" stroke-width="0.6"/>
+<text x="898" y="56" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">15</text>
+<line x1="204" y1="64" x2="964" y2="64" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="204" y1="24" x2="204" y2="366" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="895" y1="64" x2="895" y2="372" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="855" y="374" width="80" height="12" rx="2" fill="#2d3142"/>
+<text x="895" y="383" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FIRST RELEASE</text>
+<text x="36" y="118" fill="#f08a59" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agree the syntax</text>
+<rect x="204" y="102" width="118" height="24" rx="4" fill="#2d3142"/><rect x="204" y="102" width="118" height="24" rx="4" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
+<text x="36" y="154" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Write the parser</text>
+<rect x="273" y="138" width="119" height="24" rx="4" fill="#2d3142"/><rect x="273" y="138" width="119" height="24" rx="4" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="36" y="228" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waterfall and Gantt</text>
+<rect x="411" y="212" width="119" height="24" rx="4" fill="#2d3142"/><rect x="411" y="212" width="119" height="24" rx="4" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="36" y="264" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Sequence and swimlane</text>
+<rect x="480" y="248" width="188" height="24" rx="4" fill="#2d3142"/><rect x="480" y="248" width="188" height="24" rx="4" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="36" y="338" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">Architecture</text>
+<rect x="619" y="322" width="256" height="24" rx="4" fill="#2d3142"/><rect x="619" y="322" width="256" height="24" rx="4" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1"/>
+<line x1="24" y1="412" x2="976" y2="412" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="437" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="96" y="428" width="20" height="12" rx="3" fill="#2d3142"/><rect x="96" y="428" width="20" height="12" rx="3" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
+<text x="128" y="437" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Most important task</text>
+<rect x="256" y="428" width="20" height="12" rx="3" fill="#2d3142"/><rect x="256" y="428" width="20" height="12" rx="3" fill="rgba(191,192,192,0.15)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="288" y="437" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Task</text>
+</svg>
