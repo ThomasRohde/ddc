@@ -1,0 +1,25 @@
+dependency "TypeScript monorepo"
+about "Shared types are used by four packages, and utils closes a loop."
+
+package web "web" "apps/web"
+package admin "admin" "apps/admin"
+package api "api" "services/api"
+package ui "ui-kit" "packages/ui-kit"
+package types "shared-types" "packages/shared-types" focal
+package db "db" "services/db"
+package tokens "tokens" "packages/tokens"
+package utils "utils" "packages/utils"
+external zod "zod" "v3.23, npm"
+
+web -> api
+web -> ui
+admin -> api
+admin -> ui
+api -> types
+api -> db
+ui -> types
+ui -> tokens
+db -> types
+types -> utils
+types -> zod
+utils -> types "CYCLE" return focal

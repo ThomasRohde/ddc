@@ -1,0 +1,17 @@
+flowchart "Should you write this as a skill?"
+about "Repeated work that is useful in other projects becomes a skill."
+
+start new "New workflow"
+step manual "Do it manually once"
+decision repeat "Will you repeat it more than 3 times?"
+decision reuse "Reusable across projects?"
+end oneoff "One-off"
+end note "Project note"
+end skill "Write a skill" focal
+
+new -> manual
+manual -> repeat
+repeat -> oneoff "NO"
+repeat -> reuse "YES"
+reuse -> note "NO"
+reuse -> skill "YES" focal

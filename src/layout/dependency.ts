@@ -1,0 +1,27 @@
+import type { Model } from '../language/check.ts';
+import type { Mark } from '../scene.ts';
+import { nodeSize, type Style } from '../style.ts';
+import { isFocal, items, labelMark, type Drawing, type LegendEntry } from './common.ts';
+import { layoutGraph, type Graph } from './graph.ts';
+
+export function dependency(m: Model, style: Style): Drawing {
+  const nodes = items(m, 'package', 'external'), index = new Map(nodes.map((x, i) => [x.id!, i])), id = (l: string[]) => l.map(x => index.get(x)!), main = m.hints.find(h => h.kind === 'main')?.ids ?? [];
+  // The badge shows how many items use this one.
+  const extra = nodes.map(x => { const n = m.links.filter(l => l.to === x.id).length; return { tag: style.node.tags && x.kind === 'external' ? 'EXTERNAL' : undefined, badge: n ? `${n} IN` : undefined }; });
+  const sizes = nodes.map((x, i) => nodeSize(style, x.args[0], x.args[1], extra[i])), w = Math.max(...sizes.map(s => s.w));
+  const g: Graph = {
+    down: true, groups: [], peerings: [], nodes: nodes.map((x, i) => ({ id: x.id!, w, h: Math.max(...sizes.map(s => s.h)), group: -1 })),
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') }; }),
+    main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
+  };
+  const p = layoutGraph(g, style), marks: Mark[] = [], legend: LegendEntry[] = [];
+  m.links.forEach((l, i) => marks.push({ t: 'line', role: l.flags.has('return') ? 'return' : 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) }));
+  m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
+  nodes.forEach((x, i) => marks.push({ t: 'box', role: x.kind === 'external' ? 'external' : 'service', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x), ...extra[i] }));
+  if (nodes.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
+  if (!style.node.tags && nodes.some(x => x.kind === 'external')) legend.push({ box: 'external', text: 'External' });
+  legend.push({ line: 'flow', text: 'Uses' });
+  const back = m.links.find(l => l.flags.has('return')); if (back) legend.push({ line: 'return', focal: isFocal(back), text: 'Closes a loop' });
+  if (extra.some(e => e.badge)) legend.push({ chip: 'IN', text: 'Number of items that use it' });
+  return { marks, area: p.area, legend, crowded: p.crowded };
+}
