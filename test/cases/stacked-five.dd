@@ -1,0 +1,11 @@
+stacked-bar "Work by type"
+about "Unplanned work takes more time each month."
+unit "person-days"
+columns "Features" "Corrections" "Support" "Security updates" "Meetings"
+
+bar "Jan" 60 20 15 4 12
+bar "Feb" 55 24 18 0 12
+bar "Mar" 48 30 22 9 13
+bar "Apr" 40 33 28 3 2
+bar "May" 38 35 30 2 1
+bar "Jun" 30 41 36 1 1

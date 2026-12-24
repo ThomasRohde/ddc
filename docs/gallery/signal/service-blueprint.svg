@@ -50,6 +50,6 @@
 </g>
 <line x1="24" y1="472" x2="952" y2="472" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="498" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
-<line x1="92" y1="494" x2="120" y2="494" stroke="rgba(20,33,61,0.75)" stroke-width="3"/>
-<text x="128" y="498" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Line of visibility: the customer sees only what is above it</text>
+<rect x="96" y="488" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="128" y="498" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The customer waits for this job</text>
 </svg>

@@ -5,4 +5,4 @@ set want "Users want it"
 set can "We can build it"
 set pays "It pays"
 overlap want can "Nice demo"
-overlap want can pays "Build this first" focal
+overlap want can pays "Build this first" focal "All three are true here"

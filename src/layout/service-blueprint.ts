@@ -20,6 +20,5 @@ export function serviceBlueprint(m: Model, style: Style): Drawing {
     const line = LINES[kind]; if (line && !(kind === 'backstage' && rows.at(-1)![0] === 'backstage')) { const at = y + 14, clear = line.role === 'visibility';
       marks.push({ t: 'line', role: clear ? 'limit' : 'divider', points: [{ x: -4, y: at }, { x: right, y: at }], data: { role: line.role } }); if (clear) marks.push(textMark('zone', line.text, left, middle(style, 'zone', at, 0))); y += 28; } else y += 12;
   }
-  const legend = [{ line: 'limit' as const, text: 'Line of visibility: the customer sees only what is above it' }];
-  return { marks, area: { x: left, y: 0, w: right - left, h: y - 12 }, legend };
+  return { marks, area: { x: left, y: 0, w: right - left, h: y - 12 }, legend: [] };
 }

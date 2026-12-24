@@ -18,7 +18,7 @@ export function pyramid(m: Model, style: Style): Drawing {
     marks.push(...block(style, 'name', [l.args[0]], x, top, { anchor }), ...(l.args[1] ? block(style, 'sub', [l.args[1]], x, top + nh + 3, { anchor }) : [])); });
   const right = inside ? BASE / 2 : side + Math.max(...layers.map((_, i) => width(i))); let left = -BASE / 2;
   if (axis) { const w = textWidth(style, 'zone', axis.args[0]), x = -BASE / 2 - 24; marks.push(...upAxis(style, axis.args[0], x, 28, bottom)); left = Math.min(x - 8, x - w / 2); }
-  return { marks, area: { x: left, y: 0, w: right - left, h: bottom }, legend: [] };
+  return { marks, area: { x: left, y: 0, w: right - left, h: bottom }, legend: [], notes: layers.map((l, i) => ({ line: l.line, at: { x: -half(y(i) + h(i)), y: y(i), w: 2 * half(y(i) + h(i)), h: h(i) } })) };
 }
 
 export function funnel(m: Model, style: Style): Drawing {
@@ -30,7 +30,7 @@ export function funnel(m: Model, style: Style): Drawing {
   stages.forEach((s, i) => { const value = `${number(s.args[1])} ${unit}`, focal = isFocal(s); right = Math.max(right, X + textWidth(style, 'value', value));
     marks.push({ t: 'area', role: 'slab', focal, path: [['M', c - w(i) / 2, y(i)], ['L', c + w(i) / 2, y(i)], ['L', c + w(i) / 2, y(i) + H], ['L', c - w(i) / 2, y(i) + H], ['Z']] },
       ...block(style, 'name', names[i], 0, y(i) + (H - names[i].length * nh) / 2, { focal }), textMark('value', value, X, middle(style, 'value', y(i), H), { focal })); });
-  return { marks, area: { x: 0, y: 0, w: right, h: bottom }, legend: [] };
+  return { marks, area: { x: 0, y: 0, w: right, h: bottom }, legend: [], notes: stages.map((s, i) => ({ line: s.line, at: { x: c - w(i) / 2, y: y(i), w: w(i), h: H } })) };
 }
 
 export function layers(m: Model, style: Style): Drawing {

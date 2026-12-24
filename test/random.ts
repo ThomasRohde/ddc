@@ -90,3 +90,22 @@ export const BOARDS: Maker[] = [
   below => file('fishbone', [`effect "${words(below, 2 + below(6))}"`, ...times(2 + below(5), i => [`category "${NAMES[i]}"${i === 1 ? ' focal' : ''}`, ...times(1 + below(3), () => `  cause "${words(below, 1 + below(6))}"`)]).flat()]),
   below => { const bits = [8, 16, 32, 64][below(4)], out: number[] = []; for (let r = 1 + below(2); r > 0; r--) { const a = 1 + below(bits - 2), b = 1 + below(bits - a); out.push(a, b, ...(bits - a - b ? [bits - a - b] : [])); } return file('packet-structure', [`bits ${bits}`, 'source "Illustrative"', ...out.map((n, i) => `field "${NAMES[i]}" ${n}${i === 1 ? ' focal' : ''}`)]); },
 ];
+const row = (below: Below, n: number, top = 100) => times(n, () => below(6) ? below(top * 10) / 10 : 0).join(' ');
+const columns = (n: number, word = 'C') => `columns ${times(n, i => `"${word}${i + 1}"`).join(' ')}`;
+const order = (below: Below, n: number) => { const list = times(n, i => i); for (let i = n - 1; i > 0; i--) { const j = below(i + 1); [list[i], list[j]] = [list[j], list[i]]; } return list; };
+const focus = (below: Below, n: number) => { const k = below(n + 1); return (i: number) => i === k ? ' focal' : ''; };
+
+/** One maker for each chart. */
+export const CHARTS: Maker[] = [
+  below => { const n = 2 + below(7), two = below(2), f = focus(below, n); return file('bar', ['unit "t"', ...(two ? [columns(2)] : []), ...times(n, i => `bar "${NAMES[i]}" ${row(below, 1 + two, 1000)}${f(i)}`)]); },
+  below => { const n = 2 + below(7), k = 2 + below(4); return file('stacked-bar', ['unit "t"', columns(k, 'Part '), ...times(n, i => `bar "${NAMES[i]}" ${row(below, k)}`)]); },
+  below => { const n = 4 + below(5); return file('dumbbell', ['unit "t"', columns(2), ...times(n, i => `row "${NAMES[i]}" ${row(below, 2)}`)]); },
+  below => { const n = 1 + below(5), k = 2 + below(11), f = focus(below, n); return file('line', ['unit "t"', columns(k), ...times(n, i => `series "${NAMES[i]}" ${row(below, k)}${f(i)}`)]); },
+  below => { const n = 4 + below(7), f = focus(below, n); return file('slopegraph', ['unit "t"', columns(2), ...times(n, i => `series "${NAMES[i]}" ${row(below, 2)}${f(i)}`)]); },
+  below => { const n = 3 + below(8), k = 6 + below(12), f = focus(below, n); return file('ridgeline', ['unit "t"', columns(k), ...times(n, i => `series "${NAMES[i]}" ${row(below, k)}${f(i)}`)]); },
+  below => { const n = 4 + below(5), k = 3 + below(5), f = focus(below, n), ranks = times(k, () => order(below, n)); return file('bump', [columns(k), ...times(n, i => `series "${NAMES[i]}" ${ranks.map(r => r[i] + 1).join(' ')}${f(i)}`)]); },
+  below => { const n = 5 + below(6), f = focus(below, n); return file('scatter', ['x "a"', 'y "b"', ...times(n, i => `point "${NAMES[i]}" x ${below(900) / 10} y ${below(9000)}${f(i)}`)]); },
+  below => { const n = 5 + below(6), f = focus(below, n); return file('bubble', ['x "a"', 'y "b"', 'size "c"', ...times(n, i => `point "${NAMES[i]}" x ${below(900) / 10} y ${below(9000)} size ${1 + below(500)}${f(i)}`)]); },
+  below => { const n = below(4), f = focus(below, n); return file('beeswarm', ['unit "t"', `values ${times(20 + below(80), () => below(500) + below(500)).join(' ')}`, ...times(n, i => `point "${NAMES[i]}" ${below(1200)}${f(i)}`)]); },
+  below => { const n = 2 + below(7), f = focus(below, n); return file('box-plot', ['unit "t"', ...times(n, i => { let v = below(100); const [low, q1, median, q3, high] = times(5, () => v += below(60)); return `box "${NAMES[i]}" low ${low} q1 ${q1} median ${median} q3 ${q3} high ${high}${f(i)}`; })]); },
+];

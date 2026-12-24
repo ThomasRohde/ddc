@@ -54,10 +54,10 @@
 <text x="268" y="630" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Service</text>
 <rect x="344" y="620" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2"/>
 <text x="376" y="630" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External</text>
-<line x1="452" y1="626" x2="480" y2="626" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-arrow)"/>
-<text x="488" y="630" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Call</text>
-<line x1="92" y1="650" x2="120" y2="650" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#sequence-arrow)"/>
-<text x="128" y="654" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
-<line x1="192" y1="650" x2="220" y2="650" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-arrow1)"/>
-<text x="228" y="654" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important message</text>
+<line x1="92" y1="650" x2="120" y2="650" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-arrow)"/>
+<text x="128" y="654" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Call</text>
+<line x1="176" y1="650" x2="204" y2="650" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#sequence-arrow)"/>
+<text x="212" y="654" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
+<line x1="276" y1="650" x2="304" y2="650" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-arrow1)"/>
+<text x="312" y="654" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The order is now paid</text>
 </svg>

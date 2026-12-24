@@ -4,4 +4,4 @@ about "A leaked project key can reach one project, not the full company."
 level "Company"
   level "Cloud account"
     level "Project" "payments"
-      level "Leaked key" focal
+      level "Leaked key" focal "What an attacker can reach"

@@ -19,13 +19,13 @@
 <text x="24" y="192" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Neutral</text>
 <line x1="104" y1="248" x2="952" y2="248" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
 <text x="24" y="252" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Unhappy</text>
-<path d="M 204 188 C 312 188 312 128 420 128" fill="none" stroke="#0b6e8f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M 636 248 C 744 248 744 128 852 128" fill="none" stroke="#0b6e8f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M 420 128 C 528 128 528 248 636 248" fill="none" stroke="#c81d4e" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="204" cy="188" r="5" fill="#14213d" stroke="#14213d" stroke-width="1"/>
-<circle cx="420" cy="128" r="5" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<path d="M 204 188 C 312 188 312 128 420 128" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 636 248 C 744 248 744 128 852 128" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 420 128 C 528 128 528 248 636 248" fill="none" stroke="#c81d4e" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="204" cy="188" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="420" cy="128" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
 <circle cx="636" cy="248" r="5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
-<circle cx="852" cy="128" r="5" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<circle cx="852" cy="128" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
 <line x1="24" y1="272" x2="952" y2="272" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="298" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Does</text>
 <text x="204" y="297" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Compares banks</text>

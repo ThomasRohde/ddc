@@ -22,4 +22,5 @@
 <path d="M 370.4 276 L 413.6 276 L 413.6 324 L 370.4 324 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
 <text x="24" y="305" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">FIRST PAYMENT</text>
 <text x="656" y="304" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">900 users</text>
+<text x="435.2" y="220" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Two of three stop here</text>
 </svg>

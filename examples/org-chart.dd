@@ -1,7 +1,7 @@
 org-chart "Who handles a support case"
 about "All cases start at the front desk. Nobody owns night support yet."
 
-team "Front desk" "#support" scope "All new cases" focal
+team "Front desk" "#support" scope "All new cases" focal "Each case starts here"
   team "Payments team" "#payments" scope "Cards, refunds"
     person "Ana" "@ana" scope "Refunds"
   team "Accounts team" "#logins" scope "Login, profile"

@@ -1,0 +1,15 @@
+bubble "Where a failure costs most"
+about "Payments has many requests and the largest error rate."
+x "p95 latency, ms"
+y "Error rate, %"
+size "Requests per second"
+
+point "Gateway" x 85 y 0.5 size 900
+point "Payments" x 260 y 2.8 size 760 focal
+point "Search" x 140 y 0.9 size 620
+point "Accounts" x 180 y 0.7 size 540
+point "Orders" x 320 y 1.1 size 480
+point "Catalogue" x 230 y 1.4 size 320
+point "Reports" x 460 y 0.9 size 60
+point "Mail" x 95 y 2.2 size 140
+point "Images" x 420 y 1.6 size 210

@@ -21,4 +21,5 @@
 <path d="M 386.4 276 L 429.6 276 L 429.6 324 L 386.4 324 Z" fill="rgba(11,110,143,0.20)" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
 <text x="24" y="306" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">First payment</text>
 <text x="672" y="305" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">900 users</text>
+<text x="451.2" y="220" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">Two of three stop here</text>
 </svg>

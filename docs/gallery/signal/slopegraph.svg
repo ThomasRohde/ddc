@@ -1,0 +1,39 @@
+<svg viewBox="0 0 672 456" width="672" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="slopegraph-title slopegraph-desc">
+<title id="slopegraph-title">Response time, 2025 and 2026</title>
+<desc id="slopegraph-desc">Checkout became much slower. The others changed little.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="144" y1="50" x2="144" y2="402" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="524" y1="50" x2="524" y2="402" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="144" y1="201.76" x2="524" y2="240.55" stroke="#0b6e8f" stroke-width="2" data-series="Search" data-from="340" data-to="300"/>
+<circle cx="144" cy="201.76" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="524" cy="240.55" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<line x1="144" y1="386" x2="524" y2="376.3" stroke="#0b6e8f" stroke-width="2" data-series="Login" data-from="150" data-to="160"/>
+<circle cx="144" cy="386" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="524" cy="376.3" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<line x1="144" y1="279.33" x2="524" y2="298.73" stroke="#0b6e8f" stroke-width="2" data-series="Profile" data-from="260" data-to="240"/>
+<circle cx="144" cy="279.33" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="524" cy="298.73" r="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<line x1="144" y1="327.82" x2="524" y2="66" stroke="#c81d4e" stroke-width="4" data-series="Checkout" data-from="210" data-to="480"/>
+<circle cx="144" cy="327.82" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="524" cy="66" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="120" y="332.82" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Checkout" data-end="from">210</text>
+<text x="85" y="332" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Checkout" data-end="from" data-role="name">Checkout</text>
+<text x="120" y="206.76" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Search" data-end="from">340</text>
+<text x="85" y="206" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Search" data-end="from" data-role="name">Search</text>
+<text x="120" y="391" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Login" data-end="from">150</text>
+<text x="85" y="391" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Login" data-end="from" data-role="name">Login</text>
+<text x="120" y="284.33" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Profile" data-end="from">260</text>
+<text x="85" y="284" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-series="Profile" data-end="from" data-role="name">Profile</text>
+<text x="548" y="71" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Checkout" data-end="to">480</text>
+<text x="583" y="71" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Checkout" data-end="to" data-role="name">Checkout</text>
+<text x="548" y="245.55" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Search" data-end="to">300</text>
+<text x="583" y="245" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Search" data-end="to" data-role="name">Search</text>
+<text x="548" y="381.3" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Login" data-end="to">160</text>
+<text x="583" y="381" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Login" data-end="to" data-role="name">Login</text>
+<text x="548" y="303.73" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Profile" data-end="to">240</text>
+<text x="583" y="303" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-series="Profile" data-end="to" data-role="name">Profile</text>
+<text x="144" y="422" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="from" data-state="2025">2025</text>
+<text x="524" y="422" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="to" data-state="2026">2026</text>
+<text x="334" y="42" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ms</text>
+</svg>

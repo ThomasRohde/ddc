@@ -109,6 +109,8 @@ function arrange(marks: Mark[], style: Style): Unit[] {
     const group = (name: string, members: Mark[]) => { const own = ++id, units = walk(members); out.push(units.length === 1 ? units[0] : { id: own, name, units }); };
     for (let i = 0; i < list.length;) {
       const m = list[i++], rest = list.slice(i);
+      // This circle only hides the grid in an SVG. On a slide it would be a separate shape that people move by accident.
+      if (m.t === 'circle' && m.role === 'clear') continue;
       if (m.t === 'group') { if (m.marks.some(q => q.t === 'group')) out.push(...walk(m.marks)); else group(words(m.data.name || m.data.kind || m.data.role || 'group'), m.marks); continue; }
       // The rows come immediately after the table. The box alone is the first unit of the group.
       if (m.t === 'box' && m.role === 'table') { const n = rest.findIndex(q => !inside(area(q), m.box)), rows = n < 0 ? rest : rest.slice(0, n), title = rows.find(q => q.t === 'text'); i += rows.length; const own = ++id, table: Unit = { id: ++id, name: 'Table', mark: m, texts: [] }; out.push({ id: own, name: title?.text ?? 'Table', units: [table, ...walk(rows)] }); continue; }
@@ -144,10 +146,10 @@ function shapes(scene: Scene, style: Style): string {
   const shape = (u: Unit, look: string, body = '', isText = false) => `<p:sp><p:nvSpPr><p:cNvPr id="${u.id}" name="${esc(u.name)}"/><p:cNvSpPr${isText ? ' txBox="1"' : ''}/><p:nvPr/></p:nvSpPr><p:spPr>${look}</p:spPr>${body}</p:sp>`;
   const paragraph = (role: TextRole, text: string, align: string, paint: string, before = 0) => `<a:p><a:pPr algn="${align}">${before ? `<a:spcBef><a:spcPts val="${Math.round(before * s * PT * 100)}"/></a:spcBef>` : ''}</a:pPr><a:r>${font(style, role, s, paint, 'rPr')}<a:t>${esc(text)}</a:t></a:r></a:p>`;
   const body = (wrap: string, left: number, right: number, text: string, top = 0) => `<p:txBody><a:bodyPr wrap="${wrap}" lIns="${emu(left * s)}" tIns="${emu(Math.max(0, top) * s)}" rIns="${emu(right * s)}" bIns="${emu(Math.max(0, -top) * s)}" anchor="ctr"/><a:lstStyle/>${text}</p:txBody>`;
-  const textColor = (m: TextMark) => (m.in && boxLook(style, m.in.role, m.in.focal)[m.role === 'sub' ? 'sub' : 'name']) ?? (m.focal ? style.focal.text : style.text[m.role].color);
+  const textColor = (m: TextMark) => (m.in && boxLook(style, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name']) ?? (m.focal ? style.focal.text : style.text[m.role].color);
 
   const box = (u: Unit, m: BoxMark, texts: TextMark[], special?: BoxLook) => {
-    const look = special ?? (m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional)), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));
+    const look = special ?? (m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional, m.level)), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));
     // Nothing must show through a node. Thus a light tint becomes one solid colour, and the text on it keeps its own colour in all themes.
     const tint = covers && look.fill !== 'none' ? solid(style, look.fill, paper) : null, ink = (ref: string) => tint ? hex(solid(style, ref, tint)) : fill(style, ref);
     const { pad } = style.node, start = (m.align ?? style.node.align) === 'start', side = start ? 'l' : 'ctr', paint = place(onSlide(m.box)) + outline(m.box, look, style) + (tint ? hex(tint) : fill(style, covers ? 'paper' : look.fill)) + stroke(look);
