@@ -38,9 +38,15 @@
 <line x1="24" y1="280" x2="672" y2="280" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="24" y="305" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="100" y="296" width="20" height="12" rx="2" fill="#2d3142"/><rect x="100" y="296" width="20" height="12" rx="2" fill="rgba(245,245,245,0.05)"/>
-<text x="132" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Lowest: 0</text>
-<rect x="216" y="296" width="20" height="12" rx="2" fill="#2d3142"/><rect x="216" y="296" width="20" height="12" rx="2" fill="rgba(245,245,245,0.32)"/>
-<text x="248" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Highest of the others: 4</text>
+<text x="132" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">0</text>
+<rect x="168" y="296" width="20" height="12" rx="2" fill="#2d3142"/><rect x="168" y="296" width="20" height="12" rx="2" fill="rgba(245,245,245,0.118)"/>
+<text x="200" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">1</text>
+<rect x="236" y="296" width="20" height="12" rx="2" fill="#2d3142"/><rect x="236" y="296" width="20" height="12" rx="2" fill="rgba(245,245,245,0.185)"/>
+<text x="268" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">2</text>
+<rect x="304" y="296" width="20" height="12" rx="2" fill="#2d3142"/><rect x="304" y="296" width="20" height="12" rx="2" fill="rgba(245,245,245,0.253)"/>
+<text x="336" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">3</text>
+<rect x="372" y="296" width="20" height="12" rx="2" fill="#2d3142"/><rect x="372" y="296" width="20" height="12" rx="2" fill="rgba(245,245,245,0.32)"/>
+<text x="404" y="306" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">4</text>
 <rect x="100" y="320" width="20" height="12" rx="2" fill="#f08a59"/>
 <text x="132" y="330" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Checkout, Sprint 3: More than all other sprints together</text>
 </svg>

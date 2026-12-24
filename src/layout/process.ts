@@ -11,7 +11,9 @@ export function process(m: Model, style: Style): Drawing {
   const ROW = snap(lineHeight(style, 'category') + 4), KEYS = [['in', 'In'], ['tool', 'Tool'], ['out', 'Out']] as const, KEY = snap(Math.max(...KEYS.map(([, t]) => textWidth(style, 'zone', t))) + 14), PAD = style.node.pad;
   // The facts of a task are in rows, each one with its name.
   const facts = tasks.map(x => KEYS.flatMap(([k, t]) => x.props[k] ? [[t, x.props[k] as string]] : [])), most = Math.max(...facts.map(f => f.length)), extra = { foot: most ? most * ROW + 10 : undefined };
-  const sizes = tasks.map((x, i) => { const s = nodeSize(style, x.args[0], x.args[1], extra); return { ...s, w: snap(Math.max(s.w, ...facts[i].map(([, v]) => KEY + textWidth(style, 'category', v) + 2 * PAD)), 8) }; });
+  const own = tasks.map((x, i) => { const s = nodeSize(style, x.args[0], x.args[1], extra); return { ...s, w: snap(Math.max(s.w, ...facts[i].map(([, v]) => KEY + textWidth(style, 'category', v) + 2 * PAD)), 8) }; });
+  // All tasks have the same width, if the drawing stays on a page.
+  const widest = Math.max(...own.map(s => s.w)), sizes = own.map(s => ({ ...s, w: stages.length * (widest + 48) <= 900 ? widest : s.w }));
   const names = lanes.map(l => l.props.code ? `${l.args[0]} (${l.props.code})` : l.args[0] as string);
   const g: Graph = { nodes: tasks.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1, lane: lanes.indexOf(x.parent!) })), groups: [], peerings: [], lanes: names, cols, widths: stages.map(s => textWidth(style, 'zone', s.args[0]) + 16), main: [], ranks: [],
     edges: m.links.map(l => { const from = index.get(l.from)!, to = index.get(l.to)!; return { from, to, kind: l.flags.has('return') ? 'back' : cols[to] > cols[from] ? 'forward' : 'free', label: l.args[0] ?? null, weight: isFocal(l) ? 2 : 1, dashed: l.flags.has('return') || l.flags.has('async') }; }) };

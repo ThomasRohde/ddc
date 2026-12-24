@@ -4,6 +4,8 @@ about "Data goes through four phases to dashboards. Airflow controls the work."
 source pg "PostgreSQL" "orders" icon postgres
 source sftp "SFTP drop" "partner files" icon files
 
+platform "Shop data"
+
 phase "Ingestion"
   component nifi "NiFi" "collect" icon nifi
 phase "Storage"

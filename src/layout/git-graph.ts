@@ -4,7 +4,11 @@ import { lineHeight, tagSize, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, longest, middle, textMark, type Drawing } from './common.ts';
 
 export function gitGraph(m: Model, style: Style): Drawing {
-  const branches = items(m, 'branch'), commits = items(m, 'commit', 'merge'), id = new Map(commits.map((c, i) => [c.id!, i])), lane = (c: Item) => branches.findIndex(b => b.id === c.props.on), sh = lineHeight(style, 'pointName'), oh = lineHeight(style, 'note');
+  const commits = items(m, 'commit', 'merge'), branches = [...items(m, 'branch')], start = branches.map(b => b.props.from as string | undefined);
+  // Two branches that start at the same commit go to different sides of the first branch. The one with the focus goes up.
+  const twin = start.flatMap((s, n) => s && n && start.indexOf(s) < n && commits.find(c => c.id === s)!.props.on === branches[0].id ? [start.indexOf(s), n] : []).slice(0, 2), hot = (n: number) => commits.some(c => isFocal(c) && c.props.on === branches[n].id);
+  if (twin.length) { const n = hot(twin[0]) ? twin[0] : hot(twin[1]) ? twin[1] : commits.filter(c => c.props.on === branches[twin[0]].id).length < commits.filter(c => c.props.on === branches[twin[1]].id).length ? twin[0] : twin[1]; branches.unshift(...branches.splice(n, 1)); }
+  const id = new Map(commits.map((c, i) => [c.id!, i])), lane = (c: Item) => branches.findIndex(b => b.id === c.props.on), sh = lineHeight(style, 'pointName'), oh = lineHeight(style, 'note');
   const chip = (t: string) => { const { w, h } = tagSize(style, t); return { w: w + 8, h: h + 4 }; };
   const PITCH = snap(Math.max(56, Math.min(104, Math.floor(880 / commits.length)), longest(style, 'pointName', commits.map(c => c.args[0])) + 10, longest(style, 'note', commits.map(c => c.props.why)) + 10, ...commits.map(c => c.props.tag ? chip(c.props.tag).w + 10 : 0)), 8), x = (i: number) => i * PITCH;
   const roomy = (i: number) => [i - 1, i + 1].every(k => !commits[k] || lane(commits[k]) !== lane(commits[i]) || !commits[k].args[0] && !commits[k].props.tag);
@@ -22,8 +26,10 @@ export function gitGraph(m: Model, style: Style): Drawing {
   const y: number[] = []; branches.forEach((_, n) => { y[n] = n ? y[n - 1] + Math.max(80, snap(needs(n - 1, true) + needs(n, false) + 28)) : snap(needs(0, false)); });
   const P = (i: number): Pt => ({ x: x(i), y: y[lane(commits[i])] }), left = -snap(Math.max(...branches.map(b => textWidth(style, 'name', b.args[0]))) + 32), marks: Mark[] = [], notes: Mark[] = [];
 
-  branches.forEach((b, n) => { const own = commits.flatMap((c, i) => c.props.on === b.id ? [i] : []); marks.push({ t: 'line', role: 'grid', points: [{ x: left, y: y[n] + 0 }, { x: x(commits.length - 1) + 16, y: y[n] }] }, textMark('name', b.args[0], left, y[n] - 7)); if (own.length > 1) marks.push({ t: 'line', role: 'branch', points: [P(own[0]), P(own.at(-1)!)] }); });
-  for (const l of links) { const a = P(l.a), b = P(l.b), turn = { x: x(l.at), y: l.at === l.a ? b.y : a.y }; marks.push({ t: 'line', role: 'branch', points: [a, turn, b] }); }
+  // The branch of the most important commit has a stronger line.
+  const fixed = (n: number) => branches[n].props.from !== undefined && commits.some(c => isFocal(c) && lane(c) === n);
+  branches.forEach((b, n) => { const own = commits.flatMap((c, i) => c.props.on === b.id ? [i] : []); marks.push({ t: 'line', role: 'grid', points: [{ x: left, y: y[n] + 0 }, { x: x(commits.length - 1) + 16, y: y[n] }] }, textMark('name', b.args[0], left, y[n] - 7)); if (own.length > 1) marks.push({ t: 'line', role: 'branch', focal: fixed(n), points: [P(own[0]), P(own.at(-1)!)] }); });
+  for (const l of links) { const a = P(l.a), b = P(l.b), turn = { x: x(l.at), y: l.at === l.a ? b.y : a.y }; marks.push({ t: 'line', role: 'branch', focal: fixed(lane(commits[l.merge ? l.a : l.b])), points: [a, turn, b] }); }
   let right = x(commits.length - 1) + 16;
   commits.forEach((c, i) => { const p = P(i), focal = isFocal(c), blocked = busy(i, down[i] ? 1 : -1); if (c.kind === 'merge') marks.push({ t: 'circle', role: 'ring', at: p, r: 10 }); marks.push({ t: 'circle', role: 'dot', focal, at: p, r: 6 });
     // If there are lines on both sides, the text goes beside the line.
