@@ -1,0 +1,20 @@
+sankey "Where 1000 job applications go"
+about "Of 1000 applications, 300 get an interview and 60 get a job. Friends of employees send 360 applications but get 180 of the 300 interviews."
+unit "applications"
+
+stage "Source"
+  node friends "Friends of employees"
+  node web "Website"
+stage "After first check"
+  node interview "Interview"
+stage "Result"
+  node job "Job"
+  node no "Refused after interview"
+  node refused "Refused at once"
+
+friends -> interview 180 focal "Half get an interview; website 19%"
+friends -> refused 180
+web -> interview 120
+web -> refused 520
+interview -> job 60
+interview -> no 240

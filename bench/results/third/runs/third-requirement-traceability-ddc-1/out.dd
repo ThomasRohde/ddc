@@ -1,0 +1,13 @@
+requirement-traceability "Baby monitor requirements"
+about "Three of four baby monitor requirements have a design and a test. N3, nobody else can listen, has neither."
+
+requirement "N1" "The parent hears the baby in 1 second"
+  satisfied "K1" "Direct radio link"
+  verified "P1" "Measure the delay"
+requirement "N2" "The battery lasts 12 hours"
+  satisfied "K2" "Sleep mode"
+  verified "P2" "Run for 12 hours"
+requirement "N3" "Nobody else can listen" focal "No design and no test yet"
+requirement "N4" "The parent sees the room temperature"
+  satisfied "K4" "Sensor"
+  verified "P4" "Compare with a thermometer"

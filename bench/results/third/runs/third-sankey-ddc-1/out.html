@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where 1000 job applications go</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1250px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 1000px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Sankey</p>
+<h1>Where 1000 job applications go</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="applications-title applications-desc">
+<title id="applications-title">Where 1000 job applications go</title>
+<desc id="applications-desc">Of 1000 applications, 300 get an interview and 60 get a job. Friends of employees send 360 applications but get 180 of the 300 interviews.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="202" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SOURCE</text>
+<text x="518" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">AFTER FIRST CHECK</text>
+<text x="834" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">RESULT</text>
+<path d="M 208 147.4 C 360 147.4 360 216.5 512 216.5 L 524 216.5 C 676 216.5 676 223 828 223 L 828 273.4 C 676 273.4 676 266.9 524 266.9 L 512 266.9 C 360 266.9 360 197.8 208 197.8 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 208 225.8 C 360 225.8 360 162.9 512 162.9 L 512 196.5 C 360 196.5 360 259.4 208 259.4 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 208 259.4 C 360 259.4 360 286.9 512 286.9 L 524 286.9 C 676 286.9 676 273.4 828 273.4 L 828 419 C 676 419 676 432.5 524 432.5 L 512 432.5 C 360 432.5 360 405 208 405 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 524 112.5 C 676 112.5 676 83 828 83 L 828 99.8 C 676 99.8 676 129.3 524 129.3 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 524 129.3 C 676 129.3 676 127.8 828 127.8 L 828 195 C 676 195 676 196.5 524 196.5 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 208 97 C 360 97 360 112.5 512 112.5 L 512 162.9 C 360 162.9 360 147.4 208 147.4 Z" fill="rgba(191,69,32,0.28)" stroke="#f5f5f5" stroke-width="1"/>
+<text x="360" y="349" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">520</text>
+<text x="676" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">240</text>
+<text x="360" y="133" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">180</text>
+<text x="325" y="196" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">180</text>
+<text x="312" y="233" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">120</text>
+<text x="676" y="110" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">60</text>
+<rect x="196" y="97" width="12" height="100.8" fill="#2d3142"/>
+<text x="184" y="145" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Friends of employees</text>
+<text x="184" y="160" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">360 applications</text>
+<rect x="196" y="225.8" width="12" height="179.2" fill="#2d3142"/>
+<text x="184" y="313" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Website</text>
+<text x="184" y="328" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">640 applications</text>
+<rect x="512" y="112.5" width="12" height="84" fill="#2d3142"/>
+<text x="518" y="89" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Interview</text>
+<text x="518" y="105" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">300 applications</text>
+<rect x="828" y="83" width="12" height="16.8" fill="#2d3142"/>
+<text x="852" y="89" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Job</text>
+<text x="852" y="104" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">60 applications</text>
+<rect x="828" y="127.8" width="12" height="67.2" fill="#2d3142"/>
+<text x="852" y="151" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Refused after</text>
+<text x="852" y="167" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">interview</text>
+<text x="852" y="182" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">240 applications</text>
+<rect x="828" y="223" width="12" height="196" fill="#2d3142"/>
+<text x="852" y="318" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Refused at once</text>
+<text x="852" y="334" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">700 applications</text>
+<text x="360" y="61" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Half get an</text>
+<text x="360" y="75" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">interview;</text>
+<text x="360" y="89" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">website 19%</text>
+<line x1="24" y1="508" x2="976" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="526" width="16" height="8" fill="rgba(191,69,32,0.28)"/>
+<text x="132" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">From Friends of employees to Interview</text>
+<rect x="384" y="526" width="16" height="8" fill="rgba(79,93,117,0.18)"/>
+<text x="412" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Other flows, in applications</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

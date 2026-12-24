@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small bakery · The Bakehouse takes 60% of the floor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Axonometric plan · 700 × 500 cm</p>
+    <h1>Small bakery · The Bakehouse takes 60% of the floor</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 568" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Small bakery · The Bakehouse takes 60% of the floor</title>
+        <desc id="out-desc">Axonometric floor plan of a 700 by 500 cm bakery: a Bakehouse with an oven and two work tables on the left, a 20 cm wall, and a Shop with a counter on the right.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <g data-axo-plan data-origin="424 72">
+        <g data-plate data-rect="0 0 525 375 0" data-z="0" data-t="6"><path data-role="silhouette" d="M 49 253.5 L 49 253.5 L 424 66 L 424 66 L 949 328.5 L 949 328.5 L 949 334.5 L 949 334.5 L 574 522 L 574 522 L 49 259.5 L 49 259.5 Z" fill="#ffffff"/><path d="M 49 253.5 L 49 253.5 L 574 516 L 574 516 L 574 522 L 574 522 L 49 259.5 L 49 259.5 Z" fill="rgba(45,49,66,0.07)"/><path d="M 574 516 L 574 516 L 949 328.5 L 949 328.5 L 949 334.5 L 949 334.5 L 574 522 L 574 522 Z" fill="rgba(45,49,66,0.15)"/><path d="M 49 253.5 L 49 253.5 L 574 516 L 574 516 L 949 328.5 L 949 328.5 M 574 516 L 574 522" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 49 253.5 L 49 253.5 L 424 66 L 424 66 L 949 328.5 L 949 328.5 L 949 334.5 L 949 334.5 L 574 522 L 574 522 L 49 259.5 L 49 259.5 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g data-room data-name="Bakehouse" data-rect="0 0 315 375 0" data-focal><path d="M 364 411 L 364 411 L 49 253.5 L 49 253.5 L 424 66 L 424 66 L 739 223.5 L 739 223.5 Z" fill="rgba(191,69,32,0.12)"/></g>
+        <g data-room data-name="Shop" data-rect="330 0 525 375 0"></g>
+        <g data-box data-rect="15 15 135 105 0" data-z="6" data-h="32" data-kind="furniture"><path data-role="silhouette" d="M 334 94 L 334 94 L 424 49 L 424 49 L 544 109 L 544 109 L 544 141 L 544 141 L 454 186 L 454 186 L 334 126 L 334 126 Z" fill="#ffffff"/><path d="M 334 94 L 334 94 L 454 154 L 454 154 L 454 186 L 454 186 L 334 126 L 334 126 Z" fill="rgba(45,49,66,0.07)"/><path d="M 454 154 L 454 154 L 544 109 L 544 109 L 544 141 L 544 141 L 454 186 L 454 186 Z" fill="rgba(45,49,66,0.15)"/><path d="M 334 94 L 334 94 L 454 154 L 454 154 L 544 109 L 544 109 M 454 154 L 454 186" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 334 94 L 334 94 L 424 49 L 424 49 L 544 109 L 544 109 L 544 141 L 544 141 L 454 186 L 454 186 L 334 126 L 334 126 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/><path d="M 360.25 130.12 L 427.75 163.88 L 427.75 149.88 L 360.25 116.12 Z" fill="#4f5d75"/></g>
+        <g data-box data-rect="82.5 165 232.5 225 0" data-z="6" data-h="18" data-kind="furniture"><path data-role="silhouette" d="M 281.5 201.75 L 281.5 201.75 L 341.5 171.75 L 341.5 171.75 L 491.5 246.75 L 491.5 246.75 L 491.5 264.75 L 491.5 264.75 L 431.5 294.75 L 431.5 294.75 L 281.5 219.75 L 281.5 219.75 Z" fill="#ffffff"/><path d="M 281.5 201.75 L 281.5 201.75 L 431.5 276.75 L 431.5 276.75 L 431.5 294.75 L 431.5 294.75 L 281.5 219.75 L 281.5 219.75 Z" fill="rgba(45,49,66,0.07)"/><path d="M 431.5 276.75 L 431.5 276.75 L 491.5 246.75 L 491.5 246.75 L 491.5 264.75 L 491.5 264.75 L 431.5 294.75 L 431.5 294.75 Z" fill="rgba(45,49,66,0.15)"/><path d="M 281.5 201.75 L 281.5 201.75 L 431.5 276.75 L 431.5 276.75 L 491.5 246.75 L 491.5 246.75 M 431.5 276.75 L 431.5 294.75" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 281.5 201.75 L 281.5 201.75 L 341.5 171.75 L 341.5 171.75 L 491.5 246.75 L 491.5 246.75 L 491.5 264.75 L 491.5 264.75 L 431.5 294.75 L 431.5 294.75 L 281.5 219.75 L 281.5 219.75 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="82.5 285 232.5 345 0" data-z="6" data-h="18" data-kind="furniture"><path data-role="silhouette" d="M 161.5 261.75 L 161.5 261.75 L 221.5 231.75 L 221.5 231.75 L 371.5 306.75 L 371.5 306.75 L 371.5 324.75 L 371.5 324.75 L 311.5 354.75 L 311.5 354.75 L 161.5 279.75 L 161.5 279.75 Z" fill="#ffffff"/><path d="M 161.5 261.75 L 161.5 261.75 L 311.5 336.75 L 311.5 336.75 L 311.5 354.75 L 311.5 354.75 L 161.5 279.75 L 161.5 279.75 Z" fill="rgba(45,49,66,0.07)"/><path d="M 311.5 336.75 L 311.5 336.75 L 371.5 306.75 L 371.5 306.75 L 371.5 324.75 L 371.5 324.75 L 311.5 354.75 L 311.5 354.75 Z" fill="rgba(45,49,66,0.15)"/><path d="M 161.5 261.75 L 161.5 261.75 L 311.5 336.75 L 311.5 336.75 L 371.5 306.75 L 371.5 306.75 M 311.5 336.75 L 311.5 354.75" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 161.5 261.75 L 161.5 261.75 L 221.5 231.75 L 221.5 231.75 L 371.5 306.75 L 371.5 306.75 L 371.5 324.75 L 371.5 324.75 L 311.5 354.75 L 311.5 354.75 L 161.5 279.75 L 161.5 279.75 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="315 0 330 375 0" data-z="6" data-h="22" data-kind="wall"><path data-role="silhouette" d="M 364 389 L 364 389 L 739 201.5 L 739 201.5 L 754 209 L 754 209 L 754 231 L 754 231 L 379 418.5 L 379 418.5 L 364 411 L 364 411 Z" fill="#ffffff"/><path d="M 364 389 L 364 389 L 379 396.5 L 379 396.5 L 379 418.5 L 379 418.5 L 364 411 L 364 411 Z" fill="rgba(45,49,66,0.07)"/><path d="M 379 396.5 L 379 396.5 L 754 209 L 754 209 L 754 231 L 754 231 L 379 418.5 L 379 418.5 Z" fill="rgba(45,49,66,0.15)"/><path d="M 364 389 L 364 389 L 379 396.5 L 379 396.5 L 754 209 L 754 209 M 379 396.5 L 379 418.5" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 364 389 L 364 389 L 739 201.5 L 739 201.5 L 754 209 L 754 209 L 754 231 L 754 231 L 379 418.5 L 379 418.5 L 364 411 L 364 411 Z" fill="none" stroke="#2d3142" stroke-width="1.0" stroke-linejoin="round"/></g>
+        <g data-box data-rect="390 97.5 435 232.5 0" data-z="6" data-h="22" data-kind="furniture"><path data-role="silhouette" d="M 581.5 355.25 L 581.5 355.25 L 716.5 287.75 L 716.5 287.75 L 761.5 310.25 L 761.5 310.25 L 761.5 332.25 L 761.5 332.25 L 626.5 399.75 L 626.5 399.75 L 581.5 377.25 L 581.5 377.25 Z" fill="#ffffff"/><path d="M 581.5 355.25 L 581.5 355.25 L 626.5 377.75 L 626.5 377.75 L 626.5 399.75 L 626.5 399.75 L 581.5 377.25 L 581.5 377.25 Z" fill="rgba(45,49,66,0.07)"/><path d="M 626.5 377.75 L 626.5 377.75 L 761.5 310.25 L 761.5 310.25 L 761.5 332.25 L 761.5 332.25 L 626.5 399.75 L 626.5 399.75 Z" fill="rgba(45,49,66,0.15)"/><path d="M 581.5 355.25 L 581.5 355.25 L 626.5 377.75 L 626.5 377.75 L 761.5 310.25 L 761.5 310.25 M 626.5 377.75 L 626.5 399.75" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 581.5 355.25 L 581.5 355.25 L 716.5 287.75 L 716.5 287.75 L 761.5 310.25 L 761.5 310.25 L 761.5 332.25 L 761.5 332.25 L 626.5 399.75 L 626.5 399.75 L 581.5 377.25 L 581.5 377.25 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-role="tag" data-name="Bakehouse" data-at="240 66 6"><rect x="556" y="203" width="84" height="32" rx="2" fill="#ffffff" stroke="#bf4520" stroke-width="0.8"/><text data-role="name" x="598" y="219" text-anchor="middle" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Bakehouse</text><text x="598" y="230" text-anchor="middle" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">420 × 500 cm</text></g>
+        <g data-role="tag" data-name="Shop" data-at="450 315 6"><rect x="517" y="432.5" width="84" height="32" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/><text data-role="name" x="559" y="448.5" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Shop</text><text x="559" y="459.5" text-anchor="middle" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">260 × 500 cm</text></g>
+        </g>
+        <text x="439" y="100.5" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Oven</text><text x="439" y="110.5" text-anchor="middle" fill="#4f5d75" font-size="8" font-weight="400" font-family="'Geist Mono', monospace">160 × 120</text>
+        <text x="386.5" y="223.25" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Work table</text><text x="386.5" y="233.25" text-anchor="middle" fill="#4f5d75" font-size="8" font-weight="400" font-family="'Geist Mono', monospace">200 × 80</text>
+        <text x="266.5" y="283.25" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Work table</text><text x="266.5" y="293.25" text-anchor="middle" fill="#4f5d75" font-size="8" font-weight="400" font-family="'Geist Mono', monospace">200 × 80</text>
+        <text x="674.5" y="331.75" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Counter</text><text x="670.5" y="341.75" text-anchor="middle" fill="#4f5d75" font-size="8" font-weight="400" font-family="'Geist Mono', monospace">180 × 60</text>
+        <line x1="33" y1="267.5" x2="558" y2="530" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="38" y1="265" x2="28" y2="270" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="563" y1="527.5" x2="553" y2="532.5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="285.5" y="412.75" text-anchor="end" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">700 cm</text>
+        <line x1="965" y1="342.5" x2="590" y2="530" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="960" y1="340" x2="970" y2="345" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="585" y1="527.5" x2="595" y2="532.5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="787.5" y="450.25" text-anchor="start" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">500 cm</text>
+        <text x="754.5" y="197.25" text-anchor="start" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Wall 20 cm</text>
+        <text x="49" y="528" text-anchor="start" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif">Floor plan to scale, dimensions in cm. Heights are indicative.</text>
+        <text x="49" y="546" text-anchor="start" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif">Outer walls and doors are not shown.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
