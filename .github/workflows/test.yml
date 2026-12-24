@@ -14,6 +14,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: node dist/cli.js examples/sequence.dd -o sequence.svg
+      - name: The command is one file that works alone
+        run: |
+          cp dist/ddc.mjs "$RUNNER_TEMP" && cd "$RUNNER_TEMP"
+          node ddc.mjs help sequence
+          node ddc.mjs example sequence > sequence.dd
+          node ddc.mjs sequence.dd
       - name: The reference agrees with the grammar
         run: npm run --silent reference && git diff --exit-code
