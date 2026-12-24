@@ -4,11 +4,11 @@
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="56" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">hours</text>
-<line x1="56" y1="68" x2="56" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
-<line x1="236" y1="68" x2="236" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
-<line x1="416" y1="68" x2="416" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
-<line x1="596" y1="68" x2="596" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
-<line x1="776" y1="68" x2="776" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="56" y1="305" x2="56" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="236" y1="321" x2="236" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="416" y1="337" x2="416" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="596" y1="363" x2="596" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="776" y1="382" x2="776" y2="384" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
 <path d="M 56 152.6 C 86 149.94 176 141.96 236 136.64 C 296 131.32 356 127.6 416 120.68 C 476 113.77 536 102.6 596 95.15 C 656 87.7 746 79.19 776 76 L 776 139.83 C 746 141.96 656 146.21 596 152.6 C 536 158.98 476 172.28 416 178.13 C 356 183.98 296 183.45 236 187.7 C 176 191.96 86 201 56 203.66 Z" fill="#0b6e8f" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" data-layer="API" data-values="8,8,9,9,10"/>
 <path d="M 56 203.66 C 86 201 176 191.96 236 187.7 C 296 183.45 356 183.98 416 178.13 C 476 172.28 536 158.98 596 152.6 C 656 146.21 746 141.96 776 139.83 L 776 305.79 C 746 301.53 656 286.64 596 280.26 C 536 273.87 476 273.34 416 267.49 C 356 261.64 296 250.47 236 245.15 C 176 239.83 86 237.17 56 235.57 Z" fill="#c81d4e" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" data-layer="Mobile" data-values="5,9,14,20,26"/>
 <path d="M 56 235.57 C 86 237.17 176 239.83 236 245.15 C 296 250.47 356 261.64 416 267.49 C 476 273.34 536 273.87 596 280.26 C 656 286.64 746 301.53 776 305.79 L 776 376 C 746 372.81 656 364.3 596 356.85 C 536 349.4 476 338.23 416 331.32 C 356 324.4 296 320.68 236 315.36 C 176 310.04 86 302.06 56 299.4 Z" fill="#14213d" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" data-layer="Web" data-values="10,11,10,12,11"/>
@@ -19,6 +19,15 @@
 <text x="776" y="400" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-period="Week 5" data-index="4">Week 5</text>
 <text x="56" y="143" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Total 23</text>
 <text x="776" y="66" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Total 47</text>
+<text x="236" y="167" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">8</text>
+<text x="416" y="154" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">9</text>
+<text x="596" y="129" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">9</text>
+<text x="236" y="221" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">9</text>
+<text x="416" y="228" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">14</text>
+<text x="596" y="221" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">20</text>
+<text x="236" y="285" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">11</text>
+<text x="416" y="304" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">10</text>
+<text x="596" y="323" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">12</text>
 <text x="46" y="183" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">8</text>
 <text x="860.8" y="113" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">10</text>
 <text x="46" y="225" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">5</text>
@@ -31,8 +40,8 @@
 <text x="804" y="227" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Mobile</text>
 <line x1="782" y1="340.89" x2="798" y2="340.89" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="804" y="345" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Web</text>
-<text x="845" y="251" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Most of the</text>
-<text x="845" y="268" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">growth</text>
+<text x="804" y="249" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">Most of the</text>
+<text x="804" y="266" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">growth</text>
 <line x1="24" y1="432" x2="892" y2="432" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="458" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Total of 5 periods</text>
 <rect x="180" y="450" width="16" height="8" rx="2" fill="#0b6e8f"/>

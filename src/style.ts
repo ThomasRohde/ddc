@@ -2,7 +2,7 @@
 //
 // Colours are the name of a palette colour ("ink"), a palette colour with an opacity ("ink@0.05"),
 // a hex value ("#1b4f9c") or "none".
-import { AREA_ROLES, BOX_ROLES, LINE_ROLES, TEXT_ROLES, snap, type AreaRole, type BoxRole, type LineRole, type TextRole } from './scene.ts';
+import { AREA_ROLES, BOX_ROLES, LINE_ROLES, TEXT_ROLES, snap, type AreaRole, type BoxRole, type LineRole, type TextMark, type TextRole } from './scene.ts';
 
 export const PALETTE = ['paper', 'surface', 'ink', 'muted', 'soft', 'accent', 'link'] as const;
 export type Palette = Record<typeof PALETTE[number], string>;
@@ -82,6 +82,11 @@ export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook =>
 export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number; series?: number }): AreaLook {
   const a = s.areas[m.role], focal = m.focal && !!a.focal, line = m.series !== undefined && !m.focal ? s.series[m.series % s.series.length] : undefined;
   return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : line && a.fill !== 'none' ? `${line}@${a.fill.split('@')[1] ?? 1}` : a.fill, stroke: m.focal && a.focalStroke || line || a.stroke, width: m.focal && a.focalWidth || a.width };
+}
+/** The colour of a text, if it is not the usual colour of its role. */
+export function textInk(s: Style, m: TextMark): string | undefined {
+  if (m.over) { const under = solid(s, areaLook(s, m.over).fill, s.palette.paper); return contrast(s.palette.ink, under) >= contrast(s.palette.paper, under) ? 'ink' : 'paper'; }
+  return (m.in && boxLook(s, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name']) ?? (m.focal ? s.focal.text : undefined);
 }
 const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'protein', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none', 'bead'];
 

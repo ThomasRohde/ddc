@@ -5,7 +5,7 @@
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#state-bg)"/>
 <line x1="204" y1="90" x2="348" y2="90" stroke="#f2f7fd" stroke-width="1" marker-end="url(#state-arrow)"/>
-<line x1="348" y1="70" x2="204" y2="70" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#state-arrow)"/>
+<line x1="348" y1="70" x2="204" y2="70" stroke="#f2f7fd" stroke-width="1" marker-end="url(#state-arrow)"/>
 <line x1="468" y1="80" x2="632" y2="80" stroke="#f2f7fd" stroke-width="1" marker-end="url(#state-arrow)"/>
 <path d="M 706,48 L 706,26 L 734,26 L 734,48" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#state-arrow)"/>
 <line x1="752" y1="80" x2="824" y2="80" stroke="#f2f7fd" stroke-width="1" marker-end="url(#state-arrow)"/>

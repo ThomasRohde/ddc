@@ -10,10 +10,12 @@ export function state(m: Model, style: Style): Drawing {
   const sizes = states.map(x => nodeSize(style, x.args[0], x.args[1])), main = m.hints.find(h => h.kind === 'main')?.ids ?? [], first = states.findIndex(x => x.flags.has('initial')), last = states.flatMap((x, i) => x.flags.has('final') ? [i] : []);
   // A state that only goes back to where it came from is a detour. It can be above or below that state.
   const aside = (l: Link) => !l.flags.has('return') && l.from !== l.to && !main.includes(l.to) && m.links.every(q => q === l || (q.from !== l.to && q.to !== l.to) || (q.from === l.to && q.to === l.from && q.flags.has('return'))) && m.links.some(q => q.from === l.to && q.to === l.from) && !states[index.get(l.to)!].flags.has('final');
+  // A state that has only one neighbour, and is not on the main path, can also be directly below or above it.
+  const side = (l: Link) => !main.includes(l.to) && l.from !== l.to && m.links.every(q => q === l || q.from !== l.to && q.to !== l.to) && m.links.some(q => q !== l && q.from === l.from);
   // The start dot and the end rings are small nodes, so the arrows go around them.
   const g: Graph = {
     nodes: [...states.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1 })), { id: '', w: DOT, h: DOT, group: -1, fit: 'middle' }, ...last.map(() => ({ id: '', w: RING, h: RING, group: -1, fit: 'middle' as const }))], groups: [], peerings: [],
-    edges: [...m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, detour: aside(l), label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') }; }),
+    edges: [...m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, detour: aside(l), side: side(l), label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: false }; }),
       { from: n, to: first, kind: 'forward', label: null, weight: 4, dashed: false, next: true }, ...last.map((i, k) => ({ from: i, to: n + 1 + k, kind: 'free' as const, after: true, label: null, weight: 4, dashed: false }))],
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
@@ -22,7 +24,7 @@ export function state(m: Model, style: Style): Drawing {
   g.edges.forEach((e, i) => { const k = e.from === n ? n : e.to > n ? e.to : -1, line = p.paths[i]; if (k < 0 || line.length !== 2) return;
     const [end, own] = k === n ? [0, 1] : [1, 0], dx = line[own].x - line[end].x, dy = line[own].y - line[end].y, far = Math.abs(dx) + Math.abs(dy) - 40; if (far <= 0) return;
     const move = { x: Math.sign(dx) * far, y: Math.sign(dy) * far }; line[end] = { x: line[end].x + move.x, y: line[end].y + move.y }; p.nodes[k] = { ...p.nodes[k], x: p.nodes[k].x + move.x, y: p.nodes[k].y + move.y }; });
-  g.edges.forEach((e, i) => { const l = m.links[i]; marks.push({ t: 'line', role: e.kind === 'back' ? 'return' : 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: l && isFocal(l) }); });
+  g.edges.forEach((e, i) => { const l = m.links[i]; marks.push({ t: 'line', role: 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: l && isFocal(l) }); });
   m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
   states.forEach((x, i) => marks.push({ t: 'box', role: 'step', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x) }));
   marks.push({ t: 'circle', role: 'dot', at: centre(p.nodes[n]), r: DOT / 2 });

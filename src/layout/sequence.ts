@@ -43,7 +43,7 @@ export function sequence(m: Model, style: Style): Drawing {
   for (let i = 0; i < bars.length; i++) for (let j = bars.length - 1; j > i; j--) if (bars[i].who === bars[j].who && bars[i].shift === bars[j].shift && bars[j].y1 <= bars[i].y2 + 4 && bars[i].y1 <= bars[j].y2 + 4) { bars[i].y1 = Math.min(bars[i].y1, bars[j].y1); bars[i].y2 = Math.max(bars[i].y2, bars[j].y2); bars.splice(j, 1); }
   const edge = (i: number, y: number, side: number) => { const b = bars.filter(b => b.who === i && b.y1 <= y && b.y2 >= y); return x[i] + side * 4 * (b.length ? 1 : 0) + (b.length ? Math.max(...b.map(q => side > 0 ? q.shift : 0)) : 0); };
 
-  const marks: Mark[] = [], labels: Mark[] = [], notes: Drawing['notes'] = []; let right = x.at(-1)! + w / 2, left = 0;
+  const marks: Mark[] = [], labels: Mark[] = []; let right = x.at(-1)! + w / 2, left = 0;
   for (const f of frames) { const mine = links.filter(l => l.parent === f.block || l.parent === f.divider?.block), idx = mine.flatMap(l => [at.get(l.from)!, at.get(l.to)!]), lo = Math.min(...idx), hi = Math.max(...idx);
     const op = labelSize(style, 'guard', f.block.kind.toUpperCase()).w + 8, guards = [f.block, f.divider?.block].filter(b => !!b).map(b => textWidth(style, 'guard', `[${b.args[0]}]`));
     const x1 = near(x[lo] - w / 2 - 12), selfs = mine.filter(l => l.from === l.to).map(l => x[at.get(l.from)!] + LOOP + size(l).w + 24);
@@ -62,17 +62,19 @@ export function sequence(m: Model, style: Style): Drawing {
       const box = { x: xr + 8, y: y + 12 - s.h / 2, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box))); right = Math.max(right, box.x + box.w); continue; }
     const d = Math.sign(b - a), x1 = edge(a, y, d), x2 = edge(b, y, -d); marks.push({ t: 'line', role: role(l), arrow: true, focal: isFocal(l), points: [{ x: x1, y }, { x: x2, y }] });
     // If the middle is on a different lifeline, the mask hides a part of that lifeline only.
-    const box = { x: Math.round((x1 + x2 - d * 4 - s.w) / 2), y: y - 7 - s.h, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box)));
-    // The reason goes below the arrow. The label is above it.
-    if (isFocal(l)) notes.push({ line: l.line, at: { x: Math.round((x1 + x2) / 2) - 20, y: box.y, w: 40, h: 7 + s.h } }); }
+    // The label goes between two lifelines, so that no lifeline is behind it.
+    const middles = Array.from({ length: Math.abs(b - a) }, (_, i) => a + d * i).filter(i => Math.abs(x[i + d] - x[i]) >= s.w + 24).map(i => (x[i] + x[i + d]) / 2), mid = (x1 + x2 - d * 4) / 2, cx = middles.length > 1 ? middles.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) - 1 ? q : p) : mid;
+    const box = { x: Math.round(cx - s.w / 2), y: y - 7 - s.h, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box))); }
   marks.push(...labels);
-  who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), icon: q.props.icon, focal: isFocal(q) }));
+  // The participants of a sequence are users, systems or external systems. A finer difference has no meaning here.
+  const look = (k: string): BoxRole => k === 'input' || k === 'external' ? k : 'service';
+  who.forEach((q, i) => marks.push({ t: 'box', role: look(q.kind), box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), icon: q.props.icon, focal: isFocal(q) }));
 
   const legend: LegendEntry[] = [], used = (k: string) => links.some(l => !isFocal(l) && role(l) === k), kinds = ACTORS.filter(k => who.some(q => q.kind === k && !isFocal(q)));
   if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
-  if (!style.node.tags && kinds.length > 1) for (const k of kinds) legend.push({ box: k, text: KINDS[k][1] });
-  // A call and its dashed answer are clear. A third kind of line is not.
-  if (used('async')) { if (used('flow')) legend.push({ line: 'flow', text: 'Call' }); if (used('return')) legend.push({ line: 'return', text: 'Return' }); legend.push({ line: 'async', text: 'Event' }); }
+  if (!style.node.tags && kinds.includes('external')) legend.push({ box: 'external', text: KINDS.external[1] });
+  if (used('flow')) legend.push({ line: 'flow', text: 'Request' }); if (used('return')) legend.push({ line: 'return', text: 'Reply' }); if (used('async')) legend.push({ line: 'async', text: 'Event' });
   const top = links.find(isFocal); if (top) legend.push({ line: role(top), focal: true, text: 'Most important message' });
-  return { marks, area: { x: left, y: 0, w: right - left, h: end }, legend, notes };
+  for (const k of ['alt', 'opt', 'loop'] as const) if (frames.some(f => f.block.kind === k)) legend.push({ chip: k.toUpperCase(), text: { alt: 'Only one case happens', opt: 'Happens only in this case', loop: 'Happens again and again' }[k] });
+  return { marks, area: { x: left, y: 0, w: right - left, h: end }, legend };
 }
