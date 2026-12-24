@@ -8,8 +8,8 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 const root = path.join(import.meta.dirname, '..'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc package ')), windows = process.platform === 'win32';
-// npm and the installed command are .cmd files on Windows, and these need a shell.
-const call = (command, args) => windows ? [[command, ...args].map(a => `"${a}"`).join(' '), []] : [command, args], options = { cwd: dir, encoding: 'utf8', shell: windows };
+// npm and the installed command are .cmd files on Windows, and these need a shell. There, "npm" with quotes does not find its own files.
+const call = (command, args) => windows ? [[command, ...args].map(a => /^[\w-]+$/.test(a) ? a : `"${a}"`).join(' '), []] : [command, args], options = { cwd: dir, encoding: 'utf8', shell: windows };
 const run = (command, args, cwd = dir) => execFileSync(...call(command, args), { ...options, cwd, stdio: ['ignore', 'pipe', 'inherit'] });
 const start = async (command, args) => (await promisify(execFile)(...call(command, args), { ...options, maxBuffer: 1e8 })).stdout;
 const lines = text => text.replace(/\r\n/g, '\n');
