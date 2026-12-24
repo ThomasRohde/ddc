@@ -326,9 +326,9 @@ hub "text" ["text"]
 station "text" ["text"] [writes "text"] [focal "why"]
 ```
 
-Necessary: 1 `hub`; at least 5 `station`.
+Necessary: 1 `hub`; at least 3 `station`.
 
-Limits: station: 5 to 8; focal: up to 1.
+Limits: station: 3 to 9 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [loop.dd](../examples/loop.dd)
 
@@ -344,11 +344,11 @@ stage "text"
 from -> to 10 [focal "why"]
 ```
 
-Necessary: 1 `unit`; 3 `stage`; at least 3 `node`.
+Necessary: 1 `unit`; at least 2 `stage`; at least 3 `node`.
 
 Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.
 
-Limits: stage: 3; node: 3 to 8; arrows: up to 12; focal: up to 2.
+Limits: stage: 2 to 5; node: 3 to 14 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); focal: up to 2.
 
 Examples: [sankey.dd](../examples/sankey.dd)
 
@@ -389,7 +389,7 @@ Necessary: at least 1 `table`.
 
 The text of a column is its SQL type. `references books id` means the column `id` in the table `books`. `cascade` means that these rows are deleted with the row they refer to. A column name can be used again in a different table.
 
-Limits: table: 1 to 5; focal: up to 2.
+Limits: table: 1 to 8 (more than 5 gives a warning); focal: up to 2.
 
 Examples: [db-schema.dd](../examples/db-schema.dd)
 
@@ -436,7 +436,7 @@ Necessary: at least 1 `molecule`; at least 1 `process`.
 
 An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`. A molecule that only modulates is drawn as a protein, and the others as small molecules. Add `protein` to other proteins.
 
-Limits: compartment: up to 1; molecule: 1 to 12 (more than 7 gives a warning); process: 1 to 8 (more than 6 gives a warning); sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
+Limits: compartment: up to 1; molecule: 1 to 12 (more than 7 gives a warning); process: 1 to 8 (more than 6 gives a warning); sink: up to 2; arrows: up to 24 (more than 16 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [sbgn.dd](../examples/sbgn.dd)
 
@@ -490,7 +490,7 @@ Necessary: at least 2 `factor`; at least 1 `loop`.
 
 `a -> b same`: if a goes up, b goes up. `opposite`: if a goes up, b goes down. `delay`: the effect comes late. A factor is a quantity that can go up or down: "Trust", not "Trust is lost". A `loop` line gives a loop its name and its factors in the order of the arrows. The program writes R (reinforcing) or B (balancing), so do not write it.
 
-Limits: factor: 2 to 9; loop: 1 to 4; arrows: up to 14; focal: up to 1.
+Limits: factor: 2 to 14 (more than 9 gives a warning); loop: 1 to 4; arrows: up to 20 (more than 14 gives a warning); focal: up to 1.
 
 Examples: [causal-loop.dd](../examples/causal-loop.dd)
 
@@ -550,7 +550,7 @@ Necessary: at least 2 `event`.
 
 `unit` is necessary only if you use numbers, not dates.
 
-Limits: event: 2 to 9; span: up to 8; break: up to 2; focal: up to 1.
+Limits: event: 2 to 14 (more than 9 gives a warning); span: up to 12 (more than 8 gives a warning); break: up to 2; focal: up to 1.
 
 Examples: [timeline.dd](../examples/timeline.dd)
 
@@ -569,7 +569,7 @@ break 10 to 10
 
 Necessary: 1 `unit`; at least 2 `site`; at least 1 `span`.
 
-Limits: site: 2 to 9; span: 1 to 8; drop: up to 6; break: up to 2; focal: up to 1.
+Limits: site: 2 to 14 (more than 9 gives a warning); span: 1 to 8; drop: up to 6; break: up to 2; focal: up to 1.
 
 Examples: [route-strip.dd](../examples/route-strip.dd)
 
@@ -586,7 +586,7 @@ Necessary: at least 3 `step`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: step: 3 to 7; focal: up to 1.
+Limits: step: 3 to 10 (more than 7 gives a warning); focal: up to 1.
 
 Examples: [steps.dd](../examples/steps.dd)
 
@@ -605,7 +605,7 @@ Necessary: at least 2 `branch`; at least 4 of `commit`, `merge`.
 
 `from` needs the id of a commit or a merge, not of a branch. The order of the lines is the order in time. A merge goes on the receiving branch.
 
-Limits: branch: 2 to 5; commits: 4 to 16; focal: up to 2.
+Limits: branch: 2 to 7 (more than 5 gives a warning); commits: 4 to 20 (more than 16 gives a warning); focal: up to 2.
 
 Examples: [git-graph.dd](../examples/git-graph.dd)
 
@@ -644,7 +644,7 @@ stage "text"
 
 Necessary: at least 2 `stage`.
 
-Limits: stage: 2 to 6; focal: up to 2.
+Limits: stage: 2 to 8 (more than 6 gives a warning); focal: up to 2.
 
 Examples: [event-modeling.dd](../examples/event-modeling.dd)
 
@@ -665,7 +665,7 @@ Necessary: at least 2 `column`; at least 1 `card`.
 
 `limit` is the largest permitted number of cards. The second text of a card is its number, its owner or a reason. `more 9` means nine more cards that are not shown.
 
-Limits: column: 2 to 5; card: 1 to 12.
+Limits: column: 2 to 6 (more than 5 gives a warning); card: 1 to 24 (more than 12 gives a warning).
 
 Examples: [kanban.dd](../examples/kanban.dd)
 
@@ -684,7 +684,7 @@ Necessary: 1 `persona`; at least 3 `stage`.
 
 `high` means happy, and `low` means annoyed or sad. `pain` names the problem.
 
-Limits: stage: 3 to 6; pain: up to 2.
+Limits: stage: 3 to 8 (more than 6 gives a warning); pain: up to 2.
 
 Examples: [journey.dd](../examples/journey.dd)
 
@@ -702,7 +702,7 @@ Necessary: at least 4 `stage`.
 
 Each stage must have `customer`, `frontstage` and `backstage`. Write "Not applicable" if there is nothing. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.
 
-Limits: stage: 4 to 6; focal: up to 1.
+Limits: stage: 4 to 7 (more than 6 gives a warning); focal: up to 1.
 
 Examples: [service-blueprint.dd](../examples/service-blueprint.dd)
 
@@ -720,7 +720,7 @@ activity "text"
 
 Necessary: at least 1 `release`; at least 1 `activity`; at least 1 `story`.
 
-Limits: release: 1 to 3; activity: 1 to 5; story: 1 to 12.
+Limits: release: 1 to 3; activity: 1 to 7 (more than 5 gives a warning); story: 1 to 24 (more than 12 gives a warning).
 
 Examples: [story-map.dd](../examples/story-map.dd)
 
@@ -736,7 +736,7 @@ requirement "text" "text" source "text" [citation "text"] [focal "why"]
 
 Necessary: at least 1 `requirement`.
 
-Limits: requirement: 1 to 6; focal: up to 1.
+Limits: requirement: 1 to 10 (more than 6 gives a warning); focal: up to 1.
 
 Examples: [requirement-traceability.dd](../examples/requirement-traceability.dd)
 
@@ -755,7 +755,7 @@ Necessary: at least 2 `role`; at least 2 `component`.
 
 Each component needs one line for each role. `rw` is read and write. The second text replaces the usual word in the cell.
 
-Limits: role: 2 to 6; component: 2 to 12; focal: up to 1.
+Limits: role: 2 to 8 (more than 6 gives a warning); component: 2 to 20 (more than 12 gives a warning); focal: up to 1.
 
 Examples: [dp-security-matrix.dd](../examples/dp-security-matrix.dd)
 
@@ -771,7 +771,7 @@ layer "text" ["text"] [tag "text"] [focal "why"]
 
 Necessary: at least 3 `layer`.
 
-Limits: layer: 3 to 6; axis: up to 1; focal: up to 1.
+Limits: layer: 3 to 9 (more than 6 gives a warning); axis: up to 1; focal: up to 1.
 
 Examples: [layers.dd](../examples/layers.dd)
 
@@ -788,7 +788,7 @@ category "text" [focal "why"]
 
 Necessary: 1 `effect`; at least 2 `category`.
 
-Limits: category: 2 to 6; focal: up to 1.
+Limits: category: 2 to 8 (more than 6 gives a warning); focal: up to 1.
 
 Examples: [fishbone.dd](../examples/fishbone.dd)
 
@@ -807,7 +807,7 @@ Necessary: 1 `bits`; 1 `source`; at least 1 `field`.
 
 `bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from, or "Illustrative".
 
-Limits: field: 1 to 9; focal: up to 1.
+Limits: field: 1 to 20 (more than 9 gives a warning); focal: up to 1.
 
 Examples: [packet-structure.dd](../examples/packet-structure.dd)
 
@@ -826,7 +826,7 @@ Necessary: at least 2 `role`; at least 2 `task`.
 
 `responsible`: does the work. `accountable`: answers for the result, exactly one role for each task. `consulted`: gives advice before. `informed`: is told after. The same role can be `responsible` and `accountable`.
 
-Limits: role: 2 to 7; task: 2 to 12; focal: up to 1.
+Limits: role: 2 to 8 (more than 7 gives a warning); task: 2 to 20 (more than 12 gives a warning); focal: up to 1.
 
 Examples: [raci.dd](../examples/raci.dd)
 
@@ -844,7 +844,7 @@ Necessary: at least 2 `option`; at least 2 `criterion`.
 
 Each criterion has one number for each option, in the order of the `option` lines. 4 is always good for the reader, so write "Low cost" and not "Cost". Put `focal` on the option that you choose.
 
-Limits: option: 2 to 6; criteria: 2 to 10; focal: up to 1.
+Limits: option: 2 to 6; criteria: 2 to 16 (more than 10 gives a warning); focal: up to 1.
 
 Examples: [comparison.dd](../examples/comparison.dd)
 
@@ -888,7 +888,7 @@ Necessary: at least 2 of `team`, `person`, `gap`, `gate`.
 
 `gap` is a responsibility that nobody has. Teams and people can be below a team or a person.
 
-Limits: nodes: 2 to 12; note: up to 2; focal: up to 1.
+Limits: nodes: 2 to 24 (more than 12 gives a warning); note: up to 2; focal: up to 1.
 
 Examples: [org-chart.dd](../examples/org-chart.dd)
 
@@ -936,7 +936,7 @@ layer "text" ["text"] [focal "why"]
 
 Necessary: at least 3 `layer`.
 
-Limits: layer: 3 to 6; focal: up to 1.
+Limits: layer: 3 to 8 (more than 6 gives a warning); focal: up to 1.
 
 Examples: [pyramid.dd](../examples/pyramid.dd)
 
@@ -952,7 +952,7 @@ stage "text" 10 [focal "why"]
 
 Necessary: 1 `unit`; at least 3 `stage`.
 
-Limits: stage: 3 to 6; focal: up to 1.
+Limits: stage: 3 to 9 (more than 6 gives a warning); focal: up to 1.
 
 Examples: [funnel.dd](../examples/funnel.dd)
 
@@ -1031,7 +1031,7 @@ bar "text" 10 20 ... [focal "why"]
 
 Necessary: 1 `unit`; at least 2 `bar`.
 
-Limits: bar: 2 to 8; focal: up to 1.
+Limits: bar: 2 to 12 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [bar.dd](../examples/bar.dd), [bar-grouped.dd](../examples/bar-grouped.dd)
 
@@ -1048,7 +1048,7 @@ bar "text" 10 20 ...
 
 Necessary: 1 `unit`; 1 `columns`; at least 2 `bar`.
 
-Limits: bar: 2 to 8.
+Limits: bar: 2 to 14 (more than 8 gives a warning).
 
 Examples: [stacked-bar.dd](../examples/stacked-bar.dd)
 
@@ -1065,7 +1065,7 @@ row "text" 10 20 ...
 
 Necessary: 1 `unit`; 1 `columns`; at least 4 `row`.
 
-Limits: row: 4 to 8.
+Limits: row: 4 to 16 (more than 8 gives a warning).
 
 Examples: [dumbbell.dd](../examples/dumbbell.dd)
 
@@ -1082,7 +1082,7 @@ change "text" +10 [focal "why"]
 
 Necessary: 1 `unit`; at least 3 of `total`, `subtotal`, `change`.
 
-Limits: bars: 3 to 8; subtotal: up to 1; focal: up to 1.
+Limits: bars: 3 to 14 (more than 8 gives a warning); subtotal: up to 3 (more than 1 gives a warning); focal: up to 1.
 
 Examples: [waterfall.dd](../examples/waterfall.dd)
 
@@ -1116,7 +1116,7 @@ series "text" 10 20 ... [focal "why"]
 
 Necessary: 1 `unit`; 1 `columns`; at least 4 `series`.
 
-Limits: series: 4 to 10; focal: up to 1.
+Limits: series: 4 to 14 (more than 10 gives a warning); focal: up to 1.
 
 Examples: [slopegraph.dd](../examples/slopegraph.dd)
 
@@ -1168,7 +1168,7 @@ Necessary: 1 `columns`; at least 4 `series`.
 
 The numbers are ranks. 1 is the first place. In each column, use each rank one time.
 
-Limits: series: 4 to 8; focal: up to 1.
+Limits: series: 4 to 12 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [bump.dd](../examples/bump.dd)
 
@@ -1187,7 +1187,7 @@ Necessary: 1 `unit`; 1 `columns`; at least 3 `row`.
 
 `focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue". A reason can follow: `focal "Tue" "The new release"`.
 
-Limits: row: 3 to 7.
+Limits: row: 3 to 14 (more than 7 gives a warning).
 
 Examples: [heatmap.dd](../examples/heatmap.dd)
 
@@ -1204,7 +1204,7 @@ point "text" x 10 y 10 [focal "why"]
 
 Necessary: 1 `x`; 1 `y`; at least 5 `point`.
 
-Limits: point: 5 to 30; focal: up to 1.
+Limits: point: 5 to 45 (more than 30 gives a warning); focal: up to 1.
 
 Examples: [scatter.dd](../examples/scatter.dd)
 
@@ -1222,7 +1222,7 @@ point "text" x 10 y 10 size 10 [focal "why"]
 
 Necessary: 1 `x`; 1 `y`; 1 `size`; at least 5 `point`.
 
-Limits: point: 5 to 15; focal: up to 1.
+Limits: point: 5 to 20 (more than 15 gives a warning); focal: up to 1.
 
 Examples: [bubble.dd](../examples/bubble.dd)
 
@@ -1256,7 +1256,7 @@ box "text" low 10 q1 10 median 10 q3 10 high 10 [focal "why"]
 
 Necessary: 1 `unit`; at least 2 `box`.
 
-Limits: box: 2 to 8; focal: up to 1.
+Limits: box: 2 to 14 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [box-plot.dd](../examples/box-plot.dd)
 
@@ -1272,7 +1272,7 @@ part "text" 10 [focal "why"]
 
 Necessary: 1 `unit`; at least 4 `part`.
 
-Limits: part: 4 to 8; focal: up to 1.
+Limits: part: 4 to 10 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [treemap.dd](../examples/treemap.dd)
 
@@ -1325,7 +1325,7 @@ ray "text" 10 [focal "why"]
 
 Necessary: 1 `unit`; 1 `scale`; at least 4 `ray`.
 
-Limits: ray: 4 to 8; focal: up to 1.
+Limits: ray: 4 to 12 (more than 8 gives a warning); focal: up to 1.
 
 Examples: [polar.dd](../examples/polar.dd)
 
@@ -1362,7 +1362,7 @@ Necessary: 1 `x`; 1 `y`; at least 2 `item`.
 
 The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. 0 is left or bottom, and 1 is right or top.
 
-Limits: item: 2 to 12; focal: up to 1.
+Limits: item: 2 to 18 (more than 12 gives a warning); focal: up to 1.
 
 Examples: [quadrant.dd](../examples/quadrant.dd)
 
@@ -1397,7 +1397,7 @@ part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [focal "why"]
 
 Necessary: at least 2 `part`.
 
-Limits: part: 2 to 5; focal: up to 1.
+Limits: part: 2 to 7 (more than 5 gives a warning); focal: up to 1.
 
 Examples: [exploded.dd](../examples/exploded.dd)
 

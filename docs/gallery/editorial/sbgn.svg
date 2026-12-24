@@ -1,4 +1,4 @@
-<svg viewBox="0 0 520 424" width="520" height="424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sbgn-title sbgn-desc" data-diagram="sbgn">
+<svg viewBox="0 0 520 400" width="520" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sbgn-title sbgn-desc" data-diagram="sbgn">
 <title id="sbgn-title">Beta-carotene cleavage</title>
 <desc id="sbgn-desc">An enzyme divides beta-carotene into two products.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="sbgn-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker><marker id="sbgn-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><circle cx="5" cy="5" r="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.2"/></marker></defs>
@@ -25,13 +25,13 @@
 <text x="132" y="350" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Small molecule</text>
 <rect x="244" y="340" width="20" height="12" rx="3" fill="rgba(45,49,66,0.07)" stroke="#2d3142" stroke-width="1"/>
 <text x="276" y="350" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Protein</text>
-<rect x="104" y="364" width="12" height="12" rx="2" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/>
-<text x="132" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Process</text>
-<line x1="200" y1="370" x2="228" y2="370" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#sbgn-arrow)"/>
-<text x="236" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Uses or makes</text>
-<line x1="96" y1="394" x2="124" y2="394" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#sbgn-arrow1)"/>
-<text x="132" y="398" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Catalysis or control</text>
-<rect x="268" y="388" width="20" height="12" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/>
-<text x="300" y="398" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<rect x="348" y="340" width="12" height="12" rx="2" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/>
+<text x="376" y="350" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Process</text>
+<line x1="96" y1="370" x2="124" y2="370" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#sbgn-arrow)"/>
+<text x="132" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Uses or makes</text>
+<line x1="236" y1="370" x2="264" y2="370" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#sbgn-arrow1)"/>
+<text x="272" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Catalysis</text>
+<rect x="352" y="364" width="20" height="12" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/>
+<text x="384" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
 </g>
 </svg>

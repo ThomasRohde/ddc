@@ -16,8 +16,10 @@ export function placeLabels(inp: LabelInput): Labels {
         const mid = (o.x + q.x) / 2 - (last ? dir * 4 : 0) + (first && !last ? dir * 2 : 0), tight = len < size.w + (last ? 12 : 4);
         for (const shift of [0, -0.2, 0.2, -0.35, 0.35]) { const x = Math.round(mid + shift * (len - size.w) - size.w / 2); if (shift && len < size.w * 1.4) continue;
           for (const [y, k] of [[o.y - 7 - size.h, 0], [o.y + 7, 5], [o.y - 6 - size.h, 9], [o.y + 6, 12]]) out.push({ box: { x, y, ...size }, cost: k + Math.abs(shift) * 24 + (tight ? 14 : 0) + (1 - len / total) * 16 + (lo > x + size.w ? 99 : 0) }); }
-      } else { const len = Math.abs(q.y - o.y);
-        for (const shift of [0, -0.25, 0.25, -0.4, 0.4]) { const y = Math.round((o.y + q.y) / 2 - (last ? Math.sign(q.y - o.y) * 4 : 0) + shift * (len - size.h) - size.h / 2); if (len < size.h + 6) continue;
+      } else { const len = Math.abs(q.y - o.y), lo = Math.min(o.y, q.y);
+        // The labels of two arrows that are beside each other have the same height.
+        const pair = lines.some(l => l.e !== e && l.box.w === 0 && Math.abs(l.box.x - o.x) < 40 && Math.abs(l.box.y - lo) < 2 && Math.abs(l.box.h - len) < 4);
+        for (const shift of [0, -0.25, 0.25, -0.4, 0.4]) { const y = Math.round((o.y + q.y) / 2 - (last && !pair ? Math.sign(q.y - o.y) * 4 : 0) + shift * (len - size.h) - size.h / 2); if (len < size.h + 6) continue;
           for (const [x, k] of [[o.x + 7, 6], [o.x - 7 - size.w, 8]]) out.push({ box: { x, y, ...size }, cost: k + Math.abs(shift) * 24 + (1 - len / total) * 16 }); } } });
     return out.map(c => { let cost = c.cost;
       if (inp.boxes.some(b => overlaps(c.box, b, 3)) || inp.walls.some(b => overlaps(c.box, b, 3)) || lines.some(l => overlaps(c.box, l.box, l.e === e ? 5 : 1.5))) cost += 1000;

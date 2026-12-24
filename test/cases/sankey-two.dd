@@ -1,0 +1,19 @@
+sankey "Where the budget goes"
+about "Half of the budget goes to salaries."
+unit "million"
+
+stage "Source"
+  node city "City"
+  node state "State"
+  node fees "Fees"
+stage "Use"
+  node pay "Salaries"
+  node build "Buildings"
+  node other "Other"
+
+city -> pay 30
+city -> build 12
+state -> pay 15
+state -> other 9
+fees -> pay 5
+fees -> other 4

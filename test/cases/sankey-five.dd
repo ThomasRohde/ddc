@@ -1,0 +1,38 @@
+sankey "Where the web orders go"
+about "Of 1,000 orders, 830 stay with the customer. Most returns come from clothes."
+unit "orders"
+
+stage "Channel"
+  node web "Web"
+  node app "App"
+stage "Category"
+  node cloth "Clothes"
+  node home "Home"
+  node toys "Toys"
+stage "Warehouse"
+  node north "North"
+  node south "South"
+stage "Delivery"
+  node van "Own van"
+  node post "Post"
+stage "Result"
+  node keep "Kept"
+  node back "Returned"
+
+web -> cloth 300
+web -> home 250
+web -> toys 50
+app -> cloth 260
+app -> toys 140
+cloth -> north 400
+cloth -> south 160
+home -> south 250
+toys -> north 190
+north -> van 420
+north -> post 170
+south -> van 130
+south -> post 280
+van -> keep 500
+van -> back 50
+post -> keep 330
+post -> back 120 focal "Post has more returns"

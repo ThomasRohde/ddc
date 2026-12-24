@@ -34,8 +34,8 @@ function used(marks: Mark[], s: Style): Box[] {
 type Place = { lines: string[]; box: Box; anchor: 'start' | 'middle' | 'end'; cost: number };
 /** The best clear place beside, below or above `at`. */
 export function clear(text: string, at: Box, d: Drawing, s: Style, role: TextRole = 'note', side?: 'right' | 'start'): Place | null {
-  const full = used(d.marks, s), lh = lineHeight(s, role), wide = at.w > 2.5 * at.h, one = [text], two = wrap(s, role, text, Math.max(at.w, textWidth(s, role, text) * 0.62)), out: Place[] = [], right = d.area.x + d.area.w, bottom = d.area.y + d.area.h;
-  for (const lines of two.length === 2 ? [one, two] : [one]) { const w = Math.ceil(Math.max(...lines.map(l => textWidth(s, role, l)))), h = Math.ceil(lines.length * lh), k = lines.length - 1, y = at.y + (at.h - h) / 2;
+  const full = used(d.marks, s), lh = lineHeight(s, role), wide = at.w > 2.5 * at.h, one = [text], two = wrap(s, role, text, Math.max(at.w, textWidth(s, role, text) * 0.62)), three = wrap(s, role, text, Math.max(at.w, textWidth(s, role, text) * 0.42)), out: Place[] = [], right = d.area.x + d.area.w, bottom = d.area.y + d.area.h;
+  for (const lines of [one, ...two.length === 2 ? [two] : [], ...three.length === 3 && text.length > 24 ? [three] : []]) { const w = Math.ceil(Math.max(...lines.map(l => textWidth(s, role, l)))), h = Math.ceil(lines.length * lh), k = lines.length - 1, y = at.y + (at.h - h) / 2;
     const add = (x: number, y: number, anchor: Place['anchor'], cost: number) => { const box = { x, y, w, h }; if (full.some(o => overlaps(box, o, 4))) return;
       const over = Math.max(0, d.area.x - x) + Math.max(0, x + w - right) + 1.5 * (Math.max(0, d.area.y - y) + Math.max(0, y + h - bottom)); if (!(over && d.framed)) out.push({ lines, box, anchor, cost: cost + k * 6 + over * 0.6 }); };
     if (side === 'start') { add(at.x, at.y + at.h + 6, 'start', 0); add(at.x, at.y - 6 - h, 'start', 4); continue; }
@@ -60,7 +60,7 @@ export function explain(d: Drawing, m: Model, s: Style): Drawing {
     if (!list.some(x => x.props.why)) continue;
     // A reason in the drawing also explains the colour, so the legend does not.
     const mine = (e: LegendEntry) => !e.keep && 'focal' in e && !!e.focal && (link === 'line' in e || link && 'area' in e && !m.items.some(isFocal)), first = legend.find(mine);
-    if (left.length) { const text = left.join('. '); if (first) legend = legend.map(e => e === first ? { ...e, text: 'area' in e && e.area === 'layer' ? `${e.text}. ${text}` : text } : e); else legend.push(link ? { line: 'flow', focal: true, text } : { box: 'service', focal: true, text }); }
+    if (left.length) { const text = left.join('. '); if (first) legend = legend.map(e => e === first ? { ...e, text: 'area' in e && e.area === 'layer' ? `${e.text}. ${text}` : text } : e); else if (!link && legend.some(e => e.keep && 'box' in e && e.focal)) legend = legend.map(e => e.keep && 'box' in e && e.focal ? { ...e, text: `${e.text}: ${text}` } : e); else legend.push(link ? { line: 'flow', focal: true, text } : { box: 'service', focal: true, text }); }
     else if (list.every(x => x.props.why)) legend = legend.filter(e => !mine(e) || 'area' in e && e.area === 'layer'); }
   return { ...d, marks, area, legend };
 }

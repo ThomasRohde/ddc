@@ -44,6 +44,7 @@ const measures: [string, (r: Row[]) => string][] = [
 const both = (rows: Row[]) => table(['', 'diagram-design', 'ddc'], measures.map(([name, f]) => [name, ...(['original', 'ddc'] as const).map(s => { const r = rows.filter(x => x.side === s); return r.length ? f(r) : '-'; })]));
 const groups = [...new Map(checked.map(r => [[r.case, r.edit].filter(Boolean).join(', '), 0])).keys()];
 const of = (g: string, s: string) => checked.filter(r => r.side === s && [r.case, r.edit].filter(Boolean).join(', ') === g);
+const isKnown = (id: string) => !!cases.find(c => c.id === id)!.known;
 const judged = (v: any[]) => ['original', 'ddc', 'equal'].map(s => String(v.filter(x => x.better === s).length));
 
 fs.writeFileSync(path.join(out, 'report.md'), `# Results
@@ -64,7 +65,7 @@ ${table(['Request', 'Price, original', 'Price, ddc', 'Time, original', 'Time, dd
 
 ## Judge
 
-${verdicts.length ? `Better drawing, original / ddc / equal: ${judged(verdicts).join(' / ')}\n\n${table(['Mean, 1 to 5', 'diagram-design', 'ddc'], ['correct', 'readable', 'look'].map(k => [k, ...['original', 'ddc'].map(s => mean(verdicts.map(v => v[s][k])).toFixed(2))]))}` : 'Not judged yet.'}
+${verdicts.length ? table(['Requests', 'Better: original / ddc / equal', ...['correct', 'readable', 'look'].map(k => `${k}: original / ddc`)], ([['All', verdicts], ['Known during the work on ddc', verdicts.filter(v => isKnown(v.case))], ['New', verdicts.filter(v => !isKnown(v.case))]] as [string, any[]][]).filter(([, v]) => v.length).map(([name, v]) => [name, judged(v).join(' / '), ...['correct', 'readable', 'look'].map(k => ['original', 'ddc'].map(s => mean(v.map(x => x[s][k])).toFixed(2)).join(' / '))])) : 'Not judged yet.'}
 
 ## Findings
 

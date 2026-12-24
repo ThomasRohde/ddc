@@ -43,6 +43,8 @@
 <text x="524" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Store or queue</text>
 <rect x="636" y="188" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/>
 <text x="668" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External system</text>
-<line x1="784" y1="194" x2="812" y2="194" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#authority-arrow)"/>
-<text x="820" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
+<line x1="784" y1="194" x2="812" y2="194" stroke="#f2f7fd" stroke-width="1" marker-end="url(#authority-arrow)"/>
+<text x="820" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
+<line x1="868" y1="194" x2="896" y2="194" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#authority-arrow)"/>
+<text x="904" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
 </svg>
