@@ -152,7 +152,7 @@ function shapes(scene: Scene, style: Style): string {
     const look = special ?? (m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional, m.level)), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));
     // Nothing must show through a node. Thus a light tint becomes one solid colour, and the text on it keeps its own colour in all themes.
     const tint = covers && look.fill !== 'none' ? solid(style, look.fill, paper) : null, ink = (ref: string) => tint ? hex(solid(style, ref, tint)) : fill(style, ref);
-    const { align, pad } = style.node, start = align === 'start', side = start ? 'l' : 'ctr', paint = place(onSlide(m.box)) + outline(m.box, look, style) + (tint ? hex(tint) : fill(style, covers ? 'paper' : look.fill)) + stroke(look);
+    const { pad } = style.node, start = (m.align ?? style.node.align) === 'start', side = start ? 'l' : 'ctr', paint = place(onSlide(m.box)) + outline(m.box, look, style) + (tint ? hex(tint) : fill(style, covers ? 'paper' : look.fill)) + stroke(look);
     if (m.name) return shape(u, paint, body('square', look.shape === 'diamond' ? 0 : start ? pad : pad / 2, look.shape === 'diamond' ? 0 : pad / 2, paragraph('name', m.name.join(' '), side, ink(look.name ?? style.text.name.color)) + (m.sub?.length ? paragraph('sub', m.sub.join(' '), side, ink(look.sub ?? style.text.sub.color), 5) : ''), 2 * (textMiddle(style, m.box, m) - m.box.y - m.box.h / 2)));
     // Lines of the same role are one text that was too long for one line.
     const joined = texts.reduce<{ mark: TextMark; text: string }[]>((a, t) => { const last = a.at(-1); if (last?.mark.role === t.role) last.text += ' ' + t.text; else a.push({ mark: t, text: t.text }); return a; }, []);
@@ -178,7 +178,7 @@ function shapes(scene: Scene, style: Style): string {
     // PowerPoint has only three sizes of arrowhead: 2, 3 and 5 times the width of the line, and a thin line counts as 2 points.
     const length = style.shape.head * s * PT / Math.max(2, (look.width ?? 1) * s * PT), [w, len] = length < 2.5 ? ['sm', 'sm'] : length < 4 ? ['med', 'med'] : ['med', 'lg'];
     const head = (tag: string, kind = look.arrow === 'open' ? 'arrow' : 'triangle') => `<a:${tag} type="${kind}" w="${kind === 'oval' ? len : w}" len="${len}"/>`, pen = stroke(look, (m.head === 'both' ? head('headEnd') : '') + (m.arrow ? head('tailEnd', m.head === 'circle' ? 'oval' : undefined) : ''));
-    const from = m.arrow ? attached(m.points[0], m.points[1]) : null, to = m.arrow ? attached(m.points.at(-1)!, m.points.at(-2)!) : null;
+    const joins = m.arrow || m.role === 'branch', from = joins ? attached(m.points[0], m.points[1]) : null, to = joins ? attached(m.points.at(-1)!, m.points.at(-2)!) : null;
     // An arrow with no node to follow, and with a form that is difficult for a connector, is a drawn line.
     if (!c || c.loop && !from && !to) return shape(u, freeform(m.arc ? arcPath(m.points, m.arc) : m.points.map((p, i) => [i ? 'L' : 'M', p.x, p.y]), at, true) + '<a:noFill/>' + pen);
     // The two ends of an arrow from a node to itself need different connection points. If not, the arrow has no length after a move.

@@ -1,0 +1,20 @@
+kanban "Platform team, week 51"
+about "In progress has more cards than its limit, and the database upgrade is blocked."
+
+column "Backlog"
+  card "API rate limiting" "AVA-201, Priya"
+  card "Terraform module cleanup" "AVA-205, Leo"
+  more 14
+column "In progress" limit 3
+  card "Postgres 16 upgrade" "AVA-118, waits for a maintenance window" blocked
+  card "Kubernetes node pool migration" "AVA-142, Priya"
+  card "Rotate tokens" "AVA-150, Leo"
+  card "Dashboards" "AVA-161"
+column "Review" limit 3
+  card "Remove old feature flags" "AVA-176, Nadia"
+  card "Vendor sign-in" "AVA-183, answer from the vendor" waiting
+column "Test" limit 2
+  card "Search" "AVA-90"
+column "Done"
+  card "Log retention policy" "AVA-90, Leo" done
+  card "Warm the build cache" done

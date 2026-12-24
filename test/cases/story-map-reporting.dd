@@ -1,0 +1,29 @@
+story-map "Reporting, first release"
+about "The first release finds data, makes one chart and shares it with a link."
+
+release mvp "MVP"
+release two "Release 2"
+release later "Later, if customers ask for it"
+
+activity "Find the data"
+  step "Search datasets"
+  step "Look at some rows"
+  story "Search with a word" "RPT-101, 3 points" in mvp
+  story "Saved filters" "RPT-110, 3 points" in two
+  story "Ask in natural language" "RPT-120, 8 points" in later
+activity "Build the report"
+  step "Select columns"
+  step "Add a chart"
+  story "Table and one chart" "RPT-102, 5 points" in mvp
+activity "Share it"
+  step "Send a link"
+  story "Public link" "RPT-103" in mvp
+  story "Email on a schedule" in two
+  story "Post to a chat channel" in two
+activity "Trust it"
+  step "See how new the data is"
+  story "Time of the last update" "RPT-104, 1 point" in mvp
+  story "Permissions for each row" "RPT-114, 3 points" in two risk
+  story "Warning for strange values" in later
+activity "Pay for it"
+  story "Invoice" in later

@@ -1,0 +1,15 @@
+nested "Where customer data can be"
+about "Customer data is in one zone. The other zones get only numbers."
+
+level "Company network"
+  level "Office" "laptops and printers"
+    level "Laptops"
+    level "Meeting rooms"
+  level "Data centre" "Copenhagen"
+    level "Restricted zone" "customer data" focal
+      level "Customer database"
+      level "Key store"
+    level "General zone"
+      level "Reports" "numbers only"
+      level "Wiki"
+      level "Build server"

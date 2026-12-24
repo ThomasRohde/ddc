@@ -1,0 +1,17 @@
+org-chart "Agent team responsibility map"
+about "Athena receives unclear work and sends it to four pods."
+
+team "Athena" "@athena" scope "route unclear work" focal
+  team "Growth" "ads, analytics"
+    person "Media buyer" "Google, Meta"
+    person "Maximo" "offers, strategy"
+  team "Content" "email, blog"
+    person "Rory" "copy, newsletter"
+  team "Commerce" "Shopify"
+    person "Porter" "Shopify admin"
+    person "Atlas" "theme, APIs"
+  team "Systems" "agents, runtime"
+    gate "Release approval" "needs two people"
+    gap "Backend owner"
+note "Specialists without a Slack bot get their work from the pod lead."
+note "A pod lead approves all changes in production."

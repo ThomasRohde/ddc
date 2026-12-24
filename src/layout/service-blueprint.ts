@@ -1,0 +1,24 @@
+import type { Model } from '../language/check.ts';
+import { snap, type Mark } from '../scene.ts';
+import { textWidth, type Style } from '../style.ts';
+import { column, fit, heads, isFocal, items, middle, tallest, textMark, type Drawing } from './common.ts';
+
+const ROWS = [['evidence', 'Evidence'], ['customer', 'Customer'], ['frontstage', 'Front stage'], ['backstage', 'Backstage'], ['support', 'Support']] as const, GAP = 12;
+/** The lines between the rows. The line of visibility is the subject of this diagram. */
+const LINES: Record<string, { role: string; text: string }> = { customer: { role: 'interaction', text: 'Interaction' }, frontstage: { role: 'visibility', text: 'Visibility' }, backstage: { role: 'internal-interaction', text: 'Internal' } };
+
+export function serviceBlueprint(m: Model, style: Style): Drawing {
+  const stages = items(m, 'stage'), rows = ROWS.filter(([k]) => items(m, k).length), cells = items(m, ...ROWS.map(r => r[0]));
+  const W = column(style, cells, Math.min(200, Math.floor(1000 / stages.length / 8) * 8 - GAP)), x = (i: number) => i * (W + GAP), right = x(stages.length) - GAP, left = -snap(Math.max(...[...rows.map(r => r[1]), 'Interaction'].map(t => textWidth(style, 'zone', t))) + 16);
+  const head = heads(style, stages.map(s => s.args[0]), x, W), marks: Mark[] = stages.map((_, i): Mark => ({ t: 'box', role: 'sink', box: { x: x(i), y: 0, w: W, h: head.h }, data: { stage: `s${i + 1}` } })); marks.push(...head.marks);
+  let y = snap(head.h + 16);
+  for (const [kind, title] of rows) {
+    const list = items(m, kind), h = tallest(style, W, 52, list), empty = (t: string) => /^(not applicable|n\/a|-|\u2014)$/i.test(t), hidden = kind === 'backstage' || kind === 'support';
+    const row: Mark[] = [textMark('zone', title, left, middle(style, 'zone', y, h))];
+    stages.forEach((s, i) => s.children.filter(c => c.kind === kind).forEach(c => { const t = fit(style, c.args[0], c.args[1], W); row.push({ t: 'box', role: hidden ? 'leaf' : 'step', optional: empty(c.args[0]), focal: isFocal(c), box: { x: x(i), y, w: W, h }, name: t.name, sub: t.sub, data: { stage: `s${i + 1}`, name: c.args[0], ...(isFocal(c) ? { focal: 'true' } : {}) } }); }));
+    marks.push({ t: 'group', data: { layer: kind }, marks: row }); y += h;
+    const line = LINES[kind]; if (line && !(kind === 'backstage' && rows.at(-1)![0] === 'backstage')) { const at = y + 14, clear = line.role === 'visibility';
+      marks.push({ t: 'line', role: clear ? 'limit' : 'divider', points: [{ x: -4, y: at }, { x: right, y: at }], data: { role: line.role } }); if (clear) marks.push(textMark('zone', line.text, left, middle(style, 'zone', at, 0))); y += 28; } else y += 12;
+  }
+  return { marks, area: { x: left, y: 0, w: right - left, h: y - 12 }, legend: [] };
+}
