@@ -1,6 +1,6 @@
 // The reason for the focus: `focal "why"`. It is a short text near the item. If there is no clear space, the legend has it.
 import type { Item, Link, Model } from '../language/check.ts';
-import { overlaps, snap, type Box, type BoxRole, type Mark } from '../scene.ts';
+import { overlaps, snap, type AreaRole, type Box, type BoxRole, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, textMark, type Drawing, type LegendEntry } from './common.ts';
 
@@ -8,14 +8,23 @@ import { isFocal, textMark, type Drawing, type LegendEntry } from './common.ts';
 const AREAS: BoxRole[] = ['zone', 'admin', 'network', 'phase', 'fragment', 'compartment', 'level', 'focus'];
 const edges = (b: Box): Box[] => [{ ...b, h: 0 }, { ...b, y: b.y + b.h, h: 0 }, { ...b, w: 0 }, { ...b, x: b.x + b.w, w: 0 }];
 
+/** Shapes that a text can be on, and shapes that are only a line. */
+const BEHIND: AreaRole[] = ['wash', 'orbit', 'clear'], CURVES: AreaRole[] = ['curve', 'ranks', 'edge'];
+/** The places that a line uses. A line that is not horizontal or vertical is a row of small places. */
+const along = (p: Pt[]): Box[] => p.slice(1).flatMap((q, i) => { const a = p[i], w = Math.abs(a.x - q.x), h = Math.abs(a.y - q.y), n = Math.min(w, h) < 4 ? 1 : Math.ceil(Math.max(w, h) / 8), at = (k: number) => ({ x: a.x + (q.x - a.x) * k / n, y: a.y + (q.y - a.y) * k / n });
+  return Array.from({ length: n }, (_, k) => { const s = at(k), t = at(k + 1); return { x: Math.min(s.x, t.x), y: Math.min(s.y, t.y), w: w / n, h: h / n }; }); });
+
 /** The places that the marks use. */
 function used(marks: Mark[], s: Style): Box[] {
   return marks.flatMap((m): Box[] => {
     if (m.t === 'group') return used(m.marks, s).map(b => ({ ...b, x: b.x + (m.at?.x ?? 0), y: b.y + (m.at?.y ?? 0) }));
+    if (m.t === 'box' && m.role === 'region') return [];
     if (m.t === 'box') return AREAS.includes(m.role) ? edges(m.box) : [m.box];
-    if (m.t === 'line') return m.role === 'grid' || m.role === 'subgrid' ? [] : m.points.slice(1).map((q, i) => ({ x: Math.min(m.points[i].x, q.x), y: Math.min(m.points[i].y, q.y), w: Math.abs(m.points[i].x - q.x), h: Math.abs(m.points[i].y - q.y) }));
+    if (m.t === 'line') return m.role === 'grid' || m.role === 'subgrid' || m.role === 'spoke' ? [] : along(m.points);
+    if (m.t !== 'text' && BEHIND.includes(m.role)) return [];
     if (m.t === 'circle') return [{ x: m.at.x - m.r, y: m.at.y - m.r, w: 2 * m.r, h: 2 * m.r }];
     if (m.t === 'text') { const w = textLength(s, m.role, m.text), h = lineHeight(s, m.role); return [m.mask ?? { x: m.at.x - (m.anchor === 'middle' ? w / 2 : m.anchor === 'end' ? w : 0), y: m.at.y - h * 0.8, w, h }]; }
+    if (CURVES.includes(m.role) && m.path.every(([c]) => c !== 'A')) return along(m.path.flatMap(([c, ...v]) => c === 'Z' ? [] : [{ x: v.at(-2)!, y: v.at(-1)! }]));
     const xs: number[] = [], ys: number[] = []; for (const [c, ...v] of m.path) (c === 'A' ? v.slice(5) : v).forEach((n, i) => (i % 2 ? ys : xs).push(n));
     const x = Math.min(...xs), y = Math.min(...ys); return [{ x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }];
   });
@@ -37,9 +46,9 @@ function clear(text: string, at: Box, d: Drawing, s: Style): Place | null {
 export function explain(d: Drawing, m: Model, s: Style): Drawing {
   const marks = [...d.marks], area = { ...d.area }; let legend = [...d.legend];
   const flat = (list: Mark[]): Mark[] => list.flatMap(q => q.t === 'group' && !q.at ? flat(q.marks) : [q]), boxes = flat(marks).flatMap(q => q.t === 'box' && q.focal && q.role !== 'tag' ? [q] : []);
-  for (const link of [false, true]) { const list: (Item | Link)[] = (link ? m.links : m.items).filter(isFocal), left: string[] = [];
+  for (const link of [false, true]) { const list: (Item | Link)[] = (link ? m.links : m.items).filter(x => isFocal(x) || !link && 'focal' in x.props), left: string[] = [];
     for (const x of list) { const why = x.props.why as string | undefined; if (!why) continue;
-      const at = d.notes?.find(n => n.line === x.line)?.at ?? (link ? undefined : (boxes.find(b => b.name?.join(' ') === x.args[0]) ?? (list.length === 1 && boxes.length === 1 ? boxes[0] : undefined))?.box), place = at && clear(why, at, { ...d, marks, area }, s);
+      const own = d.notes?.find(n => n.line === x.line); if (own && !own.at) continue; const at = own?.at ?? (link ? undefined : (boxes.find(b => b.name?.join(' ') === x.args[0]) ?? (list.length === 1 && boxes.length === 1 ? boxes[0] : undefined))?.box), place = at && clear(why, at, { ...d, marks, area }, s);
       if (!place) { left.push(why); continue; }
       const { box: b, anchor } = place; place.lines.forEach((t, i) => marks.push(textMark('note', t, b.x + (anchor === 'middle' ? b.w / 2 : anchor === 'end' ? b.w : 0), Math.round(b.y + (i + 0.78) * lineHeight(s, 'note')), { anchor, focal: true })));
       const x2 = Math.max(area.x + area.w, b.x + b.w), y2 = Math.max(area.y + area.h, b.y + b.h); area.x = Math.min(area.x, b.x); area.y = Math.min(area.y, b.y); area.w = x2 - area.x; area.h = snap(y2 - area.y); }

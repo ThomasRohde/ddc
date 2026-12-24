@@ -1,0 +1,10 @@
+radar "Which message platform is best for us?"
+about "Five platforms with a score from 0 to 5 for four criteria."
+scale 5
+columns "Throughput" "Operations" "Developer experience" "Cost"
+
+series "Kafka" 5 2 3 2
+series "RabbitMQ" 3 4 4 4
+series "Azure Service Bus" 3 5 4 3 focal "The team already knows it"
+series "NATS" 4 3.5 3 5
+series "Redis Streams" 4 3 4 4

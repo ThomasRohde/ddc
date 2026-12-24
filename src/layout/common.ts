@@ -5,8 +5,8 @@ import { lineHeight, tagSize, textLength, textWidth, wrap, type Style } from '..
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
-export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. */ notes?: { line: number; at: Box }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
-export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean; level?: number } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The end is a symbol, and the start if it is a diamond. */ symbol?: Symbol; plain?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string });
+export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; /** Values on the drawing itself. The function gets the final position of the point 0 0. */ data?: Data | ((x: number, y: number) => Data); /** Values on the background, for a checker. */ background?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. Without `at`, the layout shows the reason itself. */ notes?: { line: number; at?: Box }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
+export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The end is a symbol, and the start if it is a diamond. */ symbol?: Symbol; plain?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
 /** Baseline of a text that is in the middle of `y`..`y + h`. */
@@ -47,11 +47,11 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
       else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !e.symbol && !e.plain && !['peering', 'marker', 'limit'].includes(e.line), head: e.head, focal: e.focal }, ...(e.symbol ? [e.symbol.startsWith('diamond') ? symbol(e.symbol, { x, y: y + 6 }, { x: x + key, y: y + 6 }, e.focal) : symbol(e.symbol, { x: x + key, y: y + 6 }, { x, y: y + 6 }, e.focal)] : []));
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
       else out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
-      out.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12), 'area' in e && e.data ? { data: e.data } : {})); x += snap(w + 24); }
+      out.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += snap(w + 24); }
     height = y + 12 + MARGIN;
     if (d.legendGroup) marks.push({ t: 'group', data: { role: 'legend' }, marks: out }); else marks.push(...out);
   }
-  return { width, height: snap(height), marks, data: d.data };
+  return { width, height: snap(height), marks, data: typeof d.data === 'function' ? d.data(dx, dy) : d.data, background: d.background };
 }
 /** The symbols at the end of a line that have a meaning: a hollow triangle, a diamond, and a full arrowhead. */
 export type Symbol = 'triangle' | 'diamond' | 'diamondFull' | 'arrow';

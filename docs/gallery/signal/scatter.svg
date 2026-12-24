@@ -48,4 +48,5 @@
 <text x="622.6" y="212.32" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Search" data-role="label">Search</text>
 <rect x="708" y="73.33" width="50" height="16" rx="2" fill="#ffffff"/>
 <text x="732.6" y="85.65" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Mobile" data-role="label">Mobile</text>
+<text x="346" y="111" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">A small team, but slow</text>
 </svg>

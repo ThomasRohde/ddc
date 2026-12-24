@@ -5,4 +5,4 @@ columns "Linux" "macOS"
 
 group "Web" 3000 200
 group "API" 2400 0
-group "Mobile" 900 4100 focal "macOS"
+group "Mobile" 900 4100 focal "macOS" "The most minutes"

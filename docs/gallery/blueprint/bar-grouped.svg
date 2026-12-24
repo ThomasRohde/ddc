@@ -34,6 +34,7 @@
 <rect x="523.5" y="162" width="13" height="13" rx="2" fill="#173a63"/>
 <text x="530" y="172" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">9</text>
 <text x="496" y="395" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Search</text>
+<text x="562" y="149" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">The only team that got worse</text>
 <line x1="24" y1="428" x2="592" y2="428" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="453" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="100" y="444" width="20" height="12" fill="#173a63"/><rect x="100" y="444" width="20" height="12" fill="rgba(242,247,253,0.1)" stroke="#f2f7fd" stroke-width="1"/>

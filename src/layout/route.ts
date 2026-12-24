@@ -10,6 +10,7 @@ export type RInput = {
   xs: number[]; ys: number[];
   /** Middle of each corridor. A bend looks best there. */ mids: { x: number[]; y: number[] };
   stub: number;
+  /** How bad it is to go through a group in `avoid`. */ avoidCost?: number;
 };
 export type Routed = { paths: Pt[][]; cost: number };
 
@@ -57,7 +58,7 @@ export function route(inp: RInput): Routed {
     const extra = (h: boolean, c: number, a: number, b: number) => { let k = 0;
       for (const s of h ? H : V) { const d = Math.abs(s.c - c); if (d < GAP && s.a < b + 8 && s.b > a - 8) k += (d < 2 ? 900 : 260); }
       for (const s of h ? V : H) if (s.c > a && s.c <= b && s.a < c && s.b > c) k += 70;
-      for (const g of E.avoid) if (h ? c > g.y && c < g.y + g.h && a < g.x + g.w && b > g.x : c > g.x && c < g.x + g.w && a < g.y + g.h && b > g.y) k += 20 + (b - a) * 2; return k; };
+      for (const g of E.avoid) if (h ? c > g.y && c < g.y + g.h && a < g.x + g.w && b > g.x : c > g.x && c < g.x + g.w && a < g.y + g.h && b > g.y) k += (20 + (b - a) * 2) * (inp.avoidCost ?? 1); return k; };
     const memo = new Map<number, number>(), piece = (h: boolean, i: number, j: number) => { const k = (j * X + i) * 2 + (h ? 1 : 0); let v = memo.get(k); if (v === undefined) memo.set(k, v = h ? extra(true, ys[j], xs[i], xs[i + 1]) : extra(false, xs[i], ys[j], ys[j + 1])); return v; };
     dist.fill(Infinity); prev.fill(-1);
     const heap: [number, number][] = [], push = (d: number, s: number) => { let i = heap.length; heap.push([d, s]); while (i) { const p = (i - 1) >> 1; if (heap[p][0] < d || heap[p][0] === d && heap[p][1] <= s) break; heap[i] = heap[p]; i = p; } heap[i] = [d, s]; };

@@ -4,4 +4,4 @@ unit "thousand users"
 columns "Jan" "Feb" "Mar" "Apr" "May"
 
 series "Web" 40 41 40 39 39
-series "Mobile" 22 28 35 42 51 focal
+series "Mobile" 22 28 35 42 51 focal "More than the web since April"

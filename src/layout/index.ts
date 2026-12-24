@@ -1,4 +1,5 @@
 // To draw a new diagram type, write a layout and add it here.
+import { heatmap, marimekko, treemap, unitGrid } from './area.ts';
 import { architecture } from './architecture.ts';
 import { architectureDelta } from './architecture-delta.ts';
 import { scheduleNetwork } from './schedule-network.ts';
@@ -7,6 +8,7 @@ import { axonometricPlan } from './axonometric-plan.ts';
 import type { Layout } from './common.ts';
 import { dbSchema } from './db-schema.ts';
 import { dependency } from './dependency.ts';
+import { exploded } from './exploded.ts';
 import { fishbone } from './fishbone.ts';
 import { flowchart } from './flowchart.ts';
 import { gantt } from './gantt.ts';
@@ -16,7 +18,9 @@ import { bump, line, ridgeline, slopegraph } from './line.ts';
 import { nested } from './nested.ts';
 import { packetStructure } from './packet-structure.ts';
 import { funnel, layers, pyramid } from './pyramid.ts';
+import { quadrant, scenarios } from './position.ts';
 import { requirementTraceability } from './requirement-traceability.ts';
+import { polar, radar } from './round.ts';
 import { sankey } from './sankey.ts';
 import { sbgn } from './sbgn.ts';
 import { beeswarm, boxPlot, scatter } from './scatter.ts';
@@ -48,4 +52,6 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,
   scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
   er, loop, medallion, wardley, 'arc-diagram': arcDiagram, 'uml-class': umlClass,
-  deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process, 'architecture-delta': architectureDelta, 'schedule-network': scheduleNetwork };
+  deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process, 'architecture-delta': architectureDelta, 'schedule-network': scheduleNetwork,
+  heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
+  quadrant, scenarios, exploded };

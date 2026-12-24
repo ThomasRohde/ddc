@@ -1,4 +1,4 @@
-<svg viewBox="0 0 672 456" width="672" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="slopegraph-title slopegraph-desc">
+<svg viewBox="0 0 676 456" width="676" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="slopegraph-title slopegraph-desc">
 <title id="slopegraph-title">Response time, 2025 and 2026</title>
 <desc id="slopegraph-desc">Checkout became much slower. The others changed little.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
@@ -36,4 +36,6 @@
 <text x="144" y="422" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="from" data-state="2025">2025</text>
 <text x="524" y="422" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="to" data-state="2026">2026</text>
 <text x="334" y="42" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ms</text>
+<text x="597" y="97" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">More than two</text>
+<text x="597" y="114" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">times slower</text>
 </svg>

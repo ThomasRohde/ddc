@@ -1,0 +1,55 @@
+<svg viewBox="0 0 956 476" width="956" height="476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="radar-title radar-desc">
+<title id="radar-title">Two databases</title>
+<desc id="radar-desc">PostgreSQL has the better total score. DuckDB is faster for analysis.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 268 212 L 306.04 239.64 L 291.51 284.36 L 244.49 284.36 L 229.96 239.64 Z" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 268 172 L 344.08 227.28 L 315.02 316.72 L 220.98 316.72 L 191.92 227.28 Z" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 268 132 L 382.13 214.92 L 338.53 349.08 L 197.47 349.08 L 153.87 214.92 Z" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 268 92 L 420.17 202.56 L 362.05 381.44 L 173.95 381.44 L 115.83 202.56 Z" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 268 52 L 458.21 190.2 L 385.56 413.8 L 150.44 413.8 L 77.79 190.2 Z" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="268" y1="252" x2="268" y2="52" stroke="rgba(20,33,61,0.16)" stroke-width="0.8"/>
+<line x1="268" y1="252" x2="458.21" y2="190.2" stroke="rgba(20,33,61,0.16)" stroke-width="0.8"/>
+<line x1="268" y1="252" x2="385.56" y2="413.8" stroke="rgba(20,33,61,0.16)" stroke-width="0.8"/>
+<line x1="268" y1="252" x2="150.44" y2="413.8" stroke="rgba(20,33,61,0.16)" stroke-width="0.8"/>
+<line x1="268" y1="252" x2="77.79" y2="190.2" stroke="rgba(20,33,61,0.16)" stroke-width="0.8"/>
+<path d="M 268 72 L 439.19 196.38 L 338.53 349.08 L 209.22 332.9 L 191.92 227.28 Z" fill="rgba(11,110,143,0.08)" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round" data-name="DuckDB"/>
+<path d="M 268 132 L 420.17 202.56 L 373.8 397.62 L 162.2 397.62 L 134.85 208.74 Z" fill="rgba(200,29,78,0.18)" stroke="#c81d4e" stroke-width="3.5" stroke-linejoin="round" data-name="PostgreSQL"/>
+<circle cx="268" cy="132" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="420.17" cy="202.56" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="373.8" cy="397.62" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="162.2" cy="397.62" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="134.85" cy="208.74" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="261" y="225" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">2</text>
+<text x="261" y="185" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">4</text>
+<text x="261" y="145" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">6</text>
+<text x="261" y="105" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">8</text>
+<text x="261" y="65" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">10</text>
+<text x="268" y="38.43" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Speed</text>
+<text x="473.43" y="185.74" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cost</text>
+<text x="394.96" y="435.36" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Tools</text>
+<text x="141.04" y="435.36" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Skills</text>
+<text x="62.57" y="185.74" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Scale</text>
+<text x="730" y="187.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Speed</text>
+<text x="774" y="187.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Cost</text>
+<text x="824" y="187.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Tools</text>
+<text x="881" y="187.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Skills</text>
+<text x="931" y="187.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Scale</text>
+<line x1="553" y1="200.75" x2="931" y2="200.75" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<path d="M 553 213.75 L 575 213.75 L 575 225.75 L 553 225.75 Z" fill="rgba(200,29,78,0.18)" stroke="#c81d4e" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="589" y="224" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">PostgreSQL</text>
+<text x="730" y="225" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">6</text>
+<text x="774" y="225" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">8</text>
+<text x="824" y="225" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">9</text>
+<text x="881" y="225" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">9</text>
+<text x="931" y="225" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">7</text>
+<text x="589" y="245.43" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">39 of 50 points</text>
+<line x1="553" y1="255" x2="931" y2="255" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<path d="M 553 268 L 575 268 L 575 280 L 553 280 Z" fill="rgba(11,110,143,0.08)" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="589" y="279" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">DuckDB</text>
+<text x="730" y="279" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">9</text>
+<text x="774" y="279" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">9</text>
+<text x="824" y="279" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">6</text>
+<text x="881" y="279" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">5</text>
+<text x="931" y="279" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">4</text>
+</svg>

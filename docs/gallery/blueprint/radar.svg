@@ -1,0 +1,56 @@
+<svg viewBox="0 0 924 472" width="924" height="472" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="radar-title radar-desc">
+<title id="radar-title">Two databases</title>
+<desc id="radar-desc">PostgreSQL has the better total score. DuckDB is faster for analysis.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="radar-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#radar-bg)"/>
+<path d="M 264 208 L 302.04 235.64 L 287.51 280.36 L 240.49 280.36 L 225.96 235.64 Z" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 264 168 L 340.08 223.28 L 311.02 312.72 L 216.98 312.72 L 187.92 223.28 Z" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 264 128 L 378.13 210.92 L 334.53 345.08 L 193.47 345.08 L 149.87 210.92 Z" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 264 88 L 416.17 198.56 L 358.05 377.44 L 169.95 377.44 L 111.83 198.56 Z" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 264 48 L 454.21 186.2 L 381.56 409.8 L 146.44 409.8 L 73.79 186.2 Z" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="264" y1="248" x2="264" y2="48" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<line x1="264" y1="248" x2="454.21" y2="186.2" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<line x1="264" y1="248" x2="381.56" y2="409.8" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<line x1="264" y1="248" x2="146.44" y2="409.8" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<line x1="264" y1="248" x2="73.79" y2="186.2" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<path d="M 264 68 L 435.19 192.38 L 334.53 345.08 L 205.22 328.9 L 187.92 223.28 Z" fill="rgba(143,211,255,0.08)" stroke="#8fd3ff" stroke-width="1.6" stroke-linejoin="round" data-name="DuckDB"/>
+<path d="M 264 128 L 416.17 198.56 L 369.8 393.62 L 158.2 393.62 L 130.85 204.74 Z" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round" data-name="PostgreSQL"/>
+<circle cx="264" cy="128" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="416.17" cy="198.56" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="369.8" cy="393.62" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="158.2" cy="393.62" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="130.85" cy="204.74" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<text x="257" y="220" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2</text>
+<text x="257" y="180" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4</text>
+<text x="257" y="140" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">6</text>
+<text x="257" y="100" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">8</text>
+<text x="257" y="60" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10</text>
+<text x="264" y="34.98" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Speed</text>
+<text x="469.43" y="181.66" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Cost</text>
+<text x="390.96" y="430.04" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Tools</text>
+<text x="137.04" y="430.04" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Skills</text>
+<text x="58.57" y="181.66" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Scale</text>
+<text x="706" y="185.88" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Speed</text>
+<text x="748" y="185.88" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Cost</text>
+<text x="796" y="185.88" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Tools</text>
+<text x="850" y="185.88" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Skills</text>
+<text x="898" y="185.88" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Scale</text>
+<line x1="545" y1="198.88" x2="898" y2="198.88" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<path d="M 545 211.88 L 567 211.88 L 567 223.88 L 545 223.88 Z" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="581" y="222" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">PostgreSQL</text>
+<text x="706" y="222" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">6</text>
+<text x="748" y="222" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">8</text>
+<text x="796" y="222" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">9</text>
+<text x="850" y="222" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">9</text>
+<text x="898" y="222" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">7</text>
+<text x="581" y="242.09" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">39 of 50 points</text>
+<line x1="545" y1="251.25" x2="898" y2="251.25" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<path d="M 545 264.25 L 567 264.25 L 567 276.25 L 545 276.25 Z" fill="rgba(143,211,255,0.08)" stroke="#8fd3ff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="581" y="274" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">DuckDB</text>
+<text x="706" y="274" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">9</text>
+<text x="748" y="274" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">9</text>
+<text x="796" y="274" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">6</text>
+<text x="850" y="274" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">5</text>
+<text x="898" y="274" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4</text>
+</svg>

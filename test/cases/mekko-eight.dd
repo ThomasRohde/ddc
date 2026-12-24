@@ -1,0 +1,13 @@
+marimekko "Where do the engineers spend their time?"
+about "Person-days by department and kind of work."
+unit "person-days"
+columns "New features" "Maintenance" "Incidents" "Compliance"
+
+group "Payments" 420 310 95 140 focal "Compliance"
+group "Mobile bank" 610 180 40 60
+group "Lending" 260 240 30 110
+group "Data platform" 300 90 20 35
+group "Identity and access" 45 60 12 38
+group "Fraud" 80 25 18 0
+group "Treasury" 20 14 0 6
+group "Branch tools" 5 32 4 1

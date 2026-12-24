@@ -25,7 +25,7 @@ export function architectureDelta(m: Model, style: Style): Drawing {
   // The list of the changes is between the two versions.
   const list = [...nodes.map(x => ({ x: x as Item | Link, target: x.id!, kind: KINDS[x.kind as keyof typeof KINDS][1], title: x.args[0] as string, old: x.props.was as string | undefined, now: x.args[1] as string | undefined })),
     ...m.links.map((l, i) => ({ x: l as Item | Link, target: `r${i + 1}`, kind: 'Arrow', title: `${name(l.from)}${ARROW}${name(l.to)}`, old: l.props.was as string | undefined, now: l.args[0] as string | undefined }))].flatMap(q => status(q.x).map(s => ({ ...q, s: s.toUpperCase() })));
-  const MID = 208, zh = lineHeight(style, 'zone'), ch = lineHeight(style, 'category'), why = lineHeight(style, 'note') + 6, rows = list.map(q => ({ ...q, lines: wrap(style, 'category', q.title, MID), detail: q.s === 'CHANGED' ? wrap(style, 'sub', `${q.old}${ARROW}${q.now ?? ''}`, MID) : [] })), rowH = rows.map(r => Math.ceil(zh + 4 + r.lines.length * ch + r.detail.length * (sh + 2) + 18 + (r.x.props.why ? why : 0))), x1 = W + GAP, x2 = x1 + MID + 2 * GAP - GAP, marks: Mark[] = [], notes: Drawing['notes'] = [];
+  const MID = 208, zh = lineHeight(style, 'zone'), ch = lineHeight(style, 'category'), wh = lineHeight(style, 'note'), rows = list.map(q => ({ ...q, lines: wrap(style, 'category', q.title, MID), detail: q.s === 'CHANGED' ? wrap(style, 'sub', `${q.old}${ARROW}${q.now ?? ''}`, MID) : [], why: q.x.props.why ? wrap(style, 'note', q.x.props.why, MID) : [] })), rowH = rows.map(r => Math.ceil(zh + 4 + r.lines.length * ch + r.detail.length * (sh + 2) + 18 + (r.why.length ? r.why.length * wh + 4 : 0))), x1 = W + GAP, x2 = x1 + MID + 2 * GAP - GAP, marks: Mark[] = [], notes: Drawing['notes'] = [];
   const total = Math.max(H, rowH.reduce((s, v) => s + v, 0)), line = (x: number): Mark => ({ t: 'line', role: 'divider', points: [{ x, y: -HEAD }, { x, y: total }] });
   marks.push(line(x1 - GAP / 2), line(x1 + MID + GAP / 2));
   const title = (x: number, big: string, small: string) => marks.push(textMark('heading', big, x, -HEAD + Math.round(nh * 0.8)), textMark('sub', small, x, -HEAD + Math.round(nh + sh)));
@@ -33,7 +33,7 @@ export function architectureDelta(m: Model, style: Style): Drawing {
   let y = 0; rows.forEach((r, i) => { const focal = isFocal(r.x); marks.push(textMark('zone', `${r.s} ${r.kind}`, x1, Math.round(y + zh), { focal, data: { change: r.s, target: r.target } })); let v = y + zh + 4;
     for (const t of r.lines) { marks.push(textMark('category', t, x1, Math.round(v + ch * 0.8))); v += ch; } for (const t of r.detail) { v += 2; marks.push(textMark('sub', t, x1, Math.round(v + sh * 0.8))); v += sh; }
     // The reason for the focus is below the change.
-    if (r.x.props.why && !notes.some(n => n.line === r.x.line)) notes.push({ line: r.x.line, at: { x: x1, y: v - 6, w: textWidth(style, 'note', r.x.props.why), h: 0 } });
+    if (r.x.props.why && !notes.some(n => n.line === r.x.line)) { notes.push({ line: r.x.line }); marks.push(...r.why.map((t, k) => textMark('note', t, x1, Math.round(v + 4 + (k + 0.8) * wh), { focal: true }))); }
     y += rowH[i]; if (i < rows.length - 1) marks.push({ t: 'line', role: 'rule', points: [{ x: x1, y: Math.round(y - 6) }, { x: x1 + MID, y: Math.round(y - 6) }] }); });
 
   // A removed arrow has dashes. If there are also returns, it has a different line.

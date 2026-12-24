@@ -54,6 +54,7 @@
 <rect x="164.39" y="318.7" width="78" height="15" rx="2" fill="#173a63"/>
 <text x="191.26" y="330.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Profile" data-role="label">Profile</text>
 <text x="230.55" y="330.25" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">150</text>
+<text x="397.6" y="176" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Slow, and it fails most often</text>
 <line x1="24" y1="496" x2="788" y2="496" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="521" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <circle cx="112" cy="518" r="5" fill="rgba(242,247,253,0.16)" stroke="#f2f7fd" stroke-width="1"/>

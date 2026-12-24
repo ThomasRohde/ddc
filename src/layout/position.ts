@@ -1,0 +1,39 @@
+import type { Item, Model } from '../language/check.ts';
+import type { Box, Mark } from '../scene.ts';
+import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
+import { r2 } from './chart.ts';
+import { isFocal, items, middle, textMark, type Drawing } from './common.ts';
+import { dotNames, missing, spot, type Dot } from './scatter.ts';
+
+/** Two axes that cross in the middle, with a word at each end. The space is `W` by `H`, and `gap` is the space between an axis and its word. */
+function cross(m: Model, style: Style, W: number, H: number, both: boolean): { marks: Mark[]; area: Box } {
+  const [left, right] = items(m, 'x')[0].args as string[], [low, high] = items(m, 'y')[0].args as string[], role = 'category', lh = lineHeight(style, role), out = 14, marks: Mark[] = [];
+  const line = (a: [number, number], b: [number, number]): Mark => ({ t: 'line', role: 'axis', points: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }], arrow: true, ...(both ? { head: 'both' as const } : {}) });
+  marks.push(line([0, H / 2], [W, H / 2]), line([W / 2, H], [W / 2, 0]));
+  const side = (t: string, x: number, anchor: 'start' | 'end') => { const lines = wrap(style, role, t, 120); lines.forEach((l, j) => marks.push(textMark(role, l, x, middle(style, role, H / 2 + (j - lines.length / 2) * lh, lh), { anchor }))); return Math.ceil(Math.max(...lines.map(l => textWidth(style, role, l)))) + out; };
+  const a = side(left, -out, 'end'), b = side(right, W + out, 'start'); marks.push(textMark(role, high, W / 2, -out + 4, { anchor: 'middle' }), textMark(role, low, W / 2, H + out + Math.round(style.text[role].size * 0.7), { anchor: 'middle' }));
+  const h = Math.ceil(lh) + out - 4; return { marks, area: { x: -a, y: -h, w: a + W + b, h: H + 2 * h } };
+}
+
+/** Items with a value from 0 to 1 on two axes. The quarter of the focal item has a light colour. */
+export function quadrant(m: Model, style: Style): Drawing {
+  const W = 680, H = 400, list = items(m, 'item'), dots: Dot[] = list.map(x => ({ x, at: { x: r2(12 + x.props.x * (W - 24)), y: r2(H - 12 - x.props.y * (H - 24)) }, r: isFocal(x) ? 7 : 6 })), axes = cross(m, style, W, H, false), marks: Mark[] = [];
+  const hot = dots.find(d => isFocal(d.x)); if (hot) marks.push({ t: 'box', role: 'region', focal: true, box: { x: hot.at.x < W / 2 ? 0 : W / 2, y: hot.at.y < H / 2 ? 0 : H / 2, w: W / 2, h: H / 2 } });
+  for (const [a, b] of [[[0, 0], [W, 0]], [[W, 0], [W, H]], [[W, H], [0, H]], [[0, H], [0, 0]]]) marks.push({ t: 'line', role: 'grid', points: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }] });
+  marks.push(...axes.marks, ...dots.map((d): Mark => ({ t: 'circle', role: 'clear', at: d.at, r: d.r })), ...dots.map((d): Mark => ({ t: 'circle', role: 'point', focal: isFocal(d.x), at: d.at, r: d.r, data: { name: d.x.args[0] } })));
+  const named = dotNames(style, dots, { x: 4, y: 4, w: W - 8, h: H - 8 }, undefined, [{ x: 0, y: H / 2 - 1, w: W, h: 2 }, { x: W / 2 - 1, y: 0, w: 2, h: H }]); marks.push(...named.marks.map((t): Mark => t.t === 'text' ? { ...t, mask: undefined } : t));
+  return { marks, area: axes.area, legend: [], notes: spot(dots.filter(d => isFocal(d.x)), named.marks), warnings: missing(named.left) };
+}
+
+/** Four cards, one for each pair of ends of the two axes. */
+export function scenarios(m: Model, style: Style): Drawing {
+  const CW = 320, PAD = 20, GAP = 24, [left, right] = items(m, 'x')[0].args as string[], [low, high] = items(m, 'y')[0].args as string[], hs = lineHeight(style, 'heading'), bs = lineHeight(style, 'body') + 2, ns = lineHeight(style, 'note'), zs = lineHeight(style, 'zone');
+  const one = [left, right].every(x => [low, high].every(y => textLength(style, 'zone', `${x} \u00b7 ${y}`) <= (CW - 2 * PAD) * 0.85));
+  const cards = items(m, 'scenario').map((s: Item) => { const [at, name, text] = s.args as string[], where = [at.endsWith('left') ? left : right, at.startsWith('top') ? high : low]; return { s, at, focal: isFocal(s), where: one ? [where.join(' \u00b7 ')] : where, name: wrap(style, 'heading', name, CW - 2 * PAD), text: wrap(style, 'body', text, CW - 2 * PAD), why: s.props.why ? wrap(style, 'note', s.props.why, CW - 2 * PAD) : [] }; });
+  const tall = Math.max(...cards.map(c => 2 * PAD + c.where.length * zs + 8 + c.name.length * hs + 6 + c.text.length * bs + (c.why.length ? 10 + c.why.length * ns : 0))), CH = Math.max(136, Math.ceil(tall / 4) * 4), W = 2 * (CW + GAP) + 24, H = 2 * (CH + GAP) + 24, axes = cross(m, style, W, H, true), marks: Mark[] = [...axes.marks];
+  for (const c of cards) { const x = c.at.endsWith('left') ? 12 : W / 2 + GAP, y0 = c.at.startsWith('top') ? 12 : H / 2 + GAP, inside = { role: 'card', focal: c.focal } as const; let y = y0 + PAD;
+    marks.push({ t: 'box', role: 'card', focal: c.focal, box: { x, y: y0, w: CW, h: CH }, data: { scenario: c.at } });
+    const put = (role: 'zone' | 'heading' | 'body' | 'note', lines: string[], lh: number, gap: number, focal?: boolean) => { for (const l of lines) { marks.push(textMark(role, l, x + PAD, r2(y + lh * 0.78), role === 'zone' && !c.focal ? {} : { in: inside, focal })); y += lh; } y += gap; };
+    put('zone', c.where, zs, 8, c.focal); put('heading', c.name, hs, 6); put('body', c.text, bs, 10); put('note', c.why, ns, 0, c.focal); }
+  return { marks, area: axes.area, legend: [], notes: cards.map(c => ({ line: c.s.line })) };
+}

@@ -91,3 +91,17 @@ test('a schedule network has the correct times', () => {
   assert.deepEqual(a, { start: 0, end: 2, lateStart: 0, lateEnd: 2, free: 0 }); assert.deepEqual(b, { start: 2, end: 7, lateStart: 2, lateEnd: 7, free: 0 });
   assert.deepEqual(c, { start: 2, end: 4.1, lateStart: 4.9, lateEnd: 7, free: 2.9 }); assert.deepEqual(d, { start: 7, end: 10, lateStart: 7, lateEnd: 10, free: 0 });
 });
+// The original has a script for this type, but it needs fixed words ("64 complete") and one file format. This is its geometry check.
+test('a unit grid has 100 equal cells, in reading order', () => {
+  for (const [n, focal] of [[0, ''], [64, ' focal 12'], [100, '']] as const) {
+    const { svg } = draw(`unit-grid "A"\nabout "B."\nunit "tests"\nfilled ${n} "Passed"${focal}`), cells = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="28" height="28"[^>]*data-unit-cell="(\w+)" data-unit-index="(\d+)"/g)];
+    assert.equal(cells.length, 100); assert.equal(cells.filter(c => c[3] === 'filled').length, n);
+    cells.forEach((c, i) => { assert.equal(+c[4], i); assert.equal(c[3], i < n ? 'filled' : 'empty'); assert.equal(+c[1] - +cells[0][1], i % 10 * 32); assert.equal(+c[2] - +cells[0][2], Math.floor(i / 10) * 32); });
+    assert.ok(svg.includes(`>${n}%<`) && svg.includes(`>${n} of 100 tests<`));
+  }
+});
+
+test('a cell in a table can have a reason for the focus', () => {
+  const text = 'heatmap "A"\nabout "B."\nunit "calls"\ncolumns "08" "09" "10"\nrow "Mon" 1 9 2 focal "09" "The batch runs"\nrow "Tue" 1 2 3\nrow "Wed" 3 2 1';
+  assert.match(draw(text).svg, /The batch runs/); assert.match(check(text.replace('The batch runs', 'x'.repeat(41))).errors[0].msg, /41 characters/);
+});

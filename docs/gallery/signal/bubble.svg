@@ -53,6 +53,7 @@
 <rect x="166.39" y="321.7" width="82" height="16" rx="2" fill="#ffffff"/>
 <text x="194.59" y="334.02" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Profile" data-role="label">Profile</text>
 <text x="235.82" y="334.02" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">150</text>
+<text x="401.6" y="181" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Slow, and it fails most often</text>
 <line x1="24" y1="504" x2="788" y2="504" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="530" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <circle cx="108" cy="526" r="5" fill="rgba(11,110,143,0.30)" stroke="#0b6e8f" stroke-width="1.5"/>
