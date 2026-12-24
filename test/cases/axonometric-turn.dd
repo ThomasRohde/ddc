@@ -1,0 +1,14 @@
+axonometric-plan "Hotel and garden"
+about "The hotel is high and at the front, so the usual view would hide the pavilion and the pool house."
+unit "m"
+plate 120 100
+
+building "Hotel" "14 floors" at 60 50 size 50 40 height 48 focal
+building "Pavilion" "Restaurant" at 30 20 size 24 20 height 5
+building "Pool house" at 34 48 size 18 14 height 4
+building "Gate" "Main entrance" at 6 70 size 16 12 height 5
+tree at 12 12
+tree at 24 12
+tree at 60 12
+tree at 72 12
+road at 0 88 to 58 94

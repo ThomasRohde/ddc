@@ -5,19 +5,19 @@ This file is made from `src/language/grammar.ts`. The command shows the same inf
 ## Rules
 
 - The first line is the diagram type and the title: `architecture "Payments"`.
-- The second line is `about "One sentence that describes the diagram."`. It is necessary in all types.
+- The second line is `about "One sentence that describes the diagram."`. It is necessary in all types. The drawing does not show it: it is a hidden description for a screen reader. An HTML page shows the title, and an SVG hides it too.
 - Write one statement on each line. All texts have double quotes. Use `\"` for a quote in a text.
 - An id has no quotes. It has letters, digits, `_` and `-`, and starts with a letter. Each id is unique in the file.
 - A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
-- There is one arrow: `a -> b`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks.
-- `async` marks an event. `return` marks an arrow that goes back. `focal` marks the most important item. Say why it is important in `about`.
+- There is one arrow: `a -> b`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks. Arrow labels are short: 14 characters in most types.
+- `async` (a dotted line) marks an event or a job: the sender does not wait. `return` (a dashed line) marks an arrow that goes back, such as an answer or a retry. `focal` (the accent colour) marks the most important item. Say why it is important in `about`, and also in a short text that the reader sees, such as the second text of the item.
 - A loop of arrows must have `return` on the arrow that goes back.
 - `#` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.
 
 In the forms below, `[ ]` means optional and `a|b` means one of these words. Do not write the brackets. `branch-id` means the id of a branch. Values with a name, such as `at 10 10`, and words such as `focal` can be in any order at the end of the line.
 
-Types with **hints** can also have `main a -> b -> c` (put these in one straight line) and `rank a b c` (put these at the same distance from the start).
+Types with **hints** can also have `main a -> b -> c` (put these in one straight line, which turns only if it is too long for a page) and `rank a b c` (put these at the same distance from the start).
 
 ```
 architecture "Payments"
@@ -55,9 +55,9 @@ input|service|store|external|security id "text" ["text"] [icon name] [focal] [op
 from -> to ["text"] [async] [focal] [return] [peering]
 ```
 
-Necessary: `input` or `service` or `store` or `external` or `security` or `managed` or `endpoint`.
+Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`, `managed`, `endpoint`.
 
-A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network.
+A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`.
 
 Limits: nodes: 2 to 9; zone: up to 3; admin: up to 2; network: up to 4; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
@@ -75,7 +75,7 @@ input|service|store|external|security id "text" ["text"] [icon name] [was "text"
 from -> to ["text"] [was "text"] [async] [focal] [return] [added] [removed]
 ```
 
-Necessary: `input` or `service` or `store` or `external` or `security`, `before`, `after`.
+Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`; 1 `before`; 1 `after`.
 
 `before` and `after` are the names of the two versions. An item with no flag did not change. If an arrow goes to a new place, mark the old arrow `removed` and the new arrow `added`.
 
@@ -95,7 +95,7 @@ footer "text" ["text"] [icon name]
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
 
-Necessary: `zone`, `input` or `service` or `store` or `external` or `security`.
+Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `external`, `security`.
 
 Limits: zone: 2 to 4; nodes: 2 to 20; footer: up to 3; arrows: up to 12; arrow label: 8 characters; focal: up to 2.
 
@@ -115,7 +115,7 @@ crosscut "text" ["text"] [icon name]
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
 
-Necessary: `source`, `phase`, `component`.
+Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
 
 Limits: source: 1 to 4; phase: 2 to 6; component: 2 to 9; bar: up to 1; crosscut: up to 3; arrows: up to 14; arrow label: 14 characters; focal: up to 2.
 
@@ -135,7 +135,7 @@ footer "text" ["text"] [icon name]
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
 
-Necessary: `platform`, `bar` or `component`.
+Necessary: 1 `platform`; at least 1 of `bar`, `component`.
 
 Limits: source: up to 6; consumer: up to 6; platform items: 1 to 6; footer: up to 3; arrows: up to 24; arrow label: 14 characters; focal: up to 2.
 
@@ -154,7 +154,7 @@ path "text" "text"
 from -> to ["text"] [focal] [async]
 ```
 
-Necessary: `tier`.
+Necessary: at least 3 `tier`.
 
 Limits: tier: 3 to 6; path: up to 2; arrows: up to 5; arrow label: 14 characters; focal: up to 2.
 
@@ -172,7 +172,7 @@ zone "text"
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
 
-Necessary: `zone`, `host`.
+Necessary: at least 1 `zone`; at least 1 `host`.
 
 Limits: zone: 1 to 3; host: 1 to 6; artifact: up to 9; arrows: up to 8; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
@@ -189,7 +189,7 @@ external id "text" ["text"]
 from -> to ["text"] [return] [focal]
 ```
 
-Necessary: `package` or `external`.
+Necessary: at least 2 of `package`, `external`.
 
 Limits: nodes: 2 to 9; arrows: up to 14; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
@@ -205,7 +205,7 @@ package id "text"
 from -> to ["text"] [return] [focal]
 ```
 
-Necessary: `package`.
+Necessary: at least 3 `package`.
 
 Limits: package: 3 to 9; arrows: up to 14; arrow label: 14 characters; focal: up to 1.
 
@@ -225,7 +225,7 @@ end id "text" [focal]
 from -> to ["text"] [focal] [return]
 ```
 
-Necessary: `start` or `step` or `decision` or `end`, `start`, `end`.
+Necessary: at least 2 of `start`, `step`, `decision`, `end`; 1 `start`; at least 1 `end`.
 
 Limits: nodes: 2 to 9; end: 1 or more; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
@@ -241,7 +241,7 @@ state id "text" ["text"] [initial] [final] [focal]
 from -> to ["text"] [focal] [return]
 ```
 
-Necessary: `state`.
+Necessary: at least 2 `state`.
 
 Limits: state: 2 to 9; arrows: up to 12; arrow label: 28 characters; focal: up to 2. This type has **hints**.
 
@@ -258,7 +258,7 @@ lane "text"
 from -> to ["text"] [focal] [return] [async]
 ```
 
-Necessary: `lane`, `step`.
+Necessary: at least 2 `lane`; at least 2 `step`.
 
 Limits: lane: 2 to 5; step: 2 to 9; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
@@ -276,7 +276,7 @@ lane "text" code "text"
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
 
-Necessary: `lane`, `stage`, `task`.
+Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
 `stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "FIN". `in` and `out` are the data that a task receives and makes.
 
@@ -296,7 +296,7 @@ lane "text" code "text"
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
 
-Necessary: `lane`, `stage`, `task`.
+Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
 `stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "ENG". `in` and `out` are the data that a task receives and makes.
 
@@ -314,7 +314,7 @@ hub "text" ["text"]
 station "text" ["text"] [writes "text"] [focal]
 ```
 
-Necessary: `hub`, `station`.
+Necessary: 1 `hub`; at least 5 `station`.
 
 Limits: station: 5 to 8; focal: up to 1.
 
@@ -332,7 +332,7 @@ stage "text"
 from -> to 10 [focal]
 ```
 
-Necessary: `unit`, `stage`, `node`.
+Necessary: 1 `unit`; 3 `stage`; at least 3 `node`.
 
 Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.
 
@@ -351,7 +351,7 @@ entity id "text" [focal]
 from -> to ["text"] from "text" to "text" [focal]
 ```
 
-Necessary: `entity`.
+Necessary: at least 2 `entity`.
 
 A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.
 
@@ -373,7 +373,7 @@ schema "text"
 table id "text"
 ```
 
-Necessary: `table`.
+Necessary: at least 1 `table`.
 
 The text of a column is its SQL type. `references books id` means the column `id` in the table `books`. `cascade` means that these rows are deleted with the row they refer to. A column name can be used again in a different table.
 
@@ -396,7 +396,7 @@ interface id "text" [focal]
 from -> to extends|implements|owns|has|uses|knows ["text"] [from "text"] [to "text"]
 ```
 
-Necessary: `class` or `abstract` or `interface`.
+Necessary: at least 2 of `class`, `abstract`, `interface`.
 
 Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.
 
@@ -417,10 +417,12 @@ compartment "text"
 molecule id "text" ["text"] [focal]
 process id "text" [focal]
 sink id
-from -> to [reversible] [modulates]
+from -> to [return] [reversible] [modulates]
 ```
 
-Necessary: `molecule`, `process`.
+Necessary: at least 1 `molecule`; at least 1 `process`.
+
+An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`.
 
 Limits: compartment: up to 1; molecule: 1 to 7; process: 1 to 6; sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
 
@@ -437,7 +439,7 @@ task id "text" 10
 from -> to
 ```
 
-Necessary: `unit`, `task`.
+Necessary: 1 `unit`; at least 2 `task`.
 
 Limits: task: 2 to 8; arrows: up to 12.
 
@@ -453,7 +455,7 @@ component id "text" ["text"] visible 10 evolution 10 [to 10]
 from -> to
 ```
 
-Necessary: `component`.
+Necessary: at least 2 `component`.
 
 `visible 1` is near the user. `evolution 0` is new, and `evolution 1` is a common product. `to` is where the component moves.
 
@@ -474,9 +476,9 @@ alt|else|opt|loop "text"
 from -> to "text" [async] [focal] [return]
 ```
 
-Necessary: `input` or `service` or `store` or `external` or `security`.
+Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
 
-An arrow from an item to itself is a step that it does alone. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
+An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
 
 Limits: participants: 2 to 5; arrows: up to 12; arrow label: 14 characters; focal: up to 2.
 
@@ -493,7 +495,7 @@ phase "text"
 marker "text" 2027-01-15
 ```
 
-Necessary: `task`.
+Necessary: at least 1 `task`.
 
 Limits: task: 1 to 12; focal: up to 1.
 
@@ -511,7 +513,7 @@ span "text" 2027-01-15 to 2027-01-15
 break 2027-01-15 to 2027-01-15
 ```
 
-Necessary: `event`.
+Necessary: at least 2 `event`.
 
 `unit` is necessary only if you use numbers, not dates.
 
@@ -532,7 +534,7 @@ span 10 to 10 as buried|duct|aerial|surface|indoor|subsea basis measured|surveye
 break 10 to 10
 ```
 
-Necessary: `unit`, `site`, `span`.
+Necessary: 1 `unit`; at least 2 `site`; at least 1 `span`.
 
 Limits: site: 2 to 9; span: 1 to 8; drop: up to 6; break: up to 2; focal: up to 1.
 
@@ -547,7 +549,7 @@ steps "Title"
 step "text" ["text"] [icon name] [focal]
 ```
 
-Necessary: `step`.
+Necessary: at least 3 `step`.
 
 Limits: step: 3 to 7; focal: up to 1.
 
@@ -564,7 +566,7 @@ commit id ["text"] on branch-id [tag "text"] [focal]
 merge id ["text"] on branch-id from commit-id [tag "text"] [focal]
 ```
 
-Necessary: `branch`, `commit` or `merge`.
+Necessary: at least 2 `branch`; at least 4 of `commit`, `merge`.
 
 `from` needs the id of a commit or a merge, not of a branch. The order of the lines is the order in time. A merge goes on the receiving branch.
 
@@ -587,7 +589,7 @@ step "text" by "text" [time "text"] [focal]
   copy document-id to document-id
 ```
 
-Necessary: `office`, `document`, `step`, `create` or `move` or `handle` or `inspect` or `delay` or `file` or `destroy` or `copy`.
+Necessary: at least 1 `office`; at least 1 `document`; at least 2 `step`; at least 1 of `create`, `move`, `handle`, `inspect`, `delay`, `file`, `destroy`, `copy`.
 
 `by` is the role of the person who does the step. The document moves only when there is a `move` line. `copy a to b` writes data from one document in another.
 
@@ -605,7 +607,7 @@ stage "text"
   command|event|view "text" [focal]
 ```
 
-Necessary: `stage`.
+Necessary: at least 2 `stage`.
 
 Limits: stage: 2 to 6; focal: up to 2.
 
@@ -624,7 +626,7 @@ column "text" [limit 10]
   more 10
 ```
 
-Necessary: `column`, `card`.
+Necessary: at least 2 `column`; at least 1 `card`.
 
 `limit` is the largest permitted number of cards. The second text of a card is its number, its owner or a reason. `more 9` means nine more cards that are not shown.
 
@@ -643,7 +645,7 @@ stage "text" feeling high|neutral|low
   action|touchpoint|note|pain "text"
 ```
 
-Necessary: `persona`, `stage`.
+Necessary: 1 `persona`; at least 3 `stage`.
 
 `high` means happy, and `low` means annoyed or sad. `pain` names the problem.
 
@@ -661,7 +663,7 @@ stage "text"
   evidence|customer|frontstage|backstage|support "text" ["text"] [focal]
 ```
 
-Necessary: `stage`.
+Necessary: at least 4 `stage`.
 
 Each stage must have `customer`, `frontstage` and `backstage`. Write "Not applicable" if there is nothing. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.
 
@@ -681,7 +683,7 @@ activity "text"
   story "text" ["text"] in release-id [risk]
 ```
 
-Necessary: `release`, `activity`, `story`.
+Necessary: at least 1 `release`; at least 1 `activity`; at least 1 `story`.
 
 Limits: release: 1 to 3; activity: 1 to 5; story: 1 to 12.
 
@@ -697,7 +699,7 @@ requirement "text" "text" source "text" [citation "text"] [focal]
   satisfied|verified "text" "text"
 ```
 
-Necessary: `requirement`.
+Necessary: at least 1 `requirement`.
 
 Limits: requirement: 1 to 6; focal: up to 1.
 
@@ -714,7 +716,7 @@ component "text" ["text"]
   access role-id full|rw|read|none ["text"] [focal]
 ```
 
-Necessary: `role`, `component`.
+Necessary: at least 2 `role`; at least 2 `component`.
 
 Each component needs one line for each role. `rw` is read and write. The second text replaces the usual word in the cell.
 
@@ -732,7 +734,7 @@ axis "text"
 layer "text" ["text"] [tag "text"] [focal]
 ```
 
-Necessary: `layer`.
+Necessary: at least 3 `layer`.
 
 Limits: layer: 3 to 6; axis: up to 1; focal: up to 1.
 
@@ -749,7 +751,7 @@ category "text" [focal]
   cause "text"
 ```
 
-Necessary: `effect`, `category`.
+Necessary: 1 `effect`; at least 2 `category`.
 
 Limits: category: 2 to 6; focal: up to 1.
 
@@ -766,7 +768,7 @@ source "text"
 field "text" 10 [focal]
 ```
 
-Necessary: `bits`, `source`, `field`.
+Necessary: 1 `bits`; 1 `source`; at least 1 `field`.
 
 `bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from, or "Illustrative".
 
@@ -786,7 +788,7 @@ node "text" ["text"] [focal]
   node "text" ["text"] [focal]
 ```
 
-Necessary: `node`.
+Necessary: at least 2 `node`.
 
 Limits: node: 2 or more; focal: up to 1.
 
@@ -810,7 +812,7 @@ gap|gate "text" ["text"] [scope "text"] [focal]
 note "text"
 ```
 
-Necessary: `team` or `person` or `gap` or `gate`.
+Necessary: at least 2 of `team`, `person`, `gap`, `gate`.
 
 `gap` is a responsibility that nobody has. Teams and people can be below a team or a person.
 
@@ -828,7 +830,7 @@ level "text" ["text"] [focal]
   level "text" ["text"] [focal]
 ```
 
-Necessary: `level`.
+Necessary: at least 2 `level`.
 
 Limits: level: 2 or more; focal: up to 1.
 
@@ -844,7 +846,7 @@ set id "text" ["text"] [size 10]
 overlap id id ... "text" [focal]
 ```
 
-Necessary: `set`.
+Necessary: at least 2 `set`.
 
 Limits: set: 2 to 3; focal: up to 1.
 
@@ -860,7 +862,7 @@ axis "text"
 layer "text" ["text"] [focal]
 ```
 
-Necessary: `layer`.
+Necessary: at least 3 `layer`.
 
 Limits: layer: 3 to 6; focal: up to 1.
 
@@ -876,7 +878,7 @@ unit "text"
 stage "text" 10 [focal]
 ```
 
-Necessary: `unit`, `stage`.
+Necessary: 1 `unit`; at least 3 `stage`.
 
 Limits: stage: 3 to 6; focal: up to 1.
 
@@ -895,7 +897,7 @@ columns "text" "text" ...
 bar "text" 10 20 ... [focal]
 ```
 
-Necessary: `unit`, `bar`.
+Necessary: 1 `unit`; at least 2 `bar`.
 
 Limits: bar: 2 to 8; focal: up to 1.
 
@@ -912,7 +914,7 @@ columns "text" "text" ...
 bar "text" 10 20 ...
 ```
 
-Necessary: `unit`, `columns`, `bar`.
+Necessary: 1 `unit`; 1 `columns`; at least 2 `bar`.
 
 Limits: bar: 2 to 8.
 
@@ -929,7 +931,7 @@ columns "text" "text" ...
 row "text" 10 20 ...
 ```
 
-Necessary: `unit`, `columns`, `row`.
+Necessary: 1 `unit`; 1 `columns`; at least 4 `row`.
 
 Limits: row: 4 to 8.
 
@@ -946,7 +948,7 @@ total|subtotal "text" 10
 change "text" +10 [focal]
 ```
 
-Necessary: `unit`, `total` or `subtotal` or `change`.
+Necessary: 1 `unit`; at least 3 of `total`, `subtotal`, `change`.
 
 Limits: bars: 3 to 8; subtotal: up to 1; focal: up to 1.
 
@@ -963,7 +965,7 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal]
 ```
 
-Necessary: `unit`, `columns`, `series`.
+Necessary: 1 `unit`; 1 `columns`; at least 1 `series`.
 
 Limits: series: 1 to 5; focal: up to 1.
 
@@ -980,7 +982,7 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal]
 ```
 
-Necessary: `unit`, `columns`, `series`.
+Necessary: 1 `unit`; 1 `columns`; at least 4 `series`.
 
 Limits: series: 4 to 10; focal: up to 1.
 
@@ -997,7 +999,7 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal]
 ```
 
-Necessary: `unit`, `columns`, `series`.
+Necessary: 1 `unit`; 1 `columns`; at least 3 `series`.
 
 Limits: series: 3 to 12; focal: up to 1.
 
@@ -1014,7 +1016,7 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal]
 ```
 
-Necessary: `unit`, `columns`, `series`.
+Necessary: 1 `unit`; 1 `columns`; at least 2 `series`.
 
 Limits: series: 2 to 6; focal: up to 1.
 
@@ -1030,7 +1032,7 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal]
 ```
 
-Necessary: `columns`, `series`.
+Necessary: 1 `columns`; at least 4 `series`.
 
 The numbers are ranks. 1 is the first place. In each column, use each rank one time.
 
@@ -1049,7 +1051,7 @@ columns "text" "text" ...
 row "text" 10 20 ... [focal "text"]
 ```
 
-Necessary: `unit`, `columns`, `row`.
+Necessary: 1 `unit`; 1 `columns`; at least 3 `row`.
 
 `focal "Tue"` at the end of a row marks one cell: this row, in the column "Tue".
 
@@ -1068,7 +1070,7 @@ y "text"
 point "text" x 10 y 10 [focal]
 ```
 
-Necessary: `x`, `y`, `point`.
+Necessary: 1 `x`; 1 `y`; at least 5 `point`.
 
 Limits: point: 5 to 30; focal: up to 1.
 
@@ -1086,7 +1088,7 @@ size "text"
 point "text" x 10 y 10 size 10 [focal]
 ```
 
-Necessary: `x`, `y`, `size`, `point`.
+Necessary: 1 `x`; 1 `y`; 1 `size`; at least 5 `point`.
 
 Limits: point: 5 to 15; focal: up to 1.
 
@@ -1103,7 +1105,7 @@ values 10 20 ...
 point "text" 10 [focal]
 ```
 
-Necessary: `unit`.
+Necessary: 1 `unit`.
 
 Limits: point: up to 6; focal: up to 1.
 
@@ -1120,7 +1122,7 @@ box "text" low 10 q1 10 median 10 q3 10 high 10 [focal]
   outliers 10 20 ...
 ```
 
-Necessary: `unit`, `box`.
+Necessary: 1 `unit`; at least 2 `box`.
 
 Limits: box: 2 to 8; focal: up to 1.
 
@@ -1136,7 +1138,7 @@ unit "text"
 part "text" 10 [focal]
 ```
 
-Necessary: `unit`, `part`.
+Necessary: 1 `unit`; at least 4 `part`.
 
 Limits: part: 4 to 8; focal: up to 1.
 
@@ -1153,7 +1155,7 @@ columns "text" "text" ...
 group "text" 10 20 ... [focal "text"]
 ```
 
-Necessary: `unit`, `columns`, `group`.
+Necessary: 1 `unit`; 1 `columns`; at least 3 `group`.
 
 `focal "macOS"` at the end of a group marks one cell: this group, in the column "macOS".
 
@@ -1172,7 +1174,7 @@ columns "text" "text" ...
 series "text" 10 20 ... [focal]
 ```
 
-Necessary: `scale`, `columns`, `series`.
+Necessary: 1 `scale`; 1 `columns`; at least 1 `series`.
 
 Limits: series: 1 to 5; focal: up to 1.
 
@@ -1189,7 +1191,7 @@ scale 10
 ray "text" 10 [focal]
 ```
 
-Necessary: `unit`, `scale`, `ray`.
+Necessary: 1 `unit`; 1 `scale`; at least 4 `ray`.
 
 Limits: ray: 4 to 8; focal: up to 1.
 
@@ -1205,7 +1207,7 @@ unit "text"
 filled 10 "text" [focal 10]
 ```
 
-Necessary: `unit`, `filled`.
+Necessary: 1 `unit`; 1 `filled`.
 
 Limits: none.
 
@@ -1224,7 +1226,7 @@ y "text" "text"
 item "text" x 10 y 10 [focal]
 ```
 
-Necessary: `x`, `y`, `item`.
+Necessary: 1 `x`; 1 `y`; at least 2 `item`.
 
 The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. 0 is left or bottom, and 1 is right or top.
 
@@ -1243,7 +1245,7 @@ y "text" "text"
 scenario top-left|top-right|bottom-left|bottom-right "text" "text" [focal]
 ```
 
-Necessary: `x`, `y`, `scenario`.
+Necessary: 1 `x`; 1 `y`; 4 `scenario`.
 
 The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top.
 
@@ -1261,7 +1263,7 @@ part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [focal]
   detail "text" size 10 10 10 at 10 10 [round]
 ```
 
-Necessary: `part`.
+Necessary: at least 2 `part`.
 
 Limits: part: 2 to 5; focal: up to 1.
 
@@ -1283,7 +1285,7 @@ wall|road at 10 10 to 10 10
 tree at 10 10
 ```
 
-Necessary: `plate`, `room` or `building`.
+Necessary: 1 `plate`; at least 1 of `room`, `building`.
 
 `at` is the back-left corner of the item, and `size` is its width and depth. All numbers use the same unit. Leave out a `height` that you do not know.
 

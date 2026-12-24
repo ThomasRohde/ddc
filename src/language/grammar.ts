@@ -30,7 +30,7 @@ const table = (row: string, extra: Partial<Type>): Partial<Type> => ({ stmts: [s
 
 export const TYPES: Record<string, Type> = {
   // ---------------------------------------------------------------- Boxes and arrows
-  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network.',
+  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`.',
     stmts: [s('zone text'), s('admin text', '', 'admin'), s('network id text', '', 'admin', 'network'), ...nodes('{focal optional}', '', 'zone', 'network'),
       s('managed id text text? [icon:word] {focal}', 'admin'), s('endpoint id text text? for:ref@managed {focal}', 'network')],
     link: '[text] {async focal return peering}', loop: true, hints: true, full: ['zone', 'admin'], links: 12, label: 14,
@@ -84,8 +84,8 @@ export const TYPES: Record<string, Type> = {
   'uml-class': { family: G, from: 'uml-class', use: 'Classes, their members and their relations.', note: 'Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.',
     stmts: [s('class id text {focal}'), s('abstract id text {focal}'), s('interface id text {focal}'), s('field text', 'class', 'abstract'), s('method text', 'class', 'abstract', 'interface')],
     link: 'extends|implements|owns|has|uses|knows [text] [from:text] [to:text]', hints: true, links: 8, label: 14, focal: 1, limits: [lim('class abstract interface', 2, 7, 'classes')] },
-  sbgn: { family: G, from: 'sbgn', use: 'A biological process.',
-    stmts: [s('compartment text'), s('molecule id text text? {focal}', '', 'compartment'), s('process id text {focal}', '', 'compartment'), s('sink id', '', 'compartment')], link: '{reversible modulates}', loop: true, hints: true, links: 16,
+  sbgn: { family: G, from: 'sbgn', use: 'A biological process.', note: 'An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`.',
+    stmts: [s('compartment text'), s('molecule id text text? {focal}', '', 'compartment'), s('process id text {focal}', '', 'compartment'), s('sink id', '', 'compartment')], link: '{return reversible modulates}', loop: true, hints: true, links: 16,
     limits: [lim('compartment', 0, 1), lim('molecule', 1, 7), lim('process', 1, 6), lim('sink', 0, 2)] },
   'schedule-network': { family: G, from: 'schedule-network', use: 'Task order. The program calculates the critical path.',
     stmts: [s('unit text'), s('task id text num')], link: '', loop: true, links: 12, focal: 0, limits: [lim('unit', 1, 1), lim('task', 2, 8)] },
@@ -93,7 +93,7 @@ export const TYPES: Record<string, Type> = {
     stmts: [s('component id text text? visible:num evolution:num [to:num]')], link: '', links: 12, focal: 0, limits: [lim('component', 2, 9)] },
 
   // ---------------------------------------------------------------- Time and order
-  sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
+  sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
     stmts: [...['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] {focal}`)), s('alt text'), s('else text'), s('opt text'), s('loop text')],
     link: 'text {async focal return}', full: ['alt', 'else', 'opt', 'loop'], links: 12, label: 14, limits: [lim(NODES, 2, 5, 'participants')] },
   gantt: { family: T, from: 'gantt', use: 'Tasks with dates.',

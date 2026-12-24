@@ -1,0 +1,36 @@
+<svg viewBox="0 0 488 404" width="488" height="404" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sbgn-title sbgn-desc" data-diagram="sbgn">
+<title id="sbgn-title">Beta-carotene cleavage</title>
+<desc id="sbgn-desc">An enzyme divides beta-carotene into two products.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="sbgn-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="sbgn-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto"><circle cx="6.5" cy="6.5" r="5.5" fill="#ffffff" stroke="#3f4d6b" stroke-width="2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="440" height="256" rx="16" fill="rgba(233,237,246,0.45)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-kind="compartment" data-compartment-id="compartment" data-role="bounds"/>
+<text x="36" y="44" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cytosol</text>
+<line x1="192" y1="116" x2="236" y2="116" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sbgn-arrow)" data-kind="consumption" data-from="bcar" data-to="v1"/>
+<path d="M 192,228 L 204,228 Q 216,228 216,216 L 216,122 A 6,6 0 0 0 216,110 L 216,72 Q 216,60 228,60 L 240,60 Q 252,60 252,72 L 252,100" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sbgn-arrow1)" data-kind="modulation" data-from="ccd" data-to="v1"/>
+<line x1="268" y1="116" x2="312" y2="116" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="apo"/>
+<path d="M 252,132 L 252,216 Q 252,228 264,228 L 312,228" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="bio"/>
+<g data-kind="macromolecule" data-entity-id="bcar" data-compartment="compartment"><rect x="40" y="80" width="152" height="72" rx="18" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" data-role="bounds"/><text x="116" y="121" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Beta-carotene</text></g>
+<g data-kind="macromolecule" data-entity-id="ccd" data-compartment="compartment"><rect x="40" y="192" width="152" height="72" rx="18" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="116" y="224" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CCD1</text><text x="116" y="244" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">enzyme</text></g>
+<g data-kind="process" data-process-id="v1" data-compartment="compartment">
+<rect x="236" y="100" width="32" height="32" rx="6" fill="#c81d4e" stroke="#c81d4e" stroke-width="2" data-role="bounds"/>
+<text x="252" y="119" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">v1</text>
+</g>
+<g data-kind="macromolecule" data-entity-id="apo" data-compartment="compartment"><rect x="312" y="80" width="136" height="72" rx="18" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="380" y="121" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Beta-10-apo</text></g>
+<g data-kind="macromolecule" data-entity-id="bio" data-compartment="compartment"><rect x="312" y="192" width="136" height="72" rx="18" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="380" y="233" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Beta-ionone</text></g>
+<g data-role="legend">
+<line x1="24" y1="304" x2="464" y2="304" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="330" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="320" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="128" y="330" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<rect x="256" y="320" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="288" y="330" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Molecule</text>
+<rect x="372" y="320" width="20" height="12" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
+<text x="404" y="330" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Process</text>
+<line x1="92" y1="350" x2="120" y2="350" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sbgn-arrow)"/>
+<text x="128" y="354" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Uses or makes</text>
+<line x1="244" y1="350" x2="272" y2="350" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sbgn-arrow1)"/>
+<text x="280" y="354" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Changes the speed</text>
+<rect x="96" y="368" width="20" height="12" rx="3" fill="rgba(233,237,246,0.45)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5"/>
+<text x="128" y="378" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Compartment</text>
+</g>
+</svg>

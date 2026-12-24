@@ -2,7 +2,7 @@
 // takes the cheapest path in a grid of tracks: it goes around the boxes, and stays away from the others.
 import { overlaps, type Box, type Pt } from '../scene.ts';
 
-export type REdge = { from: Box; to: Box; back: boolean; weight: number; dashed: boolean; /** Groups that this arrow does not belong to. It goes around them if possible. */ avoid: Box[] };
+export type REdge = { from: Box; to: Box; back: boolean; weight: number; dashed: boolean; /** Groups that this arrow does not belong to. It goes around them if possible. */ avoid: Box[]; /** The places where the arrow can start and end, if they are not the usual ones. */ out?: Port[]; in?: Port[] };
 export type RInput = {
   boxes: Box[]; edges: REdge[];
   /** Areas that no line can go through, such as the name of a group. */ walls: Box[];
@@ -17,10 +17,11 @@ const GAP = 12, CLEAR = 9;
 type Seg = { h: boolean; c: number; a: number; b: number; edge: number };       // c: the fixed coordinate; a..b: the other one
 const segs = (p: Pt[], edge: number): Seg[] => p.slice(1).map((q, i) => { const o = p[i], h = o.y === q.y; return { h, c: h ? o.y : o.x, a: h ? Math.min(o.x, q.x) : Math.min(o.y, q.y), b: h ? Math.max(o.x, q.x) : Math.max(o.y, q.y), edge }; });
 
-type Port = { p: Pt; dir: number; off: number };                                // dir: 0 right, 1 down, 2 left, 3 up
+export type Port = { p: Pt; dir: number; off: number };                                // dir: 0 right, 1 down, 2 left, 3 up
 const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
 export function ports(b: Box): Port[] {
   const out: Port[] = [], cy = b.y + b.h / 2, cx = b.x + b.w / 2;
+  if (b.h < 48) { const wide = b.w >= 72 ? 3 : 1; for (const d of [0, -8, 8]) if (b.h / 2 - Math.abs(d) >= 4) out.push({ p: { x: b.x + b.w, y: cy + d }, dir: 0, off: Math.abs(d) * 3 }, { p: { x: b.x, y: cy + d }, dir: 2, off: Math.abs(d) * 3 }, { p: { x: cx + d * wide, y: b.y + b.h }, dir: 1, off: Math.abs(d) * 3 }, { p: { x: cx + d * wide, y: b.y }, dir: 3, off: Math.abs(d) * 3 }); return out; }
   const v = Math.min(24, b.h / 2 - 12);                                        // far from the middle, so that a label fits between two lines
   for (const d of [0, -v, v]) if (v >= 12 || !d) out.push({ p: { x: b.x + b.w, y: cy + d }, dir: 0, off: Math.abs(d) }, { p: { x: b.x, y: cy + d }, dir: 2, off: Math.abs(d) });
   for (const d of [0, -24, 24]) if (b.w / 2 - Math.abs(d) >= 12) out.push({ p: { x: cx + d, y: b.y + b.h }, dir: 1, off: Math.abs(d) }, { p: { x: cx + d, y: b.y }, dir: 3, off: Math.abs(d) });
@@ -29,7 +30,7 @@ export function ports(b: Box): Port[] {
 
 export function route(inp: RInput): Routed {
   const px = new Set(inp.xs), py = new Set(inp.ys);
-  for (const b of inp.boxes) for (const q of ports(b)) q.dir % 2 ? px.add(q.p.x) : py.add(q.p.y);
+  for (const q of [...inp.boxes.flatMap(ports), ...inp.edges.flatMap(e => [...e.out ?? [], ...e.in ?? []])]) q.dir % 2 ? px.add(q.p.x) : py.add(q.p.y);
   const xs = [...px].sort((a, b) => a - b), ys = [...py].sort((a, b) => a - b), X = xs.length, Y = ys.length;
   const xi = new Map(xs.map((v, i) => [v, i])), yi = new Map(ys.map((v, i) => [v, i]));
   const blockedH = new Uint8Array(X * Y), blockedV = new Uint8Array(X * Y);      // the piece from (i, j) to the next one
@@ -64,9 +65,9 @@ export function route(inp: RInput): Routed {
     const portCost = (q: Port, start: boolean) => { let k = q.off * 1.2; if (E.back && q.dir % 2 === 0 && E.from.y === E.to.y) k += 30; const right = E.to.x > E.from.x + E.from.w, left = E.to.x + E.to.w < E.from.x;
       if (!E.back) { if (start && q.dir === 2 && !left) k += 60; if (!start && q.dir === 0 && !left) k += 60; } if (!E.back && q.dir % 2 === 1 && (right || left) && E.from.y === E.to.y) k += 20; return k; };
     const from = new Map<number, Port>(), goal = new Map<number, [Port, number]>();
-    for (const q of ports(E.from)) { const v = meet(q); if (v < 0 || !clearStub(q, v, E.from)) continue; const x = xs[v % X], y = ys[(v / X) | 0], h = q.dir % 2 === 0;
+    for (const q of E.out ?? ports(E.from)) { const v = meet(q); if (v < 0 || !clearStub(q, v, E.from)) continue; const x = xs[v % X], y = ys[(v / X) | 0], h = q.dir % 2 === 0;
       const d = portCost(q, true) + Math.abs(x - q.p.x) + Math.abs(y - q.p.y) + (h ? extra(true, y, Math.min(x, q.p.x), Math.max(x, q.p.x)) : extra(false, x, Math.min(y, q.p.y), Math.max(y, q.p.y))), s = v * 4 + q.dir; if (d < dist[s]) { dist[s] = d; from.set(s, q); push(d, s); } }
-    for (const q of ports(E.to)) { const v = meet(q); if (v < 0 || !clearStub(q, v, E.to)) continue; const x = xs[v % X], y = ys[(v / X) | 0], h = q.dir % 2 === 0;
+    for (const q of E.in ?? ports(E.to)) { const v = meet(q); if (v < 0 || !clearStub(q, v, E.to)) continue; const x = xs[v % X], y = ys[(v / X) | 0], h = q.dir % 2 === 0;
       const d = portCost(q, false) + Math.abs(x - q.p.x) + Math.abs(y - q.p.y) + (h ? extra(true, y, Math.min(x, q.p.x), Math.max(x, q.p.x)) : extra(false, x, Math.min(y, q.p.y), Math.max(y, q.p.y))), s = v * 4 + (q.dir + 2) % 4; if (!goal.has(s) || goal.get(s)![1] > d) goal.set(s, [q, d]); }
     let best = Infinity, end = -1;
     while (heap.length) { const [d, s] = pop(); if (d > dist[s]) continue; if (d >= best) break;

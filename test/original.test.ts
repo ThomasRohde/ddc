@@ -7,7 +7,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { compile, STYLES } from '../src/index.ts';
-import { randomDiagrams } from './random.ts';
+import { OTHERS, randomDiagrams } from './random.ts';
 
 const vendor = path.join(import.meta.dirname, 'vendor/diagram-design'), skill = 'skills/diagram-design/scripts', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-'));
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -20,7 +20,7 @@ const write = (name: string, text: string, style: string) => { const r = compile
 const known = [...examples, ...cases], styles = Object.keys(STYLES);
 for (const style of styles) fs.mkdirSync(path.join(dir, style));
 const files = known.flatMap(d => styles.map(style => ({ ...d, style, file: write(d.name, d.text, style) })));
-const random = randomDiagrams(20261224, 60).map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
+const random = [...randomDiagrams(20261224, 60), ...randomDiagrams(1868, 90, OTHERS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
 
 for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['random diagrams', random]] as const) {
   test(`self_check: ${what}`, () => run(`${skill}/self_check.py`, list));
@@ -31,4 +31,6 @@ const original = files.filter(f => f.style === 'editorial');
 // The original does not permit a total below zero. This language does, so that case is not in the list.
 test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && f.name !== 'waterfall-numbers').map(f => f.file)));
 test('verify-architecture-containment', () => run('scripts/verify-architecture-containment.py', original.filter(f => /^(containment|two-networks)$/.test(f.name)).map(f => f.file)));
+// The original needs a compartment in SBGN. This language does not, so one case is not in the list.
+for (const type of ['sankey', 'streamgraph', 'axonometric-plan', 'sbgn']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
 test('lint-skin', () => run('scripts/lint-skin.py', original.map(f => f.file)));

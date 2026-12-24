@@ -12,6 +12,10 @@ const cases: [string, string | RegExp, string, RegExp][] = [
   ['medallion', 'raw -> clean', 'raw -> gold', /next tier/],
   ['sankey', 'e2e -> pass 4000', 'e2e -> pass 4100', /receives 5000, but sends 5100/],
   ['db-schema', 'references customers id', 'references customers key', /has no column "key"/],
+  ['db-schema', 'references customers id', 'references orders customer_id', /refers to itself/],
+  ['axonometric-plan', 'wall at 300 0 to 306 260', 'wall at 100 0 to 106 260', /overlaps the box/],
+  ['axonometric-plan', 'wall at 300 0 to 306 260', 'wall at 100 0 to 306 260', /must be long and straight/],
+  ['sbgn', 'v1 -> bio', 'v1 -> bcar', /Add "return"/],
   ['sbgn', 'v1 -> bio', 'bcar -> bio', /Put a process between/],
   ['schedule-network', 'docs -> test', 'docs -> test\ntest -> scope', /cannot have a loop/],
   ['dependency', ' return focal', ' focal', /Add "return"/],
@@ -49,6 +53,11 @@ for (const [name, from, to, want] of cases) test(`${name}: ${want.source}`, () =
   assert.notEqual(changed, text, 'the change did nothing');
   const errors = check(changed).errors.map(e => e.msg);
   assert.ok(errors.some(e => want.test(e)), `got ${JSON.stringify(errors)}`);
+});
+
+test('two loops through one item give two errors', () => {
+  const errors = check('architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\nservice c "C"\na -> b "1"\nb -> a "2"\nc -> b "3"\nb -> c "4"\n').errors;
+  assert.deepEqual(errors.map(e => e.line), [7, 9]);
 });
 
 test('all examples are correct', () => { for (const f of names) assert.deepEqual(check(example(f)).errors, [], f); });

@@ -13,13 +13,13 @@ npm run build       # makes dist: the library, and the command as one file (dist
 The text goes through four steps. Each step knows nothing about the next one.
 
 1. `src/language`: `grammar.ts` is the language as data. `check.ts` reads the text, finds errors and makes a model.
-2. `src/layout`: one file for each diagram type. It changes the model into marks: boxes, lines and texts. A mark has a role, such as `store` or `return`. It never has a colour.
+2. `src/layout`: one file for each diagram type. It changes the model into marks: boxes, lines and texts. Other marks are areas, circles and groups. A mark has a role, such as `store` or `return`. It never has a colour.
 3. `src/style.ts` and `src/styles`: a style is data. It gives each role its look. Layouts read only sizes from it.
-4. `src/paint.ts`: writes the marks as SVG or HTML with the style.
+4. `src/paint.ts`: writes the marks as SVG or HTML with the style. `src/pptx.ts` writes them as PowerPoint shapes. If you add a kind of mark, or a field, change both files.
 
 `src/cli.ts` is the command and `src/help.ts` has its help pages. A type page comes from `grammar.ts` and `examples`, so a new type has help automatically. The command must work as one file: get package files only through `src/package.ts`.
 
-Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them.
+Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed. If a drawing without areas is wider than a page, `graph.ts` also tries drawings that turn into a new row.
 
 ## Rules
 
@@ -27,6 +27,7 @@ Architecture and swimlane use the same three parts: `place.ts` tries positions f
 - A broken limit is an error with a line number and a correction. Do not repair the text silently.
 - No dependencies at run time.
 - An agent must be able to use the command with no other source of information. Each error says what to do next. Keep each help page short.
+- LibreOffice moves the bent arrows of a PowerPoint file when it opens the file. Do not use it to examine arrows: `test/pptx.test.ts` calculates their positions.
 - A drawing can pass all tests and still read badly. Look at it.
 
 ## Add a diagram type

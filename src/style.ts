@@ -2,7 +2,7 @@
 //
 // Colours are the name of a palette colour ("ink"), a palette colour with an opacity ("ink@0.05"),
 // a hex value ("#1b4f9c") or "none".
-import { BOX_ROLES, LINE_ROLES, TEXT_ROLES, snap, type BoxRole, type LineRole, type TextRole } from './scene.ts';
+import { AREA_ROLES, BOX_ROLES, LINE_ROLES, TEXT_ROLES, snap, type AreaRole, type BoxRole, type LineRole, type TextRole } from './scene.ts';
 
 export const PALETTE = ['paper', 'surface', 'ink', 'muted', 'soft', 'accent', 'link'] as const;
 export type Palette = Record<typeof PALETTE[number], string>;
@@ -10,10 +10,13 @@ export type FontRole = 'title' | 'sans' | 'mono';
 export type TextLook = { font: FontRole; size: number; weight?: number; tracking?: number; upper?: boolean; color: string };
 export type BoxLook = { fill: string; stroke: string; width?: number; dash?: string; radius?: number; shape?: 'rect' | 'pill' | 'cylinder' | 'cut'; name?: string; sub?: string };
 export type LineLook = { stroke: string; width?: number; dash?: string; arrow?: 'filled' | 'open' };
+export type AreaLook = { fill: string; stroke?: string; width?: number; /** Fill and stroke of a focal shape. */ focal?: string; focalStroke?: string };
 export type Style = {
   name: string; description: string;
   palette: Palette;
   fonts: Record<FontRole, string>;
+  /** One font for each role in a PowerPoint file. PowerPoint cannot load web fonts, so use fonts that the readers have. */
+  officeFonts: Record<FontRole, string>;
   /** Average width of one character, in em. A layout uses it to give each text sufficient space. */
   em: Record<FontRole, number>;
   /** Address of the web fonts. Leave it empty to use only the fonts on the computer of the reader. */
@@ -22,6 +25,9 @@ export type Style = {
   text: Record<TextRole, TextLook>;
   boxes: Record<BoxRole, BoxLook>;
   lines: Record<LineRole, LineLook>;
+  areas: Record<AreaRole, AreaLook>;
+  /** Fills for layers that touch, from the largest layer to the smallest one. A layer that is `focal` does not use them. */
+  tones: string[];
   /** What changes on an item that is `focal`, and on a node that is `optional`. */
   focal: { box: Partial<BoxLook>; line: Partial<LineLook>; text: string };
   optional: Partial<BoxLook>;
@@ -50,7 +56,7 @@ export function color(style: Style, ref: string): string {
   return alpha ? `rgba(${rgb(hex).join(',')},${alpha})` : hex;
 }
 /** The colour that the reader sees when `ref` is on top of `under`. */
-function solid(style: Style, ref: string, under: string): string {
+export function solid(style: Style, ref: string, under: string): string {
   const c = color(style, ref); if (c === 'none') return under; if (HEX.test(c)) return c;
   const [r, g, b, a] = c.slice(5, -1).split(',').map(Number), u = rgb(under);
   return '#' + [r, g, b].map((v, i) => Math.round(v * a + u[i] * (1 - a)).toString(16).padStart(2, '0')).join('');
@@ -63,7 +69,11 @@ export function contrast(a: string, b: string): number {
 // ---------------------------------------------------------------- looks after `focal` and `optional`
 export const boxLook = (s: Style, role: BoxRole, focal?: boolean, optional?: boolean): BoxLook => ({ ...s.boxes[role], ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}) });
 export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook => ({ ...s.lines[role], ...(focal ? s.focal.line : {}) });
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step'];
+/** The colours of a shape that is not a box. */
+export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number }): AreaLook {
+  const a = s.areas[m.role], focal = m.focal && !!a.focal; return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : a.fill, stroke: m.focal && a.focalStroke || a.stroke };
+}
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {
@@ -71,15 +81,16 @@ export function checkStyle(style: Style): string[] {
   const TEXT = /[<>"&{}\\]/;
   for (const [k, v] of Object.entries(style.palette)) { if (!(PALETTE as readonly string[]).includes(k)) out.push(`palette.${k} is not a palette colour. Use: ${PALETTE.join(', ')}.`); if (!HEX.test(v)) out.push(`palette.${k} is "${v}". Write a hex value with 6 digits, such as "#1b4f9c".`); }
   if (out.length) return out;
-  const groups = [['boxes', BOX_ROLES], ['lines', LINE_ROLES], ['text', TEXT_ROLES]] as const;
+  const groups = [['boxes', BOX_ROLES], ['lines', LINE_ROLES], ['text', TEXT_ROLES], ['areas', AREA_ROLES]] as const;
   for (const [group, roles] of groups) for (const k of Object.keys(style[group])) if (!(roles as readonly string[]).includes(k)) out.push(`${group}.${k} is not known. Use: ${roles.join(', ')}.`);
   const seen = (path: string, ref: unknown) => { try { color(style, String(ref)); return true; } catch (e) { out.push(`${path}: ${(e as Error).message}`); return false; } };
   const walk = (o: unknown, path: string): void => { if (isObject(o)) for (const [k, v] of Object.entries(o)) { const p = path ? `${path}.${k}` : k;
     if (typeof v === 'number' && !(Number.isFinite(v) && (v >= 0 || k === 'tracking'))) out.push(`${p} is not a correct number.`);
     if (typeof v === 'string' && k !== 'description' && k !== 'webFonts' && TEXT.test(v)) out.push(`${p} has a character that is not permitted.`);
-    if (['fill', 'stroke', 'color'].includes(k) || (path.startsWith('boxes') || path === 'focal.box' || path === 'optional') && ['name', 'sub'].includes(k) || p === 'focal.text') seen(p, v);
+    if (['fill', 'stroke', 'color', 'focalStroke'].includes(k) || path.startsWith('areas') && k === 'focal' || (path.startsWith('boxes') || path === 'focal.box' || path === 'optional') && ['name', 'sub'].includes(k) || p === 'focal.text') seen(p, v);
     walk(v, p); } };
   walk(style, '');
+  if (!Array.isArray(style.tones) || style.tones.length < 6) out.push('tones must have 6 colours or more.'); else style.tones.forEach((t, i) => seen(`tones[${i}]`, t));
   if (style.webFonts && !/^https:\/\/[^\s"'<>]+$/.test(style.webFonts)) out.push('webFonts must be an https address.');
   if (out.length) return out;
 

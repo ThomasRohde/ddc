@@ -29,6 +29,7 @@ npm install
 npm run build
 node dist/ddc.mjs examples/architecture.dd -o architecture.svg
 node dist/ddc.mjs examples/architecture.dd -o architecture.html --style blueprint
+node dist/ddc.mjs examples/architecture.dd -o architecture.pptx --style signal
 node dist/ddc.mjs check examples/architecture.dd
 ```
 
@@ -38,7 +39,7 @@ An error has a file name, a line number and a correction that a person or an age
 orders.dd:10: these arrows make a loop: queue -> worker -> queue (lines 9, 10). Add "return" to the arrow that goes back.
 ```
 
-The exit code is 0 for a correct diagram, 1 for an error in the diagram and 2 for wrong use.
+The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for wrong use and 3 for a correct text that this version cannot draw.
 
 `dist/ddc.mjs` is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node 20 or later.
 
@@ -61,30 +62,63 @@ The help has levels, so that the agent reads only what it needs:
 
 Each error names the help page that applies. `--json` gives the result as one JSON object, and `ddc help json` describes it.
 
+## Edit a diagram in PowerPoint
+
+A `.pptx` file has one slide with the diagram on it. There is no picture: a person can edit each part.
+
+- A node is one shape with its text in it. An arrow is a connector. If you move a node, its arrows follow.
+- A database table moves as one group with its rows.
+- The style is the theme of the file. If you copy the slide to a different presentation, you can use the colours and the fonts of that presentation. Light tints and small code texts keep their own look.
+- The fonts are usual Office fonts, not the web fonts. `officeFonts` in a [style](docs/STYLES.md) changes them.
+
+PowerPoint has its own rules for connectors, so some details are different from the SVG:
+
+- Arrows have square corners, and there is no small arc where they cross.
+- After you move a node, its arrows go to the middle of its sides. Two arrows on one side can then be on top of each other.
+- LibreOffice draws bent arrows again when it opens the file, and can put them in a wrong position.
+- A change in PowerPoint does not go back to the text file.
+
+## Use from code
+
 From TypeScript or JavaScript:
 
 ```ts
 import { compile } from 'diagram-design-compiler';
 
 const result = compile(text, { style: 'signal' });
-if (result.ok) console.log(result.svg);
+if (result.ok) console.log(result.svg); // also result.html, and result.pptx() for the bytes of a PowerPoint file
 else console.log(result.errors); // [{ line, msg }]
 ```
 
 ## Types
 
-The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws five: architecture, sequence, swimlane, waterfall and Gantt.
+The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws eleven:
+
+- Systems and data: `architecture`, `db-schema`, `sbgn`
+- Behaviour: `sequence`, `swimlane`, `state`
+- Quantities and time: `waterfall`, `gantt`, `sankey`, `streamgraph`
+- Space: `axonometric-plan`
 
 ## Limits of this version
 
 - It does not draw icons. It gives a warning for each one.
 - The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
-- A long chain of nodes makes a wide drawing.
+- An `architecture` diagram with areas, and a `swimlane` diagram, can still be wider than a page. The other types with arrows turn into a new row.
+- `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
+
+Two limits are there on purpose. They are design rules of diagram-design:
+
+- `sankey` has exactly three stages. For more stages, make two diagrams.
+- A `streamgraph` shows exact values at each period, with a smooth curve between them. A layer that stops suddenly can go below zero there, and the program gives a warning.
 
 ## Work on the code
 
 See [CLAUDE.md](CLAUDE.md) for the structure and for the steps to add a diagram type.
 
+## Thanks
+
+Thank you to Cathryn Lavery for [diagram-design](https://github.com/cathrynlavery/diagram-design). This project started from it. The diagram types, the drawing rules, the taste of the `editorial` style and many of the tests come from that work. If you want an agent to draw the diagram, use the original.
+
 ## License
 
-MIT. The original design is by Cathryn Lavery. See [NOTICE.md](NOTICE.md).
+MIT. [NOTICE.md](NOTICE.md) has the license of diagram-design.

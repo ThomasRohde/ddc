@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { examplesOf, page, pageNames, styleList, suggest } from './help.ts';
-import { check, checkStyle, compile, DRAWN, resolveStyle, STYLES, type Problem } from './index.ts';
+import { cannotDraw, check, checkStyle, compile, DRAWN, resolveStyle, STYLES, type Problem } from './index.ts';
 import { TYPES } from './language/grammar.ts';
 import { EXAMPLES, VERSION } from './package.ts';
 
@@ -38,18 +38,18 @@ function runCheck(files: string[], json?: boolean): number {
   if (!files.length) throw new Misuse('write the name of a file. For example: ddc check diagram.dd');
   const list = files.flatMap(file => {
     const text = read(file), { model, errors } = check(text); if (errors.length) return reports(file, text, model.type, 'error', errors).map(r => Object.hasOwn(TYPES, model.type) ? { ...r, help: `ddc help ${model.type}` } : r);
-    return DRAWN.includes(model.type) ? [] : reports(file, text, model.type, 'warning', [{ line: 1, msg: `the text is correct, but this version cannot draw "${model.type}". It can draw: ${DRAWN.join(', ')}.` }]);
+    return DRAWN.includes(model.type) ? [] : reports(file, text, model.type, 'warning', [{ line: 1, msg: cannotDraw(model.type) }]);
   });
   const bad = new Set(list.filter(r => r.level === 'error').map(r => r.file));
   if (json) say(JSON.stringify({ ok: !bad.size, problems: list }, null, 2));
-  else { show(list); if (!bad.size) say(`${files.length} ${files.length === 1 ? 'file is' : 'files are'} correct.`); }
+  else { show(list); if (!bad.size) say(`${files.length} ${files.length === 1 ? 'file is' : 'files are'} correct.${list.length ? ` This version cannot draw ${list.length} of ${files.length}.` : ''}`); }
   return bad.size ? 1 : 0;
 }
 
 type Values = { out?: string; style?: string; json?: boolean; 'no-legend'?: boolean; 'no-web-fonts'?: boolean };
 function runDraw(file: string, v: Values): number {
   const base = file === '-' ? 'diagram' : path.basename(file).replace(/\.[^.]+$/, ''), out = v.out ?? (file === '-' ? '-' : path.join(path.dirname(file), base + '.svg'));
-  if (out !== '-' && !/\.(svg|html)$/i.test(out)) throw new Misuse('the output file must end with .svg or .html.');
+  if (out !== '-' && !/\.(svg|html|pptx)$/i.test(out)) throw new Misuse('the output file must end with .svg, .html or .pptx.');
   if (out === '-' && v.json) throw new Misuse('--json and the SVG cannot both go to the terminal. Add an output file, such as -o diagram.svg.', 'ddc help json');
   const text = read(file), name = v.style ?? 'editorial'; let style;
   try { style = /\.json$/i.test(name) ? resolveStyle(JSON.parse(read(name))) : resolveStyle(name); } catch (e) { throw new Misuse(e instanceof SyntaxError ? `${name} is not correct JSON: ${e.message}` : (e as Error).message, 'ddc help styles'); }
@@ -57,14 +57,14 @@ function runDraw(file: string, v: Values): number {
 
   const result = compile(text, { style, legend: !v['no-legend'], webFonts: !v['no-web-fonts'], slug: base }), type = result.ok ? '' : check(text).model.type;
   const list = [...reports(file, text, type, 'error', result.errors), ...reports(file, text, type, 'warning', result.warnings)];
-  if (result.ok && out !== '-') { try { fs.writeFileSync(out, /\.html$/i.test(out) ? result.html : result.svg); } catch (e) { throw new Misuse(`cannot write ${out}: ${(e as NodeJS.ErrnoException).code === 'ENOENT' ? 'the folder does not exist' : (e as Error).message}.`); } }
+  if (result.ok && out !== '-') { try { fs.writeFileSync(out, /\.pptx$/i.test(out) ? result.pptx() : /\.html$/i.test(out) ? result.html : result.svg); } catch (e) { throw new Misuse(`cannot write ${out}: ${(e as NodeJS.ErrnoException).code === 'ENOENT' ? 'the folder does not exist' : (e as Error).message}.`); } }
   if (v.json) say(JSON.stringify({ ok: result.ok, output: result.ok ? out : null, problems: list }, null, 2));
   else { show(list); if (result.ok) say(out === '-' ? result.svg : out); }
-  return result.ok ? 0 : 1;
+  return result.ok ? 0 : check(text).errors.length ? 1 : 3;
 }
 
 function runExample(name?: string): number {
-  if (!name) { say(`${Object.keys(TYPES).flatMap(t => examplesOf(t).map(n => n === t ? n : `${n} (${t})`)).join('\n')}\n\nNext: ddc example <name>, or ddc example <name> > diagram.dd`); return 0; }
+  if (!name) { say(`${Object.keys(TYPES).flatMap(t => examplesOf(t).map(n => `${n}${n === t ? '' : ` (${t})`}${DRAWN.includes(t) ? '' : ' - cannot be drawn'}`)).join('\n')}\n\nNext: ddc example <name>, or ddc example <name> > diagram.dd`); return 0; }
   const found = Object.hasOwn(EXAMPLES, name) ? name : examplesOf(name)[0];
   if (!found) throw new Misuse(`there is no example "${name}".${suggest(name, Object.keys(EXAMPLES))}`, 'ddc example');
   say(EXAMPLES[found]); return 0;

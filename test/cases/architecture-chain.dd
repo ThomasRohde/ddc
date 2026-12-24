@@ -1,0 +1,21 @@
+architecture "Nightly report"
+about "A long chain without areas."
+
+input src "Sensors" "mqtt"
+service in "Ingest" "go"
+service q "Queue" "kafka:9092"
+service clean "Clean" "python"
+store lake "Data lake" "parquet"
+service agg "Aggregate" "spark" focal
+store mart "Report mart" "postgres"
+external bi "Dashboard" "power bi"
+
+src -> in "PUBLISH"
+in -> q "WRITE"
+q -> clean "CONSUME"
+clean -> lake "STORE"
+lake -> agg "READ"
+agg -> mart "WRITE"
+mart -> bi "QUERY"
+clean -> q "RETRY" return
+main src -> in -> q -> clean -> lake -> agg -> mart -> bi

@@ -37,12 +37,15 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 | --- | --- |
 | `palette` | Seven colours: `paper`, `surface`, `ink`, `muted`, `soft`, `accent`, `link`. Write each one as a hex value with 6 digits. |
 | `fonts` | Font lists for `title`, `sans` and `mono`. |
+| `officeFonts` | One font for each of `title`, `sans` and `mono` in a PowerPoint file. PowerPoint cannot load web fonts, so use fonts that your readers have. |
 | `em` | Average width of a character for each font, in em. Change it if your font is wide or narrow. |
 | `webFonts` | Address of the web fonts for HTML pages. It can be empty. |
 | `background` | `plain`, `grid` or `dots`. |
 | `text` | Font, size, weight, tracking, capitals and colour of each text role. |
 | `boxes` | Fill, stroke, width, dash, radius and shape of each box role. |
 | `lines` | Stroke, width, dash and arrowhead of each line role. |
+| `areas` | Fill, stroke and width of the shapes that are not boxes: bands, layers, the sides of a solid, and dots. `focal` and `focalStroke` are the colours of the most important one. |
+| `tones` | At least six colours for the layers of a streamgraph. The largest layer gets the first one. |
 | `focal` | What changes on the most important items. |
 | `optional` | What changes on optional nodes. |
 | `shape` | Corner radius of boxes, corner radius of arrows, and arrowhead length. |

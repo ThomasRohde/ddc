@@ -1,0 +1,36 @@
+<svg viewBox="0 0 1004 560" width="1004" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sankey-title sankey-desc">
+<title id="sankey-title">Where CI minutes go</title>
+<desc id="sankey-desc">Most of the 12,000 minutes end in a passed test. Flaky tests use 1,000 minutes.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="sankey-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#sankey-bg)"/>
+<text x="126" y="32" fill="#a9c4e2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">BUDGET</text>
+<text x="502" y="32" fill="#a9c4e2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TEST STAGE</text>
+<text x="878" y="32" fill="#a9c4e2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RESULT</text>
+<path d="M 132 110 C 314 110 314 110 496 110 L 496 273.33 C 314 273.33 314 273.33 132 273.33 Z" fill="rgba(242,247,253,0.16)"/>
+<path d="M 132 273.33 C 314 273.33 314 312.33 496 312.33 L 496 429 C 314 429 314 390 132 390 Z" fill="rgba(242,247,253,0.16)"/>
+<path d="M 508 110 C 690 110 690 104 872 104 L 872 267.33 C 690 267.33 690 273.33 508 273.33 Z" fill="rgba(242,247,253,0.16)"/>
+<path d="M 508 312.33 C 690 312.33 690 267.33 872 267.33 L 872 360.67 C 690 360.67 690 405.67 508 405.67 Z" fill="rgba(242,247,253,0.16)"/>
+<path d="M 508 405.67 C 690 405.67 690 372.67 872 372.67 L 872 396 C 690 396 690 429 508 429 Z" fill="rgba(255,209,102,0.45)"/>
+<rect x="120" y="110" width="12" height="280" fill="#f2f7fd"/>
+<text x="108" y="247" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.04em">CI MINUTES</text>
+<text x="108" y="261" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">12,000 minutes</text>
+<rect x="496" y="110" width="12" height="163.33" fill="#f2f7fd"/>
+<text x="502" y="89" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">UNIT TESTS</text>
+<text x="502" y="103" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7,000 minutes</text>
+<rect x="496" y="312.33" width="12" height="116.67" fill="#f2f7fd"/>
+<text x="502" y="291" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">END-TO-END TESTS</text>
+<text x="502" y="305" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000 minutes</text>
+<rect x="872" y="104" width="12" height="256.67" fill="#f2f7fd"/>
+<text x="896" y="230" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PASSED</text>
+<text x="896" y="243" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">11,000 minutes</text>
+<rect x="872" y="372.67" width="12" height="23.33" fill="#f2f7fd"/>
+<text x="896" y="382" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">FLAKY</text>
+<text x="896" y="395" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">1,000 minutes</text>
+<line x1="24" y1="508" x2="980" y2="508" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="533" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="526" width="16" height="8" fill="rgba(242,247,253,0.16)"/>
+<text x="128" y="533" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Flow, in minutes</text>
+<rect x="240" y="526" width="16" height="8" fill="rgba(255,209,102,0.45)"/>
+<text x="268" y="533" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Most important flow</text>
+</svg>
