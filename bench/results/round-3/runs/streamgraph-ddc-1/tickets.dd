@@ -1,0 +1,8 @@
+streamgraph "Support tickets by channel: chat takes over"
+about "Chat grows from 3 to 26 thousand tickets per quarter from Q1 to Q6, while phone halves from 20 to 10 thousand and email stays near 12 thousand."
+unit "thousand tickets"
+columns "Q1" "Q2" "Q3" "Q4" "Q5" "Q6"
+
+series "Phone" 20 18 17 14 12 10
+series "Email" 12 12 13 12 11 12
+series "Chat" 3 6 10 15 21 26 focal "From 3 to 26 thousand a quarter"
