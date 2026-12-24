@@ -3,5 +3,5 @@ about "PostgreSQL has the better total score. DuckDB is faster for analysis."
 scale 10
 columns "Speed" "Cost" "Tools" "Skills" "Scale"
 
-series "PostgreSQL" 6 8 9 9 7 focal
+series "PostgreSQL" 6 8 9 9 7 focal "39 of 50 points"
 series "DuckDB" 9 9 6 5 4

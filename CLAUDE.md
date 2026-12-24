@@ -21,7 +21,7 @@ The text goes through four steps. Each step knows nothing about the next one.
 
 Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed. If a drawing without areas is wider than a page, `graph.ts` also tries drawings that turn into a new row.
 
-`note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or give `at: null` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
+`note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
 
 ## Rules
 

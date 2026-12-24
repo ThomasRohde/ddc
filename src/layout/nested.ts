@@ -27,5 +27,5 @@ export function nested(m: Model, style: Style): Drawing {
     for (const r of p.rows) { const w = r.reduce((a, k) => a + k.w, 0) + GAP * (r.length - 1), more = (b.w - 2 * PAD - w) / r.length; let x = b.x + PAD; for (const k of r) { put(k, { x, y, w: k.w + more, h: k.h + spare }); x += k.w + more + GAP; } y += r[0].h + spare + GAP; }
   };
   const top = size(items(m, 'level').find(x => !x.parent)!, PAGE), box = { x: 0, y: 0, w: top.w, h: top.h }; put(top, box);
-  return { marks, area: box, legend: [], notes: items(m, 'level').map(x => ({ line: x.line, at: null })) };
+  return { marks, area: box, legend: [], notes: items(m, 'level').map(x => ({ line: x.line })) };
 }

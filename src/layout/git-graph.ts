@@ -29,5 +29,5 @@ export function gitGraph(m: Model, style: Style): Drawing {
     if (c.props.tag) { const k = chip(c.props.tag), box = { x: blocked ? cx : cx - k.w / 2, y: t, ...k }; notes.push({ t: 'box', role: 'chip', focal, box }, textMark('chip', c.props.tag, box.x + k.w / 2, middle(style, 'chip', t, k.h), { anchor: 'middle', in: { role: 'chip', focal } })); t += k.h + 6; }
     notes.push(...block(style, 'sub', text[i].sub, cx, t, { anchor, focal }), ...block(style, 'note', text[i].why, cx, t + text[i].sub.length * sh, { anchor, focal: true }));
     right = Math.max(right, cx + Math.max(0, ...text[i].sub.map(s => textWidth(style, 'sub', s)), ...text[i].why.map(s => textWidth(style, 'note', s))) / (blocked ? 1 : 2)); });
-  return { marks: [...marks, ...notes], area: { x: left, y: Math.min(0, y[0] - 16 - lineHeight(style, 'name')), w: right - left, h: y.at(-1)! + Math.max(12, needs(branches.length - 1, true) + 4) - Math.min(0, y[0] - 16 - lineHeight(style, 'name')) }, legend: [], notes: commits.map(c => ({ line: c.line, at: null })) };
+  return { marks: [...marks, ...notes], area: { x: left, y: Math.min(0, y[0] - 16 - lineHeight(style, 'name')), w: right - left, h: y.at(-1)! + Math.max(12, needs(branches.length - 1, true) + 4) - Math.min(0, y[0] - 16 - lineHeight(style, 'name')) }, legend: [], notes: commits.map(c => ({ line: c.line })) };
 }

@@ -50,7 +50,7 @@ const show = (a: string) => a.includes('|') ? a : a.includes('@') && !a.startsWi
 export function usage(p: string, isLink = false) {
   const x = pattern(p, isLink);
   return [isLink ? 'from -> to' : x.word, ...x.first.map(a => a.endsWith('?') ? `[${show(a)}]` : show(a)), ...[...x.need].map(([k, v]) => `${k} ${v.map(show).join(' ')}`),
-    ...[...x.may].map(([k, v]) => `[${k} ${v.map(show).join(' ')}]`), ...x.flags.map(f => f === 'focal' ? '[focal "why"]' : `[${f}]`)].join(' ');
+    ...[...x.may].map(([k, v]) => `[${k} ${v.map(show).join(' ')}${k === 'focal' ? ' ["why"]' : ''}]`), ...x.flags.map(f => f === 'focal' ? '[focal "why"]' : `[${f}]`)].join(' ');
 }
 
 /** The length of the reason after `focal`. */
@@ -88,11 +88,10 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
     if (!named(t)) { if (t.k === 'text' || t.k !== 'word') return bad(`"${t.v}" is not correct here.`);
       const all = [...p.need.keys(), ...p.may.keys(), ...p.flags]; return bad(`"${t.v}" is not known here.${near(t.v, all)}`); }
     i++; if (t.v in out.props || out.flags.has(t.v)) return bad(`"${t.v}" is written two times.`);
-    const atoms = p.need.get(t.v) ?? p.may.get(t.v); if (!atoms) { out.flags.add(t.v);
-      if (t.v === 'focal' && toks[i]?.k === 'text') { const why = toks[i++].v; if (!why.trim() || [...why].length > WHY) return bad(`the reason after "focal" has ${[...why].length} characters. Use 1 to ${WHY}.`); out.props.why = why; }
-      continue; }
+    const reason = () => { if (t.v !== 'focal' || toks[i]?.k !== 'text') return true; const why = toks[i++].v; out.props.why = why; return !!why.trim() && [...why].length <= WHY || bad(`the reason after "focal" has ${[...why].length} characters. Use 1 to ${WHY}.`); };
+    const atoms = p.need.get(t.v) ?? p.may.get(t.v); if (!atoms) { out.flags.add(t.v); if (!reason()) return null; continue; }
     const vals: any[] = []; for (const a of atoms) { const v = one(a); if (v === null) return null; if (v === undefined) return wrong(a); vals.push(v); }
-    out.props[t.v] = atoms.length > 1 ? vals : vals[0];
+    out.props[t.v] = atoms.length > 1 ? vals : vals[0]; if (!reason()) return null;
   }
   for (const k of p.need.keys()) if (!(k in out.props)) return bad(`"${k}" is missing.`);
   return out;

@@ -1,0 +1,31 @@
+<svg viewBox="0 0 884 456" width="884" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="marimekko-title marimekko-desc">
+<title id="marimekko-title">CI minutes by pipeline and system</title>
+<desc id="marimekko-desc">Mobile on macOS uses the most minutes.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="69.25" width="227.02" height="318.75" rx="4" fill="#ffffff"/><rect x="24" y="69.25" width="227.02" height="318.75" rx="4" fill="rgba(11,110,143,1)" data-column="Web" data-segment="Linux" data-amount="3000"/>
+<text x="137.51" y="226.65" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">3,000</text>
+<text x="137.51" y="241.23" fill="#ffffff" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">94%</text>
+<rect x="24" y="48" width="227.02" height="21.25" rx="4" fill="#ffffff"/><rect x="24" y="48" width="227.02" height="21.25" rx="4" fill="rgba(11,110,143,0.3)" data-column="Web" data-segment="macOS" data-amount="200"/>
+<text x="137.51" y="62" fill="#14213d" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Web" data-segment="macOS" data-role="label">200</text>
+<rect x="255.02" y="48" width="170.26" height="340" rx="4" fill="#ffffff"/><rect x="255.02" y="48" width="170.26" height="340" rx="4" fill="rgba(11,110,143,1)" data-column="API" data-segment="Linux" data-amount="2400"/>
+<text x="340.15" y="223" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="API" data-segment="Linux" data-role="label">2,400</text>
+<rect x="429.28" y="326.8" width="354.72" height="61.2" rx="4" fill="#ffffff"/><rect x="429.28" y="326.8" width="354.72" height="61.2" rx="4" fill="rgba(11,110,143,1)" data-column="Mobile" data-segment="Linux" data-amount="900"/>
+<text x="606.64" y="355.43" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Mobile" data-segment="Linux" data-role="label">900</text>
+<text x="606.64" y="370" fill="#ffffff" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Mobile" data-segment="Linux" data-role="label">18%</text>
+<rect x="429.28" y="48" width="354.72" height="278.8" rx="4" fill="#c81d4e" data-column="Mobile" data-segment="macOS" data-amount="4100" data-focal="true"/>
+<text x="606.64" y="210.58" fill="#ffffff" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The most minutes</text>
+<text x="606.64" y="174.3" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Mobile" data-segment="macOS" data-role="label">4,100</text>
+<text x="606.64" y="188.88" fill="#ffffff" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Mobile" data-segment="macOS" data-role="label">82%</text>
+<text x="137.51" y="412.68" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Web" data-role="caption">Web</text>
+<text x="137.51" y="426.98" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3,200 · 30%</text>
+<text x="340.15" y="412.68" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="API" data-role="caption">API</text>
+<text x="340.15" y="426.98" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2,400 · 23%</text>
+<text x="606.64" y="412.68" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Mobile" data-role="caption">Mobile</text>
+<text x="606.64" y="426.98" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5,000 · 47%</text>
+<text x="24" y="38" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">minutes</text>
+<line x1="790" y1="357.4" x2="804" y2="357.4" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="810" y="362" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-segment="Linux" data-role="key">Linux</text>
+<line x1="790" y1="187.4" x2="804" y2="187.4" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="810" y="192" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-segment="macOS" data-role="key">macOS</text>
+</svg>

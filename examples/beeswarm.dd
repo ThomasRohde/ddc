@@ -3,4 +3,4 @@ about "Most requests are fast, but one needed almost two seconds."
 unit "ms"
 
 values 110 112 115 118 120 121 124 125 126 130 131 133 135 138 140 142 150 155 170 210
-point "Cold start" 1900 focal
+point "Cold start" 1900 focal "Ten times slower than the others"

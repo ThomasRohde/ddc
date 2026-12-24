@@ -43,5 +43,5 @@ export function procedureChart(m: Model, style: Style): Drawing {
   const facts = docs.map(d => ({ d, text: [d.props.source ? `From: ${d.props.source}` : '', d.props.copies ? `${d.props.copies} ${d.props.copies === 1 ? 'copy' : 'copies'}` : '', d.props.final ? `At the end: ${d.props.final}` : ''].filter(Boolean).join('. ') })).filter(f => f.text); let end = bottom;
   if (facts.length) { const col = NUM + SIDE + 24; end += 20; marks.push(...block(style, 'zone', ['Documents'], 0, end + (nh - lineHeight(style, 'zone')) * 0.8)); let yy = end; const first = NUM + 80, at = Math.max(col, first + Math.max(...facts.map(f => textWidth(style, 'name', f.d.args[0]))) + 16);
     for (const f of facts) { const t = wrap(style, 'sub', f.text, right - at); marks.push(...block(style, 'name', [f.d.args[0]], first, yy), ...block(style, 'sub', t, at, yy + (nh - sh) * 0.8)); yy += Math.max(nh, t.length * sh) + 6; } end = yy; }
-  return { marks: [...marks, ...over], area: { x: 0, y: 0, w: right, h: end }, legend: [], notes: list.map(s => ({ line: s.line, at: null })) };
+  return { marks: [...marks, ...over], area: { x: 0, y: 0, w: right, h: end }, legend: [], notes: list.map(s => ({ line: s.line })) };
 }

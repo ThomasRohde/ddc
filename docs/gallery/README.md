@@ -402,6 +402,26 @@ Source: [`git-graph.dd`](../../examples/git-graph.dd)
 
 ![git-graph in the signal style](signal/git-graph.svg)
 
+## heatmap
+
+Source: [`heatmap.dd`](../../examples/heatmap.dd)
+
+**editorial**
+
+![heatmap in the editorial style](editorial/heatmap.svg)
+
+**editorial-dark**
+
+![heatmap in the editorial-dark style](editorial-dark/heatmap.svg)
+
+**blueprint**
+
+![heatmap in the blueprint style](blueprint/heatmap.svg)
+
+**signal**
+
+![heatmap in the signal style](signal/heatmap.svg)
+
 ## journey
 
 Source: [`journey.dd`](../../examples/journey.dd)
@@ -482,6 +502,26 @@ Source: [`line.dd`](../../examples/line.dd)
 
 ![line in the signal style](signal/line.svg)
 
+## marimekko
+
+Source: [`marimekko.dd`](../../examples/marimekko.dd)
+
+**editorial**
+
+![marimekko in the editorial style](editorial/marimekko.svg)
+
+**editorial-dark**
+
+![marimekko in the editorial-dark style](editorial-dark/marimekko.svg)
+
+**blueprint**
+
+![marimekko in the blueprint style](blueprint/marimekko.svg)
+
+**signal**
+
+![marimekko in the signal style](signal/marimekko.svg)
+
 ## nested
 
 Source: [`nested.dd`](../../examples/nested.dd)
@@ -542,6 +582,26 @@ Source: [`packet-structure.dd`](../../examples/packet-structure.dd)
 
 ![packet-structure in the signal style](signal/packet-structure.svg)
 
+## polar
+
+Source: [`polar.dd`](../../examples/polar.dd)
+
+**editorial**
+
+![polar in the editorial style](editorial/polar.svg)
+
+**editorial-dark**
+
+![polar in the editorial-dark style](editorial-dark/polar.svg)
+
+**blueprint**
+
+![polar in the blueprint style](blueprint/polar.svg)
+
+**signal**
+
+![polar in the signal style](signal/polar.svg)
+
 ## procedure-chart
 
 Source: [`procedure-chart.dd`](../../examples/procedure-chart.dd)
@@ -581,6 +641,26 @@ Source: [`pyramid.dd`](../../examples/pyramid.dd)
 **signal**
 
 ![pyramid in the signal style](signal/pyramid.svg)
+
+## radar
+
+Source: [`radar.dd`](../../examples/radar.dd)
+
+**editorial**
+
+![radar in the editorial style](editorial/radar.svg)
+
+**editorial-dark**
+
+![radar in the editorial-dark style](editorial-dark/radar.svg)
+
+**blueprint**
+
+![radar in the blueprint style](blueprint/radar.svg)
+
+**signal**
+
+![radar in the signal style](signal/radar.svg)
 
 ## requirement-traceability
 
@@ -922,6 +1002,26 @@ Source: [`tree.dd`](../../examples/tree.dd)
 
 ![tree in the signal style](signal/tree.svg)
 
+## treemap
+
+Source: [`treemap.dd`](../../examples/treemap.dd)
+
+**editorial**
+
+![treemap in the editorial style](editorial/treemap.svg)
+
+**editorial-dark**
+
+![treemap in the editorial-dark style](editorial-dark/treemap.svg)
+
+**blueprint**
+
+![treemap in the blueprint style](blueprint/treemap.svg)
+
+**signal**
+
+![treemap in the signal style](signal/treemap.svg)
+
 ## two-networks
 
 Source: [`two-networks.dd`](../../examples/two-networks.dd)
@@ -941,6 +1041,26 @@ Source: [`two-networks.dd`](../../examples/two-networks.dd)
 **signal**
 
 ![two-networks in the signal style](signal/two-networks.svg)
+
+## unit-grid
+
+Source: [`unit-grid.dd`](../../examples/unit-grid.dd)
+
+**editorial**
+
+![unit-grid in the editorial style](editorial/unit-grid.svg)
+
+**editorial-dark**
+
+![unit-grid in the editorial-dark style](editorial-dark/unit-grid.svg)
+
+**blueprint**
+
+![unit-grid in the blueprint style](blueprint/unit-grid.svg)
+
+**signal**
+
+![unit-grid in the signal style](signal/unit-grid.svg)
 
 ## venn
 

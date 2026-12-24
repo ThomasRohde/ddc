@@ -12,5 +12,5 @@ export function steps(m: Model, style: Style): Drawing {
   list.forEach((x, i) => { const c = i * W + W / 2, focal = isFocal(x), sub = x.args[1] ? wrap(style, 'sub', x.args[1], W - 20) : [], why = x.props.why ? wrap(style, 'note', x.props.why, W - 20) : []; let y = 2 * R + 16;
     marks.push({ t: 'box', role: 'bead', focal, box: box(i), name: [String(i + 1)] }, ...block(style, 'name', names[i], c, y, { anchor: 'middle', focal })); y += (n > 4 ? names[i].length * nh : high) + 4;
     marks.push(...block(style, 'sub', sub, c, y, { anchor: 'middle' })); y += sub.length * sh + (sub.length ? 6 : 0); marks.push(...block(style, 'note', why, c, y, { anchor: 'middle', focal: true })); bottom = Math.max(bottom, y + why.length * oh); });
-  return { marks, area: { x: 0, y: 0, w: n * W, h: bottom }, legend: [], notes: list.map(x => ({ line: x.line, at: null })) };
+  return { marks, area: { x: 0, y: 0, w: n * W, h: bottom }, legend: [], notes: list.map(x => ({ line: x.line })) };
 }

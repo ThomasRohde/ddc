@@ -15,5 +15,5 @@ export function eventModeling(m: Model, style: Style): Drawing {
   const at = (s: Item, i: number) => used.flatMap((r, k) => s.children.filter(c => c.kind === r.kind).map(c => ({ c, r, box: { x: x(i), y: y(k), w: W, h: H } })));
   stages.forEach((s, i) => { const list = at(s, i); list.slice(1).forEach((b, k) => marks.push({ t: 'line', role: 'flow', arrow: true, points: [{ x: x(i) + W / 2, y: list[k].box.y + H }, { x: x(i) + W / 2, y: b.box.y }] }));
     for (const { c, r, box } of list) marks.push({ t: 'box', role: r.role, focal: isFocal(c), box, ...words(c) }); });
-  return { marks, area: { x: left, y: 0, w: right - left + 12, h: y(used.length - 1) + H + 12 }, legend: [], notes: all.map(c => ({ line: c.line, at: null })) };
+  return { marks, area: { x: left, y: 0, w: right - left + 12, h: y(used.length - 1) + H + 12 }, legend: [], notes: all.map(c => ({ line: c.line })) };
 }

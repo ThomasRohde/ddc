@@ -40,5 +40,5 @@ export function timeline(m: Model, style: Style): Drawing {
     const sub = period(x.args[1], x.props.to), end = a + Math.max(...texts[i].map(t => textWidth(style, 'name', t)), textWidth(style, 'sub', sub)); let r = rows.findIndex(e => e.bar <= a && e.text + 16 <= a); if (r < 0) r = rows.length; rows[r] = { bar: b, text: end }; right = Math.max(right, b, end); const y = top + r * ROW;
     for (const [p, q] of pieces(a, b, s.gaps)) marks.push({ t: 'box', role: 'task', box: { x: p, y, w: Math.max(4, q - p - 2), h: BAR } });
     marks.push(...slashes(s.gaps.filter(g => a < g.from && b > g.to), y + BAR / 2, 8), ...block(style, 'name', texts[i], a, y + BAR + 6), ...block(style, 'sub', [sub], a, y + BAR + 8 + texts[i].length * nh)); bottom = Math.max(bottom, y + ROW - 14); });
-  return { marks, area: { x: -20, y: -f.h, w: Math.max(right, f.right) + 20, h: f.h + bottom }, legend: [], notes: events.map(e => ({ line: e.line, at: null })) };
+  return { marks, area: { x: -20, y: -f.h, w: Math.max(right, f.right) + 20, h: f.h + bottom }, legend: [], notes: events.map(e => ({ line: e.line })) };
 }

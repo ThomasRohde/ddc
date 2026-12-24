@@ -1,51 +1,53 @@
-<svg viewBox="0 0 624 264" width="624" height="264" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bump-title bump-desc">
+<svg viewBox="0 0 664 284" width="664" height="284" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bump-title bump-desc">
 <title id="bump-title">Most used packages</title>
 <desc id="bump-desc">Zod moved from rank 4 to rank 1.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="bump-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#bump-bg)"/>
-<line x1="108" y1="32" x2="108" y2="208" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<line x1="244" y1="32" x2="244" y2="208" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<line x1="380" y1="32" x2="380" y2="208" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<line x1="516" y1="32" x2="516" y2="208" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<path d="M 108 48 L 244 48 L 380 96 L 516 96" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round" data-series="react" data-ranks="1,1,2,2"/>
-<circle cx="108" cy="48" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="244" cy="48" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="380" cy="96" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="516" cy="96" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<path d="M 108 96 L 244 144 L 380 192 L 516 192" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round" data-series="lodash" data-ranks="2,3,4,4"/>
-<circle cx="108" cy="96" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="244" cy="144" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="380" cy="192" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="516" cy="192" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<path d="M 108 144 L 244 192 L 380 144 L 516 144" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round" data-series="axios" data-ranks="3,4,3,3"/>
-<circle cx="108" cy="144" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="244" cy="192" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="380" cy="144" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="516" cy="144" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<path d="M 108 192 L 244 96 L 380 48 L 516 48" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round" data-series="zod" data-ranks="4,2,1,1"/>
-<circle cx="108" cy="192" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
-<circle cx="244" cy="96" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
-<circle cx="380" cy="48" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
-<circle cx="516" cy="48" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
-<text x="92" y="52" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="react" data-end="first" data-role="rank">#1</text>
-<text x="66" y="52" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="react" data-end="first" data-role="name">react</text>
-<text x="532" y="100" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="react" data-end="last" data-role="rank">#2</text>
-<text x="558" y="100" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="react" data-end="last" data-role="name">react</text>
-<text x="92" y="100" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="lodash" data-end="first" data-role="rank">#2</text>
-<text x="66" y="100" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="lodash" data-end="first" data-role="name">lodash</text>
-<text x="532" y="196" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="lodash" data-end="last" data-role="rank">#4</text>
-<text x="558" y="196" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="lodash" data-end="last" data-role="name">lodash</text>
-<text x="92" y="148" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="axios" data-end="first" data-role="rank">#3</text>
-<text x="66" y="148" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="axios" data-end="first" data-role="name">axios</text>
-<text x="532" y="148" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="axios" data-end="last" data-role="rank">#3</text>
-<text x="558" y="148" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="axios" data-end="last" data-role="name">axios</text>
-<text x="92" y="196" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="zod" data-end="first" data-role="rank">#4</text>
-<text x="66" y="196" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="zod" data-end="first" data-role="name">zod</text>
-<text x="532" y="52" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="zod" data-end="last" data-role="rank">#1</text>
-<text x="558" y="52" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="zod" data-end="last" data-role="name">zod</text>
-<text x="108" y="232" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="0" data-state="Q1">Q1</text>
-<text x="244" y="232" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="1" data-state="Q2">Q2</text>
-<text x="380" y="232" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="2" data-state="Q3">Q3</text>
-<text x="516" y="232" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="3" data-state="Q4">Q4</text>
+<line x1="108" y1="52" x2="108" y2="228" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<line x1="244" y1="52" x2="244" y2="228" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<line x1="380" y1="52" x2="380" y2="228" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<line x1="516" y1="52" x2="516" y2="228" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<path d="M 108 68 L 244 68 L 380 116 L 516 116" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round" data-series="react" data-ranks="1,1,2,2"/>
+<circle cx="108" cy="68" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="244" cy="68" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="380" cy="116" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="516" cy="116" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 108 116 L 244 164 L 380 212 L 516 212" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round" data-series="lodash" data-ranks="2,3,4,4"/>
+<circle cx="108" cy="116" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="244" cy="164" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="380" cy="212" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="516" cy="212" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 108 164 L 244 212 L 380 164 L 516 164" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round" data-series="axios" data-ranks="3,4,3,3"/>
+<circle cx="108" cy="164" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="244" cy="212" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="380" cy="164" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="516" cy="164" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 108 212 L 244 116 L 380 68 L 516 68" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round" data-series="zod" data-ranks="4,2,1,1"/>
+<circle cx="108" cy="212" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="244" cy="116" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="380" cy="68" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="516" cy="68" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<text x="92" y="72" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="react" data-end="first" data-role="rank">#1</text>
+<text x="66" y="72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="react" data-end="first" data-role="name">react</text>
+<text x="532" y="120" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="react" data-end="last" data-role="rank">#2</text>
+<text x="558" y="120" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="react" data-end="last" data-role="name">react</text>
+<text x="92" y="120" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="lodash" data-end="first" data-role="rank">#2</text>
+<text x="66" y="120" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="lodash" data-end="first" data-role="name">lodash</text>
+<text x="532" y="216" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="lodash" data-end="last" data-role="rank">#4</text>
+<text x="558" y="216" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="lodash" data-end="last" data-role="name">lodash</text>
+<text x="92" y="168" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="axios" data-end="first" data-role="rank">#3</text>
+<text x="66" y="168" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="axios" data-end="first" data-role="name">axios</text>
+<text x="532" y="168" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="axios" data-end="last" data-role="rank">#3</text>
+<text x="558" y="168" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="axios" data-end="last" data-role="name">axios</text>
+<text x="92" y="216" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="zod" data-end="first" data-role="rank">#4</text>
+<text x="66" y="216" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-series="zod" data-end="first" data-role="name">zod</text>
+<text x="532" y="72" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-series="zod" data-end="last" data-role="rank">#1</text>
+<text x="558" y="72" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="zod" data-end="last" data-role="name">zod</text>
+<text x="108" y="252" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="0" data-state="Q1">Q1</text>
+<text x="244" y="252" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="1" data-state="Q2">Q2</text>
+<text x="380" y="252" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="2" data-state="Q3">Q3</text>
+<text x="516" y="252" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="3" data-state="Q4">Q4</text>
+<text x="532" y="35" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">From last to</text>
+<text x="532" y="50" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">first in a year</text>
 </svg>

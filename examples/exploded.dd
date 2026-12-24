@@ -3,6 +3,6 @@ about "The battery is below the logic board, in one housing."
 
 part "Housing" "aluminium" size 200 120 24 corner 12
 part "Battery" "1200 mAh" size 90 100 12 level 2
-part "Logic board" "nRF52" size 80 100 4 level 2 focal
+part "Logic board" "nRF52" size 80 100 4 level 2 focal "Above the battery"
   detail "Radio" size 24 24 4 at 8 8
 part "Lid" "plastic" size 200 120 6 corner 12

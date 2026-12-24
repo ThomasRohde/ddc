@@ -2,7 +2,7 @@ treemap "Bundle size"
 about "The chart library is almost half of the bundle."
 unit "kB"
 
-part "Charts" 420 focal
+part "Charts" 420 focal "Almost half of the bundle"
 part "React" 140
 part "App code" 210
 part "Icons" 90

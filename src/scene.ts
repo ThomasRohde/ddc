@@ -8,11 +8,11 @@ export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', '
   'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'process', 'sink', 'compartment', 'tag',
   'terminal', 'decision', 'hub', 'stage', 'band', 'artifact',
   'column', 'cell', 'tile', 'unit', 'blank', 'region', 'card', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none', 'bead', 'track', 'backdrop'] as const;
-export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke', 'branch', 'limit'] as const;
+export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke', 'ray', 'branch', 'limit'] as const;
 export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName', 'body'] as const;
 /** Shapes that are not boxes: bands, layers, the faces of a solid, dots, and the curves and areas of a chart. */
 export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring',
-  'curve', 'ranks', 'wash', 'ridge', 'web', 'orbit', 'point', 'bubble', 'speck', 'clear', 'set', 'overlap', 'slab', 'bridge', 'symbol'] as const;
+  'curve', 'ranks', 'wash', 'ridge', 'web', 'orbit', 'point', 'bubble', 'speck', 'clear', 'bead', 'set', 'overlap', 'slab', 'bridge', 'symbol'] as const;
 export type BoxRole = typeof BOX_ROLES[number];
 export type AreaRole = typeof AREA_ROLES[number];
 export type LineRole = typeof LINE_ROLES[number];
@@ -33,7 +33,7 @@ export type CircleMark = { t: 'circle'; role: AreaRole; at: Pt; r: number; focal
 /** Marks that belong together. `origin` is a point that a checker needs. It moves with the marks. `at`: the marks have their own coordinates, and this is their zero point. */
 export type GroupMark = { t: 'group'; data: Data; origin?: Pt; at?: Pt; marks: Mark[] };
 export type Mark = BoxMark | LineMark | TextMark | AreaMark | CircleMark | GroupMark;
-export type Scene = { width: number; height: number; marks: Mark[]; data?: Data };
+export type Scene = { width: number; height: number; marks: Mark[]; data?: Data; background?: Data };
 
 export const snap = (v: number, step = 4) => Math.ceil(v / step - 1e-9) * step;
 export const near = (v: number, step = 4) => Math.round(v / step) * step;

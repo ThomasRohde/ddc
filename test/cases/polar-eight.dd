@@ -1,0 +1,13 @@
+polar "When do the alarms start?"
+about "Alarms by time of day. The night has the most alarms."
+unit "alarms in 30 days"
+scale 250
+
+ray "00 to 03" 240 focal "The batch jobs run now"
+ray "03 to 06" 185
+ray "06 to 09" 72
+ray "09 to 12" 40
+ray "12 to 15" 31
+ray "15 to 18" 0
+ray "18 to 21" 55
+ray "21 to 24, after the release" 128

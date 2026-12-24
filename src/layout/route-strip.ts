@@ -33,5 +33,5 @@ export function routeStrip(m: Model, style: Style): Drawing {
   if (poles.length) { const foot = bottom > H ? bottom - 8 : H, p = flags(style, poles.map(q => ({ ...q, foot: H + 4 })), foot, false); marks.push(...p.marks); bottom = foot + p.h; right = Math.max(right, p.right); }
 
   const legend: LegendEntry[] = [...new Set(sites.map(x => x.props.as as string))].map(k => ({ symbol: SITES[k], text: word(k) })); if (drops.length) legend.push({ dot: 'dot', text: 'Drop' });
-  return { marks, area: { x: -12, y: -f.h, w: Math.max(W + 12, right) + 12, h: f.h + bottom }, legend, notes: sites.map(x => ({ line: x.line, at: null })) };
+  return { marks, area: { x: -12, y: -f.h, w: Math.max(W + 12, right) + 12, h: f.h + bottom }, legend, notes: sites.map(x => ({ line: x.line })) };
 }

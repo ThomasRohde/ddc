@@ -1,0 +1,12 @@
+treemap "Where does the cloud money go?"
+about "Monthly cost by service. Two services are most of the cost."
+unit "DKK thousand"
+
+part "Data warehouse" 812 focal
+part "Kubernetes clusters" 640
+part "Object storage" 155
+part "Managed databases" 131
+part "Network egress" 44
+part "Secrets and keys" 9.5
+part "DNS" 2.4
+part "Other" 21
