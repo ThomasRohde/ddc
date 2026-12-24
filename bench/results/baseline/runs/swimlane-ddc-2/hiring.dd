@@ -1,0 +1,23 @@
+swimlane "How we hire"
+about "The Manager requests a hire, HR checks the budget, and the Candidate signs the contract. The budget check is the important step, because no job is posted without a budget."
+
+lane "Manager"
+  step request "Write request"
+  step interview "Interview"
+
+lane "HR"
+  step budget "Check budget" "No budget, no job" focal
+  step post "Post job"
+  step contract "Send contract"
+
+lane "Candidate"
+  step sign "Sign contract"
+
+request -> budget
+budget -> request "NO BUDGET" return
+budget -> post "BUDGET OK"
+post -> interview
+interview -> contract
+contract -> sign
+
+main request -> budget -> post -> interview -> contract -> sign

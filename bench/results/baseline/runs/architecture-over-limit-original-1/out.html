@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web shop architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 2.5rem 0 1rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Web shop</p>
+    <h1>Web shop architecture</h1>
+
+        <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Web shop architecture</title>
+        <desc id="out-desc">The web shop and mobile app call an API gateway over HTTPS; it calls the Catalogue and Basket services, Basket keeps state in Redis and sends an event to the Order queue when an order is placed, Basket also calls the Payment service, and another company's Warehouse system reads that queue.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Ownership boundary -->
+        <rect x="764" y="376" width="172" height="120" rx="8" fill="rgba(45,49,66,0.02)" stroke="#5a6580" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="850" y="485" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">ANOTHER COMPANY</text>
+        <!-- Connectors -->
+        <line x1="168" y1="96" x2="264" y2="96" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="192" y="76" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="216" y="85" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+        <line x1="424" y1="96" x2="520" y2="96" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="168" y1="256" x2="264" y2="256" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="192" y="236" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="216" y="245" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+        <line x1="424" y1="256" x2="520" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="660" y1="256" x2="780" y2="256" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="682" y="236" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="720" y="245" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ORDER PLACED</text>
+        <path d="M 590,224 V 184 Q 590,176 598,176 H 842 Q 850,176 850,168 V 128" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="590" y1="288" x2="590" y2="392" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="598" y="331" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="634" y="340" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">KEEPS STATE</text>
+        <line x1="850" y1="392" x2="850" y2="288" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="858" y="331" width="44" height="12" rx="2" fill="#f5f5f5"/><text x="880" y="340" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READS</text>
+        <!-- Nodes -->
+        <rect x="40" y="64" width="128" height="64" rx="6" fill="#f5f5f5"/><rect x="40" y="64" width="128" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="104" y="100" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Web shop</text>
+        <rect x="40" y="224" width="128" height="64" rx="6" fill="#f5f5f5"/><rect x="40" y="224" width="128" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="104" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Mobile app</text>
+        <rect x="264" y="64" width="160" height="224" rx="6" fill="#f5f5f5"/><rect x="264" y="64" width="160" height="224" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="344" y="176" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API gateway</text>
+        <text x="344" y="192" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">single entry point</text>
+        <rect x="520" y="64" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="520" y="64" width="140" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="590" y="100" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Catalogue service</text>
+        <rect x="520" y="224" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="520" y="224" width="140" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="590" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Basket service</text>
+        <rect x="520" y="392" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="520" y="392" width="140" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="590" y="428" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Redis</text>
+        <rect x="780" y="224" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="780" y="224" width="140" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="850" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Order queue</text>
+        <rect x="780" y="392" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="780" y="392" width="140" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="#5a6580" stroke-width="1"/>
+        <text x="850" y="428" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Warehouse system</text>
+        <rect x="780" y="64" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="780" y="64" width="140" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="850" y="92" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payment service</text>
+        <text x="850" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">detail below</text>
+        <!-- Callout -->
+        <path d="M 280 372 Q 304 340 344 296" fill="none" stroke="rgba(191,69,32,0.5)" stroke-width="1" stroke-dasharray="4,3"/><circle cx="344" cy="296" r="2" fill="#bf4520"/>
+        <text x="264" y="392" fill="#bf4520" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="start">Both clients reach every service</text>
+        <text x="264" y="412" fill="#bf4520" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="start">through the gateway.</text>
+        <!-- Legend -->
+        <line x1="40" y1="532" x2="920" y2="532" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="559" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <line x1="120" y1="556" x2="152" y2="556" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="160" y="559" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">HTTPS call</text>
+        <line x1="264" y1="556" x2="296" y2="556" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="304" y="559" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Internal call</text>
+        <line x1="424" y1="556" x2="456" y2="556" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="464" y="559" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Through the queue</text>
+        <text x="620" y="559" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Arrows start at the system that acts</text>
+
+      </svg>
+    </div>
+
+    <h2>Detail: Payment service</h2>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-payment-title out-payment-desc">
+        <title id="out-payment-title">Payment service detail</title>
+        <desc id="out-payment-desc">The Basket service calls the Payment service, which calls the external Card network.</desc>
+        <defs>
+          <marker id="arrow-detail" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-link-detail" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- External boundary -->
+        <rect x="632" y="24" width="172" height="120" rx="8" fill="rgba(45,49,66,0.02)" stroke="#5a6580" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="718" y="133" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">EXTERNAL</text>
+        <!-- Connectors -->
+        <line x1="316" y1="72" x2="412" y2="72" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow-detail)"/>
+        <line x1="552" y1="72" x2="648" y2="72" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link-detail)"/>
+        <!-- Nodes -->
+        <rect x="176" y="40" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="176" y="40" width="140" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="246" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Basket service</text>
+        <rect x="412" y="40" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="412" y="40" width="140" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="482" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payment service</text>
+        <rect x="648" y="40" width="140" height="64" rx="6" fill="#f5f5f5"/><rect x="648" y="40" width="140" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="#5a6580" stroke-width="1"/>
+        <text x="718" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card network</text>
+        <!-- Legend -->
+        <line x1="40" y1="176" x2="920" y2="176" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="203" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <line x1="120" y1="200" x2="152" y2="200" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow-detail)"/>
+        <text x="160" y="203" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Internal call</text>
+        <line x1="264" y1="200" x2="296" y2="200" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link-detail)"/>
+        <text x="304" y="203" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">External call</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

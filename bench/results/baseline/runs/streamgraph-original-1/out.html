@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support tickets by channel, Q1 to Q6 · Streamgraph</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Support tickets by channel · Thousands · Q1–Q6</p>
+    <h1>Chat grew from 3k to 26k tickets a quarter</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Chat grew from 3k to 26k tickets a quarter</title>
+        <desc id="out-desc">Streamgraph of quarterly support tickets in thousands: chat rises from 3 to 26 and becomes the largest channel in Q4, phone halves from 20 to 10, email holds near 12, and the total grows from 35 to 48.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- Every quarter is centred on y=230; 7px = one thousand tickets. -->
+        <path data-layer="Chat" data-values="3,6,10,15,21,26" d="M 120 107.5 C 144.7 106.9, 218.7 106.9, 268 104.0 C 317.3 101.1, 366.7 92.9, 416 90.0 C 465.3 87.1, 514.7 88.8, 564 86.5 C 613.3 84.2, 662.7 80.1, 712 76.0 C 761.3 71.9, 835.3 64.3, 860 62.0 L 860 244.0 C 835.3 240.5, 761.3 231.8, 712 223.0 C 662.7 214.2, 613.3 202.0, 564 191.5 C 514.7 181.0, 465.3 167.6, 416 160.0 C 366.7 152.4, 317.3 151.2, 268 146.0 C 218.7 140.8, 144.7 131.4, 120 128.5 Z" fill="#bf4520" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Phone" data-values="20,18,17,14,12,10" d="M 120 128.5 C 144.7 131.4, 218.7 140.8, 268 146.0 C 317.3 151.2, 366.7 152.4, 416 160.0 C 465.3 167.6, 514.7 181.0, 564 191.5 C 613.3 202.0, 662.7 214.2, 712 223.0 C 761.3 231.8, 835.3 240.5, 860 244.0 L 860 314.0 C 835.3 312.8, 761.3 311.1, 712 307.0 C 662.7 302.9, 613.3 294.2, 564 289.5 C 514.7 284.8, 465.3 281.9, 416 279.0 C 366.7 276.1, 317.3 273.8, 268 272.0 C 218.7 270.2, 144.7 269.1, 120 268.5 Z" fill="rgba(45,49,66,0.78)" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Email" data-values="12,12,13,12,11,12" d="M 120 268.5 C 144.7 269.1, 218.7 270.2, 268 272.0 C 317.3 273.8, 366.7 276.1, 416 279.0 C 465.3 281.9, 514.7 284.8, 564 289.5 C 613.3 294.2, 662.7 302.9, 712 307.0 C 761.3 311.1, 835.3 312.8, 860 314.0 L 860 398.0 C 835.3 395.7, 761.3 388.1, 712 384.0 C 662.7 379.9, 613.3 375.8, 564 373.5 C 514.7 371.2, 465.3 372.9, 416 370.0 C 366.7 367.1, 317.3 358.9, 268 356.0 C 218.7 353.1, 144.7 353.1, 120 352.5 Z" fill="rgba(45,49,66,0.42)" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="108" y="122.0" fill="#bf4520" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">3k</text>
+        <text x="872" y="157.0" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Chat</text>
+        <text x="912" y="157.0" fill="#bf4520" font-size="11" font-family="'Geist Mono', monospace">26k</text>
+        <text x="108" y="202.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">20k</text>
+        <text x="872" y="283.0" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Phone</text>
+        <text x="912" y="283.0" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace">10k</text>
+        <text x="108" y="314.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">12k</text>
+        <text x="872" y="360.0" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Email</text>
+        <text x="912" y="360.0" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace">12k</text>
+        <line x1="564" y1="52" x2="564" y2="82.5" stroke="rgba(45,49,66,0.55)" stroke-width="1"/>
+        <text x="564" y="44" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">CHAT BECOMES THE LARGEST CHANNEL</text>
+        <text data-period="Q1" data-index="0" x="120" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">Q1</text>
+        <text data-period="Q2" data-index="1" x="268" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">Q2</text>
+        <text data-period="Q3" data-index="2" x="416" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">Q3</text>
+        <text data-period="Q4" data-index="3" x="564" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">Q4</text>
+        <text data-period="Q5" data-index="4" x="712" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">Q5</text>
+        <text data-period="Q6" data-index="5" x="860" y="440" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em" text-anchor="middle">Q6</text>
+        <line x1="40" y1="458" x2="960" y2="458" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="40" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.08em">SIX-QUARTER TOTAL</text>
+        <rect x="172" y="476" width="16" height="8" fill="#bf4520"/>
+        <text data-layer="Chat" data-total="81" x="196" y="484" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Chat · 81k</text>
+        <rect x="268" y="476" width="16" height="8" fill="rgba(45,49,66,0.78)"/>
+        <text data-layer="Phone" data-total="91" x="292" y="484" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Phone · 91k</text>
+        <rect x="372" y="476" width="16" height="8" fill="rgba(45,49,66,0.42)"/>
+        <text data-layer="Email" data-total="72" x="396" y="484" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Email · 72k</text>
+        <text x="960" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">Quarterly, symmetric baseline. Full height = all tickets: 35k in Q1, 48k in Q6</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
