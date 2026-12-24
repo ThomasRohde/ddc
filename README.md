@@ -92,12 +92,13 @@ else console.log(result.errors); // [{ line, msg }]
 
 ## Types
 
-The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws eighteen:
+The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws 26:
 
 - Systems and data: `architecture`, `db-schema`, `sbgn`
 - Behaviour: `sequence`, `swimlane`, `state`
 - Quantities and time: `waterfall`, `gantt`, `sankey`, `streamgraph`
 - Hierarchy and sets: `tree`, `org-chart`, `nested`, `venn`, `pyramid`, `funnel`, `layers`
+- Boards: `kanban`, `journey`, `service-blueprint`, `story-map`, `requirement-traceability`, `dp-security-matrix`, `fishbone`, `packet-structure`
 - Space: `axonometric-plan`
 
 ## Limits of this version

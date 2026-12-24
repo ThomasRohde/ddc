@@ -7,7 +7,8 @@ import { randomDiagrams } from './random.ts';
 
 const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
 
-test('the types that can be drawn', () => assert.deepEqual([...DRAWN].sort(), ['architecture', 'axonometric-plan', 'db-schema', 'gantt', 'sankey', 'sbgn', 'sequence', 'state', 'streamgraph', 'swimlane', 'waterfall', 'tree', 'org-chart', 'nested', 'venn', 'pyramid', 'funnel', 'layers'].sort()));
+test('the types that can be drawn', () => assert.deepEqual([...DRAWN].sort(), ['architecture', 'axonometric-plan', 'db-schema', 'gantt', 'sankey', 'sbgn', 'sequence', 'state', 'streamgraph', 'swimlane', 'waterfall', 'tree', 'org-chart', 'nested', 'venn', 'pyramid', 'funnel', 'layers',
+  'kanban', 'journey', 'service-blueprint', 'story-map', 'requirement-traceability', 'dp-security-matrix', 'fishbone', 'packet-structure'].sort()));
 
 for (const d of examples) test(`${d.name} is the same as in the gallery`, () => {
   for (const style of Object.keys(STYLES)) {

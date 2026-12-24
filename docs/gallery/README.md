@@ -102,6 +102,46 @@ Source: [`db-schema.dd`](../../examples/db-schema.dd)
 
 ![db-schema in the signal style](signal/db-schema.svg)
 
+## dp-security-matrix
+
+Source: [`dp-security-matrix.dd`](../../examples/dp-security-matrix.dd)
+
+**editorial**
+
+![dp-security-matrix in the editorial style](editorial/dp-security-matrix.svg)
+
+**editorial-dark**
+
+![dp-security-matrix in the editorial-dark style](editorial-dark/dp-security-matrix.svg)
+
+**blueprint**
+
+![dp-security-matrix in the blueprint style](blueprint/dp-security-matrix.svg)
+
+**signal**
+
+![dp-security-matrix in the signal style](signal/dp-security-matrix.svg)
+
+## fishbone
+
+Source: [`fishbone.dd`](../../examples/fishbone.dd)
+
+**editorial**
+
+![fishbone in the editorial style](editorial/fishbone.svg)
+
+**editorial-dark**
+
+![fishbone in the editorial-dark style](editorial-dark/fishbone.svg)
+
+**blueprint**
+
+![fishbone in the blueprint style](blueprint/fishbone.svg)
+
+**signal**
+
+![fishbone in the signal style](signal/fishbone.svg)
+
 ## funnel
 
 Source: [`funnel.dd`](../../examples/funnel.dd)
@@ -141,6 +181,46 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 **signal**
 
 ![gantt in the signal style](signal/gantt.svg)
+
+## journey
+
+Source: [`journey.dd`](../../examples/journey.dd)
+
+**editorial**
+
+![journey in the editorial style](editorial/journey.svg)
+
+**editorial-dark**
+
+![journey in the editorial-dark style](editorial-dark/journey.svg)
+
+**blueprint**
+
+![journey in the blueprint style](blueprint/journey.svg)
+
+**signal**
+
+![journey in the signal style](signal/journey.svg)
+
+## kanban
+
+Source: [`kanban.dd`](../../examples/kanban.dd)
+
+**editorial**
+
+![kanban in the editorial style](editorial/kanban.svg)
+
+**editorial-dark**
+
+![kanban in the editorial-dark style](editorial-dark/kanban.svg)
+
+**blueprint**
+
+![kanban in the blueprint style](blueprint/kanban.svg)
+
+**signal**
+
+![kanban in the signal style](signal/kanban.svg)
 
 ## layers
 
@@ -202,6 +282,26 @@ Source: [`org-chart.dd`](../../examples/org-chart.dd)
 
 ![org-chart in the signal style](signal/org-chart.svg)
 
+## packet-structure
+
+Source: [`packet-structure.dd`](../../examples/packet-structure.dd)
+
+**editorial**
+
+![packet-structure in the editorial style](editorial/packet-structure.svg)
+
+**editorial-dark**
+
+![packet-structure in the editorial-dark style](editorial-dark/packet-structure.svg)
+
+**blueprint**
+
+![packet-structure in the blueprint style](blueprint/packet-structure.svg)
+
+**signal**
+
+![packet-structure in the signal style](signal/packet-structure.svg)
+
 ## pyramid
 
 Source: [`pyramid.dd`](../../examples/pyramid.dd)
@@ -221,6 +321,26 @@ Source: [`pyramid.dd`](../../examples/pyramid.dd)
 **signal**
 
 ![pyramid in the signal style](signal/pyramid.svg)
+
+## requirement-traceability
+
+Source: [`requirement-traceability.dd`](../../examples/requirement-traceability.dd)
+
+**editorial**
+
+![requirement-traceability in the editorial style](editorial/requirement-traceability.svg)
+
+**editorial-dark**
+
+![requirement-traceability in the editorial-dark style](editorial-dark/requirement-traceability.svg)
+
+**blueprint**
+
+![requirement-traceability in the blueprint style](blueprint/requirement-traceability.svg)
+
+**signal**
+
+![requirement-traceability in the signal style](signal/requirement-traceability.svg)
 
 ## sankey
 
@@ -282,6 +402,26 @@ Source: [`sequence.dd`](../../examples/sequence.dd)
 
 ![sequence in the signal style](signal/sequence.svg)
 
+## service-blueprint
+
+Source: [`service-blueprint.dd`](../../examples/service-blueprint.dd)
+
+**editorial**
+
+![service-blueprint in the editorial style](editorial/service-blueprint.svg)
+
+**editorial-dark**
+
+![service-blueprint in the editorial-dark style](editorial-dark/service-blueprint.svg)
+
+**blueprint**
+
+![service-blueprint in the blueprint style](blueprint/service-blueprint.svg)
+
+**signal**
+
+![service-blueprint in the signal style](signal/service-blueprint.svg)
+
 ## state
 
 Source: [`state.dd`](../../examples/state.dd)
@@ -301,6 +441,26 @@ Source: [`state.dd`](../../examples/state.dd)
 **signal**
 
 ![state in the signal style](signal/state.svg)
+
+## story-map
+
+Source: [`story-map.dd`](../../examples/story-map.dd)
+
+**editorial**
+
+![story-map in the editorial style](editorial/story-map.svg)
+
+**editorial-dark**
+
+![story-map in the editorial-dark style](editorial-dark/story-map.svg)
+
+**blueprint**
+
+![story-map in the blueprint style](blueprint/story-map.svg)
+
+**signal**
+
+![story-map in the signal style](signal/story-map.svg)
 
 ## streamgraph
 

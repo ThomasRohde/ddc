@@ -6,11 +6,11 @@ export type Box = { x: number; y: number; w: number; h: number };
 
 export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step',
   'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'process', 'sink', 'compartment', 'tag',
-  'heading', 'leaf', 'level', 'focus'] as const;
-export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'branch'] as const;
-export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip'] as const;
+  'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'] as const;
+export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'branch', 'limit'] as const;
+export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'body'] as const;
 /** Shapes that are not boxes: bands, layers, the faces of a solid, and dots. */
-export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring', 'set', 'overlap', 'slab', 'bridge'] as const;
+export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring', 'set', 'overlap', 'slab', 'bridge', 'curve'] as const;
 export type BoxRole = typeof BOX_ROLES[number];
 export type AreaRole = typeof AREA_ROLES[number];
 export type LineRole = typeof LINE_ROLES[number];

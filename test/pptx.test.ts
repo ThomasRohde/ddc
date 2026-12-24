@@ -8,7 +8,7 @@ import { after, test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { compile, STYLES } from '../src/index.ts';
 import type { LineMark, Mark, Pt } from '../src/scene.ts';
-import { randomDiagrams, SETS } from './random.ts';
+import { BOARDS, randomDiagrams, SETS } from './random.ts';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-pptx-')); after(() => fs.rmSync(dir, { recursive: true, force: true }));
 const draw = (text: string, style = 'editorial') => { const r = compile(text, { style }); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
@@ -24,7 +24,7 @@ for f in sys.argv[1:]:
     out[f] = z.read('ppt/slides/slide1.xml').decode()
 print(json.dumps(out))`;
 const all = [...examples, ...cases].flatMap(d => Object.keys(STYLES).map(style => ({ name: `${d.name}-${style}`, ...draw(d.text, style) })))
-  .concat([...randomDiagrams(20261225, 40), ...randomDiagrams(77, 24, SETS)].map((text, i) => ({ name: `random-${i}`, ...draw(text, Object.keys(STYLES)[i % 4]) })))
+  .concat([...randomDiagrams(20261225, 40), ...randomDiagrams(77, 24, SETS), ...randomDiagrams(78, 24, BOARDS)].map((text, i) => ({ name: `random-${i}`, ...draw(text, Object.keys(STYLES)[i % 4]) })))
   .map(d => { const file = path.join(dir, d.name + '.pptx'); fs.writeFileSync(file, d.pptx()); return { ...d, file }; });
 const read = spawnSync('python3', ['-c', READ, ...all.map(d => d.file)], { encoding: 'utf8', maxBuffer: 1 << 28 }); assert.equal(read.status, 0, read.stderr);
 const slides: Record<string, string> = JSON.parse(read.stdout);

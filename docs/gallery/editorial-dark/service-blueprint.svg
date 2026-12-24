@@ -1,0 +1,55 @@
+<svg viewBox="0 0 972 512" width="972" height="512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-blueprint-title service-blueprint-desc">
+<title id="service-blueprint-title">Failed card payment</title>
+<desc id="service-blueprint-desc">The customer sees two messages. The retry work stays hidden.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<rect x="112" y="24" width="200" height="31" rx="6" fill="none" data-stage="s1"/>
+<rect x="324" y="24" width="200" height="31" rx="6" fill="none" data-stage="s2"/>
+<rect x="536" y="24" width="200" height="31" rx="6" fill="none" data-stage="s3"/>
+<rect x="748" y="24" width="200" height="31" rx="6" fill="none" data-stage="s4"/>
+<text x="212" y="33" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">01</text>
+<text x="212" y="52" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payment fails</text>
+<text x="424" y="33" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">02</text>
+<text x="424" y="52" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retry</text>
+<text x="636" y="33" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">03</text>
+<text x="636" y="52" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Tell customer</text>
+<text x="848" y="33" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">04</text>
+<text x="848" y="52" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Update card</text>
+<g data-layer="evidence">
+<text x="24" y="101" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EVIDENCE</text>
+<rect x="536" y="72" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s3" data-name="Email"/><text x="636" y="103" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email</text>
+</g>
+<g data-layer="customer">
+<text x="24" y="165" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CUSTOMER</text>
+<rect x="112" y="136" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s1" data-name="Sees an error"/><text x="212" y="167" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sees an error</text>
+<rect x="324" y="136" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s2" data-name="Waits"/><text x="424" y="167" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Waits</text>
+<rect x="536" y="136" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s3" data-name="Reads email"/><text x="636" y="167" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Reads email</text>
+<rect x="748" y="136" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s4" data-name="Adds a new card"/><text x="848" y="167" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Adds a new card</text>
+</g>
+<line x1="108" y1="202" x2="948" y2="202" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3" data-role="interaction"/>
+<g data-layer="frontstage">
+<text x="24" y="245" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">FRONT STAGE</text>
+<rect x="112" y="216" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s1" data-name="Error message"/><text x="212" y="247" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Error message</text>
+<rect x="324" y="216" width="200" height="52" rx="6" fill="#2d3142"/><rect x="324" y="216" width="200" height="52" rx="6" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3" data-stage="s2" data-name="Not applicable"/><text x="424" y="247" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Not applicable</text>
+<rect x="536" y="216" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s3" data-name="Email with a link"/><text x="636" y="247" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email with a link</text>
+<rect x="748" y="216" width="200" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-stage="s4" data-name="Card form"/><text x="848" y="247" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card form</text>
+</g>
+<line x1="108" y1="282" x2="948" y2="282" stroke="rgba(245,245,245,0.75)" stroke-width="1.8" data-role="visibility"/>
+<text x="24" y="285" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">VISIBILITY</text>
+<g data-layer="backstage">
+<text x="24" y="329" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">BACKSTAGE</text>
+<rect x="112" y="296" width="200" height="60" rx="6" fill="#2d3142"/><rect x="112" y="296" width="200" height="60" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-stage="s1" data-name="Log failure"/><text x="212" y="331" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Log failure</text>
+<rect x="324" y="296" width="200" height="60" rx="6" fill="#2d3142"/><rect x="324" y="296" width="200" height="60" rx="6" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1" data-stage="s2" data-name="Retry job" data-focal="true"/><text x="424" y="322" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retry job</text><text x="424" y="340" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">every 4 hours</text>
+<rect x="536" y="296" width="200" height="60" rx="6" fill="#2d3142"/><rect x="536" y="296" width="200" height="60" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-stage="s3" data-name="Send notice"/><text x="636" y="331" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Send notice</text>
+<rect x="748" y="296" width="200" height="60" rx="6" fill="#2d3142"/><rect x="748" y="296" width="200" height="60" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-stage="s4" data-name="Charge again"/><text x="848" y="331" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Charge again</text>
+</g>
+<line x1="108" y1="370" x2="948" y2="370" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3" data-role="internal-interaction"/>
+<g data-layer="support">
+<text x="24" y="413" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SUPPORT</text>
+<rect x="324" y="384" width="200" height="52" rx="6" fill="#2d3142"/><rect x="324" y="384" width="200" height="52" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-stage="s2" data-name="Card network"/><text x="424" y="415" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card network</text>
+</g>
+<line x1="24" y1="460" x2="948" y2="460" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="485" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="482" x2="124" y2="482" stroke="rgba(245,245,245,0.75)" stroke-width="1.8"/>
+<text x="132" y="486" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Line of visibility: the customer sees only what is above it</text>
+</svg>

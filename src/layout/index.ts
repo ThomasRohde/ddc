@@ -1,15 +1,23 @@
 // To draw a new diagram type, write a layout and add it here.
 import { architecture } from './architecture.ts';
-import type { Layout } from './common.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
+import type { Layout } from './common.ts';
 import { dbSchema } from './db-schema.ts';
+import { fishbone } from './fishbone.ts';
 import { gantt } from './gantt.ts';
+import { journey } from './journey.ts';
+import { kanban } from './kanban.ts';
 import { nested } from './nested.ts';
+import { packetStructure } from './packet-structure.ts';
 import { funnel, layers, pyramid } from './pyramid.ts';
+import { requirementTraceability } from './requirement-traceability.ts';
 import { sankey } from './sankey.ts';
 import { sbgn } from './sbgn.ts';
+import { securityMatrix } from './security-matrix.ts';
 import { sequence } from './sequence.ts';
+import { serviceBlueprint } from './service-blueprint.ts';
 import { state } from './state.ts';
+import { storyMap } from './story-map.ts';
 import { streamgraph } from './streamgraph.ts';
 import { swimlane } from './swimlane.ts';
 import { orgChart, tree } from './tree.ts';
@@ -17,4 +25,5 @@ import { venn } from './venn.ts';
 import { waterfall } from './waterfall.ts';
 
 export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan,
-  tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers };
+  tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers,
+  kanban, journey, 'service-blueprint': serviceBlueprint, 'story-map': storyMap, 'requirement-traceability': requirementTraceability, 'dp-security-matrix': securityMatrix, fishbone, 'packet-structure': packetStructure };

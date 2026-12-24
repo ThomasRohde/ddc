@@ -1,0 +1,39 @@
+<svg viewBox="0 0 668 316" width="668" height="316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dp-security-matrix-title dp-security-matrix-desc">
+<title id="dp-security-matrix-title">Data platform access</title>
+<desc id="dp-security-matrix-desc">Only administrators can change sign-in. Scientists cannot read raw data.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="252" y="39" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Administrators</text>
+<text x="252" y="56" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AD-ADM</text>
+<text x="410" y="39" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Engineers</text>
+<text x="410" y="56" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AD-ENG</text>
+<text x="568" y="39" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scientists</text>
+<text x="568" y="56" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AD-SCI</text>
+<text x="24" y="104" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Keycloak</text>
+<text x="160" y="102" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">SSO</text>
+<rect x="176" y="76" width="152" height="44" rx="8" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="252" y="103" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Full</text>
+<rect x="334" y="76" width="152" height="44" rx="8" fill="#ffffff"/><rect x="334" y="76" width="152" height="44" rx="8" fill="none" stroke="rgba(85,97,125,0.40)" stroke-width="1.5"/><text x="410" y="103" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">None</text>
+<rect x="492" y="76" width="152" height="44" rx="8" fill="#ffffff"/><rect x="492" y="76" width="152" height="44" rx="8" fill="none" stroke="rgba(85,97,125,0.40)" stroke-width="1.5"/><text x="568" y="103" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">None</text>
+<text x="24" y="164" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">MinIO raw</text>
+<text x="160" y="162" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">S3</text>
+<line x1="24" y1="123" x2="164" y2="123" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<rect x="176" y="126" width="152" height="64" rx="8" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="252" y="163" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Full</text>
+<rect x="334" y="126" width="152" height="64" rx="8" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="410" y="163" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">R/W</text>
+<rect x="492" y="126" width="152" height="64" rx="8" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.5"/><text x="568" y="154" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">No PII</text><text x="568" y="174" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">None</text>
+<text x="24" y="224" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Trino</text>
+<text x="160" y="222" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">SQL</text>
+<line x1="24" y1="193" x2="164" y2="193" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<rect x="176" y="196" width="152" height="44" rx="8" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="252" y="223" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Full</text>
+<rect x="334" y="196" width="152" height="44" rx="8" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="410" y="223" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Read, write</text>
+<rect x="492" y="196" width="152" height="44" rx="8" fill="#ffffff"/><rect x="492" y="196" width="152" height="44" rx="8" fill="rgba(11,110,143,0.18)" stroke="rgba(11,110,143,0.18)" stroke-width="1"/><text x="568" y="223" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SELECT</text>
+<line x1="24" y1="264" x2="644" y2="264" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="290" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="280" width="20" height="12" rx="3" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<text x="128" y="290" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Full</text>
+<rect x="180" y="280" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="212" y="290" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Read, write</text>
+<rect x="312" y="280" width="20" height="12" rx="3" fill="rgba(11,110,143,0.18)" stroke="rgba(11,110,143,0.18)" stroke-width="1"/>
+<text x="344" y="290" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Read</text>
+<rect x="404" y="280" width="20" height="12" rx="3" fill="none" stroke="rgba(85,97,125,0.40)" stroke-width="1.5"/>
+<text x="436" y="290" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">None</text>
+</svg>
