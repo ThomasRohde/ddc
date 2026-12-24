@@ -1,13 +1,13 @@
 import type { Item, Link, Model } from '../language/check.ts';
 import { snap, near, type Box, type BoxRole, type LineRole, type Mark } from '../scene.ts';
 import { nodeSize, textWidth, type Style } from '../style.ts';
-import { isFocal, items, labelMark, labelSize, middle, textMark, within, type Drawing, type LegendEntry } from './common.ts';
+import { isFocal, items, KINDS, kindTag, labelMark, labelSize, middle, textMark, within, type Drawing, type LegendEntry } from './common.ts';
 
-const KINDS = ['input', 'service', 'store', 'external', 'security'], NAMES: Record<string, string> = { input: 'User or input', service: 'Service', store: 'Store', external: 'External', security: 'Security' };
+const ACTORS = ['input', 'service', 'store', 'external', 'security'] as const;
 type Bar = { who: number; y1: number; y2: number; shift: number };
 
 export function sequence(m: Model, style: Style): Drawing {
-  const who = items(m, ...KINDS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1]));
+  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1], kindTag(style, x.kind)));
   const w = Math.max(...sizes.map(s => s.w)), h = Math.max(...sizes.map(s => s.h)), size = (l: Link) => labelSize(style, 'label', l.args[0]);
 
   // Space between the lifelines: each label must fit between the two ends of its arrow.
@@ -62,11 +62,11 @@ export function sequence(m: Model, style: Style): Drawing {
     // If the middle is on a different lifeline, the mask hides a part of that lifeline only.
     const box = { x: Math.round((x1 + x2 - d * 4 - s.w) / 2), y: y - 7 - s.h, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box))); }
   marks.push(...labels);
-  who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(q) }));
+  who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), focal: isFocal(q) }));
 
-  const legend: LegendEntry[] = [], used = (k: string) => links.some(l => !isFocal(l) && role(l) === k), kinds = KINDS.filter(k => who.some(q => q.kind === k && !isFocal(q)));
+  const legend: LegendEntry[] = [], used = (k: string) => links.some(l => !isFocal(l) && role(l) === k), kinds = ACTORS.filter(k => who.some(q => q.kind === k && !isFocal(q)));
   if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
-  if (kinds.length > 1) for (const k of kinds) legend.push({ box: k as BoxRole, text: NAMES[k] });
+  if (!style.node.tags && kinds.length > 1) for (const k of kinds) legend.push({ box: k, text: KINDS[k][1] });
   if (used('flow')) legend.push({ line: 'flow', text: 'Call' }); if (used('return')) legend.push({ line: 'return', text: 'Return' }); if (used('async')) legend.push({ line: 'async', text: 'Event' });
   const top = links.find(isFocal); if (top) legend.push({ line: role(top), focal: true, text: 'Most important message' });
   return { marks, area: { x: left, y: 0, w: right - left, h: end }, legend };

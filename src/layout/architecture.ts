@@ -1,15 +1,14 @@
 import type { Item, Model } from '../language/check.ts';
 import type { Box, BoxRole, Data, LineRole, Mark } from '../scene.ts';
 import { lineHeight, nodeSize, type Style } from '../style.ts';
-import { isFocal, items, labelMark, textMark, within, type Drawing, type LegendEntry } from './common.ts';
+import { isFocal, items, KINDS, kindTag, labelMark, textMark, within, type Drawing, type LegendEntry } from './common.ts';
 import { layoutGraph, type Graph } from './graph.ts';
 
-const KINDS = { input: 'User or input', service: 'Service', store: 'Store', external: 'External', security: 'Security', managed: 'Cloud service', endpoint: 'Private endpoint' } as const;
 const AREAS = ['zone', 'admin', 'network'];
 
 export function architecture(m: Model, style: Style): Drawing {
   const nodes = items(m, ...Object.keys(KINDS)), areas = items(m, ...AREAS), index = new Map(nodes.map((x, i) => [x.id!, i]));
-  const sizes = nodes.map(x => nodeSize(style, x.args[0], x.args[1])), groupOf = (x: Item) => x.parent ? areas.indexOf(x.parent) : -1;
+  const sizes = nodes.map(x => nodeSize(style, x.args[0], x.args[1], kindTag(style, x.kind))), groupOf = (x: Item) => x.parent ? areas.indexOf(x.parent) : -1;
   // An empty network gets a node that is not drawn, so that it has a size.
   const empty = areas.filter(a => !m.items.some(x => { for (let p = x.parent; p; p = p.parent) if (p === a) return !AREAS.includes(x.kind); return false; }) && !a.children.some(c => AREAS.includes(c.kind)));
   const label = (t: unknown) => typeof t === 'string' ? t : null;
@@ -35,16 +34,17 @@ export function architecture(m: Model, style: Style): Drawing {
   arrows.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l), on(b))); });
   m.links.filter(l => l.flags.has('peering')).forEach((l, i) => { const b = p.peerings[i]?.label; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l), on(b))); });
   nodes.forEach((x, i) => { const kind = x.kind === 'managed' || x.kind === 'endpoint' ? x.kind : 'compute';
-    marks.push({ t: 'box', role: x.kind as BoxRole, box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x), optional: x.flags.has('optional'),
+    marks.push({ t: 'box', role: x.kind as BoxRole, box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, x.kind), focal: isFocal(x), optional: x.flags.has('optional'),
       ...(contained ? { data: { role: 'bounds' }, group: { 'node-id': x.id!, kind, ...parent(x), ...(x.kind === 'endpoint' ? { target: x.props.for } : {}) } } : {}) }); });
 
   const legend: LegendEntry[] = [], plain = nodes.filter(x => !isFocal(x) && !x.flags.has('optional')), used = (k: string) => arrows.some(l => !isFocal(l) && role(l) === k);
   if (nodes.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
-  for (const [k, text] of Object.entries(KINDS)) if (plain.some(x => x.kind === k)) legend.push({ box: k as BoxRole, text });
+  if (!style.node.tags) for (const [k, [, text]] of Object.entries(KINDS)) if (plain.some(x => x.kind === k)) legend.push({ box: k as BoxRole, text });
   if (nodes.some(x => x.flags.has('optional') && !isFocal(x))) legend.push({ box: 'service', optional: true, text: 'Optional' });
   if (areas.some(a => a.kind === 'admin')) legend.push({ box: 'admin', text: 'Administrative area' });
   if (areas.some(a => a.kind === 'network')) legend.push({ box: 'network', text: 'Network' });
   if (arrows.some(isFocal) && !nodes.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important' });
+  if (used('flow') && (used('return') || used('async') || endpoints.length)) legend.push({ line: 'flow', text: 'Call' });
   if (used('return')) legend.push({ line: 'return', text: 'Return' });
   if (used('async')) legend.push({ line: 'async', text: 'Event' });
   if (endpoints.length) legend.push({ line: 'private', text: 'Private link' });

@@ -1,56 +1,54 @@
-<svg viewBox="0 0 724 464" width="724" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="two-networks-title two-networks-desc" data-grammar="architecture-containment">
+<svg viewBox="0 0 752 500" width="752" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="two-networks-title two-networks-desc" data-grammar="architecture-containment">
 <title id="two-networks-title">The database is not in the subnet</title>
 <desc id="two-networks-desc">The checkout service in one network reaches its database and its secrets through private endpoints in a second network.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="two-networks-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f08a59"/></marker><marker id="two-networks-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker><marker id="two-networks-arrow2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#739fdf"/></marker></defs>
 <rect width="100%" height="100%" fill="#2d3142"/>
-<rect x="24" y="24" width="676" height="344" rx="4" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.28)" stroke-width="0.8" stroke-dasharray="4,4" data-role="bounds" data-scope-id="scope-1" data-scope-kind="admin"/>
-<text x="36" y="39" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SUBSCRIPTION</text>
-<rect x="40" y="52" width="644" height="300" rx="4" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.28)" stroke-width="0.8" stroke-dasharray="4,4" data-role="bounds" data-scope-id="scope-2" data-scope-kind="admin" data-parent="scope-1"/>
-<text x="52" y="67" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">RESOURCE GROUP</text>
-<rect x="56" y="80" width="184" height="152" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="hub" data-scope-kind="traffic" data-parent="scope-2"/>
-<text x="68" y="95" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">VNET HUB</text>
-<rect x="72" y="108" width="152" height="108" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="snetapp" data-scope-kind="traffic" data-parent="hub"/>
-<text x="84" y="123" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SUBNET: APP</text>
-<rect x="304" y="80" width="364" height="152" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="spoke" data-scope-kind="traffic" data-parent="scope-2"/>
-<text x="316" y="95" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">VNET SPOKE</text>
-<rect x="320" y="108" width="332" height="108" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="snetpe" data-scope-kind="traffic" data-parent="spoke"/>
-<text x="332" y="123" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SUBNET: ENDPOINTS</text>
-<line x1="240" y1="108" x2="304" y2="108" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="4,3" data-peering="hub-spoke" data-from="hub" data-to="spoke"/>
-<line x1="208" y1="168" x2="336" y2="168" stroke="#f08a59" stroke-width="1.4" marker-end="url(#two-networks-arrow)"/>
-<path d="M 148,200 L 148,216 Q 148,224 156,224 L 472,224 Q 480,224 480,216 L 480,176 Q 480,168 488,168 L 500,168" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#two-networks-arrow1)"/>
-<path d="M 396,200 L 396,218 A 6,6 0 0 1 396,230 L 396,272" fill="none" stroke="#739fdf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#two-networks-arrow2)"/>
-<line x1="568" y1="200" x2="568" y2="272" stroke="#739fdf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#two-networks-arrow2)"/>
-<rect x="242" y="149" width="52" height="12" rx="2" fill="#2d3142"/>
-<rect x="242" y="149" width="52" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
-<rect x="242" y="149" width="52" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
-<text x="268" y="158" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SQL:1433</text>
-<rect x="237" y="205" width="36" height="12" rx="2" fill="#2d3142"/>
-<rect x="237" y="205" width="36" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
-<rect x="237" y="205" width="36" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
-<text x="255" y="214" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
-<rect x="244" y="89" width="48" height="12" rx="2" fill="#2d3142"/>
-<rect x="244" y="89" width="48" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
-<rect x="244" y="89" width="48" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
-<text x="268" y="98" fill="#949eb2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PEERING</text>
-<g data-node-id="sql" data-kind="managed" data-parent="scope-2"><rect x="336" y="272" width="120" height="64" rx="6" fill="#2d3142"/><rect x="336" y="272" width="120" height="64" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-role="bounds"/><text x="396" y="300" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text><text x="396" y="317" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">managed</text></g>
-<g data-node-id="kv" data-kind="managed" data-parent="scope-2"><rect x="500" y="272" width="136" height="64" rx="6" fill="#2d3142"/><rect x="500" y="272" width="136" height="64" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-role="bounds"/><text x="568" y="300" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Key Vault</text><text x="568" y="317" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">managed</text></g>
-<g data-node-id="app" data-kind="compute" data-parent="snetapp"><rect x="88" y="136" width="120" height="64" rx="6" fill="#2d3142"/><rect x="88" y="136" width="120" height="64" rx="6" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1" data-role="bounds"/><text x="148" y="164" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Checkout API</text><text x="148" y="181" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">container</text></g>
-<g data-node-id="pesql" data-kind="endpoint" data-parent="snetpe" data-target="sql"><rect x="336" y="136" width="120" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-role="bounds"/><text x="396" y="164" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL endpoint</text><text x="396" y="181" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.1.2.4</text></g>
-<g data-node-id="pekv" data-kind="endpoint" data-parent="snetpe" data-target="kv"><rect x="500" y="136" width="136" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-role="bounds"/><text x="568" y="164" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Vault endpoint</text><text x="568" y="181" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.1.2.5</text></g>
-<line x1="24" y1="392" x2="700" y2="392" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="24" y="417" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="96" y="408" width="20" height="12" rx="3" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
-<text x="128" y="417" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
-<rect x="228" y="408" width="20" height="12" rx="3" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
-<text x="260" y="417" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Cloud service</text>
-<rect x="356" y="408" width="20" height="12" rx="3" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
-<text x="388" y="417" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Private endpoint</text>
-<rect x="500" y="408" width="20" height="12" rx="3" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.28)" stroke-width="0.8" stroke-dasharray="4,4"/>
-<text x="532" y="417" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Administrative area</text>
-<rect x="96" y="428" width="20" height="12" rx="3" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
-<text x="128" y="437" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Network</text>
-<line x1="188" y1="434" x2="216" y2="434" stroke="#739fdf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#two-networks-arrow2)"/>
-<text x="224" y="437" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Private link</text>
-<line x1="312" y1="434" x2="340" y2="434" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="4,3"/>
-<text x="348" y="437" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Peering</text>
+<rect x="24" y="24" width="704" height="376" rx="4" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.28)" stroke-width="0.8" stroke-dasharray="4,4" data-role="bounds" data-scope-id="scope-1" data-scope-kind="admin"/>
+<text x="36" y="41" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SUBSCRIPTION</text>
+<rect x="40" y="56" width="672" height="328" rx="4" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.28)" stroke-width="0.8" stroke-dasharray="4,4" data-role="bounds" data-scope-id="scope-2" data-scope-kind="admin" data-parent="scope-1"/>
+<text x="52" y="73" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">RESOURCE GROUP</text>
+<rect x="56" y="88" width="192" height="168" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="hub" data-scope-kind="traffic" data-parent="scope-2"/>
+<text x="68" y="105" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">VNET HUB</text>
+<rect x="72" y="120" width="160" height="120" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="snetapp" data-scope-kind="traffic" data-parent="hub"/>
+<text x="84" y="137" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SUBNET: APP</text>
+<rect x="316" y="88" width="380" height="168" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="spoke" data-scope-kind="traffic" data-parent="scope-2"/>
+<text x="328" y="105" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">VNET SPOKE</text>
+<rect x="332" y="120" width="348" height="120" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" data-role="bounds" data-scope-id="snetpe" data-scope-kind="traffic" data-parent="spoke"/>
+<text x="344" y="137" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SUBNET: ENDPOINTS</text>
+<line x1="248" y1="116" x2="316" y2="116" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="4,3" data-peering="hub-spoke" data-from="hub" data-to="spoke"/>
+<line x1="216" y1="188" x2="348" y2="188" stroke="#f08a59" stroke-width="1.4" marker-end="url(#two-networks-arrow)"/>
+<path d="M 152,224 L 152,240 Q 152,248 160,248 L 492,248 Q 500,248 500,240 L 500,196 Q 500,188 508,188 L 520,188" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#two-networks-arrow1)"/>
+<path d="M 412,224 L 412,242 A 6,6 0 0 1 412,254 L 412,296" fill="none" stroke="#739fdf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#two-networks-arrow2)"/>
+<line x1="592" y1="224" x2="592" y2="296" stroke="#739fdf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#two-networks-arrow2)"/>
+<rect x="248" y="169" width="60" height="12" rx="2" fill="#2d3142"/>
+<rect x="248" y="169" width="60" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
+<rect x="248" y="169" width="60" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
+<text x="278" y="178" fill="#f08a59" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SQL:1433</text>
+<rect x="244" y="229" width="40" height="12" rx="2" fill="#2d3142"/>
+<rect x="244" y="229" width="40" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
+<rect x="244" y="229" width="40" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
+<text x="264" y="238" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+<rect x="252" y="97" width="52" height="12" rx="2" fill="#2d3142"/>
+<rect x="252" y="97" width="52" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
+<rect x="252" y="97" width="52" height="12" rx="2" fill="rgba(245,245,245,0.02)"/>
+<text x="278" y="106" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PEERING</text>
+<g data-node-id="sql" data-kind="managed" data-parent="scope-2"><rect x="348" y="296" width="128" height="72" rx="6" fill="#2d3142"/><rect x="348" y="296" width="128" height="72" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-role="bounds"/><text x="412" y="336" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text><text x="412" y="354" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">managed</text><rect x="356" y="304" width="36" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="374" y="312.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLOUD</text></g>
+<g data-node-id="kv" data-kind="managed" data-parent="scope-2"><rect x="520" y="296" width="144" height="72" rx="6" fill="#2d3142"/><rect x="520" y="296" width="144" height="72" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1" data-role="bounds"/><text x="592" y="336" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Key Vault</text><text x="592" y="354" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">managed</text><rect x="528" y="304" width="36" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="546" y="312.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLOUD</text></g>
+<g data-node-id="app" data-kind="compute" data-parent="snetapp"><rect x="88" y="152" width="128" height="72" rx="6" fill="#2d3142"/><rect x="88" y="152" width="128" height="72" rx="6" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1" data-role="bounds"/><text x="152" y="192" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Checkout API</text><text x="152" y="210" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">container</text><rect x="96" y="160" width="44" height="12" rx="2" fill="none" stroke="#f08a59" stroke-width="0.8"/><text x="118" y="168.5" fill="#f08a59" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SERVICE</text></g>
+<g data-node-id="pesql" data-kind="endpoint" data-parent="snetpe" data-target="sql"><rect x="348" y="152" width="128" height="72" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-role="bounds"/><text x="412" y="192" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL endpoint</text><text x="412" y="210" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.1.2.4</text><rect x="356" y="160" width="52" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="382" y="168.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ENDPOINT</text></g>
+<g data-node-id="pekv" data-kind="endpoint" data-parent="snetpe" data-target="kv"><rect x="520" y="152" width="144" height="72" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-role="bounds"/><text x="592" y="192" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Vault endpoint</text><text x="592" y="210" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.1.2.5</text><rect x="528" y="160" width="52" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="554" y="168.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ENDPOINT</text></g>
+<line x1="24" y1="424" x2="728" y2="424" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="449" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="440" width="20" height="12" rx="3" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="1"/>
+<text x="132" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<rect x="244" y="440" width="20" height="12" rx="3" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.28)" stroke-width="0.8" stroke-dasharray="4,4"/>
+<text x="276" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Administrative area</text>
+<rect x="412" y="440" width="20" height="12" rx="3" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+<text x="444" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Network</text>
+<line x1="516" y1="446" x2="544" y2="446" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#two-networks-arrow1)"/>
+<text x="552" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Call</text>
+<line x1="600" y1="446" x2="628" y2="446" stroke="#739fdf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#two-networks-arrow2)"/>
+<text x="636" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Private link</text>
+<line x1="96" y1="470" x2="124" y2="470" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="132" y="474" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Peering</text>
 </svg>

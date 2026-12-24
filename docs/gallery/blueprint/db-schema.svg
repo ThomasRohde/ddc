@@ -1,75 +1,75 @@
-<svg viewBox="0 0 804 288" width="804" height="288" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="db-schema-title db-schema-desc">
+<svg viewBox="0 0 820 292" width="820" height="292" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="db-schema-title db-schema-desc">
 <title id="db-schema-title">Orders schema</title>
 <desc id="db-schema-desc">When an order is deleted, its lines are deleted too.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="db-schema-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="db-schema-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="db-schema-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#ffd166"/></marker></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#db-schema-bg)"/>
-<path d="M 232,88 L 208,88 L 208,64 L 184,64" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#db-schema-arrow)"/>
-<line x1="604" y1="64" x2="472" y2="64" stroke="#ffd166" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
-<rect x="488" y="45" width="108" height="12" rx="2" fill="#173a63"/>
-<text x="542" y="54" fill="#ffd166" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON DELETE CASCADE</text>
-<rect x="24" y="24" width="160" height="80" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
-<rect x="25" y="25" width="158" height="27" fill="rgba(242,247,253,0.05)"/>
-<line x1="24" y1="52" x2="184" y2="52" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="36" y="42" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.CUSTOMERS</text>
-<text x="36" y="68" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">id</text>
-<text x="172" y="67" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="121" y="58" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="131" y="66" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
-<text x="36" y="92" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">email</text>
-<text x="172" y="91" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
-<rect x="121" y="82" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="131" y="90" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
-<rect x="97" y="82" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="107" y="90" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
-<rect x="232" y="24" width="240" height="168" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
-<rect x="233" y="25" width="238" height="27" fill="rgba(242,247,253,0.05)"/>
-<line x1="232" y1="52" x2="472" y2="52" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="244" y="42" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.ORDERS</text>
-<text x="244" y="68" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">id</text>
-<text x="460" y="67" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="359" y="58" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="369" y="66" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
-<text x="244" y="92" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">customer_id</text>
-<text x="460" y="91" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="359" y="82" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="369" y="90" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
-<rect x="335" y="82" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="345" y="90" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
-<text x="244" y="116" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">total</text>
-<text x="460" y="115" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
-<text x="244" y="137" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 4 more columns</text>
-<line x1="232" y1="148" x2="472" y2="148" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="244" y="161" fill="#a9c4e2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEX</text>
-<text x="244" y="181" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">idx_orders_customer_id</text>
-<rect x="604" y="24" width="176" height="80" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
-<rect x="605" y="25" width="174" height="27" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
-<line x1="604" y1="52" x2="780" y2="52" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="616" y="42" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.ORDER_LINES</text>
-<text x="616" y="68" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">order_id</text>
-<text x="768" y="67" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="717" y="58" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="727" y="66" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
-<text x="616" y="92" fill="#f2f7fd" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">quantity</text>
-<text x="768" y="91" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int4</text>
-<rect x="717" y="82" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="727" y="90" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
-<line x1="24" y1="216" x2="780" y2="216" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="24" y="241" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="100" y="232" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="110" y="240" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
-<text x="128" y="241" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Primary key</text>
-<rect x="216" y="232" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="226" y="240" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
-<text x="244" y="241" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Foreign key</text>
-<rect x="332" y="232" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="342" y="240" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
-<text x="360" y="241" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Unique</text>
-<rect x="424" y="232" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
-<text x="434" y="240" fill="#c4d8ee" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
-<text x="452" y="241" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Not null</text>
-<line x1="516" y1="238" x2="544" y2="238" stroke="#f2f7fd" stroke-width="1" marker-end="url(#db-schema-arrow)"/>
-<text x="552" y="241" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Refers to</text>
-<line x1="92" y1="258" x2="120" y2="258" stroke="#ffd166" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
-<text x="128" y="261" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Refers to, and is deleted with it</text>
+<path d="M 232,92 L 208,92 L 208,68 L 184,68" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#db-schema-arrow)"/>
+<line x1="628" y1="68" x2="488" y2="68" stroke="#ffd166" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
+<rect x="504" y="49" width="116" height="12" rx="2" fill="#173a63"/>
+<text x="562" y="58" fill="#ffd166" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON DELETE CASCADE</text>
+<rect x="24" y="24" width="160" height="84" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="25" y="25" width="158" height="31" fill="rgba(242,247,253,0.05)"/>
+<line x1="24" y1="56" x2="184" y2="56" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="36" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.CUSTOMERS</text>
+<text x="36" y="72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">id</text>
+<text x="172" y="72" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="119" y="60" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="129" y="71" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="36" y="96" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">email</text>
+<text x="172" y="96" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+<rect x="119" y="84" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="129" y="95" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<rect x="95" y="84" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="105" y="95" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+<rect x="232" y="24" width="256" height="172" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="233" y="25" width="254" height="31" fill="rgba(242,247,253,0.05)"/>
+<line x1="232" y1="56" x2="488" y2="56" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="244" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.ORDERS</text>
+<text x="244" y="72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">id</text>
+<text x="476" y="72" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="367" y="60" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="377" y="71" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="244" y="96" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">customer_id</text>
+<text x="476" y="96" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="367" y="84" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="377" y="95" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<rect x="343" y="84" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="353" y="95" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="244" y="120" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">total</text>
+<text x="476" y="120" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
+<text x="244" y="142" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ 4 more columns</text>
+<line x1="232" y1="152" x2="488" y2="152" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="244" y="165" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">INDEX</text>
+<text x="244" y="186" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">idx_orders_customer_id</text>
+<rect x="628" y="24" width="168" height="84" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="629" y="25" width="166" height="31" fill="rgba(255,209,102,0.14)"/>
+<line x1="628" y1="56" x2="796" y2="56" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="640" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.ORDER_LINES</text>
+<text x="640" y="72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">order_id</text>
+<text x="784" y="72" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="731" y="60" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="741" y="71" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="640" y="96" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">quantity</text>
+<text x="784" y="96" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int4</text>
+<rect x="731" y="84" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="741" y="95" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<line x1="24" y1="220" x2="796" y2="220" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="245" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="234" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="114" y="245" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="132" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Primary key</text>
+<rect x="232" y="234" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="242" y="245" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="260" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Foreign key</text>
+<rect x="360" y="234" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="370" y="245" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+<text x="388" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Unique</text>
+<rect x="456" y="234" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="466" y="245" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<text x="484" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Not null</text>
+<line x1="556" y1="242" x2="584" y2="242" stroke="#f2f7fd" stroke-width="1" marker-end="url(#db-schema-arrow)"/>
+<text x="592" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Refers to</text>
+<line x1="96" y1="262" x2="124" y2="262" stroke="#ffd166" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
+<text x="132" y="265" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Refers to, and is deleted with it</text>
 </svg>

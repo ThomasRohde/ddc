@@ -1,50 +1,52 @@
-<svg viewBox="0 0 804 516" width="804" height="516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="two-networks-title two-networks-desc" data-grammar="architecture-containment">
+<svg viewBox="0 0 808 516" width="808" height="516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="two-networks-title two-networks-desc" data-grammar="architecture-containment">
 <title id="two-networks-title">The database is not in the subnet</title>
 <desc id="two-networks-desc">The checkout service in one network reaches its database and its secrets through private endpoints in a second network.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="two-networks-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker><marker id="two-networks-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="two-networks-arrow2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#0b6e8f"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="24" y="24" width="756" height="392" rx="16" fill="none" stroke="#55617d" stroke-width="1.5" stroke-dasharray="6,5" data-role="bounds" data-scope-id="scope-1" data-scope-kind="admin"/>
+<rect x="24" y="24" width="760" height="392" rx="16" fill="none" stroke="#55617d" stroke-width="1.5" stroke-dasharray="6,5" data-role="bounds" data-scope-id="scope-1" data-scope-kind="admin"/>
 <text x="36" y="44" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Subscription</text>
-<rect x="40" y="60" width="724" height="340" rx="16" fill="none" stroke="#55617d" stroke-width="1.5" stroke-dasharray="6,5" data-role="bounds" data-scope-id="scope-2" data-scope-kind="admin" data-parent="scope-1"/>
+<rect x="40" y="60" width="728" height="340" rx="16" fill="none" stroke="#55617d" stroke-width="1.5" stroke-dasharray="6,5" data-role="bounds" data-scope-id="scope-2" data-scope-kind="admin" data-parent="scope-1"/>
 <text x="52" y="80" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Resource group</text>
 <rect x="56" y="96" width="208" height="176" rx="16" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-role="bounds" data-scope-id="hub" data-scope-kind="traffic" data-parent="scope-2"/>
 <text x="68" y="116" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">VNet hub</text>
 <rect x="72" y="132" width="176" height="124" rx="16" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-role="bounds" data-scope-id="snetapp" data-scope-kind="traffic" data-parent="hub"/>
 <text x="84" y="152" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Subnet: app</text>
-<rect x="336" y="96" width="412" height="176" rx="16" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-role="bounds" data-scope-id="spoke" data-scope-kind="traffic" data-parent="scope-2"/>
-<text x="348" y="116" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">VNet spoke</text>
-<rect x="352" y="132" width="380" height="124" rx="16" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-role="bounds" data-scope-id="snetpe" data-scope-kind="traffic" data-parent="spoke"/>
-<text x="364" y="152" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Subnet: endpoints</text>
-<line x1="264" y1="124" x2="336" y2="124" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="4,3" data-peering="hub-spoke" data-from="hub" data-to="spoke"/>
-<line x1="232" y1="204" x2="368" y2="204" stroke="#c81d4e" stroke-width="3" marker-end="url(#two-networks-arrow)"/>
-<path d="M 232,228 L 288,228 Q 300,228 300,240 L 300,252 Q 300,264 312,264 L 524,264 Q 536,264 536,252 L 536,214 Q 536,204 546,204 L 556,204" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#two-networks-arrow1)"/>
-<path d="M 440,240 L 440,258 A 6,6 0 0 1 440,270 L 440,312" fill="none" stroke="#0b6e8f" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#two-networks-arrow2)"/>
-<line x1="636" y1="240" x2="636" y2="312" stroke="#0b6e8f" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#two-networks-arrow2)"/>
-<rect x="266" y="181" width="60" height="16" rx="2" fill="#ffffff"/>
-<text x="296" y="193" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL:1433</text>
-<rect x="398" y="271" width="40" height="16" rx="2" fill="#ffffff"/>
-<text x="418" y="283" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS</text>
-<rect x="268" y="101" width="56" height="16" rx="2" fill="#ffffff"/>
-<text x="296" y="113" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PEERING</text>
-<g data-node-id="sql" data-kind="managed" data-parent="scope-2"><rect x="368" y="312" width="144" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="440" y="344" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text><text x="440" y="364" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">managed</text></g>
-<g data-node-id="kv" data-kind="managed" data-parent="scope-2"><rect x="556" y="312" width="160" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="636" y="344" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Key Vault</text><text x="636" y="364" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">managed</text></g>
+<rect x="340" y="96" width="412" height="176" rx="16" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-role="bounds" data-scope-id="spoke" data-scope-kind="traffic" data-parent="scope-2"/>
+<text x="352" y="116" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">VNet spoke</text>
+<rect x="356" y="132" width="380" height="124" rx="16" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5" data-role="bounds" data-scope-id="snetpe" data-scope-kind="traffic" data-parent="spoke"/>
+<text x="368" y="152" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Subnet: endpoints</text>
+<line x1="264" y1="124" x2="340" y2="124" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="4,3" data-peering="hub-spoke" data-from="hub" data-to="spoke"/>
+<line x1="232" y1="204" x2="372" y2="204" stroke="#c81d4e" stroke-width="3" marker-end="url(#two-networks-arrow)"/>
+<path d="M 232,228 L 292,228 Q 304,228 304,240 L 304,252 Q 304,264 316,264 L 528,264 Q 540,264 540,252 L 540,214 Q 540,204 550,204 L 560,204" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#two-networks-arrow1)"/>
+<path d="M 444,240 L 444,258 A 6,6 0 0 1 444,270 L 444,312" fill="none" stroke="#0b6e8f" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#two-networks-arrow2)"/>
+<line x1="640" y1="240" x2="640" y2="312" stroke="#0b6e8f" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#two-networks-arrow2)"/>
+<rect x="268" y="181" width="60" height="16" rx="2" fill="#ffffff"/>
+<text x="298" y="193" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL:1433</text>
+<rect x="360" y="271" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="384" y="283" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS</text>
+<rect x="268" y="101" width="60" height="16" rx="2" fill="#ffffff"/>
+<text x="298" y="113" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PEERING</text>
+<g data-node-id="sql" data-kind="managed" data-parent="scope-2"><rect x="372" y="312" width="144" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="444" y="344" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text><text x="444" y="364" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">managed</text></g>
+<g data-node-id="kv" data-kind="managed" data-parent="scope-2"><rect x="560" y="312" width="160" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="640" y="344" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Key Vault</text><text x="640" y="364" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">managed</text></g>
 <g data-node-id="app" data-kind="compute" data-parent="snetapp"><rect x="88" y="168" width="144" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" data-role="bounds"/><text x="160" y="200" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Checkout API</text><text x="160" y="220" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">container</text></g>
-<g data-node-id="pesql" data-kind="endpoint" data-parent="snetpe" data-target="sql"><rect x="368" y="168" width="144" height="72" rx="12" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" data-role="bounds"/><text x="440" y="200" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL endpoint</text><text x="440" y="220" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">10.1.2.4</text></g>
-<g data-node-id="pekv" data-kind="endpoint" data-parent="snetpe" data-target="kv"><rect x="556" y="168" width="160" height="72" rx="12" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" data-role="bounds"/><text x="636" y="200" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Vault endpoint</text><text x="636" y="220" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">10.1.2.5</text></g>
-<line x1="24" y1="440" x2="780" y2="440" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<g data-node-id="pesql" data-kind="endpoint" data-parent="snetpe" data-target="sql"><rect x="372" y="168" width="144" height="72" rx="12" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" data-role="bounds"/><text x="444" y="200" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL endpoint</text><text x="444" y="220" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">10.1.2.4</text></g>
+<g data-node-id="pekv" data-kind="endpoint" data-parent="snetpe" data-target="kv"><rect x="560" y="168" width="160" height="72" rx="12" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" data-role="bounds"/><text x="640" y="200" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Vault endpoint</text><text x="640" y="220" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">10.1.2.5</text></g>
+<line x1="24" y1="440" x2="784" y2="440" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="466" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <rect x="96" y="456" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
 <text x="128" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
-<rect x="256" y="456" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="288" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Cloud service</text>
-<rect x="408" y="456" width="20" height="12" rx="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2"/>
-<text x="440" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Private endpoint</text>
-<rect x="580" y="456" width="20" height="12" rx="3" fill="none" stroke="#55617d" stroke-width="1.5" stroke-dasharray="6,5"/>
-<text x="612" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Administrative area</text>
+<rect x="248" y="456" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="280" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Cloud service</text>
+<rect x="392" y="456" width="20" height="12" rx="3" fill="#ffffff" stroke="#0b6e8f" stroke-width="2"/>
+<text x="424" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Private endpoint</text>
+<rect x="552" y="456" width="20" height="12" rx="3" fill="none" stroke="#55617d" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="584" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Administrative area</text>
 <rect x="96" y="480" width="20" height="12" rx="3" fill="rgba(233,237,246,0.55)" stroke="rgba(85,97,125,0.40)" stroke-width="1.5"/>
 <text x="128" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Network</text>
-<line x1="204" y1="486" x2="232" y2="486" stroke="#0b6e8f" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#two-networks-arrow2)"/>
-<text x="240" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Private link</text>
-<line x1="348" y1="486" x2="376" y2="486" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="4,3"/>
-<text x="384" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Peering</text>
+<line x1="204" y1="486" x2="232" y2="486" stroke="#3f4d6b" stroke-width="2" marker-end="url(#two-networks-arrow1)"/>
+<text x="240" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Call</text>
+<line x1="288" y1="486" x2="316" y2="486" stroke="#0b6e8f" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#two-networks-arrow2)"/>
+<text x="324" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Private link</text>
+<line x1="420" y1="486" x2="448" y2="486" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="456" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Peering</text>
 </svg>

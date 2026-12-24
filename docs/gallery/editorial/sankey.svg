@@ -3,33 +3,33 @@
 <desc id="sankey-desc">Most of the 12,000 minutes end in a passed test. Flaky tests use 1,000 minutes.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#f5f5f5"/>
-<text x="126" y="31" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">BUDGET</text>
-<text x="502" y="31" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TEST STAGE</text>
-<text x="878" y="31" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RESULT</text>
-<path d="M 132 109 C 314 109 314 109 496 109 L 496 272.33 C 314 272.33 314 272.33 132 272.33 Z" fill="rgba(79,93,117,0.18)"/>
-<path d="M 132 272.33 C 314 272.33 314 313.33 496 313.33 L 496 430 C 314 430 314 389 132 389 Z" fill="rgba(79,93,117,0.18)"/>
-<path d="M 508 109 C 690 109 690 103 872 103 L 872 266.33 C 690 266.33 690 272.33 508 272.33 Z" fill="rgba(79,93,117,0.18)"/>
-<path d="M 508 313.33 C 690 313.33 690 266.33 872 266.33 L 872 359.67 C 690 359.67 690 406.67 508 406.67 Z" fill="rgba(79,93,117,0.18)"/>
-<path d="M 508 406.67 C 690 406.67 690 371.67 872 371.67 L 872 395 C 690 395 690 430 508 430 Z" fill="rgba(191,69,32,0.28)"/>
-<rect x="120" y="109" width="12" height="280" fill="#2d3142"/>
-<text x="108" y="247" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">CI minutes</text>
-<text x="108" y="261" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">12,000 minutes</text>
-<rect x="496" y="109" width="12" height="163.33" fill="#2d3142"/>
-<text x="502" y="87" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Unit tests</text>
-<text x="502" y="102" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7,000 minutes</text>
-<rect x="496" y="313.33" width="12" height="116.67" fill="#2d3142"/>
-<text x="502" y="292" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">End-to-end tests</text>
-<text x="502" y="306" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000 minutes</text>
-<rect x="872" y="103" width="12" height="256.67" fill="#2d3142"/>
-<text x="896" y="229" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Passed</text>
-<text x="896" y="243" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">11,000 minutes</text>
-<rect x="872" y="371.67" width="12" height="23.33" fill="#2d3142"/>
-<text x="896" y="381" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Flaky</text>
-<text x="896" y="395" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">1,000 minutes</text>
+<text x="134" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">BUDGET</text>
+<text x="502" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">TEST STAGE</text>
+<text x="870" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">RESULT</text>
+<path d="M 140 111 C 318 111 318 111 496 111 L 496 274.33 C 318 274.33 318 274.33 140 274.33 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 140 274.33 C 318 274.33 318 317.33 496 317.33 L 496 434 C 318 434 318 391 140 391 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 508 111 C 686 111 686 105 864 105 L 864 268.33 C 686 268.33 686 274.33 508 274.33 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 508 317.33 C 686 317.33 686 268.33 864 268.33 L 864 361.67 C 686 361.67 686 410.67 508 410.67 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 508 410.67 C 686 410.67 686 373.67 864 373.67 L 864 397 C 686 397 686 434 508 434 Z" fill="rgba(191,69,32,0.28)" stroke="#f5f5f5" stroke-width="1"/>
+<rect x="128" y="111" width="12" height="280" fill="#2d3142"/>
+<text x="116" y="248" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">CI minutes</text>
+<text x="116" y="264" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">12,000 minutes</text>
+<rect x="496" y="111" width="12" height="163.33" fill="#2d3142"/>
+<text x="502" y="88" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Unit tests</text>
+<text x="502" y="103" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7,000 minutes</text>
+<rect x="496" y="317.33" width="12" height="116.67" fill="#2d3142"/>
+<text x="502" y="294" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">End-to-end tests</text>
+<text x="502" y="310" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000 minutes</text>
+<rect x="864" y="105" width="12" height="256.67" fill="#2d3142"/>
+<text x="888" y="231" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Passed</text>
+<text x="888" y="246" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">11,000 minutes</text>
+<rect x="864" y="373.67" width="12" height="23.33" fill="#2d3142"/>
+<text x="888" y="383" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Flaky</text>
+<text x="888" y="398" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">1,000 minutes</text>
 <line x1="24" y1="508" x2="980" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
-<text x="24" y="533" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="100" y="526" width="16" height="8" fill="rgba(79,93,117,0.18)"/>
-<text x="128" y="533" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Flow, in minutes</text>
-<rect x="244" y="526" width="16" height="8" fill="rgba(191,69,32,0.28)"/>
-<text x="272" y="533" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Most important flow</text>
+<text x="24" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="526" width="16" height="8" fill="rgba(79,93,117,0.18)"/>
+<text x="132" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Flow, in minutes</text>
+<rect x="256" y="526" width="16" height="8" fill="rgba(191,69,32,0.28)"/>
+<text x="284" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important flow</text>
 </svg>

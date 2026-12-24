@@ -1,37 +1,35 @@
-<svg viewBox="0 0 544 332" width="544" height="332" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sbgn-title sbgn-desc" data-diagram="sbgn">
+<svg viewBox="0 0 544 336" width="544" height="336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sbgn-title sbgn-desc" data-diagram="sbgn">
 <title id="sbgn-title">Beta-carotene cleavage</title>
 <desc id="sbgn-desc">An enzyme divides beta-carotene into two products.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="sbgn-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="sbgn-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="sbgn-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><circle cx="5" cy="5" r="4" fill="#173a63" stroke="#f2f7fd" stroke-width="1"/></marker></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#sbgn-bg)"/>
-<rect x="24" y="24" width="496" height="212" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3" data-kind="compartment" data-compartment-id="compartment" data-role="bounds"/>
-<text x="36" y="40" fill="#a9c4e2" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CYTOSOL</text>
-<line x1="176" y1="188" x2="264" y2="188" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)" data-kind="consumption" data-from="bcar" data-to="v1"/>
-<path d="M 256,116 L 256,136 L 272,136 L 272,172" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow1)" data-kind="modulation" data-from="ccd" data-to="v1"/>
-<path d="M 288,172 L 288,136 L 444,136 L 444,116" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="apo"/>
-<line x1="296" y1="188" x2="384" y2="188" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="bio"/>
-<g data-kind="macromolecule" data-entity-id="bcar" data-compartment="compartment"><rect x="40" y="156" width="136" height="64" rx="32" fill="#173a63"/><rect x="40" y="156" width="136" height="64" rx="32" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="bounds"/><text x="108" y="192" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BETA-CAROTENE</text></g>
-<g data-kind="macromolecule" data-entity-id="ccd" data-compartment="compartment"><rect x="220" y="52" width="120" height="64" rx="32" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="280" y="80" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CCD1</text><text x="280" y="97" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">enzyme</text></g>
+<rect x="24" y="24" width="496" height="216" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3" data-kind="compartment" data-compartment-id="compartment" data-role="bounds"/>
+<text x="36" y="41" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CYTOSOL</text>
+<line x1="176" y1="192" x2="264" y2="192" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)" data-kind="consumption" data-from="bcar" data-to="v1"/>
+<path d="M 256,120 L 256,140 L 272,140 L 272,176" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow1)" data-kind="modulation" data-from="ccd" data-to="v1"/>
+<path d="M 288,176 L 288,140 L 444,140 L 444,120" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="apo"/>
+<line x1="296" y1="192" x2="384" y2="192" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="bio"/>
+<g data-kind="macromolecule" data-entity-id="bcar" data-compartment="compartment"><rect x="40" y="160" width="136" height="64" rx="32" fill="#173a63"/><rect x="40" y="160" width="136" height="64" rx="32" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="bounds"/><text x="108" y="196" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BETA-CAROTENE</text></g>
+<g data-kind="macromolecule" data-entity-id="ccd" data-compartment="compartment"><rect x="220" y="56" width="120" height="64" rx="32" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="280" y="83" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CCD1</text><text x="280" y="102" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">enzyme</text></g>
 <g data-kind="process" data-process-id="v1" data-compartment="compartment">
-<rect x="264" y="172" width="32" height="32" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="bounds"/>
-<text x="280" y="190" fill="#ffd166" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">v1</text>
+<rect x="264" y="176" width="32" height="32" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="bounds"/>
+<text x="280" y="195" fill="#ffd166" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">v1</text>
 </g>
-<g data-kind="macromolecule" data-entity-id="apo" data-compartment="compartment"><rect x="384" y="52" width="120" height="64" rx="32" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="444" y="88" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BETA-10-APO</text></g>
-<g data-kind="macromolecule" data-entity-id="bio" data-compartment="compartment"><rect x="384" y="156" width="120" height="64" rx="32" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="444" y="192" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BETA-IONONE</text></g>
+<g data-kind="macromolecule" data-entity-id="apo" data-compartment="compartment"><rect x="384" y="56" width="120" height="64" rx="32" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="444" y="92" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BETA-10-APO</text></g>
+<g data-kind="macromolecule" data-entity-id="bio" data-compartment="compartment"><rect x="384" y="160" width="120" height="64" rx="32" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="444" y="196" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BETA-IONONE</text></g>
 <g data-role="legend">
-<line x1="24" y1="260" x2="520" y2="260" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="24" y="285" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="96" y="276" width="20" height="12" rx="6" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
-<text x="128" y="285" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Most important</text>
-<rect x="228" y="276" width="20" height="12" rx="6" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
-<text x="260" y="285" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Molecule</text>
-<rect x="328" y="276" width="20" height="12" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
-<text x="360" y="285" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Process</text>
-<line x1="92" y1="302" x2="120" y2="302" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)"/>
-<text x="128" y="305" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Uses or makes</text>
-<line x1="220" y1="302" x2="248" y2="302" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow1)"/>
-<text x="256" y="305" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Changes the speed</text>
-<rect x="372" y="296" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
-<text x="404" y="305" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Compartment</text>
+<line x1="24" y1="264" x2="520" y2="264" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="289" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="280" width="20" height="12" rx="6" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<text x="132" y="289" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important</text>
+<rect x="244" y="280" width="20" height="12" rx="6" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<text x="276" y="289" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Molecule</text>
+<rect x="352" y="280" width="20" height="12" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<text x="384" y="289" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Process</text>
+<line x1="96" y1="306" x2="124" y2="306" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)"/>
+<text x="132" y="309" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Uses or makes</text>
+<line x1="236" y1="306" x2="264" y2="306" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow1)"/>
+<text x="272" y="309" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Changes the speed</text>
 </g>
 </svg>

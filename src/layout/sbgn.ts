@@ -27,6 +27,6 @@ export function sbgn(m: Model, style: Style): Drawing {
   if (has('consumption') || has('production')) legend.push({ line: 'flow', text: 'Uses or makes' });
   if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: 'Reversible' });
   if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: 'Changes the speed' });
-  if (area) legend.push({ box: 'compartment', text: 'Compartment' });
+
   return { marks, area: p.area, legend, crowded: p.crowded, data: { diagram: 'sbgn' }, legendGroup: true };
 }
