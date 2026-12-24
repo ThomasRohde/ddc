@@ -35,7 +35,7 @@ export function sequence(m: Model, style: Style): Drawing {
   // A lifeline is active from a call until its last return.
   const bars: Bar[] = [], links = m.links;
   links.forEach((l, i) => { if (l.flags.has('return') || l.flags.has('async') || l.from === l.to) return; let last: Link | undefined;
-    for (const q of links.slice(i + 1)) { if (q.from === l.from && q.to === l.to && !q.flags.has('return') && last) break; if (q.flags.has('return') && q.from === l.to && q.to === l.from) last = q; }
+    for (const q of links.slice(i + 1)) { if (q.from === l.from && q.to === l.to && !q.flags.has('return')) break; if (q.flags.has('return') && q.from === l.to && q.to === l.from) last = q; }
     const y1 = ys.get(l)!, y2 = last ? ys.get(last)! : y1 + 20, b = at.get(l.to)!; const inside = bars.filter(q => q.who === b && q.y1 < y1 && q.y2 > y1).length; bars.push({ who: b, y1: y1 - 4, y2: y2 + 4, shift: inside * 4 }); });
   // Bars that touch become one bar.
   for (let i = 0; i < bars.length; i++) for (let j = bars.length - 1; j > i; j--) if (bars[i].who === bars[j].who && bars[i].shift === bars[j].shift && bars[j].y1 <= bars[i].y2 + 4 && bars[i].y1 <= bars[j].y2 + 4) { bars[i].y1 = Math.min(bars[i].y1, bars[j].y1); bars[i].y2 = Math.max(bars[i].y2, bars[j].y2); bars.splice(j, 1); }
@@ -68,6 +68,6 @@ export function sequence(m: Model, style: Style): Drawing {
   if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
   if (kinds.length > 1) for (const k of kinds) legend.push({ box: k as BoxRole, text: NAMES[k] });
   if (used('flow')) legend.push({ line: 'flow', text: 'Call' }); if (used('return')) legend.push({ line: 'return', text: 'Return' }); if (used('async')) legend.push({ line: 'async', text: 'Event' });
-  if (links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important message' });
+  const top = links.find(isFocal); if (top) legend.push({ line: role(top), focal: true, text: 'Most important message' });
   return { marks, area: { x: left, y: 0, w: right - left, h: end }, legend };
 }

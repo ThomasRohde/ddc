@@ -53,6 +53,6 @@
 <text x="128" y="605" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
 <line x1="172" y1="602" x2="200" y2="602" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
 <text x="208" y="605" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
-<line x1="264" y1="602" x2="292" y2="602" stroke="#ffd166" stroke-width="1.6" marker-end="url(#sequence-arrow1)"/>
+<line x1="264" y1="602" x2="292" y2="602" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#sequence-arrow1)"/>
 <text x="300" y="605" fill="#c4d8ee" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Most important message</text>
 </svg>

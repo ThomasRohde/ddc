@@ -30,7 +30,7 @@ const table = (row: string, extra: Partial<Type>): Partial<Type> => ({ stmts: [s
 
 export const TYPES: Record<string, Type> = {
   // ---------------------------------------------------------------- Boxes and arrows
-  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network.',
+  architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`.',
     stmts: [s('zone text'), s('admin text', '', 'admin'), s('network id text', '', 'admin', 'network'), ...nodes('{focal optional}', '', 'zone', 'network'),
       s('managed id text text? [icon:word] {focal}', 'admin'), s('endpoint id text text? for:ref@managed {focal}', 'network')],
     link: '[text] {async focal return peering}', loop: true, hints: true, full: ['zone', 'admin'], links: 12, label: 14,
@@ -93,7 +93,7 @@ export const TYPES: Record<string, Type> = {
     stmts: [s('component id text text? visible:num evolution:num [to:num]')], link: '', links: 12, focal: 0, limits: [lim('component', 2, 9)] },
 
   // ---------------------------------------------------------------- Time and order
-  sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
+  sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
     stmts: [...['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] {focal}`)), s('alt text'), s('else text'), s('opt text'), s('loop text')],
     link: 'text {async focal return}', full: ['alt', 'else', 'opt', 'loop'], links: 12, label: 14, limits: [lim(NODES, 2, 5, 'participants')] },
   gantt: { family: T, from: 'gantt', use: 'Tasks with dates.',
