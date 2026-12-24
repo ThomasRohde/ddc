@@ -30,8 +30,11 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   if (legend) {
     const out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', 'Legend') + 28), key = 28; let x = left, y = height + 16;
     out.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', 'Legend', MARGIN, middle(style, 'legendTitle', y, 12)));
-    for (const e of d.legend) { const w = key + 8 + textLength(style, 'legend', e.text);
-      if (x > left && x + w > width - MARGIN) { x = left; y += lh; }
+    // The rows get almost the same length, so that no entry is alone on the last row.
+    const size = (e: LegendEntry) => key + 8 + textLength(style, 'legend', e.text), rows = (max: number) => { let n = 1, x = 0; for (const e of d.legend) { if (x && x + size(e) > max) { n++; x = 0; } x += snap(size(e) + 24); } return n; };
+    let max = width - MARGIN - left; const least = Math.max(...d.legend.map(size)), n = rows(max); while (n > 1 && max - 8 >= least && rows(max - 8) === n) max -= 8;
+    for (const e of d.legend) { const w = size(e);
+      if (x > left && x + w > left + max) { x = left; y += lh; }
       if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional });
       else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker'].includes(e.line), head: e.head, focal: e.focal });
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
