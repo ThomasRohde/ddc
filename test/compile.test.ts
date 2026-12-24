@@ -46,3 +46,14 @@ test('options change only their part', () => {
   assert.match(draw(text).html, /https:\/\//); assert.doesNotMatch(draw(text, { webFonts: false }).html, /(href|src|url)[="(]+https?:/);
   assert.ok(draw(text, { legend: false }).scene.height < draw(text).scene.height);
 });
+
+test('a long chain is not wider than a page', () => {
+  for (const name of ['state-long', 'state-order', 'state-turns', 'architecture-chain', 'sbgn-cycle']) for (const style of Object.keys(STYLES)) {
+    const r = compile(cases.find(c => c.name === name)!.text, { style }); assert.ok(r.ok);
+    assert.ok(+r.svg.match(/viewBox="0 0 ([\d.]+)/)![1] <= 1140, `${name} in ${style}`); assert.deepEqual(r.warnings, [], `${name} in ${style}`);
+  }
+});
+
+test('a plan turns if a high building hides a room', () => {
+  const r = compile(cases.find(c => c.name === 'axonometric-turn')!.text); assert.ok(r.ok); assert.match(r.warnings[0].msg, /turned by 180 degrees/);
+});

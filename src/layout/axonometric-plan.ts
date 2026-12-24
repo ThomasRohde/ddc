@@ -42,11 +42,29 @@ const touch = (a: Foot, b: Foot) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 &&
 /** The parts of `a` that are not in `b`. */
 const minus = (a: Foot, b: Foot): Foot[] => !touch(a, b) ? [a] : [{ ...a, x1: b.x0 }, { ...a, x0: b.x1 }, { ...a, x0: Math.max(a.x0, b.x0), x1: Math.min(a.x1, b.x1), y1: b.y0 }, { ...a, x0: Math.max(a.x0, b.x0), x1: Math.min(a.x1, b.x1), y0: b.y1 }].filter(p => p.x1 - p.x0 > 0.01 && p.y1 - p.y0 > 0.01);
 
+/** How much of the top of `f`, at the height `z`, is behind a solid. A solid that stands on `f` does not count. */
+function hidden(f: Foot, z: number, solids: Solid[]): number {
+  const N = 8, others = solids.filter(s => !touch(s.foot, f)); let count = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = f.x0 + (f.x1 - f.x0) * (i + 0.5) / N, y = f.y0 + (f.y1 - f.y0) * (j + 0.5) / N;
+    // The line from this point to the eye goes through (x + t, y + t, z + t).
+    if (others.some(({ foot: o, z: oz, h }) => Math.max(o.x0 - x, o.y0 - y, oz - z, 0.01) < Math.min(o.x1 - x, o.y1 - y, oz + h - z))) count++; }
+  return count / (N * N);
+}
+
+/** The usual view has the corner 0 0 at the back. If something high hides a room or a building, the program looks from a different corner. */
 export function axonometricPlan(m: Model, style: Style): Drawing {
-  const [W, D] = items(m, 'plate')[0].args as [number, number], k = SPAN / (W + D), unit = items(m, 'unit')[0]?.args[0] as string | undefined, warnings: string[] = [];
+  const views = [0, 1, 2, 3].map(turn => plan(m, style, turn)), bad = views.map(v => v.hides.length), least = Math.min(...bad), best = views[bad[0] === least ? 0 : bad[2] === least ? 2 : bad.indexOf(least)], turn = views.indexOf(best);
+  const warnings = [...turn ? [`The view is turned by ${turn * 90} degrees, because ${list(views[0].hides)} ${views[0].hides.length === 1 ? 'was' : 'were'} hidden behind something high.`] : [], ...best.hides.length ? [`${list(best.hides)} ${best.hides.length === 1 ? 'is' : 'are'} almost fully hidden behind something high. Use a smaller height, or make two diagrams.`] : []];
+  return { ...best.drawing, warnings: [...warnings, ...best.drawing.warnings ?? []] };
+}
+const list = (names: string[]) => names.map(n => `"${n}"`).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: string[] } {
+  const [PW, PD] = items(m, 'plate')[0].args as [number, number], [W, D] = turn % 2 ? [PD, PW] : [PW, PD], k = SPAN / (W + D),
+    /** A point of the text, in the view that has `turn` quarter turns. */ at = ([x, y]: [number, number]): [number, number] => [[x, y], [PD - y, x], [PW - x, PD - y], [y, PW - x]][turn] as [number, number], unit = items(m, 'unit')[0]?.args[0] as string | undefined, warnings: string[] = [];
   const plate: Foot = { x0: 0, y0: 0, x1: r2(W * k), y1: r2(D * k), r: 0 };
   /** The footprint of an item. A wall or a road with no width gets the width `min`. */
-  const foot = (x: Item, min = 0): Foot => { const [ax, ay] = x.props.at, [bx, by] = x.props.size ? [ax + x.props.size[0], ay + x.props.size[1]] : x.props.to;
+  const foot = (x: Item, min = 0): Foot => { const [ax, ay] = at(x.props.at), [bx, by] = at(x.props.size ? [x.props.at[0] + x.props.size[0], x.props.at[1] + x.props.size[1]] : x.props.to);
     const side = (a: number, b: number, end: number) => { let lo = r2(Math.min(a, b) * k), hi = r2(Math.max(a, b) * k); if (hi - lo < min) { lo = Math.max(0, Math.min((lo + hi - min) / 2, end - min)); hi = lo + min; } return [lo, hi]; };
     const [x0, x1] = side(ax, bx, plate.x1), [y0, y1] = side(ay, by, plate.y1); return { x0, y0, x1, y1, r: 0 }; };
 
@@ -56,22 +74,22 @@ export function axonometricPlan(m: Model, style: Style): Drawing {
   const high = (x: Item, usual: number) => 'height' in x.props ? Math.max(2, r2(x.props.height * k)) : usual;
   for (const x of items(m, 'building')) solids.push({ foot: foot(x), z: SLAB, h: high(x, 36), kind: 'building', name: x.args[0], focal: isFocal(x) });
   for (const x of items(m, 'box', 'rack')) solids.push({ foot: foot(x), z: SLAB, h: high(x, x.kind === 'rack' ? 26 : 12), kind: x.kind === 'rack' ? 'rack' : 'furniture', label: x.args[0], focal: false });
-  for (const t of items(m, 'tree')) { const cx = t.props.at[0] * k, cy = t.props.at[1] * k, away = solids.map(({ foot: f }) => Math.max(f.x0 - cx, cx - f.x1, f.y0 - cy, cy - f.y1) - 1), r = r2(Math.max(3, Math.min(10, cx, cy, plate.x1 - cx, plate.y1 - cy, ...away)));
+  for (const t of items(m, 'tree')) { const [cx, cy] = at(t.props.at).map(v => v * k), away = solids.map(({ foot: f }) => Math.max(f.x0 - cx, cx - f.x1, f.y0 - cy, cy - f.y1) - 1), r = r2(Math.max(3, Math.min(10, cx, cy, plate.x1 - cx, plate.y1 - cy, ...away)));
     const x0 = r2(cx - r), y0 = r2(cy - r); solids.push({ foot: { x0, y0, x1: x0 + 2 * r, y1: y0 + 2 * r, r }, z: SLAB + TRUNK, h: r2(r * 1.4), kind: 'tree', focal: false }); }
 
   // A solid that is behind a different one is drawn before it.
   const behind = (a: Solid, b: Solid) => a.foot.x1 <= b.foot.x0 + 1e-6 || a.foot.y1 <= b.foot.y0 + 1e-6, left = [...solids], order: Solid[] = [];
   while (left.length) { const i = Math.max(0, left.findIndex(a => left.every(b => a === b || !(behind(b, a) && !behind(a, b) && overlaps(cover(a), cover(b)))))); order.push(...left.splice(i, 1)); }
 
-  const plan: Mark[] = [{ t: 'group', data: { plate: '', rect: rect(plate), z: '0', t: String(SLAB) }, marks: prism(plate, 0, SLAB) }];
-  for (const r of items(m, 'road')) plan.push({ t: 'area', role: 'road', path: flat(foot(r, 16), SLAB) });
-  for (const r of [...rooms].sort((a, b) => +isFocal(a.x) - +isFocal(b.x))) plan.push({ t: 'group', data: { room: '', name: r.x.args[0], rect: rect(r.foot), ...(isFocal(r.x) ? { focal: '' } : {}) }, marks: [{ t: 'area', role: 'floor', focal: isFocal(r.x), path: flat(r.foot, SLAB) }] });
+  const ground: Mark[] = [{ t: 'group', data: { plate: '', rect: rect(plate), z: '0', t: String(SLAB) }, marks: prism(plate, 0, SLAB) }];
+  for (const r of items(m, 'road')) ground.push({ t: 'area', role: 'road', path: flat(foot(r, 16), SLAB) });
+  for (const r of [...rooms].sort((a, b) => +isFocal(a.x) - +isFocal(b.x))) ground.push({ t: 'group', data: { room: '', name: r.x.args[0], rect: rect(r.foot), ...(isFocal(r.x) ? { focal: '' } : {}) }, marks: [{ t: 'area', role: 'floor', focal: isFocal(r.x), path: flat(r.foot, SLAB) }] });
   for (const s of order) { const f = s.foot, marks: Mark[] = [];
     if (s.kind === 'tree') { const c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, 0); marks.push({ t: 'line', role: 'rule', points: [{ x: c.x, y: c.y - SLAB }, { x: c.x, y: c.y - s.z }] }); }
     marks.push(...prism(f, s.z, s.z + s.h, s.focal));
     if (s.label) { const c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, s.z + s.h), role = 'sub', w = textWidth(style, role, s.label);
       if (w / 4 + style.text[role].size / 2 <= Math.min(f.x1 - f.x0, f.y1 - f.y0) / 2) marks.push(textMark(role, s.label, c.x, middle(style, role, c.y - 6, 12), { anchor: 'middle' })); else warnings.push(`The box "${s.label}" is too small for its name. The drawing has the box, but not the name.`); }
-    plan.push({ t: 'group', data: { box: '', rect: rect(f), z: String(s.z), h: String(s.h), kind: s.kind, ...(s.name ? { name: s.name } : {}), ...(s.focal ? { focal: '' } : {}) }, marks }); }
+    ground.push({ t: 'group', data: { box: '', rect: rect(f), z: String(s.z), h: String(s.h), kind: s.kind, ...(s.name ? { name: s.name } : {}), ...(s.focal ? { focal: '' } : {}) }, marks }); }
 
   // Each name is in its room or on its roof, near the middle, where it hides the least.
   const nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), H = 32;
@@ -89,10 +107,11 @@ export function axonometricPlan(m: Model, style: Style): Drawing {
   tags.forEach((t, i) => tags.slice(0, i).forEach(o => { if (overlaps(o.best.box, t.best.box)) warnings.push(`The names "${o.x.args[0]}" and "${t.x.args[0]}" are on top of each other. Use shorter names, or make two diagrams.`); }));
   for (const t of tags) { const b = t.best.box, focal = isFocal(t.x), inside = { role: 'tag', focal } as const, marks: Mark[] = [{ t: 'box', role: 'tag', box: b, focal }]; let y = b.y + (b.h - t.lines.length * nh - t.sub.length * sh) / 2;
     for (const l of t.lines) { marks.push(textMark('name', l, b.x + b.w / 2, Math.round(y + nh * 0.78), { anchor: 'middle', focal, in: inside, data: { role: 'name' } })); y += nh; } for (const l of t.sub) { marks.push(textMark('sub', l, b.x + b.w / 2, Math.round(y + sh * 0.78), { anchor: 'middle', in: inside })); y += sh; }
-    plan.push({ t: 'group', data: { role: 'tag', name: t.x.args[0], at: `${t.best.at.x} ${t.best.at.y} ${r2(t.z)}` }, marks }); }
+    ground.push({ t: 'group', data: { role: 'tag', name: t.x.args[0], at: `${t.best.at.x} ${t.best.at.y} ${r2(t.z)}` }, marks }); }
 
   const boxes = [...solids.map(cover), ...tags.map(t => t.best.box), cover({ foot: plate, z: 0, h: SLAB, kind: 'wall', focal: false })], x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y)), area = { x, y, w: Math.max(...boxes.map(b => b.x + b.w)) - x, h: Math.max(...boxes.map(b => b.y + b.h)) - y };
   const legend: LegendEntry[] = []; if (places.some(p => isFocal(p.x))) legend.push({ area: places.find(p => isFocal(p.x))!.roof ? 'right' : 'floor', focal: true, text: places.find(p => isFocal(p.x))!.roof ? 'Most important building' : 'Most important room' });
-  if (items(m, 'road').length) legend.push({ area: 'road', text: 'Road' }); if (unit) legend.push({ area: 'solid', text: `Plate: ${W} x ${D} ${unit}` });
-  return { marks: [{ t: 'group', data: { 'axo-plan': '' }, origin: { x: 0, y: 0 }, marks: plan }], area, legend, warnings };
+  if (items(m, 'road').length) legend.push({ area: 'road', text: 'Road' }); if (unit) legend.push({ area: 'solid', text: `Plate: ${PW} x ${PD} ${unit}` });
+  const hides = places.filter(p => hidden(p.foot, p.z, solids) >= 0.7).map(p => p.x.args[0] as string);
+  return { drawing: { marks: [{ t: 'group', data: { 'axo-plan': '' }, origin: { x: 0, y: 0 }, marks: ground }], area, legend, warnings }, hides };
 }

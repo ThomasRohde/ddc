@@ -184,7 +184,7 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
   const isNode = (x: Item) => !!x.id && !['stage', 'network', 'tier'].includes(x.kind);
   const nodes = m.items.filter(isNode), linked = new Set(m.links.flatMap(l => [l.from, l.to]));
   for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
-  const fwd = m.links.filter(e => !e.flags.has('return') && !e.flags.has('peering') && !e.flags.has('removed'));
+  const fwd = m.links.filter(e => !e.flags.has('return') && !e.flags.has('peering') && !e.flags.has('modulates') && !e.flags.has('removed'));
   const selfOk = m.type === 'state' || m.type === 'sequence';
   for (const e of m.links) if (e.from === e.to && !selfOk) err(e.line, 'an arrow cannot go to its own start. Remove it.');
   const seenPair = new Map<string, number>(); if (!['sequence', 'state'].includes(m.type)) for (const e of m.links) { const k = e.from + ' ' + e.to; if (seenPair.has(k) && !e.flags.has('removed') && !e.flags.has('added')) err(e.line, `the arrow "${e.from} -> ${e.to}" is already on line ${seenPair.get(k)}. Remove one.`); seenPair.set(k, e.line); }

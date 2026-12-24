@@ -17,7 +17,7 @@ This file is made from `src/language/grammar.ts`. The command shows the same inf
 
 In the forms below, `[ ]` means optional and `a|b` means one of these words. Do not write the brackets. `branch-id` means the id of a branch. Values with a name, such as `at 10 10`, and words such as `focal` can be in any order at the end of the line.
 
-Types with **hints** can also have `main a -> b -> c` (put these in one straight line) and `rank a b c` (put these at the same distance from the start).
+Types with **hints** can also have `main a -> b -> c` (put these in one straight line, which turns only if it is too long for a page) and `rank a b c` (put these at the same distance from the start).
 
 ```
 architecture "Payments"
@@ -417,10 +417,12 @@ compartment "text"
 molecule id "text" ["text"] [focal]
 process id "text" [focal]
 sink id
-from -> to [reversible] [modulates]
+from -> to [return] [reversible] [modulates]
 ```
 
 Necessary: at least 1 `molecule`; at least 1 `process`.
+
+An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`.
 
 Limits: compartment: up to 1; molecule: 1 to 7; process: 1 to 6; sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
 

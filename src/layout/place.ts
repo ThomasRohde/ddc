@@ -4,14 +4,14 @@
 
 export type PNode = { id: string; group: number; lane?: number };              // group: index in groups, or -1
 export type PGroup = { parent: number; kind: string };
-export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free' };
+export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean };
 export type Problem = {
   nodes: PNode[]; groups: PGroup[]; edges: PEdge[];
   main: number[]; ranks: number[][];
   /** Lanes: rows belong to lanes, and an arrow to a different lane can stay in the same column. */
   lanes?: number;
-  /** A wide drawing can turn: an arrow can go down or back to the left. */
-  turns?: boolean;
+  /** The largest number of columns. Then the drawing can turn: an arrow can go down or back to the left. */
+  turns?: number;
 };
 export type Cells = { col: number[]; row: number[]; cost: number };
 
@@ -49,11 +49,15 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
   }
   const at = new Map<number, number>(); for (let i = 0; i < n; i++) { const k = col[i] * 64 + row[i]; if (at.has(k)) c += HARD; at.set(k, i); }
   let c0 = 99, c1 = 0, r0 = 99, r1 = 0; for (let i = 0; i < n; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); }
-  c += (c1 - c0) * 22 + (r1 - r0) * 14; if (p.turns) c += Math.max(0, c1 - c0 - 5) * 90;
+  c += (c1 - c0) * 22 + (r1 - r0) * 14; if (p.turns) c += Math.max(0, c1 - c0 + 1 - p.turns) * 400;
 
   if (p.main.length > 1) for (let i = 1; i < p.main.length; i++) { const a = p.main[i - 1], b = p.main[i];
-    if (!p.lanes) c += HARD * Math.abs(row[a] - row[b]); else if (p.nodes[a].lane === p.nodes[b].lane && row[a] !== row[b]) c += 60; }
+    if (!p.lanes) c += p.turns ? (row[a] === row[b] ? 0 : 20) : HARD * Math.abs(row[a] - row[b]); else if (p.nodes[a].lane === p.nodes[b].lane && row[a] !== row[b]) c += 60; }
   for (const r of p.ranks) for (const i of r) c += HARD * Math.abs(col[i] - col[r[0]]);
+  // A reader starts at the top left. If the drawing turns, its start must stay there, and its arrows go down, not up.
+  if (p.turns) { const first = p.edges.find(e => e.next)?.from ?? p.main[0] ?? p.nodes.findIndex((_, i) => !p.edges.some(e => e.kind === 'forward' && e.to === i));
+    if (first >= 0) c += (row[first] - r0) * 160 + (col[first] - c0) * 60;
+    for (const e of p.edges) if (e.kind === 'forward' && row[e.to] < row[e.from]) c += 30; }
 
   // Groups are rectangles. Other nodes and other groups must stay outside.
   const G = p.groups.length, box = Array.from({ length: G }, () => [99, -1, 99, -1]);
@@ -72,7 +76,7 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
   for (const e of p.edges) {
     const a = e.from, b = e.to, dc = col[b] - col[a], dr = Math.abs(row[b] - row[a]);
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
-    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; }
+    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; }
     else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * (p.turns ? 40 : 9) + Math.abs(dc) * 11;
     // Count the nodes that are in the way, on the best simple path.
     const lo = Math.min(col[a], col[b]), hi = Math.max(col[a], col[b]), ylo = Math.min(row[a], row[b]), yhi = Math.max(row[a], row[b]);
@@ -111,6 +115,8 @@ export function place(p: Problem, keep: number): Cells[] {
   for (let run = 0; run < 10; run++) {
     const rnd = random(101 + run * 7919), col = [...base], row = p.nodes.map((_, i) => laneRow(i, p.lanes ? 0 : 0));
     const taken = new Set<string>(); for (let i = 0; i < n; i++) { let r = p.main.includes(i) ? (run % 3) : 0; if (p.lanes) r = 0; while (taken.has(col[i] + ' ' + laneRow(i, r)) && r < (p.lanes ? rowsPerLane - 1 : 9)) r++; row[i] = laneRow(i, r); taken.add(col[i] + ' ' + row[i]); }
+    // A drawing that turns starts as a snake: each second row goes back to the left.
+    if (p.turns) { const L = p.turns, tall = 1 + Math.max(...row); for (let i = 0; i < n; i++) { const r = Math.floor(col[i] / L), c = col[i] % L; row[i] += r * tall; col[i] = r % 2 ? L - 1 - c : c; } }
     let now = cost(p, col, row), best = now; save(col, row);
     const steps = 2600 + n * 260;
     for (let s = 0; s < steps; s++) {
@@ -121,7 +127,7 @@ export function place(p: Problem, keep: number): Cells[] {
       else if (kind === 4) col[i] = Math.max(0, Math.min(span, col[i] + (rnd(2) ? 1 : -1)));
       else if (kind === 5) { if (p.lanes) { const d = rnd(2) ? 1 : -1, c = col[i]; for (let k = 0; k < n; k++) if (col[k] >= c) col[k] = Math.max(0, col[k] + d); } else { const r = row[i], d = rnd(2) ? 1 : -1; for (let k = 0; k < n; k++) if (row[k] >= r) row[k] = Math.max(0, row[k] + d); } }
       else if (kind === 6 && p.groups.length) { const g = rnd(p.groups.length), dr = p.lanes ? 0 : rnd(5) - 2, dc = rnd(3) - 1; for (let k = 0; k < n; k++) { let q = p.nodes[k].group; while (q >= 0 && q !== g) q = p.groups[q].parent; if (q === g) { row[k] = Math.max(0, row[k] + dr); col[k] = Math.max(0, col[k] + dc); } } }
-      else { const main = !p.lanes && p.main.length ? p.main : p.ranks[rnd(p.ranks.length || 1)] ?? [i]; if (main === p.main) { const r = rnd(5); for (const k of main) row[k] = r; } else { const d = rnd(2) ? 1 : -1; for (const k of main) col[k] = Math.max(0, col[k] + d); } }
+      else { const main = !p.lanes && p.main.length ? p.main : p.ranks[rnd(p.ranks.length || 1)] ?? [i]; if (main === p.main && !p.turns) { const r = rnd(5); for (const k of main) row[k] = r; } else { const d = rnd(2) ? 1 : -1; for (const k of main) col[k] = Math.max(0, col[k] + d); } }
       const next = cost(p, col, row), slack = 60 * (1 - s / steps);
       if (next <= now + slack) { now = next; if (now < best + 40) save(col, row); best = Math.min(best, now); } else { for (let k = 0; k < n; k++) { col[k] = oc[k]; row[k] = or[k]; } }
     }

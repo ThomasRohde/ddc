@@ -15,6 +15,7 @@ const cases: [string, string | RegExp, string, RegExp][] = [
   ['db-schema', 'references customers id', 'references orders customer_id', /refers to itself/],
   ['axonometric-plan', 'wall at 300 0 to 306 260', 'wall at 100 0 to 106 260', /overlaps the box/],
   ['axonometric-plan', 'wall at 300 0 to 306 260', 'wall at 100 0 to 306 260', /must be long and straight/],
+  ['sbgn', 'v1 -> bio', 'v1 -> bcar', /Add "return"/],
   ['sbgn', 'v1 -> bio', 'bcar -> bio', /Put a process between/],
   ['schedule-network', 'docs -> test', 'docs -> test\ntest -> scope', /cannot have a loop/],
   ['dependency', ' return focal', ' focal', /Add "return"/],
