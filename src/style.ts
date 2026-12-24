@@ -83,7 +83,7 @@ export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: 
   const a = s.areas[m.role], focal = m.focal && !!a.focal, line = m.series !== undefined && !m.focal ? s.series[m.series % s.series.length] : undefined;
   return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : line && a.fill !== 'none' ? `${line}@${a.fill.split('@')[1] ?? 1}` : a.fill, stroke: m.focal && a.focalStroke || line || a.stroke, width: m.focal && a.focalWidth || a.width };
 }
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'];
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'protein', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {

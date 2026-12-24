@@ -1,4 +1,4 @@
-import type { Model } from '../language/check.ts';
+import type { Link, Model } from '../language/check.ts';
 import type { Box, Mark } from '../scene.ts';
 import { nodeSize, type Style } from '../style.ts';
 import { isFocal, items, labelMark, type Drawing, type LegendEntry } from './common.ts';
@@ -8,11 +8,13 @@ const DOT = 12, RING = 16;
 export function state(m: Model, style: Style): Drawing {
   const states = items(m, 'state'), index = new Map(states.map((x, i) => [x.id!, i])), id = (l: string[]) => l.map(x => index.get(x)!), n = states.length;
   const sizes = states.map(x => nodeSize(style, x.args[0], x.args[1])), main = m.hints.find(h => h.kind === 'main')?.ids ?? [], first = states.findIndex(x => x.flags.has('initial')), last = states.flatMap((x, i) => x.flags.has('final') ? [i] : []);
+  // A state that only goes back to where it came from is a detour. It can be above or below that state.
+  const aside = (l: Link) => !l.flags.has('return') && l.from !== l.to && !main.includes(l.to) && m.links.every(q => q === l || (q.from !== l.to && q.to !== l.to) || (q.from === l.to && q.to === l.from && q.flags.has('return'))) && m.links.some(q => q.from === l.to && q.to === l.from) && !states[index.get(l.to)!].flags.has('final');
   // The start dot and the end rings are small nodes, so the arrows go around them.
   const g: Graph = {
     nodes: [...states.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1 })), { id: '', w: DOT, h: DOT, group: -1, fit: 'middle' }, ...last.map(() => ({ id: '', w: RING, h: RING, group: -1, fit: 'middle' as const }))], groups: [], peerings: [],
-    edges: [...m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') }; }),
-      { from: n, to: first, kind: 'forward', label: null, weight: 4, dashed: false, next: true }, ...last.map((i, k) => ({ from: i, to: n + 1 + k, kind: 'free' as const, label: null, weight: 4, dashed: false }))],
+    edges: [...m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, detour: aside(l), label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') }; }),
+      { from: n, to: first, kind: 'forward', label: null, weight: 4, dashed: false, next: true }, ...last.map((i, k) => ({ from: i, to: n + 1 + k, kind: 'free' as const, after: true, label: null, weight: 4, dashed: false }))],
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const p = layoutGraph(g, style), marks: Mark[] = [], centre = (b: Box) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
@@ -28,6 +30,5 @@ export function state(m: Model, style: Style): Drawing {
   const legend: LegendEntry[] = [];
   if (states.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important state' });
   if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important event' });
-  if (m.links.some(l => l.flags.has('return') && !isFocal(l))) legend.push({ line: 'return', text: 'Return' });
   return { marks, area: p.area, legend, crowded: p.crowded };
 }

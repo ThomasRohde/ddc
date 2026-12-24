@@ -40,7 +40,7 @@
 <g data-layer="backstage">
 <text x="24" y="329" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">BACKSTAGE</text>
 <rect x="112" y="296" width="200" height="60" fill="#173a63"/><rect x="112" y="296" width="200" height="60" fill="none" stroke="#a9c4e2" stroke-width="1" data-stage="s1" data-name="Log failure"/><text x="212" y="330" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">LOG FAILURE</text>
-<rect x="324" y="296" width="200" height="60" fill="#173a63"/><rect x="324" y="296" width="200" height="60" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-stage="s2" data-name="Retry job" data-focal="true"/><text x="424" y="321" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RETRY JOB</text><text x="424" y="340" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">every 4 hours</text>
+<rect x="324" y="296" width="200" height="60" fill="#173a63"/><rect x="324" y="296" width="200" height="60" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-stage="s2" data-name="Retry job" data-focal="true"/><text x="424" y="321" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RETRY JOB</text><text x="424" y="340" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">every 4 hours</text>
 <rect x="536" y="296" width="200" height="60" fill="#173a63"/><rect x="536" y="296" width="200" height="60" fill="none" stroke="#a9c4e2" stroke-width="1" data-stage="s3" data-name="Send notice"/><text x="636" y="330" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SEND NOTICE</text>
 <rect x="748" y="296" width="200" height="60" fill="#173a63"/><rect x="748" y="296" width="200" height="60" fill="none" stroke="#a9c4e2" stroke-width="1" data-stage="s4" data-name="Charge again"/><text x="848" y="330" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CHARGE AGAIN</text>
 </g>
@@ -51,6 +51,6 @@
 </g>
 <line x1="24" y1="460" x2="948" y2="460" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="485" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<rect x="100" y="476" width="20" height="12" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<rect x="100" y="476" width="20" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
 <text x="132" y="485" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">The customer waits for this job</text>
 </svg>

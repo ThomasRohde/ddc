@@ -1,54 +1,61 @@
-<svg viewBox="0 0 1024 448" width="1024" height="448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gantt-title gantt-desc">
+<svg viewBox="0 0 1024 516" width="1024" height="516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gantt-title gantt-desc">
 <title id="gantt-title">Diagram compiler plan</title>
 <desc id="gantt-desc">The language comes first. The five diagram types follow in three phases.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="24" y="84" width="976" height="106" rx="12" fill="rgba(233,237,246,0.50)"/>
+<rect x="24" y="84" width="976" height="130" rx="12" fill="rgba(233,237,246,0.50)"/>
 <text x="36" y="102" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Language</text>
-<rect x="24" y="202" width="976" height="106" rx="12" fill="rgba(233,237,246,0.50)"/>
-<text x="36" y="220" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Grid types</text>
-<rect x="24" y="320" width="976" height="70" rx="12" fill="rgba(233,237,246,0.50)"/>
-<text x="36" y="338" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Graph types</text>
+<rect x="24" y="226" width="976" height="130" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="244" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Grid types</text>
+<rect x="24" y="368" width="976" height="82" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="386" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Graph types</text>
 <text x="366" y="36" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Jan 2027</text>
-<line x1="504" y1="24" x2="504" y2="398" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="504" y1="24" x2="504" y2="458" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
 <text x="642.5" y="36" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Feb</text>
-<line x1="781" y1="24" x2="781" y2="398" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="781" y1="24" x2="781" y2="458" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
 <text x="884.5" y="36" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Mar</text>
 <text x="231" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">4</text>
-<line x1="297" y1="68" x2="297" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="297" y1="68" x2="297" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="300" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">11</text>
-<line x1="366" y1="68" x2="366" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="366" y1="68" x2="366" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="369" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">18</text>
-<line x1="435" y1="68" x2="435" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="435" y1="68" x2="435" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="438" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">25</text>
-<line x1="504" y1="68" x2="504" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="504" y1="68" x2="504" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="507" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">1</text>
-<line x1="573" y1="68" x2="573" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="573" y1="68" x2="573" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="576" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">8</text>
-<line x1="643" y1="68" x2="643" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="643" y1="68" x2="643" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="646" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">15</text>
-<line x1="712" y1="68" x2="712" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="712" y1="68" x2="712" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="715" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">22</text>
-<line x1="781" y1="68" x2="781" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="781" y1="68" x2="781" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="784" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">1</text>
-<line x1="850" y1="68" x2="850" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="850" y1="68" x2="850" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="853" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">8</text>
-<line x1="919" y1="68" x2="919" y2="398" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
+<line x1="919" y1="68" x2="919" y2="458" stroke="rgba(20,33,61,0.05)" stroke-width="0.6"/>
 <text x="922" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">15</text>
+<text x="36" y="64" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">Weeks from Monday</text>
 <line x1="228" y1="72" x2="988" y2="72" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
-<line x1="228" y1="24" x2="228" y2="398" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
-<line x1="919" y1="72" x2="919" y2="404" stroke="#c81d4e" stroke-width="2" stroke-dasharray="4,3"/>
-<rect x="873" y="406" width="92" height="16" rx="2" fill="#ffffff"/>
-<text x="919" y="418" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First release</text>
-<text x="36" y="135" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agree the syntax</text>
-<rect x="228" y="118" width="118" height="24" rx="6" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
-<text x="36" y="171" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Write the parser</text>
-<rect x="297" y="154" width="119" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="36" y="253" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waterfall and Gantt</text>
-<rect x="435" y="236" width="119" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="36" y="289" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Sequence and swimlane</text>
-<rect x="504" y="272" width="188" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="36" y="371" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Architecture</text>
-<rect x="643" y="354" width="256" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="358" y="134" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">The types need the syntax first</text>
+<line x1="228" y1="24" x2="228" y2="458" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="919" y1="72" x2="919" y2="472" stroke="#c81d4e" stroke-width="2" stroke-dasharray="4,3"/>
+<path d="M 919 456 L 925 462 L 919 468 L 913 462 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<rect x="836" y="474" width="152" height="16" rx="2" fill="#ffffff"/>
+<text x="912" y="486" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First release · 15 Mar</text>
+<text x="36" y="132" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agree the syntax</text>
+<text x="36" y="149" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">4 Jan – 15 Jan</text>
+<rect x="228" y="124" width="118" height="24" rx="6" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
+<text x="36" y="180" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Write the parser</text>
+<text x="36" y="197" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">11 Jan – 22 Jan</text>
+<rect x="297" y="172" width="119" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="36" y="274" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waterfall and Gantt</text>
+<text x="36" y="291" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">25 Jan – 5 Feb</text>
+<rect x="435" y="266" width="119" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="36" y="322" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Sequence and swimlane</text>
+<text x="36" y="339" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">1 Feb – 19 Feb</text>
+<rect x="504" y="314" width="188" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="36" y="416" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Architecture</text>
+<text x="36" y="433" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">15 Feb – 12 Mar</text>
+<rect x="643" y="408" width="256" height="24" rx="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="358" y="140" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">The types need the syntax first</text>
 </svg>
