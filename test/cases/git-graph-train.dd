@@ -1,0 +1,20 @@
+git-graph "1.2.0 release train"
+about "Two features go into main. A release branch gets a hotfix that goes back to main."
+
+branch main "main"
+commit a0 "start" on main
+branch bill "feat/billing" from a0
+commit b1 "invoice model" on bill
+commit b2 "tax rules" on bill
+branch find "feat/search" from a0
+commit s1 "index" on find
+commit a1 "fix typo" on main
+merge a2 "billing" on main from b2
+commit s2 "ranking" on find
+branch rel "release/1.2" from a2
+commit r1 "cut" on rel tag "v1.2.0-rc1"
+merge a3 "search" on main from s2
+commit r2 "hotfix" on rel focal "Orders were lost"
+commit r3 "release" on rel tag "v1.2.0"
+commit a4 "docs" on main
+merge a5 "back to main" on main from r3

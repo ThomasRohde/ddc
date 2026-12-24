@@ -1,18 +1,14 @@
-<svg viewBox="0 0 488 392" width="488" height="392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nested-title nested-desc">
+<svg viewBox="0 0 472 340" width="472" height="340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nested-title nested-desc">
 <title id="nested-title">What a leaked key can reach</title>
 <desc id="nested-desc">A leaked project key can reach one project, not the full company.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="32" y="24" width="424" height="292" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
-<text x="48" y="51" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Company</text>
-<rect x="56" y="68" width="376" height="224" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
-<text x="72" y="95" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cloud account</text>
-<rect x="80" y="112" width="328" height="156" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
-<text x="96" y="139" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Project</text>
-<text x="171" y="139" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">payments</text>
-<rect x="104" y="156" width="280" height="88" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="244" y="205" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Leaked key</text>
-<line x1="24" y1="340" x2="464" y2="340" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="24" y="366" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
-<rect x="96" y="356" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
-<text x="128" y="366" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">What an attacker can reach</text>
+<rect x="24" y="24" width="424" height="292" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
+<text x="40" y="51" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Company</text>
+<rect x="48" y="68" width="376" height="224" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
+<text x="64" y="95" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cloud account</text>
+<rect x="72" y="112" width="328" height="156" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
+<text x="88" y="139" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Project</text>
+<text x="163" y="139" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">payments</text>
+<rect x="96" y="156" width="280" height="88" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="236" y="196" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Leaked key</text><text x="236" y="216" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">What an attacker can reach</text>
 </svg>

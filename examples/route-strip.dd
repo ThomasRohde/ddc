@@ -4,7 +4,7 @@ unit "m"
 
 site "Exchange" at 0 as terminal basis surveyed
 site "Joint A" at 400 as junction basis measured
-site "Harbour" at 1900 as terminal basis surveyed focal
+site "Harbour" at 1900 as terminal basis surveyed focal "Work starts at this end"
 drop "School" at 150 basis estimated
 span 0 to 400 as buried basis measured
 span 400 to 1900 as duct basis surveyed

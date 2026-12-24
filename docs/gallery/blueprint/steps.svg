@@ -1,0 +1,24 @@
+<svg viewBox="0 0 912 188" width="912" height="188" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="steps-title steps-desc">
+<title id="steps-title">How to add a diagram type</title>
+<desc id="steps-desc">Four steps, from the rules to a passed test.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="steps-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="steps-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#steps-bg)"/>
+<line x1="160" y1="52" x2="320" y2="52" stroke="#f2f7fd" stroke-width="1" marker-end="url(#steps-arrow)"/>
+<line x1="376" y1="52" x2="536" y2="52" stroke="#f2f7fd" stroke-width="1" marker-end="url(#steps-arrow)"/>
+<line x1="592" y1="52" x2="752" y2="52" stroke="#f2f7fd" stroke-width="1" marker-end="url(#steps-arrow)"/>
+<rect x="104" y="24" width="56" height="56" rx="28" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="132" y="56" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">1</text>
+<text x="132" y="108" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">READ THE RULES</text>
+<text x="132" y="125" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">find the limits</text>
+<rect x="320" y="24" width="56" height="56" rx="28" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="348" y="56" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">2</text>
+<text x="348" y="108" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WRITE AN EXAMPLE</text>
+<text x="348" y="125" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">use real words</text>
+<rect x="536" y="24" width="56" height="56" rx="28" fill="#173a63"/><rect x="536" y="24" width="56" height="56" rx="28" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/><text x="564" y="56" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">3</text>
+<text x="564" y="108" fill="#ffd166" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ADD IT TO THE TABLE</text>
+<text x="564" y="125" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one entry</text>
+<text x="564" y="145" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">The only change to the</text>
+<text x="564" y="159" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">program</text>
+<rect x="752" y="24" width="56" height="56" rx="28" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="780" y="56" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">4</text>
+<text x="780" y="108" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RUN THE CHECKER</text>
+<text x="780" y="125" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">all examples pass</text>
+</svg>

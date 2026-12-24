@@ -1,0 +1,28 @@
+<svg viewBox="0 0 720 224" width="720" height="224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="git-graph-title git-graph-desc">
+<title id="git-graph-title">Hotfix during a release</title>
+<desc id="git-graph-desc">A hotfix on the release branch goes back to main.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="git-graph-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#git-graph-bg)"/>
+<line x1="24" y1="56" x2="680" y2="56" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="24" y="49" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">MAIN</text>
+<line x1="144" y1="56" x2="664" y2="56" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="24" y1="120" x2="680" y2="120" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="24" y="113" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">RELEASE/1.2</text>
+<line x1="352" y1="120" x2="456" y2="120" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 248,56 L 248,120 L 352,120" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 456,120 L 664,120 L 664,56" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="144" cy="56" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="248" cy="56" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="352" cy="120" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="456" cy="120" r="6" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="560" cy="56" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="664" cy="56" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="664" cy="56" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="432" y="134" width="48" height="16" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<text x="456" y="145" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">v1.2.1</text>
+<text x="456" y="166" fill="#ffd166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">hotfix</text>
+<text x="456" y="180" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Goes to customers</text>
+<text x="456" y="194" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">today</text>
+<text x="664" y="40" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">merge back</text>
+</svg>

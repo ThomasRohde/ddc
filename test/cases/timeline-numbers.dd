@@ -1,0 +1,13 @@
+timeline "Where a marathon runner gets tired"
+about "The first half is easy. The energy ends near 30 km."
+unit "km"
+
+event "Start" 0
+event "First water" 5
+event "Half way" 21.1 note "1 h 45 min"
+event "The wall" 30 note "no sugar left" focal "Most runners stop here"
+event "Last climb" 35
+event "Finish" 42.2
+span "Easy pace" 0 to 21.1
+span "Hard pace" 21.1 to 30
+span "Run and walk" 30 to 42.2

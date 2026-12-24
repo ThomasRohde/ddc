@@ -38,7 +38,7 @@ export function explain(d: Drawing, m: Model, s: Style): Drawing {
   const marks = [...d.marks], area = { ...d.area }; let legend = [...d.legend];
   const flat = (list: Mark[]): Mark[] => list.flatMap(q => q.t === 'group' && !q.at ? flat(q.marks) : [q]), boxes = flat(marks).flatMap(q => q.t === 'box' && q.focal && q.role !== 'tag' ? [q] : []);
   for (const link of [false, true]) { const list: (Item | Link)[] = (link ? m.links : m.items).filter(isFocal), left: string[] = [];
-    for (const x of list) { const why = x.props.why as string | undefined; if (!why) continue;
+    for (const x of list) { const why = x.props.why as string | undefined; if (!why || d.notes?.some(n => n.line === x.line && !n.at)) continue;
       const at = d.notes?.find(n => n.line === x.line)?.at ?? (link ? undefined : (boxes.find(b => b.name?.join(' ') === x.args[0]) ?? (list.length === 1 && boxes.length === 1 ? boxes[0] : undefined))?.box), place = at && clear(why, at, { ...d, marks, area }, s);
       if (!place) { left.push(why); continue; }
       const { box: b, anchor } = place; place.lines.forEach((t, i) => marks.push(textMark('note', t, b.x + (anchor === 'middle' ? b.w / 2 : anchor === 'end' ? b.w : 0), Math.round(b.y + (i + 0.78) * lineHeight(s, 'note')), { anchor, focal: true })));

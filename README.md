@@ -96,7 +96,8 @@ The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://g
 
 - Systems and data: `architecture`, `dependency`, `db-schema`, `sbgn`
 - Behaviour: `flowchart`, `sequence`, `swimlane`, `state`
-- Quantities and time: `waterfall`, `gantt`, `sankey`, `streamgraph`
+- Time and order: `timeline`, `gantt`, `route-strip`, `steps`, `git-graph`, `procedure-chart`, `event-modeling`
+- Quantities: `waterfall`, `sankey`, `streamgraph`
 - Hierarchy and sets: `tree`, `org-chart`, `nested`, `venn`, `pyramid`, `funnel`, `layers`
 - Boards: `kanban`, `journey`, `service-blueprint`, `story-map`, `requirement-traceability`, `dp-security-matrix`, `fishbone`, `packet-structure`
 - Charts: `bar`, `stacked-bar`, `dumbbell`, `line`, `slopegraph`, `ridgeline`, `bump`, `scatter`, `bubble`, `beeswarm`, `box-plot`

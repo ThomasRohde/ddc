@@ -1,0 +1,23 @@
+<svg viewBox="0 0 912 196" width="912" height="196" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="steps-title steps-desc">
+<title id="steps-title">How to add a diagram type</title>
+<desc id="steps-desc">Four steps, from the rules to a passed test.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="steps-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="160" y1="52" x2="320" y2="52" stroke="#3f4d6b" stroke-width="2" marker-end="url(#steps-arrow)"/>
+<line x1="376" y1="52" x2="536" y2="52" stroke="#3f4d6b" stroke-width="2" marker-end="url(#steps-arrow)"/>
+<line x1="592" y1="52" x2="752" y2="52" stroke="#3f4d6b" stroke-width="2" marker-end="url(#steps-arrow)"/>
+<rect x="104" y="24" width="56" height="56" rx="28" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="132" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<text x="132" y="111" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Read the rules</text>
+<text x="132" y="130" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">find the limits</text>
+<rect x="320" y="24" width="56" height="56" rx="28" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="348" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
+<text x="348" y="111" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Write an example</text>
+<text x="348" y="130" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">use real words</text>
+<rect x="536" y="24" width="56" height="56" rx="28" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="564" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
+<text x="564" y="111" fill="#c81d4e" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Add it to the table</text>
+<text x="564" y="130" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">one entry</text>
+<text x="564" y="152" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The only change to the</text>
+<text x="564" y="168" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">program</text>
+<rect x="752" y="24" width="56" height="56" rx="28" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="780" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4</text>
+<text x="780" y="111" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Run the checker</text>
+<text x="780" y="130" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">all examples pass</text>
+</svg>
