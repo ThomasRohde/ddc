@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where the town’s water goes in one day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sankey · thousand litres per day</p>
+    <h1>Where the town’s water goes in one day</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Where the town’s water goes in one day</title>
+        <desc id="out-desc">Of 1,000 thousand litres a day (700 lake, 300 wells), 900 pass through the treatment plant to homes (520), industry (240) and leaks (140), while 100 go from wells directly to farms.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text x="138" y="28" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">SOURCE</text>
+        <text x="478" y="28" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">TREATMENT</text>
+        <text x="822" y="28" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">DESTINATION</text>
+        <!-- Lake to plant 700 --><path d="M144,72 C308,72 308,72 472,72 L472,352 C308,352 308,352 144,352 Z" fill="rgba(79,93,117,0.18)"/>
+        <!-- Wells to plant 200 --><path d="M144,400 C308,400 308,352 472,352 L472,432 C308,432 308,480 144,480 Z" fill="rgba(79,93,117,0.18)"/>
+        <!-- Wells to farms 100 --><path d="M144,480 C480,480 480,504 816,504 L816,544 C480,544 480,520 144,520 Z" fill="rgba(79,93,117,0.18)"/>
+        <!-- Plant to homes 520 --><path d="M484,72 C650,72 650,72 816,72 L816,280 C650,280 650,280 484,280 Z" fill="rgba(79,93,117,0.18)"/>
+        <!-- Plant to industry 240 --><path d="M484,280 C650,280 650,304 816,304 L816,400 C650,400 650,376 484,376 Z" fill="rgba(79,93,117,0.18)"/>
+        <!-- Plant to leaks 140 --><path d="M484,376 C650,376 650,424 816,424 L816,480 C650,480 650,432 484,432 Z" fill="rgba(191,69,32,0.28)"/>
+        <rect x="132" y="72" width="12" height="280" fill="#2d3142"/>
+        <rect x="132" y="400" width="12" height="120" fill="#2d3142"/>
+        <rect x="472" y="72" width="12" height="360" fill="#2d3142"/>
+        <rect x="816" y="72" width="12" height="208" fill="#2d3142"/>
+        <rect x="816" y="304" width="12" height="96" fill="#2d3142"/>
+        <rect x="816" y="424" width="12" height="56" fill="#2d3142"/>
+        <rect x="816" y="504" width="12" height="40" fill="#2d3142"/>
+        <text x="120" y="208" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Lake</text>
+        <text x="120" y="224" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">700</text>
+        <text x="120" y="456" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Wells</text>
+        <text x="120" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">300</text>
+        <text x="478" y="48" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Treatment plant</text>
+        <text x="478" y="64" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">900</text>
+        <text x="840" y="172" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Homes</text>
+        <text x="840" y="188" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">520</text>
+        <text x="840" y="348" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Industry</text>
+        <text x="840" y="364" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">240</text>
+        <text x="840" y="448" fill="#bf4520" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Leaks</text>
+        <text x="840" y="464" fill="#bf4520" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">140 · 14% of supply</text>
+        <text x="840" y="520" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Farms</text>
+        <text x="840" y="536" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">100</text>
+        <text x="156" y="443" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">200</text>
+        <text x="156" y="503" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">100</text>
+        <line x1="40" y1="564" x2="920" y2="564" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="40" y="576" width="16" height="8" fill="rgba(79,93,117,0.18)" stroke="#4f5d75"/>
+        <text x="64" y="584" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Water delivered</text>
+        <rect x="168" y="576" width="16" height="8" fill="rgba(191,69,32,0.28)" stroke="#bf4520"/>
+        <text x="192" y="584" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Water lost in leaks</text>
+        <text x="920" y="584" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="end">Band thickness = volume, in thousand litres per day</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

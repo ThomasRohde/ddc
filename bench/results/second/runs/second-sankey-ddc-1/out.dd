@@ -1,0 +1,24 @@
+sankey "Where the town's water goes in one day"
+about "Of 1,000 thousand litres from the lake and wells, 900 go through the treatment plant, and 140 of those are lost in leaks."
+unit "thousand litres"
+
+stage "Source"
+  node lake "Lake"
+  node wells "Wells"
+stage "Treatment"
+  node plant "Treatment plant"
+  # Not a real place: a flow cannot skip a stage, so this carries wells -> farms.
+  node direct "No treatment"
+stage "Destination"
+  node homes "Homes"
+  node industry "Industry"
+  node leaks "Leaks"
+  node farms "Farms"
+
+lake -> plant 700
+wells -> plant 200
+wells -> direct 100
+plant -> homes 520
+plant -> industry 240
+plant -> leaks 140 focal "16% of treated water is lost"
+direct -> farms 100

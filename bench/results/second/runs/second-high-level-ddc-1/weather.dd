@@ -1,0 +1,27 @@
+high-level "Weather service"
+about "Kafka brings in data from ground stations, satellites and radar. PostgreSQL stores it, a forecast model reads it and writes forecasts back, and Grafana shows the results to the control room and the airports."
+
+source ground "Ground stations"
+source sat "Satellites"
+source radar "Radar"
+
+phase "Ingestion"
+  component kafka "Kafka"
+phase "Storage and forecast"
+  component pg "PostgreSQL" focal "Holds all data and forecasts"
+  component model "Forecast model"
+phase "Visualization"
+  component grafana "Grafana"
+
+consumer control "Control room"
+consumer airports "Airports"
+
+ground -> kafka
+sat -> kafka
+radar -> kafka
+kafka -> pg
+pg -> model "stored data"
+model -> pg "forecasts" return
+pg -> grafana
+grafana -> control
+grafana -> airports

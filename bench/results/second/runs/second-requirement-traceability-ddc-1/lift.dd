@@ -1,0 +1,11 @@
+requirement-traceability "Do not use the lift before Q2 has a test"
+about "Three lift requirements with their designs and tests. Q1 and Q3 have both. Q2, stop at a floor when the power fails, has a design but no test, so the lift must not be used yet."
+
+requirement "Q1" "The doors open again if something blocks them"
+  satisfied "E1" "Light curtain"
+  verified "V1" "Block the door"
+requirement "Q2" "The lift stops at a floor when the power fails"
+  satisfied "E2" "Battery unit"
+requirement "Q3" "A person can call for help"
+  satisfied "E3" "Intercom"
+  verified "V3" "Call the centre"

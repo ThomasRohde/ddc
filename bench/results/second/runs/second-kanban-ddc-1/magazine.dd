@@ -1,0 +1,14 @@
+kanban "School magazine"
+about "Writing is full with three articles, and Trip to Rome is blocked in Review."
+
+column "Ideas"
+  card "Interview the cook"
+  card "Photo contest"
+column "Writing" limit 3
+  card "Sports day"
+  card "Book review"
+  card "New library"
+column "Review"
+  card "Trip to Rome" "No permission for the pictures" blocked
+column "Printed"
+  card "Winter concert" done
