@@ -10,7 +10,7 @@ export type Model = { type: string; title: string; about: string; items: Item[];
 export type Problem = { line: number; msg: string };
 
 // ---------------------------------------------------------------- words
-const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\])*")|(<?[-=.]+>+)|(\d{4}-\d\d-\d\d)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
+const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\])*")|(<?[-=.]+>+)|(\d{4}-\d\d(?:-\d\d)?)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
 function tokens(text: string, fail: (m: string) => void): Tok[] | null {
   const out: Tok[] = []; let m: RegExpExecArray | null; TOKEN.lastIndex = 0;
   while (TOKEN.lastIndex < text.length && (m = TOKEN.exec(text))) {
@@ -29,7 +29,7 @@ export const near = (w: string, list: Iterable<string>) => {
   const [best] = [...list].map(x => [w.length > 2 && x.length > 2 && (x.startsWith(w) || w.startsWith(x)) ? 1 : distance(w, x), x] as const).sort((a, b) => a[0] - b[0]);
   return best && best[0] <= Math.min(3, Math.ceil(w.length / 2)) ? ` Did you mean "${best[1]}"?` : '';
 };
-const isDate = (x: string) => { const d = new Date(x + 'T00:00:00Z'); return !isNaN(+d) && d.toISOString().slice(0, 10) === x; };
+const isDate = (x: string) => { const full = x.length === 7 ? x + '-01' : x, d = new Date(full + 'T00:00:00Z'); return !isNaN(+d) && d.toISOString().slice(0, 10) === full; };
 
 // ---------------------------------------------------------------- patterns
 type Pattern = { word: string; first: string[]; need: Map<string, string[]>; may: Map<string, string[]>; flags: string[] };
@@ -68,6 +68,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
     const ok = a === 'when' ? t.k === 'date' || t.k === 'num' : a === 'signed' ? t.k === 'num' : a === 'ref' || a === 'id' ? t.k === 'word' : t.k === a;
     if (!ok) return undefined;
     if (t.k === 'date' && !isDate(t.v)) { bad(`${t.v} is not a real date.`); return null; }
+    if (a === 'date' && t.v.length === 7) { bad(`${t.v} has no day. Write a full date, such as ${t.v}-01.`); return null; }
     if (a === 'signed' && !/^[+-]/.test(t.v)) { bad(`"${t.v}" has no sign. Write +${t.v} or -${t.v}.`); return null; }
     i++; if (a === 'ref') out.refs.push([t.v, kind]);
     return t.k === 'num' ? +t.v : t.v;
@@ -82,7 +83,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
       if (!list.length) return wrong(el); out.args.push(list); continue; }
     if (opt && named(toks[i])) { out.args.push(null); continue; }
     const v = one(a); if (v === null) return null;
-    if (v === undefined) { if (opt) { out.args.push(null); continue; } return wrong(a); }
+    if (v === undefined) { if (opt) { if (a !== 'id') out.args.push(null); continue; } return wrong(a); }
     if (a === 'id') out.id = v; else out.args.push(v);
   }
   while (i < toks.length) { const t = toks[i];
@@ -191,7 +192,9 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
   if (T.link === undefined) return;
   const isNode = (x: Item) => !!x.id && !['stage', 'network', 'tier'].includes(x.kind);
   const nodes = m.items.filter(isNode), linked = new Set(m.links.flatMap(l => [l.from, l.to]));
-  for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
+  // An arrow of the software is also an arrow of its host.
+  for (const x of m.items) if (x.kind === 'artifact' && x.id && x.parent?.id && linked.has(x.id)) linked.add(x.parent.id);
+  for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed' && x.kind !== 'artifact') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
   const fwd = m.links.filter(e => !e.flags.has('return') && !e.flags.has('peering') && !e.flags.has('modulates') && !e.flags.has('removed'));
   const selfOk = m.type === 'state' || m.type === 'sequence';
   for (const e of m.links) if (e.from === e.to && !selfOk) err(e.line, 'an arrow cannot go to its own start. Remove it.');
@@ -247,10 +250,11 @@ const RULES: Record<string, Rule> = {
   flowchart: (m, err, of) => { for (const d of of('decision')) { const o = m.links.filter(l => l.from === d.id); if (o.length < 2 || o.length > 3) err(d.line, `a decision must have 2 or 3 exits. This one has ${o.length}.`); for (const l of o) if (!l.args[0]) err(l.line, 'an arrow from a decision must have a label, such as "YES".'); }
     for (const x of of('end')) if (m.links.some(l => l.from === x.id)) err(x.line, 'an "end" cannot have an outgoing arrow.'); },
   state: (m, err, of) => { const i = of('state').filter(x => x.flags.has('initial')); if (i.length !== 1) err(i[1]?.line ?? 1, `${i.length} states are marked "initial". Mark exactly one.`); for (const x of of('state')) if (x.flags.has('final') && m.links.some(l => l.from === x.id)) err(x.line, 'a "final" state cannot have an outgoing arrow.'); },
+  deployment: (m, err) => { const host = (id: string) => { const x = m.items.find(x => x.id === id); return x?.kind === 'artifact' ? x.parent!.id : id; }; for (const l of m.links) if (l.from !== l.to && host(l.from) === host(l.to)) err(l.line, `"${l.from}" and "${l.to}" are on the same host. An arrow goes from one host to a different one. Remove this arrow.`); },
   process: cells, 'data-flow': cells,
   sankey: (m, err, of) => { const st = of('stage'), at = (id: string) => st.findIndex(s => s.children.some(c => c.id === id)); const sum = (f: (l: Link) => boolean) => m.links.filter(f).reduce((a, l) => a + E6(l.args[0]), 0);
     for (const l of m.links) { if (!(l.args[0] > 0)) err(l.line, 'a quantity must be more than 0.'); if (at(l.to) <= at(l.from)) err(l.line, 'a flow must go to a later stage.'); }
-    for (const n of st.slice(1, -1).flatMap(s => s.children)) { const i = sum(l => l.to === n.id), o = sum(l => l.from === n.id); if (i !== o) err(n.line, `"${n.id}" receives ${i / 1e6}, but sends ${o / 1e6}. The two values must be equal.`); } },
+    for (const n of st.slice(1, -1).flatMap(s => s.children)) { const i = sum(l => l.to === n.id), o = sum(l => l.from === n.id); if (i && o && i !== o) err(n.line, `"${n.id}" receives ${i / 1e6}, but sends ${o / 1e6}. The two values must be equal${o < i ? `, or add a node such as "Other" that receives the ${(i - o) / 1e6} that stay` : ''}.`); } },
   'db-schema': (_m, err, of, warn) => { for (const t of of('table')) { const c = t.children.filter(x => x.kind === 'column'); many(c, [8, 14], 'columns', `Write "more ${c.length - 13}" for the others.`, err, warn); } many(of('column').filter(c => c.props.references), [6, 12], 'foreign keys', 'Make two diagrams.', err, warn);
     for (const c of of('column')) { const r = c.props.references; if (!r) { if (c.flags.has('cascade')) err(c.line, '"cascade" needs "references".'); continue; }
       const t = of('table').find(x => x.id === r[0]); if (!t) err(c.line, `the table "${r[0]}" is not declared.${near(r[0], of('table').map(x => x.id!))}`); else { const cols = t.children.filter(x => x.kind === 'column').map(x => x.args[0]); if (!cols.includes(r[1])) err(c.line, `the table "${r[0]}" has no column "${r[1]}".${near(r[1], cols)}`); if (t === c.parent && r[1] === c.args[0]) err(c.line, `the column "${r[1]}" refers to itself. Refer to a different column.`); } } },
@@ -263,8 +267,10 @@ const RULES: Record<string, Rule> = {
     many(of('alt', 'opt', 'loop'), [2, 4], 'blocks', 'Make an overview diagram and a detail diagram.', err, warn);
     for (const x of of('alt', 'else')) { const next = m.items[m.items.indexOf(x) + 1], prev = m.items[m.items.indexOf(x) - 1]; if (x.kind === 'alt' && next?.kind !== 'else') err(x.line, 'an "alt" must have an "else". Use "opt" if there is only one case.'); if (x.kind === 'else' && prev?.kind !== 'alt') err(x.line, '"else" must follow an "alt" block.'); } },
   gantt: ordered('task'),
-  timeline: all(ordered('span'), ordered('break'), (_m, err, of) => { const w = [...of('event').map(x => [x.args[1], x.line]), ...of('span').map(x => [x.args[1], x.line]), ...of('break').map(x => [x.args[0], x.line])] as [any, number][]; const t = typeof w[0]?.[0]; for (const [v, l] of w) if (typeof v !== t) { err(l, 'use dates only, or numbers only.'); return; }
-    if (t === 'number' && !of('unit').length) err(1, 'a number line must have a unit. Add: unit "km"'); inBreak(err, of, of('event').map(x => [x.args[1], x.line]), of('span').flatMap(x => [x.args[1], x.props.to])); }),
+  timeline: all((_m, _err, of) => { if (of('unit').length) return;                             // a number with no unit is a year
+    const year = (v: any) => Number.isInteger(v) && v >= 1000 && v < 3000 ? String(v) : v; for (const x of of('event', 'span')) x.args[1] = year(x.args[1]); for (const x of of('break')) x.args[0] = year(x.args[0]); for (const x of of('span', 'break')) x.props.to = year(x.props.to); },
+    ordered('span'), ordered('break'), (_m, err, of) => { const w = [...of('event').map(x => [x.args[1], x.line]), ...of('span').map(x => [x.args[1], x.line]), ...of('break').map(x => [x.args[0], x.line])] as [any, number][]; const t = typeof w[0]?.[0]; for (const [v, l] of w) if (typeof v !== t) { err(l, 'use dates only, or numbers only.'); return; }
+    if (t === 'number' && !of('unit').length) err(1, 'numbers that are not years must have a unit. Add: unit "km"'); inBreak(err, of, of('event').map(x => [x.args[1], x.line]), of('span').flatMap(x => [x.args[1], x.props.to])); }),
   'route-strip': all((_m, err, of) => { for (const x of of('span', 'break')) if (x.props.to <= x.args[0]) err(x.line, 'the end is before the start, or equal to it.'); const at = of('site').map(x => x.props.at); for (const x of of('span')) for (const v of [x.args[0], x.props.to]) if (!at.includes(v)) err(x.line, `there is no site at ${v}. A span must start and end at a site.`); { const list = of('span').sort((a, b) => a.args[0] - b.args[0]); list.slice(1).forEach((x, i) => { if (x.args[0] < list[i].props.to) err(x.line, `this span and the span of line ${list[i].line} are at the same place. Each part of the route has one span.`); }); }
     inBreak(err, of, of('site', 'drop').map(x => [x.props.at, x.line])); }),
   steps: (_m, err, of) => { if (!of('step').some(x => x.flags.has('focal'))) err(1, 'mark one step as "focal".'); },
@@ -275,7 +281,7 @@ const RULES: Record<string, Rule> = {
   'event-modeling': (_m, err, of) => { for (const s of of('stage')) for (const k of ['command', 'event', 'view']) { const n = s.children.filter(c => c.kind === k).length; if (n > 1) err(s.line, `${n} "${k}" lines in one stage. The limit is 1. Make another stage.`); } },
 
   kanban: all(kids('column', 'card', [4, 7]), (_m, err, of) => {  for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); }),
-  journey: all(kids('stage', 'action', 1), kids('stage', 'touchpoint', 1), kids('stage', 'note', 1)),
+  journey: all(kids('stage', 'action', 1), kids('stage', 'touchpoint', 1), kids('stage', 'note', 1), kids('stage', 'need', 1)),
   'service-blueprint': (_m, err, of) => { for (const k of ['customer', 'frontstage', 'backstage']) if (!of(k).length) err(1, `no stage has a "${k}" line. Add it to the stages that have one.`); },
   'story-map': all(kids('activity', 'step', 2), (_m, err, of, warn) => { const r = of('story').filter(s => s.flags.has('risk')); if (r.length > 1) err(r[1].line, 'mark only one story as "risk".'); for (const x of of('release')) { many(of('story').filter(s => s.props.in === x.id), [4, 10], `stories in "${x.id}"`, '', err, warn); } }),
   'requirement-traceability': all(kids('requirement', 'satisfied', 1), kids('requirement', 'verified', 1)),

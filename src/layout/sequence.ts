@@ -51,7 +51,7 @@ export function sequence(m: Model, style: Style): Drawing {
   for (const f of frames) { const mine = links.filter(l => l.parent === f.block || l.parent === f.divider?.block), idx = mine.flatMap(l => [at.get(l.from)!, at.get(l.to)!]), lo = Math.min(...idx), hi = Math.max(...idx);
     const op = labelSize(style, 'guard', f.block.kind.toUpperCase()).w + 8, guards = [f.block, f.divider?.block].filter(b => !!b).map(b => textWidth(style, 'guard', `[${b.args[0]}]`));
     // The text of a case is beside the word of the block, to the left of the first lifeline. The block becomes a little wider for it.
-    const x1 = near(x[lo] - Math.max(w / 2 + 12, op + Math.max(...guards) + 24 <= w / 2 + 100 ? op + Math.max(...guards) + 24 : 0)), selfs = mine.filter(l => l.from === l.to).map(l => x[at.get(l.from)!] + LOOP + size(l).w + 24);
+    const x1 = near(x[lo] - Math.max(w / 2 + 12, op + Math.max(...guards) + 24 <= w / 2 + 160 ? op + Math.max(...guards) + 24 : 0)), selfs = mine.filter(l => l.from === l.to).map(l => x[at.get(l.from)!] + LOOP + size(l).w + 24);
     f.box.x = x1; f.box.w = snap(Math.max(x[hi] + w / 2 + 12, x[lo] + Math.max(...guards) + 24, ...selfs) - x1); left = Math.min(left, x1); right = Math.max(right, x1 + f.box.w);
     marks.push({ t: 'box', role: 'fragment', box: f.box }); }
   who.forEach((_, i) => marks.push({ t: 'line', role: 'lifeline', points: [{ x: x[i], y: h }, { x: x[i], y: end }] }));

@@ -7,12 +7,6 @@
 <text x="36" y="44" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Edge</text>
 <rect x="340" y="24" width="504" height="188" rx="16" fill="rgba(233,237,246,0.50)"/>
 <text x="352" y="44" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Production, eu-west-1</text>
-<line x1="232" y1="128" x2="356" y2="128" stroke="#3f4d6b" stroke-width="2" marker-end="url(#deployment-arrow)"/>
-<line x1="548" y1="128" x2="636" y2="128" stroke="#3f4d6b" stroke-width="2" marker-end="url(#deployment-arrow)"/>
-<rect x="254" y="105" width="72" height="16" rx="2" fill="#ffffff"/>
-<text x="290" y="117" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS:443</text>
-<rect x="558" y="105" width="60" height="16" rx="2" fill="#ffffff"/>
-<text x="588" y="117" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TLS:5432</text>
 <rect x="40" y="92" width="192" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="136" y="143" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CDN</text><rect x="48" y="100" width="56" height="16" rx="4" fill="#e9edf6"/><text x="76" y="111.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MANAGED</text>
 <rect x="356" y="60" width="192" height="136" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="452" y="107" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API pods</text><rect x="364" y="68" width="28" height="16" rx="4" fill="#e9edf6"/><text x="378" y="79.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">POD</text><rect x="520" y="68" width="20" height="16" rx="4" fill="#e9edf6"/><text x="530" y="79.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">x3</text>
 <rect x="366" y="124" width="172" height="28" rx="6" fill="#ffffff" stroke="rgba(85,97,125,0.40)" stroke-width="1"/>
@@ -25,5 +19,11 @@
 <rect x="646" y="142" width="172" height="28" rx="6" fill="#ffffff" stroke="rgba(85,97,125,0.40)" stroke-width="1"/>
 <text x="656" y="161" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">PostgreSQL</text>
 <text x="808" y="160" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">17</text>
+<line x1="232" y1="138" x2="356" y2="138" stroke="#3f4d6b" stroke-width="2" marker-end="url(#deployment-arrow)"/>
+<line x1="538" y1="138" x2="636" y2="138" stroke="#3f4d6b" stroke-width="2" marker-end="url(#deployment-arrow)"/>
+<rect x="254" y="115" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="290" y="127" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS:443</text>
+<rect x="558" y="115" width="60" height="16" rx="2" fill="#ffffff"/>
+<text x="588" y="127" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TLS:5432</text>
 <text x="732" y="201" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Not in the cluster</text>
 </svg>

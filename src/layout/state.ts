@@ -8,10 +8,11 @@ const DOT = 12, RING = 16, PAGE = 1060;
 /** The end ring of a side state can be on any clear side of it. Then it does not use the place of a different state. */
 export function state(m: Model, style: Style): Drawing {
   const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], best = (path: string[]) => draw(m, style, true, path) ?? draw(m, style, false, path)!, usual = best(main), end = main.at(-1);
-  // If the drawing is wide and has a second row, the last end state can also be below its source.
+  // If the drawing is wide, the last end state can also be below its source. A last state that only goes back can be there too, so its arrows are short.
   const count = (d: Drawing) => new Set(d.marks.flatMap(q => q.t === 'box' && q.role === 'step' ? [q.box.y] : [])).size, rows = count(usual);
-  if (main.length < 4 || rows < 2 || usual.area.w < 3 * usual.area.h || !items(m, 'state').find(x => x.id === end)!.flags.has('final') || m.links.some(l => l.from === end || l.to === end && l.from !== main.at(-2))) return usual;
-  const other = best(main.slice(0, -1)); return other.area.w < usual.area.w && count(other) <= rows ? other : usual;
+  const back = m.links.filter(l => l.from === end), final = items(m, 'state').find(x => x.id === end)?.flags.has('final');
+  if (main.length < 4 || final && (rows < 2 || usual.area.w < 3 * usual.area.h) || !final && !(back.length && back.every(l => l.flags.has('return') && main.includes(l.to) && l.to !== end)) || m.links.some(l => l.to === end && l.from !== main.at(-2))) return usual;
+  const other = best(main.slice(0, -1)); return other.area.w < usual.area.w && count(other) <= Math.max(rows, final ? 0 : 2) ? other : usual;
 }
 
 function draw(m: Model, style: Style, free: boolean, main: string[]): Drawing | null {

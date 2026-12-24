@@ -37,8 +37,8 @@
 <text x="198" y="153.34" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">41</text>
 <rect x="340" y="150.83" width="16" height="9.5" rx="2" fill="#173a63"/>
 <text x="348" y="159" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">40</text>
-<rect x="490" y="156.5" width="16" height="9.5" rx="2" fill="#173a63"/>
-<text x="498" y="164.67" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">39</text>
+<rect x="490" y="176" width="16" height="9.5" rx="2" fill="#173a63"/>
+<text x="498" y="184.17" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">39</text>
 <path d="M 655 171 L 672 171" fill="none" stroke="#8fd3ff" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="694" y="175" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">39</text>
 <text x="704" y="175" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Web</text>

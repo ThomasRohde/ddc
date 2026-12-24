@@ -23,8 +23,6 @@
 <circle cx="130.85" cy="204.74" r="4" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
 <text x="257" y="220" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2</text>
 <text x="257" y="180" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4</text>
-<text x="257" y="140" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">6</text>
-<text x="257" y="100" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">8</text>
 <text x="257" y="60" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10</text>
 <text x="264" y="34.98" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Speed</text>
 <text x="469.43" y="181.66" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Cost</text>
