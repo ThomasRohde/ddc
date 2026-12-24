@@ -8,7 +8,7 @@ stage "Payment fails"
 stage "Retry"
   customer "Waits"
   frontstage "Not applicable"
-  backstage "Retry job" "every 4 hours" focal
+  backstage "Retry job" "every 4 hours" focal "The customer waits for this job"
   support "Card network"
 stage "Tell customer"
   evidence "Email"

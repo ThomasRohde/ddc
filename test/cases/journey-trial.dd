@@ -1,0 +1,26 @@
+journey "Trial to paid: the first week"
+about "The trial goes well until the report export stops without a warning."
+persona "Dana, finance lead in a small company"
+
+stage "Sign up" feeling high
+  action "Creates a workspace"
+  touchpoint "Sign-up form"
+stage "First run" feeling neutral
+  action "Imports the first dataset from a spreadsheet"
+  touchpoint "Start guide"
+  note "12 minutes on average"
+stage "Invite the team" feeling high
+  action "Adds three people"
+  touchpoint "Email"
+stage "Hit the limit" feeling low
+  action "Export stops in the middle of a report"
+  touchpoint "Message in the app"
+  note "4 of 10 people leave here"
+  pain "No warning at 80%"
+  pain "The price page is three clicks away"
+stage "Ask for help" feeling low
+  action "Writes to support"
+  touchpoint "Chat"
+stage "Upgrade" feeling neutral
+  action "Selects the annual plan"
+  touchpoint "Invoice page"

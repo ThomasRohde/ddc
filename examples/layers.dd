@@ -3,6 +3,6 @@ about "The API layer is the only way to the data."
 axis "Abstraction"
 
 layer "Web app" "React" tag "L4"
-layer "API" "one entry point" tag "L3" focal
+layer "API" "one entry point" tag "L3" focal "The only way to the data"
 layer "Services" "Java" tag "L2"
 layer "Data" "PostgreSQL" tag "L1"

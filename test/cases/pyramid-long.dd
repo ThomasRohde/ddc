@@ -1,0 +1,9 @@
+pyramid "What the board must decide"
+about "The board decides the few subjects at the top."
+
+layer "Company strategy and purpose" "once each year, by the full board" focal
+layer "Annual budget"
+layer "Large investments" "more than EUR 5 million"
+layer "Department plans" "each quarter"
+layer "Team goals" "each month"
+layer "Daily work"

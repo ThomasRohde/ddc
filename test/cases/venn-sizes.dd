@@ -1,0 +1,5 @@
+venn "Who uses both products"
+about "One of five app users also uses the web shop."
+set app "App users" "monthly" size 12000
+set web "Web shop users" size 4000
+overlap app web "Use both" focal

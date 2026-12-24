@@ -1,0 +1,9 @@
+requirement-traceability "Evidence for the audit"
+about "One requirement has a test but no design, and one has nothing."
+
+requirement "REQ-01" "Keep the source of each decision for seven years" source "Review brief" citation "section 1"
+  satisfied "DES-01" "Decision record"
+  verified "TST-01" "Source link check"
+requirement "REQ-02" "Show missing evidence" source "Review brief" citation "section 2"
+  verified "TST-02" "Check that a gap is visible on the coverage page"
+requirement "REQ-03" "Export all trace numbers" source "Letter from the regulator" citation "2026-11-02" focal

@@ -5,7 +5,7 @@ import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts
 import { isFocal, textMark, type Drawing, type LegendEntry } from './common.ts';
 
 /** Boxes that contain other things. A text can be in them, but not on their border. */
-const AREAS: BoxRole[] = ['zone', 'admin', 'network', 'phase', 'fragment', 'compartment'];
+const AREAS: BoxRole[] = ['zone', 'admin', 'network', 'phase', 'fragment', 'compartment', 'level', 'focus'];
 const edges = (b: Box): Box[] => [{ ...b, h: 0 }, { ...b, y: b.y + b.h, h: 0 }, { ...b, w: 0 }, { ...b, x: b.x + b.w, w: 0 }];
 
 /** The places that the marks use. */
