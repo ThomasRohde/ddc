@@ -1,0 +1,21 @@
+route-strip "North corridor"
+about "A fibre route with seven sites. Most of the longest span is not shown."
+unit "m"
+
+site "Exchange" at 0 as terminal basis surveyed
+site "Chamber 1" at 80 as chamber basis measured
+site "Bridge" at 320 as support basis surveyed
+site "Joint C" at 680 as junction basis measured
+site "Cabinet" at 2500 as enclosure basis measured
+site "Pump station" at 2780 as station basis surveyed
+site "Harbour" at 2989 as terminal basis surveyed focal "The last 209 m are not built"
+drop "School" at 160 basis estimated
+drop "Clinic" at 440 basis measured
+drop "Farm" at 2643 basis estimated
+span 0 to 80 as indoor basis measured
+span 80 to 320 as duct basis surveyed
+span 320 to 680 as aerial basis measured
+span 680 to 2500 as buried basis estimated
+span 2500 to 2780 as surface basis measured
+span 2780 to 2989 as subsea basis estimated
+break 800 to 2387

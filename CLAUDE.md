@@ -21,9 +21,9 @@ The text goes through four steps. Each step knows nothing about the next one.
 
 Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed. If a drawing without areas is wider than a page, `graph.ts` also tries drawings that turn into a new row.
 
-Most types with boxes and arrows use the same parts too. If the text gives the column of a node (a zone, a phase or a stage), give `cols` to `graph.ts`. With `even`, an arrow goes around a zone that it does not stop in. `arrowMarks` and `arrowLegend` draw the arrows, `bands` in `common.ts` draws the wide bars below a drawing, `symbol` draws the ends of an ER or UML line, and `laneMarks` in `swimlane.ts` draws lanes.
+Most types with boxes and arrows use the same parts too. If the text gives the column of a node (a zone, a phase or a stage), give `cols` to `graph.ts`. With `even`, an arrow goes around a zone that it does not stop in. `arrowMarks` and `arrowLegend` draw the arrows, `bands` in `common.ts` draws the wide bars below a drawing, `lineEnd` draws the ends of an ER or UML line, and `laneMarks` in `swimlane.ts` draws lanes.
 
-`note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`. The entry of the legend is the one with `focal`.
+`note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
 
 ## Rules
 

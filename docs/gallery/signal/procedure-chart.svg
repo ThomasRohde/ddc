@@ -1,0 +1,75 @@
+<svg viewBox="0 0 856 592" width="856" height="592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="procedure-chart-title procedure-chart-desc">
+<title id="procedure-chart-title">Expense claim</title>
+<desc id="procedure-chart-desc">The claim waits two days for approval. Then finance files it.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="procedure-chart-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="procedure-chart-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polyline points="1,1 11,5.13 1,9.25" fill="none" stroke="#3f4d6b" stroke-width="2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="252" y="48" width="136" height="472" rx="12" fill="rgba(233,237,246,0.55)"/>
+<text x="264" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Requester</text>
+<rect x="396" y="48" width="136" height="472" rx="12" fill="rgba(233,237,246,0.55)"/>
+<text x="408" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Approver</text>
+<rect x="540" y="48" width="292" height="472" rx="12" fill="rgba(233,237,246,0.55)"/>
+<text x="552" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Finance office</text>
+<line x1="24" y1="48" x2="832" y2="48" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="78" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">01</text>
+<text x="56" y="78" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Completes claim</text>
+<text x="56" y="94" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Employee</text>
+<line x1="24" y1="108" x2="832" y2="108" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="138" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">02</text>
+<text x="56" y="138" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Takes claim to</text>
+<text x="56" y="156" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">approver</text>
+<text x="56" y="173" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Employee</text>
+<line x1="24" y1="184" x2="832" y2="184" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="214" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">03</text>
+<text x="56" y="214" fill="#c81d4e" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waits for a</text>
+<text x="56" y="232" fill="#c81d4e" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">signature</text>
+<text x="56" y="249" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Manager, 2 days</text>
+<text x="56" y="267" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">The longest wait</text>
+<line x1="24" y1="280" x2="832" y2="280" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="310" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">04</text>
+<text x="56" y="310" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Checks receipt</text>
+<text x="56" y="326" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Manager</text>
+<line x1="24" y1="340" x2="832" y2="340" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="370" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">05</text>
+<text x="56" y="370" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Sends to finance</text>
+<text x="56" y="386" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Manager</text>
+<line x1="24" y1="400" x2="832" y2="400" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="430" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">06</text>
+<text x="56" y="430" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Writes voucher</text>
+<text x="56" y="446" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Clerk</text>
+<line x1="274" y1="82" x2="274" y2="121" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 274,142 L 274,152 Q 274,162 284,162 L 406,162 Q 418,162 418,174 L 418,197" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#procedure-chart-arrow)"/>
+<line x1="418" y1="218" x2="418" y2="293" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="418" y1="314" x2="418" y2="353" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 418,374 L 418,384 Q 418,394 428,394 L 552.5,394 Q 562,394 562,403.5 L 562,413" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#procedure-chart-arrow)"/>
+<line x1="562" y1="434" x2="562" y2="473" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="702" y1="434" x2="702" y2="454" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 562,434 L 562,444 Q 562,454 572,454 L 698,454" fill="none" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#procedure-chart-arrow1)"/>
+<text x="24" y="555" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Documents</text>
+<text x="136" y="555" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<text x="269" y="555" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">1 copy. At the end: Filed for 5 years</text>
+<path d="M 265.2 63.2 L 282.8 63.2 L 282.8 80.8 L 265.2 80.8 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="292" y="78" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Created</text>
+<text x="292" y="93" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<path d="M 269.5 122 L 278.5 122 L 278.5 132 L 284.5 132 L 274 143 L 263.5 132 L 269.5 132 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="292" y="138" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Moved</text>
+<text x="292" y="153" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<path d="M 410 199.2 L 418 199.2 A 8.8 8.8 0 0 1 418 216.8 L 410 216.8 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="2" stroke-linejoin="round"/>
+<text x="436" y="214" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waits</text>
+<text x="436" y="229" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<path d="M 418 292.5 L 429.5 304 L 418 315.5 L 406.5 304 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="436" y="310" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Inspected</text>
+<text x="436" y="325" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<path d="M 413.5 354 L 422.5 354 L 422.5 364 L 428.5 364 L 418 375 L 407.5 364 L 413.5 364 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="436" y="370" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Moved</text>
+<text x="436" y="385" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<path d="M 693.2 415.2 L 710.8 415.2 L 710.8 432.8 L 693.2 432.8 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="720" y="430" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Created</text>
+<text x="720" y="445" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Payment voucher</text>
+<path d="M 554 414 L 561 414 L 572 424 L 561 434 L 554 434 L 564 424 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="580" y="430" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data copied</text>
+<text x="580" y="445" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+<circle cx="702" cy="454" r="4" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<path d="M 562 494.5 L 573 475.5 L 551 475.5 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="580" y="490" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Filed</text>
+<text x="580" y="505" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
+</svg>

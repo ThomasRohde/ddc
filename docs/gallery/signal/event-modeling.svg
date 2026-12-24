@@ -1,0 +1,31 @@
+<svg viewBox="0 0 852 396" width="852" height="396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="event-modeling-title event-modeling-desc">
+<title id="event-modeling-title">Place an order</title>
+<desc id="event-modeling-desc">A customer places an order, pays it, and sees its status.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="event-modeling-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="228" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">01</text>
+<text x="228" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Order</text>
+<text x="468" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">02</text>
+<text x="468" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pay</text>
+<text x="708" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">03</text>
+<text x="708" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ship</text>
+<rect x="24" y="76" width="804" height="88" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="124" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Command</text>
+<rect x="24" y="180" width="804" height="88" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="228" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Event</text>
+<rect x="24" y="284" width="804" height="88" rx="12" fill="rgba(233,237,246,0.50)"/>
+<text x="36" y="332" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">View</text>
+<line x1="228" y1="152" x2="228" y2="192" stroke="#3f4d6b" stroke-width="2" marker-end="url(#event-modeling-arrow)"/>
+<line x1="228" y1="256" x2="228" y2="296" stroke="#3f4d6b" stroke-width="2" marker-end="url(#event-modeling-arrow)"/>
+<rect x="120" y="88" width="216" height="64" rx="8" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="228" y="125" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Place order</text>
+<rect x="120" y="192" width="216" height="64" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="228" y="229" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Order placed</text>
+<rect x="120" y="296" width="216" height="64" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5"/><text x="228" y="333" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Open orders</text>
+<line x1="468" y1="152" x2="468" y2="192" stroke="#3f4d6b" stroke-width="2" marker-end="url(#event-modeling-arrow)"/>
+<line x1="468" y1="256" x2="468" y2="296" stroke="#3f4d6b" stroke-width="2" marker-end="url(#event-modeling-arrow)"/>
+<rect x="360" y="88" width="216" height="64" rx="8" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="468" y="125" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pay order</text>
+<rect x="360" y="192" width="216" height="64" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="468" y="220" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payment received</text><text x="468" y="240" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shipping waits for this</text>
+<rect x="360" y="296" width="216" height="64" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5"/><text x="468" y="333" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Paid orders</text>
+<line x1="708" y1="152" x2="708" y2="192" stroke="#3f4d6b" stroke-width="2" marker-end="url(#event-modeling-arrow)"/>
+<rect x="600" y="88" width="216" height="64" rx="8" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="708" y="125" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ship order</text>
+<rect x="600" y="192" width="216" height="64" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="708" y="229" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Order shipped</text>
+</svg>

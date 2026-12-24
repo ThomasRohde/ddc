@@ -3,23 +3,27 @@ import { heatmap, marimekko, treemap, unitGrid } from './area.ts';
 import { architecture } from './architecture.ts';
 import { architectureDelta } from './architecture-delta.ts';
 import { scheduleNetwork } from './schedule-network.ts';
-import { bar, dumbbell, stackedBar } from './bar.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
+import { bar, dumbbell, stackedBar } from './bar.ts';
 import type { Layout } from './common.ts';
 import { dbSchema } from './db-schema.ts';
 import { dependency } from './dependency.ts';
+import { eventModeling } from './event-modeling.ts';
 import { exploded } from './exploded.ts';
 import { fishbone } from './fishbone.ts';
 import { flowchart } from './flowchart.ts';
 import { gantt } from './gantt.ts';
+import { gitGraph } from './git-graph.ts';
 import { journey } from './journey.ts';
 import { kanban } from './kanban.ts';
 import { bump, line, ridgeline, slopegraph } from './line.ts';
 import { nested } from './nested.ts';
 import { packetStructure } from './packet-structure.ts';
+import { procedureChart } from './procedure-chart.ts';
 import { funnel, layers, pyramid } from './pyramid.ts';
 import { quadrant, scenarios } from './position.ts';
 import { requirementTraceability } from './requirement-traceability.ts';
+import { routeStrip } from './route-strip.ts';
 import { polar, radar } from './round.ts';
 import { sankey } from './sankey.ts';
 import { sbgn } from './sbgn.ts';
@@ -28,9 +32,11 @@ import { securityMatrix } from './security-matrix.ts';
 import { sequence } from './sequence.ts';
 import { serviceBlueprint } from './service-blueprint.ts';
 import { state } from './state.ts';
+import { steps } from './steps.ts';
 import { storyMap } from './story-map.ts';
 import { streamgraph } from './streamgraph.ts';
 import { swimlane } from './swimlane.ts';
+import { timeline } from './timeline.ts';
 import { orgChart, tree } from './tree.ts';
 import { venn } from './venn.ts';
 import { waterfall } from './waterfall.ts';
@@ -53,5 +59,6 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
   er, loop, medallion, wardley, 'arc-diagram': arcDiagram, 'uml-class': umlClass,
   deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process, 'architecture-delta': architectureDelta, 'schedule-network': scheduleNetwork,
+  timeline, 'route-strip': routeStrip, steps, 'git-graph': gitGraph, 'procedure-chart': procedureChart, 'event-modeling': eventModeling,
   heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
   quadrant, scenarios, exploded };

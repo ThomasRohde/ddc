@@ -1,10 +1,9 @@
 import type { Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, items, labelSize, labelMark, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { DATES, isFocal, items, labelSize, labelMark, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 
-const DAY = 86400000, MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const day = (s: string) => Date.parse(s + 'T00:00:00Z') / DAY, of = (d: number) => new Date(d * DAY), first = (y: number, m: number) => Date.UTC(y, m, 1) / DAY;
+const { day, of, first, MONTHS } = DATES;
 
 export function gantt(m: Model, style: Style): Drawing {
   const phases = items(m, 'phase'), tasks = items(m, 'task'), markers = items(m, 'marker'), start = (t: typeof tasks[0]) => day(t.args[1]), end = (t: typeof tasks[0]) => day(t.props.to) + 1;

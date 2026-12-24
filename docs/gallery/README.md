@@ -402,6 +402,26 @@ Source: [`er.dd`](../../examples/er.dd)
 
 ![er in the signal style](signal/er.svg)
 
+## event-modeling
+
+Source: [`event-modeling.dd`](../../examples/event-modeling.dd)
+
+**editorial**
+
+![event-modeling in the editorial style](editorial/event-modeling.svg)
+
+**editorial-dark**
+
+![event-modeling in the editorial-dark style](editorial-dark/event-modeling.svg)
+
+**blueprint**
+
+![event-modeling in the blueprint style](blueprint/event-modeling.svg)
+
+**signal**
+
+![event-modeling in the signal style](signal/event-modeling.svg)
+
 ## exploded
 
 Source: [`exploded.dd`](../../examples/exploded.dd)
@@ -501,6 +521,26 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 **signal**
 
 ![gantt in the signal style](signal/gantt.svg)
+
+## git-graph
+
+Source: [`git-graph.dd`](../../examples/git-graph.dd)
+
+**editorial**
+
+![git-graph in the editorial style](editorial/git-graph.svg)
+
+**editorial-dark**
+
+![git-graph in the editorial-dark style](editorial-dark/git-graph.svg)
+
+**blueprint**
+
+![git-graph in the blueprint style](blueprint/git-graph.svg)
+
+**signal**
+
+![git-graph in the signal style](signal/git-graph.svg)
 
 ## heatmap
 
@@ -782,6 +822,26 @@ Source: [`polar.dd`](../../examples/polar.dd)
 
 ![polar in the signal style](signal/polar.svg)
 
+## procedure-chart
+
+Source: [`procedure-chart.dd`](../../examples/procedure-chart.dd)
+
+**editorial**
+
+![procedure-chart in the editorial style](editorial/procedure-chart.svg)
+
+**editorial-dark**
+
+![procedure-chart in the editorial-dark style](editorial-dark/procedure-chart.svg)
+
+**blueprint**
+
+![procedure-chart in the blueprint style](blueprint/procedure-chart.svg)
+
+**signal**
+
+![procedure-chart in the signal style](signal/procedure-chart.svg)
+
 ## process
 
 Source: [`process.dd`](../../examples/process.dd)
@@ -901,6 +961,26 @@ Source: [`ridgeline.dd`](../../examples/ridgeline.dd)
 **signal**
 
 ![ridgeline in the signal style](signal/ridgeline.svg)
+
+## route-strip
+
+Source: [`route-strip.dd`](../../examples/route-strip.dd)
+
+**editorial**
+
+![route-strip in the editorial style](editorial/route-strip.svg)
+
+**editorial-dark**
+
+![route-strip in the editorial-dark style](editorial-dark/route-strip.svg)
+
+**blueprint**
+
+![route-strip in the blueprint style](blueprint/route-strip.svg)
+
+**signal**
+
+![route-strip in the signal style](signal/route-strip.svg)
 
 ## sankey
 
@@ -1102,6 +1182,26 @@ Source: [`state.dd`](../../examples/state.dd)
 
 ![state in the signal style](signal/state.svg)
 
+## steps
+
+Source: [`steps.dd`](../../examples/steps.dd)
+
+**editorial**
+
+![steps in the editorial style](editorial/steps.svg)
+
+**editorial-dark**
+
+![steps in the editorial-dark style](editorial-dark/steps.svg)
+
+**blueprint**
+
+![steps in the blueprint style](blueprint/steps.svg)
+
+**signal**
+
+![steps in the signal style](signal/steps.svg)
+
 ## story-map
 
 Source: [`story-map.dd`](../../examples/story-map.dd)
@@ -1161,6 +1261,26 @@ Source: [`swimlane.dd`](../../examples/swimlane.dd)
 **signal**
 
 ![swimlane in the signal style](signal/swimlane.svg)
+
+## timeline
+
+Source: [`timeline.dd`](../../examples/timeline.dd)
+
+**editorial**
+
+![timeline in the editorial style](editorial/timeline.svg)
+
+**editorial-dark**
+
+![timeline in the editorial-dark style](editorial-dark/timeline.svg)
+
+**blueprint**
+
+![timeline in the blueprint style](blueprint/timeline.svg)
+
+**signal**
+
+![timeline in the signal style](signal/timeline.svg)
 
 ## tree
 
