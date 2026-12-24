@@ -77,3 +77,11 @@ test('the reason for the focus is near its item or in the legend', () => {
   for (const { name, text } of examples) { const why = text.match(/focal "([^"]+)"/)?.[1]; if (!why) continue; for (const style of Object.keys(STYLES)) for (const word of why.split(' ')) assert.ok(draw(text, { style }).svg.split('</desc>')[1].includes(word), `${name} in ${style} does not show "${why}"`); }
   assert.match(check(plan.replace('Decides the date', 'x'.repeat(41))).errors[0].msg, /41 characters/);
 });
+
+test('the drawing shows the facts that the text has', () => {
+  const svg = (text: string) => draw(text).svg.split('</desc>')[1], has = (text: string, ...facts: string[]) => { for (const f of facts) assert.ok(svg(text).includes(`>${f}<`), f); };
+  has('gantt "A"\nabout "B."\nphase "C"\n  task "D" 2027-01-04 to 2027-01-15\nmarker "E" 2027-01-18', '4 Jan \u2013 15 Jan', 'E · 18 JAN');
+  has('sankey "A"\nabout "B."\nunit "GWh"\nstage "S"\n  node a "A1"\nstage "T"\n  node b "B1"\n  node c "C1"\nstage "U"\n  node d "D1"\na -> b 7\na -> c 5\nb -> d 7\nc -> d 5', '7', '5', '12 GWh');
+  has('streamgraph "A"\nabout "B."\nunit "u"\ncolumns "1" "2" "3"\nseries "X" 3 4 26\nseries "Y" 20 15 10', '3', '26', '20', '10', 'Total 23', 'Total 36');
+  has('axonometric-plan "A"\nabout "B."\nunit "cm"\nplate 600 400\nroom "R" at 0 0 size 600 400\n  box "Table" at 100 100 size 200 160', '600 × 400 cm', 'Table 200 × 160', 'Floor 600 × 400 cm');
+});

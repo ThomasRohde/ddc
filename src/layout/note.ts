@@ -47,6 +47,6 @@ export function explain(d: Drawing, m: Model, s: Style): Drawing {
     // A reason in the drawing also explains the colour, so the legend does not.
     const mine = (e: LegendEntry) => 'focal' in e && !!e.focal && (link === 'line' in e || link && 'area' in e && !m.items.some(isFocal)), first = legend.find(mine);
     if (left.length) { const text = left.join('. '); if (first) legend = legend.map(e => e === first ? { ...e, text: 'area' in e && e.area === 'layer' ? `${e.text}. ${text}` : text } : e); else legend.push(link ? { line: 'flow', focal: true, text } : { box: 'service', focal: true, text }); }
-    else if (list.every(x => x.props.why)) legend = legend.filter(e => !mine(e)); }
+    else if (list.every(x => x.props.why)) legend = legend.filter(e => !mine(e) || 'area' in e && e.area === 'layer'); }
   return { ...d, marks, area, legend };
 }
