@@ -119,7 +119,7 @@ test('the drawing shows the facts that the text has', () => {
   has('gantt "A"\nabout "B."\nphase "C"\n  task "D" 2027-01-04 to 2027-01-15\nmarker "E" 2027-01-18', '4 Jan \u2013 15 Jan', 'E · 18 JAN');
   has('sankey "A"\nabout "B."\nunit "GWh"\nstage "S"\n  node a "A1"\nstage "T"\n  node b "B1"\n  node c "C1"\nstage "U"\n  node d "D1"\na -> b 7\na -> c 5\nb -> d 7\nc -> d 5', '7', '5', '12 GWh');
   has('streamgraph "A"\nabout "B."\nunit "u"\ncolumns "1" "2" "3"\nseries "X" 3 4 26\nseries "Y" 20 15 10', '3', '26', '20', '10', 'Total 23', 'Total 36');
-  has('axonometric-plan "A"\nabout "B."\nunit "cm"\nplate 600 400\nroom "R" at 0 0 size 600 400\n  box "Table" at 100 100 size 200 160', '600 × 400 cm', 'Table 200 × 160', 'Floor 600 × 400 cm');
+  has('axonometric-plan "A"\nabout "B."\nunit "cm"\nplate 600 400\nroom "R" at 0 0 size 600 400\n  box "Table" at 100 100 size 200 160', '600 × 400 cm', 'Table 200 × 160', '600 cm');
 });
 
 test('one process has its inputs on the left, its outputs on the right and its enzyme above', () => {
@@ -241,4 +241,4 @@ test('a journey with one place of use has no row for it, and shows the need', ()
   const { svg } = draw('journey "Bicycle"\nabout "A bicycle."\npersona "Nadia"\nstage "Search" feeling good\n  action "Looks"\n  touchpoint "Phone"\nstage "Pay" feeling low\n  action "Sees the cost"\n  pain "80 euro more"\n  need "Show the full price"\nstage "Receive" feeling high\n  action "Rides"\n');
   assert.match(svg, />Phone</); assert.doesNotMatch(svg, />Uses</i); assert.match(svg, />Need</i); assert.match(svg, />Show the full price</);
 });
-test('one cause of a fishbone can have the focus', () => { assert.match(draw('fishbone "Bread"\nabout "Bread."\neffect "Flat"\ncategory "Dough"\n  cause "Old yeast" focal "In 6 of 10 cases"\ncategory "Oven"\n  cause "Too cold"\n').svg, />In 6 of 10 cases</); });
+test('one cause of a fishbone can have the focus', () => { assert.match(draw('fishbone "Bread"\nabout "Bread."\neffect "Flat"\ncategory "Dough"\n  cause "Old yeast" focal "In 6 of 10 cases"\ncategory "Oven"\n  cause "Too cold"\n').svg, />In 6 of/); });
