@@ -150,3 +150,11 @@ test('the program calculates the best option and the kind of each loop', () => {
   const debt = check(cases.find(c => c.name === 'causal-shared')!.text).model; assert.deepEqual(debt.items.filter(x => x.kind === 'loop').map(l => loopKind(debt, l)), ['B', 'R', 'R']);
 });
 test('the factors, signs and names of a causal loop have a clear place', () => { for (const text of randomDiagrams(52, 24, [NEW[5]])) for (const style of ['editorial', 'signal']) assert.equal(causalLoop(check(text).model, STYLES[style]).crowded, 0, text); });
+test('side states are in one row, and each has its end ring near it', () => {
+  for (const style of Object.keys(STYLES)) { const { scene } = draw('state "Loan"\nabout "A loan."\nstate new "New" initial\nstate chk "In review"\nstate wait "Papers missing" focal\nstate ok "Approved"\nstate paid "Paid out" final\nstate no "Refused" final\nmain new -> chk -> ok -> paid\nnew -> chk "open"\nchk -> wait "ask"\nwait -> chk "papers arrive" return\nchk -> ok "accept"\nok -> paid "send"\nnew -> no "too young"\n', { style });
+    const rows = new Set(scene.marks.flatMap(m => m.t === 'box' && m.role === 'step' ? [m.box.y] : [])); assert.equal(rows.size, 2, style); assert.equal(scene.marks.filter(m => m.t === 'circle' && m.role === 'ring').length, 2); }
+});
+test('each item of a plan has its name', () => {
+  for (const style of Object.keys(STYLES)) { const { svg, warnings } = draw('axonometric-plan "Shop"\nabout "A shop."\nunit "cm"\nplate 700 450\nroom "Front" at 0 0 size 440 450\n  box "Till" at 40 300 size 30 30\nroom "Parts" at 450 0 size 250 450 focal "Only staff"\n  rack "Parts rack" at 480 40 size 50 180\n  rack "Tyre rack" at 640 200 size 50 180\n  box "Safe" at 660 10 size 30 30\nwall at 440 0 to 450 450\n', { style });
+    assert.deepEqual(warnings, []); for (const name of ['Till', 'Parts rack', 'Tyre rack', 'Safe']) assert.match(svg, new RegExp(`>${name}`), `${name} in ${style}`); }
+});
