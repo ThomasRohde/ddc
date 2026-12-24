@@ -64,8 +64,7 @@ export const examplesOf = (type: string) => Object.keys(EXAMPLES).filter(n => ty
 // ---------------------------------------------------------------- pages
 export const MAIN = `ddc: makes a diagram from a short text file. The text says what the diagram means, and the program draws it.
 ${DRAWN.length === Object.keys(TYPES).length ? '' : `
-This version draws ${DRAWN.length} types: ${DRAWN.join(', ')}.
-It only checks the other types.
+This version draws ${DRAWN.length} of the ${Object.keys(TYPES).length} types. It only checks the other types. ddc help types shows which.
 `}
 To make a diagram:
   1. ddc help types         choose a diagram type
@@ -103,12 +102,13 @@ const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...l
 const uses = (names: string[]) => names.map((n): [string, string] => [n, TYPES[n].use]);
 
 function types(): string {
-  const rest = Object.keys(TYPES).filter(n => !DRAWN.includes(n)), families = [...new Set(rest.map(n => TYPES[n].family))];
+  const rest = Object.keys(TYPES).filter(n => !DRAWN.includes(n));
+  const list = (names: string[]) => [...new Set(names.map(n => TYPES[n].family))].map(f => `  ${f}\n${rows(uses(names.filter(n => TYPES[n].family === f)), '    ')}`).join('\n');
   return `Types that this version draws:
-${rows(uses(Object.keys(TYPES).filter(n => DRAWN.includes(n))))}
+${list(Object.keys(TYPES).filter(n => DRAWN.includes(n)))}
 ${rest.length ? `
 Types that this version only checks. It finds their errors, but it cannot draw them:
-${families.map(f => `  ${f}\n${rows(uses(rest.filter(n => TYPES[n].family === f)), '    ')}`).join('\n')}
+${list(rest)}
 ` : ''}
 Next: ddc help <type>
 `;

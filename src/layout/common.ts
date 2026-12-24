@@ -1,6 +1,6 @@
 // Parts that all layouts use.
 import type { Item, Model } from '../language/check.ts';
-import { near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
+import { move, near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
 import { lineHeight, tagSize, textLength, textWidth, wrap, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
@@ -47,14 +47,6 @@ export function chip(s: Style, text: string, right: number, y: number): Mark[] {
   const w = chipWidth(s, text), h = snap(s.text.chip.size + 5); return [{ t: 'box', role: 'chip', box: { x: right - w, y: y - h / 2, w, h } }, textMark('chip', text, right - w / 2, middle(s, 'chip', y - h / 2, h), { anchor: 'middle' })];
 }
 export const chipWidth = (s: Style, text: string) => snap(textWidth(s, 'chip', text) + 8);
-function move(m: Mark, dx: number, dy: number): Mark {
-  const b = (x: Box): Box => ({ ...x, x: x.x + dx, y: x.y + dy }), p = (q: { x: number; y: number }) => ({ x: q.x + dx, y: q.y + dy });
-  if (m.t === 'group') return { ...m, origin: m.origin && p(m.origin), marks: m.marks.map(q => move(q, dx, dy)) };
-  if (m.t === 'circle') return { ...m, at: p(m.at) };
-  if (m.t === 'area') return { ...m, path: m.path.map(([c, ...v]) => c === 'A' ? [c, ...v.slice(0, 5), v[5] + dx, v[6] + dy] : [c, ...v.map((n, i) => n + (i % 2 ? dy : dx))]) };
-  return m.t === 'box' ? { ...m, box: b(m.box) } : m.t === 'line' ? { ...m, points: m.points.map(p), hops: m.hops?.map(p) } : { ...m, at: p(m.at), mask: m.mask && b(m.mask) };
-}
-
 /** The text of a node with a fixed width, and the smallest height for it. */
 export function fit(s: Style, name: string, sub: string | null | undefined, w: number, tag?: string): { name: string[]; sub: string[]; h: number } {
   const max = w - 2 * s.node.pad, lines = { name: wrap(s, 'name', name, max), sub: sub ? wrap(s, 'sub', sub, max) : [] };

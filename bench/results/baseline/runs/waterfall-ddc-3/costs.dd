@@ -1,0 +1,10 @@
+waterfall "Salaries drive the rise in operating costs, 2025 to 2026"
+about "Operating costs grow from 120 to 131 million euros. Salaries, at +14 million, are the main cause."
+unit "EUR million"
+
+total "2025 costs" 120
+change "Salaries" +14 focal
+change "Licences" +5
+change "Travel" -3
+change "Offices" -5
+total "2026 costs" 131

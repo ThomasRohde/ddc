@@ -8,7 +8,7 @@ export const PALETTE = ['paper', 'surface', 'ink', 'muted', 'soft', 'accent', 'l
 export type Palette = Record<typeof PALETTE[number], string>;
 export type FontRole = 'title' | 'sans' | 'mono';
 export type TextLook = { font: FontRole; size: number; weight?: number; tracking?: number; upper?: boolean; color: string };
-export type BoxLook = { fill: string; stroke: string; width?: number; dash?: string; radius?: number; shape?: 'rect' | 'pill' | 'cylinder' | 'cut'; name?: string; sub?: string };
+export type BoxLook = { fill: string; stroke: string; width?: number; dash?: string; radius?: number; shape?: 'rect' | 'pill' | 'cylinder' | 'cut' | 'diamond' | 'chevron'; name?: string; sub?: string };
 export type LineLook = { stroke: string; width?: number; dash?: string; arrow?: 'filled' | 'open' };
 export type AreaLook = { fill: string; stroke?: string; width?: number; /** Fill and stroke of a focal shape. */ focal?: string; focalStroke?: string };
 export type Style = {
@@ -73,7 +73,7 @@ export const lineLook = (s: Style, role: LineRole, focal?: boolean): LineLook =>
 export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: number }): AreaLook {
   const a = s.areas[m.role], focal = m.focal && !!a.focal; return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : a.fill, stroke: m.focal && a.focalStroke || a.stroke };
 }
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'];
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {
@@ -97,7 +97,7 @@ export function checkStyle(style: Style): string[] {
   const paper = style.palette.paper, weak = (path: string, fg: string, bg: string, min: number) => { const c = contrast(fg, bg); if (c < min) out.push(`${path} is too weak: contrast ${c.toFixed(1)}, and the minimum is ${min}. Make it darker or lighter.`); };
   for (const [k, t] of Object.entries(style.text)) weak(`text.${k}`, solid(style, t.color, paper), paper, 4.5);
   weak('focal.text', solid(style, style.focal.text, paper), paper, 4.5);
-  for (const role of NODE_ROLES) for (const focal of [false, true]) { const b = boxLook(style, role, focal), bg = solid(style, b.fill, paper), p = `boxes.${role}${focal ? ' (focal)' : ''}`;
+  for (const role of NODE_ROLES) for (const focal of role === 'hub' || role === 'stage' ? [false] : [false, true]) { const b = boxLook(style, role, focal), bg = solid(style, b.fill, paper), p = `boxes.${role}${focal ? ' (focal)' : ''}`;
     weak(`${p} name`, solid(style, b.name ?? style.text.name.color, bg), bg, 4.5); weak(`${p} sub`, solid(style, b.sub ?? style.text.sub.color, bg), bg, 4.5); }
   for (const role of ['flow', 'return', 'async', 'private', 'peering'] as const) for (const focal of [false, true]) weak(`lines.${role}${focal ? ' (focal)' : ''}`, solid(style, lineLook(style, role, focal).stroke, paper), paper, 3);
   return out;
@@ -128,14 +128,16 @@ export const lineHeight = (style: Style, role: TextRole) => style.text[role].siz
 
 /** The small box with the kind of a node. It is 8 px from the top left corner. */
 export const tagSize = (style: Style, tag: string) => ({ w: snap(textWidth(style, 'chip', tag) + 8), h: snap(style.text.chip.size + 4) });
-/** The middle of the text in a node. The text goes down a little if there is a tag above it. */
-export const textMiddle = (style: Style, b: { y: number; h: number }, tag?: string) => b.y + b.h / 2 + (tag ? (tagSize(style, tag).h + 4) / 2 : 0);
+/** What a node has in addition to its name: a tag and a badge at the top, and space for other marks at the bottom. */
+export type Extra = { tag?: string; badge?: string; foot?: number };
+/** The middle of the text in a node. The text goes down a little if there is a tag above it, and up if there is something below it. */
+export const textMiddle = (style: Style, b: { y: number; h: number }, x: Extra) => b.y + (b.h - (x.foot ?? 0)) / 2 + (x.tag || x.badge ? (tagSize(style, 'X').h + 4) / 2 : 0);
 
 export type NodeText = { name: string[]; sub: string[] };
 /** The size that a node needs for its text. */
-export function nodeSize(style: Style, name: string, sub?: string | null, tag?: string): NodeText & { w: number; h: number } {
+export function nodeSize(style: Style, name: string, sub?: string | null, x: Extra = {}): NodeText & { w: number; h: number } {
   const n = style.node, lines = { name: wrap(style, 'name', name, n.maxText), sub: sub ? wrap(style, 'sub', sub, n.maxText) : [] };
-  const text = Math.max(tag ? tagSize(style, tag).w - 2 * n.pad + 16 : 0, ...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
+  const text = Math.max(x.tag || x.badge ? (x.tag ? tagSize(style, x.tag).w : 0) + (x.badge ? tagSize(style, x.badge).w : 0) + (x.tag && x.badge ? 8 : 0) - 2 * n.pad + 16 : 0, ...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
   const height = lines.name.length * lineHeight(style, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(style, 'sub') : 0);
-  return { ...lines, w: Math.max(n.width, snap(text + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad + (tag ? tagSize(style, tag).h - 4 : 0), 8)) };
+  return { ...lines, w: Math.max(n.width, snap(text + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad + (x.tag || x.badge ? tagSize(style, 'X').h - 4 : 0), 8)) + (x.foot ?? 0) };
 }

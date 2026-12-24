@@ -11,7 +11,7 @@ type Node = { item: Item; look: Look; text: NodeText; h: number; kids: Node[]; d
 /** Puts the items in rows, with the top item in the middle. If the rows are too wide, the last items go in columns. If that is also too wide, the tree goes from left to right. */
 function hierarchy(tops: Item[], style: Style, look: (x: Item) => Look): { marks: Mark[]; w: number; h: number } {
   const all: Node[] = [];
-  const make = (item: Item, depth: number): Node => { const l = look(item), size = nodeSize(style, item.args[0], l.sub, l.tag), n: Node = { item, look: l, text: size, h: size.h, kids: [], depth, x: 0, y: 0, hang: false }; all.push(n); W = Math.max(W, size.w); n.kids = item.children.map(c => make(c, depth + 1)); return n; };
+  const make = (item: Item, depth: number): Node => { const l = look(item), size = nodeSize(style, item.args[0], l.sub, { tag: l.tag }), n: Node = { item, look: l, text: size, h: size.h, kids: [], depth, x: 0, y: 0, hang: false }; all.push(n); W = Math.max(W, size.w); n.kids = item.children.map(c => make(c, depth + 1)); return n; };
   let W = 0; const root = make(tops[0], 0), levels = Array.from({ length: Math.max(...all.map(n => n.depth)) + 1 }, (_, d) => Math.max(...all.filter(n => n.depth === d).map(n => n.h)));
   const width = (n: Node): number => !n.kids.length ? W : n.hang ? W + INDENT : Math.max(W, n.kids.reduce((a, k) => a + width(k), 0) + gaps(n).reduce((a, g) => a + g, 0));
   const gaps = (n: Node) => n.kids.slice(1).map((k, i) => k.kids.length || n.kids[i].kids.length ? GAP * 1.6 : GAP);

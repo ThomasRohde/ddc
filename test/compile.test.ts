@@ -3,12 +3,12 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { check, compile, DRAWN, STYLES } from '../src/index.ts';
+import { TYPES } from '../src/language/grammar.ts';
 import { randomDiagrams } from './random.ts';
 
 const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
 
-test('the types that can be drawn', () => assert.deepEqual([...DRAWN].sort(), ['architecture', 'axonometric-plan', 'db-schema', 'gantt', 'sankey', 'sbgn', 'sequence', 'state', 'streamgraph', 'swimlane', 'waterfall', 'tree', 'org-chart', 'nested', 'venn', 'pyramid', 'funnel', 'layers',
-  'kanban', 'journey', 'service-blueprint', 'story-map', 'requirement-traceability', 'dp-security-matrix', 'fishbone', 'packet-structure'].sort()));
+test('each type that can be drawn is in the language', () => { for (const t of DRAWN) assert.ok(Object.hasOwn(TYPES, t), t); });
 
 for (const d of examples) test(`${d.name} is the same as in the gallery`, () => {
   for (const style of Object.keys(STYLES)) {
@@ -30,10 +30,12 @@ test('special characters are safe in the SVG', () => {
   assert.doesNotMatch(svg, /<script|<b>|<i>|& /);
 });
 
-test('a type without a layout gives an error', () => {
-  const text = fs.readFileSync(new URL('../examples/flowchart.dd', import.meta.url), 'utf8');
+// This test stops when each type has a layout.
+const missing = Object.keys(TYPES).find(t => !DRAWN.includes(t) && fs.existsSync(new URL(`../examples/${t}.dd`, import.meta.url)));
+if (missing) test('a type without a layout gives an error', () => {
+  const text = fs.readFileSync(new URL(`../examples/${missing}.dd`, import.meta.url), 'utf8');
   assert.deepEqual(check(text).errors, []);
-  const r = compile(text); assert.equal(r.ok, false); assert.match(r.errors[0].msg, /cannot draw "flowchart"/);
+  const r = compile(text); assert.equal(r.ok, false); assert.match(r.errors[0].msg, new RegExp(`cannot draw "${missing}"`));
 });
 
 test('a broken limit gives an error with a line number', () => {

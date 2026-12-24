@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salaries drive the rise in operating costs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #f5f5f5;
+      --color-ink:    #2d3142;
+      --color-muted:  #4f5d75;
+      --color-accent: #bf4520;
+      --font-sans:    'Geist', system-ui, sans-serif;
+      --font-serif:   'Instrument Serif', serif;
+      --font-mono:    'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Operating costs · 2025 to 2026</p>
+    <h1>Salaries drive the rise in operating costs</h1>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Salaries drive the rise in operating costs</title>
+<desc id="out-desc">Operating costs rise from 120 million EUR in 2025 to 133 in 2026: salaries +14, licences +5, training +2, travel −3, offices −5. Salaries are the main cause.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="80" y1="328" x2="960" y2="328" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="80" y1="216" x2="960" y2="216" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<line x1="80" y1="104" x2="960" y2="104" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="72" y="444" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="end">0</text>
+<text x="72" y="332" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="end">40</text>
+<text x="72" y="220" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="end">80</text>
+<text x="72" y="108" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="end">120</text>
+<text x="40" y="24" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="start">Million EUR</text>
+<line x1="80" y1="40" x2="80" y2="440" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="80" y1="440" x2="960" y2="440" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="208" y1="104" x2="232" y2="104" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="120"/>
+<line x1="328" y1="65" x2="352" y2="65" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="134"/>
+<line x1="448" y1="51" x2="472" y2="51" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="139"/>
+<line x1="568" y1="45" x2="592" y2="45" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="141"/>
+<line x1="688" y1="54" x2="712" y2="54" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="138"/>
+<line x1="808" y1="68" x2="832" y2="68" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="133"/>
+<rect x="112" y="104" width="96" height="336" fill="#f5f5f5"/>
+<rect x="112" y="104" width="96" height="336" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1" data-role="total" data-value="120" data-name="2025"/>
+<text x="160" y="96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">120</text>
+<text x="160" y="464" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">2025</text>
+<rect x="232" y="65" width="96" height="39" fill="#f5f5f5"/>
+<rect x="232" y="65" width="96" height="39" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1" data-role="delta" data-value="+14" data-name="Salaries"/>
+<text x="280" y="57" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">+14</text>
+<text x="280" y="464" fill="#bf4520" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Salaries</text>
+<rect x="352" y="51" width="96" height="14" fill="#f5f5f5"/>
+<rect x="352" y="51" width="96" height="14" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="+5" data-name="Licences"/>
+<text x="400" y="43" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">+5</text>
+<text x="400" y="464" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Licences</text>
+<rect x="472" y="45" width="96" height="6" fill="#f5f5f5"/>
+<rect x="472" y="45" width="96" height="6" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="+2" data-name="Training"/>
+<text x="520" y="37" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">+2</text>
+<text x="520" y="464" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Training</text>
+<rect x="592" y="45" width="96" height="9" fill="#f5f5f5"/>
+<rect x="592" y="45" width="96" height="9" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="-3" data-name="Travel"/>
+<text x="640" y="66" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">−3</text>
+<text x="640" y="464" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Travel</text>
+<rect x="712" y="54" width="96" height="14" fill="#f5f5f5"/>
+<rect x="712" y="54" width="96" height="14" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="-5" data-name="Offices"/>
+<text x="760" y="80" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">−5</text>
+<text x="760" y="464" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Offices</text>
+<rect x="832" y="68" width="96" height="372" fill="#f5f5f5"/>
+<rect x="832" y="68" width="96" height="372" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1" data-role="total" data-value="133" data-name="2026"/>
+<text x="880" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">133</text>
+<text x="880" y="464" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">2026</text>
+<line x1="40" y1="484" x2="960" y2="484" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<rect x="80" y="500" width="16" height="12" rx="2" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1"/>
+<text x="104" y="511" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">Year total</text>
+<rect x="224" y="500" width="16" height="12" rx="2" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1"/>
+<text x="248" y="511" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">Increase, main cause</text>
+<rect x="432" y="500" width="16" height="12" rx="2" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+<text x="456" y="511" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">Increase</text>
+<rect x="568" y="500" width="16" height="12" rx="2" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="592" y="511" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">Decrease</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -3,7 +3,9 @@ import { architecture } from './architecture.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
 import type { Layout } from './common.ts';
 import { dbSchema } from './db-schema.ts';
+import { dependency } from './dependency.ts';
 import { fishbone } from './fishbone.ts';
+import { flowchart } from './flowchart.ts';
 import { gantt } from './gantt.ts';
 import { journey } from './journey.ts';
 import { kanban } from './kanban.ts';
@@ -24,6 +26,6 @@ import { orgChart, tree } from './tree.ts';
 import { venn } from './venn.ts';
 import { waterfall } from './waterfall.ts';
 
-export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan,
+export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers,
   kanban, journey, 'service-blueprint': serviceBlueprint, 'story-map': storyMap, 'requirement-traceability': requirementTraceability, 'dp-security-matrix': securityMatrix, fishbone, 'packet-structure': packetStructure };

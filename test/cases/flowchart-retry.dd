@@ -1,0 +1,20 @@
+flowchart "Card payment"
+about "A declined card can be tried again two times."
+
+start pay "Customer pays"
+step auth "Ask the bank"
+decision ok "Approved?"
+decision again "Tries left?"
+step ship "Reserve the goods"
+step mail "Tell the customer" "email"
+end done "Order placed"
+end stop "Order cancelled"
+
+pay -> auth
+auth -> ok
+ok -> ship "YES"
+ok -> again "NO"
+again -> auth "YES" return
+again -> mail "NO"
+ship -> done
+mail -> stop

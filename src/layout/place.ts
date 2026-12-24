@@ -2,7 +2,7 @@
 // arrangements and keeps the best ones. It uses its own random numbers with a fixed start, and
 // only simple arithmetic, so the result is the same on each computer.
 
-export type PNode = { id: string; group: number; lane?: number };              // group: index in groups, or -1
+export type PNode = { id: string; group: number; lane?: number; /** The last column of a wide node. Its first one is in `cols`. */ to?: number; /** Above all the other nodes. */ top?: boolean };              // group: index in groups, or -1
 export type PGroup = { parent: number; kind: string };
 export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean };
 export type Problem = {
@@ -12,6 +12,8 @@ export type Problem = {
   lanes?: number;
   /** The largest number of columns. Then the drawing can turn: an arrow can go down or back to the left. */
   turns?: number;
+  /** The column of each node, if the type gives it. Then the program tries only the rows. */
+  cols?: number[];
 };
 export type Cells = { col: number[]; row: number[]; cost: number };
 
@@ -47,8 +49,10 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
     const used = new Set(rows), next: number[] = []; let k = 0; for (let l = 0; l < p.lanes; l++) { const at = k; for (let s = 0; s < 3; s++) { next.push(k); if (used.has(l * 3 + s)) k++; } if (k === at) k++; c += Math.max(0, k - at - 1) * 24; }
     row = rows.map(r => next[r]);
   }
-  const at = new Map<number, number>(); for (let i = 0; i < n; i++) { const k = col[i] * 64 + row[i]; if (at.has(k)) c += HARD; at.set(k, i); }
-  let c0 = 99, c1 = 0, r0 = 99, r1 = 0; for (let i = 0; i < n; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); }
+  const at = new Map<number, number>(), end = (i: number) => Math.max(col[i], p.nodes[i].to ?? 0), beside = (i: number, j: number) => Math.min(Math.max(col[i], col[j]), end(i));
+  for (let i = 0; i < n; i++) for (let x = col[i]; x <= end(i); x++) { const k = x * 64 + row[i]; if (at.has(k)) c += HARD; at.set(k, i); }
+  let c0 = 99, c1 = 0, r0 = 99, r1 = 0; for (let i = 0; i < n; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, end(i)); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); }
+  for (let i = 0; i < n; i++) if (p.nodes[i].top) for (let j = 0; j < n; j++) if (j !== i && row[j] <= row[i]) c += HARD;
   c += (c1 - c0) * 22 + (r1 - r0) * 14; if (p.turns) c += Math.max(0, c1 - c0 + 1 - p.turns) * 400;
 
   if (p.main.length > 1) for (let i = 1; i < p.main.length; i++) { const a = p.main[i - 1], b = p.main[i];
@@ -62,9 +66,9 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
   // Groups are rectangles. Other nodes and other groups must stay outside.
   const G = p.groups.length, box = Array.from({ length: G }, () => [99, -1, 99, -1]);
   const inside = (i: number, g: number) => { for (let k = p.nodes[i].group; k >= 0; k = p.groups[k].parent) if (k === g) return true; return false; };
-  for (let i = 0; i < n; i++) for (let g = p.nodes[i].group; g >= 0; g = p.groups[g].parent) { const b = box[g]; b[0] = Math.min(b[0], col[i]); b[1] = Math.max(b[1], col[i]); b[2] = Math.min(b[2], row[i]); b[3] = Math.max(b[3], row[i]); }
+  for (let i = 0; i < n; i++) for (let g = p.nodes[i].group; g >= 0; g = p.groups[g].parent) { const b = box[g]; b[0] = Math.min(b[0], col[i]); b[1] = Math.max(b[1], end(i)); b[2] = Math.min(b[2], row[i]); b[3] = Math.max(b[3], row[i]); }
   for (let g = 0; g < G; g++) { const b = box[g]; let count = 0;
-    for (let i = 0; i < n; i++) if (inside(i, g)) count++; else if (col[i] >= b[0] && col[i] <= b[1] && row[i] >= b[2] && row[i] <= b[3]) c += HARD;
+    for (let i = 0; i < n; i++) if (inside(i, g)) count += end(i) - col[i] + 1; else if (end(i) >= b[0] && col[i] <= b[1] && row[i] >= b[2] && row[i] <= b[3]) c += HARD;
     c += ((b[1] - b[0] + 1) * (b[3] - b[2] + 1) - count) * 8;                                  // empty space in a group
     if (p.groups[g].kind === 'admin') c += Math.max(0, b[3] - b[2] - b[1] + b[0]) * 40;      // an administrative area is a wide band
     for (let h = 0; h < g; h++) if (p.groups[h].parent === p.groups[g].parent) { const d = box[h];
@@ -74,18 +78,18 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
 
   const free = (x: number, y: number) => { const k = at.get(x * 64 + y); return k === undefined ? 0 : 1; };
   for (const e of p.edges) {
-    const a = e.from, b = e.to, dc = col[b] - col[a], dr = Math.abs(row[b] - row[a]);
+    const a = e.from, b = e.to, xa = beside(a, b), xb = beside(b, a), dc = xb - xa, dr = Math.abs(row[b] - row[a]);
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
     if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; }
     else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * (p.turns ? 40 : 9) + Math.abs(dc) * 11;
     // Count the nodes that are in the way, on the best simple path.
-    const lo = Math.min(col[a], col[b]), hi = Math.max(col[a], col[b]), ylo = Math.min(row[a], row[b]), yhi = Math.max(row[a], row[b]);
+    const lo = Math.min(xa, xb), hi = Math.max(xa, xb), ylo = Math.min(row[a], row[b]), yhi = Math.max(row[a], row[b]);
     let best = 99;
     if (dr === 0) { best = 0; for (let x = lo + 1; x < hi; x++) best += free(x, row[a]); }
-    else if (dc === 0) { best = 0; for (let y = ylo + 1; y < yhi; y++) best += free(col[a], y); }
-    else { const left = col[a] < col[b] ? a : b, right = left === a ? b : a;
+    else if (dc === 0) { best = 0; for (let y = ylo + 1; y < yhi; y++) best += free(xa, y); }
+    else { const left = xa < xb ? a : b, right = left === a ? b : a;
       for (let g = lo; g < hi; g++) { let k = 0; for (let x = lo + 1; x <= g; x++) k += free(x, row[left]); for (let x = g + 1; x < hi; x++) k += free(x, row[right]); best = Math.min(best, k); }
-      for (const [r, x0] of [[row[a], col[b]], [row[b], col[a]]]) { let k = 0; for (let x = lo + 1; x < hi; x++) k += free(x, r); k += free(x0, r); for (let y = ylo + 1; y < yhi; y++) k += free(x0, y); best = Math.min(best, k); } }
+      for (const [r, x0] of [[row[a], xb], [row[b], xa]]) { let k = 0; for (let x = lo + 1; x < hi; x++) k += free(x, r); k += free(x0, r); for (let y = ylo + 1; y < yhi; y++) k += free(x0, y); best = Math.min(best, k); } }
     c += best * 45;
   }
   // Crossings, with straight lines between the cells.
@@ -101,6 +105,7 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
 function random(seed: number) { let s = seed >>> 0; return (max: number) => { s = s + 0x6d2b79f5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % max; }; }
 
 function normal(p: Problem, col: number[], row: number[]): { col: number[]; row: number[] } {
+  if (p.cols) { const used = [...new Set(row)].sort((a, b) => a - b); return { col: [...col], row: p.lanes ? [...row] : row.map(r => used.indexOf(r)) }; }
   const cs = [...new Set(col)].sort((a, b) => a - b); let rs = [...new Set(row)].sort((a, b) => a - b);
   if (!p.lanes) return { col: col.map(c => cs.indexOf(c)), row: row.map(r => rs.indexOf(r)) };
   return { col: col.map(c => cs.indexOf(c)), row };
@@ -108,7 +113,7 @@ function normal(p: Problem, col: number[], row: number[]): { col: number[]; row:
 
 /** The best arrangements, with the best one first. */
 export function place(p: Problem, keep: number): Cells[] {
-  const n = p.nodes.length, start = columns(p), low = Math.min(...start), base = start.map(c => c - low), span = Math.max(...base) + 1;
+  const n = p.nodes.length, start = p.cols ?? columns(p), low = p.cols ? 0 : Math.min(...start), base = start.map(c => c - low), span = Math.max(...base) + 1;
   const found = new Map<string, Cells>(), rowsPerLane = 3;
   const laneRow = (i: number, sub: number) => p.lanes ? p.nodes[i].lane! * rowsPerLane + sub : sub;
   const save = (col: number[], row: number[]) => { const q = normal(p, col, row), key = q.col.join() + '/' + q.row.join(); if (!found.has(key)) found.set(key, { ...q, cost: cost(p, q.col, q.row) }); };
@@ -120,9 +125,9 @@ export function place(p: Problem, keep: number): Cells[] {
     let now = cost(p, col, row), best = now; save(col, row);
     const steps = 2600 + n * 260;
     for (let s = 0; s < steps; s++) {
-      const oc = [...col], or = [...row], i = rnd(n), kind = rnd(8);
+      const oc = [...col], or = [...row], i = rnd(n), kind = p.cols ? [0, 1, 2, 5][rnd(4)] : rnd(8);
       if (kind <= 1) { if (p.lanes) row[i] = laneRow(i, rnd(rowsPerLane)); else row[i] = Math.max(0, row[i] + (rnd(2) ? 1 : -1) * (1 + rnd(2))); }
-      else if (kind === 2) { const j = rnd(n); if (p.lanes) { if (p.nodes[i].lane !== p.nodes[j].lane) continue; } [row[i], row[j]] = [row[j], row[i]]; }
+      else if (kind === 2) { const j = rnd(n); if (p.cols && col[i] !== col[j]) continue; if (p.lanes) { if (p.nodes[i].lane !== p.nodes[j].lane) continue; } [row[i], row[j]] = [row[j], row[i]]; }
       else if (kind === 3) { const j = rnd(n); if (p.lanes && p.nodes[i].lane !== p.nodes[j].lane) continue; [row[i], row[j]] = [row[j], row[i]]; [col[i], col[j]] = [col[j], col[i]]; }
       else if (kind === 4) col[i] = Math.max(0, Math.min(span, col[i] + (rnd(2) ? 1 : -1)));
       else if (kind === 5) { if (p.lanes) { const d = rnd(2) ? 1 : -1, c = col[i]; for (let k = 0; k < n; k++) if (col[k] >= c) col[k] = Math.max(0, col[k] + d); } else { const r = row[i], d = rnd(2) ? 1 : -1; for (let k = 0; k < n; k++) if (row[k] >= r) row[k] = Math.max(0, row[k] + d); } }
