@@ -102,6 +102,46 @@ Source: [`db-schema.dd`](../../examples/db-schema.dd)
 
 ![db-schema in the signal style](signal/db-schema.svg)
 
+## dependency
+
+Source: [`dependency.dd`](../../examples/dependency.dd)
+
+**editorial**
+
+![dependency in the editorial style](editorial/dependency.svg)
+
+**editorial-dark**
+
+![dependency in the editorial-dark style](editorial-dark/dependency.svg)
+
+**blueprint**
+
+![dependency in the blueprint style](blueprint/dependency.svg)
+
+**signal**
+
+![dependency in the signal style](signal/dependency.svg)
+
+## flowchart
+
+Source: [`flowchart.dd`](../../examples/flowchart.dd)
+
+**editorial**
+
+![flowchart in the editorial style](editorial/flowchart.svg)
+
+**editorial-dark**
+
+![flowchart in the editorial-dark style](editorial-dark/flowchart.svg)
+
+**blueprint**
+
+![flowchart in the blueprint style](blueprint/flowchart.svg)
+
+**signal**
+
+![flowchart in the signal style](signal/flowchart.svg)
+
 ## gantt
 
 Source: [`gantt.dd`](../../examples/gantt.dd)
