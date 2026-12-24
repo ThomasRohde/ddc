@@ -18,7 +18,9 @@ import json, sys, zipfile, xml.dom.minidom as xml
 out = {}
 for f in sys.argv[1:]:
     z = zipfile.ZipFile(f); assert z.testzip() is None, f
-    for n in z.namelist(): xml.parseString(z.read(n))
+    for n in z.namelist():
+        xml.parseString(z.read(n))
+        assert b'\${' not in z.read(n), f + ': ' + n
     out[f] = z.read('ppt/slides/slide1.xml').decode()
 print(json.dumps(out))`;
 const all = [...examples, ...cases].flatMap(d => Object.keys(STYLES).map(style => ({ name: `${d.name}-${style}`, ...draw(d.text, style) })))
