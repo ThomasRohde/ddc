@@ -193,8 +193,12 @@ test('a flow of a sankey can go past a stage, and does not go behind a node ther
   const wash = [...bars].sort((a, b) => a.x - b.x)[1], past = scene.marks.flatMap(m => m.t === 'area' && m.role === 'ribbon' && m.path.length > 5 ? [m.path] : []); assert.equal(past.length, 1);
   const [, , y1] = past[0].filter(([c]) => c === 'L')[0] as [string, number, number]; assert.ok(y1 >= wash.y + wash.h || y1 + 15 * wash.h / 60 <= wash.y);
 });
-test('a stage of a sankey can have many nodes', () => {
-  const n = [...'abcdefghijkl']; assert.ok(draw(`sankey "Many"\nabout "Many."\nunit "u"\nstage "A"\n  node src "Source"\nstage "B"\n${n.map(c => `  node ${c} "Node ${c}"`).join('\n')}\n${n.map((c, i) => `src -> ${c} ${i + 5}`).join('\n')}\n`).ok);
+test('a stage of a sankey can have many nodes, and all of them are in the drawing', () => {
+  const ids = [...'abcdefghijklm'], text = (n: number, middle: boolean) => { const l = ids.slice(0, n); return `sankey "Many"\nabout "Many."\nunit "u"\nstage "A"\n  node src "Source"\nstage "B"\n${l.map(c => `  node ${c} "Node ${c}"`).join('\n')}\n${middle ? 'stage "C"\n  node end "End"\n' : ''}${l.map((c, i) => `src -> ${c} ${i + 15}${middle ? `\n${c} -> end ${i + 15}` : ''}`).join('\n')}\n`; };
+  for (const [n, middle] of [[13, false], [10, true]] as const) {
+    const { scene, svg, warnings } = draw(text(n, middle)), bars = scene.marks.flatMap(m => m.t === 'box' && m.role === 'bar' && m.box.w === 12 ? [m.box] : []), height = +svg.match(/viewBox="0 0 \S+ (\S+)"/)![1];
+    assert.equal(bars.length, n + (middle ? 2 : 1)); assert.ok(Math.max(...bars.map(b => b.y + b.h)) < height - 40); assert.ok(Math.min(...bars.map(b => b.h)) > 4); assert.ok(!warnings.some(w => w.msg.includes('too thin')));
+  }
 });
 test('an end state on the main path goes below its source if the drawing is wide', () => {
   const { scene } = draw('state "Permit"\nabout "A permit."\nstate a "Asked" initial\nstate b "In review"\nstate c "Granted" focal "Work must start in 2 years"\nstate d "Expired" final\nstate e "Refused" final\nmain a -> b -> c -> d\na -> b "city reads it"\nb -> a "drawing missing" return\nb -> c "city agrees"\nc -> d "no work in 2 years"\nb -> e "breaks a rule"\nc -> b "plan changes" return\n');
