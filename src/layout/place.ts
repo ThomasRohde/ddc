@@ -4,7 +4,7 @@
 
 export type PNode = { id: string; group: number; lane?: number; /** The last column of a wide node. Its first one is in `cols`. */ to?: number; /** Above all the other nodes in its columns. */ top?: boolean; /** The node can use the free cells above and below it. */ tall?: boolean };              // group: index in groups, or -1
 export type PGroup = { parent: number; kind: string };
-export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean; after?: boolean; detour?: boolean; side?: boolean };
+export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean; after?: boolean; detour?: boolean; side?: boolean; /** The end can be in any direction from the start. */ loose?: boolean };
 export type Problem = {
   nodes: PNode[]; groups: PGroup[]; edges: PEdge[];
   main: number[]; ranks: number[][];
@@ -88,7 +88,7 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
     const a = e.from, b = e.to, xa = beside(a, b), xb = beside(b, a), dc = xb - xa, reach = p.nodes[a].tall ? [a, b] : p.nodes[b].tall ? [b, a] : null;
     let dr = Math.abs(row[b] - row[a]); if (reach && dc && dr && dr < 3) { const [t, o] = reach, up = Math.sign(row[o] - row[t]); let clear = true; for (let y = row[t] + up; y !== row[o] + up; y += up) if (free(col[t], y)) clear = false; if (clear) dr = 0; }
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
-    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : e.detour || e.side || stacked(p, a, b)) ? (e.side ? 0 : 14) : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; if (e.detour && (dc || dr !== 1)) c += 24; }
+    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : e.loose ? 4 - dc * 14 : dc === 0 && (p.lanes ? !sameLane : e.detour || e.side || stacked(p, a, b)) ? (e.side ? 0 : 14) : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; if (e.detour && (dc || dr !== 1)) c += 24; }
     else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * (p.turns ? 40 : 9) + Math.abs(dc) * 11;
     if (e.after && (dc !== 1 || dr)) c += 40;
     // Count the nodes that are in the way, on the best simple path.
@@ -102,7 +102,7 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
     c += best * 45;
   }
   // Side nodes are all below the main path, or all above it, so the drawing has no empty row.
-  let above = 0, below = 0; for (const e of p.edges) if ((e.side || e.detour) && col[e.from] === col[e.to]) { if (row[e.to] < row[e.from]) above++; else below++; }
+  let above = 0, below = 0; for (const e of p.edges) if ((e.side || e.detour || e.loose) && col[e.from] === col[e.to]) { if (row[e.to] < row[e.from]) above++; else below++; }
   c += Math.min(above, below) * 30 + (above ? 14 : 0);
   if (c > limit) return c;
   // Crossings, with straight lines between the cells.

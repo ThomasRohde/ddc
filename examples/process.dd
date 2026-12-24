@@ -5,11 +5,11 @@ stage collect "Collect"
 stage clean "Clean"
 stage approve "Approve" focal
 
-lane "Finance" code "FIN"
+lane "Finance"
   task gather "Get numbers" at collect tool "SAP" out "CSV"
-lane "IT" code "IT"
+lane "IT"
   task fix "Clean data" "remove duplicates" at clean tool "Trino" in "CSV" out "TABLE"
-lane "Management" code "MGT"
+lane "Management"
   task sign "Approve report" at approve in "TABLE" focal "Nothing goes out before this"
 
 gather -> fix

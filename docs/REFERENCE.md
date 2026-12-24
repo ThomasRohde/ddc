@@ -116,16 +116,18 @@ high-level "Title"
 source id "text" ["text"] [icon name]
 phase "text"
   component id "text" ["text"] [icon name] [focal "why"]
-bar id "text" ["text"] [icon name]
+consumer|bar id "text" ["text"] [icon name]
 crosscut "text" ["text"] [icon name]
 from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
 
+A `consumer` is a user or a team, on the right of the platform. A tool that reads a store and writes back to it goes in the phase of the store, with two arrows: `store -> tool "raw data"` and `tool -> store "tables"`.
+
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
+Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); consumer: up to 6 (more than 4 gives a warning); bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [high-level.dd](../examples/high-level.dd)
 
@@ -177,12 +179,15 @@ Where the software runs.
 ```
 deployment "Title"
 zone "text"
+  zone "text"
   host id "text" ["text"] [icon name] [copies 10] [focal "why"]
     artifact "text" ["text"]
 from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `zone`; at least 1 `host`.
+
+A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -283,14 +288,14 @@ Who does what, with which data and tools.
 ```
 process "Title"
 stage id "text" [focal "why"]
-lane "text" code "text"
+lane "text" [code "text"]
   task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal "why"]
 from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
-`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "FIN". `in` and `out` are the data that a task receives and makes.
+`stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. `code` is a short name for the lane, if it has one.
 
 Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 18 (more than 12 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
 
@@ -303,14 +308,14 @@ How data moves between roles. The syntax is the same as process.
 ```
 data-flow "Title"
 stage id "text" [focal "why"]
-lane "text" code "text"
+lane "text" [code "text"]
   task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal "why"]
 from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
-`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "ENG". `in` and `out` are the data that a task receives and makes.
+`stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. `code` is a short name for the lane, if it has one.
 
 Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
 
@@ -509,7 +514,7 @@ from -> to "text" [async] [focal "why"] [return]
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
 
-An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
+An arrow from an item to itself is a step that it does alone, such as `door -> door "open"`. Do not draw such a step as an answer to a different item. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -676,13 +681,13 @@ What a person does and feels.
 ```
 journey "Title"
 persona "text"
-stage "text" feeling high|neutral|low
+stage "text" feeling high|good|neutral|poor|low [mood "text"]
   action|touchpoint|note|pain "text"
 ```
 
 Necessary: 1 `persona`; at least 3 `stage`.
 
-`high` means happy, and `low` means annoyed or sad. `pain` names the problem.
+`feeling` is the height of the curve: `high` is happy, `good` is satisfied, `poor` is a little annoyed, and `low` is very unhappy. `mood` is the word at that point, such as `feeling poor mood "A little annoyed"`. `pain` names the problem.
 
 Limits: stage: 3 to 8 (more than 6 gives a warning); pain: up to 2.
 
@@ -700,7 +705,7 @@ stage "text"
 
 Necessary: at least 4 `stage`.
 
-Each stage must have `customer`, `frontstage` and `backstage`. Write "Not applicable" if there is nothing. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.
+A stage needs only the lines that it has: an empty cell shows as a dash. `frontstage`: what the customer sees from us. `backstage`: our hidden work. `support`: other systems or teams that help. `evidence`: things the customer gets, such as an email. Use the second text for a time or a system.
 
 Limits: stage: 4 to 7 (more than 6 gives a warning); focal: up to 1.
 
@@ -730,11 +735,13 @@ Requirements, their design and their tests. A missing link shows as a gap.
 
 ```
 requirement-traceability "Title"
-requirement "text" "text" source "text" [citation "text"] [focal "why"]
+requirement "text" "text" [source "text"] [citation "text"] [focal "why"]
   satisfied|verified "text" "text"
 ```
 
 Necessary: at least 1 `requirement`.
+
+Leave out `satisfied` or `verified` if there is none: the empty place becomes a red "gap" by itself, so `focal` is not necessary for it. `source` is where the requirement comes from. Leave it out if you do not know it.
 
 Limits: requirement: 1 to 10 (more than 6 gives a warning); focal: up to 1.
 

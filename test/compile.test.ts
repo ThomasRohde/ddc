@@ -104,8 +104,8 @@ test('the reason for the focus is near its item or in the legend', () => {
 test('a drawing shows each text that the author gives', () => {
   const flat = (t: string) => t.replace(/\s+/g, '').toLowerCase();
   for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);
-    // The title and the text after "about" are outside the drawing.
-    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(all.includes(flat(t.replace(/\\(.)/g, '$1'))), `${d.name}: "${t}" is not in the drawing`); }
+    // The title and the text after "about" are outside the drawing. "n/a" in a service blueprint is a dash.
+    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(t.replace(/\\(.)/g, '$1'))), `${d.name}: "${t}" is not in the drawing`); }
 });
 test('a schedule network has the correct times', () => {
   // Calculated by hand: A(2) goes to B(5) and C(2.1), and both go to D(3). C can wait 2.9 days.
@@ -165,4 +165,25 @@ test('side states are in one row, and each has its end ring near it', () => {
 test('each item of a plan has its name', () => {
   for (const style of Object.keys(STYLES)) { const { svg, warnings } = draw('axonometric-plan "Shop"\nabout "A shop."\nunit "cm"\nplate 700 450\nroom "Front" at 0 0 size 440 450\n  box "Till" at 40 300 size 30 30\nroom "Parts" at 450 0 size 250 450 focal "Only staff"\n  rack "Parts rack" at 480 40 size 50 180\n  rack "Tyre rack" at 640 200 size 50 180\n  box "Safe" at 660 10 size 30 30\nwall at 440 0 to 450 450\n', { style });
     assert.deepEqual(warnings, []); for (const name of ['Till', 'Parts rack', 'Tyre rack', 'Safe']) assert.match(svg, new RegExp(`>${name}`), `${name} in ${style}`); }
+});
+test('a side state that two states go to is below them, and the usual path is one row', () => {
+  for (const style of Object.keys(STYLES)) { const { scene } = draw('state "Book"\nabout "A book."\nstate a "Shelf" initial\nstate b "Loan"\nstate c "Returned" final\nstate d "On hold"\nstate e "Lost" final\na -> b "taken"\nb -> c "back"\nb -> d "somebody waits"\nd -> b "next reader" return\na -> e "not found"\nd -> e "never collected"\n', { style });
+    const box = (name: string) => scene.marks.flatMap(m => m.t === 'box' && m.role === 'step' && m.name?.[0] === name ? [m.box] : [])[0]; assert.ok(['Loan', 'Returned'].every(n => box(n).y === box('Shelf').y), style); assert.ok(box('Lost').y > box('Shelf').y && box('Lost').x <= box('On hold').x, style); }
+});
+test('a tool that reads a store and writes back to it is above or below the store', () => {
+  const { scene } = draw('high-level "Data"\nabout "Data."\nsource s "Shop"\nphase "Load"\n  component l "Loader"\nphase "Store"\n  component w "Warehouse"\n  component d "Builder"\nconsumer u "Analysts"\ns -> l\nl -> w\nw -> d "raw"\nd -> w "tables"\nw -> u\n');
+  const box = (name: string) => scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === name ? [m.box] : [])[0], mid = (n: string) => box(n).x + box(n).w / 2;
+  assert.ok(Math.abs(mid('Warehouse') - mid('Builder')) < 2); assert.ok(box('Analysts').x > box('Warehouse').x + box('Warehouse').w);
+});
+test('a value of a sankey is not on the band of a different flow', () => {
+  const { scene } = draw('sankey "Parcels"\nabout "Parcels."\nunit "parcels"\nstage "Carrier"\n  node ex "Express"\n  node no "Normal"\nstage "Result"\n  node r "Returned"\n  node d "Delivered"\nex -> r 250\nex -> d 350\nno -> r 180\nno -> d 1020\n');
+  assert.equal(scene.marks.filter(m => m.t === 'text' && ['250', '350', '180', '1,020'].includes(m.text)).length, 4);
+});
+test('a mood word, a step without a cell and a requirement without a source are correct', () => {
+  assert.match(draw('journey "Car"\nabout "A car."\npersona "Traveller"\nstage "Reserve" feeling good mood "Pleased"\n  action "Reserves"\nstage "Queue" feeling low mood "Angry"\n  action "Waits"\nstage "Drive" feeling high mood "Relaxed"\n  action "Drives"\n').svg, />Angry</);
+  assert.doesNotMatch(draw('requirement-traceability "Machine"\nabout "A machine."\nrequirement "N1" "Takes cards"\n  satisfied "C1" "Card reader"\n').svg, /Source/i);
+});
+test('a zone can be in a zone', () => {
+  const { scene } = draw('deployment "Shop"\nabout "A shop."\nzone "Region"\n  zone "Cluster"\n    host a "Web" "POD"\n  host b "Data" "DB"\na -> b "SQL"\n');
+  const zones = scene.marks.flatMap(m => m.t === 'box' && m.role === 'zone' ? [m.box] : []).sort((p, q) => q.w - p.w); assert.equal(zones.length, 2); const [o, i] = zones; assert.ok(o.x < i.x && o.y < i.y && o.x + o.w > i.x + i.w && o.y + o.h > i.y + i.h);
 });

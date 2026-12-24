@@ -1,4 +1,4 @@
-<svg viewBox="0 0 872 612" width="872" height="612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-title process-desc">
+<svg viewBox="0 0 872 732" width="872" height="732" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-title process-desc">
 <title id="process-title">Monthly report</title>
 <desc id="process-desc">Finance collects the numbers, IT cleans them, and management approves the report.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="process-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="process-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
@@ -13,24 +13,33 @@
 <text x="628" y="39" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">03</text>
 <text x="628" y="62" fill="#c81d4e" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Approve</text>
 <line x1="24" y1="72" x2="736" y2="72" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
-<text x="36" y="163" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Finance</text>
-<line x1="24" y1="244" x2="736" y2="244" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="36" y="335" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">IT</text>
-<line x1="24" y1="416" x2="736" y2="416" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="36" y="507" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Management</text>
-<line x1="24" y1="588" x2="736" y2="588" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
-<line x1="144" y1="72" x2="144" y2="588" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
-<path d="M 240,216 L 240,318 Q 240,330 252,330 L 352,330" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#process-arrow)"/>
-<path d="M 428,388 L 428,490 Q 428,502 440,502 L 548,502" fill="none" stroke="#c81d4e" stroke-width="3" marker-end="url(#process-arrow1)"/>
-<rect x="172" y="100" width="136" height="116" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="240" y="159" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Get numbers</text><rect x="180" y="108" width="28" height="16" rx="4" fill="#e9edf6"/><text x="194" y="119.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FIN</text><rect x="272" y="108" width="28" height="16" rx="4" fill="#e9edf6"/><text x="286" y="119.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SAP</text>
-<line x1="173" y1="188" x2="307" y2="188" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="240" y="206" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">→ CSV</text>
-<rect x="352" y="272" width="152" height="116" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="428" y="322" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Clean data</text><text x="428" y="342" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">remove duplicates</text><rect x="360" y="280" width="20" height="16" rx="4" fill="#e9edf6"/><text x="370" y="291.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">IT</text><rect x="460" y="280" width="36" height="16" rx="4" fill="#e9edf6"/><text x="478" y="291.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Trino</text>
-<line x1="353" y1="360" x2="503" y2="360" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="428" y="378" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CSV → TABLE</text>
-<rect x="548" y="444" width="160" height="116" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="628" y="503" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Approve report</text><rect x="556" y="452" width="32" height="16" rx="4" fill="#e9edf6"/><text x="572" y="463.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MGT</text>
-<line x1="549" y1="532" x2="707" y2="532" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="628" y="550" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TABLE →</text>
-<text x="720" y="498" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">Nothing goes out</text>
-<text x="720" y="514" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">before this</text>
+<text x="36" y="183" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Finance</text>
+<line x1="24" y1="284" x2="736" y2="284" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="36" y="395" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">IT</text>
+<line x1="24" y1="496" x2="736" y2="496" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="36" y="607" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Management</text>
+<line x1="24" y1="708" x2="736" y2="708" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="144" y1="72" x2="144" y2="708" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<path d="M 240,256 L 240,378 Q 240,390 252,390 L 352,390" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#process-arrow)"/>
+<path d="M 428,468 L 428,590 Q 428,602 440,602 L 548,602" fill="none" stroke="#c81d4e" stroke-width="3" marker-end="url(#process-arrow1)"/>
+<rect x="172" y="100" width="136" height="156" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="240" y="142" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Get numbers</text>
+<line x1="173" y1="174" x2="307" y2="174" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="188" y="195" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Tool</text>
+<text x="232" y="196" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">SAP</text>
+<text x="188" y="219" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Out</text>
+<text x="232" y="220" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">CSV</text>
+<rect x="352" y="312" width="152" height="156" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="428" y="345" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Clean data</text><text x="428" y="365" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">remove duplicates</text>
+<line x1="353" y1="386" x2="503" y2="386" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="368" y="407" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">In</text>
+<text x="412" y="408" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">CSV</text>
+<text x="368" y="431" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Tool</text>
+<text x="412" y="432" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Trino</text>
+<text x="368" y="455" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Out</text>
+<text x="412" y="456" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">TABLE</text>
+<rect x="548" y="524" width="160" height="156" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="628" y="566" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Approve report</text>
+<line x1="549" y1="598" x2="707" y2="598" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="564" y="619" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">In</text>
+<text x="608" y="620" fill="#ffffff" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">TABLE</text>
+<text x="720" y="598" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">Nothing goes out</text>
+<text x="720" y="614" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">before this</text>
 </svg>

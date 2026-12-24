@@ -41,6 +41,7 @@ export const editorial: Style = {
     tile: { fill: 'ink@0.04', deep: 'ink@0.16', stroke: 'ink@0.30', radius: 2, focal: { width: 1.5 } }, unit: { fill: 'ink', stroke: 'none', radius: 2, name: 'paper', focal: { fill: 'accent' } }, blank: { fill: 'ink@0.03', stroke: 'ink@0.25', width: 0.8, radius: 2 },
     region: { fill: 'none', stroke: 'none', radius: 0, focal: { fill: 'accent@0.06' } }, card: { fill: 'surface', stroke: 'ink@0.30', radius: 6 },
     terminal: { fill: 'muted@0.10', stroke: 'soft', shape: 'pill' }, decision: { fill: 'surface', stroke: 'ink', shape: 'diamond' }, hub: { fill: 'ink', stroke: 'ink', name: 'paper', sub: 'paper' },
+    problem: { fill: 'accent@0.07', stroke: 'accent', width: 1.4, dash: '5,3' }, gone: { fill: 'none', stroke: 'ink@0.18', width: 0.8, name: 'soft' },
     stage: { fill: 'ink', stroke: 'none', name: 'paper', sub: 'paper', shape: 'chevron' }, band: { fill: 'ink@0.05', stroke: 'ink@0.20', width: 0.8 }, artifact: { fill: 'ink@0.05', stroke: 'ink@0.20', width: 0.8, radius: 4 },
   },
   areas: {
@@ -91,6 +92,7 @@ export const blueprint = extend(editorial, {
     chip: { stroke: 'soft', radius: 0 }, protein: { fill: 'ink@0.16', radius: 6 }, process: { radius: 0 }, compartment: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, tag: { fill: 'paper', stroke: 'ink', radius: 0 },
     leaf: { fill: 'none', stroke: 'soft' }, level: { fill: 'surface@0.45', stroke: 'soft', radius: 0 }, focus: { radius: 0 }, full: { radius: 0 }, write: { fill: 'ink@0.30', radius: 0 }, read: { fill: 'ink@0.10', radius: 0 }, none: { stroke: 'soft', dash: '2,3', radius: 0 }, track: { fill: 'surface', stroke: 'ink' }, backdrop: { fill: 'ink@0.08' },
     column: { fill: 'ink@0.10', deep: 'ink@0.32', stroke: 'ink', radius: 0 }, cell: { fill: 'ink@0.04', deep: 'ink@0.32', stroke: 'ink@0.30', radius: 0 }, tile: { fill: 'ink@0.03', deep: 'ink@0.18', stroke: 'ink', radius: 0 }, unit: { radius: 0 }, blank: { fill: 'none', stroke: 'soft', radius: 0 }, card: { fill: 'surface', stroke: 'soft', radius: 0 },
+    problem: { fill: 'none', radius: 0 }, gone: { fill: 'none', stroke: 'soft@0.35', width: 0.8, radius: 0 },
     terminal: { fill: 'none', stroke: 'ink' }, stage: { fill: 'surface', stroke: 'ink', name: 'ink', sub: 'ink' }, band: { fill: 'surface', stroke: 'soft', radius: 0 }, artifact: { fill: 'paper', stroke: 'soft', radius: 0 },
   },
   series: ['#8fd3ff', '#a9e6c3', '#d9c2ff', '#ffb3a0', '#c4d8ee'],
@@ -119,6 +121,7 @@ export const signal = extend(editorial, {
     molecule: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' }, protein: { fill: 'ink', stroke: 'ink', radius: 12, name: '#ffffff', sub: '#d5dbe8' }, process: { fill: 'paper', stroke: 'ink', width: 2, radius: 6 }, compartment: { fill: 'surface@0.45', stroke: 'soft@0.40', width: 1.5, radius: 16 }, tag: { fill: 'paper', stroke: 'soft@0.50', width: 1.5, radius: 8 },
     leaf: { fill: 'paper', stroke: 'soft@0.60', width: 1.5 }, level: { fill: 'link@0.07', stroke: 'link@0.40', width: 1.5, radius: 16 }, focus: { width: 2.5, radius: 16 }, full: { radius: 8 }, write: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8', radius: 8 }, read: { fill: 'link@0.18', stroke: 'link@0.18', radius: 8 }, none: { stroke: 'soft@0.40', width: 1.5, radius: 8 }, bead: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' }, track: { fill: 'link@0.30' }, backdrop: { fill: 'surface@0.55', radius: 12 },
     column: { fill: 'link@0.30', deep: 'link', stroke: 'none', radius: 4 }, cell: { fill: 'link@0.08', deep: 'link@0.50', radius: 6 }, tile: { fill: 'link@0.08', deep: 'link@0.24', stroke: 'paper', width: 2, radius: 8 }, unit: { fill: 'link', radius: 5 }, blank: { fill: 'surface', stroke: 'none', radius: 5 }, card: { fill: 'surface', stroke: 'none', radius: 14 },
+    problem: { fill: 'paper', width: 2.5, dash: '7,5' }, gone: { fill: 'none', stroke: 'soft@0.25', width: 1.2, name: 'soft' },
     terminal: { fill: 'ink', stroke: 'ink', name: '#ffffff', sub: '#d5dbe8' }, decision: { fill: 'paper', stroke: 'link', width: 2 }, stage: { fill: 'ink', name: '#ffffff', sub: '#ffffff' }, band: { fill: 'surface', stroke: 'none', radius: 10 }, artifact: { fill: 'paper', stroke: 'soft@0.40', width: 1, radius: 6 },
   },
   series: ['link', '#5b4a9e', '#8a5a00', '#3d7a3f', 'soft'],

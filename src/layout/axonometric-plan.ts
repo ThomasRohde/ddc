@@ -120,12 +120,15 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
     ground.push({ t: 'group', data: { role: 'tag', name: t.x.args[0], at: `${t.best.at.x} ${t.best.at.y} ${r2(t.z)}` }, marks }); }
 
   // The name of a box, and its size, are on its top if there is space. If not, they are near it, on the floor or beside the floor.
-  const names: Box[] = [], onFloor = (b: Box) => [[0, 0], [b.w, 0], [0, b.h], [b.w, b.h]].every(([a, c]) => { const X = b.x + a, Y = b.y + c + SLAB, px = Y + X / 2, py = Y - X / 2; return px >= 0 && px <= plate.x1 && py >= 0 && py <= plate.y1; });
+  const beyond: string[] = [], names: Box[] = [], onFloor = (b: Box) => [[0, 0], [b.w, 0], [0, b.h], [b.w, b.h]].every(([a, c]) => { const X = b.x + a, Y = b.y + c + SLAB, px = Y + X / 2, py = Y - X / 2; return px >= 0 && px <= plate.x1 && py >= 0 && py <= plate.y1; });
   const slab = cover({ foot: plate, z: 0, h: SLAB, kind: 'wall', focal: false }), beside = (b: Box) => Array.from({ length: 9 }, (_, i) => b.x + b.w * i / 8).every(x => [b.y - 2, b.y + b.h + 2].every(y => !within(slab, x, y, { foot: plate, z: 0, h: SLAB, kind: 'wall', focal: false })));
   for (const s of solids) if (s.label) { const f = s.foot, c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, s.z + s.h), role = 'sub', full = s.size ? `${s.label} ${s.size}` : s.label, lh = style.text[role].size + 2, half = Math.min(f.x1 - f.x0, f.y1 - f.y0) / 2;
     const fits = (t: string) => textWidth(style, role, t) / 4 + style.text[role].size / 2 + 2 <= half, own = cover(s), put = (t: string, x: number, y: number) => { names.push({ x: x - textWidth(style, role, t) / 2, y, w: textWidth(style, role, t), h: lh }); ground.push(textMark(role, t, x, middle(style, role, y, lh), { anchor: 'middle' })); };
-    if (fits(full) && !order.slice(order.indexOf(s) + 1).some(o => overlaps(cover(o), { x: c.x - 8, y: c.y - 6, w: 16, h: 12 }))) { put(full, c.x, c.y - lh / 2); continue; }
+    const covered = (t: string) => { const w = textWidth(style, role, t) / 2; return order.slice(order.indexOf(s) + 1).some(o => [-w, -w / 2, 0, w / 2, w].some(d => [-lh / 2, lh / 2].some(e => within(cover(o), c.x + d, c.y + e, o)))); };
+    if (fits(full) && !covered(full)) { put(full, c.x, c.y - lh / 2); continue; }
     if (s.size && Math.max(textWidth(style, role, s.label), textWidth(style, role, s.size)) / 4 + lh + 2 <= half) { put(s.label, c.x, c.y - lh); put(s.size, c.x, c.y); continue; }
+    // A name on its item is clearer than a name with a size near it. The size is then in the legend.
+    if (s.size && fits(s.label) && !covered(s.label)) { put(s.label, c.x, c.y - lh / 2); if (!beyond.includes(full)) beyond.push(full); continue; }
     const inRoom = (x: number, y: number) => { const o = s.room, px = y + SLAB + x / 2, py = y + SLAB - x / 2; return !o || px >= o.x0 && px <= o.x1 && py >= o.y0 && py <= o.y1; };
     // A name that is nearer to a different item belongs to that item, for the reader.
     const others = solids.filter(o => o !== s && (o.label || o.kind === 'rack')).map(o => { const c = cover(o); return { x: c.x + c.w / 2, y: c.y + c.h / 2 }; });
@@ -138,6 +141,7 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
   const boxes = [...solids.map(cover), ...tags.map(t => t.best.box), ...names, slab], x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y)), area = { x, y, w: Math.max(...boxes.map(b => b.x + b.w)) - x, h: Math.max(...boxes.map(b => b.y + b.h)) - y };
   const legend: LegendEntry[] = []; const hot = places.find(p => isFocal(p.x)); if (hot) legend.push({ area: hot.roof ? 'right' : 'floor', focal: true, keep: true, text: hot.x.props.why ? `${hot.x.args[0]}: ${hot.x.props.why}` : hot.roof ? 'Most important building' : 'Most important room' });
   if (items(m, 'road').length) legend.push({ area: 'road', text: 'Road' }); if (unit) { const thick = new Set(items(m, 'wall').map(w => { const [a, b] = w.props.size ?? [w.props.to[0] - w.props.at[0], w.props.to[1] - w.props.at[1]]; return r2(Math.min(Math.abs(a), Math.abs(b))); })), wall = [...thick][0]; legend.push({ plain: true, text: `${rooms.length ? 'Floor' : 'Site'} ${PW} \u00d7 ${PD} ${unit}${thick.size === 1 && wall ? `, ${items(m, 'wall').length === 1 ? 'wall' : 'walls'} ${wall} ${unit}` : ''}` }); }
+  for (const t of beyond) legend.push({ plain: true, text: `${t} ${unit}` });
   const hides = places.filter(p => hidden(p.foot, p.z, solids) >= 0.7).map(p => p.x.args[0] as string);
   return { drawing: { marks: [{ t: 'group', data: { 'axo-plan': '' }, origin: { x: 0, y: 0 }, marks: ground }], area, legend, warnings, notes: hot ? [{ line: hot.x.line }] : [] }, hides };
 }

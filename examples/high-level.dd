@@ -13,6 +13,8 @@ phase "Transformation"
 phase "Visualization"
   component superset "Superset" "dashboards" icon superset
 
+consumer analysts "Analysts" "sales" icon users
+
 bar airflow "Orchestration" "Airflow" icon airflow
 crosscut "Security" "Keycloak" icon keycloak
 
@@ -21,4 +23,5 @@ sftp -> nifi
 nifi -> minio focal
 minio -> trino
 trino -> superset
+superset -> analysts
 airflow -> nifi async
