@@ -64,6 +64,10 @@ The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://g
 
 See [CLAUDE.md](CLAUDE.md) for the structure and for the steps to add a diagram type.
 
+## Thanks
+
+Thank you to Cathryn Lavery for [diagram-design](https://github.com/cathrynlavery/diagram-design). This project started from it. The diagram types, the drawing rules, the taste of the `editorial` style and many of the tests come from that work. If you want an agent to draw the diagram, use the original.
+
 ## License
 
-MIT. The original design is by Cathryn Lavery. See [NOTICE.md](NOTICE.md).
+MIT. [NOTICE.md](NOTICE.md) has the license of diagram-design.
