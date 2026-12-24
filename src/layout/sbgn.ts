@@ -1,17 +1,17 @@
 import type { Item, Link, Model } from '../language/check.ts';
 import { near, snap, type Box, type BoxRole, type Data, type Mark, type Pt } from '../scene.ts';
-import { lineHeight, nodeSize, type Style } from '../style.ts';
+import { lineHeight, nodeSize, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, textMark, type Drawing } from './common.ts';
 import { layoutGraph, type Graph, type Placed } from './graph.ts';
 import { clear, placed } from './note.ts';
 
 /** One process: what it uses is on the left, what it makes is on the right, and what controls it is above or below. */
-function single(g: Graph, sizes: { w: number; h: number }[], kinds: string[], s: Style): Placed | null {
+function single(g: Graph, sizes: { w: number; h: number }[], kinds: string[], s: Style, text: number): Placed | null {
   const at = kinds.indexOf('process'), of = (f: (e: Graph['edges'][0]) => boolean) => g.edges.filter(f), uses = of(e => e.to === at && e.kind === 'forward').map(e => e.from), makes = of(e => e.from === at && e.kind === 'forward').map(e => e.to), rules = of(e => e.kind === 'free').map(e => e.from);
   const all = [...uses, ...makes, ...rules]; if (kinds.filter(k => k === 'process').length !== 1 || !uses.length || !makes.length || uses.length > 3 || makes.length > 3 || rules.length > 2 || new Set(all).size !== all.length || all.length !== kinds.length - 1 || new Set(g.nodes.filter((_, i) => i !== at).map(n => n.group)).size !== 1 || g.nodes[at].group !== g.nodes[all[0]].group) return null;
   // The main path is the first line on each side.
   for (const l of [uses, makes]) l.sort((a, b) => +g.main.includes(b) - +g.main.includes(a));
-  const h = snap(Math.max(...all.map(i => sizes[i].h)), 8), P = PROCESS, step = h + 40, wide = (l: number[]) => snap(Math.max(...l.map(i => sizes[i].w)), 8), rows = Math.max(uses.length, makes.length), W1 = wide(uses), W2 = wide(makes), gap = Math.max(76, rules.length ? near(wide(rules) / 2 - P / 2 + (rows > 2 ? 44 : 32)) : 0), cx = W1 + gap + P / 2, side = P / 2 + (rows > 2 || rows * step - 40 > 2 * P ? 8 : 0);
+  const h = snap(Math.max(...all.map(i => sizes[i].h)), 8), P = PROCESS, step = h + 40, wide = (l: number[]) => snap(Math.max(...l.map(i => sizes[i].w)), 8), rows = Math.max(uses.length, makes.length), W1 = wide(uses), W2 = wide(makes), gap = Math.max(76, Math.min(152, near(text + 32 - P)), rules.length ? near(wide(rules) / 2 - P / 2 + (rows > 2 ? 44 : 32)) : 0), cx = W1 + gap + P / 2, side = P / 2 + (rows > 2 || rows * step - 40 > 2 * P ? 8 : 0);
   const nodes: Box[] = kinds.map(() => ({ x: 0, y: 0, w: 0, h: 0 })), box = (i: number, x: number, y: number, w: number) => { nodes[i] = kinds[i] === 'sink' ? { x: x + (w - SINK) / 2, y: y - SINK / 2, w: SINK, h: SINK } : { x, y: y - h / 2, w, h }; };
   uses.forEach((i, k) => box(i, 0, (k - (uses.length - 1) / 2) * step, W1)); makes.forEach((i, k) => box(i, cx + P / 2 + gap, (k - (makes.length - 1) / 2) * step, W2)); nodes[at] = { x: cx - P / 2, y: -P / 2, w: P, h: P };
   const far = side + 56 + h / 2; rules.forEach((i, k) => box(i, cx - wide(rules) / 2, k ? far : -far, wide(rules)));
@@ -34,7 +34,9 @@ export function sbgn(m: Model, style: Style): Drawing {
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const short = (x: Item) => x.args[0].length <= SHORT;
-  const p = single(g, sizes, nodes.map(x => x.kind), style) ?? layoutGraph(g, style), marks: Mark[] = [];
+  // The name of the process and the reason for the focus are between the arrows.
+  const text = Math.max(0, ...nodes.filter(x => x.kind === 'process' && !short(x)).flatMap(x => [textWidth(style, 'category', x.args[0]), ...x.props.why ? wrap(style, 'note', x.props.why, textWidth(style, 'note', x.props.why) * 0.62).map(t => textWidth(style, 'note', t)) : []]));
+  const p = single(g, sizes, nodes.map(x => x.kind), style, text) ?? layoutGraph(g, style), marks: Mark[] = [];
   if (area) { const b = p.groups[0]; marks.push({ t: 'box', role: 'compartment', box: b, data: { kind: 'compartment', 'compartment-id': 'compartment', role: 'bounds' } }, textMark('zone', area.args[0], b.x + 12, b.y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))); }
   m.links.forEach((l, i) => marks.push({ t: 'line', role: 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, head: l.flags.has('modulates') ? 'circle' : l.flags.has('reversible') ? 'both' : undefined, data: { kind: kind(l), from: l.from, to: l.to } }));
   nodes.forEach((x, i) => { const b = p.nodes[i], role = x.kind as BoxRole, focal = isFocal(x), inside: Data = x.parent ? { compartment: 'compartment' } : {}, data: Data = { role: 'bounds' };
@@ -50,7 +52,7 @@ export function sbgn(m: Model, style: Style): Drawing {
   if (molecules.some(protein)) legend.push({ box: 'protein', text: 'Protein' });
   const steps = nodes.filter(x => x.kind === 'process'); legend.push({ box: 'process', square: true, focal: steps.every(isFocal), keep: true, text: 'Process' });
   if (has('consumption') || has('production')) legend.push({ line: 'flow', text: 'Uses or makes' });
-  if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: 'Catalysis or control' });
+  if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: m.links.every(l => !l.flags.has('modulates') || protein(nodes[index.get(l.from)!])) ? 'Catalysis' : 'Catalysis or control' });
   if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: 'Reversible' });
   if (nodes.some(x => isFocal(x) && !(x.kind === 'process' && steps.every(isFocal)))) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: 'Most important' });
   return d;

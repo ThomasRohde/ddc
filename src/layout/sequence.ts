@@ -64,8 +64,8 @@ export function sequence(m: Model, style: Style): Drawing {
       const box = { x: xr + 8, y: y + 12 - s.h / 2, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box))); right = Math.max(right, box.x + box.w); continue; }
     const d = Math.sign(b - a), x1 = edge(a, y, d), x2 = edge(b, y, -d); marks.push({ t: 'line', role: role(l), arrow: true, focal: isFocal(l), points: [{ x: x1, y }, { x: x2, y }] });
     // If the middle is on a different lifeline, the mask hides a part of that lifeline only.
-    // The label goes between two lifelines, so that no lifeline is behind it.
-    const middles = Array.from({ length: Math.abs(b - a) }, (_, i) => a + d * i).filter(i => Math.abs(x[i + d] - x[i]) >= s.w + 24).map(i => (x[i] + x[i + d]) / 2), mid = (x1 + x2 - d * 4) / 2, cx = middles.length > 1 ? middles.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) - 1 ? q : p) : mid;
+    // The label goes between two lifelines, so that no lifeline is behind it. A call and its answer use the same space.
+    const middles = Array.from({ length: Math.abs(b - a) }, (_, i) => Math.min(a, b) + i).filter(i => x[i + 1] - x[i] >= s.w + 24).map(i => (x[i] + x[i + 1]) / 2), mid = (x1 + x2 - d * 4) / 2, cx = middles.length > 1 ? middles.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) - 12 ? q : p) : mid;
     const box = { x: Math.round(cx - s.w / 2), y: y - 7 - s.h, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box))); }
   marks.push(...labels);
   // The participants of a sequence are users, systems or external systems. A finer difference has no meaning here.

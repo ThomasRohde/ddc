@@ -1,4 +1,4 @@
-<svg viewBox="0 0 504 452" width="504" height="452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="authority-title authority-desc">
+<svg viewBox="0 0 504 476" width="504" height="476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="authority-title authority-desc">
 <title id="authority-title">Design authority flow</title>
 <desc id="authority-desc">A proposal goes through an automatic check and a weekly forum before it is recorded.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="authority-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="authority-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
@@ -36,12 +36,14 @@
 <text x="128" y="402" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
 <rect x="248" y="392" width="20" height="12" rx="6" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/>
 <text x="280" y="402" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">User or client</text>
-<rect x="392" y="392" width="20" height="12" rx="3" fill="#14213d" stroke="#14213d" stroke-width="1"/>
-<text x="424" y="402" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Service</text>
-<rect x="96" y="416" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="128" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Store or queue</text>
-<rect x="244" y="416" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2" stroke-dasharray="6,4"/>
-<text x="276" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External system</text>
-<line x1="400" y1="422" x2="428" y2="422" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
-<text x="436" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
+<rect x="96" y="416" width="20" height="12" rx="3" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<text x="128" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Service</text>
+<rect x="204" y="416" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="236" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Store or queue</text>
+<rect x="96" y="440" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="128" y="450" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External system</text>
+<line x1="252" y1="446" x2="280" y2="446" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>
+<text x="288" y="450" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Call</text>
+<line x1="336" y1="446" x2="364" y2="446" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
+<text x="372" y="450" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
 </svg>

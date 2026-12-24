@@ -1,17 +1,21 @@
 import type { Link, Model } from '../language/check.ts';
-import type { Box, Mark } from '../scene.ts';
+import { overlaps, type Box, type Mark, type Pt } from '../scene.ts';
 import { nodeSize, type Style } from '../style.ts';
 import { isFocal, items, labelMark, type Drawing, type LegendEntry } from './common.ts';
 import { layoutGraph, type Graph } from './graph.ts';
 
-const DOT = 12, RING = 16;
-export function state(m: Model, style: Style): Drawing {
+const DOT = 12, RING = 16, PAGE = 1060;
+/** The end ring of a side state can be on any clear side of it. Then it does not use the place of a different state. */
+export function state(m: Model, style: Style): Drawing { return draw(m, style, true) ?? draw(m, style, false)!; }
+
+function draw(m: Model, style: Style, free: boolean): Drawing | null {
   const states = items(m, 'state'), index = new Map(states.map((x, i) => [x.id!, i])), id = (l: string[]) => l.map(x => index.get(x)!), n = states.length;
-  const sizes = states.map(x => nodeSize(style, x.args[0], x.args[1])), main = m.hints.find(h => h.kind === 'main')?.ids ?? [], first = states.findIndex(x => x.flags.has('initial')), last = states.flatMap((x, i) => x.flags.has('final') ? [i] : []);
+  const sizes = states.map(x => nodeSize(style, x.args[0], x.args[1])), main = m.hints.find(h => h.kind === 'main')?.ids ?? [], first = states.findIndex(x => x.flags.has('initial')), ends = states.flatMap((x, i) => x.flags.has('final') ? [i] : []);
   // A state that only goes back to where it came from is a detour. It can be above or below that state.
   const aside = (l: Link) => !l.flags.has('return') && l.from !== l.to && !main.includes(l.to) && m.links.every(q => q === l || (q.from !== l.to && q.to !== l.to) || (q.from === l.to && q.to === l.from && q.flags.has('return'))) && m.links.some(q => q.from === l.to && q.to === l.from) && !states[index.get(l.to)!].flags.has('final');
   // A state that has only one neighbour, and is not on the main path, can also be directly below or above it.
   const side = (l: Link) => !main.includes(l.to) && l.from !== l.to && m.links.every(q => q === l || q.from !== l.to && q.to !== l.to) && m.links.some(q => q !== l && q.from === l.from);
+  const late = ends.filter(i => free && m.links.some(l => l.to === states[i].id && side(l))), last = ends.filter(i => !late.includes(i));
   // The start dot and the end rings are small nodes, so the arrows go around them.
   const g: Graph = {
     nodes: [...states.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1 })), { id: '', w: DOT, h: DOT, group: -1, fit: 'middle' }, ...last.map(() => ({ id: '', w: RING, h: RING, group: -1, fit: 'middle' as const }))], groups: [], peerings: [],
@@ -29,8 +33,15 @@ export function state(m: Model, style: Style): Drawing {
   states.forEach((x, i) => marks.push({ t: 'box', role: 'step', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x) }));
   marks.push({ t: 'circle', role: 'dot', at: centre(p.nodes[n]), r: DOT / 2 });
   last.forEach((_, k) => { const at = centre(p.nodes[n + 1 + k]); marks.push({ t: 'circle', role: 'ring', at, r: RING / 2 }, { t: 'circle', role: 'dot', at, r: RING / 2 - 3 }); });
+  const area = { ...p.area };
+  type Spot = { from: Pt; at: Pt; to: Pt; box: Box }; const wide = (q: Box) => Math.max(area.x + area.w, q.x + q.w) - Math.min(area.x, q.x);
+  for (const i of late) { const b = p.nodes[i], c = centre(b), far = 28 + RING / 2, full: Box[] = [...p.nodes.filter((_, k) => k !== i), ...p.labels.filter(q => !!q), ...p.paths.flatMap(q => q.slice(1).map((v, k) => ({ x: Math.min(v.x, q[k].x), y: Math.min(v.y, q[k].y), w: Math.abs(v.x - q[k].x), h: Math.abs(v.y - q[k].y) })))];
+    const spot = [[1, 0], [0, 1], [-1, 0], [0, -1]].map(([dx, dy]) => { const from = { x: c.x + dx * b.w / 2, y: c.y + dy * b.h / 2 }, at = { x: from.x + dx * far, y: from.y + dy * far }, to = { x: at.x - dx * RING / 2, y: at.y - dy * RING / 2 }, box = { x: Math.min(from.x + dx * 4, at.x + dx * RING / 2) - (dx ? 0 : RING / 2), y: Math.min(from.y + dy * 4, at.y + dy * RING / 2) - (dy ? 0 : RING / 2), w: dx ? far + RING / 2 - 4 : RING, h: dy ? far + RING / 2 - 4 : RING }; return { from, at, to, box }; }).filter(q => !full.some(o => overlaps(q.box, o, 8))).reduce<Spot | null>((a, q) => !a || wide(a.box) > PAGE && wide(q.box) < wide(a.box) ? q : a, null);
+    if (!spot) return null;
+    marks.push({ t: 'line', role: 'flow', points: [spot.from, spot.to], arrow: true }, { t: 'circle', role: 'ring', at: spot.at, r: RING / 2 }, { t: 'circle', role: 'dot', at: spot.at, r: RING / 2 - 3 });
+    const q = spot.box, x2 = Math.max(area.x + area.w, q.x + q.w), y2 = Math.max(area.y + area.h, q.y + q.h); area.x = Math.min(area.x, q.x); area.y = Math.min(area.y, q.y); area.w = x2 - area.x; area.h = y2 - area.y; }
   const legend: LegendEntry[] = [];
   if (states.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important state' });
   if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important event' });
-  return { marks, area: p.area, legend, crowded: p.crowded };
+  return { marks, area, legend, crowded: p.crowded };
 }
