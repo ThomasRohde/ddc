@@ -5,5 +5,5 @@ y "Free" "Regulated"
 
 scenario top-left "Safe utility" "AI is common and audited."
 scenario top-right "Expert tool" "Few teams can use it."
-scenario bottom-left "Wild growth" "All teams build agents." focal
+scenario bottom-left "Wild growth" "All teams build agents." focal "No rules and no cost"
 scenario bottom-right "Big players" "Large vendors decide."

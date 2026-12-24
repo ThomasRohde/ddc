@@ -1,0 +1,39 @@
+<svg viewBox="0 0 912 252" width="912" height="252" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heatmap-title heatmap-desc">
+<title id="heatmap-title">Failed builds by service</title>
+<desc id="heatmap-desc">Checkout failed often in sprint 3.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="164" y="60" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 1">Sprint 1</text>
+<text x="288" y="60" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 2">Sprint 2</text>
+<text x="412" y="60" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 3">Sprint 3</text>
+<text x="536" y="60" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 4">Sprint 4</text>
+<text x="88" y="101" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="Checkout">Checkout</text>
+<rect x="104" y="72" width="120" height="48" rx="6" fill="#ffffff"/><rect x="104" y="72" width="120" height="48" rx="6" fill="rgba(11,110,143,0.29)" data-row="Checkout" data-col="Sprint 1" data-value="2"/>
+<text x="164" y="101" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
+<rect x="228" y="72" width="120" height="48" rx="6" fill="#ffffff"/><rect x="228" y="72" width="120" height="48" rx="6" fill="rgba(11,110,143,0.395)" data-row="Checkout" data-col="Sprint 2" data-value="3"/>
+<text x="288" y="101" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
+<rect x="352" y="72" width="120" height="48" rx="6" fill="#c81d4e" data-row="Checkout" data-col="Sprint 3" data-value="11" data-focal="true"/>
+<text x="412" y="101" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">11</text>
+<rect x="476" y="72" width="120" height="48" rx="6" fill="#ffffff"/><rect x="476" y="72" width="120" height="48" rx="6" fill="rgba(11,110,143,0.5)" data-row="Checkout" data-col="Sprint 4" data-value="4"/>
+<text x="536" y="101" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4</text>
+<text x="88" y="153" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="Search">Search</text>
+<rect x="104" y="124" width="120" height="48" rx="6" fill="#ffffff"/><rect x="104" y="124" width="120" height="48" rx="6" fill="rgba(11,110,143,0.185)" data-row="Search" data-col="Sprint 1" data-value="1"/>
+<text x="164" y="153" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<rect x="228" y="124" width="120" height="48" rx="6" fill="#ffffff"/><rect x="228" y="124" width="120" height="48" rx="6" fill="rgba(11,110,143,0.08)" data-row="Search" data-col="Sprint 2" data-value="0"/>
+<text x="288" y="153" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">0</text>
+<rect x="352" y="124" width="120" height="48" rx="6" fill="#ffffff"/><rect x="352" y="124" width="120" height="48" rx="6" fill="rgba(11,110,143,0.29)" data-row="Search" data-col="Sprint 3" data-value="2"/>
+<text x="412" y="153" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
+<rect x="476" y="124" width="120" height="48" rx="6" fill="#ffffff"/><rect x="476" y="124" width="120" height="48" rx="6" fill="rgba(11,110,143,0.185)" data-row="Search" data-col="Sprint 4" data-value="1"/>
+<text x="536" y="153" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<text x="88" y="205" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="Login">Login</text>
+<rect x="104" y="176" width="120" height="48" rx="6" fill="#ffffff"/><rect x="104" y="176" width="120" height="48" rx="6" fill="rgba(11,110,143,0.08)" data-row="Login" data-col="Sprint 1" data-value="0"/>
+<text x="164" y="205" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">0</text>
+<rect x="228" y="176" width="120" height="48" rx="6" fill="#ffffff"/><rect x="228" y="176" width="120" height="48" rx="6" fill="rgba(11,110,143,0.185)" data-row="Login" data-col="Sprint 2" data-value="1"/>
+<text x="288" y="205" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<rect x="352" y="176" width="120" height="48" rx="6" fill="#ffffff"/><rect x="352" y="176" width="120" height="48" rx="6" fill="rgba(11,110,143,0.185)" data-row="Login" data-col="Sprint 3" data-value="1"/>
+<text x="412" y="205" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<rect x="476" y="176" width="120" height="48" rx="6" fill="#ffffff"/><rect x="476" y="176" width="120" height="48" rx="6" fill="rgba(11,110,143,0.08)" data-row="Login" data-col="Sprint 4" data-value="0"/>
+<text x="536" y="205" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">0</text>
+<text x="25" y="36.5" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">failed builds</text>
+<text x="608" y="100" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">More than all other sprints together</text>
+</svg>

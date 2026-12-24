@@ -99,7 +99,7 @@ The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://g
 - Quantities and time: `waterfall`, `gantt`, `sankey`, `streamgraph`
 - Hierarchy and sets: `tree`, `org-chart`, `nested`, `venn`, `pyramid`, `funnel`, `layers`
 - Boards: `kanban`, `journey`, `service-blueprint`, `story-map`, `requirement-traceability`, `dp-security-matrix`, `fishbone`, `packet-structure`
-- Charts: `bar`, `stacked-bar`, `dumbbell`, `line`, `slopegraph`, `ridgeline`, `bump`, `scatter`, `bubble`, `beeswarm`, `box-plot`
+- Charts: `bar`, `stacked-bar`, `dumbbell`, `line`, `slopegraph`, `ridgeline`, `bump`, `scatter`, `bubble`, `beeswarm`, `box-plot`, `heatmap`, `treemap`, `marimekko`, `radar`, `polar`, `unit-grid`
 - Space: `axonometric-plan`
 
 ## Limits of this version

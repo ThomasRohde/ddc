@@ -56,3 +56,5 @@ export function valueMark(style: Style, text: string, x: number, y: number, more
   const size = style.text.value.size, w = Math.ceil(textWidth(style, 'value', text)) + 6, side = more.anchor ?? 'start', left = side === 'middle' ? x - w / 2 : side === 'end' ? x - w + 3 : x - 3;
   return textMark('value', text, x, y, { ...more, mask: { x: r2(left), y: Math.round(y - size * 0.8) - 1, w, h: Math.round(size * 0.8) + 4 } });
 }
+/** A warning about values that are in the drawing only as a size. */
+export const tooSmall = (list: string[]) => list.length ? [`${list.length === 1 ? 'One part is' : `${list.length} parts are`} too small for a number: ${list.join(', ')}. If the reader needs the numbers, put small parts together.`] : [];

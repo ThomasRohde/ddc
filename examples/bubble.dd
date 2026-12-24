@@ -4,7 +4,7 @@ x "p95 latency, ms"
 y "Error rate, %"
 size "Requests per second"
 
-point "Checkout" x 480 y 2.1 size 900 focal
+point "Checkout" x 480 y 2.1 size 900 focal "Slow, and it fails most often"
 point "Search" x 300 y 0.4 size 700
 point "Login" x 160 y 0.2 size 400
 point "Export" x 900 y 1.0 size 20

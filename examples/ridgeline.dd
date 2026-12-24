@@ -5,4 +5,4 @@ columns "0" "5" "10" "15" "20" "25" "30" "35"
 
 series "Web" 2 14 30 12 3 1 0 0
 series "API" 5 28 16 4 1 0 0 0
-series "Mobile" 0 3 12 6 3 9 18 5 focal
+series "Mobile" 0 3 12 6 3 9 18 5 focal "A second peak at 30 minutes"
