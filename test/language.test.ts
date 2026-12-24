@@ -37,6 +37,8 @@ const cases: [string, string | RegExp, string, RegExp][] = [
   ['gantt', '2027-01-15', '2027-02-30', /not a real date/],
   ['timeline', '2026-10-01', '40', /dates only, or numbers only/],
   ['route-strip', 'at 1900', 'at 1200', /in the break/],
+  ['route-strip', 'break 700 to 1500', 'break 1800 to 2500', /nothing after it/],
+  ['route-strip', 'span 400 to 1900', 'span 0 to 1900', /at the same place/],
   ['nested', '"Leaked key" focal', '"Leaked key" focal\nlevel "Other"', /only one item at the top/],
   ['kanban', 'column "Done"\n  card "Remove', 'card "Remove', /cannot be at the top level/],
   ['service-blueprint', '  frontstage "Card form"\n', '', /has no "frontstage"/],

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1040 236" width="1040" height="236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="timeline-title timeline-desc">
+<title id="timeline-title">Product history</title>
+<desc id="timeline-desc">The product had a first release in January and a large incident in June.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="timeline-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="44" y1="112" x2="44" y2="59.5" stroke="rgba(20,33,61,0.55)" stroke-width="1.5"/>
+<text x="52" y="69" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">15 Jan 2026</text>
+<text x="52" y="88" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">First release</text>
+<line x1="306" y1="112" x2="306" y2="44.13" stroke="rgba(20,33,61,0.55)" stroke-width="1.5"/>
+<text x="314" y="54" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">2 Apr 2026</text>
+<text x="314" y="73" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">10,000 users</text>
+<text x="314" y="89" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">two months early</text>
+<line x1="574" y1="112" x2="574" y2="25" stroke="#c81d4e" stroke-width="3"/>
+<text x="582" y="35" fill="#c81d4e" font-size="11" font-family="'Geist', system-ui, sans-serif">20 Jun 2026</text>
+<text x="582" y="54" fill="#c81d4e" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Database incident</text>
+<text x="582" y="71" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">Four hours without</text>
+<text x="582" y="89" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">orders</text>
+<line x1="924" y1="112" x2="924" y2="59.5" stroke="rgba(20,33,61,0.55)" stroke-width="1.5"/>
+<text x="932" y="69" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">1 Oct 2026</text>
+<text x="932" y="88" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Version 2</text>
+<line x1="24" y1="112" x2="944" y2="112" stroke="#3f4d6b" stroke-width="2" marker-end="url(#timeline-arrow)"/>
+<line x1="102" y1="116" x2="102" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="102" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Feb 2026</text>
+<line x1="197" y1="116" x2="197" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="197" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Mar</text>
+<line x1="302" y1="116" x2="302" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="302" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Apr</text>
+<line x1="404" y1="116" x2="404" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="404" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">May</text>
+<line x1="509" y1="116" x2="509" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="509" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Jun</text>
+<line x1="611" y1="116" x2="611" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="611" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Jul</text>
+<line x1="717" y1="116" x2="717" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="717" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Aug</text>
+<line x1="822" y1="116" x2="822" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="822" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sep</text>
+<line x1="924" y1="116" x2="924" y2="122" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="924" y="137.75" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Oct</text>
+<circle cx="44" cy="112" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="306" cy="112" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="574" cy="112" r="7" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<circle cx="924" cy="112" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<rect x="577" y="156" width="185" height="10" rx="2.5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="577" y="187" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Stability work</text>
+<text x="577" y="204" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">21 Jun – 15 Aug 2026</text>
+</svg>

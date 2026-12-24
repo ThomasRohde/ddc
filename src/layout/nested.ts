@@ -1,16 +1,16 @@
 import type { Item, Model } from '../language/check.ts';
 import { snap, type Box, type Mark } from '../scene.ts';
 import { lineHeight, nodeSize, textWidth, type Style } from '../style.ts';
-import { block, isFocal, items, type Drawing } from './common.ts';
+import { block, detail, isFocal, items, type Drawing } from './common.ts';
 
 const PAD = 24, GAP = 16, PAGE = 1000;
 type Part = { item: Item; w: number; h: number; rows: Part[][]; name: string[]; sub: string[] };
 
 export function nested(m: Model, style: Style): Drawing {
-  const nh = lineHeight(style, 'name'), HEAD = snap(nh + 24), title = (x: Item) => textWidth(style, 'name', x.args[0]) + (x.args[1] ? 12 + textWidth(style, 'sub', x.args[1]) : 0);
+  const nh = lineHeight(style, 'name'), HEAD = snap(nh + 24), title = (x: Item) => textWidth(style, 'name', x.args[0]) + (detail(x) ? 12 + textWidth(style, 'sub', detail(x)) : 0);
   // Each level is as large as the levels in it need. The levels in a wide level go in rows.
   const size = (x: Item, room: number): Part => {
-    if (!x.children.length) { const s = nodeSize(style, x.args[0], x.args[1]); return { item: x, name: s.name, sub: s.sub, rows: [], w: Math.max(s.w, x.parent?.children.length === 1 ? 280 : 144), h: Math.max(s.h, x.parent?.children.length === 1 ? 88 : 64) }; }
+    if (!x.children.length) { const s = nodeSize(style, x.args[0], detail(x)); return { item: x, name: s.name, sub: s.sub, rows: [], w: Math.max(s.w, x.parent?.children.length === 1 ? 280 : 144), h: Math.max(s.h, x.parent?.children.length === 1 ? 88 : 64) }; }
     const kids = x.children.map(c => size(c, room - 2 * PAD)), rows: Part[][] = [[]]; let w = 0;
     for (const k of kids) { if (rows.at(-1)!.length && w + k.w > room - 2 * PAD) { rows.push([]); w = 0; } rows.at(-1)!.push(k); w += k.w + GAP; }
     for (const r of rows) { const h = Math.max(...r.map(k => k.h)); r.forEach(k => { k.h = h; }); }
@@ -21,11 +21,11 @@ export function nested(m: Model, style: Style): Drawing {
     const focal = isFocal(p.item);
     if (!p.rows.length) { marks.push({ t: 'box', role: 'step', focal, box: b, name: p.name, sub: p.sub }); return; }
     marks.push({ t: 'box', role: focal ? 'focus' : 'level', box: b }, ...block(style, 'name', [p.item.args[0]], b.x + 16, b.y + 12, { focal }));
-    if (p.item.args[1]) marks.push(...block(style, 'sub', [p.item.args[1]], b.x + 28 + textWidth(style, 'name', p.item.args[0]), b.y + 12 + nh * 0.8 - lineHeight(style, 'sub') * 0.8));
+    if (detail(p.item)) marks.push(...block(style, 'sub', [detail(p.item)], b.x + 28 + textWidth(style, 'name', p.item.args[0]), b.y + 12 + nh * 0.8 - lineHeight(style, 'sub') * 0.8));
     // The space that is left goes to all the levels of a row.
     let y = b.y + HEAD; const spare = (b.h - p.h) / p.rows.length;
     for (const r of p.rows) { const w = r.reduce((a, k) => a + k.w, 0) + GAP * (r.length - 1), more = (b.w - 2 * PAD - w) / r.length; let x = b.x + PAD; for (const k of r) { put(k, { x, y, w: k.w + more, h: k.h + spare }); x += k.w + more + GAP; } y += r[0].h + spare + GAP; }
   };
   const top = size(items(m, 'level').find(x => !x.parent)!, PAGE), box = { x: 0, y: 0, w: top.w, h: top.h }; put(top, box);
-  return { marks, area: box, legend: [] };
+  return { marks, area: box, legend: [], notes: items(m, 'level').map(x => ({ line: x.line })) };
 }

@@ -6,6 +6,6 @@ commit c0 on main
 commit c1 on main
 branch rel "release/1.2" from c1
 commit r1 on rel
-commit h1 "hotfix" on rel tag "v1.2.1" focal
+commit h1 "hotfix" on rel tag "v1.2.1" focal "Goes to customers today"
 commit c2 on main
 merge m1 "merge back" on main from h1

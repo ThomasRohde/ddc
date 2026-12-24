@@ -11,7 +11,7 @@ step "Completes claim" by "Employee"
   create claim at requester
 step "Takes claim to approver" by "Employee"
   move claim to approver
-step "Waits for a signature" by "Manager" time "2 days" focal
+step "Waits for a signature" by "Manager" time "2 days" focal "The longest wait"
   delay claim
 step "Checks receipt" by "Manager"
   inspect claim
