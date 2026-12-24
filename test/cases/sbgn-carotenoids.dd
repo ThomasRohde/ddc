@@ -1,0 +1,34 @@
+sbgn "Beta-carotene divides in two"
+about "Three carotenoids go through six processes and give the same small molecules. The first cleavage, v1, is the main one."
+
+compartment "Cytosol"
+  molecule bcar "B-carotene" "bcar" focal
+  molecule bcry "B-crypto" "bcry"
+  molecule zea "Zeaxanthin" "zea"
+  molecule b10 "B-10-apo" "b10"
+  molecule ohb10 "OH-B-10" "ohb10"
+  molecule bio "B-ionone" "bio"
+  molecule ohbio "OH-B-ionone" "ohbio"
+  process v1 "v1" focal
+  process v2 "v2"
+  process v3 "v3"
+  process v4 "v4"
+  process v5 "v5"
+  process v6 "v6"
+
+bcar -> v1
+v1 -> b10
+v1 -> bio
+b10 -> v2
+v2 -> bio
+bcry -> v3
+v3 -> b10
+v3 -> ohbio
+bcry -> v4
+v4 -> ohb10
+v4 -> bio
+ohb10 -> v5
+v5 -> ohbio
+zea -> v6
+v6 -> ohb10
+v6 -> ohbio

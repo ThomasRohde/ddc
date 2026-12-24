@@ -1,0 +1,36 @@
+<svg viewBox="0 0 876 484" width="876" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="streamgraph-title streamgraph-desc">
+<title id="streamgraph-title">Build minutes by pipeline</title>
+<desc id="streamgraph-desc">The total doubles, and mobile causes most of the growth.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="48" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">hours</text>
+<line x1="48" y1="67" x2="48" y2="383" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="228" y1="67" x2="228" y2="383" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="408" y1="67" x2="408" y2="383" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="588" y1="67" x2="588" y2="383" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<line x1="768" y1="67" x2="768" y2="383" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<path d="M 48 151.6 C 78 148.94 168 140.96 228 135.64 C 288 130.32 348 126.6 408 119.68 C 468 112.77 528 101.6 588 94.15 C 648 86.7 738 78.19 768 75 L 768 145.21 C 738 149.47 648 164.36 588 170.74 C 528 177.13 468 177.66 408 183.51 C 348 189.36 288 200.53 228 205.85 C 168 211.17 78 213.83 48 215.43 Z" fill="#14213d" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" data-layer="Web" data-values="10,11,10,12,11"/>
+<path d="M 48 215.43 C 78 213.83 168 211.17 228 205.85 C 288 200.53 348 189.36 408 183.51 C 468 177.66 528 177.13 588 170.74 C 648 164.36 738 149.47 768 145.21 L 768 209.04 C 738 212.23 648 222.87 588 228.19 C 528 233.51 468 236.17 408 240.96 C 348 245.74 288 252.66 228 256.91 C 168 261.17 78 264.89 48 266.49 Z" fill="#0b6e8f" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" data-layer="API" data-values="8,8,9,9,10"/>
+<path d="M 48 266.49 C 78 264.89 168 261.17 228 256.91 C 288 252.66 348 245.74 408 240.96 C 468 236.17 528 233.51 588 228.19 C 648 222.87 738 212.23 768 209.04 L 768 375 C 738 371.81 648 363.3 588 355.85 C 528 348.4 468 337.23 408 330.32 C 348 323.4 288 319.68 228 314.36 C 168 309.04 78 301.06 48 298.4 Z" fill="#c81d4e" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" data-layer="Mobile" data-values="5,9,14,20,26"/>
+<text x="48" y="399" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-period="Week 1" data-index="0">Week 1</text>
+<text x="228" y="399" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-period="Week 2" data-index="1">Week 2</text>
+<text x="408" y="399" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-period="Week 3" data-index="2">Week 3</text>
+<text x="588" y="399" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-period="Week 4" data-index="3">Week 4</text>
+<text x="768" y="399" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-period="Week 5" data-index="4">Week 5</text>
+<text x="48" y="142" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">23</text>
+<text x="768" y="65" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">47</text>
+<line x1="774" y1="110.11" x2="790" y2="110.11" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="796" y="115" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Web</text>
+<line x1="774" y1="177.13" x2="790" y2="177.13" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="796" y="182" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">API</text>
+<line x1="774" y1="292.02" x2="790" y2="292.02" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="796" y="297" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Mobile</text>
+<line x1="24" y1="432" x2="852" y2="432" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="458" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="100" y="450" width="16" height="8" rx="2" fill="#14213d"/>
+<text x="128" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" data-layer="Web" data-total="54">Web · 54 hours</text>
+<rect x="260" y="450" width="16" height="8" rx="2" fill="#0b6e8f"/>
+<text x="288" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" data-layer="API" data-total="44">API · 44 hours</text>
+<rect x="420" y="450" width="16" height="8" rx="2" fill="#c81d4e"/>
+<text x="448" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" data-layer="Mobile" data-total="74">Mobile · 74 hours</text>
+</svg>

@@ -10,6 +10,8 @@ export type Problem = {
   main: number[]; ranks: number[][];
   /** Lanes: rows belong to lanes, and an arrow to a different lane can stay in the same column. */
   lanes?: number;
+  /** A wide drawing can turn: an arrow can go down or back to the left. */
+  turns?: boolean;
 };
 export type Cells = { col: number[]; row: number[]; cost: number };
 
@@ -47,7 +49,7 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
   }
   const at = new Map<number, number>(); for (let i = 0; i < n; i++) { const k = col[i] * 64 + row[i]; if (at.has(k)) c += HARD; at.set(k, i); }
   let c0 = 99, c1 = 0, r0 = 99, r1 = 0; for (let i = 0; i < n; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); }
-  c += (c1 - c0) * 22 + (r1 - r0) * 14;
+  c += (c1 - c0) * 22 + (r1 - r0) * 14; if (p.turns) c += Math.max(0, c1 - c0 - 5) * 90;
 
   if (p.main.length > 1) for (let i = 1; i < p.main.length; i++) { const a = p.main[i - 1], b = p.main[i];
     if (!p.lanes) c += HARD * Math.abs(row[a] - row[b]); else if (p.nodes[a].lane === p.nodes[b].lane && row[a] !== row[b]) c += 60; }
@@ -70,8 +72,8 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
   for (const e of p.edges) {
     const a = e.from, b = e.to, dc = col[b] - col[a], dr = Math.abs(row[b] - row[a]);
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
-    if (e.kind === 'forward') { if (dc < 1) c += dc === 0 && (p.lanes ? !sameLane : stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; }
-    else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * 9 + Math.abs(dc) * 11;
+    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; }
+    else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * (p.turns ? 40 : 9) + Math.abs(dc) * 11;
     // Count the nodes that are in the way, on the best simple path.
     const lo = Math.min(col[a], col[b]), hi = Math.max(col[a], col[b]), ylo = Math.min(row[a], row[b]), yhi = Math.max(row[a], row[b]);
     let best = 99;

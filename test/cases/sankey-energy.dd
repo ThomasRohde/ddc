@@ -1,0 +1,28 @@
+sankey "Energy use of one building, by source and by purpose"
+about "Eight nodes with twelve flows. The smallest flow is one per cent of the total."
+unit "MWh"
+
+stage "Source"
+  node grid "Electricity from the grid"
+  node heat "District heating"
+  node sun "Solar panels"
+stage "System"
+  node air "Ventilation"
+  node water "Water heating"
+  node power "Sockets and light"
+stage "Purpose"
+  node office "Offices"
+  node lab "Laboratory and test rooms"
+
+grid -> air 240
+grid -> water 10
+grid -> power 310
+heat -> air 180.5
+heat -> water 119.5
+sun -> air 20
+sun -> power 120 focal
+air -> office 140.5
+air -> lab 300 focal
+water -> office 100
+water -> lab 29.5
+power -> office 430

@@ -42,6 +42,26 @@ Source: [`authority.dd`](../../examples/authority.dd)
 
 ![authority in the signal style](signal/authority.svg)
 
+## axonometric-plan
+
+Source: [`axonometric-plan.dd`](../../examples/axonometric-plan.dd)
+
+**editorial**
+
+![axonometric-plan in the editorial style](editorial/axonometric-plan.svg)
+
+**editorial-dark**
+
+![axonometric-plan in the editorial-dark style](editorial-dark/axonometric-plan.svg)
+
+**blueprint**
+
+![axonometric-plan in the blueprint style](blueprint/axonometric-plan.svg)
+
+**signal**
+
+![axonometric-plan in the signal style](signal/axonometric-plan.svg)
+
 ## containment
 
 Source: [`containment.dd`](../../examples/containment.dd)
@@ -61,6 +81,26 @@ Source: [`containment.dd`](../../examples/containment.dd)
 **signal**
 
 ![containment in the signal style](signal/containment.svg)
+
+## db-schema
+
+Source: [`db-schema.dd`](../../examples/db-schema.dd)
+
+**editorial**
+
+![db-schema in the editorial style](editorial/db-schema.svg)
+
+**editorial-dark**
+
+![db-schema in the editorial-dark style](editorial-dark/db-schema.svg)
+
+**blueprint**
+
+![db-schema in the blueprint style](blueprint/db-schema.svg)
+
+**signal**
+
+![db-schema in the signal style](signal/db-schema.svg)
 
 ## gantt
 
@@ -82,6 +122,46 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 
 ![gantt in the signal style](signal/gantt.svg)
 
+## sankey
+
+Source: [`sankey.dd`](../../examples/sankey.dd)
+
+**editorial**
+
+![sankey in the editorial style](editorial/sankey.svg)
+
+**editorial-dark**
+
+![sankey in the editorial-dark style](editorial-dark/sankey.svg)
+
+**blueprint**
+
+![sankey in the blueprint style](blueprint/sankey.svg)
+
+**signal**
+
+![sankey in the signal style](signal/sankey.svg)
+
+## sbgn
+
+Source: [`sbgn.dd`](../../examples/sbgn.dd)
+
+**editorial**
+
+![sbgn in the editorial style](editorial/sbgn.svg)
+
+**editorial-dark**
+
+![sbgn in the editorial-dark style](editorial-dark/sbgn.svg)
+
+**blueprint**
+
+![sbgn in the blueprint style](blueprint/sbgn.svg)
+
+**signal**
+
+![sbgn in the signal style](signal/sbgn.svg)
+
 ## sequence
 
 Source: [`sequence.dd`](../../examples/sequence.dd)
@@ -101,6 +181,46 @@ Source: [`sequence.dd`](../../examples/sequence.dd)
 **signal**
 
 ![sequence in the signal style](signal/sequence.svg)
+
+## state
+
+Source: [`state.dd`](../../examples/state.dd)
+
+**editorial**
+
+![state in the editorial style](editorial/state.svg)
+
+**editorial-dark**
+
+![state in the editorial-dark style](editorial-dark/state.svg)
+
+**blueprint**
+
+![state in the blueprint style](blueprint/state.svg)
+
+**signal**
+
+![state in the signal style](signal/state.svg)
+
+## streamgraph
+
+Source: [`streamgraph.dd`](../../examples/streamgraph.dd)
+
+**editorial**
+
+![streamgraph in the editorial style](editorial/streamgraph.svg)
+
+**editorial-dark**
+
+![streamgraph in the editorial-dark style](editorial-dark/streamgraph.svg)
+
+**blueprint**
+
+![streamgraph in the blueprint style](blueprint/streamgraph.svg)
+
+**signal**
+
+![streamgraph in the signal style](signal/streamgraph.svg)
 
 ## swimlane
 

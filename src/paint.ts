@@ -1,26 +1,27 @@
 // Makes SVG and HTML from a scene and a style. This is the only file that writes markup.
-import type { Box, BoxMark, Data, LineMark, Pt, Scene, TextMark } from './scene.ts';
-import { boxLook, color, lineHeight, lineLook, type BoxLook, type Style } from './style.ts';
+import type { AreaMark, Box, BoxMark, CircleMark, Data, LineMark, Mark, Path, Pt, Scene, TextMark } from './scene.ts';
+import { areaLook, boxLook, color, lineHeight, lineLook, type BoxLook, type Style } from './style.ts';
 
 const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => String(Math.round(v * 100) / 100);
 const attrs = (o: Record<string, string | number | undefined>) => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => ` ${k}="${typeof v === 'number' ? n(v) : esc(v!)}"`).join('');
-const data = (d?: Data) => attrs(Object.fromEntries(Object.entries(d ?? {}).map(([k, v]) => [`data-${k}`, v])));
+const data = (d?: Data) => Object.entries(d ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
 
 export type Meta = { type: string; title: string; about: string; slug: string };
 
 /** `embed` puts the web fonts in the SVG, for a file that is used alone. */
 export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): string {
-  const c = (ref: string) => color(style, ref), out: string[] = [], id = meta.slug, heads = new Map<string, string>();
+  const c = (ref: string) => color(style, ref), out: string[] = [], id = meta.slug, heads = new Map<string, string>(), starts = new Set<string>();
 
-  const text = (role: TextMark['role'], s: string, x: number, y: number, anchor = 'start', col?: string) => {
+  const text = (role: TextMark['role'], s: string, x: number, y: number, anchor = 'start', col?: string, extra = '') => {
     const t = style.text[role];
-    return `<text${attrs({ x, y, fill: c(col ?? t.color), 'font-size': t.size, 'font-weight': t.weight, 'font-family': style.fonts[t.font], 'text-anchor': anchor === 'start' ? undefined : anchor, 'letter-spacing': t.tracking ? `${t.tracking}em` : undefined })}>${esc(t.upper ? s.toUpperCase() : s)}</text>`;
+    return `<text${attrs({ x, y, fill: c(col ?? t.color), 'font-size': t.size, 'font-weight': t.weight, 'font-family': style.fonts[t.font], 'text-anchor': anchor === 'start' ? undefined : anchor, 'letter-spacing': t.tracking ? `${t.tracking}em` : undefined })}${extra}>${esc(t.upper ? s.toUpperCase() : s)}</text>`;
   };
-  const head = (stroke: string, open: boolean, width: number) => {
-    const key = `${stroke} ${open} ${width}`; let name = heads.get(key); if (name) return name;
+  const head = (stroke: string, kind: 'filled' | 'open' | 'circle', width: number) => {
+    const key = `${stroke} ${kind} ${width}`; let name = heads.get(key); if (name) return name;
     heads.set(key, name = `${id}-arrow${heads.size || ''}`); return name;
   };
+  const start = (name: string) => { starts.add(name); return name; };
   const shape = (b: Box, look: BoxLook, radius: number, extra: string, isNode: boolean): string => {
     const paint = attrs({ fill: c(look.fill), stroke: look.stroke === 'none' ? undefined : c(look.stroke), 'stroke-width': look.stroke === 'none' ? undefined : look.width ?? 1, 'stroke-dasharray': look.dash });
     const mask = isNode && look.fill.includes('@') || isNode && look.fill === 'none';
@@ -34,9 +35,9 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   };
 
   const box = (m: BoxMark) => {
-    const look = boxLook(style, m.role, m.focal, m.optional), b = m.box, isNode = !!m.name;
+    const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { role: m.area.area, focal: m.area.focal, tone: m.area.tone }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional), b = m.box, isNode = !!m.name;
     const radius = Math.min(look.radius ?? style.shape.radius, b.w / 2, b.h / 4);
-    let s = shape(b, look, radius, data(m.data), isNode || ['total', 'increase', 'task', 'tab', 'activation'].includes(m.role));
+    let s = shape(b, look, radius, data(m.data), isNode || ['total', 'increase', 'task', 'tab', 'activation', 'tag'].includes(m.role));
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
       const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
@@ -49,20 +50,28 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
 
   const line = (m: LineMark) => {
     const look = lineLook(style, m.role, m.focal), w = look.width ?? 1, stroke = c(look.stroke), p = m.points;
-    const at = attrs({ stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, look.arrow === 'open', w)})` : undefined }) + data(m.data);
+    const at = attrs({ stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, m.head === 'circle' ? 'circle' : look.arrow ?? 'filled', w)})` : undefined, 'marker-start': m.head === 'both' ? `url(#${start(head(stroke, look.arrow ?? 'filled', w))})` : undefined }) + data(m.data);
     if (p.length === 2 && !m.hops?.length) { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
     out.push(`<path d="${route(p, style.shape.bend, m.hops ?? [])}" fill="none"${at}/>`);
   };
 
-  for (const m of scene.marks) if (m.t === 'box') box(m); else if (m.t === 'line') line(m); else {
+  const area = (m: AreaMark) => { const look = areaLook(style, m), stroke = look.stroke && look.stroke !== 'none' ? look.stroke : undefined;
+    out.push(`<path d="${path(m.path)}"${attrs({ fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1), 'stroke-linejoin': stroke && 'round' })}${data(m.data)}/>`); };
+  const circle = (m: CircleMark) => { const look = areaLook(style, m), stroke = look.stroke && look.stroke !== 'none' ? look.stroke : undefined;
+    out.push(`<circle${attrs({ cx: m.at.x, cy: m.at.y, r: m.r, fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1) })}/>`); };
+
+  const draw = (m: Mark): void => { if (m.t === 'box') box(m); else if (m.t === 'line') line(m); else if (m.t === 'area') area(m); else if (m.t === 'circle') circle(m); else if (m.t === 'group') {
+    out.push(`<g${data({ ...m.data, ...(m.origin ? { origin: `${n(m.origin.x)} ${n(m.origin.y)}` } : {}) })}>`); m.marks.forEach(draw); out.push('</g>'); } else {
     if (m.mask) out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c('paper') })}/>`);
     if (m.mask) for (const role of m.on ?? []) { const fill = style.boxes[role].fill; if (fill !== 'none') out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c(fill) })}/>`); }
-    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.focal ? style.focal.text : undefined));
-  }
+    out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.in ? boxLook(style, m.in.role, m.in.focal)[m.role === 'sub' ? 'sub' : 'name'] ?? (m.focal ? style.focal.text : undefined) : m.focal ? style.focal.text : undefined, data(m.data)));
+  } };
+  scene.marks.forEach(draw);
 
   const L = style.shape.head, H = L * 0.75;
-  const markers = [...heads].map(([key, name]) => { const [stroke, open, width] = [key.split(' ')[0], key.includes(' true '), Number(key.split(' ').at(-1))];
-    return `<marker id="${name}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(H + 2)}" refX="${n(L)}" refY="${n(H / 2 + 1)}" orient="auto">${open ? `<polyline points="1,1 ${n(L)},${n(H / 2 + 1)} 1,${n(H + 1)}" fill="none" stroke="${stroke}" stroke-width="${width}"/>` : `<polygon points="0,1 ${n(L)},${n(H / 2 + 1)} 0,${n(H + 1)}" fill="${stroke}"/>`}</marker>`; });
+  const markers = [...heads].map(([key, name]) => { const [stroke, kind, width] = key.split(' '), open = kind === 'open';
+    if (kind === 'circle') return `<marker id="${name}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(L + 2)}" refX="${n(L + 1)}" refY="${n(L / 2 + 1)}" orient="auto"><circle cx="${n(L / 2 + 1)}" cy="${n(L / 2 + 1)}" r="${n(L / 2)}" fill="${c('paper')}" stroke="${stroke}" stroke-width="${width}"/></marker>`;
+    return `<marker id="${name}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(H + 2)}" refX="${n(L)}" refY="${n(H / 2 + 1)}" orient="${starts.has(name) ? 'auto-start-reverse' : 'auto'}">${open ? `<polyline points="1,1 ${n(L)},${n(H / 2 + 1)} 1,${n(H + 1)}" fill="none" stroke="${stroke}" stroke-width="${width}"/>` : `<polygon points="0,1 ${n(L)},${n(H / 2 + 1)} 0,${n(H + 1)}" fill="${stroke}"/>`}</marker>`; });
   const paper = c('paper'), ink = style.palette.ink;
   const pattern = style.background === 'grid' ? `<pattern id="${id}-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="${ink}" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="${ink}" stroke-opacity="0.12" stroke-width="1"/></pattern>`
     : style.background === 'dots' ? `<pattern id="${id}-bg" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="${ink}" fill-opacity="0.10"/></pattern>` : '';
@@ -73,6 +82,8 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     (embed || !pattern) && `<rect width="100%" height="100%" fill="${paper}"/>`, embed && pattern && `<rect width="100%" height="100%" fill="url(#${id}-bg)"/>`,
     ...out, '</svg>'].filter(Boolean).join('\n') + '\n';
 }
+
+const path = (p: Path) => p.map(([c, ...v]) => v.length ? `${c} ${v.map(n).join(' ')}` : c).join(' ');
 
 /** A path with round corners, and with a small arc where it goes over a different arrow. */
 function route(p: Pt[], bend: number, hops: Pt[]): string {

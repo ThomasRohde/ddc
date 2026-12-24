@@ -1,0 +1,22 @@
+axonometric-plan "Harbour quarter, phase 2"
+about "Buildings of very different heights on one site, with streets and trees."
+unit "m"
+plate 200 260
+
+road at 90 0 to 102 260
+road at 0 120 to 200 130
+building "Tower" "18 floors" at 20 20 size 40 40 height 64 focal
+building "Library" "3 floors" at 115 20 size 70 60 height 14
+building "School" "Opens in 2027" at 15 150 size 60 50 height 12
+building "Flats" "140 homes" at 120 145 size 26 95 height 24
+building "Car park" "400 cars" at 160 150 size 32 60 height 9
+building "Kiosk" at 40 225 size 14 14 height 4
+tree at 80 20
+tree at 80 45
+tree at 80 70
+tree at 80 95
+tree at 110 95
+tree at 130 95
+tree at 150 95
+tree at 190 240
+tree at 15 245

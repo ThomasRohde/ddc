@@ -40,6 +40,7 @@ export function compile(source: string, options: Options = {}): Result {
   let style = typeof options.style === 'object' ? options.style : resolveStyle(options.style); if (options.webFonts === false) style = { ...style, webFonts: '' };
   for (const x of [...model.items, ...model.links]) if (x.props.icon) warnings.push({ line: x.line, msg: `the icon "${x.props.icon}" is not drawn. This version has no icons.` });
   const drawing = layout(model, style); if (drawing.crowded) warnings.push({ line: 1, msg: `there is no clear space for ${drawing.crowded} arrow ${drawing.crowded === 1 ? 'label' : 'labels'}. Use shorter labels or fewer arrows.` });
+  for (const msg of drawing.warnings ?? []) warnings.push({ line: 1, msg });
   const scene = finish(drawing, style, options.legend !== false);
   const meta: Meta = { type: model.type, title: model.title, about: model.about, slug: slugOf(options.slug ?? model.title) };
   return { ok: true, errors: [], warnings, scene, svg: toSvg(scene, style, meta), html: toHtml(scene, style, meta) };
