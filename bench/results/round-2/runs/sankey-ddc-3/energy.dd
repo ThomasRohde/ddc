@@ -1,0 +1,20 @@
+sankey "Where our energy goes"
+about "Of 800 GWh of wind and gas, 700 pass through the grid and 100 GWh of wind reach industry through storage."
+unit "GWh"
+
+stage "Source"
+  node wind "Wind"
+  node gas "Gas"
+stage "Path"
+  node storage "Storage"
+  node grid "Grid"
+stage "Use"
+  node industry "Industry"
+  node homes "Homes"
+
+wind -> storage 100 focal "A fifth of wind goes to storage"
+wind -> grid 400
+gas -> grid 300
+storage -> industry 100 focal "All stored energy goes to industry"
+grid -> industry 350
+grid -> homes 350

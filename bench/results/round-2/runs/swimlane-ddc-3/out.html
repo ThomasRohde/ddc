@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How we hire</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 900px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 720px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Swimlane</p>
+<h1>How we hire</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hiring-title hiring-desc">
+<title id="hiring-title">How we hire</title>
+<desc id="hiring-desc">The Manager requests a hire, HR checks the budget and posts the job, the Manager interviews, HR sends the contract and the Candidate signs it.</desc>
+<defs><marker id="hiring-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="24" y1="24" x2="696" y2="24" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<text x="36" y="87" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MANAGER</text>
+<line x1="24" y1="144" x2="696" y2="144" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="36" y="207" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">HR</text>
+<line x1="24" y1="264" x2="696" y2="264" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="36" y="327" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CANDIDATE</text>
+<line x1="24" y1="384" x2="696" y2="384" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="124" y1="24" x2="124" y2="384" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="232" y1="116" x2="232" y2="172" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hiring-arrow)"/>
+<line x1="208" y1="172" x2="208" y2="116" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#hiring-arrow)"/>
+<line x1="288" y1="204" x2="376" y2="204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hiring-arrow)"/>
+<line x1="432" y1="172" x2="432" y2="116" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hiring-arrow)"/>
+<path d="M 488,84 L 592,84 Q 600,84 600,92 L 600,172" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hiring-arrow)"/>
+<line x1="600" y1="236" x2="600" y2="292" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hiring-arrow)"/>
+<rect x="137" y="153" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="169" y="162" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO BUDGET</text>
+<rect x="296" y="185" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="328" y="194" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BUDGET OK</text>
+<rect x="152" y="52" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="220" y="89" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Write request</text>
+<rect x="376" y="52" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="432" y="89" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Interview</text>
+<rect x="152" y="172" width="136" height="64" rx="6" fill="#f5f5f5"/><rect x="152" y="172" width="136" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="220" y="209" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Check budget</text>
+<rect x="376" y="172" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="432" y="209" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Post job</text>
+<rect x="532" y="172" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="600" y="209" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Send contract</text>
+<rect x="532" y="292" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="600" y="329" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sign contract</text>
+<text x="152" y="255" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">No job is posted without budget</text>
+<line x1="24" y1="408" x2="696" y2="408" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="433" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="430" x2="124" y2="430" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#hiring-arrow)"/>
+<text x="132" y="434" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Return</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

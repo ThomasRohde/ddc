@@ -1,0 +1,21 @@
+sequence "Log in with a password"
+about "The App asks the Risk service for a score, asks the Identity server for a token, then shows the home page or an error message, and writes a log entry."
+
+input user "User"
+service app "App"
+security idp "Identity server"
+service risk "Risk service"
+
+user -> app "Password"
+app -> risk "Request score"
+risk -> app "Score" return
+app -> idp "Request token"
+
+alt "password correct"
+  idp -> app "Token" return
+  app -> user "Home page" return focal "The user is now logged in"
+else "password wrong"
+  idp -> app "Error" return
+  app -> user "Error message" return
+
+app -> app "Write log"
