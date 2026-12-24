@@ -1,0 +1,15 @@
+db-schema "Library schema"
+about "Each book has one author, and when a book is deleted, its loans are deleted too."
+
+table authors "authors"
+  column id "uuid" key
+  column name "text" required
+table books "books"
+  column id "uuid" key
+  column title "text" required
+  column isbn "text" unique
+  column author_id "uuid" required references authors id
+table loans "loans"
+  column id "uuid" key
+  column book_id "uuid" required references books id cascade
+  column due_on "date" required

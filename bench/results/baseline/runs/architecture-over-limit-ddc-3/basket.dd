@@ -1,0 +1,22 @@
+architecture "Basket in detail"
+about "The API gateway calls Basket. Basket keeps its state in Redis, sends order events to a queue that another company's Warehouse system reads, and calls the Payment service, which calls an external Card network."
+
+service gw "API gateway" "all client calls"
+service basket "Basket" "service"
+service pay "Payment" "service"
+store queue "Order queue"
+store redis "Redis" "basket state"
+
+external wh "Warehouse system" "another company"
+external card "Card network"
+
+gw -> basket "CALLS"
+basket -> queue "ORDER PLACED" async
+queue -> wh "READS" async
+basket -> pay "CALLS"
+pay -> card "CALLS"
+basket -> redis "READ, WRITE"
+
+main gw -> basket -> queue -> wh
+rank queue pay redis
+rank wh card

@@ -1,0 +1,27 @@
+architecture "Orders service: its callers, its data and its events"
+about "A Browser and a Mobile app call a CDN, which calls a Load balancer, which calls a Web server. The Web server calls the Orders, Users and Search services. Orders and Users use PostgreSQL, and Search uses Elasticsearch. Orders, the subject of the diagram, sends events to Kafka, and a Reporting job reads Kafka."
+
+input clients "Browser, Mobile app" "two clients"
+service edge "CDN → Load balancer" "in this order"
+service web "Web server"
+
+service users "Users service"
+service orders "Orders service" "subject" focal
+service search "Search service" "uses Elasticsearch"
+
+store pg "PostgreSQL"
+store kafka "Kafka"
+service report "Reporting job"
+
+clients -> edge "CALL"
+edge -> web "CALL"
+web -> users "CALL"
+web -> orders "CALL"
+web -> search "CALL"
+users -> pg "USE"
+orders -> pg "USE"
+orders -> kafka "EVENTS" async
+kafka -> report "READ" async
+
+main clients -> edge -> web -> orders -> kafka -> report
+rank users orders search

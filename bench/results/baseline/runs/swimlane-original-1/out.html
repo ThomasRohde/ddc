@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How we hire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Swimlane · Hiring</p>
+    <h1>How we hire</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">How we hire</title>
+        <desc id="out-desc">The Manager writes a request and HR checks the budget: with no budget the request goes back to the Manager; with budget HR posts the job, the Manager interviews, HR sends the contract, and the Candidate signs it.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- Lanes -->
+        <line x1="40" y1="40" x2="920" y2="40" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <line x1="40" y1="192" x2="920" y2="192" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <line x1="40" y1="344" x2="920" y2="344" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <line x1="40" y1="496" x2="920" y2="496" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <line x1="136" y1="40" x2="136" y2="496" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="40" y="119" fill="#2d3142" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">MANAGER</text>
+        <text x="40" y="271" fill="#2d3142" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">HR</text>
+        <text x="40" y="423" fill="#2d3142" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CANDIDATE</text>
+        <!-- Repeated lane names (decoration) -->
+        <g aria-hidden="true">
+        <text x="640" y="64" fill="#4f5d75" fill-opacity="0.30" font-size="16" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">MANAGER</text>
+        <text x="640" y="216" fill="#4f5d75" fill-opacity="0.30" font-size="16" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">HR</text>
+        <text x="640" y="368" fill="#4f5d75" fill-opacity="0.30" font-size="16" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CANDIDATE</text>
+        </g>
+        <!-- Arrows -->
+        <path d="M 280,116 H 372 Q 380,116 380,124 V 240" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 320,268 H 228 Q 220,268 220,260 V 144" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,4"/>
+        <path d="M 600,268 H 692 Q 700,268 700,260 V 144" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 760,116 H 852 Q 860,116 860,124 V 240" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="440" y1="268" x2="480" y2="268" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="860" y1="296" x2="860" y2="392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="242" y="248" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="270" y="257" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO BUDGET</text>
+        <rect x="448" y="248" width="24" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="460" y="257" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+        <!-- Steps -->
+        <rect x="160" y="88" width="120" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="160" y="88" width="120" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="220" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Write request</text>
+        <rect x="320" y="240" width="120" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="320" y="240" width="120" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.4"/>
+        <text x="380" y="266" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Check budget</text>
+        <text x="380" y="281" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Is there money?</text>
+        <rect x="480" y="240" width="120" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="480" y="240" width="120" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="540" y="272" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Post job</text>
+        <rect x="640" y="88" width="120" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="640" y="88" width="120" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="700" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Interview</text>
+        <rect x="800" y="240" width="120" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="800" y="240" width="120" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="860" y="272" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Send contract</text>
+        <rect x="800" y="392" width="120" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="800" y="392" width="120" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="860" y="424" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sign contract</text>
+        <!-- Legend -->
+        <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="563" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="160" y="554" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="320" y="554" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.4"/>
+        <line x1="480" y1="560" x2="508" y2="560" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="640" y1="560" x2="668" y2="560" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,4"/>
+        <text x="184" y="564" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">Step</text>
+        <text x="344" y="564" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">Most important step</text>
+        <text x="516" y="564" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">Next step</text>
+        <text x="676" y="564" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif">Back to the Manager</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

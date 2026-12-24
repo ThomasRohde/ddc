@@ -1,0 +1,28 @@
+architecture "Orders service in the system"
+about "A browser and a mobile app call a CDN, which calls a load balancer and then a web server. The web server calls the Orders, Users and Search services. Orders is the subject: it uses PostgreSQL and sends events to Kafka, which a reporting job reads. Search uses Elasticsearch."
+
+input clients "Browser, Mobile app" "two clients"
+service edge "CDN → Load balancer" "CDN calls balancer"
+service web "Web server"
+
+zone "Services"
+  service users "Users service"
+  service orders "Orders service" "subject" focal
+  service search "Search service" "uses Elasticsearch"
+
+store pg "PostgreSQL"
+store kafka "Kafka"
+service report "Reporting job"
+
+clients -> edge "CALL"
+edge -> web "CALL"
+web -> users "CALL"
+web -> orders "CALL"
+web -> search "CALL"
+users -> pg "USE"
+orders -> pg "USE"
+orders -> kafka "EVENTS" async
+kafka -> report "READ" async
+
+main clients -> edge -> web -> orders -> kafka -> report
+rank users orders search

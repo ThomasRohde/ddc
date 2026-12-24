@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hexokinase phosphorylates glucose</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 800px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">SBGN process description · Glycolysis, step 1</p>
+    <h1>Hexokinase phosphorylates glucose</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 800 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc" data-diagram="sbgn">
+        <title id="out-title">Hexokinase phosphorylates glucose</title>
+        <desc id="out-desc">In the cytosol, hexokinase catalyses one reaction that consumes glucose and ATP and produces glucose-6-phosphate and ADP.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="mod" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><circle cx="5" cy="5" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <rect data-kind="compartment" data-compartment-id="cyt" data-role="bounds" x="40" y="24" width="720" height="344" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <rect x="56" y="16" width="72" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="92" y="27" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">CYTOSOL</text>
+
+        <!-- Arcs behind glyphs -->
+        <path data-kind="consumption" data-from="glc" data-to="hk1" d="M 232,192 H 296 Q 304,192 304,200 V 232 Q 304,240 312,240 H 384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="consumption" data-from="atp" data-to="hk1" d="M 232,304 H 296 Q 304,304 304,296 V 264 Q 304,256 312,256 H 384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="production" data-from="hk1" data-to="g6p" d="M 416,240 H 488 Q 496,240 496,232 V 200 Q 496,192 504,192 H 568" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="production" data-from="hk1" data-to="adp" d="M 416,256 H 488 Q 496,256 496,264 V 296 Q 496,304 504,304 H 568" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="modulation" data-from="hk" data-to="hk1" d="M 400,128 V 232" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mod)"/>
+
+        <!-- Enzyme: rounded rectangle. Small molecules: SBGN simple-chemical stadium. -->
+        <g data-kind="macromolecule" data-entity-id="hk" data-compartment="cyt">
+          <rect data-role="bounds" x="320" y="64" width="160" height="64" rx="16" fill="#f5f5f5"/>
+          <rect x="320" y="64" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="400" y="94" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Hexokinase</text>
+          <text x="400" y="110" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">EC 2.7.1.1</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="glc" data-compartment="cyt">
+          <rect data-role="bounds" x="72" y="160" width="160" height="64" rx="32" fill="#f5f5f5"/>
+          <rect x="72" y="160" width="160" height="64" rx="32" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="152" y="190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Glucose</text>
+          <text x="152" y="206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">substrate</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="atp" data-compartment="cyt">
+          <rect data-role="bounds" x="72" y="272" width="160" height="64" rx="32" fill="#f5f5f5"/>
+          <rect x="72" y="272" width="160" height="64" rx="32" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="152" y="302" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ATP</text>
+          <text x="152" y="318" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">phosphate donor</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="g6p" data-compartment="cyt">
+          <rect data-role="bounds" x="568" y="160" width="160" height="64" rx="32" fill="#f5f5f5"/>
+          <rect x="568" y="160" width="160" height="64" rx="32" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="648" y="190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Glucose-6-phosphate</text>
+          <text x="648" y="206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">product</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="adp" data-compartment="cyt">
+          <rect data-role="bounds" x="568" y="272" width="160" height="64" rx="32" fill="#f5f5f5"/>
+          <rect x="568" y="272" width="160" height="64" rx="32" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="648" y="302" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ADP</text>
+          <text x="648" y="318" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">by-product</text>
+        </g>
+
+        <!-- Process: the focus -->
+        <g data-kind="process" data-process-id="hk1" data-compartment="cyt">
+          <rect data-role="bounds" x="384" y="232" width="32" height="32" rx="2" fill="#f5f5f5"/>
+          <rect x="384" y="232" width="32" height="32" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="2"/>
+        </g>
+        <text x="400" y="288" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Phosphorylation</text>
+
+        <g data-role="legend">
+          <line x1="40" y1="392" x2="760" y2="392" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+          <text x="40" y="408" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+          <rect x="40" y="417" width="28" height="14" rx="7" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="76" y="427" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Simple chemical</text>
+          <rect x="172" y="417" width="28" height="14" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="208" y="427" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Macromolecule</text>
+          <rect x="296" y="418" width="12" height="12" rx="1" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <text x="316" y="427" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Process</text>
+          <line x1="374" y1="424" x2="402" y2="424" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <text x="410" y="427" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Consumption / production</text>
+          <line x1="554" y1="424" x2="582" y2="424" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#mod)"/>
+          <text x="590" y="427" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Catalysis</text>
+          <rect x="658" y="417" width="28" height="14" rx="3" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <text x="694" y="427" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Compartment</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

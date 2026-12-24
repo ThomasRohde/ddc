@@ -1,0 +1,18 @@
+sequence "Log in with a password"
+about "The App asks the Identity server for a token, then shows the home page or an error message, and writes a log entry in both cases."
+
+input user "User"
+service app "App"
+security idp "Identity server"
+
+user -> app "Send password"
+app -> idp "Request token"
+
+alt "password correct"
+  idp -> app "Token" return
+  app -> user "Show home page" return
+else "password wrong"
+  idp -> app "Error" return
+  app -> user "Show message" return
+
+app -> app "Write log"
