@@ -8,7 +8,7 @@ const AREAS = ['zone', 'admin', 'network'];
 
 export function architecture(m: Model, style: Style): Drawing {
   const nodes = items(m, ...Object.keys(KINDS)), areas = items(m, ...AREAS), index = new Map(nodes.map((x, i) => [x.id!, i]));
-  const sizes = nodes.map(x => nodeSize(style, x.args[0], x.args[1], kindTag(style, x.kind))), groupOf = (x: Item) => x.parent ? areas.indexOf(x.parent) : -1;
+  const sizes = nodes.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind) })), groupOf = (x: Item) => x.parent ? areas.indexOf(x.parent) : -1;
   // An empty network gets a node that is not drawn, so that it has a size.
   const empty = areas.filter(a => !m.items.some(x => { for (let p = x.parent; p; p = p.parent) if (p === a) return !AREAS.includes(x.kind); return false; }) && !a.children.some(c => AREAS.includes(c.kind)));
   const label = (t: unknown) => typeof t === 'string' ? t : null;

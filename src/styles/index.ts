@@ -32,6 +32,8 @@ export const editorial: Style = {
     bar: { fill: 'ink', stroke: 'none', radius: 0 }, table: { fill: 'surface', stroke: 'ink' }, header: { fill: 'ink@0.05', stroke: 'none' }, chip: { fill: 'none', stroke: 'ink@0.35', width: 0.8, radius: 2 },
     molecule: { fill: 'surface', stroke: 'ink', radius: 16 }, process: { fill: 'surface', stroke: 'ink', radius: 2 }, sink: { fill: 'none', stroke: 'none' }, compartment: { fill: 'ink@0.02', stroke: 'ink@0.20', width: 0.8, radius: 8 },
     tag: { fill: 'surface', stroke: 'ink@0.12', width: 0.8, radius: 2 },
+    terminal: { fill: 'muted@0.10', stroke: 'soft', shape: 'pill' }, decision: { fill: 'surface', stroke: 'ink', shape: 'diamond' }, hub: { fill: 'ink', stroke: 'ink', name: 'paper', sub: 'paper' },
+    stage: { fill: 'ink', stroke: 'none', name: 'paper', sub: 'paper', shape: 'chevron' }, band: { fill: 'ink@0.05', stroke: 'ink@0.20', width: 0.8 }, artifact: { fill: 'ink@0.05', stroke: 'ink@0.20', width: 0.8, radius: 4 },
   },
   areas: {
     ribbon: { fill: 'muted@0.18', stroke: 'paper', focal: 'accent@0.28' }, layer: { fill: 'ink@0.6', stroke: 'paper', focal: 'accent' },
@@ -55,7 +57,7 @@ export const editorial: Style = {
 export const editorialDark = extend(editorial, {
   name: 'editorial-dark', description: 'The original look on dark paper.',
   palette: { paper: '#2d3142', surface: '#393e53', ink: '#f5f5f5', muted: '#bfc0c0', soft: '#949eb2', accent: '#f08a59', link: '#739fdf' },
-  boxes: { service: { stroke: 'ink@0.70' }, endpoint: { stroke: 'ink@0.70' }, step: { stroke: 'ink@0.70' }, fragment: { fill: 'ink@0.04' }, table: { stroke: 'ink@0.70' }, molecule: { stroke: 'ink@0.70' }, process: { stroke: 'ink@0.70' } },
+  boxes: { service: { stroke: 'ink@0.70' }, endpoint: { stroke: 'ink@0.70' }, step: { stroke: 'ink@0.70' }, fragment: { fill: 'ink@0.04' }, table: { stroke: 'ink@0.70' }, molecule: { stroke: 'ink@0.70' }, process: { stroke: 'ink@0.70' }, decision: { stroke: 'ink@0.70' }, stage: { fill: 'soft@0.35', name: 'ink', sub: 'ink' } },
   areas: { left: { fill: 'ink@0.03' }, right: { fill: 'paper@0.45' }, solid: { stroke: 'ink@0.70' } }, focal: { box: { fill: 'accent@0.10' } },
 });
 
@@ -70,6 +72,7 @@ export const blueprint = extend(editorial, {
     zone: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, admin: { fill: 'none', stroke: 'soft', dash: '4,4', radius: 0 }, network: { fill: 'none', stroke: 'soft', radius: 0 }, phase: { fill: 'none', stroke: 'soft', radius: 0 },
     fragment: { fill: 'none', stroke: 'soft', radius: 0 }, tab: { stroke: 'soft', radius: 0 }, activation: { fill: 'surface', stroke: 'ink' }, total: { fill: 'ink@0.30', stroke: 'ink' }, increase: { fill: 'surface', stroke: 'ink' }, decrease: { fill: 'paper', stroke: 'ink', dash: '3,2' }, task: { fill: 'surface', stroke: 'ink', radius: 0 },
     chip: { stroke: 'soft', radius: 0 }, molecule: { shape: 'pill' }, process: { radius: 0 }, compartment: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, tag: { fill: 'paper', stroke: 'ink', radius: 0 },
+    terminal: { fill: 'none', stroke: 'ink' }, stage: { fill: 'surface', stroke: 'ink', name: 'ink', sub: 'ink' }, band: { fill: 'surface', stroke: 'soft', radius: 0 }, artifact: { fill: 'paper', stroke: 'soft', radius: 0 },
   },
   areas: { ribbon: { fill: 'ink@0.16', focal: 'accent@0.45' }, solid: { stroke: 'ink', width: 1 }, left: { fill: 'paper@0.35' }, right: { fill: 'paper@0.65' }, floor: { stroke: 'soft' }, road: { fill: 'ink@0.14' } },
   lines: { flow: { stroke: 'ink', width: 1 }, return: { stroke: 'ink', width: 1 }, async: { stroke: 'ink', width: 1 }, lifeline: { stroke: 'ink@0.45' }, grid: { stroke: 'ink@0.20' }, subgrid: { stroke: 'ink@0.12' }, axis: { stroke: 'ink@0.60' }, divider: { stroke: 'soft' }, rule: { stroke: 'ink@0.35' } },
@@ -94,6 +97,7 @@ export const signal = extend(editorial, {
     total: { fill: 'ink', stroke: 'ink', radius: 4 }, increase: { fill: 'link', stroke: 'link', radius: 4 }, decrease: { fill: 'paper', stroke: 'link', width: 2, radius: 4 }, task: { fill: 'link', stroke: 'link', radius: 12 },
     bar: { radius: 3 }, table: { fill: 'paper', stroke: 'ink', width: 2, radius: 8 }, header: { fill: 'surface' }, chip: { fill: 'surface', stroke: 'none', radius: 4 },
     molecule: { fill: 'link', stroke: 'link', radius: 20, name: '#ffffff', sub: '#e3f3f8' }, process: { fill: 'paper', stroke: 'ink', width: 2, radius: 6 }, compartment: { fill: 'surface@0.45', stroke: 'soft@0.40', width: 1.5, radius: 16 }, tag: { fill: 'paper', stroke: 'soft@0.50', width: 1.5, radius: 8 },
+    terminal: { fill: 'ink', stroke: 'ink', name: '#ffffff', sub: '#d5dbe8' }, decision: { fill: 'paper', stroke: 'link', width: 2 }, stage: { fill: 'ink', name: '#ffffff', sub: '#ffffff' }, band: { fill: 'surface', stroke: 'none', radius: 10 }, artifact: { fill: 'paper', stroke: 'soft@0.40', width: 1, radius: 6 },
   },
   areas: { ribbon: { fill: 'link@0.28', focal: 'accent@0.55' }, layer: { width: 2 }, solid: { stroke: 'ink', width: 1.5 }, left: { fill: 'link@0.18' }, right: { fill: 'link@0.36' }, floor: { width: 1.5 } },
   tones: ['ink', 'link', 'link@0.72', 'soft@0.60', 'link@0.38', 'soft@0.30'],
