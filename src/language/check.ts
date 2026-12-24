@@ -188,12 +188,12 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
   const selfOk = m.type === 'state' || m.type === 'sequence';
   for (const e of m.links) if (e.from === e.to && !selfOk) err(e.line, 'an arrow cannot go to its own start. Remove it.');
   const seenPair = new Map<string, number>(); if (!['sequence', 'state'].includes(m.type)) for (const e of m.links) { const k = e.from + ' ' + e.to; if (seenPair.has(k) && !e.flags.has('removed') && !e.flags.has('added')) err(e.line, `the arrow "${e.from} -> ${e.to}" is already on line ${seenPair.get(k)}. Remove one.`); seenPair.set(k, e.line); }
-  const path = (a: string, b: string, seen = new Set<string>()): Link[] | null => { for (const e of fwd) if (e.from === a && e.from !== e.to && !seen.has(e.to)) { if (e.to === b) return [e]; seen.add(e.to); const r = path(e.to, b, seen); if (r) return [e, ...r]; } return null; };
+  const path = (a: string, b: string, seen = new Set([a])): Link[] | null => { for (const e of fwd) if (e.from === a && e.from !== e.to && !seen.has(e.to)) { if (e.to === b) return [e]; seen.add(e.to); const r = path(e.to, b, seen); if (r) return [e, ...r]; } return null; };
   const told = new Set<Link>(), canReturn = T.link.includes('return');
   if (T.loop) {
     for (const e of fwd) { if (e.from === e.to || told.has(e)) continue; const back = path(e.to, e.from); if (!back) continue;
       const loop = [e, ...back]; loop.forEach(x => told.add(x));
-      err(Math.max(...loop.map(x => x.line)), `these arrows make a loop: ${[...loop.map(x => x.from), e.from].join(' -> ')} (lines ${loop.map(x => x.line).sort((a, b) => a - b).join(', ')}). ${canReturn ? 'Add "return" to the arrow that goes back.' : 'This diagram type cannot have a loop. Remove one arrow.'}`); }
+      err(Math.max(...loop.map(x => x.line)), `these arrows make a loop: ${[...loop.map(x => x.from), e.from].join(' -> ')} (lines ${loop.map(x => x.line).sort((a, b) => a - b).join(', ')}). ${canReturn ? 'Add "return" to the arrow that goes back, such as an answer, a retry or a second visit.' : 'This diagram type cannot have a loop. Remove one arrow.'}`); }
     if (!told.size) for (const e of m.links) if (e.flags.has('return') && e.from !== e.to && !path(e.to, e.from)) err(e.line, `"${e.from} -> ${e.to}" is marked "return", but there is no path from ${e.to} to ${e.from}. Remove "return".`);
   }
   const mains = m.hints.filter(h => h.kind === 'main'); if (mains.length > 1) err(mains[1].line, 'there can be only one "main" line.');

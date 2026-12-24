@@ -51,6 +51,11 @@ for (const [name, from, to, want] of cases) test(`${name}: ${want.source}`, () =
   assert.ok(errors.some(e => want.test(e)), `got ${JSON.stringify(errors)}`);
 });
 
+test('two loops through one item give two errors', () => {
+  const errors = check('architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\nservice c "C"\na -> b "1"\nb -> a "2"\nc -> b "3"\nb -> c "4"\n').errors;
+  assert.deepEqual(errors.map(e => e.line), [7, 9]);
+});
+
 test('all examples are correct', () => { for (const f of names) assert.deepEqual(check(example(f)).errors, [], f); });
 
 test('a damaged file never stops the checker', () => {

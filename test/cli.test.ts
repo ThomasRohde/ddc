@@ -56,6 +56,7 @@ test('JSON tells an agent what to correct, and where to read more', () => {
 test('check tells you if a correct diagram cannot be drawn', () => {
   const type = Object.keys(TYPES).find(t => !DRAWN.includes(t)); if (!type) return;
   const r = ddc(['check', '-', '--json'], ddc(['example', type]).stdout), j = JSON.parse(r.stdout); assert.equal(r.status, 0); assert.equal(j.problems[0].level, 'warning'); assert.match(j.problems[0].message, /cannot draw/);
+  assert.equal(ddc(['-'], ddc(['example', type]).stdout).status, 3);
 });
 test('wrong use tells you what to do next', () => {
   for (const [args, want] of [[['chek', 'a.dd'], /Did you mean "check"/], [['gantt'], /ddc help gantt/], [['help', 'sequnce'], /Did you mean "sequence"/], [['example', 'gant'], /Did you mean "gantt"/], [['examples/gantt.dd', '--json', '-o', '-'], /-o diagram\.svg/], [['check', '-o', 'x.svg', 'a.dd'], /does not use --out/]] as [string[], RegExp][]) {

@@ -9,12 +9,12 @@ import { PALETTE } from './style.ts';
 
 // ---------------------------------------------------------------- parts of the language, also for docs/REFERENCE.md
 export const RULES = `- The first line is the diagram type and the title: \`architecture "Payments"\`.
-- The second line is \`about "One sentence that describes the diagram."\`. It is necessary in all types.
+- The second line is \`about "One sentence that describes the diagram."\`. It is necessary in all types. The drawing does not show it: it is a hidden description for a screen reader. An HTML page shows the title, and an SVG hides it too.
 - Write one statement on each line. All texts have double quotes. Use \`\\"\` for a quote in a text.
 - An id has no quotes. It has letters, digits, \`_\` and \`-\`, and starts with a letter. Each id is unique in the file.
 - A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
-- There is one arrow: \`a -> b\`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks.
-- \`async\` marks an event. \`return\` marks an arrow that goes back. \`focal\` marks the most important item. Say why it is important in \`about\`.
+- There is one arrow: \`a -> b\`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks. Arrow labels are short: 14 characters in most types.
+- \`async\` (a dotted line) marks an event or a job: the sender does not wait. \`return\` (a dashed line) marks an arrow that goes back, such as an answer or a retry. \`focal\` (the accent colour) marks the most important item. Say why it is important in \`about\`, and also in a short text that the reader sees, such as the second text of the item.
 - A loop of arrows must have \`return\` on the arrow that goes back.
 - \`#\` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.`;
@@ -49,8 +49,8 @@ export function forms(name: string): string[] {
   walk('', 0); if (t.link !== undefined) out.push(usage(t.link, true)); return out;
 }
 export function necessary(name: string): string {
-  const need = (TYPES[name].limits ?? []).filter(l => l.min).map(l => l.of.map(k => '`' + k + '`').join(' or '));
-  return need.length ? `Necessary: ${need.join(', ')}.` : '';
+  const need = (TYPES[name].limits ?? []).filter(l => l.min).map(l => `${l.min === l.max ? l.min : `at least ${l.min}`} ${l.of.length > 1 ? 'of ' : ''}${l.of.map(k => '`' + k + '`').join(', ')}`);
+  return need.length ? `Necessary: ${need.join('; ')}.` : '';
 }
 export function limits(name: string): string {
   const t = TYPES[name], out = (t.limits ?? []).filter(l => l.max !== 1 || l.min !== 1).map(l => `${l.noun ?? l.of[0]}: ${l.min && l.max ? (l.min === l.max ? l.max : `${l.min} to ${l.max}`) : l.max ? `up to ${l.max}` : `${l.min} or more`}`);
@@ -63,12 +63,16 @@ export const examplesOf = (type: string) => Object.keys(EXAMPLES).filter(n => ty
 
 // ---------------------------------------------------------------- pages
 export const MAIN = `ddc: makes a diagram from a short text file. The text says what the diagram means, and the program draws it.
-
+${DRAWN.length === Object.keys(TYPES).length ? '' : `
+This version draws ${DRAWN.length} types: ${DRAWN.join(', ')}.
+It only checks the other types.
+`}
 To make a diagram:
   1. ddc help types         choose a diagram type
   2. ddc help <type>        see its lines, its limits and an example
   3. Write the text in a file, such as orders.dd. Use only facts that you know: the program cannot find an invented one.
   4. ddc orders.dd          writes orders.svg, or gives a line number and a correction for each error
+  5. Look at the drawing. A correct text can still make a drawing that is not clear.
 
 Commands:
   ddc <file>                draws a diagram
@@ -78,7 +82,7 @@ Commands:
   ddc help [page]           shows a page of help
 
 Options to draw:
-  -o, --out <file>          .svg or .html. Use - to write SVG to the terminal
+  -o, --out <file>          .svg, or .html for a page that also shows the title. Use - to write SVG to the terminal
   -s, --style <name>        a style name, or a JSON file with a style
       --no-legend           leaves out the legend
       --no-web-fonts        uses only the fonts on the computer of the reader
@@ -89,7 +93,7 @@ Other options:
   -h, --help
 
 Use - as the file name to read from the terminal input.
-Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw.
 
 Pages of help: types, <type>, language, styles, json, all
 `;
@@ -112,7 +116,7 @@ Next: ddc help <type>
 function type(name: string): string {
   const t = TYPES[name], [first, ...others] = examplesOf(name);
   return [
-    `${name}: ${t.use}${DRAWN.includes(name) ? '' : '\nThis version checks this type, but it cannot draw it.'}`,
+    `${name}: ${t.use}${DRAWN.includes(name) ? '' : '\nThis version checks this type, but it cannot draw it. If no type that it draws fits, tell the person.'}`,
     `Lines:\n${forms(name).map((l, i) => '  ' + l + (i ? '' : '\n  about "One sentence that describes the diagram."')).join('\n')}`,
     '`[ ]` means optional, and `a|b` means one of these words. Do not write the brackets.\nPut texts in double quotes. Indent with 2 spaces for each level. Nothing closes a block.',
     t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '',
@@ -186,7 +190,8 @@ const json = `With --json, ddc <file> and ddc check write one JSON object to the
   }
 
 Wrong use, such as an unknown option, gives { "ok": false, "error": "...", "help": "ddc help" }.
-Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw.
+ddc check gives 0 and a warning for such a text.
 
 --json needs an output file if you read from the terminal input: ddc - --json -o orders.svg
 `;
