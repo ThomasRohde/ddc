@@ -1,0 +1,18 @@
+tree "Where the platform money goes"
+about "Three groups with thirteen parts. Storage grows the most."
+
+node "Platform"
+  node "Compute" "EUR 410,000"
+    node "Kubernetes nodes"
+    node "Batch jobs" "nightly"
+    node "Build machines"
+    node "Developer sandboxes"
+  node "Data" "EUR 380,000"
+    node "Object storage" "grows 40% each year" focal
+    node "Databases"
+    node "Backups"
+    node "Search index"
+  node "People" "EUR 900,000"
+    node "On call"
+    node "Platform team"
+    node "Training"

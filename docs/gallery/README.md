@@ -242,6 +242,26 @@ Source: [`dependency.dd`](../../examples/dependency.dd)
 
 ![dependency in the signal style](signal/dependency.svg)
 
+## dp-security-matrix
+
+Source: [`dp-security-matrix.dd`](../../examples/dp-security-matrix.dd)
+
+**editorial**
+
+![dp-security-matrix in the editorial style](editorial/dp-security-matrix.svg)
+
+**editorial-dark**
+
+![dp-security-matrix in the editorial-dark style](editorial-dark/dp-security-matrix.svg)
+
+**blueprint**
+
+![dp-security-matrix in the blueprint style](blueprint/dp-security-matrix.svg)
+
+**signal**
+
+![dp-security-matrix in the signal style](signal/dp-security-matrix.svg)
+
 ## dumbbell
 
 Source: [`dumbbell.dd`](../../examples/dumbbell.dd)
@@ -262,6 +282,26 @@ Source: [`dumbbell.dd`](../../examples/dumbbell.dd)
 
 ![dumbbell in the signal style](signal/dumbbell.svg)
 
+## fishbone
+
+Source: [`fishbone.dd`](../../examples/fishbone.dd)
+
+**editorial**
+
+![fishbone in the editorial style](editorial/fishbone.svg)
+
+**editorial-dark**
+
+![fishbone in the editorial-dark style](editorial-dark/fishbone.svg)
+
+**blueprint**
+
+![fishbone in the blueprint style](blueprint/fishbone.svg)
+
+**signal**
+
+![fishbone in the signal style](signal/fishbone.svg)
+
 ## flowchart
 
 Source: [`flowchart.dd`](../../examples/flowchart.dd)
@@ -281,6 +321,26 @@ Source: [`flowchart.dd`](../../examples/flowchart.dd)
 **signal**
 
 ![flowchart in the signal style](signal/flowchart.svg)
+
+## funnel
+
+Source: [`funnel.dd`](../../examples/funnel.dd)
+
+**editorial**
+
+![funnel in the editorial style](editorial/funnel.svg)
+
+**editorial-dark**
+
+![funnel in the editorial-dark style](editorial-dark/funnel.svg)
+
+**blueprint**
+
+![funnel in the blueprint style](blueprint/funnel.svg)
+
+**signal**
+
+![funnel in the signal style](signal/funnel.svg)
 
 ## gantt
 
@@ -322,6 +382,66 @@ Source: [`heatmap.dd`](../../examples/heatmap.dd)
 
 ![heatmap in the signal style](signal/heatmap.svg)
 
+## journey
+
+Source: [`journey.dd`](../../examples/journey.dd)
+
+**editorial**
+
+![journey in the editorial style](editorial/journey.svg)
+
+**editorial-dark**
+
+![journey in the editorial-dark style](editorial-dark/journey.svg)
+
+**blueprint**
+
+![journey in the blueprint style](blueprint/journey.svg)
+
+**signal**
+
+![journey in the signal style](signal/journey.svg)
+
+## kanban
+
+Source: [`kanban.dd`](../../examples/kanban.dd)
+
+**editorial**
+
+![kanban in the editorial style](editorial/kanban.svg)
+
+**editorial-dark**
+
+![kanban in the editorial-dark style](editorial-dark/kanban.svg)
+
+**blueprint**
+
+![kanban in the blueprint style](blueprint/kanban.svg)
+
+**signal**
+
+![kanban in the signal style](signal/kanban.svg)
+
+## layers
+
+Source: [`layers.dd`](../../examples/layers.dd)
+
+**editorial**
+
+![layers in the editorial style](editorial/layers.svg)
+
+**editorial-dark**
+
+![layers in the editorial-dark style](editorial-dark/layers.svg)
+
+**blueprint**
+
+![layers in the blueprint style](blueprint/layers.svg)
+
+**signal**
+
+![layers in the signal style](signal/layers.svg)
+
 ## line
 
 Source: [`line.dd`](../../examples/line.dd)
@@ -362,6 +482,66 @@ Source: [`marimekko.dd`](../../examples/marimekko.dd)
 
 ![marimekko in the signal style](signal/marimekko.svg)
 
+## nested
+
+Source: [`nested.dd`](../../examples/nested.dd)
+
+**editorial**
+
+![nested in the editorial style](editorial/nested.svg)
+
+**editorial-dark**
+
+![nested in the editorial-dark style](editorial-dark/nested.svg)
+
+**blueprint**
+
+![nested in the blueprint style](blueprint/nested.svg)
+
+**signal**
+
+![nested in the signal style](signal/nested.svg)
+
+## org-chart
+
+Source: [`org-chart.dd`](../../examples/org-chart.dd)
+
+**editorial**
+
+![org-chart in the editorial style](editorial/org-chart.svg)
+
+**editorial-dark**
+
+![org-chart in the editorial-dark style](editorial-dark/org-chart.svg)
+
+**blueprint**
+
+![org-chart in the blueprint style](blueprint/org-chart.svg)
+
+**signal**
+
+![org-chart in the signal style](signal/org-chart.svg)
+
+## packet-structure
+
+Source: [`packet-structure.dd`](../../examples/packet-structure.dd)
+
+**editorial**
+
+![packet-structure in the editorial style](editorial/packet-structure.svg)
+
+**editorial-dark**
+
+![packet-structure in the editorial-dark style](editorial-dark/packet-structure.svg)
+
+**blueprint**
+
+![packet-structure in the blueprint style](blueprint/packet-structure.svg)
+
+**signal**
+
+![packet-structure in the signal style](signal/packet-structure.svg)
+
 ## polar
 
 Source: [`polar.dd`](../../examples/polar.dd)
@@ -382,6 +562,26 @@ Source: [`polar.dd`](../../examples/polar.dd)
 
 ![polar in the signal style](signal/polar.svg)
 
+## pyramid
+
+Source: [`pyramid.dd`](../../examples/pyramid.dd)
+
+**editorial**
+
+![pyramid in the editorial style](editorial/pyramid.svg)
+
+**editorial-dark**
+
+![pyramid in the editorial-dark style](editorial-dark/pyramid.svg)
+
+**blueprint**
+
+![pyramid in the blueprint style](blueprint/pyramid.svg)
+
+**signal**
+
+![pyramid in the signal style](signal/pyramid.svg)
+
 ## radar
 
 Source: [`radar.dd`](../../examples/radar.dd)
@@ -401,6 +601,26 @@ Source: [`radar.dd`](../../examples/radar.dd)
 **signal**
 
 ![radar in the signal style](signal/radar.svg)
+
+## requirement-traceability
+
+Source: [`requirement-traceability.dd`](../../examples/requirement-traceability.dd)
+
+**editorial**
+
+![requirement-traceability in the editorial style](editorial/requirement-traceability.svg)
+
+**editorial-dark**
+
+![requirement-traceability in the editorial-dark style](editorial-dark/requirement-traceability.svg)
+
+**blueprint**
+
+![requirement-traceability in the blueprint style](blueprint/requirement-traceability.svg)
+
+**signal**
+
+![requirement-traceability in the signal style](signal/requirement-traceability.svg)
 
 ## ridgeline
 
@@ -502,6 +722,26 @@ Source: [`sequence.dd`](../../examples/sequence.dd)
 
 ![sequence in the signal style](signal/sequence.svg)
 
+## service-blueprint
+
+Source: [`service-blueprint.dd`](../../examples/service-blueprint.dd)
+
+**editorial**
+
+![service-blueprint in the editorial style](editorial/service-blueprint.svg)
+
+**editorial-dark**
+
+![service-blueprint in the editorial-dark style](editorial-dark/service-blueprint.svg)
+
+**blueprint**
+
+![service-blueprint in the blueprint style](blueprint/service-blueprint.svg)
+
+**signal**
+
+![service-blueprint in the signal style](signal/service-blueprint.svg)
+
 ## slopegraph
 
 Source: [`slopegraph.dd`](../../examples/slopegraph.dd)
@@ -562,6 +802,26 @@ Source: [`state.dd`](../../examples/state.dd)
 
 ![state in the signal style](signal/state.svg)
 
+## story-map
+
+Source: [`story-map.dd`](../../examples/story-map.dd)
+
+**editorial**
+
+![story-map in the editorial style](editorial/story-map.svg)
+
+**editorial-dark**
+
+![story-map in the editorial-dark style](editorial-dark/story-map.svg)
+
+**blueprint**
+
+![story-map in the blueprint style](blueprint/story-map.svg)
+
+**signal**
+
+![story-map in the signal style](signal/story-map.svg)
+
 ## streamgraph
 
 Source: [`streamgraph.dd`](../../examples/streamgraph.dd)
@@ -601,6 +861,26 @@ Source: [`swimlane.dd`](../../examples/swimlane.dd)
 **signal**
 
 ![swimlane in the signal style](signal/swimlane.svg)
+
+## tree
+
+Source: [`tree.dd`](../../examples/tree.dd)
+
+**editorial**
+
+![tree in the editorial style](editorial/tree.svg)
+
+**editorial-dark**
+
+![tree in the editorial-dark style](editorial-dark/tree.svg)
+
+**blueprint**
+
+![tree in the blueprint style](blueprint/tree.svg)
+
+**signal**
+
+![tree in the signal style](signal/tree.svg)
 
 ## treemap
 
@@ -661,6 +941,26 @@ Source: [`unit-grid.dd`](../../examples/unit-grid.dd)
 **signal**
 
 ![unit-grid in the signal style](signal/unit-grid.svg)
+
+## venn
+
+Source: [`venn.dd`](../../examples/venn.dd)
+
+**editorial**
+
+![venn in the editorial style](editorial/venn.svg)
+
+**editorial-dark**
+
+![venn in the editorial-dark style](editorial-dark/venn.svg)
+
+**blueprint**
+
+![venn in the blueprint style](blueprint/venn.svg)
+
+**signal**
+
+![venn in the signal style](signal/venn.svg)
 
 ## waterfall
 

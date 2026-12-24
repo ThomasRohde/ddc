@@ -70,7 +70,7 @@ export function contrast(a: string, b: string): number {
 
 // ---------------------------------------------------------------- looks after `focal` and `optional`
 export function boxLook(s: Style, role: BoxRole, focal?: boolean, optional?: boolean, level?: number): BoxLook {
-  const own = s.boxes[role], look: BoxLook = { ...own, ...(optional ? s.optional : {}), ...(focal ? s.focal.box : {}), ...(focal && own.stroke === 'none' ? { stroke: 'none' } : {}), ...(focal ? own.focal : {}) };
+  const own = s.boxes[role], look: BoxLook = { ...own, ...(optional ? { name: undefined, sub: undefined, ...s.optional } : {}), ...(focal ? { name: undefined, sub: undefined, ...s.focal.box } : {}), ...(focal && own.stroke === 'none' ? { stroke: 'none' } : {}), ...(focal ? own.focal : {}) };
   if (!own.deep || focal) return look;
   // The text in a box that shows a quantity is dark or light: the one that is easier to read on this fill.
   const opacity = (ref: string) => Number(ref.split('@')[1] ?? 1), a = opacity(own.fill), fill = level === undefined ? own.fill : `${own.fill.split('@')[0]}@${Math.round((a + (opacity(own.deep) - a) * level) * 1000) / 1000}`;
@@ -83,7 +83,7 @@ export function areaLook(s: Style, m: { role: AreaRole; focal?: boolean; tone?: 
   const a = s.areas[m.role], focal = m.focal && !!a.focal, line = m.series !== undefined && !m.focal ? s.series[m.series % s.series.length] : undefined;
   return { ...a, fill: focal ? a.focal! : m.tone !== undefined ? s.tones[m.tone % s.tones.length] : line && a.fill !== 'none' ? `${line}@${a.fill.split('@')[1] ?? 1}` : a.fill, stroke: m.focal && a.focalStroke || line || a.stroke, width: m.focal && a.focalWidth || a.width };
 }
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact'];
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {

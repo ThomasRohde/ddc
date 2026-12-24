@@ -1,0 +1,9 @@
+venn "Skills of the new team"
+about "Each pair of skills has a name, and we look for people with all three."
+set eng "Software engineering" "writes and runs code" size 900
+set stats "Statistics" "knows when a number is wrong" size 500
+set domain "Business knowledge" "knows the customers" size 300
+overlap eng stats "Machine learning"
+overlap eng domain "Traditional software"
+overlap stats domain "Classic research"
+overlap eng stats domain "Data scientist" focal

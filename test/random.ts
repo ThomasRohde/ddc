@@ -63,6 +63,33 @@ export const OTHERS: Maker[] = [
     times(n, i => lines.push(`d${i} -> ${i < n - 1 ? `d${i + 1}` : 'e'} "YES"`, `d${i} -> t${i} "NO"`, below(2) ? `t${i} -> ${i ? `d${below(i + 1)}` : 's'} "AGAIN" return` : `t${i} -> e`)); lines.splice(2 + 2 * n, 0, 's -> d0'); return file('flowchart', lines); },
 ];
 
+const words = (below: Below, n: number) => times(n, () => ['data', 'team', 'review', 'a', 'customer', 'of', 'infrastructure', 'plan', 'cost', 'WMS', 'every'][below(11)]).join(' ');
+const text = (below: Below) => `"${NAMES[below(10)]}${below(4) ? '' : ' ' + words(below, 1 + below(3))}"${below(2) ? ` "${words(below, 1 + below(4))}"` : ''}`;
+/** Lines of a hierarchy. The first item is at the top, and each item has at most `breadth` items below it. */
+const branches = (below: Below, n: number, depth: number, breadth: number, kind: (leaf: boolean) => string) => {
+  const parent = [-1], level = [0], kids = [0]; for (let i = 1; i < n; i++) { const free = parent.flatMap((_, k) => level[k] < depth - 1 && kids[k] < breadth ? [k] : []); if (!free.length) break; const p = free[below(free.length)]; parent.push(p); level.push(level[p] + 1); kids.push(0); kids[p]++; }
+  const show = (i: number): string[] => [`${'  '.repeat(level[i])}${kind(!kids[i])} ${text(below)}${i === 1 ? ' focal' : ''}`, ...parent.flatMap((p, k) => p === i ? show(k) : [])]; return show(0);
+};
+/** Makers for the types with a hierarchy, sets or layers. */
+export const SETS: Maker[] = [
+  below => file('tree', branches(below, 2 + below(18), 4, 5, () => 'node')),
+  below => file('org-chart', [...branches(below, 2 + below(10), 4, 5, leaf => leaf ? ['team', 'person', 'gap', 'gate'][below(4)] : 'team'), ...times(below(3), () => `note "${words(below, 4 + below(14))}"`)]),
+  below => file('nested', branches(below, 2 + below(9), 6, 4, () => 'level')),
+  below => { const n = 2 + below(2), sized = below(2); return file('venn', [...times(n, i => `set s${i} ${text(below)}${sized ? ` size ${1 + below(90)}` : ''}`), `overlap s0 s1 "${words(below, 2)}"${n === 2 ? ' focal' : ''}`, ...(n === 3 ? [`overlap s0 s1 s2 "${words(below, 3)}" focal`, `overlap s1 s2 "${words(below, 2)}"`] : [])]); },
+  below => file(below(2) ? 'pyramid' : 'layers', [...(below(2) ? [`axis "${words(below, 2)}"`] : []), ...times(3 + below(4), i => `layer ${text(below)}${i === 1 ? ' focal' : ''}`)]),
+  below => { let v = 100 + below(90000); return file('funnel', ['unit "users"', ...times(3 + below(4), i => { v = below(v + 1); return `stage "${NAMES[i]} ${words(below, below(4))}" ${v}${i === 2 ? ' focal' : ''}`; })]); },
+];
+/** Makers for the boards and the blocks. */
+export const BOARDS: Maker[] = [
+  below => { const state = ['', '', '', ' waiting', ' done']; return file('kanban', times(2 + below(4), i => [`column "${NAMES[i]}"${below(2) ? ` limit ${1 + below(4)}` : ''}`, ...times(1 + below(2), k => `  card ${text(below)}${i === 1 && !k ? ' blocked' : state[below(5)]}`), ...(below(3) ? [] : [`  more ${1 + below(40)}`])]).flat()); },
+  below => file('journey', [`persona "${words(below, 1 + below(6))}"`, ...times(3 + below(4), i => [`stage "${words(below, 1 + below(3))}" feeling ${['high', 'neutral', 'low'][below(3)]}`, `  action "${words(below, 1 + below(6))}"`, ...(below(2) ? [`  touchpoint "${words(below, 2)}"`] : []), ...(below(3) ? [] : [`  note "${words(below, 5)}"`]), ...(i === 1 && below(2) ? [`  pain "${words(below, 4)}"`] : [])]).flat()]),
+  below => file('service-blueprint', times(4 + below(3), i => [`stage "${words(below, 1 + below(3))}"`, ...['customer', 'frontstage', 'backstage'].map(k => below(5) ? `  ${k} ${text(below)}` : `  ${k} "Not applicable"`), ...(below(2) ? [`  support ${text(below)}${i === 2 ? ' focal' : ''}`] : []), ...(below(3) ? [] : [`  evidence ${text(below)}`])]).flat()),
+  below => file('story-map', [...times(1 + below(3), i => `release r${i} "${words(below, 1 + below(3))}"`), ...times(1 + below(5), i => [`activity "${NAMES[i]}"`, ...times(below(3), () => `  step "${words(below, 1 + below(3))}"`), ...times(1 + below(2), k => `  story ${text(below)} in r0${i || k ? '' : ' risk'}`)]).flat()]),
+  below => file('requirement-traceability', times(1 + below(6), i => [`requirement "R-${i}" "${words(below, 2 + below(6))}" source "${words(below, 2)}"${below(2) ? ' citation "4.1"' : ''}${i ? '' : ' focal'}`, ...(below(3) ? [`  satisfied "D-${i}" "${words(below, 3)}"`] : []), ...(below(3) ? [`  verified "T-${i}" "${words(below, 3)}"`] : [])]).flat()),
+  below => { const r = 2 + below(5); return file('dp-security-matrix', [...times(r, i => `role r${i} ${text(below)}`), ...times(2 + below(8), k => [`component "${NAMES[k]}"${below(2) ? ' "SQL"' : ''}`, ...times(r, i => `  access r${i} ${['full', 'rw', 'read', 'none'][below(4)]}${below(4) ? '' : ` "${words(below, 1 + below(3))}"`}${i + k ? '' : ' focal'}`)]).flat()]); },
+  below => file('fishbone', [`effect "${words(below, 2 + below(6))}"`, ...times(2 + below(5), i => [`category "${NAMES[i]}"${i === 1 ? ' focal' : ''}`, ...times(1 + below(3), () => `  cause "${words(below, 1 + below(6))}"`)]).flat()]),
+  below => { const bits = [8, 16, 32, 64][below(4)], out: number[] = []; for (let r = 1 + below(2); r > 0; r--) { const a = 1 + below(bits - 2), b = 1 + below(bits - a); out.push(a, b, ...(bits - a - b ? [bits - a - b] : [])); } return file('packet-structure', [`bits ${bits}`, 'source "Illustrative"', ...out.map((n, i) => `field "${NAMES[i]}" ${n}${i === 1 ? ' focal' : ''}`)]); },
+];
 const row = (below: Below, n: number, top = 100) => times(n, () => below(6) ? below(top * 10) / 10 : 0).join(' ');
 const columns = (n: number, word = 'C') => `columns ${times(n, i => `"${word}${i + 1}"`).join(' ')}`;
 const order = (below: Below, n: number) => { const list = times(n, i => i); for (let i = n - 1; i > 0; i--) { const j = below(i + 1); [list[i], list[j]] = [list[j], list[i]]; } return list; };

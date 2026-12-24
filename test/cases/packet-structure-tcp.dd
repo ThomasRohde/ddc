@@ -1,0 +1,14 @@
+packet-structure "TCP header"
+about "The flags are eight single bits between two larger fields."
+bits 32
+source "RFC 9293"
+
+field "Source port" 16
+field "Destination port" 16
+field "Sequence number" 32
+field "Acknowledgment number" 32
+field "Data offset" 4
+field "Reserved" 4
+field "Flags" 8 focal
+field "Window" 16
+field "Checksum and urgent pointer" 32

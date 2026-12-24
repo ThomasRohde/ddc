@@ -6,5 +6,5 @@ node "Payments"
     node "Checkout page"
     node "Card form"
   node "Core"
-    node "Ledger" "books all money" focal
+    node "Ledger" "books all money" focal "The only part that writes balances"
     node "Fraud check"

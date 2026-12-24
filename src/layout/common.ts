@@ -1,7 +1,7 @@
 // Parts that all layouts use.
 import type { Item, Model } from '../language/check.ts';
 import { move, near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
-import { lineHeight, textLength, textWidth, type Style } from '../style.ts';
+import { lineHeight, tagSize, textLength, textWidth, wrap, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
@@ -38,7 +38,7 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
       if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional, level: e.level });
       else if ('dot' in e) out.push({ t: 'circle', role: e.dot, at: { x: x + 16, y: y + 6 }, r: 5, focal: e.focal });
       else if ('mark' in e) out.push({ t: 'line', role: e.mark, points: e.mark === 'median' ? [{ x: x + 16, y: y - 1 }, { x: x + 16, y: y + 13 }] : [{ x: x + 2, y: y + 6 }, { x: x + key, y: y + 6 }] });
-      else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker'].includes(e.line), head: e.head, focal: e.focal });
+      else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker', 'limit'].includes(e.line), head: e.head, focal: e.focal });
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
       else out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
       out.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += snap(w + 24); }
@@ -52,3 +52,23 @@ export function chip(s: Style, text: string, right: number, y: number): Mark[] {
   const w = chipWidth(s, text), h = snap(s.text.chip.size + 5); return [{ t: 'box', role: 'chip', box: { x: right - w, y: y - h / 2, w, h } }, textMark('chip', text, right - w / 2, middle(s, 'chip', y - h / 2, h), { anchor: 'middle' })];
 }
 export const chipWidth = (s: Style, text: string) => snap(textWidth(s, 'chip', text) + 8);
+/** The text of a node with a fixed width, and the smallest height for it. */
+export function fit(s: Style, name: string, sub: string | null | undefined, w: number, tag?: string): { name: string[]; sub: string[]; h: number } {
+  const max = w - 2 * s.node.pad, lines = { name: wrap(s, 'name', name, max), sub: sub ? wrap(s, 'sub', sub, max) : [] };
+  return { ...lines, h: snap(lines.name.length * lineHeight(s, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(s, 'sub') : 0) + 2 * Math.min(s.node.pad, 12) + (tag ? tagSize(s, tag).h - 4 : 0)) };
+}
+/** The width of the longest word. A column must not be narrower. */
+export const longest = (s: Style, role: TextRole, texts: (string | null | undefined)[]) => Math.max(0, ...texts.flatMap(t => (t ?? '').split(/\s+/)).map(w => textWidth(s, role, w)));
+/** Lines of text below each other. `y` is the top of the first line. */
+export const block = (s: Style, role: TextRole, lines: string[], x: number, y: number, more: Partial<Extract<Mark, { t: 'text' }>> = {}): Mark[] => lines.map((t, i) => textMark(role, t, x, Math.round(y + (i + 0.8) * lineHeight(s, role)), more));
+/** An axis on the left of a drawing: an arrow that goes up, with its name above it. */
+export const upAxis = (s: Style, name: string, x: number, top: number, bottom: number): Mark[] => [{ t: 'line', role: 'flow', points: [{ x, y: bottom }, { x, y: top }], arrow: true }, textMark('zone', name, x, top - 10, { anchor: 'middle' })];
+/** The largest height that a list of nodes with a fixed width needs. */
+export const tallest = (s: Style, w: number, least: number, list: { args: any[] }[]) => Math.max(least, ...list.map(x => fit(s, x.args[0], x.args[1], w).h));
+/** The width of a column: its longest word must fit, and it is between two limits if possible. */
+export const column = (s: Style, list: { args: any[] }[], least: number) => snap(Math.max(least, longest(s, 'name', list.map(x => x.args[0])) + 2 * s.node.pad, longest(s, 'sub', list.map(x => x.args[1])) + 2 * s.node.pad), 8);
+/** The title of a column, on one line or more. They have the same last line in all columns. */
+export function heads(s: Style, titles: string[], x: (i: number) => number, w: number, top = 0): { marks: Mark[]; h: number } {
+  const lines = titles.map(t => wrap(s, 'name', t, w)), most = Math.max(...lines.map(l => l.length)), lh = lineHeight(s, 'name'), num = lineHeight(s, 'zone') + 4;
+  return { marks: lines.flatMap((l, i) => [...block(s, 'zone', [String(i + 1).padStart(2, '0')], x(i) + w / 2, top + (most - l.length) * lh, { anchor: 'middle' }), ...block(s, 'name', l, x(i) + w / 2, top + num + (most - l.length) * lh, { anchor: 'middle' })]), h: Math.ceil(num + most * lh) };
+}

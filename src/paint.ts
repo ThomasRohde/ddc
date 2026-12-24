@@ -53,7 +53,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     let s = shape(b, look, radius, data(m.data), hides(m));
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
-      const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
+      const start = (m.align ?? style.node.align) === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
       let y = textMiddle(style, b, m) - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
       for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
       for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
