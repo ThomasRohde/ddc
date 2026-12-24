@@ -1,4 +1,8 @@
-# Results
+# Results: final
+
+This is ddc at commit 7cbf32b, plus the new requests in cases.json. For the known requests, the diagram-design drawings, prices and times are those of the baseline. Both sides of the new requests ran in turns.
+
+The plan limit stopped 12 runs. They were made again, and runs.jsonl has both. In heatmap repeats 1 and 3, the ddc agent also loaded a chart skill that is built into Claude Code.
 
 The rows "No correction after a check" were corrected by hand for diagram-design. Its lines in runs.jsonl for the 51 runs of the known requests come from the baseline, and their field `corrections` still has the numbers of the old script. The recount uses the script of this version. All other runs have the numbers of this script.
 
