@@ -16,6 +16,10 @@ export function state(m: Model, style: Style): Drawing {
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const p = layoutGraph(g, style), marks: Mark[] = [], centre = (b: Box) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
+  // The start dot and the end rings go near their state, because a long line to them has no meaning.
+  g.edges.forEach((e, i) => { const k = e.from === n ? n : e.to > n ? e.to : -1, line = p.paths[i]; if (k < 0 || line.length !== 2) return;
+    const [end, own] = k === n ? [0, 1] : [1, 0], dx = line[own].x - line[end].x, dy = line[own].y - line[end].y, far = Math.abs(dx) + Math.abs(dy) - 40; if (far <= 0) return;
+    const move = { x: Math.sign(dx) * far, y: Math.sign(dy) * far }; line[end] = { x: line[end].x + move.x, y: line[end].y + move.y }; p.nodes[k] = { ...p.nodes[k], x: p.nodes[k].x + move.x, y: p.nodes[k].y + move.y }; });
   g.edges.forEach((e, i) => { const l = m.links[i]; marks.push({ t: 'line', role: e.kind === 'back' ? 'return' : 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: l && isFocal(l) }); });
   m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
   states.forEach((x, i) => marks.push({ t: 'box', role: 'step', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x) }));

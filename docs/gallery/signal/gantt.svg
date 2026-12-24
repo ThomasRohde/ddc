@@ -54,6 +54,6 @@
 <text x="24" y="474" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <rect x="96" y="464" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
 <text x="128" y="474" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important task</text>
-<rect x="288" y="464" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="320" y="474" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Task</text>
+<rect x="280" y="464" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="312" y="474" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Task</text>
 </svg>

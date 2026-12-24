@@ -1,7 +1,7 @@
 // Parts that all layouts use.
 import type { Item, Model } from '../language/check.ts';
 import { near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
-import { lineHeight, textWidth, type Style } from '../style.ts';
+import { lineHeight, textLength, textWidth, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
@@ -18,6 +18,10 @@ export const items = (m: Model, ...kinds: string[]): Item[] => m.items.filter(x 
 
 export const within = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
 
+/** The kinds of nodes: the tag in the node, and the text in the legend. */
+export const KINDS = { input: ['INPUT', 'User or input'], service: ['SERVICE', 'Service'], store: ['STORE', 'Store'], external: ['EXTERNAL', 'External'], security: ['SECURITY', 'Security'], managed: ['CLOUD', 'Cloud service'], endpoint: ['ENDPOINT', 'Private endpoint'] } as const;
+export const kindTag = (s: Style, kind: string) => s.node.tags ? KINDS[kind as keyof typeof KINDS][0] : undefined;
+
 const MARGIN = 24;
 export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   const legend = withLegend && d.legend.length > 0, inner = Math.max(snap(d.area.w), legend ? 440 : 0);          // a narrow diagram still needs space for its legend
@@ -26,7 +30,7 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   if (legend) {
     const out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', 'Legend') + 28), key = 28; let x = left, y = height + 16;
     out.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', 'Legend', MARGIN, middle(style, 'legendTitle', y, 12)));
-    for (const e of d.legend) { const w = key + 8 + textWidth(style, 'legend', e.text);
+    for (const e of d.legend) { const w = key + 8 + textLength(style, 'legend', e.text);
       if (x > left && x + w > width - MARGIN) { x = left; y += lh; }
       if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional });
       else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker'].includes(e.line), head: e.head, focal: e.focal });

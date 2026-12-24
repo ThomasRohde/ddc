@@ -49,7 +49,7 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 | `focal` | What changes on the most important items. |
 | `optional` | What changes on optional nodes. |
 | `shape` | Corner radius of boxes, corner radius of arrows, and arrowhead length. |
-| `node` | Smallest size of a node, the space around its text, and the alignment. |
+| `node` | Smallest size of a node, the space around its text, and the alignment. With `tags`, each node in an architecture or a sequence has its kind in the corner, such as STORE. Without `tags`, the legend has the kinds. |
 
 A colour is a palette name (`"ink"`), a palette name with an opacity (`"ink@0.05"`), a hex value or `"none"`. A shape is `rect`, `pill`, `cylinder` or `cut`.
 

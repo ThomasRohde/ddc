@@ -23,7 +23,9 @@ export function waterfall(m: Model, style: Style): Drawing {
   let lines = 1;
   bars.forEach((b, i) => { const s = spans[i], v: number = b.args[1], y1 = at(Math.max(s.from, s.to)), y2 = at(Math.min(s.from, s.to)), change = b.kind === 'change', role: BoxRole = !change ? 'total' : v > 0 ? 'increase' : 'decrease', focal = isFocal(b), size = style.text.value.size;
     marks.push({ t: 'box', role, focal, box: { x: x(i), y: y1, w, h: Math.max(1, y2 - y1) }, data: { role: change ? 'delta' : b.kind, value: (change && v > 0 ? '+' : '') + v, name: b.args[0] } });
-    marks.push(textMark('value', change ? signed(v) : show(v), x(i) + w / 2, change && v < 0 ? y2 + 4 + Math.max(8, size) : y1 - 8, { anchor: 'middle', focal }));
+    const label = change ? signed(v) : show(v), y = change && v < 0 ? y2 + Math.max(12, 4 + Math.round(size * 0.73)) : y1 - 8, tw = Math.ceil(textWidth(style, 'value', label)) + 8;
+    // The area behind the value hides a grid line that is at the same height.
+    marks.push(textMark('value', label, x(i) + w / 2, y, { anchor: 'middle', focal, mask: { x: x(i) + (w - tw) / 2, y: Math.round(y - size * 0.8) - 1, w: tw, h: Math.round(size * 0.8) + 4 } }));
     const name = wrap(style, 'category', b.args[0], pitch - 8); lines = Math.max(lines, name.length); name.forEach((t, j) => marks.push(textMark('category', t, x(i) + w / 2, H + 12 + Math.round((j + 0.8) * lineHeight(style, 'category')), { anchor: 'middle', focal }))); });
   const legend: LegendEntry[] = [{ box: 'total', text: 'Total' }];
   if (bars.some(b => b.kind === 'change' && b.args[1] > 0 && !isFocal(b))) legend.push({ box: 'increase', text: 'Increase' });

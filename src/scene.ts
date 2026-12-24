@@ -18,7 +18,7 @@ export type TextRole = typeof TEXT_ROLES[number];
 /** Values that the drawing repeats as `data-` attributes, so that a checker can read them. */
 export type Data = Record<string, string>;
 
-export type BoxMark = { t: 'box'; role: BoxRole; box: Box; focal?: boolean; optional?: boolean; name?: string[]; sub?: string[]; group?: Data; data?: Data; /** Takes the colour of an area, for the legend. */ area?: { area: AreaRole; focal?: boolean; tone?: number } };
+export type BoxMark = { t: 'box'; role: BoxRole; box: Box; focal?: boolean; optional?: boolean; name?: string[]; sub?: string[]; /** The kind of the node, in its corner. */ tag?: string; group?: Data; data?: Data; /** Takes the colour of an area, for the legend. */ area?: { area: AreaRole; focal?: boolean; tone?: number } };
 export type LineMark = { t: 'line'; role: LineRole; points: Pt[]; focal?: boolean; arrow?: boolean; /** The mark at the end is a circle, or there is an arrowhead at each end. */ head?: 'circle' | 'both'; hops?: Pt[]; data?: Data };
 export type TextMark = { t: 'text'; role: TextRole; text: string; at: Pt; anchor?: 'start' | 'middle' | 'end'; focal?: boolean; 
   /** An area below the text that hides the lines, and the boxes that this area is in. */ mask?: Box; on?: BoxRole[]; data?: Data; /** The text is in this box, so it takes the text colour of the box. */ in?: { role: BoxRole; focal?: boolean } };

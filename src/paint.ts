@@ -1,6 +1,6 @@
 // Makes SVG and HTML from a scene and a style. pptx.ts makes PowerPoint from the same parts.
 import type { AreaMark, Box, BoxMark, CircleMark, Data, LineMark, Mark, Path, Pt, Scene, TextMark } from './scene.ts';
-import { areaLook, boxLook, color, lineHeight, lineLook, type BoxLook, type Style } from './style.ts';
+import { areaLook, boxLook, color, lineHeight, lineLook, tagSize, textMiddle, type BoxLook, type Style } from './style.ts';
 
 const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => String(Math.round(v * 100) / 100);
@@ -9,6 +9,9 @@ const data = (d?: Data) => Object.entries(d ?? {}).map(([k, v]) => ` data-${k}="
 
 /** A box that hides the lines below it, also if its fill is light or empty. */
 export const hides = (m: BoxMark) => !!m.name || ['total', 'increase', 'task', 'tab', 'activation', 'tag'].includes(m.role);
+
+/** The look of the tag in a node: a chip with the border colour of its node if the node is focal. */
+export const tagLook = (style: Style, m: BoxMark, node: BoxLook): BoxLook => ({ ...style.boxes.chip, ...(m.focal ? { stroke: node.stroke, name: style.focal.text } : { name: node.sub ?? style.text.chip.color }) });
 
 export type Meta = { type: string; title: string; about: string; slug: string };
 
@@ -44,9 +47,11 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
       const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
-      let y = b.y + (b.h - total) / 2 + (look.shape === 'cylinder' ? 4 : 0);
+      let y = textMiddle(style, b, m.tag) - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
       for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
       for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
+      if (m.tag) { const size = tagSize(style, m.tag), t = { x: b.x + 8, y: b.y + 8, ...size }, chip = tagLook(style, m, look);
+        s += shape(t, chip, Math.min(chip.radius ?? 0, t.h / 4), '', false) + text('chip', m.tag, t.x + t.w / 2, Math.round((t.y + t.h / 2 + style.text.chip.size * 0.35) * 2) / 2, 'middle', chip.name); }
     }
     out.push(m.group ? `<g${data(m.group)}>${s}</g>` : s);
   };
@@ -59,7 +64,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   };
 
   const area = (m: AreaMark) => { const look = areaLook(style, m), stroke = look.stroke && look.stroke !== 'none' ? look.stroke : undefined;
-    out.push(`<path d="${path(m.path)}"${attrs({ fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1), 'stroke-linejoin': stroke && 'round' })}${data(m.data)}/>`); };
+    out.push(`<path d="${path(m.path)}"${attrs({ fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1), 'stroke-linejoin': stroke && m.role !== 'ribbon' ? 'round' : undefined })}${data(m.data)}/>`); };
   const circle = (m: CircleMark) => { const look = areaLook(style, m), stroke = look.stroke && look.stroke !== 'none' ? look.stroke : undefined;
     out.push(`<circle${attrs({ cx: m.at.x, cy: m.at.y, r: m.r, fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1) })}/>`); };
 

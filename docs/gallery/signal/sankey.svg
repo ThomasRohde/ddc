@@ -6,11 +6,11 @@
 <text x="138" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Budget</text>
 <text x="498" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Test stage</text>
 <text x="858" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Result</text>
-<path d="M 144 115 C 318 115 318 115 492 115 L 492 278.33 C 318 278.33 318 278.33 144 278.33 Z" fill="rgba(11,110,143,0.28)"/>
-<path d="M 144 278.33 C 318 278.33 318 326.33 492 326.33 L 492 443 C 318 443 318 395 144 395 Z" fill="rgba(11,110,143,0.28)"/>
-<path d="M 504 115 C 678 115 678 109 852 109 L 852 272.33 C 678 272.33 678 278.33 504 278.33 Z" fill="rgba(11,110,143,0.28)"/>
-<path d="M 504 326.33 C 678 326.33 678 272.33 852 272.33 L 852 365.67 C 678 365.67 678 419.67 504 419.67 Z" fill="rgba(11,110,143,0.28)"/>
-<path d="M 504 419.67 C 678 419.67 678 377.67 852 377.67 L 852 401 C 678 401 678 443 504 443 Z" fill="rgba(200,29,78,0.55)"/>
+<path d="M 144 115 C 318 115 318 115 492 115 L 492 278.33 C 318 278.33 318 278.33 144 278.33 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 144 278.33 C 318 278.33 318 326.33 492 326.33 L 492 443 C 318 443 318 395 144 395 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 115 C 678 115 678 109 852 109 L 852 272.33 C 678 272.33 678 278.33 504 278.33 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 326.33 C 678 326.33 678 272.33 852 272.33 L 852 365.67 C 678 365.67 678 419.67 504 419.67 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 419.67 C 678 419.67 678 377.67 852 377.67 L 852 401 C 678 401 678 443 504 443 Z" fill="rgba(200,29,78,0.55)" stroke="#ffffff" stroke-width="1"/>
 <rect x="132" y="115" width="12" height="280" rx="3" fill="#14213d"/>
 <text x="120" y="252" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">CI minutes</text>
 <text x="120" y="269" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">12,000 minutes</text>
@@ -30,6 +30,6 @@
 <text x="24" y="538" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <rect x="100" y="530" width="16" height="8" rx="2" fill="rgba(11,110,143,0.28)"/>
 <text x="128" y="538" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Flow, in minutes</text>
-<rect x="272" y="530" width="16" height="8" rx="2" fill="rgba(200,29,78,0.55)"/>
-<text x="300" y="538" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important flow</text>
+<rect x="260" y="530" width="16" height="8" rx="2" fill="rgba(200,29,78,0.55)"/>
+<text x="288" y="538" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important flow</text>
 </svg>
