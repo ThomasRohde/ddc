@@ -2,7 +2,7 @@ gantt "Diagram compiler plan"
 about "The language comes first. The five diagram types follow in three phases."
 
 phase "Language"
-  task "Agree the syntax" 2027-01-04 to 2027-01-15 focal
+  task "Agree the syntax" 2027-01-04 to 2027-01-15 focal "The types need the syntax first"
   task "Write the parser" 2027-01-11 to 2027-01-22
 
 phase "Grid types"

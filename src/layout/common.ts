@@ -5,7 +5,7 @@ import { lineHeight, textLength, textWidth, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
-export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Data; crowded?: number; warnings?: string[]; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
+export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. */ notes?: { line: number; at: Box }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
 export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both' } | { area: AreaRole; focal?: boolean; tone?: number; data?: Data } | { chip: string });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });

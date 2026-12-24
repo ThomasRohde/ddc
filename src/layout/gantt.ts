@@ -37,9 +37,10 @@ export function gantt(m: Model, style: Style): Drawing {
   markers.map((k, i) => ({ k, s: sizes[i], x: X(day(k.args[1])) })).sort((p, q) => p.x - q.x).forEach(({ k, s, x }) => { const bx = Math.min(Math.max(Math.round(x - s.w / 2), 0), W - s.w); let row = ends.findIndex(e => e + 8 <= bx); if (row < 0) row = ends.length; ends[row] = bx + s.w; const by = bottom + 8 + row * (s.h + 6);
     marks.push({ t: 'line', role: 'marker', points: [{ x, y: top }, { x, y: by - 2 }] }, labelMark(style, 'label', k.args[0], { x: bx, y: by, ...s })); area = Math.max(area, by + s.h); });
 
+  const notes: Drawing['notes'] = [];
   tasks.forEach((t, i) => { const p = phases.indexOf(t.parent!), y = zones[p].y + head + phases[p].children.indexOf(t) * ROW, x = X(start(t)), text = rowText[i];
     text.forEach((s, j) => marks.push(textMark('row', s, -label, middle(style, 'row', y + ROW / 2 - text.length * lh / 2 + j * lh, lh), { focal: isFocal(t) })));
-    marks.push({ t: 'box', role: 'task', focal: isFocal(t), box: { x, y: y + (ROW - BAR) / 2, w: Math.max(4, X(end(t)) - x), h: BAR } }); });
-  const legend: LegendEntry[] = []; if (tasks.some(isFocal)) { legend.push({ box: 'task', focal: true, text: 'Most important task' }); if (tasks.some(t => !isFocal(t))) legend.push({ box: 'task', text: 'Task' }); }
-  return { marks, area: { x: -label - 12, y: 0, w: label + W + 24, h: area }, legend };
+    marks.push({ t: 'box', role: 'task', focal: isFocal(t), box: { x, y: y + (ROW - BAR) / 2, w: Math.max(4, X(end(t)) - x), h: BAR } }); if (isFocal(t)) notes.push({ line: t.line, at: { x, y: y + (ROW - BAR) / 2, w: Math.max(4, X(end(t)) - x), h: BAR } }); });
+  const legend: LegendEntry[] = []; if (tasks.some(isFocal)) { legend.push({ box: 'task', focal: true, text: 'Most important task' }); if (tasks.some(t => !isFocal(t)) && !tasks.some(t => t.props.why)) legend.push({ box: 'task', text: 'Task' }); }
+  return { marks, area: { x: -label - 12, y: 0, w: label + W + 24, h: area }, legend, notes };
 }

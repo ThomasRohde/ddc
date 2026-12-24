@@ -10,7 +10,7 @@ shop -> bank "AUTHORISE"
 
 alt "card approved"
   bank -> shop "APPROVED" return
-  shop -> shopper "201 PAID" return focal
+  shop -> shopper "201 PAID" return focal "The order is now paid"
 else "card refused"
   bank -> shop "REFUSED" return
   shop -> shopper "402" return
