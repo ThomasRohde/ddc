@@ -5,6 +5,13 @@ import { items, textMark, type Drawing, type LegendEntry } from './common.ts';
 
 const W = 800, H = 432, R = 6, BANDS = ['Genesis', 'Custom-built', 'Product', 'Commodity'];
 const between = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/** Break a name into lines of about the same length, so that no word is alone. */
+function even(style: Style, text: string, max: number): string[] {
+  let best = wrap(style, 'category', text, max);
+  for (let w = max - 8; w >= 80; w -= 8) { const t = wrap(style, 'category', text, w); if (t.length > best.length) break; best = t; }
+  return best;
+}
+
 export function wardley(m: Model, style: Style): Drawing {
   const list = items(m, 'component'), index = new Map(list.map((x, i) => [x.id!, i])), at = list.map((x): Pt => ({ x: Math.round(x.props.evolution * W), y: Math.round((1 - x.props.visible) * H) })), goal = list.map((x, i) => x.props.to === undefined ? null : { x: Math.round(x.props.to * W), y: at[i].y });
   const side = snap(Math.max(...['Visible', 'to the user', 'Invisible'].map(t => textWidth(style, 'zone', t))) + 12), marks: Mark[] = [], line = (x1: number, y1: number, x2: number, y2: number, role: 'axis' | 'divider'): Mark => ({ t: 'line', role, points: [{ x: x1, y: y1 }, { x: x2, y: y2 }] }), pad = 24, lh = lineHeight(style, 'zone');
@@ -17,7 +24,7 @@ export function wardley(m: Model, style: Style): Drawing {
   const links = m.links.map(l => cut(at[index.get(l.from)!], at[index.get(l.to)!])), moves = goal.flatMap((g, i): [Pt, Pt][] => g ? [[{ x: at[i].x + R, y: at[i].y }, g]] : []);
   links.forEach(points => marks.push({ t: 'line', role: 'flow', points })); moves.forEach(points => marks.push({ t: 'line', role: 'return', points, arrow: true, focal: true }));
   // Each name goes where it touches the fewest lines. Some rounds are necessary, because the names also move away from each other.
-  const nh = lineHeight(style, 'category'), sh = lineHeight(style, 'sub'), text = list.map(x => ({ name: wrap(style, 'category', x.args[0], 168), sub: x.args[1] ? wrap(style, 'sub', x.args[1], 168) : [] })), dots = at.map((p): Box => ({ x: p.x - R - 2, y: p.y - R - 2, w: 2 * R + 4, h: 2 * R + 4 }));
+  const nh = lineHeight(style, 'category'), sh = lineHeight(style, 'sub'), text = list.map(x => ({ name: even(style, x.args[0], 168), sub: x.args[1] ? wrap(style, 'sub', x.args[1], 168) : [] })), dots = at.map((p): Box => ({ x: p.x - R - 2, y: p.y - R - 2, w: 2 * R + 4, h: 2 * R + 4 }));
   const options = list.map((_, i) => { const t = text[i], w = Math.ceil(Math.max(...t.name.map(l => textLength(style, 'category', l)), ...t.sub.map(l => textLength(style, 'sub', l)))) + 6, h = Math.ceil(t.name.length * nh + t.sub.length * sh), p = at[i], out: { b: Box; cost: number }[] = [];
     for (const [k, far] of [9, 16, 26].entries()) for (const [j, [x, y]] of [[p.x - w / 2, p.y - far - h], [p.x - w / 2, p.y + far], [p.x + far + 1, p.y - h / 2], [p.x - far - w - 1, p.y - h / 2], [p.x + far / 2, p.y - far - h], [p.x - far / 2 - w, p.y - far - h], [p.x + far / 2, p.y + far], [p.x - far / 2 - w, p.y + far]].entries()) {
       const b = { x: Math.round(x), y: Math.round(y), w, h }; let cost = k * 9 + [0, 4, 3, 5, 5, 6, 7, 8][j]; if (b.x < -pad + 4 || b.x + w > W + pad || b.y < -pad - 12 || b.y + h > H + pad - 2) cost += 400;
