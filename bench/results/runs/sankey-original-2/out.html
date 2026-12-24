@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 GWh of wind reaches industry through storage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Energy flow · GWh</p>
+    <h1>100 GWh of wind reaches industry through storage</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">100 GWh of wind reaches industry through storage</title>
+        <desc id="out-desc">Sankey diagram in GWh: wind (500) sends 400 to the grid and 100 to storage, gas sends 300 to the grid, the grid (700) gives 350 to homes and 350 to industry, and storage gives its 100 to industry, highlighted as the focal path.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        
+        <!-- Scale: 0.4px per GWh, exact for every bar and ribbon -->
+        <text x="126" y="64" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">SOURCE</text>
+        <text x="482" y="64" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">ROUTE</text>
+        <text x="834" y="64" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">USE</text>
+        <!-- Ribbons, focal path last -->
+        <path d="M132,160 C304,160 304,200 476,200 L476,360 C304,360 304,320 132,320 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M132,360 C304,360 304,360 476,360 L476,480 C304,480 304,480 132,480 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M488,200 C658,200 658,160 828,160 L828,300 C658,300 658,340 488,340 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M488,340 C658,340 658,340 828,340 L828,480 C658,480 658,480 488,480 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M132,120 C304,120 304,120 476,120 L476,160 C304,160 304,160 132,160 Z" fill="rgba(191,69,32,0.28)"/>
+        <path d="M488,120 C658,120 658,120 828,120 L828,160 C658,160 658,160 488,160 Z" fill="rgba(191,69,32,0.28)"/>
+        <!-- Nodes -->
+        <rect x="120" y="120" width="12" height="200" fill="#2d3142"/>
+        <rect x="120" y="360" width="12" height="120" fill="#2d3142"/>
+        <rect x="476" y="120" width="12" height="40" fill="#2d3142"/>
+        <rect x="476" y="200" width="12" height="280" fill="#2d3142"/>
+        <rect x="828" y="120" width="12" height="180" fill="#2d3142"/>
+        <rect x="828" y="340" width="12" height="140" fill="#2d3142"/>
+        <!-- Node labels -->
+        <text x="104" y="216" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Wind</text>
+        <text x="104" y="230" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">500 GWh</text>
+        <text x="104" y="416" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Gas</text>
+        <text x="104" y="430" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">300 GWh</text>
+        <text x="482" y="94" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Storage</text>
+        <text x="482" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">100 GWh</text>
+        <text x="482" y="178" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Grid</text>
+        <text x="482" y="192" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">700 GWh</text>
+        <text x="856" y="206" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Industry</text>
+        <text x="856" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">450 GWh</text>
+        <text x="856" y="406" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Homes</text>
+        <text x="856" y="420" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">350 GWh</text>
+        <!-- Flow quantities, on their ribbons -->
+        <text x="304" y="263" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">400</text>
+        <text x="304" y="423" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">300</text>
+        <text x="658" y="253" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">350</text>
+        <text x="658" y="413" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">350</text>
+        <text x="304" y="143" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">100</text>
+        <text x="658" y="143" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">100</text>
+        <!-- Legend -->
+        <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="40" y="544" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="556" width="16" height="8" fill="rgba(191,69,32,0.28)" stroke="#bf4520"/>
+        <text x="64" y="563" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Flow through storage</text>
+        <rect x="192" y="556" width="16" height="8" fill="rgba(79,93,117,0.18)" stroke="#4f5d75"/>
+        <text x="216" y="563" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Other flow</text>
+        <text x="920" y="563" fill="#2d3142" font-size="14" font-family="'Instrument Serif', serif" text-anchor="end" font-style="italic">Storage takes 20% of wind and covers 22% of industry.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

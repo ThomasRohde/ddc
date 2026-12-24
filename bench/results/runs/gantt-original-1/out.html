@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office move: the cables decide the date</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Gantt · Feb 1 – Apr 19, 2027</p>
+    <h1>Office move: the cables decide the date</h1>
+
+        <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Office move: the cables decide the date</title>
+        <desc id="out-desc">Office move plan for 2027 in three phases, Plan, Build and Move, running from the office search on February 1 to the first day in the new office on April 19, with the cables as the task that decides the date.</desc>
+        
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- Phase zones -->
+        <rect x="40" y="96" width="880" height="124" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+        <rect x="40" y="236" width="880" height="124" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+        <rect x="40" y="376" width="880" height="172" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+        <!-- Time axis: 8px per day, gridlines on Mondays -->
+        <text x="232" y="56" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">February 2027</text>
+        <text x="456" y="56" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">March</text>
+        <text x="704" y="56" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">April</text>
+        <text x="56" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Week starting Monday</text>
+        <text x="232" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">1</text><line x1="232" y1="84" x2="232" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="288" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">8</text><line x1="288" y1="84" x2="288" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="344" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">15</text><line x1="344" y1="84" x2="344" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="400" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">22</text><line x1="400" y1="84" x2="400" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="456" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">1</text><line x1="456" y1="84" x2="456" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="512" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">8</text><line x1="512" y1="84" x2="512" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="568" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">15</text><line x1="568" y1="84" x2="568" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="624" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">22</text><line x1="624" y1="84" x2="624" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="680" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">29</text><line x1="680" y1="84" x2="680" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="736" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">5</text><line x1="736" y1="84" x2="736" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="792" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">12</text><line x1="792" y1="84" x2="792" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <text x="848" y="76" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">19</text><line x1="848" y1="84" x2="848" y2="548" stroke="rgba(45,49,66,0.09)" stroke-width="1"/>
+        <line x1="232" y1="84" x2="904" y2="84" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+        <!-- First-day marker -->
+        <line x1="848" y1="84" x2="848" y2="516" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- PLAN -->
+        <text x="56" y="114" fill="#4f5d75" font-size="8" font-weight="500" letter-spacing="0.18em" font-family="'Geist Mono', monospace">PLAN</text>
+        <text x="56" y="141" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Find the office</text>
+        <text x="56" y="155" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Feb 1 – Feb 26</text>
+        <rect x="232" y="132" width="208" height="24" rx="4" fill="#f5f5f5"/><rect x="232" y="132" width="208" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="56" y="189" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Sign the lease</text>
+        <text x="56" y="203" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Mar 1 – Mar 5</text>
+        <rect x="456" y="180" width="40" height="24" rx="4" fill="#f5f5f5"/><rect x="456" y="180" width="40" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+        <!-- BUILD -->
+        <text x="56" y="254" fill="#4f5d75" font-size="8" font-weight="500" letter-spacing="0.18em" font-family="'Geist Mono', monospace">BUILD</text>
+        <text x="56" y="281" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Cables</text>
+        <text x="56" y="295" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Mar 8 – Mar 26</text>
+        <rect x="512" y="272" width="152" height="24" rx="4" fill="#f5f5f5"/><rect x="512" y="272" width="152" height="24" rx="4" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="672" y="274" width="120" height="20" fill="#f1f1f2"/><text x="676" y="288" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Decides the date</text>
+        <text x="56" y="329" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Furniture</text>
+        <text x="56" y="343" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Mar 22 – Apr 9</text>
+        <rect x="624" y="320" width="152" height="24" rx="4" fill="#f5f5f5"/><rect x="624" y="320" width="152" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+        <!-- MOVE -->
+        <text x="56" y="394" fill="#4f5d75" font-size="8" font-weight="500" letter-spacing="0.18em" font-family="'Geist Mono', monospace">MOVE</text>
+        <text x="56" y="421" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Pack</text>
+        <text x="56" y="435" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Apr 5 – Apr 14</text>
+        <rect x="736" y="412" width="80" height="24" rx="4" fill="#f5f5f5"/><rect x="736" y="412" width="80" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="56" y="469" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Move</text>
+        <text x="56" y="483" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Apr 15 – Apr 16</text>
+        <rect x="816" y="460" width="16" height="24" rx="4" fill="#f5f5f5"/><rect x="816" y="460" width="16" height="24" rx="4" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="56" y="517" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">First day in the new office</text>
+        <text x="56" y="531" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Apr 19</text>
+        <path d="M 848 512 L 856 520 L 848 528 L 840 520 Z" fill="#2d3142"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
