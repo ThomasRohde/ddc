@@ -41,14 +41,18 @@ export function columns(p: Problem): number[] {
   return col;
 }
 
-export function cost(p: Problem, col: number[], rows: number[]): number {
+// The nodes in each cell. A cell is full if it has the number of the current call, so nothing has to be erased.
+const cells = new Int32Array(1 << 14); let call = 0;
+
+/** The cost of an arrangement. Each part adds to it, so the calculation stops when it is more than `limit`. */
+export function cost(p: Problem, col: number[], rows: number[], limit = Infinity): number {
   const n = p.nodes.length; let c = 0, row = rows;
   if (p.lanes) {                                                               // number the rows without the empty ones
     const used = new Set(rows), next: number[] = []; let k = 0; for (let l = 0; l < p.lanes; l++) { const at = k; for (let s = 0; s < 3; s++) { next.push(k); if (used.has(l * 3 + s)) k++; } if (k === at) k++; c += Math.max(0, k - at - 1) * 24; }
     row = rows.map(r => next[r]);
   }
-  const at = new Map<number, number>(); for (let i = 0; i < n; i++) { const k = col[i] * 64 + row[i]; if (at.has(k)) c += HARD; at.set(k, i); }
   let c0 = 99, c1 = 0, r0 = 99, r1 = 0; for (let i = 0; i < n; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, col[i]); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); }
+  call++; for (let i = 0; i < n; i++) { const k = (col[i] - c0) * 64 + row[i] - r0; if (cells[k] === call) c += HARD; cells[k] = call; }
   c += (c1 - c0) * 22 + (r1 - r0) * 14; if (p.turns) c += Math.max(0, c1 - c0 + 1 - p.turns) * 400;
 
   if (p.main.length > 1) for (let i = 1; i < p.main.length; i++) { const a = p.main[i - 1], b = p.main[i];
@@ -58,6 +62,8 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
   if (p.turns) { const first = p.edges.find(e => e.next)?.from ?? p.main[0] ?? p.nodes.findIndex((_, i) => !p.edges.some(e => e.kind === 'forward' && e.to === i));
     if (first >= 0) c += (row[first] - r0) * 160 + (col[first] - c0) * 60;
     for (const e of p.edges) if (e.kind === 'forward' && row[e.to] < row[e.from]) c += 30; }
+
+  if (c > limit) return c;
 
   // Groups are rectangles. Other nodes and other groups must stay outside.
   const G = p.groups.length, box = Array.from({ length: G }, () => [99, -1, 99, -1]);
@@ -72,8 +78,9 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
       if (p.groups[g].kind === 'network' && p.groups[h].kind === 'network') { if (depth(p, g) % 2 ? b[0] !== d[0] || b[1] !== d[1] : b[2] !== d[2] || b[3] !== d[3]) c += 60; }    // networks in a network are in a column, and others are in a row
     } }
 
-  const free = (x: number, y: number) => { const k = at.get(x * 64 + y); return k === undefined ? 0 : 1; };
+  const free = (x: number, y: number) => cells[(x - c0) * 64 + y - r0] === call ? 1 : 0;
   for (const e of p.edges) {
+    if (c > limit) return c;
     const a = e.from, b = e.to, dc = col[b] - col[a], dr = Math.abs(row[b] - row[a]);
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
     if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : dc === 0 && (p.lanes ? !sameLane : stacked(p, a, b)) ? 14 : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; }
@@ -88,6 +95,7 @@ export function cost(p: Problem, col: number[], rows: number[]): number {
       for (const [r, x0] of [[row[a], col[b]], [row[b], col[a]]]) { let k = 0; for (let x = lo + 1; x < hi; x++) k += free(x, r); k += free(x0, r); for (let y = ylo + 1; y < yhi; y++) k += free(x0, y); best = Math.min(best, k); } }
     c += best * 45;
   }
+  if (c > limit) return c;
   // Crossings, with straight lines between the cells.
   const side = (a: number, b: number, q: number) => Math.sign((col[b] - col[a]) * (row[q] - row[a]) - (row[b] - row[a]) * (col[q] - col[a]));
   for (let i = 0; i < p.edges.length; i++) for (let j = 0; j < i; j++) { const { from: a, to: b } = p.edges[i], { from: d, to: f } = p.edges[j]; if (a === d || a === f || b === d || b === f) continue;
@@ -128,7 +136,7 @@ export function place(p: Problem, keep: number): Cells[] {
       else if (kind === 5) { if (p.lanes) { const d = rnd(2) ? 1 : -1, c = col[i]; for (let k = 0; k < n; k++) if (col[k] >= c) col[k] = Math.max(0, col[k] + d); } else { const r = row[i], d = rnd(2) ? 1 : -1; for (let k = 0; k < n; k++) if (row[k] >= r) row[k] = Math.max(0, row[k] + d); } }
       else if (kind === 6 && p.groups.length) { const g = rnd(p.groups.length), dr = p.lanes ? 0 : rnd(5) - 2, dc = rnd(3) - 1; for (let k = 0; k < n; k++) { let q = p.nodes[k].group; while (q >= 0 && q !== g) q = p.groups[q].parent; if (q === g) { row[k] = Math.max(0, row[k] + dr); col[k] = Math.max(0, col[k] + dc); } } }
       else { const main = !p.lanes && p.main.length ? p.main : p.ranks[rnd(p.ranks.length || 1)] ?? [i]; if (main === p.main && !p.turns) { const r = rnd(5); for (const k of main) row[k] = r; } else { const d = rnd(2) ? 1 : -1; for (const k of main) col[k] = Math.max(0, col[k] + d); } }
-      const next = cost(p, col, row), slack = 60 * (1 - s / steps);
+      const slack = 60 * (1 - s / steps), next = cost(p, col, row, now + slack);
       if (next <= now + slack) { now = next; if (now < best + 40) save(col, row); best = Math.min(best, now); } else { for (let k = 0; k < n; k++) { col[k] = oc[k]; row[k] = or[k]; } }
     }
   }
