@@ -7,7 +7,7 @@ This compares two ways for an agent to make a diagram: the [diagram-design](http
 - Both sides get the same requests ([cases.json](cases.json)), the same model, the same effort and the same tools. Only one sentence of the prompt is different: which tool to use.
 - Each run is a new Claude Code session in an empty folder, without the settings of the user. The ddc side cannot see the skill, and the original side does not have `ddc`.
 - There are 12 new diagrams and 5 changes. Each one runs 3 times on each side: 102 runs. The sides take turns.
-- One request has 12 parts and one change makes 10 parts, although both sides have a limit of 9. They show what each side does at its limit.
+- One request has 12 parts and one change makes 10 parts, although diagram-design has a limit of 9 and ddc gives a warning above 9. They show what each side does at its limit.
 - The tokens are those that Claude Code reports. The price is these tokens at the [Claude API prices](prices.json), with the cache prices.
 - Each drawing goes through the scripts of diagram-design. They are the rules of the original, and the tests of ddc use some of them too. Thus they find errors, but they do not show which side is better.
 - A judge compares the two drawings of each request, and does not know which tool made them. It does not see the title. It sees all the drawings of a page. It sees each pair two times, with the sides changed over. The two sides look almost the same, because ddc uses its `editorial` style.
