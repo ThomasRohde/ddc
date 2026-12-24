@@ -49,7 +49,7 @@ function runCheck(files: string[], json?: boolean): number {
 type Values = { out?: string; style?: string; json?: boolean; 'no-legend'?: boolean; 'no-web-fonts'?: boolean };
 function runDraw(file: string, v: Values): number {
   const base = file === '-' ? 'diagram' : path.basename(file).replace(/\.[^.]+$/, ''), out = v.out ?? (file === '-' ? '-' : path.join(path.dirname(file), base + '.svg'));
-  if (out !== '-' && !/\.(svg|html)$/i.test(out)) throw new Misuse('the output file must end with .svg or .html.');
+  if (out !== '-' && !/\.(svg|html|pptx)$/i.test(out)) throw new Misuse('the output file must end with .svg, .html or .pptx.');
   if (out === '-' && v.json) throw new Misuse('--json and the SVG cannot both go to the terminal. Add an output file, such as -o diagram.svg.', 'ddc help json');
   const text = read(file), name = v.style ?? 'editorial'; let style;
   try { style = /\.json$/i.test(name) ? resolveStyle(JSON.parse(read(name))) : resolveStyle(name); } catch (e) { throw new Misuse(e instanceof SyntaxError ? `${name} is not correct JSON: ${e.message}` : (e as Error).message, 'ddc help styles'); }
@@ -57,7 +57,7 @@ function runDraw(file: string, v: Values): number {
 
   const result = compile(text, { style, legend: !v['no-legend'], webFonts: !v['no-web-fonts'], slug: base }), type = result.ok ? '' : check(text).model.type;
   const list = [...reports(file, text, type, 'error', result.errors), ...reports(file, text, type, 'warning', result.warnings)];
-  if (result.ok && out !== '-') { try { fs.writeFileSync(out, /\.html$/i.test(out) ? result.html : result.svg); } catch (e) { throw new Misuse(`cannot write ${out}: ${(e as NodeJS.ErrnoException).code === 'ENOENT' ? 'the folder does not exist' : (e as Error).message}.`); } }
+  if (result.ok && out !== '-') { try { fs.writeFileSync(out, /\.pptx$/i.test(out) ? result.pptx() : /\.html$/i.test(out) ? result.html : result.svg); } catch (e) { throw new Misuse(`cannot write ${out}: ${(e as NodeJS.ErrnoException).code === 'ENOENT' ? 'the folder does not exist' : (e as Error).message}.`); } }
   if (v.json) say(JSON.stringify({ ok: result.ok, output: result.ok ? out : null, problems: list }, null, 2));
   else { show(list); if (result.ok) say(out === '-' ? result.svg : out); }
   return result.ok ? 0 : check(text).errors.length ? 1 : 3;

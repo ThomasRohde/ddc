@@ -1,4 +1,4 @@
-// Makes SVG and HTML from a scene and a style. This is the only file that writes markup.
+// Makes SVG and HTML from a scene and a style. pptx.ts makes PowerPoint from the same parts.
 import type { AreaMark, Box, BoxMark, CircleMark, Data, LineMark, Mark, Path, Pt, Scene, TextMark } from './scene.ts';
 import { areaLook, boxLook, color, lineHeight, lineLook, type BoxLook, type Style } from './style.ts';
 
@@ -6,6 +6,9 @@ const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g
 const n = (v: number) => String(Math.round(v * 100) / 100);
 const attrs = (o: Record<string, string | number | undefined>) => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => ` ${k}="${typeof v === 'number' ? n(v) : esc(v!)}"`).join('');
 const data = (d?: Data) => Object.entries(d ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
+
+/** A box that hides the lines below it, also if its fill is light or empty. */
+export const hides = (m: BoxMark) => !!m.name || ['total', 'increase', 'task', 'tab', 'activation', 'tag'].includes(m.role);
 
 export type Meta = { type: string; title: string; about: string; slug: string };
 
@@ -22,9 +25,9 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     heads.set(key, name = `${id}-arrow${heads.size || ''}`); return name;
   };
   const start = (name: string) => { starts.add(name); return name; };
-  const shape = (b: Box, look: BoxLook, radius: number, extra: string, isNode: boolean): string => {
+  const shape = (b: Box, look: BoxLook, radius: number, extra: string, covers: boolean): string => {
     const paint = attrs({ fill: c(look.fill), stroke: look.stroke === 'none' ? undefined : c(look.stroke), 'stroke-width': look.stroke === 'none' ? undefined : look.width ?? 1, 'stroke-dasharray': look.dash });
-    const mask = isNode && look.fill.includes('@') || isNode && look.fill === 'none';
+    const mask = covers && (look.fill.includes('@') || look.fill === 'none');
     const draw = (p: string) => {
       const kind = look.shape ?? 'rect', { x, y, w, h } = b;
       if (kind === 'cylinder') { const r = Math.min(6, h / 5); return `<path d="M ${n(x)},${n(y + r)} A ${n(w / 2)},${r} 0 0 1 ${n(x + w)},${n(y + r)} V ${n(y + h - r)} A ${n(w / 2)},${r} 0 0 1 ${n(x)},${n(y + h - r)} Z"${p}/>${p === paint ? `<path d="M ${n(x)},${n(y + r)} A ${n(w / 2)},${r} 0 0 0 ${n(x + w)},${n(y + r)}"${attrs({ fill: 'none', stroke: c(look.stroke), 'stroke-width': look.width ?? 1 })}/>` : ''}`; }
@@ -35,9 +38,9 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   };
 
   const box = (m: BoxMark) => {
-    const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { role: m.area.area, focal: m.area.focal, tone: m.area.tone }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional), b = m.box, isNode = !!m.name;
+    const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { role: m.area.area, focal: m.area.focal, tone: m.area.tone }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional), b = m.box;
     const radius = Math.min(look.radius ?? style.shape.radius, b.w / 2, b.h / 4);
-    let s = shape(b, look, radius, data(m.data), isNode || ['total', 'increase', 'task', 'tab', 'activation', 'tag'].includes(m.role));
+    let s = shape(b, look, radius, data(m.data), hides(m));
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
       const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';

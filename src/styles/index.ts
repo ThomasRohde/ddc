@@ -8,7 +8,7 @@ export const editorial: Style = {
   name: 'editorial', description: 'The original diagram-design look: quiet paper, thin lines and one orange accent.',
   palette: { paper: '#f5f5f5', surface: '#ffffff', ink: '#2d3142', muted: '#4f5d75', soft: '#5a6580', accent: '#bf4520', link: '#2e5aa8' },
   fonts: { title: "'Instrument Serif', serif", sans: "'Geist', system-ui, sans-serif", mono: "'Geist Mono', ui-monospace, monospace" },
-  em: { title: 0.45, sans: 0.6, mono: 0.62 },
+  officeFonts: { title: 'Georgia', sans: 'Arial', mono: 'Consolas' }, em: { title: 0.45, sans: 0.6, mono: 0.62 },
   webFonts: GOOGLE, background: 'plain',
   text: {
     title: { font: 'title', size: 32, tracking: -0.02, color: 'ink' }, eyebrow: { font: 'mono', size: 10.5, weight: 500, tracking: 0.18, upper: true, color: 'muted' },
@@ -62,7 +62,7 @@ export const editorialDark = extend(editorial, {
 export const blueprint = extend(editorial, {
   name: 'blueprint', description: 'A technical drawing: white lines on blue grid paper, square corners and capitals.',
   palette: { paper: '#173a63', surface: '#1f4877', ink: '#f2f7fd', muted: '#c4d8ee', soft: '#a9c4e2', accent: '#ffd166', link: '#8fd3ff' },
-  fonts: { title: "'Geist Mono', ui-monospace, monospace", sans: "'Geist Mono', ui-monospace, monospace" }, em: { title: 0.62, sans: 0.62 }, background: 'grid',
+  fonts: { title: "'Geist Mono', ui-monospace, monospace", sans: "'Geist Mono', ui-monospace, monospace" }, officeFonts: { title: 'Consolas', sans: 'Consolas' }, em: { title: 0.62, sans: 0.62 }, background: 'grid',
   text: { title: { size: 24, weight: 500, tracking: 0.02 }, name: { size: 11, weight: 500, upper: true, tracking: 0.04 }, category: { size: 10, weight: 500 }, row: { size: 10, weight: 500 }, zone: { size: 8 }, label: { size: 8.5 }, legend: { size: 8 } },
   boxes: {
     input: { fill: 'none', stroke: 'ink', shape: 'cut' }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, external: { fill: 'none', stroke: 'soft', dash: '6,3' },
@@ -80,7 +80,7 @@ export const blueprint = extend(editorial, {
 export const signal = extend(editorial, {
   name: 'signal', description: 'A bold look for slides: solid colours, thick lines, round corners and large text.',
   palette: { paper: '#ffffff', surface: '#e9edf6', ink: '#14213d', muted: '#3f4d6b', soft: '#55617d', accent: '#c81d4e', link: '#0b6e8f' },
-  fonts: { title: "'Geist', system-ui, sans-serif", mono: "'Geist', system-ui, sans-serif" }, em: { title: 0.6, mono: 0.58 },
+  fonts: { title: "'Geist', system-ui, sans-serif", mono: "'Geist', system-ui, sans-serif" }, officeFonts: { title: 'Arial', mono: 'Arial' }, em: { title: 0.6, mono: 0.58 },
   text: {
     title: { size: 34, weight: 600 }, eyebrow: { size: 13, weight: 600, tracking: 0, upper: false, color: 'accent' }, name: { size: 15 }, sub: { size: 11.5 }, label: { size: 11, weight: 500, tracking: 0, upper: false, color: 'muted' },
     zone: { size: 11.5, weight: 600, tracking: 0, upper: false, color: 'muted' }, lane: { size: 14, weight: 600, tracking: 0, upper: false, color: 'ink' }, guard: { size: 11.5, tracking: 0 }, tick: { size: 11 }, value: { size: 13, weight: 600, color: 'ink' },

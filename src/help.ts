@@ -82,7 +82,8 @@ Commands:
   ddc help [page]           shows a page of help
 
 Options to draw:
-  -o, --out <file>          .svg, or .html for a page that also shows the title. Use - to write SVG to the terminal
+  -o, --out <file>          .svg, or .html for a page that also shows the title, or .pptx for
+                            PowerPoint shapes that a person can edit. Use - to write SVG to the terminal
   -s, --style <name>        a style name, or a JSON file with a style
       --no-legend           leaves out the legend
       --no-web-fonts        uses only the fonts on the computer of the reader
@@ -161,6 +162,7 @@ To make a style, write a JSON file. "extends" names the style that you start fro
 
 A colour is a palette name ("ink"), a palette name with an opacity ("ink@0.05"), a hex value with 6 digits, or "none".
 A palette colour must be a hex value.
+PowerPoint cannot load web fonts, so "officeFonts" gives one font name for "title", "sans" and "mono".
 A box shape is rect, pill, cylinder or cut. A background is plain, grid or dots.
 Palette: ${PALETTE.join(', ')}
 Boxes: ${BOX_ROLES.join(', ')}

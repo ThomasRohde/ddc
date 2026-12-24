@@ -29,6 +29,7 @@ npm install
 npm run build
 node dist/ddc.mjs examples/architecture.dd -o architecture.svg
 node dist/ddc.mjs examples/architecture.dd -o architecture.html --style blueprint
+node dist/ddc.mjs examples/architecture.dd -o architecture.pptx --style signal
 node dist/ddc.mjs check examples/architecture.dd
 ```
 
@@ -61,13 +62,31 @@ The help has levels, so that the agent reads only what it needs:
 
 Each error names the help page that applies. `--json` gives the result as one JSON object, and `ddc help json` describes it.
 
+## Edit a diagram in PowerPoint
+
+A `.pptx` file has one slide with the diagram on it. There is no picture: a person can edit each part.
+
+- A node is one shape with its text in it. An arrow is a connector. If you move a node, its arrows follow.
+- A database table moves as one group with its rows.
+- The style is the theme of the file. If you copy the slide to a different presentation, you can use the colours and the fonts of that presentation. Light tints and small code texts keep their own look.
+- The fonts are usual Office fonts, not the web fonts. `officeFonts` in a [style](docs/STYLES.md) changes them.
+
+PowerPoint has its own rules for connectors, so some details are different from the SVG:
+
+- Arrows have square corners, and there is no small arc where they cross.
+- After you move a node, its arrows go to the middle of its sides. Two arrows on one side can then be on top of each other.
+- LibreOffice draws bent arrows again when it opens the file, and can put them in a wrong position.
+- A change in PowerPoint does not go back to the text file.
+
+## Use from code
+
 From TypeScript or JavaScript:
 
 ```ts
 import { compile } from 'diagram-design-compiler';
 
 const result = compile(text, { style: 'signal' });
-if (result.ok) console.log(result.svg);
+if (result.ok) console.log(result.svg); // also result.html, and result.pptx() for the bytes of a PowerPoint file
 else console.log(result.errors); // [{ line, msg }]
 ```
 

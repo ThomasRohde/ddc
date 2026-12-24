@@ -13,7 +13,8 @@ after(() => fs.rmSync(dir, { recursive: true, force: true }));
 const ddc = (args: string[], input?: string) => spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(root, 'src/cli.ts'), ...args], { cwd: root, input, encoding: 'utf8' });
 const at = (f: string) => path.join(dir, f);
 
-test('writes SVG and HTML', () => {
+test('writes SVG, HTML and PowerPoint', () => {
+  assert.equal(ddc(['examples/gantt.dd', '-o', at('a.pptx')]).status, 0); assert.equal(fs.readFileSync(at('a.pptx')).toString('latin1', 0, 2), 'PK');
   assert.equal(ddc(['examples/gantt.dd', '-o', at('a.svg')]).status, 0); assert.match(fs.readFileSync(at('a.svg'), 'utf8'), /^<svg|^<\?xml/);
   assert.equal(ddc(['examples/gantt.dd', '-s', 'signal', '-o', at('a.html')]).status, 0); assert.match(fs.readFileSync(at('a.html'), 'utf8'), /^<!doctype html>/i);
 });
