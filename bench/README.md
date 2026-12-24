@@ -1,0 +1,36 @@
+# Benchmark: ddc against diagram-design
+
+This compares two ways for an agent to make a diagram: the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill, and the `ddc` command.
+
+## Method
+
+- Both sides get the same requests ([cases.json](cases.json)), the same model, the same effort and the same tools. Only one sentence of the prompt is different: which tool to use.
+- Each run is a new Claude Code session in an empty folder, without the settings of the user. The ddc side cannot see the skill, and the original side does not have `ddc`.
+- There are 12 new diagrams and 5 changes. Each one runs 3 times on each side: 102 runs. The sides take turns.
+- One request has 12 parts and one change makes 10 parts, although both sides have a limit of 9. They show what each side does at its limit.
+- The tokens are those that Claude Code reports. The price is these tokens at the [Claude API prices](prices.json), with the cache prices.
+- Each drawing goes through the scripts of diagram-design. They are the rules of the original, and the tests of ddc use some of them too. Thus they find errors, but they do not show which side is better.
+- A judge compares the two drawings of each request, and does not know which tool made them. It sees each pair two times, with the sides changed over. The two sides look almost the same, because ddc uses its `editorial` style.
+- A person must also look at the drawings.
+
+## What this does not show
+
+- The requests are only for the types that ddc can draw. diagram-design draws 54 types.
+- The requests name the type. Thus this does not test the choice of a type.
+- The judge is a Claude model too.
+- The prompts of Claude Code are in the tokens of both sides. Another agent has other numbers.
+
+## Use
+
+You need Node 22.18 or later, Python 3 with Playwright, and the `claude` command, signed in. The agents run commands on the computer without a question, so use a computer or a container where that is acceptable.
+
+```sh
+npm install && npm run build
+git clone https://github.com/cathrynlavery/diagram-design ../diagram-design
+node bench/run.ts --original ../diagram-design --dry-run
+node bench/run.ts --original ../diagram-design --max-usd 60
+node bench/judge.ts --original ../diagram-design
+node bench/report.ts --original ../diagram-design
+```
+
+`--only waterfall --repeats 1` makes a small run. Start `run.ts` again to continue a run that stopped. The results go to `bench-out`.
