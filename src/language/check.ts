@@ -24,7 +24,7 @@ function tokens(text: string, fail: (m: string) => void): Tok[] | null {
 }
 function distance(a: string, b: string) { let p = [...Array(b.length + 1).keys()];
   for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; }
-const near = (w: string, list: Iterable<string>) => {
+export const near = (w: string, list: Iterable<string>) => {
   const [best] = [...list].map(x => [w.length > 2 && x.length > 2 && (x.startsWith(w) || w.startsWith(x)) ? 1 : distance(w, x), x] as const).sort((a, b) => a[0] - b[0]);
   return best && best[0] <= Math.min(3, Math.ceil(w.length / 2)) ? ` Did you mean "${best[1]}"?` : '';
 };
@@ -97,6 +97,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
 // ---------------------------------------------------------------- the file
 export function check(src: string): { model: Model; errors: Problem[] } {
   const errors: Problem[] = [], err = (line: number, msg: string) => { errors.push({ line, msg }); };
+  let mild = 0;                                                   // errors that do not prevent the later checks, so that one run finds more
   const m: Model = { type: '', title: '', about: '', items: [], links: [], hints: [] };
   const ids = new Map<string, Item>(), refs: [string, string | undefined, number][] = [];
   const broken = new Set<string>();                               // ids from lines with an unknown keyword
@@ -128,7 +129,7 @@ export function check(src: string): { model: Model; errors: Problem[] } {
       const l: Link = { from: head, to: t[2].v, line, args: r?.args ?? [], props: r?.props ?? {}, flags: r?.flags ?? new Set(), parent };
       refs.push([l.from, undefined, line], [l.to, undefined, line]); m.links.push(l); if (parent) (parent as any).messages = ((parent as any).messages ?? 0) + 1;
       const label = l.args.find(a => typeof a === 'string' && t.some(x => x.k === 'text' && x.v === a));
-      if (label && label.length > T.label!) fail(`the arrow label "${label}" has ${label.length} characters. The limit is ${T.label}. Make it shorter.`);
+      if (label && label.length > T.label!) mild++, fail(`the arrow label "${label}" has ${label.length} characters. The limit is ${T.label}. Make it shorter.`);
       return;
     }
     if (head === 'about' && !parent) { if (t.length !== 2 || t[1].k !== 'text') return fail('Write: about "One sentence that describes the diagram."'); m.about = t[1].v; return; }
@@ -160,11 +161,11 @@ export function check(src: string): { model: Model; errors: Problem[] } {
   if (dead) return { model: m, errors };
 
   // ---- rules for all types
-  if (!m.about) err(1, 'there is no "about" line. Add: about "One sentence that describes the diagram."');
+  if (!m.about) mild++, err(1, 'there is no "about" line. Add: about "One sentence that describes the diagram."');
   const of = (...k: string[]) => m.items.filter(x => k.includes(x.kind));
   for (const [id, kind, line] of refs) { const x = ids.get(id), kinds = kind?.split('+'), pool = [...ids].filter(([, v]) => !kinds || kinds.includes(v.kind)).map(([k]) => k);
     if (!x) broken.has(id) || err(line, `"${id}" is not declared.${near(id, pool)}`); else if (kinds && !kinds.includes(x.kind)) err(line, `"${id}" is a ${x.kind}, but this must be the id of a ${kinds.join(' or a ')}.${near(id, pool) || (pool.some(k => ids.get(k)!.line < line) ? ` For example: ${pool.filter(k => ids.get(k)!.line < line).slice(-3).join(', ')}.` : '')}`); }
-  const bound = errors.length === 0; let enough = true;
+  const bound = errors.length === mild; let enough = true;
   const focal = [...m.items, ...m.links].filter(x => x.flags.has('focal')), fmax = T.focal ?? 2;
   if (focal.length > fmax) err(focal[fmax].line, `${focal.length} focal items. The limit is ${fmax}. Remove "focal" from the less important items.`);
   for (const L of T.limits ?? []) { const x = of(...L.of), noun = L.noun ?? (L.of[0] + (x.length === 1 || /s$/.test(L.of[0]) ? '' : 's'));

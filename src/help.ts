@@ -1,0 +1,205 @@
+// The help pages. Each page is short and names the next one, so a reader gets only what the task needs.
+// The language pages come from grammar.ts. docs/REFERENCE.md uses the same parts.
+import { near, usage } from './language/check.ts';
+import { TYPES } from './language/grammar.ts';
+import { DRAWN, STYLES } from './index.ts';
+import { EXAMPLES } from './package.ts';
+import { BOX_ROLES, LINE_ROLES, TEXT_ROLES } from './scene.ts';
+import { PALETTE } from './style.ts';
+
+// ---------------------------------------------------------------- parts of the language, also for docs/REFERENCE.md
+export const RULES = `- The first line is the diagram type and the title: \`architecture "Payments"\`.
+- The second line is \`about "One sentence that describes the diagram."\`. It is necessary in all types.
+- Write one statement on each line. All texts have double quotes. Use \`\\"\` for a quote in a text.
+- An id has no quotes. It has letters, digits, \`_\` and \`-\`, and starts with a letter. Each id is unique in the file.
+- A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
+- There is one arrow: \`a -> b\`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks.
+- \`async\` marks an event. \`return\` marks an arrow that goes back. \`focal\` marks the most important item. Say why it is important in \`about\`.
+- A loop of arrows must have \`return\` on the arrow that goes back.
+- \`#\` starts a comment.
+- There are no colours, fonts or page positions. A separate style sets them.`;
+export const NOTATION = 'In the forms below, `[ ]` means optional and `a|b` means one of these words. Do not write the brackets. `branch-id` means the id of a branch. Values with a name, such as `at 10 10`, and words such as `focal` can be in any order at the end of the line.';
+export const HINTS = 'can also have `main a -> b -> c` (put these in one straight line) and `rank a b c` (put these at the same distance from the start).';
+export const SAMPLE = `architecture "Payments"
+about "A web client pays through one service."
+
+input web "Web client"
+zone "Core"
+  service pay "Payments" "java:8080" focal
+  store db "Ledger DB"
+
+web -> pay "HTTPS"
+pay -> db "WRITE"
+main web -> pay -> db`;
+
+/** The lines that a type can have. Lines that are different only in the first word become one line: `input|store id "text"`.
+ *  A line that is necessary stays alone, because `x|y` looks like a choice. */
+export function forms(name: string): string[] {
+  const t = TYPES[name], out = [`${name} "Title"`], seen = new Set<string>(), word = (p: string) => p.split(' ')[0];
+  const isAlone = (w: string) => t.stmts.some(s => s.in!.includes(w)) || (t.limits ?? []).some(l => l.min && l.of.length === 1 && l.of[0] === w);
+  const walk = (parent: string, depth: number) => {
+    let last: { words: string; rest: string } | null = null;
+    for (const s of t.stmts) if (s.in!.includes(parent)) {
+      const w = word(s.p), rest = usage(s.p).slice(w.length);
+      if (last && !isAlone(w) && last.rest === rest) { last.words += '|' + w; out[out.length - 1] = '  '.repeat(depth) + last.words + rest; continue; }
+      out.push('  '.repeat(depth) + w + rest); last = isAlone(w) ? null : { words: w, rest };
+      if (!seen.has(w)) { seen.add(w); walk(w, depth + 1); }
+    }
+  };
+  walk('', 0); if (t.link !== undefined) out.push(usage(t.link, true)); return out;
+}
+export function necessary(name: string): string {
+  const need = (TYPES[name].limits ?? []).filter(l => l.min).map(l => l.of.map(k => '`' + k + '`').join(' or '));
+  return need.length ? `Necessary: ${need.join(', ')}.` : '';
+}
+export function limits(name: string): string {
+  const t = TYPES[name], out = (t.limits ?? []).filter(l => l.max !== 1 || l.min !== 1).map(l => `${l.noun ?? l.of[0]}: ${l.min && l.max ? (l.min === l.max ? l.max : `${l.min} to ${l.max}`) : l.max ? `up to ${l.max}` : `${l.min} or more`}`);
+  if (t.links) out.push(`arrows: up to ${t.links}`); if (t.label && t.link?.includes('text')) out.push(`arrow label: ${t.label} characters`); if (t.focal !== 0) out.push(`focal: up to ${t.focal ?? 2}`);
+  return `Limits: ${out.join('; ') || 'none'}.`;
+}
+const typeOf = (text: string) => text.slice(0, text.indexOf(' '));
+/** The names of the examples of a type. The example with the name of the type is first. */
+export const examplesOf = (type: string) => Object.keys(EXAMPLES).filter(n => typeOf(EXAMPLES[n]) === type).sort((a, b) => +(b === type) - +(a === type));
+
+// ---------------------------------------------------------------- pages
+export const MAIN = `ddc: makes a diagram from a short text file. The text says what the diagram means, and the program draws it.
+
+To make a diagram:
+  1. ddc help types         choose a diagram type
+  2. ddc help <type>        see its lines, its limits and an example
+  3. Write the text in a file, such as orders.dd. Use only facts that you know: the program cannot find an invented one.
+  4. ddc orders.dd          writes orders.svg, or gives a line number and a correction for each error
+
+Commands:
+  ddc <file>                draws a diagram
+  ddc check <file> ...      finds errors, and writes no file
+  ddc example <name>        shows an example to start from. With no name, shows all names
+  ddc styles [name]         shows the styles, or one style as JSON
+  ddc help [page]           shows a page of help
+
+Options to draw:
+  -o, --out <file>          .svg or .html. Use - to write SVG to the terminal
+  -s, --style <name>        a style name, or a JSON file with a style
+      --no-legend           leaves out the legend
+      --no-web-fonts        uses only the fonts on the computer of the reader
+
+Other options:
+      --json                gives the result as JSON, for ddc <file> and ddc check
+  -v, --version
+  -h, --help
+
+Use - as the file name to read from the terminal input.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use.
+
+Pages of help: types, <type>, language, styles, json, all
+`;
+
+const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
+const uses = (names: string[]) => names.map((n): [string, string] => [n, TYPES[n].use]);
+
+function types(): string {
+  const rest = Object.keys(TYPES).filter(n => !DRAWN.includes(n)), families = [...new Set(rest.map(n => TYPES[n].family))];
+  return `Types that this version draws:
+${rows(uses(Object.keys(TYPES).filter(n => DRAWN.includes(n))))}
+${rest.length ? `
+Types that this version only checks. It finds their errors, but it cannot draw them:
+${families.map(f => `  ${f}\n${rows(uses(rest.filter(n => TYPES[n].family === f)), '    ')}`).join('\n')}
+` : ''}
+Next: ddc help <type>
+`;
+}
+
+function type(name: string): string {
+  const t = TYPES[name], [first, ...others] = examplesOf(name);
+  return [
+    `${name}: ${t.use}${DRAWN.includes(name) ? '' : '\nThis version checks this type, but it cannot draw it.'}`,
+    `Lines:\n${forms(name).map((l, i) => '  ' + l + (i ? '' : '\n  about "One sentence that describes the diagram."')).join('\n')}`,
+    '`[ ]` means optional, and `a|b` means one of these words. Do not write the brackets.\nPut texts in double quotes. Indent with 2 spaces for each level. Nothing closes a block.',
+    t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '',
+    first ? `Example (ddc example ${first}):\n\n${EXAMPLES[first].trimEnd()}` : '',
+    others.length ? `More examples: ${others.map(n => `ddc example ${n}`).join(', ')}` : '',
+    'Rules for all types: ddc help language',
+  ].filter(Boolean).join('\n\n') + '\n';
+}
+
+const language = () => `Rules for all types:
+
+${RULES}
+
+${NOTATION.replace('In the forms below', 'In the help for a type')}
+
+Some types ${HINTS} The help for a type tells you if it has them.
+
+Example:
+
+${SAMPLE}
+
+Next: ddc help types, or ddc help <type>
+`;
+
+export const styleList = () => rows(Object.values(STYLES).map((s): [string, string] => [s.name, s.description]), '');
+const styles = () => `A style controls the look. The text of the diagram does not name it. Select it when you draw:
+
+  ddc orders.dd --style blueprint
+  ddc orders.dd --style our-brand.json
+
+${rows(Object.values(STYLES).map((s): [string, string] => [s.name, s.description]))}
+
+To make a style, write a JSON file. "extends" names the style that you start from. Write only the parts that change:
+
+  {
+    "extends": "signal",
+    "name": "our-brand",
+    "palette": { "accent": "#005f73" },
+    "fonts": { "title": "Georgia, serif" },
+    "boxes": { "store": { "shape": "cylinder" } }
+  }
+
+A colour is a palette name ("ink"), a palette name with an opacity ("ink@0.05"), a hex value with 6 digits, or "none".
+A palette colour must be a hex value.
+A box shape is rect, pill, cylinder or cut. A background is plain, grid or dots.
+Palette: ${PALETTE.join(', ')}
+Boxes: ${BOX_ROLES.join(', ')}
+Lines: ${LINE_ROLES.join(', ')}
+Texts: ${TEXT_ROLES.join(', ')}
+
+ddc finds unknown names, wrong colours and text that is too weak to read.
+
+Next: ddc styles editorial (shows all parts of a style as JSON)
+`;
+
+const json = `With --json, ddc <file> and ddc check write one JSON object to the terminal output:
+
+  {
+    "ok": false,                    true if there are no errors
+    "output": null,                 the file that ddc wrote. ddc check does not have this field
+    "problems": [
+      {
+        "file": "orders.dd",
+        "line": 10,
+        "level": "error",           or "warning". A warning does not stop the drawing
+        "message": "...",           what is wrong, and a correction
+        "source": "worker -> queue",  the text of that line
+        "help": "ddc help architecture"
+      }
+    ]
+  }
+
+Wrong use, such as an unknown option, gives { "ok": false, "error": "...", "help": "ddc help" }.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use.
+
+--json needs an output file if you read from the terminal input: ddc - --json -o orders.svg
+`;
+
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), styles(), json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+
+const PAGES: Record<string, () => string> = { types, language, styles, json: () => json, all };
+const ALIAS: Record<string, string> = { type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+/** A page of help, or null if there is no such page. */
+export function page(name?: string): string | null {
+  if (!name || name === 'help') return MAIN;
+  if (Object.hasOwn(TYPES, name)) return type(name);
+  const n = Object.hasOwn(ALIAS, name) ? ALIAS[name] : name; return Object.hasOwn(PAGES, n) ? PAGES[n]() : null;
+}
+export const suggest = (word: string, list: string[]) => near(word, list);
+export const pageNames = () => [...Object.keys(PAGES), ...Object.keys(TYPES)];

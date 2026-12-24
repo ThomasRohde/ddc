@@ -27,9 +27,9 @@ The package is not on npm yet. To use it from this repository, you need Node 22.
 ```sh
 npm install
 npm run build
-node dist/cli.js examples/architecture.dd -o architecture.svg
-node dist/cli.js examples/architecture.dd -o architecture.html --style blueprint
-node dist/cli.js check examples/architecture.dd
+node dist/ddc.mjs examples/architecture.dd -o architecture.svg
+node dist/ddc.mjs examples/architecture.dd -o architecture.html --style blueprint
+node dist/ddc.mjs check examples/architecture.dd
 ```
 
 An error has a file name, a line number and a correction that a person or an agent can make:
@@ -38,7 +38,28 @@ An error has a file name, a line number and a correction that a person or an age
 orders.dd:10: these arrows make a loop: queue -> worker -> queue (lines 9, 10). Add "return" to the arrow that goes back.
 ```
 
-`--json` gives the same errors as JSON. The exit code is 0 for a correct diagram, 1 for an error in the diagram and 2 for wrong use.
+The exit code is 0 for a correct diagram, 1 for an error in the diagram and 2 for wrong use.
+
+`dist/ddc.mjs` is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node 20 or later.
+
+## Use with an agent
+
+An agent needs only the command. Give it this instruction:
+
+> To draw a diagram, run `ddc help` and follow the steps.
+
+The help has levels, so that the agent reads only what it needs:
+
+| Command | Shows |
+| --- | --- |
+| `ddc help` | The steps, the commands and the options |
+| `ddc help types` | One line for each diagram type |
+| `ddc help sequence` | The lines, the limits and an example of one type |
+| `ddc example sequence` | Only the example, to start a file |
+| `ddc help language`, `styles`, `json` | More about one subject |
+| `ddc help all` | All the pages. This is long. |
+
+Each error names the help page that applies. `--json` gives the result as one JSON object, and `ddc help json` describes it.
 
 From TypeScript or JavaScript:
 

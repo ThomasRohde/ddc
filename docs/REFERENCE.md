@@ -1,6 +1,6 @@
 # Language reference
 
-This file is made from `src/language/grammar.ts`.
+This file is made from `src/language/grammar.ts`. The command shows the same information in small parts: start with `ddc help`.
 
 ## Rules
 
@@ -42,28 +42,16 @@ Components and their connections.
 ```
 architecture "Title"
 zone "text"
-  input id "text" ["text"] [icon name] [focal] [optional]
-  service id "text" ["text"] [icon name] [focal] [optional]
-  store id "text" ["text"] [icon name] [focal] [optional]
-  external id "text" ["text"] [icon name] [focal] [optional]
-  security id "text" ["text"] [icon name] [focal] [optional]
+  input|service|store|external|security id "text" ["text"] [icon name] [focal] [optional]
 admin "text"
   admin "text"
   network id "text"
     network id "text"
-    input id "text" ["text"] [icon name] [focal] [optional]
-    service id "text" ["text"] [icon name] [focal] [optional]
-    store id "text" ["text"] [icon name] [focal] [optional]
-    external id "text" ["text"] [icon name] [focal] [optional]
-    security id "text" ["text"] [icon name] [focal] [optional]
+    input|service|store|external|security id "text" ["text"] [icon name] [focal] [optional]
     endpoint id "text" ["text"] for managed-id [focal]
   managed id "text" ["text"] [icon name] [focal]
 network id "text"
-input id "text" ["text"] [icon name] [focal] [optional]
-service id "text" ["text"] [icon name] [focal] [optional]
-store id "text" ["text"] [icon name] [focal] [optional]
-external id "text" ["text"] [icon name] [focal] [optional]
-security id "text" ["text"] [icon name] [focal] [optional]
+input|service|store|external|security id "text" ["text"] [icon name] [focal] [optional]
 from -> to ["text"] [async] [focal] [return] [peering]
 ```
 
@@ -83,11 +71,7 @@ The same system before and after a change.
 architecture-delta "Title"
 before "text"
 after "text"
-input id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
-service id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
-store id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
-external id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
-security id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
+input|service|store|external|security id "text" ["text"] [icon name] [was "text"] [focal] [added] [removed] [moved]
 from -> to ["text"] [was "text"] [async] [focal] [return] [added] [removed]
 ```
 
@@ -106,11 +90,7 @@ The current IT landscape and its problems.
 ```
 it-state "Title"
 zone "text"
-  input id "text" ["text"] [icon name] [focal]
-  service id "text" ["text"] [icon name] [focal]
-  store id "text" ["text"] [icon name] [focal]
-  external id "text" ["text"] [icon name] [focal]
-  security id "text" ["text"] [icon name] [focal]
+  input|service|store|external|security id "text" ["text"] [icon name] [focal]
 footer "text" ["text"] [icon name]
 from -> to ["text"] [icon name] [async] [focal] [return]
 ```
@@ -149,8 +129,7 @@ What connects to a data platform, and with which protocol.
 dp-integration "Title"
 source id "text" ["text"] [icon name]
 platform "text"
-  bar id "text" ["text"] [icon name] [focal]
-  component id "text" ["text"] [icon name] [focal]
+  bar|component id "text" ["text"] [icon name] [focal]
 consumer id "text" ["text"] [icon name]
 footer "text" ["text"] [icon name]
 from -> to ["text"] [icon name] [async] [focal] [return]
@@ -169,9 +148,7 @@ Data tiers, from raw data to archive.
 ```
 medallion "Title"
 tier id "text" ["text"] [focal] [archive]
-  tool "text"
-  format "text"
-  writer "text"
+  tool|format|writer "text"
   example "text" "text" ...
 path "text" "text"
 from -> to ["text"] [focal] [async]
@@ -411,11 +388,9 @@ Classes, their members and their relations.
 ```
 uml-class "Title"
 class id "text" [focal]
-  field "text"
-  method "text"
+  field|method "text"
 abstract id "text" [focal]
-  field "text"
-  method "text"
+  field|method "text"
 interface id "text" [focal]
   method "text"
 from -> to extends|implements|owns|has|uses|knows ["text"] [from "text"] [to "text"]
@@ -494,15 +469,8 @@ Messages in time order.
 
 ```
 sequence "Title"
-input id "text" ["text"] [icon name] [focal]
-service id "text" ["text"] [icon name] [focal]
-store id "text" ["text"] [icon name] [focal]
-external id "text" ["text"] [icon name] [focal]
-security id "text" ["text"] [icon name] [focal]
-alt "text"
-else "text"
-opt "text"
-loop "text"
+input|service|store|external|security id "text" ["text"] [icon name] [focal]
+alt|else|opt|loop "text"
 from -> to "text" [async] [focal] [return]
 ```
 
@@ -615,11 +583,7 @@ document id "text" [copies 10] [source "text"] [final "text"]
 step "text" by "text" [time "text"] [focal]
   create document-id at office-id
   move document-id to office-id
-  handle document-id ["text"]
-  inspect document-id ["text"]
-  delay document-id ["text"]
-  file document-id ["text"]
-  destroy document-id ["text"]
+  handle|inspect|delay|file|destroy document-id ["text"]
   copy document-id to document-id
 ```
 
@@ -638,9 +602,7 @@ Commands, events and views, by stage.
 ```
 event-modeling "Title"
 stage "text"
-  command "text" [focal]
-  event "text" [focal]
-  view "text" [focal]
+  command|event|view "text" [focal]
 ```
 
 Necessary: `stage`.
@@ -678,10 +640,7 @@ What a person does and feels.
 journey "Title"
 persona "text"
 stage "text" feeling high|neutral|low
-  action "text"
-  touchpoint "text"
-  note "text"
-  pain "text"
+  action|touchpoint|note|pain "text"
 ```
 
 Necessary: `persona`, `stage`.
@@ -699,11 +658,7 @@ What the customer sees, and what is behind it.
 ```
 service-blueprint "Title"
 stage "text"
-  evidence "text" ["text"] [focal]
-  customer "text" ["text"] [focal]
-  frontstage "text" ["text"] [focal]
-  backstage "text" ["text"] [focal]
-  support "text" ["text"] [focal]
+  evidence|customer|frontstage|backstage|support "text" ["text"] [focal]
 ```
 
 Necessary: `stage`.
@@ -739,8 +694,7 @@ Requirements, their design and their tests. A missing link shows as a gap.
 ```
 requirement-traceability "Title"
 requirement "text" "text" source "text" [citation "text"] [focal]
-  satisfied "text" "text"
-  verified "text" "text"
+  satisfied|verified "text" "text"
 ```
 
 Necessary: `requirement`.
@@ -849,13 +803,10 @@ team "text" ["text"] [scope "text"] [focal]
   person "text" ["text"] [scope "text"] [focal]
     team "text" ["text"] [scope "text"] [focal]
     person "text" ["text"] [scope "text"] [focal]
-    gap "text" ["text"] [scope "text"] [focal]
-    gate "text" ["text"] [scope "text"] [focal]
-  gap "text" ["text"] [scope "text"] [focal]
-  gate "text" ["text"] [scope "text"] [focal]
+    gap|gate "text" ["text"] [scope "text"] [focal]
+  gap|gate "text" ["text"] [scope "text"] [focal]
 person "text" ["text"] [scope "text"] [focal]
-gap "text" ["text"] [scope "text"] [focal]
-gate "text" ["text"] [scope "text"] [focal]
+gap|gate "text" ["text"] [scope "text"] [focal]
 note "text"
 ```
 
@@ -948,7 +899,7 @@ Necessary: `unit`, `bar`.
 
 Limits: bar: 2 to 8; focal: up to 1.
 
-Examples: [bar-grouped.dd](../examples/bar-grouped.dd), [bar.dd](../examples/bar.dd)
+Examples: [bar.dd](../examples/bar.dd), [bar-grouped.dd](../examples/bar-grouped.dd)
 
 ### stacked-bar
 
@@ -991,8 +942,7 @@ How a start total becomes an end total.
 ```
 waterfall "Title"
 unit "text"
-total "text" 10
-subtotal "text" 10
+total|subtotal "text" 10
 change "text" +10 [focal]
 ```
 
@@ -1326,13 +1276,10 @@ axonometric-plan "Title"
 unit "text"
 plate 10 10
 room "text" ["text"] at 10 10 size 10 10 [focal]
-  box ["text"] at 10 10 size 10 10 [height 10]
-  rack ["text"] at 10 10 size 10 10 [height 10]
+  box|rack ["text"] at 10 10 size 10 10 [height 10]
 building "text" ["text"] at 10 10 size 10 10 [height 10] [focal]
-box ["text"] at 10 10 size 10 10 [height 10]
-rack ["text"] at 10 10 size 10 10 [height 10]
-wall at 10 10 to 10 10
-road at 10 10 to 10 10
+box|rack ["text"] at 10 10 size 10 10 [height 10]
+wall|road at 10 10 to 10 10
 tree at 10 10
 ```
 

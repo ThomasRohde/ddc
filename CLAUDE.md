@@ -4,7 +4,8 @@
 npm run typecheck
 npm test            # needs Python 3 for the scripts in test/vendor
 npm run gallery     # after a change to a drawing: look at docs/gallery, then commit it
-npm run reference   # after a change to src/language/grammar.ts
+npm run reference   # after a change to src/language/grammar.ts or src/help.ts
+npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
 ```
 
 ## Structure
@@ -16,6 +17,8 @@ The text goes through four steps. Each step knows nothing about the next one.
 3. `src/style.ts` and `src/styles`: a style is data. It gives each role its look. Layouts read only sizes from it.
 4. `src/paint.ts`: writes the marks as SVG or HTML with the style.
 
+`src/cli.ts` is the command and `src/help.ts` has its help pages. A type page comes from `grammar.ts` and `examples`, so a new type has help automatically. The command must work as one file: get package files only through `src/package.ts`.
+
 Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed.
 
 ## Rules
@@ -23,6 +26,7 @@ Architecture and swimlane use the same three parts: `place.ts` tries positions f
 - The same text must give the same drawing on all computers. Do not use `Math.random`, the date, the locale or measured text. Use `textWidth`.
 - A broken limit is an error with a line number and a correction. Do not repair the text silently.
 - No dependencies at run time.
+- An agent must be able to use the command with no other source of information. Each error says what to do next. Keep each help page short.
 - A drawing can pass all tests and still read badly. Look at it.
 
 ## Add a diagram type
