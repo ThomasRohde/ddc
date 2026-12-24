@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How our town uses its land</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1010px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 808px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Treemap</p>
+<h1>How our town uses its land</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 808 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="land-title land-desc">
+<title id="land-title">How our town uses its land</title>
+<desc id="land-desc">Of 100 square kilometres, forest covers 42, farms 31, homes 14, roads 8 and industry 5; farms lost the most land.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="24" width="314.16" height="400" rx="2" fill="#f5f5f5"/><rect x="24" y="24" width="314.16" height="400" rx="2" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="42" data-name="Forest"/>
+<text x="38" y="53" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Forest</text>
+<text x="38" y="69.84" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif">42 km² · 42%</text>
+<rect x="342.16" y="24" width="231.89" height="400" rx="2" fill="#f5f5f5"/><rect x="342.16" y="24" width="231.89" height="400" rx="2" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.5" data-share="31" data-name="Farms"/>
+<text x="356.16" y="53" fill="#bf4520" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Farms</text>
+<text x="356.16" y="69.84" fill="#bf4520" font-size="10.5" font-family="'Geist', system-ui, sans-serif">31 km² · 31%</text>
+<text x="356.16" y="92.34" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">Lost the most land</text>
+<rect x="578.05" y="24" width="205.95" height="203.4" rx="2" fill="#f5f5f5"/><rect x="578.05" y="24" width="205.95" height="203.4" rx="2" fill="rgba(45,49,66,0.109)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="14" data-name="Homes"/>
+<text x="592.05" y="53" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Homes</text>
+<text x="592.05" y="69.84" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif">14 km² · 14%</text>
+<rect x="578.05" y="231.4" width="124.28" height="192.6" rx="2" fill="#f5f5f5"/><rect x="578.05" y="231.4" width="124.28" height="192.6" rx="2" fill="rgba(45,49,66,0.092)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="8" data-name="Roads"/>
+<text x="592.05" y="256.65" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Roads</text>
+<text x="592.05" y="271.31" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">8 km² · 8%</text>
+<rect x="706.33" y="231.4" width="77.67" height="192.6" rx="2" fill="#f5f5f5"/><rect x="706.33" y="231.4" width="77.67" height="192.6" rx="2" fill="rgba(45,49,66,0.081)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="5" data-name="Industry"/>
+<text x="714.33" y="250.65" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Industry</text>
+<text x="714.33" y="265.31" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">5 km² · 5%</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

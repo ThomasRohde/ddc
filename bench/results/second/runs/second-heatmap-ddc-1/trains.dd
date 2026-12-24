@@ -1,0 +1,9 @@
+heatmap "Late trains by line and month"
+about "The percentage of late trains on four lines from January to April. The South line in February is the worst, at 27%."
+unit "% of trains late"
+columns "January" "February" "March" "April"
+
+row "North line" 14 11 6 5
+row "East line" 9 8 7 4
+row "South line" 21 27 12 8 focal "February" "The worst month on any line"
+row "West line" 6 5 5 3

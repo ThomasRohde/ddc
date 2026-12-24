@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Late trains by line and month</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 885px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 708px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Heatmap</p>
+<h1>Late trains by line and month</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 708 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="trains-title trains-desc">
+<title id="trains-title">Late trains by line and month</title>
+<desc id="trains-desc">The percentage of late trains on four lines from January to April. The South line in February is the worst, at 27%.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="182" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="January">January</text>
+<text x="326" y="56" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="February">February</text>
+<text x="470" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="March">March</text>
+<text x="614" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="April">April</text>
+<text x="96" y="102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="North line">North line</text>
+<rect x="112" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="112" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.317)" data-row="North line" data-col="January" data-value="14"/>
+<text x="182" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">14</text>
+<rect x="256" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="256" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.26)" data-row="North line" data-col="February" data-value="11"/>
+<text x="326" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">11</text>
+<rect x="400" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="400" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.164)" data-row="North line" data-col="March" data-value="6"/>
+<text x="470" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">6</text>
+<rect x="544" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="544" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.145)" data-row="North line" data-col="April" data-value="5"/>
+<text x="614" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5</text>
+<text x="96" y="166" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="East line">East line</text>
+<rect x="112" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="112" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.221)" data-row="East line" data-col="January" data-value="9"/>
+<text x="182" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">9</text>
+<rect x="256" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="256" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.202)" data-row="East line" data-col="February" data-value="8"/>
+<text x="326" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">8</text>
+<rect x="400" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="400" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.183)" data-row="East line" data-col="March" data-value="7"/>
+<text x="470" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7</text>
+<rect x="544" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="544" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.126)" data-row="East line" data-col="April" data-value="4"/>
+<text x="614" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4</text>
+<text x="96" y="230" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="South line">South line</text>
+<rect x="112" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="112" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.45)" data-row="South line" data-col="January" data-value="21"/>
+<text x="182" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">21</text>
+<rect x="256" y="196" width="140" height="60" rx="2" fill="#bf4520" data-row="South line" data-col="February" data-value="27" data-focal="true"/>
+<text x="326" y="215" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">27</text>
+<text x="326" y="230.71" fill="#f5f5f5" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The worst month on</text>
+<text x="326" y="245.09" fill="#f5f5f5" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">any line</text>
+<rect x="400" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="400" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.279)" data-row="South line" data-col="March" data-value="12"/>
+<text x="470" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12</text>
+<rect x="544" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="544" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.202)" data-row="South line" data-col="April" data-value="8"/>
+<text x="614" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">8</text>
+<text x="96" y="294" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="West line">West line</text>
+<rect x="112" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="112" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.164)" data-row="West line" data-col="January" data-value="6"/>
+<text x="182" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">6</text>
+<rect x="256" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="256" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.145)" data-row="West line" data-col="February" data-value="5"/>
+<text x="326" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5</text>
+<rect x="400" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="400" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.145)" data-row="West line" data-col="March" data-value="5"/>
+<text x="470" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5</text>
+<rect x="544" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="544" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.107)" data-row="West line" data-col="April" data-value="3"/>
+<text x="614" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3</text>
+<text x="24" y="34.5" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">% OF TRAINS LATE</text>
+<line x1="24" y1="344" x2="684" y2="344" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="369" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="100" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.107)"/>
+<text x="132" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Lowest: 3</text>
+<rect x="216" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="216" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.45)"/>
+<text x="248" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Highest of the others: 21</text>
+</svg>
+</div>
+</div>
+</body>
+</html>
