@@ -1,6 +1,7 @@
 // Makes SVG and HTML from a scene and a style. pptx.ts makes PowerPoint from the same parts.
 import type { AreaMark, Box, BoxMark, CircleMark, Data, LineMark, Mark, Path, Pt, Scene, TextMark } from './scene.ts';
-import { areaLook, boxLook, color, lineHeight, lineLook, tagSize, textMiddle, type BoxLook, type Style } from './style.ts';
+import { icon } from './icons.ts';
+import { areaLook, boxLook, color, iconRoom, lineHeight, lineLook, tagSize, textMiddle, type BoxLook, type Style } from './style.ts';
 
 const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => String(Math.round(v * 100) / 100);
@@ -16,6 +17,13 @@ export const hides = (m: BoxMark) => !!m.name || ['total', 'increase', 'task', '
 export const tagLook = (style: Style, m: BoxMark, node: BoxLook): BoxLook => ({ ...style.boxes.chip, ...(style.boxes.chip.fill !== 'none' ? { name: style.text.chip.color } : m.focal ? { stroke: node.stroke, name: style.focal.text } : { name: node.sub ?? style.text.chip.color }) });
 /** The small boxes at the top of a node: its kind on the left, and a short value on the right. */
 export const corners = (style: Style, m: BoxMark): { text: string; box: Box }[] => [m.tag, m.badge].flatMap((text, i) => { if (!text) return []; const size = tagSize(style, text); return [{ text, box: { x: i ? m.box.x + m.box.w - 8 - size.w : m.box.x + 8, y: m.box.y + 8, ...size } }]; });
+
+/** Where the text of a node starts, and its icon. An icon without a text is in the middle. Text beside an icon is not in the middle, so the icons in a column are below each other. */
+export function lead(style: Style, m: BoxMark): { start: boolean; room: number; icon?: { path: Path; solid: boolean; width: number } } {
+  const start = !!m.icon || (m.align ?? style.node.align) === 'start'; if (!m.icon) return { start, room: 0 };
+  const { path: p, solid } = icon(m.icon), alone = !m.name?.join(''), size = alone ? style.node.icon * 1.2 : style.node.icon, k = size / 24, x = !alone ? m.box.x + style.node.pad : m.box.x + (m.box.w - size) / 2, y = textMiddle(style, m.box, m) - size / 2;
+  return { start, room: iconRoom(style, m), icon: { solid, width: 1.5 * k, path: p.map(([c, ...v]) => c === 'A' ? [c, v[0] * k, v[1] * k, v[2], v[3], v[4], v[5] * k + x, v[6] * k + y] : [c, ...v.map((q, i) => q * k + (i % 2 ? y : x))]) } };
+}
 
 /** The length of the point of a chevron. */
 export const chevron = (b: Box) => Math.min(b.h / 3, b.w / 4);
@@ -55,8 +63,9 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     let s = shape(b, look, radius, data(m.data), hides(m));
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
-      const start = (m.align ?? style.node.align) === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
+      const { start, room, icon: sign } = lead(style, m), x = start ? b.x + style.node.pad + room : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
       let y = textMiddle(style, b, m) - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
+      if (sign) { const ink = c(look.name ?? style.text.name.color); s += `<path d="${path(sign.path)}"${attrs(sign.solid ? { fill: ink } : { fill: 'none', stroke: ink, 'stroke-width': sign.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })} aria-hidden="true"/>`; }
       for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
       for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
       for (const { text: value, box: t } of corners(style, m)) { const chip = tagLook(style, m, look);

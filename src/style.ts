@@ -36,7 +36,7 @@ export type Style = {
   /** `radius`: corners of a box. `bend`: corners of an arrow. `head`: length of an arrowhead. */
   shape: { radius: number; bend: number; head: number };
   /** Smallest node, and the space between its border and its text. */
-  node: { width: number; height: number; pad: number; maxText: number; align: 'middle' | 'start'; /** Write the kind of a node, such as STORE, in its corner. Then the legend does not have the kinds. */ tags: boolean };
+  node: { width: number; height: number; pad: number; maxText: number; /** Size of an icon. */ icon: number; align: 'middle' | 'start'; /** Write the kind of a node, such as STORE, in its corner. Then the legend does not have the kinds. */ tags: boolean };
 };
 
 type Deep<T> = { [K in keyof T]?: T[K] extends object ? Deep<T[K]> : T[K] };
@@ -143,7 +143,9 @@ export const lineHeight = (style: Style, role: TextRole) => style.text[role].siz
 /** The small box with the kind of a node. It is 8 px from the top left corner. */
 export const tagSize = (style: Style, tag: string) => ({ w: snap(textWidth(style, 'chip', tag) + 8), h: snap(style.text.chip.size + 4) });
 /** What a node has in addition to its name: a tag and a badge at the top, and space for other marks at the bottom. */
-export type Extra = { tag?: string; badge?: string; foot?: number };
+export type Extra = { tag?: string; badge?: string; icon?: string; foot?: number };
+/** The width that an icon takes from the text beside it. */
+export const iconRoom = (style: Style, x: Extra) => x.icon ? style.node.icon + 10 : 0;
 /** The middle of the text in a node. The text goes down a little if there is a tag above it, and up if there is something below it. */
 export const textMiddle = (style: Style, b: { y: number; h: number }, x: Extra) => b.y + (b.h - (x.foot ?? 0)) / 2 + (x.tag || x.badge ? (tagSize(style, 'X').h + 4) / 2 : 0);
 
@@ -153,5 +155,5 @@ export function nodeSize(style: Style, name: string, sub?: string | null, x: Ext
   const n = style.node, lines = { name: wrap(style, 'name', name, n.maxText), sub: sub ? wrap(style, 'sub', sub, n.maxText) : [] };
   const text = Math.max(x.tag || x.badge ? (x.tag ? tagSize(style, x.tag).w : 0) + (x.badge ? tagSize(style, x.badge).w : 0) + (x.tag && x.badge ? 8 : 0) - 2 * n.pad + 16 : 0, ...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
   const height = lines.name.length * lineHeight(style, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(style, 'sub') : 0);
-  return { ...lines, w: Math.max(n.width, snap(text + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad + (x.tag || x.badge ? tagSize(style, 'X').h - 4 : 0), 8)) + (x.foot ?? 0) };
+  return { ...lines, w: Math.max(n.width, snap(Math.max(text + iconRoom(style, x), 0) + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad + (x.tag || x.badge ? tagSize(style, 'X').h - 4 : 0), 8)) + (x.foot ?? 0) };
 }

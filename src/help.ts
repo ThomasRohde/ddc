@@ -1,5 +1,6 @@
 // The help pages. Each page is short and names the next one, so a reader gets only what the task needs.
 // The language pages come from grammar.ts. docs/REFERENCE.md uses the same parts.
+import { iconGroups } from './icons.ts';
 import { near, usage } from './language/check.ts';
 import { TYPES } from './language/grammar.ts';
 import { DRAWN, STYLES } from './index.ts';
@@ -57,6 +58,8 @@ export function limits(name: string): string {
   if (t.links) out.push(`arrows: up to ${t.links}`); if (t.label && t.link?.includes('text')) out.push(`arrow label: ${t.label} characters`); if (t.focal !== 0) out.push(`focal: up to ${t.focal ?? 2}`);
   return `Limits: ${out.join('; ') || 'none'}.`;
 }
+/** One line about icons, for a type that can have them. */
+export const icons = (name: string) => TYPES[name].stmts.some(s => s.p.includes('icon:')) ? 'An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.' : '';
 const typeOf = (text: string) => text.slice(0, text.indexOf(' '));
 /** The names of the examples of a type. The example with the name of the type is first. */
 export const examplesOf = (type: string) => Object.keys(EXAMPLES).filter(n => typeOf(EXAMPLES[n]) === type).sort((a, b) => +(b === type) - +(a === type));
@@ -95,7 +98,7 @@ Other options:
 Use - as the file name to read from the terminal input.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw.
 
-Pages of help: types, <type>, language, styles, json, all
+Pages of help: types, <type>, language, icons, styles, json, all
 `;
 
 const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
@@ -120,7 +123,7 @@ function type(name: string): string {
     `${name}: ${t.use}${DRAWN.includes(name) ? '' : '\nThis version checks this type, but it cannot draw it. If no type that it draws fits, tell the person.'}`,
     `Lines:\n${forms(name).map((l, i) => '  ' + l + (i ? '' : '\n  about "One sentence that describes the diagram."')).join('\n')}`,
     '`[ ]` means optional, and `a|b` means one of these words. Do not write the brackets.\nPut texts in double quotes. Indent with 2 spaces for each level. Nothing closes a block.',
-    t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '',
+    t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '', icons(name),
     first ? `Example (ddc example ${first}):\n\n${EXAMPLES[first].trimEnd()}` : '',
     others.length ? `More examples: ${others.map(n => `ddc example ${n}`).join(', ')}` : '',
     'Rules for all types: ddc help language',
@@ -198,10 +201,22 @@ ddc check gives 0 and a warning for such a text.
 --json needs an output file if you read from the terminal input: ddc - --json -o orders.svg
 `;
 
-const all = () => [language(), types(), ...Object.keys(TYPES).map(type), styles(), json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+const list = () => `An icon goes on the line of a node, as one word without quotes:
 
-const PAGES: Record<string, () => string> = { types, language, styles, json: () => json, all };
-const ALIAS: Record<string, string> = { type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+  store db "Orders" "PostgreSQL 16" icon postgres
+
+${Object.entries(iconGroups()).map(([group, names]) => `${group}: ${names.join(', ')}`).join('\n')}
+
+Use icons for all nodes of a diagram, or for none. If there is no logo for a product, use a general icon, such as database, server or api.
+The help for a type shows \`[icon name]\` on the lines that can have an icon. A style sets the colour and the size.
+
+Next: ddc help types
+`;
+
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+
+const PAGES: Record<string, () => string> = { types, language, icons: list, styles, json: () => json, all };
+const ALIAS: Record<string, string> = { icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
 /** A page of help, or null if there is no such page. */
 export function page(name?: string): string | null {
   if (!name || name === 'help') return MAIN;

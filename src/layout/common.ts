@@ -30,7 +30,7 @@ export const kindTag = (s: Style, kind: string) => s.node.tags ? KINDS[kind as k
 
 /** Wide boxes below a drawing, for the services that all its parts use. */
 export function bands(style: Style, list: Item[], x: number, y: number, w: number): { marks: Mark[]; h: number } {
-  const h = 48, marks = list.map((b, i): Mark => ({ t: 'box', role: 'band', box: { x, y: y + 16 + i * (h + 8), w, h }, name: [b.args[0]], sub: b.args[1] ? [b.args[1]] : [] }));
+  const h = 48, marks = list.map((b, i): Mark => ({ t: 'box', role: 'band', box: { x, y: y + 16 + i * (h + 8), w, h }, name: [b.args[0]], sub: b.args[1] ? [b.args[1]] : [], icon: b.props.icon }));
   return { marks, h: list.length ? 16 + list.length * (h + 8) - 8 : 0 };
 }
 

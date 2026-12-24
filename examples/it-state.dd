@@ -3,15 +3,15 @@ about "Analysts copy files by hand between three departments."
 
 zone "Collection"
   service survey "Survey tool" "PostgreSQL" icon postgres
-  external registry "Civil registry"
+  external registry "Civil registry" icon office
 zone "Processing"
-  store share "Shared drive" "no version control" focal "Files get lost"
-  service excel "Analyst machines" "Excel, SAS"
+  store share "Shared drive" "no version control" icon folder focal "Files get lost"
+  service excel "Analyst machines" "Excel, SAS" icon excel
 zone "Reports"
-  service portal "Old portal" "manual upload" focal "Late each month"
+  service portal "Old portal" "manual upload" icon browser focal "Late each month"
 
 survey -> share "CSV"
 registry -> share "EMAIL"
 share -> excel "COPY"
 excel -> portal "UPLOAD"
-footer "Active Directory" "sign-in"
+footer "Active Directory" "sign-in" icon active-directory

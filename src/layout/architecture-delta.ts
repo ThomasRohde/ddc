@@ -10,7 +10,7 @@ type Side = 'before' | 'after';
 export function architectureDelta(m: Model, style: Style): Drawing {
   const nodes = items(m, ...Object.keys(KINDS)), index = new Map(nodes.map((x, i) => [x.id!, i])), name = (id: string) => nodes[index.get(id)!].args[0] as string;
   const status = (x: Item | Link) => { const out = ['added', 'removed', 'moved'].filter(f => x.flags.has(f)); if (x.props.was !== undefined) out.push('changed'); return out; }, there = (x: Item | Link, side: Side) => !x.flags.has(side === 'before' ? 'added' : 'removed');
-  const text = (x: Item, side: Side) => side === 'before' && x.props.was !== undefined ? x.props.was as string : x.args[1] as string | undefined, extra = nodes.map(x => ({ tag: kindTag(style, x.kind), badge: status(x).join(', ').toUpperCase() || undefined }));
+  const text = (x: Item, side: Side) => side === 'before' && x.props.was !== undefined ? x.props.was as string : x.args[1] as string | undefined, extra = nodes.map(x => ({ tag: kindTag(style, x.kind), icon: x.props.icon as string | undefined, badge: status(x).join(', ').toUpperCase() || undefined }));
   const both = nodes.map((x, i) => (['before', 'after'] as Side[]).map(side => nodeSize(style, x.args[0], text(x, side), extra[i]))), w = Math.max(...both.flat().map(s => s.w)), h = Math.max(...both.flat().map(s => s.h));
   // An item that moves is in the graph two times: at its old place and at its new place.
   const copy = new Map<number, number>(); nodes.forEach((x, i) => { if (x.flags.has('moved')) copy.set(i, nodes.length + copy.size); });
