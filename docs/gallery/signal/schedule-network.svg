@@ -5,9 +5,9 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24" y="42" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">The project takes 10 days</text>
 <line x1="176" y1="142" x2="220" y2="142" stroke="#c81d4e" stroke-width="3" marker-end="url(#schedule-network-arrow)"/>
-<path d="M 100,220 L 100,326 Q 100,338 112,338 L 220,338" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#schedule-network-arrow1)"/>
+<path d="M 176,166 L 188,166 Q 200,166 200,178 L 200,328 Q 200,338 210,338 L 220,338" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#schedule-network-arrow1)"/>
 <line x1="372" y1="142" x2="416" y2="142" stroke="#c81d4e" stroke-width="3" marker-end="url(#schedule-network-arrow)"/>
-<path d="M 372,338 L 480,338 Q 492,338 492,326 L 492,220" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#schedule-network-arrow1)"/>
+<path d="M 372,338 L 384,338 Q 396,338 396,326 L 396,176 Q 396,166 406,166 L 416,166" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#schedule-network-arrow1)"/>
 <rect x="24" y="64" width="152" height="156" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="100" y="116" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope</text><rect x="32" y="72" width="56" height="16" rx="4" fill="#e9edf6"/><text x="60" y="83.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CRITICAL</text><rect x="124" y="72" width="44" height="16" rx="4" fill="#e9edf6"/><text x="146" y="83.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2 days</text>
 <line x1="25" y1="138" x2="175" y2="138" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="36" y="159" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Early</text>

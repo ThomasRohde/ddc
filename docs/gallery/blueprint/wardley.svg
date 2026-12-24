@@ -20,11 +20,11 @@
 <line x1="646.4" y1="136.16" x2="377.6" y2="239.84" stroke="#f2f7fd" stroke-width="1"/>
 <line x1="377.79" y1="243.57" x2="686.21" y2="327.43" stroke="#f2f7fd" stroke-width="1"/>
 <line x1="696.97" y1="332.36" x2="847.03" y2="433.64" stroke="#f2f7fd" stroke-width="1"/>
-<line x1="378" y1="242" x2="572" y2="242" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
-<rect x="377" y="33" width="150" height="13.75" rx="2" fill="#173a63"/>
-<text x="452" y="44" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Answer in the flow of</text>
-<rect x="377" y="46.75" width="150" height="13.75" rx="2" fill="#173a63"/>
-<text x="452" y="57" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">work</text>
+<line x1="378" y1="242" x2="572" y2="242" stroke="#ffd166" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
+<rect x="405" y="33" width="95" height="13.75" rx="2" fill="#173a63"/>
+<text x="452.5" y="44" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Answer in the</text>
+<rect x="405" y="46.75" width="95" height="13.75" rx="2" fill="#173a63"/>
+<text x="452.5" y="57" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">flow of work</text>
 <rect x="662" y="127" width="54" height="13.75" rx="2" fill="#173a63"/>
 <text x="665" y="138" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Chat UI</text>
 <rect x="226" y="235" width="136" height="13.75" rx="2" fill="#173a63"/>
@@ -42,6 +42,6 @@
 <text x="24" y="577" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <line x1="96" y1="574" x2="124" y2="574" stroke="#f2f7fd" stroke-width="1"/>
 <text x="132" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Needs</text>
-<line x1="188" y1="574" x2="216" y2="574" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
+<line x1="188" y1="574" x2="216" y2="574" stroke="#ffd166" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
 <text x="224" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Moves to</text>
 </svg>

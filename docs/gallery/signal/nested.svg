@@ -10,9 +10,9 @@
 <rect x="80" y="112" width="328" height="156" rx="16" fill="rgba(11,110,143,0.07)" stroke="rgba(11,110,143,0.40)" stroke-width="1.5"/>
 <text x="96" y="139" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Project</text>
 <text x="171" y="139" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">payments</text>
-<rect x="104" y="156" width="280" height="88" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="244" y="205" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Leaked key</text>
+<rect x="104" y="156" width="280" height="88" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="244" y="205" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Leaked key</text>
 <line x1="24" y1="340" x2="464" y2="340" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="366" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
-<rect x="96" y="356" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<rect x="96" y="356" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
 <text x="128" y="366" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">What an attacker can reach</text>
 </svg>

@@ -9,7 +9,7 @@ import { crossings, route, type Port } from './route.ts';
 
 export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
 export type GraphGroup = { parent: number; kind: string; title: string; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
-export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number] };
+export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** The end is in the next column, in the same row, if there is space. */ after?: boolean; /** Two nodes that send each other an arrow can be above each other. */ detour?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number] };
 export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; /** The arrows go down, not to the right. */ down?: boolean; /** The column of each node, if the type gives it, and the smallest width of each column. */ cols?: number[]; widths?: number[]; /** All groups are as high as the drawing. */ even?: boolean; peerings: { a: number; b: number; label: string | null }[] };
 export type Placed = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; paths: Pt[][]; hops: Pt[][]; labels: (Box | null)[]; ends: [Box | null, Box | null][]; peerings: { line: [Pt, Pt]; label: Box | null }[]; area: Box; /** Labels that touch a different thing. */ crowded: number };
 
@@ -26,7 +26,14 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   const rows = [...new Set(g.lanes ? [...row, ...g.lanes.map((_, l) => l * 3)].filter(r => row.includes(r) || !row.some(q => laneOf(q) === laneOf(r))) : row)].sort((a, b) => a - b), R = rows.length, ri = row.map(r => rows.indexOf(r));
   const colW = Array.from({ length: C }, (_, c) => snap(Math.max(g.widths?.[c] ?? 0, ...g.nodes.filter((x, i) => col[i] === c && x.to === undefined).map(x => x.w)), grid)), size = (text: string) => labelSize(style, 'label', text)[g.down ? 'h' : 'w'];
 
-  const rowH = rows.map((_, r) => g.nodes.some(x => x.fit === 'top') ? Math.max(...g.nodes.filter((_, i) => ri[i] === r).map(x => x.h)) : h);
+  // Tables in one row move down a little, so that the arrow between two neighbours is straight.
+  const down = g.nodes.map(() => 0), tops = g.nodes.some(x => x.fit === 'top');
+  if (tops) { const seen = new Set<number>(), zero: Box = { x: 0, y: 0, w: 0, h: 0 }, end = (e: GraphEdge, out: boolean) => (out ? e.out : e.in)!(zero, zero).reduce((a, b) => b.off < a.off ? b : a).p.y;
+    const visit = (i: number) => { seen.add(i); for (const e of g.edges) for (const [a, b, d] of [[e.from, e.to, 1], [e.to, e.from, -1]]) if (a === i && !seen.has(b) && ri[a] === ri[b] && Math.abs(col[a] - col[b]) === 1 && e.out && e.in) { const move = down[a] + d * (end(e, true) - end(e, false)); down[b] = Math.abs(move) <= 100 ? move : 0; visit(b); } };
+    const links = g.nodes.map((_, i) => g.edges.filter(e => e.from === i || e.to === i).length), order = g.nodes.map((_, i) => i).sort((a, b) => links[b] - links[a] || a - b);
+    for (const i of order) if (!seen.has(i)) visit(i);
+    rows.forEach((_, r) => { const mine = order.filter(i => ri[i] === r), least = Math.min(...mine.map(i => down[i])); for (const i of mine) down[i] -= least; }); }
+  const rowH = rows.map((_, r) => tops ? Math.max(...g.nodes.map((x, i) => ri[i] === r ? down[i] + x.h : 0)) : h);
 
   // How much space the borders of the groups need on each side.
   const G = g.groups.length, box = Array.from({ length: G }, () => ({ c0: 99, c1: -1, r0: 99, r1: -1 }));
@@ -53,7 +60,7 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   else { y = need('r0', 0); for (let r = 0; r < R; r++) { y0.push(y); y += rowH[r] + (r < R - 1 ? need('r1', r) + (loops ? 64 : 40) + near(extra / 2) + need('r0', r + 1) : 0); } }
   const bottom = g.lanes ? y : y0[R - 1] + rowH[R - 1] + need('r1', R - 1);
 
-  const nodes = g.nodes.map((q, i): Box => { const x = x0[col[i]], y = y0[ri[i]], w = colW[col[i]]; return q.to !== undefined ? { x, y: y + (h - q.h) / 2, w: x0[last[i]] + colW[last[i]] - x, h: q.h } : q.fit === 'middle' ? { x: x + (w - q.w) / 2, y: y + (h - q.h) / 2, w: q.w, h: q.h } : { x, y, w, h: q.fit ? q.h : h }; });
+  const nodes = g.nodes.map((q, i): Box => { const x = x0[col[i]], y = y0[ri[i]], w = colW[col[i]]; return q.to !== undefined ? { x, y: y + (h - q.h) / 2, w: x0[last[i]] + colW[last[i]] - x, h: q.h } : q.fit === 'middle' ? { x: x + (w - q.w) / 2, y: y + (h - q.h) / 2, w: q.w, h: q.h } : { x, y: y + down[i], w, h: q.fit ? q.h : h }; });
   const groups = box.map((b, k): Box => { const x = x0[b.c0] - inset(k, 'c0'), y = y0[b.r0] - inset(k, 'r0'); return { x, y, w: x0[b.c1] + colW[b.c1] + inset(k, 'c1') - x, h: y0[b.r1] + rowH[b.r1] + inset(k, 'r1') - y }; });
   // Groups that start or end in the same row get the same top or bottom.
   for (let a = 0; a < G; a++) for (let b = 0; b < G; b++) if (a !== b && g.groups[a].parent === g.groups[b].parent) { const A = groups[a], B = groups[b];
@@ -80,6 +87,16 @@ export function acyclic<T extends { from: number; to: number }>(list: T[]): (T &
   const out: (T & { kind: 'forward' | 'free' })[] = [], reaches = (a: number, b: number, seen = new Set<number>()): boolean => a === b || !seen.has(a) && (seen.add(a), out.some(e => e.kind === 'forward' && e.from === a && reaches(e.to, b, seen)));
   for (const e of list) out.push({ ...e, kind: reaches(e.to, e.from) ? 'free' : 'forward' });
   return out;
+}
+
+/** Moves two opposite arrows so that the middle of the smaller node is between them. */
+function center(edges: GraphEdge[], paths: Pt[][], nodes: Box[]): void {
+  edges.forEach((e, i) => { const j = edges.findIndex((q, k) => k > i && q.from === e.to && q.to === e.from), p = paths[i], q = paths[j]; if (j < 0 || e.from === e.to || p.length !== 2 || q.length !== 2) return;
+    const flat = p[0].y === p[1].y, at = (o: Pt) => flat ? o.y : o.x; if (flat !== (q[0].y === q[1].y)) return;
+    const a = nodes[e.from], b = nodes[e.to], lo = Math.max(flat ? a.y : a.x, flat ? b.y : b.x), hi = Math.min(flat ? a.y + a.h : a.x + a.w, flat ? b.y + b.h : b.x + b.w), move = Math.round((lo + hi - at(p[0]) - at(q[0])) / 2); if (!move || Math.abs(move) > 24) return;
+    const next = [p, q].map(l => l.map(o => flat ? { x: o.x, y: o.y + move } : { x: o.x + move, y: o.y })), box = (l: Pt[], k: number): Box => ({ x: Math.min(l[k].x, l[k + 1].x), y: Math.min(l[k].y, l[k + 1].y), w: Math.abs(l[k].x - l[k + 1].x), h: Math.abs(l[k].y - l[k + 1].y) });
+    if (next.some(l => at(l[0]) < lo + 8 || at(l[0]) > hi - 8 || nodes.some(o => o !== a && o !== b && overlaps(box(l, 0), o, 9)) || paths.some((o, k) => k !== i && k !== j && o.slice(1).some((_, m) => overlaps(box(l, 0), box(o, m), 10))))) return;
+    paths[i] = next[0]; paths[j] = next[1]; });
 }
 
 const isLoop = (e: GraphEdge) => e.from === e.to && !e.out;
@@ -126,6 +143,8 @@ export function layoutGraph(real: Graph, style: Style): Placed {
       if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
       g.edges.forEach((e, i) => { if (!isLoop(e)) return; const q = loop(f.nodes[e.from], sizes[i], paths, f.walls); paths[i] = q.path; if (!q.clear) tight++; });
+      // Two straight arrows between the same nodes are at equal distances from the middle.
+      center(g.edges, paths, f.nodes);
       // A closed group gets the size that its nodes and arrows need.
       g.groups.forEach((q, k) => { if (!q.closed) return; const b = f.groups[k], all = [...f.nodes.flatMap(o => [{ x: o.x, y: o.y }, { x: o.x + o.w, y: o.y + o.h }]), ...paths.flat()], x = Math.min(...all.map(o => o.x)) - PAD, y = Math.min(...all.map(o => o.y)) - snap(lineHeight(style, 'zone') + 18);
         Object.assign(b, { x, y, w: Math.max(...all.map(o => o.x)) + PAD - x, h: Math.max(...all.map(o => o.y)) + PAD - y }); Object.assign(f.walls[k], { x: b.x + 8, y: b.y + 4 }); });

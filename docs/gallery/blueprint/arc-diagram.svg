@@ -9,7 +9,7 @@
 <path d="M 196,316 A 72,72 0 0 1 340,316" fill="none" stroke="#f2f7fd" stroke-width="1" data-from="cart" data-to="pricing" data-span="1"/>
 <path d="M 340,316 A 72,72 0 0 1 484,316" fill="none" stroke="#f2f7fd" stroke-width="1" data-from="pricing" data-to="catalog" data-span="1"/>
 <path d="M 484,316 A 72,72 0 0 1 628,316" fill="none" stroke="#f2f7fd" stroke-width="1" data-from="catalog" data-to="auth" data-span="1"/>
-<path d="M 52,316 A 288,288 0 0 1 628,316" fill="none" stroke="#ffd166" stroke-width="1.6" data-from="checkout" data-to="auth" data-span="4"/>
+<path d="M 52,316 A 288,288 0 0 1 628,316" fill="none" stroke="#ffd166" stroke-width="1.8" data-from="checkout" data-to="auth" data-span="4"/>
 <path d="M 628 309 L 625 301 L 631 301 Z" fill="#ffd166" stroke="#ffd166" stroke-width="1" stroke-linejoin="round"/>
 <circle cx="52" cy="316" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-name="checkout"/>
 <text x="52" y="342" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="checkout">checkout</text>

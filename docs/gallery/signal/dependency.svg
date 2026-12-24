@@ -6,16 +6,16 @@
 <path d="M 160,60 L 432,60 Q 444,60 444,72 L 444,144" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <path d="M 160,84 L 344,84 Q 356,84 356,96 L 356,266 Q 356,276 366,276 L 376,276" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <path d="M 268,216 L 268,288 Q 268,300 280,300 L 376,300" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
-<line x1="420" y1="216" x2="420" y2="264" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
+<line x1="432" y1="216" x2="432" y2="264" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <line x1="92" y1="96" x2="92" y2="264" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <path d="M 244,216 L 244,288 Q 244,300 232,300 L 160,300" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
-<line x1="444" y1="264" x2="444" y2="216" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#dependency-arrow1)"/>
-<rect x="451" y="236" width="48" height="16" rx="2" fill="#ffffff"/>
-<text x="475" y="248" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CYCLE</text>
+<line x1="456" y1="264" x2="456" y2="216" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#dependency-arrow1)"/>
+<rect x="463" y="236" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="487" y="248" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CYCLE</text>
 <rect x="24" y="24" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="92" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">web</text>
 <rect x="200" y="144" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="268" y="185" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">admin</text>
 <rect x="376" y="144" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="444" y="195" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">billing</text><rect x="472" y="152" width="32" height="16" rx="4" fill="#e9edf6"/><text x="488" y="163.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2 IN</text>
-<rect x="376" y="264" width="136" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="444" y="315" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">core</text><rect x="472" y="272" width="32" height="16" rx="4" fill="#e9edf6"/><text x="488" y="283.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3 IN</text>
+<rect x="376" y="264" width="136" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="444" y="315" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">core</text><rect x="472" y="272" width="32" height="16" rx="4" fill="#e9edf6"/><text x="488" y="283.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3 IN</text>
 <rect x="24" y="264" width="136" height="72" rx="12" fill="#ffffff" stroke="#55617d" stroke-width="2"/><text x="92" y="315" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">react</text><rect x="120" y="272" width="32" height="16" rx="4" fill="#e9edf6"/><text x="136" y="283.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2 IN</text>
 <text x="512" y="357" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Three packages need it</text>
 <line x1="24" y1="388" x2="512" y2="388" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>

@@ -1,7 +1,7 @@
 import type { Model } from '../language/check.ts';
-import { near, type Mark, type Path } from '../scene.ts';
-import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { near, overlaps, type Box, type Mark, type Path } from '../scene.ts';
+import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
+import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { number } from './waterfall.ts';
 
 const BAR = 12, PLOT = 408, THIN = 4;
@@ -36,6 +36,13 @@ export function sankey(m: Model, style: Style): Drawing {
   stages.forEach((s, i) => marks.push(textMark('zone', s.args[0], X[i] + BAR / 2, Math.round(lineHeight(style, 'zone') * 0.8), { anchor: 'middle' })));
   for (const focal of [false, true]) for (const f of flows) if (isFocal(f.l) === focal) { const s = nodes[0].some(x => x.id === f.from) ? 0 : 1, x1 = X[s] + BAR, x2 = X[s + 1], c = (x1 + x2) / 2, a = out.get(f)!, b = into.get(f)!, h = f.v * k;
     marks.push({ t: 'area', role: 'ribbon', focal, path: [['M', x1, a], ['C', c, a, c, b, x2, b], ['L', x2, b + h], ['C', c, b + h, c, a + h, x1, a + h], ['Z']] as Path }); }
+  // Each band has its quantity, near its middle. If the band is too thin for a text, the quantity is above it or below it.
+  const th = style.text.value.size, texts: Box[] = [], from = (f: typeof flows[0]) => nodes[0].some(x => x.id === f.from) ? 0 : 1, along = (f: typeof flows[0], t: number) => { const a = out.get(f)!, b = into.get(f)!; return a + (b - a) * (3 * t * t - 2 * t ** 3); };
+  for (const f of [...flows].sort((a, b) => b.v - a.v)) { const s = from(f), x1 = X[s] + BAR, x2 = X[s + 1], h = f.v * k, text = number(f.v), w = textLength(style, 'value', text) + 8, thin = h < th + 2, same = flows.filter(g => g !== f && from(g) === s);
+    const at = (t: number, side: number): Box & { bad: number } => { const y = along(f, t), box = { x: Math.round(x1 + (x2 - x1) * (1.5 * t * (1 - t) + t ** 3)) - w / 2, y: Math.round(!thin ? y + h / 2 - th / 2 - 2 : side < 0 ? y - th - 4 : y + h + 1), w, h: th + 4 };
+      return { ...box, bad: +texts.some(o => overlaps(o, box, 2)) * 4 + same.filter(g => along(g, t) < box.y + box.h - 2 && along(g, t) + g.v * k > box.y + 2).length + Math.abs(t - 0.5) }; };
+    const box = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].flatMap(t => thin ? [at(t, -1), at(t, 1)] : [at(t, 0)]).reduce((a, b) => b.bad < a.bad - 1e-9 ? b : a);
+    texts.push(box); marks.push(textMark('value', text, box.x + w / 2, middle(style, 'value', box.y, box.h), { anchor: 'middle' })); }
   ordered.forEach((l, s) => l.forEach((x, i) => { const y = tops.get(x.id!)!, h = height(x.id!), lines = names[s][i]; marks.push({ t: 'box', role: 'bar', box: { x: X[s], y, w: BAR, h } });
     const anchor = s === 0 ? 'end' as const : s === 1 ? 'middle' as const : 'start' as const, tx = s === 0 ? -12 : s === 1 ? SPAN + BAR / 2 : X[2] + BAR + 12; let ty = s === 1 ? y - block(lines.length) - 5 : y + h / 2 - block(lines.length) / 2;
     for (const t of lines) { marks.push(textMark('name', t, tx, Math.round(ty + nh * 0.78), { anchor })); ty += nh; } marks.push(textMark('sub', show(x.id!), tx, Math.round(ty + 2 + sh * 0.78), { anchor })); }));

@@ -26,7 +26,7 @@
 <line x1="275.2" y1="66" x2="428.8" y2="66" stroke="rgba(242,247,253,0.60)" stroke-width="1.2" data-role="whisker-hi"/>
 <line x1="134.4" y1="59" x2="134.4" y2="73" stroke="rgba(242,247,253,0.60)" stroke-width="1.2"/>
 <line x1="428.8" y1="59" x2="428.8" y2="73" stroke="rgba(242,247,253,0.60)" stroke-width="1.2"/>
-<rect x="164.27" y="52" width="110.93" height="28" fill="#173a63"/><rect x="164.27" y="52" width="110.93" height="28" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="box"/>
+<rect x="164.27" y="52" width="110.93" height="28" fill="#173a63"/><rect x="164.27" y="52" width="110.93" height="28" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-role="box"/>
 <line x1="198.4" y1="52" x2="198.4" y2="80" stroke="#f2f7fd" stroke-width="2" data-role="median"/>
 <circle cx="608" cy="66" r="4" fill="#173a63"/>
 <circle cx="714.67" cy="66" r="4" fill="#173a63"/>

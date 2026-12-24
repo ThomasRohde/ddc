@@ -40,7 +40,7 @@
 <path d="M 279.59 261.98 L 279.59 261.98 L 307.34 248.1 L 307.34 248.1 L 307.34 252.73 L 307.34 252.73 L 279.59 266.61 L 279.59 266.61 Z" fill="rgba(191,69,32,0.32)"/>
 <path d="M 251.84 248.1 L 251.84 248.1 L 279.59 261.98 L 279.59 261.98 L 307.34 248.1 L 307.34 248.1 M 279.59 261.98 L 279.59 266.61" fill="none" stroke="rgba(191,69,32,0.70)" stroke-width="0.8" stroke-linejoin="round"/>
 <g data-role="label">
-<line x1="378.09" y1="278.17" x2="445" y2="278.17" stroke="#bf4520" stroke-width="1.4" data-role="leader"/>
+<line x1="378.09" y1="278.17" x2="445" y2="278.17" stroke="#bf4520" stroke-width="1.6" data-role="leader"/>
 <circle cx="372.09" cy="278.17" r="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
 <text x="457" y="283.77" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-role="name">Logic board</text>
 <text x="457" y="299.55" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">nRF52</text>

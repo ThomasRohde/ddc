@@ -5,7 +5,7 @@
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#fishbone-bg)"/>
 <line x1="184" y1="200" x2="472" y2="200" stroke="rgba(242,247,253,0.75)" stroke-width="1.8" marker-end="url(#fishbone-arrow)"/>
-<line x1="165.03" y1="84" x2="232" y2="200" stroke="#ffd166" stroke-width="1.6"/>
+<line x1="165.03" y1="84" x2="232" y2="200" stroke="#ffd166" stroke-width="1.8"/>
 <line x1="162.04" y1="110" x2="180.04" y2="110" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
 <text x="156.04" y="107" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">No check of the</text>
 <text x="156.04" y="121" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">migration</text>
@@ -19,7 +19,7 @@
 <text x="348.04" y="114" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">No test database</text>
 <line x1="377.13" y1="150" x2="395.13" y2="150" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
 <text x="371.13" y="154" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Slow alerts</text>
-<rect x="109" y="48" width="112" height="36" fill="#173a63"/><rect x="109" y="48" width="112" height="36" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/><text x="165" y="70" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PROCESS</text>
+<rect x="109" y="48" width="112" height="36" fill="#173a63"/><rect x="109" y="48" width="112" height="36" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/><text x="165" y="70" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PROCESS</text>
 <rect x="109" y="316" width="112" height="36" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="165" y="338" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PEOPLE</text>
 <rect x="301" y="48" width="112" height="36" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="357" y="70" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">TOOLS</text>
 <rect x="472" y="164" width="176" height="72" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/><text x="560" y="204" fill="#173a63" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RELEASE 4.2 FAILED</text>

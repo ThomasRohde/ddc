@@ -4,10 +4,10 @@
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="schedule-network-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f08a59"/></marker><marker id="schedule-network-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker></defs>
 <rect width="100%" height="100%" fill="#2d3142"/>
 <text x="24" y="40" fill="#f5f5f5" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">The project takes 10 days</text>
-<line x1="160" y1="128" x2="204" y2="128" stroke="#f08a59" stroke-width="1.4" marker-end="url(#schedule-network-arrow)"/>
-<path d="M 92,196 L 92,296 Q 92,304 100,304 L 204,304" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#schedule-network-arrow1)"/>
-<line x1="340" y1="128" x2="384" y2="128" stroke="#f08a59" stroke-width="1.4" marker-end="url(#schedule-network-arrow)"/>
-<path d="M 340,304 L 444,304 Q 452,304 452,296 L 452,196" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#schedule-network-arrow1)"/>
+<line x1="160" y1="128" x2="204" y2="128" stroke="#f08a59" stroke-width="1.6" marker-end="url(#schedule-network-arrow)"/>
+<path d="M 160,152 L 176,152 Q 184,152 184,160 L 184,296 Q 184,304 192,304 L 204,304" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#schedule-network-arrow1)"/>
+<line x1="340" y1="128" x2="384" y2="128" stroke="#f08a59" stroke-width="1.6" marker-end="url(#schedule-network-arrow)"/>
+<path d="M 340,304 L 356,304 Q 364,304 364,296 L 364,160 Q 364,152 372,152 L 384,152" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#schedule-network-arrow1)"/>
 <rect x="24" y="60" width="136" height="136" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="92" y="106" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope</text><rect x="32" y="68" width="52" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="58" y="76.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CRITICAL</text><rect x="112" y="68" width="40" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="132" y="76.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 days</text>
 <line x1="25" y1="126" x2="159" y2="126" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="36" y="145" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Early</text>
@@ -42,6 +42,6 @@
 <text x="508" y="185" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">0</text>
 <line x1="24" y1="396" x2="520" y2="396" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="24" y="421" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<line x1="96" y1="418" x2="124" y2="418" stroke="#f08a59" stroke-width="1.4" marker-end="url(#schedule-network-arrow)"/>
+<line x1="96" y1="418" x2="124" y2="418" stroke="#f08a59" stroke-width="1.6" marker-end="url(#schedule-network-arrow)"/>
 <text x="132" y="422" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Critical path: a delay here moves the finish</text>
 </svg>

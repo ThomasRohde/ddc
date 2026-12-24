@@ -6,7 +6,7 @@
 <path d="M 122,72 A 80,44 0 0 1 282,72" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#medallion-arrow)"/>
 <rect x="166" y="42" width="72" height="12" rx="2" fill="#2d3142"/>
 <text x="202" y="51" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REMOVE PII</text>
-<path d="M 310,72 A 80,44 0 0 1 470,72" fill="none" stroke="#f08a59" stroke-width="1.4" marker-end="url(#medallion-arrow1)"/>
+<path d="M 310,72 A 80,44 0 0 1 470,72" fill="none" stroke="#f08a59" stroke-width="1.6" marker-end="url(#medallion-arrow1)"/>
 <rect x="358" y="42" width="64" height="12" rx="2" fill="#2d3142"/>
 <text x="390" y="51" fill="#f08a59" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AGGREGATE</text>
 <path d="M 498,72 A 80,44 0 0 1 658,72" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="2,3" marker-end="url(#medallion-arrow2)"/>
@@ -44,7 +44,7 @@
 <text x="226" y="254" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Data engineer</text>
 <line x1="212" y1="266" x2="380" y2="266" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <rect x="400" y="72" width="168" height="259" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
-<rect x="401" y="73" width="166" height="59" rx="6" fill="rgba(240,138,89,0.10)"/>
+<rect x="401" y="73" width="166" height="59" rx="6" fill="rgba(240,138,89,0.18)"/>
 <text x="484" y="97" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Indicators</text>
 <text x="484" y="116" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">gold-bucket</text>
 <line x1="400" y1="132" x2="568" y2="132" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>

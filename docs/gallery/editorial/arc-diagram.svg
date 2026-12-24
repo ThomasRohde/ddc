@@ -8,7 +8,7 @@
 <path d="M 196,316 A 72,72 0 0 1 340,316" fill="none" stroke="#4f5d75" stroke-width="1.2" data-from="cart" data-to="pricing" data-span="1"/>
 <path d="M 340,316 A 72,72 0 0 1 484,316" fill="none" stroke="#4f5d75" stroke-width="1.2" data-from="pricing" data-to="catalog" data-span="1"/>
 <path d="M 484,316 A 72,72 0 0 1 628,316" fill="none" stroke="#4f5d75" stroke-width="1.2" data-from="catalog" data-to="auth" data-span="1"/>
-<path d="M 52,316 A 288,288 0 0 1 628,316" fill="none" stroke="#bf4520" stroke-width="1.4" data-from="checkout" data-to="auth" data-span="4"/>
+<path d="M 52,316 A 288,288 0 0 1 628,316" fill="none" stroke="#bf4520" stroke-width="1.6" data-from="checkout" data-to="auth" data-span="4"/>
 <path d="M 628 309 L 625 301 L 631 301 Z" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-linejoin="round"/>
 <circle cx="52" cy="316" r="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" data-name="checkout"/>
 <text x="52" y="342" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="checkout">checkout</text>

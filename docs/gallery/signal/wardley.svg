@@ -20,10 +20,10 @@
 <line x1="381.79" y1="243.57" x2="690.21" y2="327.43" stroke="#3f4d6b" stroke-width="2"/>
 <line x1="700.97" y1="332.36" x2="851.03" y2="433.64" stroke="#3f4d6b" stroke-width="2"/>
 <line x1="382" y1="242" x2="576" y2="242" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#wardley-arrow)"/>
-<rect x="381" y="28" width="151" height="16.25" rx="2" fill="#ffffff"/>
-<text x="456.5" y="41" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Answer in the flow of</text>
-<rect x="381" y="44.25" width="151" height="16.25" rx="2" fill="#ffffff"/>
-<text x="456.5" y="57" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">work</text>
+<rect x="407" y="28" width="99" height="16.25" rx="2" fill="#ffffff"/>
+<text x="456.5" y="41" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Answer in the</text>
+<rect x="407" y="44.25" width="99" height="16.25" rx="2" fill="#ffffff"/>
+<text x="456.5" y="57" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">flow of work</text>
 <rect x="666" y="126" width="55" height="16.25" rx="2" fill="#ffffff"/>
 <text x="669" y="139" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Chat UI</text>
 <rect x="226" y="234" width="140" height="16.25" rx="2" fill="#ffffff"/>
