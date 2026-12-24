@@ -52,7 +52,7 @@ If diagram-design has a `verify-*` script for the type, copy it to `test/vendor`
 
 1. Change the version with `npm version <version> --no-git-tag-version`, and merge that to main.
 2. Push a tag with the same version, such as `v0.1.0`. `.github/workflows/release.yml` tests the package on Linux, macOS and Windows, and makes a GitHub release with the `.tgz` file.
-3. An owner of the npm package publishes that file: `npm publish <address of the .tgz file>`. npm asks for the second factor. The workflow has no npm token.
+3. An owner of the npm package publishes that file: `npx npm@latest login`, then `npx npm@latest publish --allow-remote=all <address of the .tgz file>`. npm asks for the second factor. The workflow has no npm token.
 
 npm shows the README of the published version, so correct the README before the tag.
 
