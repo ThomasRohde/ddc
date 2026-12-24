@@ -7,7 +7,7 @@ const ACTORS = ['input', 'service', 'store', 'external', 'security'] as const;
 type Bar = { who: number; y1: number; y2: number; shift: number };
 
 export function sequence(m: Model, style: Style): Drawing {
-  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1], kindTag(style, x.kind)));
+  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind) }));
   const w = Math.max(...sizes.map(s => s.w)), h = Math.max(...sizes.map(s => s.h)), size = (l: Link) => labelSize(style, 'label', l.args[0]);
 
   // Space between the lifelines: each label must fit between the two ends of its arrow.

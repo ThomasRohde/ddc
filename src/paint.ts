@@ -11,7 +11,12 @@ const data = (d?: Data) => Object.entries(d ?? {}).map(([k, v]) => ` data-${k}="
 export const hides = (m: BoxMark) => !!m.name || ['total', 'increase', 'task', 'tab', 'activation', 'tag', 'column', 'cell', 'tile', 'card'].includes(m.role);
 
 /** The look of the tag in a node: a chip with the border colour of its node if the node is focal. */
-export const tagLook = (style: Style, m: BoxMark, node: BoxLook): BoxLook => ({ ...style.boxes.chip, ...(m.focal ? { stroke: node.stroke, name: style.focal.text } : { name: node.sub ?? style.text.chip.color }) });
+export const tagLook = (style: Style, m: BoxMark, node: BoxLook): BoxLook => ({ ...style.boxes.chip, ...(style.boxes.chip.fill !== 'none' ? { name: style.text.chip.color } : m.focal ? { stroke: node.stroke, name: style.focal.text } : { name: node.sub ?? style.text.chip.color }) });
+/** The small boxes at the top of a node: its kind on the left, and a short value on the right. */
+export const corners = (style: Style, m: BoxMark): { text: string; box: Box }[] => [m.tag, m.badge].flatMap((text, i) => { if (!text) return []; const size = tagSize(style, text); return [{ text, box: { x: i ? m.box.x + m.box.w - 8 - size.w : m.box.x + 8, y: m.box.y + 8, ...size } }]; });
+
+/** The length of the point of a chevron. */
+export const chevron = (b: Box) => Math.min(b.h / 3, b.w / 4);
 
 export type Meta = { type: string; title: string; about: string; slug: string };
 
@@ -35,6 +40,8 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
       const kind = look.shape ?? 'rect', { x, y, w, h } = b;
       if (kind === 'cylinder') { const r = Math.min(6, h / 5); return `<path d="M ${n(x)},${n(y + r)} A ${n(w / 2)},${r} 0 0 1 ${n(x + w)},${n(y + r)} V ${n(y + h - r)} A ${n(w / 2)},${r} 0 0 1 ${n(x)},${n(y + h - r)} Z"${p}/>${p === paint ? `<path d="M ${n(x)},${n(y + r)} A ${n(w / 2)},${r} 0 0 0 ${n(x + w)},${n(y + r)}"${attrs({ fill: 'none', stroke: c(look.stroke), 'stroke-width': look.width ?? 1 })}/>` : ''}`; }
       if (kind === 'cut') { const r = Math.min(10, h / 4); return `<path d="M ${n(x + r)},${n(y)} H ${n(x + w)} V ${n(y + h - r)} L ${n(x + w - r)},${n(y + h)} H ${n(x)} V ${n(y + r)} Z"${p}/>`; }
+      if (kind === 'diamond') return `<path d="M ${n(x + w / 2)},${n(y)} L ${n(x + w)},${n(y + h / 2)} L ${n(x + w / 2)},${n(y + h)} L ${n(x)},${n(y + h / 2)} Z"${p}/>`;
+      if (kind === 'chevron') { const r = chevron(b); return `<path d="M ${n(x)},${n(y)} H ${n(x + w - r)} L ${n(x + w)},${n(y + h / 2)} L ${n(x + w - r)},${n(y + h)} H ${n(x)} L ${n(x + r)},${n(y + h / 2)} Z"${p}/>`; }
       return `<rect${attrs({ x, y, width: w, height: h, rx: kind === 'pill' ? h / 2 : radius || undefined })}${p}/>`;
     };
     return (mask ? draw(` fill="${c('paper')}"`) : '') + draw(paint + extra);
@@ -47,11 +54,11 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
       const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
-      let y = textMiddle(style, b, m.tag) - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
+      let y = textMiddle(style, b, m) - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
       for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
       for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
-      if (m.tag) { const size = tagSize(style, m.tag), t = { x: b.x + 8, y: b.y + 8, ...size }, chip = tagLook(style, m, look);
-        s += shape(t, chip, Math.min(chip.radius ?? 0, t.h / 4), '', false) + text('chip', m.tag, t.x + t.w / 2, Math.round((t.y + t.h / 2 + style.text.chip.size * 0.35) * 2) / 2, 'middle', chip.name); }
+      for (const { text: value, box: t } of corners(style, m)) { const chip = tagLook(style, m, look);
+        s += shape(t, chip, Math.min(chip.radius ?? 0, t.h / 4), '', false) + text('chip', value, t.x + t.w / 2, Math.round((t.y + t.h / 2 + style.text.chip.size * 0.35) * 2) / 2, 'middle', chip.name); }
     }
     out.push(m.group ? `<g${data(m.group)}>${s}</g>` : s);
   };
@@ -59,6 +66,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   const line = (m: LineMark) => {
     const look = lineLook(style, m.role, m.focal), w = look.width ?? 1, stroke = c(look.stroke), p = m.points;
     const at = attrs({ stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, m.head === 'circle' ? 'circle' : look.arrow ?? 'filled', w)})` : undefined, 'marker-start': m.head === 'both' ? `url(#${start(head(stroke, look.arrow ?? 'filled', w))})` : undefined }) + data(m.data);
+    if (m.arc) { out.push(`<path d="M ${n(p[0].x)},${n(p[0].y)} A ${n(m.arc.rx)},${n(m.arc.ry)} 0 0 1 ${n(p[1].x)},${n(p[1].y)}" fill="none"${at}/>`); return; }
     if (p.length === 2 && !m.hops?.length) { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
     out.push(`<path d="${route(p, style.shape.bend, m.hops ?? [])}" fill="none"${at}/>`);
   };
@@ -69,7 +77,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     out.push(`<circle${attrs({ cx: m.at.x, cy: m.at.y, r: m.r, fill: c(look.fill), stroke: stroke && c(stroke), 'stroke-width': stroke && (look.width ?? 1) })}${data(m.data)}/>`); };
 
   const draw = (m: Mark): void => { if (m.t === 'box') box(m); else if (m.t === 'line') line(m); else if (m.t === 'area') area(m); else if (m.t === 'circle') circle(m); else if (m.t === 'group') {
-    out.push(`<g${data({ ...m.data, ...(m.origin ? { origin: `${n(m.origin.x)} ${n(m.origin.y)}` } : {}) })}>`); m.marks.forEach(draw); out.push('</g>'); } else {
+    out.push(`<g${data({ ...m.data, ...(m.origin ? { origin: `${n(m.origin.x)} ${n(m.origin.y)}` } : {}) })}${m.at ? ` transform="translate(${n(m.at.x)} ${n(m.at.y)})"` : ''}>`); m.marks.forEach(draw); out.push('</g>'); } else {
     if (m.mask) out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c('paper') })}/>`);
     if (m.mask) for (const role of m.on ?? []) { const fill = style.boxes[role].fill; if (fill !== 'none') out.push(`<rect${attrs({ x: m.mask.x, y: m.mask.y, width: m.mask.w, height: m.mask.h, rx: 2, fill: c(fill) })}/>`); }
     out.push(text(m.role, m.text, m.at.x, m.at.y, m.anchor, m.in ? boxLook(style, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name'] ?? (m.focal ? style.focal.text : undefined) : m.focal ? style.focal.text : undefined, data(m.data)));
