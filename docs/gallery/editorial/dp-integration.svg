@@ -1,0 +1,39 @@
+<svg viewBox="0 0 736 432" width="736" height="432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dp-integration-title dp-integration-desc">
+<title id="dp-integration-title">What connects to the platform</title>
+<desc id="dp-integration-desc">Three sources and two consumers use the platform through standard protocols.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="dp-integration-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="188" y="24" width="320" height="320" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="200" y="41" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">DATA PLATFORM</text>
+<path d="M 136,88 L 152,88 Q 160,88 160,96 L 160,164 Q 160,172 168,172 L 204,172" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<line x1="136" y1="192" x2="204" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<path d="M 136,296 L 252,296 Q 260,296 260,288 L 260,224" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<line x1="316" y1="192" x2="380" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<line x1="436" y1="160" x2="436" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<line x1="492" y1="88" x2="568" y2="88" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<path d="M 492,100 L 536,100 Q 544,100 544,108 L 544,184 Q 544,192 552,192 L 568,192" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dp-integration-arrow)"/>
+<rect x="117" y="124" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="135" y="133" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">JDBC</text>
+<rect x="148" y="199" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="166" y="208" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SFTP</text>
+<rect x="200" y="277" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="218" y="286" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IMAP</text>
+<rect x="324" y="173" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="344" y="182" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+<rect x="443" y="138" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="461" y="147" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READ</text>
+<rect x="516" y="69" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="534" y="78" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ODBC</text>
+<rect x="551" y="140" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="569" y="149" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REST</text>
+<rect x="24" y="56" width="112" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="56" width="112" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="80" y="84" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Databases</text><text x="80" y="102" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MariaDB</text>
+<rect x="24" y="160" width="112" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="160" width="112" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="80" y="197" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SFTP drops</text>
+<rect x="24" y="264" width="112" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="264" width="112" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="80" y="292" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email</text><text x="80" y="310" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">attachments</text>
+<rect x="204" y="56" width="288" height="64" rx="6" fill="#f5f5f5"/><rect x="204" y="56" width="288" height="64" rx="6" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="0.8"/><text x="348" y="84" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Trino</text><text x="348" y="102" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">federated query</text>
+<rect x="204" y="160" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="260" y="188" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">NiFi</text><text x="260" y="206" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ingest</text>
+<rect x="380" y="160" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="436" y="188" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MinIO</text><text x="436" y="206" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">object store</text>
+<rect x="568" y="56" width="144" height="64" rx="6" fill="#f5f5f5"/><rect x="568" y="56" width="144" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="640" y="84" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BI and reports</text><text x="640" y="102" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Power BI</text>
+<rect x="568" y="160" width="144" height="64" rx="6" fill="#f5f5f5"/><rect x="568" y="160" width="144" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="640" y="188" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API gateway</text><text x="640" y="206" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">partners</text>
+<rect x="24" y="360" width="688" height="48" rx="6" fill="#f5f5f5"/><rect x="24" y="360" width="688" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8"/><text x="368" y="380" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Active Directory</text><text x="368" y="398" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">LDAP, SSO</text>
+<text x="348" y="139" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The only way to read</text>
+</svg>

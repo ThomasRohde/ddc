@@ -22,6 +22,12 @@ export const within = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w 
 export const KINDS = { input: ['INPUT', 'User or input'], service: ['SERVICE', 'Service'], store: ['STORE', 'Store'], external: ['EXTERNAL', 'External'], security: ['SECURITY', 'Security'], managed: ['CLOUD', 'Cloud service'], endpoint: ['ENDPOINT', 'Private endpoint'] } as const;
 export const kindTag = (s: Style, kind: string) => s.node.tags ? KINDS[kind as keyof typeof KINDS][0] : undefined;
 
+/** Wide boxes below a drawing, for the services that all its parts use. */
+export function bands(style: Style, list: Item[], x: number, y: number, w: number): { marks: Mark[]; h: number } {
+  const h = 48, marks = list.map((b, i): Mark => ({ t: 'box', role: 'band', box: { x, y: y + 16 + i * (h + 8), w, h }, name: [b.args[0]], sub: b.args[1] ? [b.args[1]] : [] }));
+  return { marks, h: list.length ? 16 + list.length * (h + 8) - 8 : 0 };
+}
+
 const MARGIN = 24;
 export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   const legend = withLegend && d.legend.length > 0, inner = Math.max(snap(d.area.w), legend ? 440 : 0);          // a narrow diagram still needs space for its legend

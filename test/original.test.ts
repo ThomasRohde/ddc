@@ -20,7 +20,7 @@ const write = (name: string, text: string, style: string) => { const r = compile
 const known = [...examples, ...cases], styles = Object.keys(STYLES);
 for (const style of styles) fs.mkdirSync(path.join(dir, style));
 const files = known.flatMap(d => styles.map(style => ({ ...d, style, file: write(d.name, d.text, style) })));
-const random = [...randomDiagrams(20261224, 60), ...randomDiagrams(1868, 90, OTHERS), ...randomDiagrams(1843, 88, CHARTS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
+const random = [...randomDiagrams(20261224, 60), ...randomDiagrams(1868, OTHERS.length * 8, OTHERS), ...randomDiagrams(1843, 88, CHARTS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
 
 for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['random diagrams', random]] as const) {
   test(`self_check: ${what}`, () => run(`${skill}/self_check.py`, list));

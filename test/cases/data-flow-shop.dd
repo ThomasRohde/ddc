@@ -1,0 +1,22 @@
+data-flow "Sales data by role"
+about "Engineers prepare the data. Scientists model it, and analysts publish the result."
+
+stage ingest "Ingest"
+stage store "Store"
+stage clean "Transform" focal
+stage study "Analyze"
+stage publish "Publish"
+
+lane "Data engineer" code "ENG"
+  task load "Capture events" "shop events" at ingest tool "NiFi" in "STREAM" out "BATCH"
+  task land "Land records" at store tool "S3" in "BATCH" out "FILES"
+lane "Data scientist" code "SCI"
+  task model "Clean and model" at clean tool "Trino" in "FILES" out "TABLE" focal "Personal data stops here"
+  task curate "Curate metrics" "conversion, revenue" at study tool "Trino" in "TABLE" out "TABLE"
+lane "Analyst" code "ANL"
+  task show "Publish dashboard" at publish tool "BI" in "TABLE" out "REPORT"
+
+load -> land
+land -> model "RAW DATA" focal
+model -> curate
+curate -> show

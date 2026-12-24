@@ -1,0 +1,36 @@
+<svg viewBox="0 0 936 420" width="936" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="high-level-title high-level-desc">
+<title id="high-level-title">Data platform</title>
+<desc id="high-level-desc">Data goes through four phases to dashboards. Airflow controls the work.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="high-level-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="high-level-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker><marker id="high-level-arrow2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polyline points="1,1 11,5.13 1,9.25" fill="none" stroke="#3f4d6b" stroke-width="2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="204" y="64" width="708" height="216" rx="16" fill="rgba(233,237,246,0.50)"/>
+<path d="M 160,116 L 170,116 Q 180,116 180,126 L 180,192 Q 180,204 192,204 L 220,204" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#high-level-arrow)"/>
+<line x1="160" y1="228" x2="220" y2="228" stroke="#3f4d6b" stroke-width="2" marker-end="url(#high-level-arrow)"/>
+<line x1="356" y1="228" x2="400" y2="228" stroke="#c81d4e" stroke-width="3" marker-end="url(#high-level-arrow1)"/>
+<line x1="536" y1="228" x2="580" y2="228" stroke="#3f4d6b" stroke-width="2" marker-end="url(#high-level-arrow)"/>
+<line x1="716" y1="228" x2="760" y2="228" stroke="#3f4d6b" stroke-width="2" marker-end="url(#high-level-arrow)"/>
+<line x1="288" y1="152" x2="288" y2="192" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#high-level-arrow2)"/>
+<rect x="24" y="80" width="136" height="72" rx="12" fill="#ffffff" stroke="#55617d" stroke-width="2"/><text x="92" y="112" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PostgreSQL</text><text x="92" y="132" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">orders</text>
+<rect x="24" y="192" width="136" height="72" rx="12" fill="#ffffff" stroke="#55617d" stroke-width="2"/><text x="92" y="224" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SFTP drop</text><text x="92" y="244" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">partner files</text>
+<rect x="220" y="192" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="288" y="224" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">NiFi</text><text x="288" y="244" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">collect</text>
+<rect x="400" y="192" width="136" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="468" y="224" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MinIO</text><text x="468" y="244" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">object store</text>
+<rect x="580" y="192" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="648" y="224" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Trino</text><text x="648" y="244" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text>
+<rect x="760" y="192" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="828" y="224" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Superset</text><text x="828" y="244" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">dashboards</text>
+<rect x="220" y="80" width="676" height="72" rx="10" fill="#e9edf6"/><text x="558" y="112" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Orchestration</text><text x="558" y="132" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Airflow</text>
+<path d="M 24,24 H 194.67 L 204,38 L 194.67,52 H 24 L 33.33,38 Z" fill="#14213d"/>
+<text x="114" y="42.03" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sources</text>
+<path d="M 204,24 H 370.67 L 380,38 L 370.67,52 H 204 L 213.33,38 Z" fill="#14213d"/>
+<text x="297" y="42.03" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ingestion</text>
+<path d="M 380,24 H 550.67 L 560,38 L 550.67,52 H 380 L 389.33,38 Z" fill="#14213d"/>
+<text x="475" y="42.03" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Storage</text>
+<path d="M 560,24 H 730.67 L 740,38 L 730.67,52 H 560 L 569.33,38 Z" fill="#14213d"/>
+<text x="655" y="42.03" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Transformation</text>
+<path d="M 740,24 H 902.67 L 912,38 L 902.67,52 H 740 L 749.33,38 Z" fill="#14213d"/>
+<text x="831" y="42.03" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Visualization</text>
+<rect x="24" y="296" width="888" height="48" rx="10" fill="#e9edf6"/><text x="468" y="316" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Security</text><text x="468" y="336" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Keycloak</text>
+<text x="468" y="180" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">One copy of all data</text>
+<line x1="24" y1="368" x2="912" y2="368" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="394" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<line x1="92" y1="390" x2="120" y2="390" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#high-level-arrow2)"/>
+<text x="128" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Starts or controls</text>
+</svg>

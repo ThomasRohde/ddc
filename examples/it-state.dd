@@ -5,10 +5,10 @@ zone "Collection"
   service survey "Survey tool" "PostgreSQL" icon postgres
   external registry "Civil registry"
 zone "Processing"
-  store share "Shared drive" "no version control" focal
+  store share "Shared drive" "no version control" focal "Files get lost"
   service excel "Analyst machines" "Excel, SAS"
 zone "Reports"
-  service portal "Old portal" "manual upload" focal
+  service portal "Old portal" "manual upload" focal "Late each month"
 
 survey -> share "CSV"
 registry -> share "EMAIL"

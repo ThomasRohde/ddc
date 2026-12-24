@@ -1,0 +1,28 @@
+dp-integration "What the retail platform talks to"
+about "Sources send data with three protocols. Consumers read through one query engine."
+
+source crm "CRM" "customer records"
+source pos "Till exports" "daily CSV"
+source bus "Event stream" "near real time"
+
+platform "Data platform"
+  bar orch "Orchestrator" "schedules, retries, lineage"
+  component store "Object storage" "versioned data"
+  component sql "Query engine" "federated SQL" focal "The only way to read"
+
+consumer bi "BI tool" "dashboards"
+consumer nb "Notebooks" "Python"
+consumer api "Partner API" "scoped data"
+
+footer "Identity provider" "SSO, service accounts"
+footer "Central logs" "events, audit trail"
+
+crm -> store "REST"
+pos -> store "CSV"
+bus -> store "EVENTS"
+store -> sql "READ"
+sql -> bi "JDBC"
+sql -> nb "KERNEL"
+sql -> api "HTTPS"
+orch -> store async
+orch -> sql async

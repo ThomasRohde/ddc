@@ -222,6 +222,26 @@ Source: [`containment.dd`](../../examples/containment.dd)
 
 ![containment in the signal style](signal/containment.svg)
 
+## data-flow
+
+Source: [`data-flow.dd`](../../examples/data-flow.dd)
+
+**editorial**
+
+![data-flow in the editorial style](editorial/data-flow.svg)
+
+**editorial-dark**
+
+![data-flow in the editorial-dark style](editorial-dark/data-flow.svg)
+
+**blueprint**
+
+![data-flow in the blueprint style](blueprint/data-flow.svg)
+
+**signal**
+
+![data-flow in the signal style](signal/data-flow.svg)
+
 ## db-schema
 
 Source: [`db-schema.dd`](../../examples/db-schema.dd)
@@ -261,6 +281,46 @@ Source: [`dependency.dd`](../../examples/dependency.dd)
 **signal**
 
 ![dependency in the signal style](signal/dependency.svg)
+
+## deployment
+
+Source: [`deployment.dd`](../../examples/deployment.dd)
+
+**editorial**
+
+![deployment in the editorial style](editorial/deployment.svg)
+
+**editorial-dark**
+
+![deployment in the editorial-dark style](editorial-dark/deployment.svg)
+
+**blueprint**
+
+![deployment in the blueprint style](blueprint/deployment.svg)
+
+**signal**
+
+![deployment in the signal style](signal/deployment.svg)
+
+## dp-integration
+
+Source: [`dp-integration.dd`](../../examples/dp-integration.dd)
+
+**editorial**
+
+![dp-integration in the editorial style](editorial/dp-integration.svg)
+
+**editorial-dark**
+
+![dp-integration in the editorial-dark style](editorial-dark/dp-integration.svg)
+
+**blueprint**
+
+![dp-integration in the blueprint style](blueprint/dp-integration.svg)
+
+**signal**
+
+![dp-integration in the signal style](signal/dp-integration.svg)
 
 ## dumbbell
 
@@ -342,6 +402,46 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 
 ![gantt in the signal style](signal/gantt.svg)
 
+## high-level
+
+Source: [`high-level.dd`](../../examples/high-level.dd)
+
+**editorial**
+
+![high-level in the editorial style](editorial/high-level.svg)
+
+**editorial-dark**
+
+![high-level in the editorial-dark style](editorial-dark/high-level.svg)
+
+**blueprint**
+
+![high-level in the blueprint style](blueprint/high-level.svg)
+
+**signal**
+
+![high-level in the signal style](signal/high-level.svg)
+
+## it-state
+
+Source: [`it-state.dd`](../../examples/it-state.dd)
+
+**editorial**
+
+![it-state in the editorial style](editorial/it-state.svg)
+
+**editorial-dark**
+
+![it-state in the editorial-dark style](editorial-dark/it-state.svg)
+
+**blueprint**
+
+![it-state in the blueprint style](blueprint/it-state.svg)
+
+**signal**
+
+![it-state in the signal style](signal/it-state.svg)
+
 ## line
 
 Source: [`line.dd`](../../examples/line.dd)
@@ -401,6 +501,26 @@ Source: [`medallion.dd`](../../examples/medallion.dd)
 **signal**
 
 ![medallion in the signal style](signal/medallion.svg)
+
+## process
+
+Source: [`process.dd`](../../examples/process.dd)
+
+**editorial**
+
+![process in the editorial style](editorial/process.svg)
+
+**editorial-dark**
+
+![process in the editorial-dark style](editorial-dark/process.svg)
+
+**blueprint**
+
+![process in the blueprint style](blueprint/process.svg)
+
+**signal**
+
+![process in the signal style](signal/process.svg)
 
 ## ridgeline
 

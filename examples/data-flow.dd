@@ -9,7 +9,7 @@ lane "Data engineers" code "ENG"
   task raw "Raw store" at store tool "MinIO" in "FILE" out "FILE"
   task stage1 "Clean and stage" at transform tool "Trino" in "FILE" out "TABLE"
 lane "Data scientists" code "SCI"
-  task model "Publish findings" at publish tool "Superset" in "TABLE" out "REPORT" focal
+  task model "Publish findings" at publish tool "Superset" in "TABLE" out "REPORT" focal "No names in the data"
 
 raw -> stage1
 stage1 -> model "ANON DATA" focal

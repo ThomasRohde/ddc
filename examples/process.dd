@@ -10,7 +10,7 @@ lane "Finance" code "FIN"
 lane "IT" code "IT"
   task fix "Clean data" "remove duplicates" at clean tool "Trino" in "CSV" out "TABLE"
 lane "Management" code "MGT"
-  task sign "Approve report" at approve in "TABLE" focal
+  task sign "Approve report" at approve in "TABLE" focal "Nothing goes out before this"
 
 gather -> fix
 fix -> sign focal

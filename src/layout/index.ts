@@ -22,8 +22,14 @@ import { loop } from './loop.ts';
 import { medallion } from './medallion.ts';
 import { umlClass } from './uml-class.ts';
 import { wardley } from './wardley.ts';
+import { deployment } from './deployment.ts';
+import { dpIntegration } from './dp-integration.ts';
+import { highLevel } from './high-level.ts';
+import { itState } from './it-state.ts';
+import { process } from './process.ts';
 
 export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,
   scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
-  er, loop, medallion, wardley, 'arc-diagram': arcDiagram, 'uml-class': umlClass };
+  er, loop, medallion, wardley, 'arc-diagram': arcDiagram, 'uml-class': umlClass,
+  deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process };

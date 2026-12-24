@@ -2,7 +2,7 @@
 // arrangements and keeps the best ones. It uses its own random numbers with a fixed start, and
 // only simple arithmetic, so the result is the same on each computer.
 
-export type PNode = { id: string; group: number; lane?: number; /** The last column of a wide node. Its first one is in `cols`. */ to?: number; /** Above all the other nodes. */ top?: boolean };              // group: index in groups, or -1
+export type PNode = { id: string; group: number; lane?: number; /** The last column of a wide node. Its first one is in `cols`. */ to?: number; /** Above all the other nodes in its columns. */ top?: boolean };              // group: index in groups, or -1
 export type PGroup = { parent: number; kind: string };
 export type PEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; /** The start is directly to the left of the end, if possible. */ next?: boolean };
 export type Problem = {
@@ -56,7 +56,7 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
   const end = (i: number) => Math.max(col[i], p.nodes[i].to ?? 0), beside = (i: number, j: number) => Math.min(Math.max(col[i], col[j]), end(i));
   let c0 = 99, c1 = 0, r0 = 99, r1 = 0; for (let i = 0; i < n; i++) { c0 = Math.min(c0, col[i]); c1 = Math.max(c1, end(i)); r0 = Math.min(r0, row[i]); r1 = Math.max(r1, row[i]); }
   call++; for (let i = 0; i < n; i++) for (let x = col[i]; x <= end(i); x++) { const k = (x - c0) * 64 + row[i] - r0; if (cells[k] === call) c += HARD; cells[k] = call; }
-  for (let i = 0; i < n; i++) if (p.nodes[i].top) for (let j = 0; j < n; j++) if (j !== i && row[j] <= row[i]) c += HARD;
+  for (let i = 0; i < n; i++) if (p.nodes[i].top) for (let j = 0; j < n; j++) if (j !== i && row[j] <= row[i] && col[j] <= end(i) && end(j) >= col[i]) c += HARD;
   c += (c1 - c0) * 22 + (r1 - r0) * 14; if (p.turns) c += Math.max(0, c1 - c0 + 1 - p.turns) * 400;
 
   if (p.main.length > 1) for (let i = 1; i < p.main.length; i++) { const a = p.main[i - 1], b = p.main[i];
@@ -138,7 +138,7 @@ export function place(p: Problem, keep: number): Cells[] {
       else if (kind === 2) { const j = rnd(n); if (p.cols && col[i] !== col[j]) continue; if (p.lanes) { if (p.nodes[i].lane !== p.nodes[j].lane) continue; } [row[i], row[j]] = [row[j], row[i]]; }
       else if (kind === 3) { const j = rnd(n); if (p.lanes && p.nodes[i].lane !== p.nodes[j].lane) continue; [row[i], row[j]] = [row[j], row[i]]; [col[i], col[j]] = [col[j], col[i]]; }
       else if (kind === 4) col[i] = Math.max(0, Math.min(span, col[i] + (rnd(2) ? 1 : -1)));
-      else if (kind === 5) { if (p.lanes) { const d = rnd(2) ? 1 : -1, c = col[i]; for (let k = 0; k < n; k++) if (col[k] >= c) col[k] = Math.max(0, col[k] + d); } else { const r = row[i], d = rnd(2) ? 1 : -1; for (let k = 0; k < n; k++) if (row[k] >= r) row[k] = Math.max(0, row[k] + d); } }
+      else if (kind === 5) { if (p.lanes) { if (p.cols) continue; const d = rnd(2) ? 1 : -1, c = col[i]; for (let k = 0; k < n; k++) if (col[k] >= c) col[k] = Math.max(0, col[k] + d); } else { const r = row[i], d = rnd(2) ? 1 : -1; for (let k = 0; k < n; k++) if (row[k] >= r) row[k] = Math.max(0, row[k] + d); } }
       else if (kind === 6 && p.groups.length) { const g = rnd(p.groups.length), dr = p.lanes ? 0 : rnd(5) - 2, dc = rnd(3) - 1; for (let k = 0; k < n; k++) { let q = p.nodes[k].group; while (q >= 0 && q !== g) q = p.groups[q].parent; if (q === g) { row[k] = Math.max(0, row[k] + dr); col[k] = Math.max(0, col[k] + dc); } } }
       else { const main = !p.lanes && p.main.length ? p.main : p.ranks[rnd(p.ranks.length || 1)] ?? [i]; if (main === p.main && !p.turns) { const r = rnd(5); for (const k of main) row[k] = r; } else { const d = rnd(2) ? 1 : -1; for (const k of main) col[k] = Math.max(0, col[k] + d); } }
       const slack = 60 * (1 - s / steps), next = cost(p, col, row, now + slack);

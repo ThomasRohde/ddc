@@ -1,0 +1,22 @@
+deployment "Checkout in production"
+about "Three copies of the app run behind the ingress. The database has a standby copy."
+
+zone "Edge"
+  host cdn "Cloud edge" "CDN"
+    artifact "edge-cache" "v1.2"
+zone "Prod, eu-west-1"
+  host ingress "ingress" "POD"
+    artifact "nginx-ingress" "v1.11"
+  host app "app" "POD" copies 3
+    artifact "checkout-api" "v2.4.1"
+    artifact "sidecar-otel" "v0.9"
+zone "Data"
+  host main "rds-primary" "MANAGED" focal "Takes all writes"
+    artifact "postgres" "16.2"
+  host copy "rds-standby" "MANAGED"
+    artifact "postgres" "16.2"
+
+cdn -> ingress "HTTPS:443"
+ingress -> app "HTTP:8080"
+app -> main "TLS:5432"
+main -> copy "WAL STREAM" async
