@@ -22,16 +22,20 @@ The text says what the diagram means. It has no colours, sizes or positions. A s
 
 ## Use
 
-The package is not on npm yet. To use it from this repository, you need Node 22.18 or later:
+You need [Node](https://nodejs.org) 20 or later.
 
 ```sh
-npm install
-npm run build
-node dist/ddc.mjs examples/architecture.dd -o architecture.svg
-node dist/ddc.mjs examples/architecture.dd -o architecture.html --style blueprint
-node dist/ddc.mjs examples/architecture.dd -o architecture.pptx --style signal
-node dist/ddc.mjs check examples/architecture.dd
+npm install -g diagram-design-compiler
+ddc example architecture > payments.dd
+ddc payments.dd
+ddc payments.dd -o payments.html --style blueprint
+ddc payments.dd -o payments.pptx --style signal
+ddc check payments.dd
 ```
+
+The second line writes an example file, so that you have something to change. The third line writes `payments.svg`.
+
+To use it without an installation, write `npx diagram-design-compiler` in place of `ddc`. Do not write `npx ddc` if it is not installed: on npm, the name `ddc` is a different package.
 
 An error has a file name, a line number and a correction that a person or an agent can make:
 
@@ -41,11 +45,11 @@ orders.dd:10: these arrows make a loop: queue -> worker -> queue (lines 9, 10). 
 
 The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for wrong use and 3 for a correct text that this version cannot draw.
 
-`dist/ddc.mjs` is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node 20 or later.
+`dist/ddc.mjs` in the package is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node.
 
 ## Use with an agent
 
-An agent needs only the command. Give it this instruction:
+An agent needs only the command. Install it, and give the agent this instruction:
 
 > To draw a diagram, run `ddc help` and follow the steps.
 
@@ -85,6 +89,7 @@ From TypeScript or JavaScript:
 ```ts
 import { compile } from 'diagram-design-compiler';
 
+const text = 'architecture "Payments"\n...'; // the text of a diagram
 const result = compile(text, { style: 'signal' });
 if (result.ok) console.log(result.svg); // also result.html, and result.pptx() for the bytes of a PowerPoint file
 else console.log(result.errors); // [{ line, msg }]
@@ -127,7 +132,15 @@ Two limits are there on purpose. They are design rules of diagram-design:
 
 ## Work on the code
 
-See [CLAUDE.md](CLAUDE.md) for the structure and for the steps to add a diagram type.
+You need Node 22.18 or later:
+
+```sh
+npm install
+npm run build
+node dist/ddc.mjs examples/architecture.dd -o architecture.svg
+```
+
+See [CLAUDE.md](CLAUDE.md) for the structure, for the steps to add a diagram type and for the steps to make a release.
 
 ## Thanks
 

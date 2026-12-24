@@ -5,6 +5,7 @@ npm run typecheck
 npm test            # needs Python 3 for the scripts in test/vendor
 npm run gallery     # after a change to a drawing: look at docs/gallery, then commit it
 npm run reference   # after a change to src/language/grammar.ts or src/help.ts
+npm run try-package # packs the package, installs it in an empty folder and uses it
 npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
 ```
 
@@ -46,6 +47,14 @@ In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so t
 The language already has all types of diagram-design. For a different type, first add it to `grammar.ts` (with an empty `from`), add its rules to `check.ts` and write an example. Then write `src/layout/<type>.ts` and add it to `src/layout/index.ts`. Use roles that exist, if they fit. If you add a role in `src/scene.ts`, TypeScript shows each place in the base style that needs it. Then run `npm run gallery` and look at the result in all styles.
 
 If diagram-design has a `verify-*` script for the type, copy it to `test/vendor` and add it to `test/original.test.ts`.
+
+## Make a release
+
+1. Change the version with `npm version <version> --no-git-tag-version`, and merge that to main.
+2. Push a tag with the same version, such as `v0.1.0`. `.github/workflows/release.yml` tests the package on Linux, macOS and Windows, and makes a GitHub release with the `.tgz` file.
+3. An owner of the npm package publishes that file: `npm publish <address of the .tgz file>`. npm asks for the second factor. The workflow has no npm token.
+
+npm shows the README of the published version, so correct the README before the tag.
 
 ## Why there is no layout library
 

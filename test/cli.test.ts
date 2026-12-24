@@ -21,6 +21,10 @@ test('writes SVG, HTML and PowerPoint', () => {
 test('reads the terminal input and writes to the terminal', () => {
   const r = ddc(['-'], fs.readFileSync(path.join(root, 'examples/gantt.dd'), 'utf8')); assert.equal(r.status, 0); assert.match(r.stdout, /<\/svg>\s*$/);
 });
+test('reads the UTF-16 file that Windows PowerShell 5 writes', () => {
+  fs.writeFileSync(at('wide.dd'), '\uFEFF' + fs.readFileSync(path.join(root, 'examples/gantt.dd'), 'utf8').replace(/\n/g, '\r\n'), 'utf16le');
+  const r = ddc([at('wide.dd'), '-o', '-']); assert.equal(r.status, 0, r.stderr);
+});
 test('an error in a diagram gives exit code 1 and no file', () => {
   fs.writeFileSync(at('bad.dd'), 'sequnce "x"\nabout "y"\n');
   const r = ddc([at('bad.dd')]); assert.equal(r.status, 1); assert.match(r.stderr, /bad\.dd:1: .*Did you mean "sequence"/); assert.equal(fs.existsSync(at('bad.svg')), false);
