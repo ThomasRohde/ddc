@@ -34,7 +34,7 @@ Give each picture 1 (bad) to 5 (very good) for:
 - correct: it has all the facts of the request, and no invented or changed facts. A part that is put together with another part or left out is a loss.
 - readable: a reader understands it quickly. Look for text that is cut, small or on a line, for lines that cross or are hard to follow, and for bad use of space.
 - look: it looks well made.
-List each defect that you can see, in a few words. Then say which picture you would give to the reader. The title is not in the pictures, so ignore that. Do not guess how the pictures were made.`;
+List each defect that you can see, in a few words. Then say which picture you would give to the reader. The title and the headings are not in the pictures, so ignore that. Do not guess how the pictures were made.`;
     const r = spawnSync('claude', ['-p', '--model', o.model, '--effort', 'medium', '--output-format', 'stream-json', '--verbose', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence', '--permission-prompts', 'none', '--tools', 'Read', '--allowedTools', 'Read', '--json-schema', schema], { cwd: dir, input: prompt, encoding: 'utf8', maxBuffer: 1e9 });
     const end = r.stdout.split('\n').filter(l => l.includes('"type":"result"')).map(l => JSON.parse(l)).at(-1);
     if (!end?.structured_output) { console.log(`${id}: no answer. ${end?.result ?? r.stderr}`); continue; }

@@ -23,7 +23,9 @@ with sync_playwright() as p:
         drawings[0].screenshot(path=target)
     else:
         pictures = [(base64.b64encode(d.screenshot()).decode(), d.bounding_box()["width"]) for d in drawings]
-        page.set_content('<body style="margin:0;background:#fff"><div style="display:inline-block">' + "".join(
+        # The space beside a narrow drawing has the colour of the page, as the reader sees it.
+        ground = page.evaluate("getComputedStyle(document.body).backgroundColor")
+        page.set_content(f'<body style="margin:0;background:{ground}"><div style="display:inline-block">' + "".join(
             f'<img src="data:image/png;base64,{data}" style="display:block;width:{width}px;margin-bottom:24px">' for data, width in pictures))
         page.wait_for_function("[...document.images].every(i => i.complete)")
         page.locator("div").screenshot(path=target)
