@@ -32,7 +32,7 @@ const original = files.filter(f => f.style === 'editorial');
 test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && f.name !== 'waterfall-numbers').map(f => f.file)));
 test('verify-architecture-containment', () => run('scripts/verify-architecture-containment.py', original.filter(f => /^(containment|two-networks)$/.test(f.name)).map(f => f.file)));
 // The original needs a compartment in SBGN. This language does not, so one case is not in the list.
-for (const type of ['sankey', 'streamgraph', 'axonometric-plan', 'sbgn']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
+for (const type of ['sankey', 'streamgraph', 'axonometric-plan', 'sbgn', 'exploded']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
 // This script reads the colour of the paper from the page, and this program writes the colour itself in each place.
 test('verify-service-blueprint', () => run('scripts/verify-service-blueprint.py', original.filter(f => f.type === 'service-blueprint').map(f => { const copy = f.file.replace(/\.html$/, '-named.html'); fs.writeFileSync(copy, fs.readFileSync(f.file, 'utf8').replace('<style>', '<style>\n:root { --color-paper: #f5f5f5; --color-accent: #bf4520; }')); return copy; })));
 // The names of near points in "slope-near" move away from their points and get a thin line to them. The original needs a gap between the points. A ridge in the original starts and ends at zero, but this language has no such rule. The names of narrow columns in "mekko-eight" move apart too.

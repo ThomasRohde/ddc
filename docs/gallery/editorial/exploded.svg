@@ -1,0 +1,64 @@
+<svg viewBox="0 0 656 524" width="656" height="524" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="exploded-title exploded-desc">
+<title id="exploded-title">Inside the sensor</title>
+<desc id="exploded-desc">The battery and the logic board are side by side, in one housing.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<g data-exploded="" data-gap="120" data-origin="208 404">
+<line x1="31.13" y1="353.13" x2="31.13" y2="99.25" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3" data-role="trace"/>
+<line x1="384.87" y1="399.38" x2="384.87" y2="145.5" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3" data-role="trace"/>
+<g data-part="housing" data-name="Housing" data-rect="-115.62 -69.37 115.63 69.38 13.88" data-z="0" data-t="27.75" data-level="0">
+<path d="M 31.13 353.13 A 19.63 9.81 0 0 1 36.88 346.19 L 147.87 290.7 A 19.63 9.81 0 0 1 175.63 290.7 L 379.12 392.44 A 19.63 9.81 0 0 1 384.87 399.38 L 384.87 427.13 A 19.63 9.81 0 0 1 379.12 434.07 L 268.13 489.57 A 19.63 9.81 0 0 1 240.37 489.57 L 36.88 387.82 A 19.63 9.81 0 0 1 31.13 380.88 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 31.13 353.13 A 19.63 9.81 0 0 0 36.88 360.07 L 240.37 461.82 A 19.63 9.81 0 0 0 254.25 464.69 L 254.25 492.44 A 19.63 9.81 0 0 1 240.37 489.57 L 36.88 387.82 A 19.63 9.81 0 0 1 31.13 380.88 Z" fill="rgba(45,49,66,0.07)"/>
+<path d="M 254.25 464.69 A 19.63 9.81 0 0 0 268.13 461.82 L 379.12 406.32 A 19.63 9.81 0 0 0 384.87 399.38 L 384.87 427.13 A 19.63 9.81 0 0 1 379.12 434.07 L 268.13 489.57 A 19.63 9.81 0 0 1 254.25 492.44 Z" fill="rgba(45,49,66,0.15)"/>
+<path d="M 31.13 353.13 A 19.63 9.81 0 0 0 36.88 360.07 L 240.37 461.82 A 19.63 9.81 0 0 0 268.13 461.82 L 379.12 406.32 A 19.63 9.81 0 0 0 384.87 399.38" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-role="label">
+<line x1="390.87" y1="413.25" x2="445" y2="413.25" stroke="rgba(45,49,66,0.60)" stroke-width="1.2" data-role="leader"/>
+<circle cx="384.87" cy="413.25" r="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="457" y="418.85" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-role="name">Housing</text>
+<text x="457" y="434.63" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">aluminium</text>
+</g>
+</g>
+<g data-part="battery" data-name="Battery" data-rect="-106.28 -57.81 -2.22 57.81 0" data-z="147.75" data-t="13.88" data-level="1">
+<path d="M 43.91 218.14 L 43.91 218.14 L 159.53 160.32 L 159.53 160.32 L 263.59 212.36 L 263.59 212.36 L 263.59 226.24 L 263.59 226.24 L 147.97 284.05 L 147.97 284.05 L 43.91 232.02 L 43.91 232.02 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 43.91 218.14 L 43.91 218.14 L 147.97 270.17 L 147.97 270.17 L 147.97 284.05 L 147.97 284.05 L 43.91 232.02 L 43.91 232.02 Z" fill="rgba(45,49,66,0.07)"/>
+<path d="M 147.97 270.17 L 147.97 270.17 L 263.59 212.36 L 263.59 212.36 L 263.59 226.24 L 263.59 226.24 L 147.97 284.05 L 147.97 284.05 Z" fill="rgba(45,49,66,0.15)"/>
+<path d="M 43.91 218.14 L 43.91 218.14 L 147.97 270.17 L 147.97 270.17 L 263.59 212.36 L 263.59 212.36 M 147.97 270.17 L 147.97 284.05" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-role="label">
+<line x1="269.59" y1="219.3" x2="445" y2="219.3" stroke="rgba(45,49,66,0.60)" stroke-width="1.2" data-role="leader"/>
+<circle cx="263.59" cy="219.3" r="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="457" y="224.9" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-role="name">Battery</text>
+<text x="457" y="240.68" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">1200 mAh</text>
+</g>
+</g>
+<g data-part="logic-board" data-name="Logic board" data-rect="13.78 -57.81 106.28 57.81 0" data-z="147.75" data-t="4.63" data-level="1" data-focal="true">
+<path d="M 163.97 287.42 L 163.97 287.42 L 279.59 229.61 L 279.59 229.61 L 372.09 275.86 L 372.09 275.86 L 372.09 280.49 L 372.09 280.49 L 256.47 338.3 L 256.47 338.3 L 163.97 292.05 L 163.97 292.05 Z" fill="#ffffff" stroke="#bf4520" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 163.97 287.42 L 163.97 287.42 L 256.47 333.67 L 256.47 333.67 L 256.47 338.3 L 256.47 338.3 L 163.97 292.05 L 163.97 292.05 Z" fill="rgba(191,69,32,0.20)"/>
+<path d="M 256.47 333.67 L 256.47 333.67 L 372.09 275.86 L 372.09 275.86 L 372.09 280.49 L 372.09 280.49 L 256.47 338.3 L 256.47 338.3 Z" fill="rgba(191,69,32,0.32)"/>
+<path d="M 163.97 287.42 L 163.97 287.42 L 256.47 333.67 L 256.47 333.67 L 372.09 275.86 L 372.09 275.86 M 256.47 333.67 L 256.47 338.3" fill="none" stroke="rgba(191,69,32,0.70)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M 251.84 248.1 L 251.84 248.1 L 279.59 234.23 L 279.59 234.23 L 307.34 248.1 L 307.34 248.1 L 307.34 252.73 L 307.34 252.73 L 279.59 266.61 L 279.59 266.61 L 251.84 252.73 L 251.84 252.73 Z" fill="#ffffff" stroke="#bf4520" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M 251.84 248.1 L 251.84 248.1 L 279.59 261.98 L 279.59 261.98 L 279.59 266.61 L 279.59 266.61 L 251.84 252.73 L 251.84 252.73 Z" fill="rgba(191,69,32,0.20)"/>
+<path d="M 279.59 261.98 L 279.59 261.98 L 307.34 248.1 L 307.34 248.1 L 307.34 252.73 L 307.34 252.73 L 279.59 266.61 L 279.59 266.61 Z" fill="rgba(191,69,32,0.32)"/>
+<path d="M 251.84 248.1 L 251.84 248.1 L 279.59 261.98 L 279.59 261.98 L 307.34 248.1 L 307.34 248.1 M 279.59 261.98 L 279.59 266.61" fill="none" stroke="rgba(191,69,32,0.70)" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-role="label">
+<line x1="378.09" y1="278.17" x2="445" y2="278.17" stroke="#bf4520" stroke-width="1.4" data-role="leader"/>
+<circle cx="372.09" cy="278.17" r="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<text x="457" y="283.77" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-role="name">Logic board</text>
+<text x="457" y="299.55" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">nRF52</text>
+<text x="457" y="312.05" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">with Radio</text>
+<text x="457" y="325.95" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">It sends the measurements</text>
+</g>
+</g>
+<g data-part="lid" data-name="Lid" data-rect="-115.62 -69.37 115.63 69.38 13.88" data-z="281.63" data-t="6.94" data-level="2">
+<path d="M 31.13 92.31 A 19.63 9.81 0 0 1 36.88 85.37 L 147.87 29.88 A 19.63 9.81 0 0 1 175.63 29.88 L 379.12 131.62 A 19.63 9.81 0 0 1 384.87 138.56 L 384.87 145.5 A 19.63 9.81 0 0 1 379.12 152.44 L 268.13 207.94 A 19.63 9.81 0 0 1 240.37 207.94 L 36.88 106.19 A 19.63 9.81 0 0 1 31.13 99.25 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 31.13 92.31 A 19.63 9.81 0 0 0 36.88 99.25 L 240.37 201 A 19.63 9.81 0 0 0 254.25 203.87 L 254.25 210.81 A 19.63 9.81 0 0 1 240.37 207.94 L 36.88 106.19 A 19.63 9.81 0 0 1 31.13 99.25 Z" fill="rgba(45,49,66,0.07)"/>
+<path d="M 254.25 203.87 A 19.63 9.81 0 0 0 268.13 201 L 379.12 145.5 A 19.63 9.81 0 0 0 384.87 138.56 L 384.87 145.5 A 19.63 9.81 0 0 1 379.12 152.44 L 268.13 207.94 A 19.63 9.81 0 0 1 254.25 210.81 Z" fill="rgba(45,49,66,0.15)"/>
+<path d="M 31.13 92.31 A 19.63 9.81 0 0 0 36.88 99.25 L 240.37 201 A 19.63 9.81 0 0 0 268.13 201 L 379.12 145.5 A 19.63 9.81 0 0 0 384.87 138.56" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-role="label">
+<line x1="390.87" y1="142.03" x2="445" y2="142.03" stroke="rgba(45,49,66,0.60)" stroke-width="1.2" data-role="leader"/>
+<circle cx="384.87" cy="142.03" r="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="457" y="147.63" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-role="name">Lid</text>
+<text x="457" y="163.4" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">plastic</text>
+</g>
+</g>
+</g>
+</svg>

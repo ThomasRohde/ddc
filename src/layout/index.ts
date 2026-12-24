@@ -7,6 +7,7 @@ import type { Layout } from './common.ts';
 import { dbSchema } from './db-schema.ts';
 import { dependency } from './dependency.ts';
 import { eventModeling } from './event-modeling.ts';
+import { exploded } from './exploded.ts';
 import { fishbone } from './fishbone.ts';
 import { flowchart } from './flowchart.ts';
 import { gantt } from './gantt.ts';
@@ -18,6 +19,7 @@ import { nested } from './nested.ts';
 import { packetStructure } from './packet-structure.ts';
 import { procedureChart } from './procedure-chart.ts';
 import { funnel, layers, pyramid } from './pyramid.ts';
+import { quadrant, scenarios } from './position.ts';
 import { requirementTraceability } from './requirement-traceability.ts';
 import { routeStrip } from './route-strip.ts';
 import { polar, radar } from './round.ts';
@@ -43,4 +45,5 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,
   scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
   timeline, 'route-strip': routeStrip, steps, 'git-graph': gitGraph, 'procedure-chart': procedureChart, 'event-modeling': eventModeling,
-  heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar };
+  heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
+  quadrant, scenarios, exploded };

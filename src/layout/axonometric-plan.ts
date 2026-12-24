@@ -5,7 +5,7 @@ import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 
 /** A footprint on the plate, with round corners of radius `r`. */
-type Foot = { x0: number; y0: number; x1: number; y1: number; r: number };
+export type Foot = { x0: number; y0: number; x1: number; y1: number; r: number };
 type Solid = { foot: Foot; z: number; h: number; kind: 'wall' | 'furniture' | 'building' | 'tree' | 'rack'; name?: string; label?: string; focal: boolean };
 
 const SPAN = 720, SLAB = 6, WALL = 22, TRUNK = 8, S2 = Math.SQRT2, S = Math.SQRT1_2, r2 = (v: number) => Math.round(v * 100) / 100;
@@ -26,7 +26,7 @@ function walk(f: Foot, a: number, b: number, z: number): Path {
 const M = (p: Pt): Path[0] => ['M', p.x, p.y], L = (p: Pt): Path[0] => ['L', p.x, p.y];
 const flat = (f: Foot, z: number): Path => [M(point(f, 0, z, 0)), ...walk(f, 0, 8, z), ['Z']];
 /** The outline of a solid, its two visible sides and its top edge. */
-function prism(f: Foot, z: number, top: number, focal = false): Mark[] {
+export function prism(f: Foot, z: number, top: number, focal = false): Mark[] {
   const lt = point(f, 3, top), ft = point(f, 1, top), rt = point(f, -1, top), fb = point(f, 1, z), rb = point(f, -1, z);
   return [
     { t: 'area', role: 'solid', focal, data: { role: 'silhouette' }, path: [M(lt), ...walk(f, 3, 7, top), L(rb), ...walk(f, -1, 3, z), ['Z']] },
@@ -35,7 +35,7 @@ function prism(f: Foot, z: number, top: number, focal = false): Mark[] {
     { t: 'area', role: 'edge', focal, path: [M(lt), ...walk(f, 3, -1, top), ...(f.r ? [] : [M(ft), L(fb)])] },
   ];
 }
-const rect = (f: Foot) => [f.x0, f.y0, f.x1, f.y1, f.r].map(r2).join(' ');
+export const rect = (f: Foot) => [f.x0, f.y0, f.x1, f.y1, f.r].map(r2).join(' ');
 /** The part of the drawing that a solid covers. */
 const cover = (s: Solid): Box => { const f = s.foot, x = f.x0 - f.y1, y = (f.x0 + f.y0) / 2 - s.z - s.h; return { x, y, w: f.x1 - f.y0 - x, h: (f.x1 + f.y1) / 2 - s.z - y }; };
 const touch = (a: Foot, b: Foot) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;

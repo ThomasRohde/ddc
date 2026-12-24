@@ -302,6 +302,26 @@ Source: [`event-modeling.dd`](../../examples/event-modeling.dd)
 
 ![event-modeling in the signal style](signal/event-modeling.svg)
 
+## exploded
+
+Source: [`exploded.dd`](../../examples/exploded.dd)
+
+**editorial**
+
+![exploded in the editorial style](editorial/exploded.svg)
+
+**editorial-dark**
+
+![exploded in the editorial-dark style](editorial-dark/exploded.svg)
+
+**blueprint**
+
+![exploded in the blueprint style](blueprint/exploded.svg)
+
+**signal**
+
+![exploded in the signal style](signal/exploded.svg)
+
 ## fishbone
 
 Source: [`fishbone.dd`](../../examples/fishbone.dd)
@@ -642,6 +662,26 @@ Source: [`pyramid.dd`](../../examples/pyramid.dd)
 
 ![pyramid in the signal style](signal/pyramid.svg)
 
+## quadrant
+
+Source: [`quadrant.dd`](../../examples/quadrant.dd)
+
+**editorial**
+
+![quadrant in the editorial style](editorial/quadrant.svg)
+
+**editorial-dark**
+
+![quadrant in the editorial-dark style](editorial-dark/quadrant.svg)
+
+**blueprint**
+
+![quadrant in the blueprint style](blueprint/quadrant.svg)
+
+**signal**
+
+![quadrant in the signal style](signal/quadrant.svg)
+
 ## radar
 
 Source: [`radar.dd`](../../examples/radar.dd)
@@ -781,6 +821,26 @@ Source: [`scatter.dd`](../../examples/scatter.dd)
 **signal**
 
 ![scatter in the signal style](signal/scatter.svg)
+
+## scenarios
+
+Source: [`scenarios.dd`](../../examples/scenarios.dd)
+
+**editorial**
+
+![scenarios in the editorial style](editorial/scenarios.svg)
+
+**editorial-dark**
+
+![scenarios in the editorial-dark style](editorial-dark/scenarios.svg)
+
+**blueprint**
+
+![scenarios in the blueprint style](blueprint/scenarios.svg)
+
+**signal**
+
+![scenarios in the signal style](signal/scenarios.svg)
 
 ## sequence
 
