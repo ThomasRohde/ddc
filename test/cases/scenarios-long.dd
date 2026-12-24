@@ -1,0 +1,9 @@
+scenarios "How will customers use the bank in 2035?"
+about "Four futures. Trust and rules decide which one comes."
+x "Customers trust few companies" "Customers trust many companies"
+y "Loose rules" "Strict rules for data"
+
+scenario top-left "The careful bank" "Customers keep one bank for life. The bank sells few products, and each one has a human adviser."
+scenario top-right "The open network" "Customers share data with many companies. Each company must show how it uses the data." focal "Our plan works best here"
+scenario bottom-left "The closed gardens" "Two large technology companies have the customers. Banks become suppliers without a brand."
+scenario bottom-right "The free market" "Software agents move money each day to the best price. Loyalty has no value."

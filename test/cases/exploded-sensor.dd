@@ -1,0 +1,9 @@
+exploded "What is inside the door sensor?"
+about "Five parts in one small case. The battery is the part that people change."
+part "Base plate" "with two screws" size 60 60 6 corner 8
+part "Coin cell" "CR2032, 3 volts" size 40 40 8 round focal "Change it every second year"
+part "Circuit board" "Zigbee radio" size 56 56 3 corner 6
+  detail "Reed switch" size 20 5 4 at 6 8
+  detail "Button" size 8 8 5 at 38 36 round
+part "Light guide" size 12 12 6 round
+part "Cover" "white plastic" size 60 60 14 corner 8
