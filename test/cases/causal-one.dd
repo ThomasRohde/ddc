@@ -1,0 +1,10 @@
+causal-loop "Room temperature"
+about "A heater with a thermostat."
+
+factor gap "Difference from the goal"
+factor heat "Heat"
+
+gap -> heat same delay
+heat -> gap opposite
+
+loop "Thermostat" gap heat

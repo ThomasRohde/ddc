@@ -11,7 +11,7 @@
 export type Stmt = { p: string; in?: string[] };          // `in` is the list of permitted parents; '' is the top level
 export type Limit = { of: string[]; max?: number; min?: number; noun?: string; fix?: string };
 export type Type = {
-  family: string; from: string; use: string; note?: string;               // `from` is the reference file in diagram-design
+  family: string; from: string; use: string; note?: string;               // `from` is the reference file in diagram-design. It is empty if the type is not from there
   stmts: Stmt[]; link?: string; loop?: boolean; hints?: boolean;
   full?: string[];                                         // blocks that must not be empty
   links?: number; label?: number; focal?: number; limits?: Limit[];
@@ -91,6 +91,8 @@ export const TYPES: Record<string, Type> = {
     stmts: [s('unit text'), s('task id text num')], link: '', loop: true, links: 12, focal: 0, limits: [lim('unit', 1, 1), lim('task', 2, 8)] },
   wardley: { family: G, from: 'wardley', use: 'How visible and how mature each component is. Values are from 0 to 1.', note: '`visible 1` is near the user. `evolution 0` is new, and `evolution 1` is a common product. `to` is where the component moves.',
     stmts: [s('component id text text? visible:num evolution:num [to:num]')], link: '', links: 12, focal: 0, limits: [lim('component', 2, 9)] },
+  'causal-loop': { family: G, from: '', use: 'Factors that change each other, in loops. The program finds which loops grow and which loops limit.', note: '`a -> b same`: if a goes up, b goes up. `opposite`: if a goes up, b goes down. `delay`: the effect comes late. A factor is a quantity that can go up or down: "Trust", not "Trust is lost". A `loop` line gives a loop its name and its factors in the order of the arrows. The program writes R (reinforcing) or B (balancing), so do not write it.',
+    stmts: [s('factor id text {focal}'), s('loop text refs')], link: 'same|opposite {delay}', links: 14, focal: 1, limits: [lim('factor', 2, 9), lim('loop', 1, 4)] },
 
   // ---------------------------------------------------------------- Time and order
   sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
@@ -128,6 +130,10 @@ export const TYPES: Record<string, Type> = {
   layers: { family: B, from: 'layers', use: 'Layers from top to bottom.', stmts: [s('axis text'), s('layer text text? [tag:text] {focal}')], focal: 1, limits: [lim('layer', 3, 6), lim('axis', 0, 1)] },
   fishbone: { family: B, from: 'fishbone', use: 'The causes of one effect.', stmts: [s('effect text'), s('category text {focal}'), s('cause text', 'category')], full: ['category'], focal: 1, limits: [lim('effect', 1, 1), lim('category', 2, 6)] },
   'packet-structure': { family: B, from: 'packet-structure', use: 'The bit fields of a header.', note: '`bits` is the width of one row, not the total length. A 32-bit header with one more 32-bit field has `bits 32` and two rows. Write the fields in order. They must fill each row. `source` tells where the format comes from, or "Illustrative".', stmts: [s('bits num'), s('source text'), s('field text num {focal}')], focal: 1, limits: [lim('bits', 1, 1), lim('source', 1, 1), lim('field', 1, 9)] },
+  raci: { family: B, from: '', use: 'Who does each task, who answers for it, who gives advice and who is told.', note: '`responsible`: does the work. `accountable`: answers for the result, exactly one role for each task. `consulted`: gives advice before. `informed`: is told after. The same role can be `responsible` and `accountable`.',
+    stmts: [s('role id text text?'), s('task text {focal}'), ...['responsible', 'accountable', 'consulted', 'informed'].map(k => s(`${k} refs`, 'task'))], full: ['task'], focal: 1, limits: [lim('role', 2, 7), lim('task', 2, 12)] },
+  comparison: { family: B, from: '', use: 'Options, compared on some criteria. The marks are from 0 to 4 quarters.', note: 'Each criterion has one number for each option, in the order of the `option` lines. 4 is always good for the reader, so write "Low cost" and not "Cost". Put `focal` on the option that you choose.',
+    stmts: [s('option text text? {focal}'), s('criterion text text? nums')], focal: 1, limits: [lim('option', 2, 6), lim('criterion', 2, 10, 'criteria')] },
 
   // ---------------------------------------------------------------- Hierarchy and sets
   tree: { family: H, from: 'tree', use: 'A hierarchy. The indent shows the parent.', stmts: [s('node text text? {focal}', '', 'node')], focal: 1, limits: [lim('node', 2)] },
@@ -136,6 +142,12 @@ export const TYPES: Record<string, Type> = {
   venn: { family: H, from: 'venn', use: 'What two or three sets have in common.', stmts: [s('set id text text? [size:num]'), s('overlap refs text {focal}')], focal: 1, limits: [lim('set', 2, 3)] },
   pyramid: { family: H, from: 'pyramid', use: 'Levels, with the most important at the top.', stmts: [s('axis text'), s('layer text text? {focal}')], focal: 1, limits: [lim('layer', 3, 6)] },
   funnel: { family: H, from: 'pyramid', use: 'How many are left after each stage.', stmts: [s('unit text'), s('stage text num {focal}')], focal: 1, limits: [lim('unit', 1, 1), lim('stage', 3, 6)] },
+  'capability-map': { family: H, from: '', use: 'What an organisation must be able to do, in groups. All capabilities have the same size.', note: 'A capability is a thing, not a task: "Credit scoring", not "Score the credit". `scale "Maturity" 5` gives each capability a level from 0 to 5. Leave out `level` if you do not know it.',
+    stmts: [s('scale text num'), s('group text {focal}', '', 'group'), s('capability text [level:num] {focal}', '', 'group')], full: ['group'], limits: [lim('scale', 0, 1), lim('capability', 3, 60, 'capabilities')] },
+  mindmap: { family: H, from: '', use: 'Ideas around one subject.', note: 'The order of the branches is clockwise from the top right. Write one to three words for each branch.',
+    stmts: [s('centre text'), s('branch text {focal}', '', 'branch')], focal: 1, limits: [lim('centre', 1, 1), lim('branch', 3, 40, 'branches')] },
+  'decision-tree': { family: H, from: '', use: 'Options with uncertain results. The program calculates the expected values and marks the best option.', note: '`p` is the probability, from 0 to 1, and `value` is the result in the unit. Write a loss as a negative number. `cost` is what the option costs in each case, and the program subtracts it. The values are facts: do not invent them.',
+    stmts: [s('unit text'), s('decision text'), s('option text [cost:num]', 'decision'), s('outcome text p:num value:num', 'option')], full: ['decision', 'option'], focal: 0, limits: [lim('unit', 1, 1), lim('decision', 1, 1), lim('option', 2, 5), lim('outcome', 2, 15)] },
 
   // ---------------------------------------------------------------- Charts
   bar: { family: D, from: 'bar', use: 'One value, or two values, for each category.', ...table('bar text nums {focal}', { limits: [lim('unit', 1, 1), lim('bar', 2, 8)] }) } as Type,

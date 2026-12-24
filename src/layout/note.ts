@@ -32,12 +32,12 @@ function used(marks: Mark[], s: Style): Box[] {
 
 type Place = { lines: string[]; box: Box; anchor: 'start' | 'middle' | 'end'; cost: number };
 /** The best clear place beside, below or above `at`. */
-function clear(text: string, at: Box, d: Drawing, s: Style): Place | null {
+function clear(text: string, at: Box, d: Drawing, s: Style, side?: 'right'): Place | null {
   const full = used(d.marks, s), lh = lineHeight(s, 'note'), wide = at.w > 2.5 * at.h, one = [text], two = wrap(s, 'note', text, Math.max(at.w, textWidth(s, 'note', text) * 0.62)), out: Place[] = [], right = d.area.x + d.area.w, bottom = d.area.y + d.area.h;
   for (const lines of two.length === 2 ? [one, two] : [one]) { const w = Math.ceil(Math.max(...lines.map(l => textWidth(s, 'note', l)))), h = Math.ceil(lines.length * lh), k = lines.length - 1, y = at.y + (at.h - h) / 2;
     const add = (x: number, y: number, anchor: Place['anchor'], cost: number) => { const box = { x, y, w, h }; if (full.some(o => overlaps(box, o, 4))) return;
       const over = Math.max(0, d.area.x - x) + Math.max(0, x + w - right) + 1.5 * (Math.max(0, d.area.y - y) + Math.max(0, y + h - bottom)); if (!(over && d.framed)) out.push({ lines, box, anchor, cost: cost + k * 6 + over * 0.6 }); };
-    add(at.x + at.w + 12, y, 'start', wide ? 0 : 14); add(at.x - 12 - w, y, 'end', wide ? 20 : 24);
+    add(at.x + at.w + 12, y, 'start', wide ? 0 : 14); if (side) continue; add(at.x - 12 - w, y, 'end', wide ? 20 : 24);
     for (const [y, c] of [[at.y + at.h + 8, 0], [at.y - 8 - h, 4]]) { add(at.x + (at.w - w) / 2, y, 'middle', c + 6); add(at.x, y, 'start', c + 8); add(at.x + at.w - w, y, 'end', c + 10); } }
   return out.sort((a, b) => a.cost - b.cost)[0] ?? null;
 }
@@ -48,7 +48,7 @@ export function explain(d: Drawing, m: Model, s: Style): Drawing {
   const flat = (list: Mark[]): Mark[] => list.flatMap(q => q.t === 'group' && !q.at ? flat(q.marks) : [q]), boxes = flat(marks).flatMap(q => q.t === 'box' && q.focal && q.role !== 'tag' ? [q] : []);
   for (const link of [false, true]) { const list: (Item | Link)[] = (link ? m.links : m.items).filter(x => isFocal(x) || !link && 'focal' in x.props), left: string[] = [];
     for (const x of list) { const why = x.props.why as string | undefined; if (!why) continue;
-      const own = d.notes?.find(n => n.line === x.line); if (own && !own.at) continue; const at = own?.at ?? (link ? undefined : (boxes.find(b => b.name?.join(' ') === x.args[0]) ?? (list.length === 1 && boxes.length === 1 ? boxes[0] : undefined))?.box), place = at && clear(why, at, { ...d, marks, area }, s);
+      const own = d.notes?.find(n => n.line === x.line); if (own && !own.at) continue; const at = own?.at ?? (link ? undefined : (boxes.find(b => b.name?.join(' ') === x.args[0]) ?? (list.length === 1 && boxes.length === 1 ? boxes[0] : undefined))?.box), place = at && clear(why, at, { ...d, marks, area }, s, own?.side);
       if (!place) { left.push(why); continue; }
       const { box: b, anchor } = place; place.lines.forEach((t, i) => marks.push(textMark('note', t, b.x + (anchor === 'middle' ? b.w / 2 : anchor === 'end' ? b.w : 0), Math.round(b.y + (i + 0.78) * lineHeight(s, 'note')), { anchor, focal: true })));
       const x2 = Math.max(area.x + area.w, b.x + b.w), y2 = Math.max(area.y + area.h, b.y + b.h); area.x = Math.min(area.x, b.x); area.y = Math.min(area.y, b.y); area.w = x2 - area.x; area.h = snap(y2 - area.y); }

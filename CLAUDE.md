@@ -23,6 +23,8 @@ Architecture and swimlane use the same three parts: `place.ts` tries positions f
 
 `note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`. The entry of the legend is the one with `focal`.
 
+`src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
+
 ## Rules
 
 - The same text must give the same drawing on all computers. Do not use `Math.random`, the date, the locale or measured text. Use `textWidth`.
@@ -34,7 +36,7 @@ Architecture and swimlane use the same three parts: `place.ts` tries positions f
 
 ## Add a diagram type
 
-The language already has the type. Write `src/layout/<type>.ts` and add it to `src/layout/index.ts`. Use roles that exist, if they fit. If you add a role in `src/scene.ts`, TypeScript shows each place in the base style that needs it. Then run `npm run gallery` and look at the result in all styles.
+The language already has all types of diagram-design. For a different type, first add it to `grammar.ts` (with an empty `from`), add its rules to `check.ts` and write an example. Then write `src/layout/<type>.ts` and add it to `src/layout/index.ts`. Use roles that exist, if they fit. If you add a role in `src/scene.ts`, TypeScript shows each place in the base style that needs it. Then run `npm run gallery` and look at the result in all styles.
 
 If diagram-design has a `verify-*` script for the type, copy it to `test/vendor` and add it to `test/original.test.ts`.
 

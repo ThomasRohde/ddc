@@ -182,6 +182,66 @@ Source: [`bump.dd`](../../examples/bump.dd)
 
 ![bump in the signal style](signal/bump.svg)
 
+## capability-map
+
+Source: [`capability-map.dd`](../../examples/capability-map.dd)
+
+**editorial**
+
+![capability-map in the editorial style](editorial/capability-map.svg)
+
+**editorial-dark**
+
+![capability-map in the editorial-dark style](editorial-dark/capability-map.svg)
+
+**blueprint**
+
+![capability-map in the blueprint style](blueprint/capability-map.svg)
+
+**signal**
+
+![capability-map in the signal style](signal/capability-map.svg)
+
+## causal-loop
+
+Source: [`causal-loop.dd`](../../examples/causal-loop.dd)
+
+**editorial**
+
+![causal-loop in the editorial style](editorial/causal-loop.svg)
+
+**editorial-dark**
+
+![causal-loop in the editorial-dark style](editorial-dark/causal-loop.svg)
+
+**blueprint**
+
+![causal-loop in the blueprint style](blueprint/causal-loop.svg)
+
+**signal**
+
+![causal-loop in the signal style](signal/causal-loop.svg)
+
+## comparison
+
+Source: [`comparison.dd`](../../examples/comparison.dd)
+
+**editorial**
+
+![comparison in the editorial style](editorial/comparison.svg)
+
+**editorial-dark**
+
+![comparison in the editorial-dark style](editorial-dark/comparison.svg)
+
+**blueprint**
+
+![comparison in the blueprint style](blueprint/comparison.svg)
+
+**signal**
+
+![comparison in the signal style](signal/comparison.svg)
+
 ## containment
 
 Source: [`containment.dd`](../../examples/containment.dd)
@@ -221,6 +281,26 @@ Source: [`db-schema.dd`](../../examples/db-schema.dd)
 **signal**
 
 ![db-schema in the signal style](signal/db-schema.svg)
+
+## decision-tree
+
+Source: [`decision-tree.dd`](../../examples/decision-tree.dd)
+
+**editorial**
+
+![decision-tree in the editorial style](editorial/decision-tree.svg)
+
+**editorial-dark**
+
+![decision-tree in the editorial-dark style](editorial-dark/decision-tree.svg)
+
+**blueprint**
+
+![decision-tree in the blueprint style](blueprint/decision-tree.svg)
+
+**signal**
+
+![decision-tree in the signal style](signal/decision-tree.svg)
 
 ## dependency
 
@@ -502,6 +582,26 @@ Source: [`marimekko.dd`](../../examples/marimekko.dd)
 
 ![marimekko in the signal style](signal/marimekko.svg)
 
+## mindmap
+
+Source: [`mindmap.dd`](../../examples/mindmap.dd)
+
+**editorial**
+
+![mindmap in the editorial style](editorial/mindmap.svg)
+
+**editorial-dark**
+
+![mindmap in the editorial-dark style](editorial-dark/mindmap.svg)
+
+**blueprint**
+
+![mindmap in the blueprint style](blueprint/mindmap.svg)
+
+**signal**
+
+![mindmap in the signal style](signal/mindmap.svg)
+
 ## nested
 
 Source: [`nested.dd`](../../examples/nested.dd)
@@ -621,6 +721,26 @@ Source: [`quadrant.dd`](../../examples/quadrant.dd)
 **signal**
 
 ![quadrant in the signal style](signal/quadrant.svg)
+
+## raci
+
+Source: [`raci.dd`](../../examples/raci.dd)
+
+**editorial**
+
+![raci in the editorial style](editorial/raci.svg)
+
+**editorial-dark**
+
+![raci in the editorial-dark style](editorial-dark/raci.svg)
+
+**blueprint**
+
+![raci in the blueprint style](blueprint/raci.svg)
+
+**signal**
+
+![raci in the signal style](signal/raci.svg)
 
 ## radar
 

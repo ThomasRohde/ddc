@@ -1,0 +1,65 @@
+<svg viewBox="0 0 696 420" width="696" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="decision-tree-title decision-tree-desc">
+<title id="decision-tree-title">Build or buy the platform</title>
+<desc id="decision-tree-desc">The expected value of three options, after their cost.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 177,192.63 L 185,192.63 Q 193,192.63 193,184.63 L 193,98.63 Q 193,86.63 205,86.63 L 365,86.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 177,192.63 L 185,192.63 Q 193,192.63 193,200.63 L 193,286.63 Q 193,298.63 205,298.63 L 365,298.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="177" y1="192.63" x2="365" y2="192.63" stroke="#c81d4e" stroke-width="3"/>
+<path d="M 391,86.63 L 405,86.63 Q 416,86.63 416,75.63 L 416,75.63 Q 416,64.63 427,64.63 L 556,64.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 391,86.63 L 405,86.63 Q 416,86.63 416,97.63 L 416,97.63 Q 416,108.63 427,108.63 L 556,108.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 391,192.63 L 405,192.63 Q 416,192.63 416,181.63 L 416,181.63 Q 416,170.63 427,170.63 L 556,170.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 391,192.63 L 405,192.63 Q 416,192.63 416,203.63 L 416,203.63 Q 416,214.63 427,214.63 L 556,214.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 391,298.63 L 405,298.63 Q 416,298.63 416,287.63 L 416,287.63 Q 416,276.63 427,276.63 L 556,276.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 391,298.63 L 405,298.63 Q 416,298.63 416,309.63 L 416,309.63 Q 416,320.63 427,320.63 L 556,320.63" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<text x="207" y="78" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Build it</text>
+<text x="207" y="104" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Cost 400</text>
+<text x="430" y="58" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">On time</text>
+<text x="430" y="80" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">50%</text>
+<path d="M 556 64.63 L 571 56.63 L 571 72.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580" y="70" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">1,200</text>
+<text x="430" y="102" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">One year late</text>
+<text x="430" y="124" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">50%</text>
+<path d="M 556 108.63 L 571 100.63 L 571 116.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580" y="114" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">500</text>
+<circle cx="378" cy="86.63" r="13" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="356" y="104.63" width="44" height="22" rx="5.5" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="378" y="121" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">450</text>
+<text x="207" y="184" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Buy it</text>
+<text x="207" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Cost 250</text>
+<text x="430" y="164" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Good fit</text>
+<text x="430" y="186" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">70%</text>
+<path d="M 556 170.63 L 571 162.63 L 571 178.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580" y="176" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">900</text>
+<text x="430" y="208" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Poor fit</text>
+<text x="430" y="230" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">30%</text>
+<path d="M 556 214.63 L 571 206.63 L 571 222.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580" y="220" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">300</text>
+<circle cx="378" cy="192.63" r="13" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="356" y="210.63" width="44" height="22" rx="5.5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.5"/>
+<text x="378" y="227" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">470</text>
+<text x="207" y="290" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Keep the old one</text>
+<text x="430" y="270" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">It holds</text>
+<text x="430" y="292" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">60%</text>
+<path d="M 556 276.63 L 571 268.63 L 571 284.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580" y="282" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">300</text>
+<text x="430" y="314" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">It fails</text>
+<text x="430" y="336" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">40%</text>
+<path d="M 556 320.63 L 571 312.63 L 571 328.63 Z" fill="#e9edf6" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580" y="326" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">−350</text>
+<circle cx="378" cy="298.63" r="13" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="360" y="316.63" width="36" height="22" rx="5.5" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="378" y="333" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">40</text>
+<rect x="151" y="179.63" width="26" height="26" rx="6.5" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<text x="139" y="189" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">How do we get</text>
+<text x="139" y="208" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">the platform?</text>
+<text x="580" y="32" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">thousand euro</text>
+<line x1="24" y1="368" x2="672" y2="368" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="394" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="384" width="20" height="12" rx="3" fill="#14213d" stroke="#14213d" stroke-width="1"/>
+<text x="128" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Decision</text>
+<circle cx="220" cy="390" r="5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<text x="240" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Chance, with the expected value after the cost</text>
+<rect x="548" y="384" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.5"/>
+<text x="580" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Best value</text>
+</svg>
