@@ -28,12 +28,13 @@ for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['ra
 }
 // The scripts below examine the original look itself, for example its corner radius and its colours. Thus they do not apply to the other styles.
 const original = files.filter(f => f.style === 'editorial');
-// The original does not permit a total below zero. This language does, so that case is not in the list.
-test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && f.name !== 'waterfall-numbers').map(f => f.file)));
+// The original does not permit a total below zero. This language does, so that case is not in the list. `waterfall-fourteen` has more bars than the original permits.
+test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && !['waterfall-numbers', 'waterfall-fourteen'].includes(f.name)).map(f => f.file)));
 test('verify-architecture-containment', () => run('scripts/verify-architecture-containment.py', original.filter(f => /^(containment|two-networks)$/.test(f.name)).map(f => f.file)));
 // The original needs a compartment in SBGN. This language does not, so one case is not in the list.
 // `arc-many` has more items than the original permits. Here that is only a warning.
-for (const type of ['arc-diagram', 'architecture-delta', 'sankey', 'streamgraph', 'axonometric-plan', 'sbgn', 'exploded']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && !['sbgn-feedback', 'arc-many'].includes(f.name)).map(f => f.file)));
+// The original draws the same curve for all streamgraphs, also if a layer goes below zero. `streamgraph-peaks` has a curve that does not, and its own test.
+for (const type of ['arc-diagram', 'architecture-delta', 'sankey', 'streamgraph', 'axonometric-plan', 'sbgn', 'exploded']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && !['sbgn-feedback', 'arc-many', 'streamgraph-peaks'].includes(f.name)).map(f => f.file)));
 // This script reads the colour of the paper from the page, and this program writes the colour itself in each place.
 test('verify-service-blueprint', () => run('scripts/verify-service-blueprint.py', original.filter(f => f.type === 'service-blueprint').map(f => { const copy = f.file.replace(/\.html$/, '-named.html'); fs.writeFileSync(copy, fs.readFileSync(f.file, 'utf8').replace('<style>', '<style>\n:root { --color-paper: #f5f5f5; --color-accent: #bf4520; }')); return copy; })));
 // The names of near points in "slope-near" move away from their points and get a thin line to them. The original needs a gap between the points. A ridge in the original starts and ends at zero, but this language has no such rule. The names of narrow columns in "mekko-eight" move apart too.

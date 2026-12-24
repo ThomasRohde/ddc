@@ -1,0 +1,19 @@
+stacked-bar "Cost by month"
+about "A test text at the maximum size."
+
+unit "DKK thousand"
+columns "Compute" "Storage" "Network" "People"
+bar "Jan" 148 69 19 121
+bar "Feb" 122 59 24 268
+bar "Mar" 129 41 41 250
+bar "Apr" 123 73 28 101
+bar "May" 118 93 44 194
+bar "Jun" 178 112 30 132
+bar "Jul" 188 105 49 267
+bar "Aug" 186 46 39 299
+bar "Sep" 211 111 35 201
+bar "Oct" 151 90 16 223
+bar "Nov" 181 91 13 148
+bar "Dec" 108 66 38 141
+bar "Jan 27" 114 83 48 113
+bar "Feb 27" 113 40 46 138

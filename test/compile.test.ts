@@ -51,7 +51,7 @@ test('many nodes give a warning, and too many nodes give an error with a line nu
 });
 
 test('a large drawing with areas, lanes or participants is not wider than a page', () => {
-  for (const name of ['architecture-zones', 'architecture-zone-chain', 'swimlane-long', 'sequence-eight', 'arc-many', 'dependency-shop', 'flowchart-ticket']) for (const style of Object.keys(STYLES)) {
+  for (const name of ['architecture-zones', 'architecture-zone-chain', 'swimlane-long', 'sequence-eight', 'sankey-five', 'arc-many', 'dependency-shop', 'flowchart-ticket']) for (const style of Object.keys(STYLES)) {
     const r = compile(cases.find(c => c.name === name)!.text, { style }); assert.ok(r.ok);
     assert.ok(+r.svg.match(/viewBox="0 0 ([\d.]+)/)![1] <= (name === 'swimlane-long' ? 1420 : 1200), `${name} in ${style}: ${r.svg.match(/viewBox="0 0 ([\d.]+)/)![1]}`);
   }
@@ -68,6 +68,14 @@ test('a long chain is not wider than a page', () => {
     const r = compile(cases.find(c => c.name === name)!.text, { style }); assert.ok(r.ok);
     assert.ok(+r.svg.match(/viewBox="0 0 ([\d.]+)/)![1] <= 1140, `${name} in ${style}`); assert.deepEqual(r.warnings, [], `${name} in ${style}`);
   }
+});
+
+test('no layer of a streamgraph goes below zero', () => {
+  const { svg, warnings } = draw(cases.find(c => c.name === 'streamgraph-peaks')!.text), layers = [...svg.matchAll(/<path[^>]*data-layer="[^"]*"[^>]*>/g)].map(([t]) => (t.match(/ d="([^"]*)"/)![1].match(/-?[\d.]+/g)!).map(Number));
+  assert.deepEqual(warnings.filter(w => /zero/.test(w.msg)), []); assert.equal(layers.length, 6);
+  for (const d of layers) { const n = 24, half = 2 + (n - 1) * 6, top = d.slice(0, half), low = d.slice(half); assert.equal(d.length, half * 2);
+    const y = (p: number[], i: number, t: number) => [p[i * 6 + 1], p[i * 6 + 3], p[i * 6 + 5], p[i * 6 + 7]].reduce((a, v, k) => a + v * [1, 3, 3, 1][k] * (1 - t) ** (3 - k) * t ** k, 0);
+    for (let i = 0; i < n - 1; i++) for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) assert.ok(y(low, n - 2 - i, 1 - t) - y(top, i, t) > -0.1, `period ${i + 1}`); }
 });
 
 test('a plan turns if a high building hides a room', () => {

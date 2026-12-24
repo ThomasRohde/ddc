@@ -1,0 +1,33 @@
+kanban "Team board"
+about "A test text at the maximum size."
+
+column "Ideas"
+  card "Place order" "PLT-10"
+  card "Check the stock" "PLT-11"
+  card "Pay order" "PLT-12"
+  card "Pack the box" "PLT-13"
+  card "Print a label" "PLT-14"
+  card "Ship order" "PLT-15"
+  card "Track parcel" "PLT-16"
+column "To do"
+  card "Deliver parcel" "PLT-17"
+  card "Ask for a refund" "PLT-18"
+  card "Close the case" "PLT-19"
+  card "Write a review" "PLT-20"
+  card "Send a reminder" "PLT-21"
+column "Doing" limit 3
+  card "Update address" "PLT-22"
+  card "Cancel order" "PLT-23" blocked
+  card "Merge accounts" "PLT-24"
+  card "Renew contract" "PLT-25"
+column "Review"
+  card "Send invoice" "PLT-26" blocked
+  card "Book cost" "PLT-27"
+  card "Count stock" "PLT-28"
+column "Test"
+  card "Close the day" "PLT-29"
+  card "Audit the log" "PLT-30"
+column "Done"
+  card "Rotate keys" "PLT-31" done
+  card "Clean data" "PLT-32" done
+  card "Train staff" "PLT-33" done

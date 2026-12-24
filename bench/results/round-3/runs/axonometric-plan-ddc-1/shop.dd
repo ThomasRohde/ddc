@@ -1,0 +1,12 @@
+axonometric-plan "Small shop floor plan"
+about "A wall separates the sales room, with one counter, from the stock room, which holds two shelves."
+unit "cm"
+plate 600 400
+
+# The room, wall and furniture sizes are given. The furniture positions are assumed.
+room "Sales room" "390 × 400 cm" at 0 0 size 390 400
+  box "Counter" at 135 175 size 120 50
+wall at 390 0 to 400 400
+room "Stock room" "200 × 400 cm" at 400 0 size 200 400 focal "Holds two shelves, each 160 × 40 cm"
+  rack at 420 60 size 160 40
+  rack at 420 220 size 160 40

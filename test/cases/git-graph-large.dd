@@ -1,0 +1,24 @@
+git-graph "Six features"
+about "A test text at the maximum size."
+
+branch main "main"
+commit m0 on main
+commit m1 on main
+branch b0 "feature/place-order" from m1
+commit f0 on b0
+commit g0 "track parcel" on b0
+commit m2 on main
+merge x0 on main from g0
+branch b1 "feature/check-the-stock" from m2
+commit f1 on b1
+commit g1 "deliver parcel" on b1
+commit m3 on main
+branch b2 "feature/pay-order" from m3
+commit f2 on b2
+commit g2 "ask for a refund" on b2
+commit m4 on main
+merge x2 on main from g2
+branch b3 "feature/pack-the-box" from m4
+commit f3 on b3
+commit g3 "close the case" on b3
+commit m5 on main
