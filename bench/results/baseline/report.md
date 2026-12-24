@@ -1,4 +1,10 @@
-# Results
+# Results: baseline
+
+This is ddc before the drawings were improved with these results. The ddc drawings come from commit ca7a772 on main.
+
+The rows "No correction after a check" were corrected by hand. The script also counted things that were not corrections, such as a script that an agent printed. The field `corrections` in runs.jsonl still has the numbers of the script.
+
+Two ddc drawings of the waterfall (repeat 2) use the `signal` style, because the agent chose it. The judge could see that difference, and preferred them 4 times out of 4.
 
 |  |  |
 | --- | --- |
@@ -20,7 +26,7 @@
 | Time, median | 55 s | 16 s |
 | Requests to the API, median | 6 | 5 |
 | Finished with a drawing | 36 of 36 | 36 of 36 |
-| No correction after a check | 25 of 36 | 36 of 36 |
+| No correction after a check | 30 of 36 | 36 of 36 |
 | No finding by the original scripts | 36 of 36 | 35 of 36 |
 | All expected words are in the drawing | 36 of 36 | 36 of 36 |
 
@@ -36,7 +42,7 @@
 | Time, median | 28 s | 17 s |
 | Requests to the API, median | 5 | 5 |
 | Finished with a drawing | 15 of 15 | 15 of 15 |
-| No correction after a check | 11 of 15 | 9 of 15 |
+| No correction after a check | 14 of 15 | 10 of 15 |
 | No finding by the original scripts | 15 of 15 | 14 of 15 |
 | All expected words are in the drawing | 15 of 15 | 15 of 15 |
 
