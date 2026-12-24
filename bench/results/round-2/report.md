@@ -2,7 +2,7 @@
 
 This is ddc at commit ee1c231, after the first improvements. The original's drawings are those of the baseline, because diagram-design did not change.
 
-The verdicts and scores for "architecture, over-limit" are not correct. Some of its pages have two drawings, and the judge saw only the first one. Without this request, the judge preferred the original 59 times and ddc 37 times.
+The request "architecture, over-limit" was judged again. Some of its pages have two drawings, and the judge saw only the first one before. The new verdicts are the same: the original won 6 of 6. The scores changed.
 
 The rows "No correction after a check" were corrected by hand for diagram-design. Its lines in runs.jsonl come from the baseline, and their field `corrections` still has the numbers of the old script. The recount uses the script of this version.
 
@@ -74,13 +74,13 @@ Better drawing, original / ddc / equal: 65 / 37 / 0
 
 | Mean, 1 to 5 | diagram-design | ddc |
 | --- | --- | --- |
-| correct | 4.63 | 4.30 |
-| readable | 4.14 | 4.11 |
-| look | 3.95 | 3.86 |
+| correct | 4.68 | 4.42 |
+| readable | 4.14 | 4.09 |
+| look | 3.95 | 3.83 |
 
 ## Findings
 
 - architecture-over-limit-ddc-1: self_check.py
 - streamgraph-ddc-1: verify-streamgraph.py
 
-Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.633, judge $3.909.
+Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.633, judge $4.047.
