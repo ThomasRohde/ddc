@@ -1,7 +1,7 @@
 // Boxes and arrows: places the nodes, draws the arrows, puts the labels, and keeps the best result.
 import { near, overlaps, snap, type Box, type LineRole, type Mark, type Pt } from '../scene.ts';
 import type { Model } from '../language/check.ts';
-import { lineHeight, textWidth, type Style } from '../style.ts';
+import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, labelMark, labelSize, type LegendEntry } from './common.ts';
 import { placeLabels } from './labels.ts';
 import { place, type Cells, type Problem } from './place.ts';
@@ -11,7 +11,7 @@ export type GraphNode = { id: string; w: number; h: number; group: number; lane?
 export type GraphGroup = { parent: number; kind: string; title: string; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
 export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** The end is in the next column, in the same row, if there is space. */ after?: boolean; /** Two nodes that send each other an arrow can be above each other. */ detour?: boolean; /** One node has no other neighbour, so it can be above or below the other node. */ side?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number] };
 export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; /** The arrows go down, not to the right. */ down?: boolean; /** The column of each node, if the type gives it, and the smallest width of each column. */ cols?: number[]; widths?: number[]; /** All groups are as high as the drawing. */ even?: boolean; peerings: { a: number; b: number; label: string | null }[] };
-export type Placed = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; paths: Pt[][]; hops: Pt[][]; labels: (Box | null)[]; ends: [Box | null, Box | null][]; peerings: { line: [Pt, Pt]; label: Box | null }[]; area: Box; /** Labels that touch a different thing. */ crowded: number };
+export type Placed = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; paths: Pt[][]; hops: Pt[][]; labels: (Box | null)[]; ends: [Box | null, Box | null][]; peerings: { line: [Pt, Pt]; label: Box | null }[]; area: Box; /** Labels that touch a different thing. */ crowded: number; /** The number of places where two arrows cross. */ crossed: number };
 
 type Frame = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; xs: number[]; ys: number[]; mids: { x: number[]; y: number[] }; walls: Box[] };
 const PAD = 16, PAGE = 1040;
@@ -39,7 +39,7 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   const G = g.groups.length, box = Array.from({ length: G }, () => ({ c0: 99, c1: -1, r0: 99, r1: -1 }));
   for (let i = 0; i < n; i++) for (let k = g.nodes[i].group; k >= 0; k = g.groups[k].parent) { const b = box[k]; b.c0 = Math.min(b.c0, col[i]); b.c1 = Math.max(b.c1, last[i]); b.r0 = Math.min(b.r0, ri[i]); b.r1 = Math.max(b.r1, ri[i]); }
   if (g.even) for (const b of box) { b.r0 = 0; b.r1 = R - 1; }
-  const inset = (k: number, key: 'c0' | 'c1' | 'r0' | 'r1'): number => (key === 'r0' && g.groups[k].title ? header : PAD) + (g.groups[k].closed ? 36 : 0) + Math.max(0, ...g.groups.map((x, j) => x.parent === k && box[j][key] === box[k][key] ? inset(j, key) : 0));
+  const top = g.down ? 'c0' : 'r0', inset = (k: number, key: 'c0' | 'c1' | 'r0' | 'r1'): number => (key === top && g.groups[k].title ? header : PAD) + (g.groups[k].closed ? 36 : 0) + Math.max(0, ...g.groups.map((x, j) => x.parent === k && box[j][key] === box[k][key] ? inset(j, key) : 0));
   const need = (key: 'c0' | 'c1' | 'r0' | 'r1', at: number) => Math.max(0, ...box.map((b, k) => g.groups[k].parent < 0 || box[g.groups[k].parent][key] !== b[key] ? (b[key] === at ? inset(k, key) : 0) : 0));
 
   // Corridors between columns. A label on an arrow to the next column must fit there.
@@ -56,7 +56,7 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   // Two nodes above each other need space for the label of their arrow.
   const pairs = rows.map((_, r) => g.edges.some(e => e.label && col[e.from] === col[e.to] && Math.min(ri[e.from], ri[e.to]) === r && Math.max(ri[e.from], ri[e.to]) === r + 1));
   const y0: number[] = [], lanes: Box[] = []; let y = 0;
-  const laneTitle = g.lanes ? snap(Math.max(...g.lanes.map(t => Math.min(160, textWidth(style, 'lane', t)))) + 32) : 0, left = g.lanes ? -28 - extra - laneTitle : 0;
+  const laneTitle = !g.lanes ? 0 : g.down ? snap(Math.max(...g.lanes.map(t => wrap(style, 'lane', t, h + 32).length)) * lineHeight(style, 'lane') * 1.2 + 20) : snap(Math.max(...g.lanes.map(t => Math.min(160, textWidth(style, 'lane', t)))) + 32), left = g.lanes ? -28 - extra - laneTitle : 0;
   if (g.lanes) { const pad = 28 + near(extra / 2); let r = 0;
     g.lanes.forEach((_, l) => { const top = y; y += pad; while (r < R && laneOf(rows[r]) === l) { y0.push(y); y += h; r++; if (r < R && laneOf(rows[r]) === l) y += 32; } y += pad; lanes.push({ x: left, y: top, w: right + 28 + extra - left, h: y - top }); }); }
   else { y = need('r0', 0); for (let r = 0; r < R; r++) { y0.push(y); y += rowH[r] + (r < R - 1 ? need('r1', r) + (loops ? 64 : pairs[r] ? 56 : 40) + near(extra / 2) + need('r0', r + 1) : 0); } }
@@ -75,7 +75,7 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
     if (box[a].r0 === box[b].r0 && B.y < A.y) { A.h += A.y - B.y; A.y = B.y; } if (box[a].r1 === box[b].r1 && B.y + B.h > A.y + A.h) A.h = B.y + B.h - A.y; }
 
   // An administrative area is a wide band. Make it wider if there is nothing on its right side.
-  g.groups.forEach((q, k) => { const b = groups[k], add = snap(b.h + 16 - b.w); if (q.kind !== 'admin' || add <= 0) return; const above = (j: number) => { for (let i = k; i >= 0; i = g.groups[i].parent) if (i === j) return true; return false; };
+  g.groups.forEach((q, k) => { const b = groups[k], add = snap(b.h + 16 - b.w); if (q.kind !== 'admin' || add <= 0 || g.down) return; const above = (j: number) => { for (let i = k; i >= 0; i = g.groups[i].parent) if (i === j) return true; return false; };
     if (nodes.some(o => o.x >= b.x + b.w) || groups.some((o, j) => !above(j) && o.x >= b.x + b.w)) return; groups.forEach((o, j) => { if (above(j)) o.w += add; }); });
 
   // Tracks: the lines that an arrow can use.
@@ -86,7 +86,7 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   if (g.lanes) { xs.push(-20, right + 20); ys.push(12, bottom - 12); mids.x.push(-20, right + 20); mids.y.push(12, bottom - 12); }
   else if (g.groups.some(q => q.closed)) { const l = x0[0], r = right - need('c1', C - 1), t = y0[0], b = bottom - need('r1', R - 1); for (const k of [20, 32]) { xs.push(l - k, r + k); ys.push(t - k, b + k); } mids.x.push(l - 20, r + 20); mids.y.push(t - 20, b + 20); }
   else for (const k of [0, 1, 2]) { xs.push(-20 - 12 * k, right + 20 + 12 * k); ys.push(-20 - 12 * k, bottom + 20 + 12 * k); if (!k) { mids.x.push(-20, right + 20); mids.y.push(-20, bottom + 20); } }
-  const walls = g.groups.map((q, k): Box => ({ x: groups[k].x + 8, y: groups[k].y + 4, w: q.title ? textWidth(style, 'zone', q.title) + 8 : 0, h: q.title ? header - 10 : 0 }));
+  const walls = g.groups.map((q, k): Box => { const w = q.title ? textWidth(style, 'zone', q.title) + 8 : 0, h = q.title ? header - 10 : 0; return g.down ? { x: groups[k].x + 4, y: groups[k].y + 8, w: h, h: w } : { x: groups[k].x + 8, y: groups[k].y + 4, w, h }; });
   return { nodes, groups, lanes, laneTitle, xs, ys, mids, walls };
 }
 
@@ -136,7 +136,7 @@ const strips = (p: Pt[]): Box[] => p.slice(1).map((q, i) => ({ x: Math.min(p[i].
 /** A high node also has places for arrows beside each neighbour. */
 const tallPorts = (q: GraphNode, b: Box, o: Box): Port[] | undefined => !q.tall || b.h <= q.h * 1.6 ? undefined : [...ports(b).map(p => ({ ...p, off: p.off + 20 })), ...[0, 16, -16].map(d => ({ y: o.y + o.h / 2 + d, off: Math.abs(d) })).filter(p => p.y >= b.y + 12 && p.y <= b.y + b.h - 12).flatMap(({ y, off }): Port[] => [{ p: { x: b.x + b.w, y }, dir: 0, off }, { p: { x: b.x, y }, dir: 2, off }])];
 
-export function layoutGraph(real: Graph, style: Style): Placed {
+export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed)): Placed {
   // The ports of a drawing that goes down are given for the real box.
   const g: Graph = !real.down ? real : { ...real, nodes: real.nodes.map(q => ({ ...q, w: q.h, h: q.w })), edges: real.edges.map(e => { const port = (f?: (b: Box, o: Box) => Port[]) => f && ((b: Box, o: Box) => f(turn(b), turn(o)).map(turnPort)); return { ...e, out: port(e.out), in: port(e.in) }; }) };
   const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, cols: g.cols };
@@ -145,13 +145,13 @@ export function layoutGraph(real: Graph, style: Style): Placed {
   const arrows = g.edges.filter(e => !isLoop(e)); let best: { score: number; placed: Placed } | null = null;
   // Arrows go to the right. If that is too wide (a little more is permitted with a main path) for a page, the program also tries drawings that turn into a new row.
   const straight = place(problem, 6), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
-  const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * PAGE && g.groups.every(q => q.closed);
+  const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * PAGE && turning;
   const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => place({ ...problem, turns: k }, 7))] : straight;
   for (const extra of [0, 24, 56, 96]) {
     for (const cells of all) {
-      const f = geometry(g, cells, style, extra), frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
+      const f = geometry(g, cells, style, extra); let frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
       const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
-      if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); }
+      if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); frames = frames.map(turn); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
       g.edges.forEach((e, i) => { if (!isLoop(e)) return; const q = loop(f.nodes[e.from], sizes[i], paths, f.walls); paths[i] = q.path; if (!q.clear) tight++; });
       // Two straight arrows between the same nodes are at equal distances from the middle.
@@ -166,12 +166,22 @@ export function layoutGraph(real: Graph, style: Style): Placed {
       const points = [...paths.flat(), ...frames.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...f.nodes.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...labels.at.flatMap(b => b ? [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }] : [])];
       const x = Math.floor(Math.min(...points.map(p => p.x)) / 4) * 4, y = Math.floor(Math.min(...points.map(p => p.y)) / 4) * 4, area = { x, y, w: Math.max(...points.map(p => p.x)) - x, h: Math.max(...points.map(p => p.y)) - y };
       const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + cells.cost + area.w * 0.2 + Math.max(0, area.w - PAGE) * (turns ? 8 : 0.6) + area.h * 0.35;
-      if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing } };
+      if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing, crossed: 0 } };
       (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000;
     }
     if ((best as any).ok) break;
   }
+  best!.placed.crossed = best!.placed.hops.reduce((s, h) => s + h.length, 0);
   return best!.placed;
+}
+
+/** A drawing with areas or lanes that is wider than a page goes down, not to the right, if that makes it narrower. */
+export function layoutPage(g: Graph, style: Style): Placed & { down: boolean } {
+  const right = { ...layoutGraph(g, style), down: false }; if (right.area.w <= PAGE * 1.1 || !g.groups.length && !g.lanes) return right;
+  // It can also turn into a new row, so the areas are beside each other and the nodes in them go down. The best form is near the form of a page.
+  const all = [right, { ...layoutGraph({ ...g, down: true }, style), down: true }, ...(g.lanes ? [] : [{ ...layoutGraph(g, style, true), down: false }])];
+  const least = Math.min(...all.map(p => p.crowded)), size = (p: Placed) => Math.max(p.area.w / PAGE, p.area.h / (PAGE * 0.8)) + (p.area.w > PAGE * 1.1 ? 1 : 0) + p.crossed * 0.1 + (p.crowded - least);
+  return all.reduce((a, b) => size(b) < size(a) ? b : a);
 }
 
 const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : 'flow';

@@ -1,0 +1,38 @@
+arc-diagram "Packages in the shop"
+about "Most packages use the one below. Three skip far ahead."
+
+package web "web"
+package admin "admin"
+package cart "cart"
+package orders "orders"
+package catalog "catalog"
+package search "search"
+package pay "payments"
+package auth "auth"
+package http "http-client"
+package log "logging"
+package db "database"
+package cache "cache"
+package core "core"
+package util "util"
+package types "types"
+
+web -> admin
+web -> cart
+admin -> orders
+cart -> orders
+cart -> pay
+orders -> pay
+catalog -> search
+search -> http
+pay -> auth
+auth -> http
+http -> log
+log -> core
+db -> core
+cache -> core
+core -> util
+util -> types
+web -> core focal "Skips eleven packages"
+orders -> db
+catalog -> cache

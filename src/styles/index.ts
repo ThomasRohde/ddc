@@ -85,7 +85,7 @@ export const blueprint = extend(editorial, {
   text: { title: { size: 24, weight: 500, tracking: 0.02 }, name: { size: 12, weight: 500, upper: true, tracking: 0.04 }, category: { size: 11, weight: 500 }, row: { size: 11, weight: 500 }, month: { size: 10 }, legend: { size: 9.5 }, body: { size: 11 } },
   boxes: {
     input: { fill: 'none', stroke: 'ink', shape: 'cut' }, service: { fill: 'surface', stroke: 'ink' }, store: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, external: { fill: 'none', stroke: 'soft', dash: '6,3' },
-    security: { fill: 'none', stroke: 'accent', dash: '2,2' }, managed: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, endpoint: { fill: 'none', stroke: 'ink' }, step: { fill: 'surface', stroke: 'ink' },
+    security: { fill: 'none', stroke: 'ink', width: 2 }, managed: { fill: 'surface', stroke: 'ink', shape: 'cylinder' }, endpoint: { fill: 'none', stroke: 'ink' }, step: { fill: 'surface', stroke: 'ink' },
     zone: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, admin: { fill: 'none', stroke: 'soft', dash: '4,4', radius: 0 }, network: { fill: 'none', stroke: 'soft', radius: 0 }, phase: { fill: 'none', stroke: 'soft', radius: 0 },
     fragment: { fill: 'none', stroke: 'soft', radius: 0 }, tab: { stroke: 'soft', radius: 0 }, activation: { fill: 'surface', stroke: 'ink' }, total: { fill: 'ink@0.30', stroke: 'ink' }, increase: { fill: 'surface', stroke: 'ink' }, decrease: { fill: 'paper', stroke: 'ink', dash: '3,2' }, task: { fill: 'surface', stroke: 'ink', radius: 0 },
     chip: { stroke: 'soft', radius: 0 }, protein: { fill: 'ink@0.16', radius: 6 }, process: { radius: 0 }, compartment: { fill: 'none', stroke: 'soft', dash: '10,3,2,3', radius: 0 }, tag: { fill: 'paper', stroke: 'ink', radius: 0 },
@@ -111,7 +111,7 @@ export const signal = extend(editorial, {
   },
   boxes: {
     input: { fill: 'surface', stroke: 'surface', shape: 'pill' }, service: { fill: 'ink', stroke: 'ink', name: '#ffffff', sub: '#d5dbe8' }, store: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' },
-    external: { fill: 'paper', stroke: 'soft', width: 2 }, security: { fill: 'paper', stroke: 'accent', width: 2, dash: '6,4' }, managed: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' }, endpoint: { fill: 'paper', stroke: 'link', width: 2 }, step: { fill: 'surface', stroke: 'surface' },
+    external: { fill: 'paper', stroke: 'soft', width: 2 }, security: { fill: 'paper', stroke: 'link', width: 2 }, managed: { fill: 'link', stroke: 'link', name: '#ffffff', sub: '#e3f3f8' }, endpoint: { fill: 'paper', stroke: 'link', width: 2 }, step: { fill: 'surface', stroke: 'surface' },
     zone: { fill: 'surface@0.50', stroke: 'none', radius: 16 }, admin: { fill: 'none', stroke: 'soft', width: 1.5, dash: '6,5', radius: 16 }, network: { fill: 'surface@0.55', stroke: 'soft@0.40', width: 1.5, radius: 16 }, phase: { fill: 'surface@0.50', stroke: 'none', radius: 12 },
     fragment: { fill: 'surface@0.45', stroke: 'soft@0.50', width: 1.5, radius: 12 }, tab: { fill: 'surface', stroke: 'none', radius: 8 }, activation: { fill: 'ink', stroke: 'ink', radius: 4 },
     total: { fill: 'ink', stroke: 'ink', radius: 4 }, increase: { fill: 'link', stroke: 'link', radius: 4 }, decrease: { fill: 'paper', stroke: 'link', width: 2, radius: 4 }, task: { fill: 'link', stroke: 'link', radius: 12 },

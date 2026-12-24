@@ -61,7 +61,7 @@ A queue or a cache is a `store`. A `managed` item is a cloud service in an `admi
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: nodes: 2 to 9; zone: up to 3; admin: up to 2; network: up to 4; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 16 (more than 9 gives a warning); zone: up to 5 (more than 3 gives a warning); admin: up to 2; network: up to 4; arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [architecture.dd](../examples/architecture.dd), [authority.dd](../examples/authority.dd), [containment.dd](../examples/containment.dd), [two-networks.dd](../examples/two-networks.dd)
 
@@ -83,7 +83,7 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`; 1 
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: nodes: 2 to 8; arrows: up to 10; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 10 (more than 8 gives a warning); arrows: up to 14 (more than 10 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [architecture-delta.dd](../examples/architecture-delta.dd)
 
@@ -103,7 +103,7 @@ Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `extern
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: zone: 2 to 4; nodes: 2 to 20; footer: up to 3; arrows: up to 12; arrow label: 8 characters; focal: up to 2.
+Limits: zone: 2 to 5 (more than 4 gives a warning); nodes: 2 to 20; footer: up to 3; arrows: up to 24 (more than 12 gives a warning); arrow label: 16 characters (more than 8 gives a warning); focal: up to 2.
 
 Examples: [it-state.dd](../examples/it-state.dd)
 
@@ -125,7 +125,7 @@ Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: source: 1 to 4; phase: 2 to 6; component: 2 to 9; bar: up to 1; crosscut: up to 3; arrows: up to 14; arrow label: 14 characters; focal: up to 2.
+Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [high-level.dd](../examples/high-level.dd)
 
@@ -147,7 +147,7 @@ Necessary: 1 `platform`; at least 1 of `bar`, `component`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: source: up to 6; consumer: up to 6; platform items: 1 to 6; footer: up to 3; arrows: up to 24; arrow label: 14 characters; focal: up to 2.
+Limits: source: up to 6; consumer: up to 6; platform items: 1 to 9 (more than 6 gives a warning); footer: up to 3; arrows: up to 24; arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [dp-integration.dd](../examples/dp-integration.dd)
 
@@ -166,7 +166,7 @@ from -> to ["text"] [focal "why"] [async]
 
 Necessary: at least 3 `tier`.
 
-Limits: tier: 3 to 6; path: up to 2; arrows: up to 5; arrow label: 14 characters; focal: up to 2.
+Limits: tier: 3 to 6; path: up to 2; arrows: up to 5; arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [medallion.dd](../examples/medallion.dd)
 
@@ -186,7 +186,7 @@ Necessary: at least 1 `zone`; at least 1 `host`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: zone: 1 to 3; host: 1 to 6; artifact: up to 9; arrows: up to 8; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+Limits: zone: 1 to 5 (more than 3 gives a warning); host: 1 to 10 (more than 6 gives a warning); artifact: up to 18 (more than 9 gives a warning); arrows: up to 16 (more than 8 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [deployment.dd](../examples/deployment.dd)
 
@@ -203,7 +203,7 @@ from -> to ["text"] [return] [focal "why"]
 
 Necessary: at least 2 of `package`, `external`.
 
-Limits: nodes: 2 to 9; arrows: up to 14; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 16 (more than 9 gives a warning); arrows: up to 28 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [dependency.dd](../examples/dependency.dd)
 
@@ -219,7 +219,7 @@ from -> to ["text"] [return] [focal "why"]
 
 Necessary: at least 3 `package`.
 
-Limits: package: 3 to 9; arrows: up to 14; arrow label: 14 characters; focal: up to 1.
+Limits: package: 3 to 16 (more than 9 gives a warning); arrows: up to 28 (more than 14 gives a warning); arrow label: 14 characters; focal: up to 1.
 
 Examples: [arc-diagram.dd](../examples/arc-diagram.dd)
 
@@ -239,7 +239,7 @@ from -> to ["text"] [focal "why"] [return]
 
 Necessary: at least 2 of `start`, `step`, `decision`, `end`; 1 `start`; at least 1 `end`.
 
-Limits: nodes: 2 to 9; end: 1 or more; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 16 (more than 9 gives a warning); end: 1 or more; arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [flowchart.dd](../examples/flowchart.dd)
 
@@ -255,7 +255,7 @@ from -> to ["text"] [focal "why"] [return]
 
 Necessary: at least 2 `state`.
 
-Limits: state: 2 to 9; arrows: up to 12; arrow label: 28 characters; focal: up to 2. This type has **hints**.
+Limits: state: 2 to 14 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 28 characters; focal: up to 2. This type has **hints**.
 
 Examples: [state.dd](../examples/state.dd)
 
@@ -272,7 +272,7 @@ from -> to ["text"] [focal "why"] [return] [async]
 
 Necessary: at least 2 `lane`; at least 2 `step`.
 
-Limits: lane: 2 to 5; step: 2 to 9; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
+Limits: lane: 2 to 6 (more than 5 gives a warning); step: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [swimlane.dd](../examples/swimlane.dd)
 
@@ -292,7 +292,7 @@ Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
 `stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "FIN". `in` and `out` are the data that a task receives and makes.
 
-Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 12; arrows: up to 12; arrow label: 14 characters; focal: up to 3.
+Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 18 (more than 12 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
 
 Examples: [process.dd](../examples/process.dd)
 
@@ -312,7 +312,7 @@ Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
 `stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "ENG". `in` and `out` are the data that a task receives and makes.
 
-Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 9; arrows: up to 12; arrow label: 14 characters; focal: up to 3.
+Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
 
 Examples: [data-flow.dd](../examples/data-flow.dd)
 
@@ -367,7 +367,7 @@ Necessary: at least 2 `entity`.
 
 A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.
 
-Limits: entity: 2 to 8; arrows: up to 12; arrow label: 14 characters; focal: up to 1. This type has **hints**.
+Limits: entity: 2 to 12 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 1. This type has **hints**.
 
 Examples: [er.dd](../examples/er.dd)
 
@@ -412,7 +412,7 @@ Necessary: at least 2 of `class`, `abstract`, `interface`.
 
 Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.
 
-Limits: classes: 2 to 7; arrows: up to 8; arrow label: 14 characters; focal: up to 1. This type has **hints**.
+Limits: classes: 2 to 12 (more than 7 gives a warning); arrows: up to 18 (more than 8 gives a warning); arrow label: 14 characters; focal: up to 1. This type has **hints**.
 
 Examples: [uml-class.dd](../examples/uml-class.dd)
 
@@ -436,7 +436,7 @@ Necessary: at least 1 `molecule`; at least 1 `process`.
 
 An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`. A molecule that only modulates is drawn as a protein, and the others as small molecules. Add `protein` to other proteins.
 
-Limits: compartment: up to 1; molecule: 1 to 7; process: 1 to 6; sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
+Limits: compartment: up to 1; molecule: 1 to 12 (more than 7 gives a warning); process: 1 to 8 (more than 6 gives a warning); sink: up to 2; arrows: up to 16; focal: up to 2. This type has **hints**.
 
 Examples: [sbgn.dd](../examples/sbgn.dd)
 
@@ -453,7 +453,7 @@ from -> to
 
 Necessary: 1 `unit`; at least 2 `task`.
 
-Limits: task: 2 to 8; arrows: up to 12.
+Limits: task: 2 to 14 (more than 8 gives a warning); arrows: up to 24 (more than 12 gives a warning).
 
 Examples: [schedule-network.dd](../examples/schedule-network.dd)
 
@@ -471,7 +471,7 @@ Necessary: at least 2 `component`.
 
 `visible 1` is near the user. `evolution 0` is new, and `evolution 1` is a common product. `to` is where the component moves.
 
-Limits: component: 2 to 9; arrows: up to 12.
+Limits: component: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning).
 
 Examples: [wardley.dd](../examples/wardley.dd)
 
@@ -513,7 +513,7 @@ An arrow from an item to itself is a step that it does alone. An item is active 
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: participants: 2 to 5; arrows: up to 12; arrow label: 14 characters; focal: up to 2.
+Limits: participants: 2 to 8 (more than 5 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 28 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [sequence.dd](../examples/sequence.dd)
 
@@ -530,7 +530,7 @@ marker "text" 2027-01-15
 
 Necessary: at least 1 `task`.
 
-Limits: task: 1 to 12; focal: up to 1.
+Limits: task: 1 to 24 (more than 12 gives a warning); focal: up to 1.
 
 Examples: [gantt.dd](../examples/gantt.dd)
 

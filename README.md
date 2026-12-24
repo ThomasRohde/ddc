@@ -117,7 +117,7 @@ It also has types that are not in diagram-design:
 ## Limits of this version
 
 - The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
-- An `architecture` diagram with areas, and a `swimlane` diagram, can still be wider than a page. The other types with arrows turn into a new row.
+- More than 9 nodes, or many arrows, give a warning: such a drawing is correct, but slower to read. There is an error only when the drawing becomes difficult to read, for example above 16 nodes. `ddc help <type>` shows both numbers.
 - `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
 
 Two limits are there on purpose. They are design rules of diagram-design:

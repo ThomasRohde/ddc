@@ -9,17 +9,22 @@
 // Named values and flags can be in any order after the first values.
 
 export type Stmt = { p: string; in?: string[] };          // `in` is the list of permitted parents; '' is the top level
-export type Limit = { of: string[]; max?: number; min?: number; noun?: string; fix?: string };
+/** `good`: more than this gives a warning. `max`: more than this is an error, because the drawing is then difficult to read. */
+export type Limit = { of: string[]; max?: number; good?: number; min?: number; noun?: string; fix?: string };
 export type Type = {
   family: string; from: string; use: string; note?: string;               // `from` is the reference file in diagram-design. It is empty if the type is not from there
   stmts: Stmt[]; link?: string; loop?: boolean; hints?: boolean;
   full?: string[];                                         // blocks that must not be empty
-  links?: number; label?: number; focal?: number; limits?: Limit[];
+  links?: number | Soft; label?: number | Soft; focal?: number; limits?: Limit[];
 };
+
+/** The number that is good to read, and the largest number. */
+export type Soft = [good: number, max: number];
+export const soft = (x: number | Soft): { good: number; max: number } => typeof x === 'number' ? { good: x, max: x } : { good: x[0], max: x[1] };
 
 const s = (p: string, ...parents: string[]): Stmt => ({ p, in: parents.length ? parents : [''] });
 const SPLIT = 'Make an overview diagram and a detail diagram.';
-const lim = (of: string, min: number | undefined, max?: number, noun?: string, fix = SPLIT): Limit => ({ of: of.split(' '), min, max, noun, fix });
+const lim = (of: string, min: number | undefined, max?: number | Soft, noun?: string, fix = SPLIT): Limit => ({ of: of.split(' '), min, ...(max === undefined ? {} : soft(max)), noun, fix });
 const FLOW = '[text] {async focal return}';
 const nodes = (tail: string, ...parents: string[]) => ['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] ${tail}`, ...parents));
 const NODES = 'input service store external security';
@@ -33,73 +38,73 @@ export const TYPES: Record<string, Type> = {
   architecture: { family: G, from: 'architecture', use: 'Components and their connections.', note: 'A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`. An arrow starts at the item that acts: `worker -> queue "READ"`.',
     stmts: [s('zone text'), s('admin text', '', 'admin'), s('network id text', '', 'admin', 'network'), ...nodes('{focal optional}', '', 'zone', 'network'),
       s('managed id text text? [icon:word] {focal}', 'admin'), s('endpoint id text text? for:ref@managed {focal}', 'network')],
-    link: '[text] {async focal return peering}', loop: true, hints: true, full: ['zone', 'admin'], links: 12, label: 14,
-    limits: [lim(NODES + ' managed endpoint', 2, 9, 'nodes'), lim('zone', 0, 3), lim('admin', 0, 2), lim('network', 0, 4)] },
+    link: '[text] {async focal return peering}', loop: true, hints: true, full: ['zone', 'admin'], links: [12, 24], label: [14, 22],
+    limits: [lim(NODES + ' managed endpoint', 2, [9, 16], 'nodes'), lim('zone', 0, [3, 5]), lim('admin', 0, 2), lim('network', 0, 4)] },
   'architecture-delta': { family: G, from: 'architecture-delta', use: 'The same system before and after a change.', note: '`before` and `after` are the names of the two versions. An item with no flag did not change. If an arrow goes to a new place, mark the old arrow `removed` and the new arrow `added`.',
     stmts: [s('before text'), s('after text'), ...nodes('[was:text] {focal added removed moved}', '')],
-    link: '[text] [was:text] {async focal return added removed}', loop: true, hints: true, links: 10, label: 14,
-    limits: [lim(NODES, 2, 8, 'nodes'), lim('before', 1, 1), lim('after', 1, 1)] },
+    link: '[text] [was:text] {async focal return added removed}', loop: true, hints: true, links: [10, 14], label: [14, 22],
+    limits: [lim(NODES, 2, [8, 10], 'nodes'), lim('before', 1, 1), lim('after', 1, 1)] },
   'it-state': { family: G, from: 'it-state', use: 'The current IT landscape and its problems.',
-    stmts: [s('zone text'), ...nodes('{focal}', 'zone'), s('footer text text? [icon:word]')], link: FLOW, full: ['zone'], links: 12, label: 8,
-    limits: [lim('zone', 2, 4), lim(NODES, 2, 20, 'nodes'), lim('footer', 0, 3)] },
+    stmts: [s('zone text'), ...nodes('{focal}', 'zone'), s('footer text text? [icon:word]')], link: FLOW, full: ['zone'], links: [12, 24], label: [8, 16],
+    limits: [lim('zone', 2, [4, 5]), lim(NODES, 2, 20, 'nodes'), lim('footer', 0, 3)] },
   'high-level': { family: G, from: 'high-level', use: 'A data platform from sources to users, by phase.',
     stmts: [s('source id text text? [icon:word]'), s('phase text'), s('component id text text? [icon:word] {focal}', 'phase'), s('bar id text text? [icon:word]'), s('crosscut text text? [icon:word]')],
-    link: FLOW, full: ['phase'], links: 14, label: 14, limits: [lim('source', 1, 4), lim('phase', 2, 6), lim('component', 2, 9), lim('bar', 0, 1), lim('crosscut', 0, 3)] },
+    link: FLOW, full: ['phase'], links: [14, 24], label: [14, 22], limits: [lim('source', 1, [4, 6]), lim('phase', 2, 6), lim('component', 2, [9, 16]), lim('bar', 0, 1), lim('crosscut', 0, 3)] },
   'dp-integration': { family: G, from: 'dp-integration', use: 'What connects to a data platform, and with which protocol.',
     stmts: [s('source id text text? [icon:word]'), s('platform text'), s('bar id text text? [icon:word] {focal}', 'platform'), s('component id text text? [icon:word] {focal}', 'platform'), s('consumer id text text? [icon:word]'), s('footer text text? [icon:word]')],
-    link: FLOW, full: ['platform'], links: 24, label: 14, limits: [lim('source', 0, 6), lim('consumer', 0, 6), lim('platform', 1, 1), lim('bar component', 1, 6, 'platform items'), lim('footer', 0, 3)] },
+    link: FLOW, full: ['platform'], links: 24, label: [14, 22], limits: [lim('source', 0, 6), lim('consumer', 0, 6), lim('platform', 1, 1), lim('bar component', 1, [6, 9], 'platform items'), lim('footer', 0, 3)] },
   medallion: { family: G, from: 'medallion', use: 'Data tiers, from raw data to archive.',
     stmts: [s('tier id text text? {focal archive}'), s('tool text', 'tier'), s('format text', 'tier'), s('writer text', 'tier'), s('example texts', 'tier'), s('path text text')],
-    link: '[text] {focal async}', links: 5, label: 14, focal: 2, limits: [lim('tier', 3, 6), lim('path', 0, 2)] },
+    link: '[text] {focal async}', links: 5, label: [14, 22], focal: 2, limits: [lim('tier', 3, 6), lim('path', 0, 2)] },
   deployment: { family: G, from: 'deployment', use: 'Where the software runs.',
-    stmts: [s('zone text'), s('host id text text? [icon:word] [copies:num] {focal}', 'zone'), s('artifact text text?', 'host')], link: FLOW, loop: true, hints: true, full: ['zone'], links: 8, label: 14,
-    limits: [lim('zone', 1, 3), lim('host', 1, 6), lim('artifact', 0, 9)] },
+    stmts: [s('zone text'), s('host id text text? [icon:word] [copies:num] {focal}', 'zone'), s('artifact text text?', 'host')], link: FLOW, loop: true, hints: true, full: ['zone'], links: [8, 16], label: [14, 22],
+    limits: [lim('zone', 1, [3, 5]), lim('host', 1, [6, 10]), lim('artifact', 0, [9, 18])] },
   dependency: { family: G, from: 'dependency', use: 'What depends on what.',
-    stmts: [s('package id text text? {focal}'), s('external id text text?')], link: '[text] {return focal}', loop: true, hints: true, links: 14, label: 14,
-    limits: [lim('package external', 2, 9, 'nodes')] },
+    stmts: [s('package id text text? {focal}'), s('external id text text?')], link: '[text] {return focal}', loop: true, hints: true, links: [14, 28], label: [14, 22],
+    limits: [lim('package external', 2, [9, 16], 'nodes')] },
   'arc-diagram': { family: G, from: 'dependency', use: 'Dependencies along one line. The order of the lines is the order on the page.',
-    stmts: [s('package id text')], link: '[text] {return focal}', links: 14, label: 14, focal: 1, limits: [lim('package', 3, 9)] },
+    stmts: [s('package id text')], link: '[text] {return focal}', links: [14, 28], label: 14, focal: 1, limits: [lim('package', 3, [9, 16])] },
   flowchart: { family: G, from: 'flowchart', use: 'Steps and decisions.',
-    stmts: [s('start id text'), s('step id text text? {focal}'), s('decision id text {focal}'), s('merge id'), s('end id text {focal}')], link: '[text] {focal return}', loop: true, hints: true, links: 12, label: 14,
-    limits: [lim('start step decision end', 2, 9, 'nodes'), lim('start', 1, 1), lim('end', 1)] },
+    stmts: [s('start id text'), s('step id text text? {focal}'), s('decision id text {focal}'), s('merge id'), s('end id text {focal}')], link: '[text] {focal return}', loop: true, hints: true, links: [12, 24], label: [14, 22],
+    limits: [lim('start step decision end', 2, [9, 16], 'nodes'), lim('start', 1, 1), lim('end', 1)] },
   state: { family: G, from: 'state', use: 'States and the events that change them.',
-    stmts: [s('state id text text? {initial final focal}')], link: '[text] {focal return}', loop: true, hints: true, links: 12, label: 28, limits: [lim('state', 2, 9)] },
+    stmts: [s('state id text text? {initial final focal}')], link: '[text] {focal return}', loop: true, hints: true, links: [12, 24], label: 28, limits: [lim('state', 2, [9, 14])] },
   swimlane: { family: G, from: 'swimlane', use: 'Who does which step.',
-    stmts: [s('lane text'), s('step id text text? {focal}', 'lane')], link: '[text] {focal return async}', loop: true, hints: true, full: ['lane'], links: 12, label: 14, limits: [lim('lane', 2, 5), lim('step', 2, 9)] },
+    stmts: [s('lane text'), s('step id text text? {focal}', 'lane')], link: '[text] {focal return async}', loop: true, hints: true, full: ['lane'], links: [12, 24], label: [14, 22], limits: [lim('lane', 2, [5, 6]), lim('step', 2, [9, 16])] },
   process: { family: G, from: 'process', use: 'Who does what, with which data and tools.', note: '`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "FIN". `in` and `out` are the data that a task receives and makes.',
-    stmts: [s('stage id text {focal}'), s('lane text code:text'), s('task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}', 'lane')], link: FLOW, full: ['lane'], links: 12, label: 14, focal: 3,
-    limits: [lim('lane', 1, 6), lim('stage', 2, 12), lim('task', 2, 12)] },
+    stmts: [s('stage id text {focal}'), s('lane text code:text'), s('task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}', 'lane')], link: FLOW, full: ['lane'], links: [12, 24], label: 14, focal: 3,
+    limits: [lim('lane', 1, 6), lim('stage', 2, 12), lim('task', 2, [12, 18])] },
   'data-flow': { family: G, from: 'data-flow', use: 'How data moves between roles. The syntax is the same as process.', note: '`stage` lines are the columns, from left to right. `code` is a short name for the lane, such as "ENG". `in` and `out` are the data that a task receives and makes.',
-    stmts: [s('stage id text {focal}'), s('lane text code:text'), s('task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}', 'lane')], link: FLOW, full: ['lane'], links: 12, label: 14, focal: 3,
-    limits: [lim('lane', 1, 4), lim('stage', 2, 6), lim('task', 2, 9)] },
+    stmts: [s('stage id text {focal}'), s('lane text code:text'), s('task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}', 'lane')], link: FLOW, full: ['lane'], links: [12, 24], label: 14, focal: 3,
+    limits: [lim('lane', 1, 4), lim('stage', 2, 6), lim('task', 2, [9, 16])] },
   loop: { family: G, from: 'loop', use: 'A cycle that writes to a shared centre.',
     stmts: [s('hub text text?'), s('station text text? [writes:text] {focal}')], focal: 1, limits: [lim('hub', 1, 1), lim('station', 5, 8)] },
   sankey: { family: G, from: 'sankey', use: 'Where a quantity goes.', note: 'Each flow needs a quantity, and each middle node must send what it receives. If you do not know how a quantity divides, ask. Do not invent it.',
     stmts: [s('unit text'), s('stage text'), s('node id text', 'stage')], link: 'num {focal}', full: ['stage'], links: 12, focal: 2, limits: [lim('unit', 1, 1), lim('stage', 3, 3), lim('node', 3, 8)] },
   er: { family: G, from: 'er', use: 'Entities and their relations.', note: 'A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.',
-    stmts: [s('entity id text {focal}'), s('field text {key ref}', 'entity')], link: '[text] from:text to:text {focal}', hints: true, links: 12, label: 14, focal: 1, limits: [lim('entity', 2, 8)] },
+    stmts: [s('entity id text {focal}'), s('field text {key ref}', 'entity')], link: '[text] from:text to:text {focal}', hints: true, links: [12, 20], label: 14, focal: 1, limits: [lim('entity', 2, [8, 12])] },
   'db-schema': { family: G, from: 'db-schema', use: 'Tables, columns and foreign keys.', note: 'The text of a column is its SQL type. `references books id` means the column `id` in the table `books`. `cascade` means that these rows are deleted with the row they refer to. A column name can be used again in a different table.',
     stmts: [s('schema text'), s('table id text', '', 'schema'), s('column word text [references:word,word] {key unique required cascade}', 'table'), s('more num', 'table'), s('index text', 'table')],
     full: ['table', 'schema'], limits: [lim('table', 1, 5)] },
   'uml-class': { family: G, from: 'uml-class', use: 'Classes, their members and their relations.', note: 'Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.',
     stmts: [s('class id text {focal}'), s('abstract id text {focal}'), s('interface id text {focal}'), s('field text', 'class', 'abstract'), s('method text', 'class', 'abstract', 'interface')],
-    link: 'extends|implements|owns|has|uses|knows [text] [from:text] [to:text]', hints: true, links: 8, label: 14, focal: 1, limits: [lim('class abstract interface', 2, 7, 'classes')] },
+    link: 'extends|implements|owns|has|uses|knows [text] [from:text] [to:text]', hints: true, links: [8, 18], label: 14, focal: 1, limits: [lim('class abstract interface', 2, [7, 12], 'classes')] },
   sbgn: { family: G, from: 'sbgn', use: 'A biological process.', note: 'An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`. A molecule that only modulates is drawn as a protein, and the others as small molecules. Add `protein` to other proteins.',
     stmts: [s('compartment text'), s('molecule id text text? {protein focal}', '', 'compartment'), s('process id text {focal}', '', 'compartment'), s('sink id', '', 'compartment')], link: '{return reversible modulates}', loop: true, hints: true, links: 16,
-    limits: [lim('compartment', 0, 1), lim('molecule', 1, 7), lim('process', 1, 6), lim('sink', 0, 2)] },
+    limits: [lim('compartment', 0, 1), lim('molecule', 1, [7, 12]), lim('process', 1, [6, 8]), lim('sink', 0, 2)] },
   'schedule-network': { family: G, from: 'schedule-network', use: 'Task order. The program calculates the critical path.',
-    stmts: [s('unit text'), s('task id text num')], link: '', loop: true, links: 12, focal: 0, limits: [lim('unit', 1, 1), lim('task', 2, 8)] },
+    stmts: [s('unit text'), s('task id text num')], link: '', loop: true, links: [12, 24], focal: 0, limits: [lim('unit', 1, 1), lim('task', 2, [8, 14])] },
   wardley: { family: G, from: 'wardley', use: 'How visible and how mature each component is. Values are from 0 to 1.', note: '`visible 1` is near the user. `evolution 0` is new, and `evolution 1` is a common product. `to` is where the component moves.',
-    stmts: [s('component id text text? visible:num evolution:num [to:num]')], link: '', links: 12, focal: 0, limits: [lim('component', 2, 9)] },
+    stmts: [s('component id text text? visible:num evolution:num [to:num]')], link: '', links: [12, 24], focal: 0, limits: [lim('component', 2, [9, 16])] },
   'causal-loop': { family: G, from: '', use: 'Factors that change each other, in loops. The program finds which loops grow and which loops limit.', note: '`a -> b same`: if a goes up, b goes up. `opposite`: if a goes up, b goes down. `delay`: the effect comes late. A factor is a quantity that can go up or down: "Trust", not "Trust is lost". A `loop` line gives a loop its name and its factors in the order of the arrows. The program writes R (reinforcing) or B (balancing), so do not write it.',
     stmts: [s('factor id text {focal}'), s('loop text refs')], link: 'same|opposite {delay}', links: 14, focal: 1, limits: [lim('factor', 2, 9), lim('loop', 1, 4)] },
 
   // ---------------------------------------------------------------- Time and order
   sequence: { family: T, from: 'sequence', use: 'Messages in time order.', note: 'An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.',
     stmts: [...['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] {focal}`)), s('alt text'), s('else text'), s('opt text'), s('loop text')],
-    link: 'text {async focal return}', full: ['alt', 'else', 'opt', 'loop'], links: 12, label: 14, limits: [lim(NODES, 2, 5, 'participants')] },
+    link: 'text {async focal return}', full: ['alt', 'else', 'opt', 'loop'], links: [12, 24], label: [14, 28], limits: [lim(NODES, 2, [5, 8], 'participants')] },
   gantt: { family: T, from: 'gantt', use: 'Tasks with dates.',
-    stmts: [s('phase text'), s('task text date to:date {focal}', 'phase'), s('marker text date')], full: ['phase'], focal: 1, limits: [lim('task', 1, 12)] },
+    stmts: [s('phase text'), s('task text date to:date {focal}', 'phase'), s('marker text date')], full: ['phase'], focal: 1, limits: [lim('task', 1, [12, 24])] },
   timeline: { family: T, from: 'timeline', use: 'Events on a date line or a number line.', note: '`unit` is necessary only if you use numbers, not dates.',
     stmts: [s('unit text'), s('event text when [note:text] {focal}'), s('span text when to:when'), s('break when to:when')], focal: 1, limits: [lim('event', 2, 9), lim('span', 0, 8), lim('break', 0, 2)] },
   'route-strip': { family: T, from: 'timeline', use: 'Places along a road, pipe or cable, to scale.',

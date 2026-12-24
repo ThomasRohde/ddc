@@ -7,15 +7,17 @@ const ACTORS = ['input', 'service', 'store', 'external', 'security'] as const;
 type Bar = { who: number; y1: number; y2: number; shift: number };
 
 export function sequence(m: Model, style: Style): Drawing {
-  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind), icon: x.props.icon }));
+  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i]));
+  // Many participants stand nearer to each other, so the drawing stays on a page.
+  const many = who.length > 5, ROOM = many ? 24 : 40, sizes = who.map(x => nodeSize(many ? { ...style, node: { ...style.node, width: 96, pad: Math.min(style.node.pad, 14) } } : style, x.args[0], x.args[1], { tag: kindTag(style, x.kind), icon: x.props.icon }));
   const w = Math.max(...sizes.map(s => s.w)), h = Math.max(...sizes.map(s => s.h)), size = (l: Link) => labelSize(style, 'label', l.args[0]);
 
   // Space between the lifelines: each label must fit between the two ends of its arrow.
-  const gap = Array<number>(who.length).fill(w + 40), LOOP = 28;
+  const gap = Array<number>(who.length).fill(w + ROOM), LOOP = 28;
   for (const l of [...m.links].sort((a, b) => Math.abs(at.get(a.from)! - at.get(a.to)!) - Math.abs(at.get(b.from)! - at.get(b.to)!))) {
     const a = Math.min(at.get(l.from)!, at.get(l.to)!), b = Math.max(at.get(l.from)!, at.get(l.to)!);
-    if (a === b) { if (a < who.length - 1) gap[a] = Math.max(gap[a], LOOP + size(l).w + 40); continue; }
-    const have = gap.slice(a, b).reduce((s, v) => s + v, 0), need = size(l).w + style.shape.head + 40; if (need > have) for (let i = a; i < b; i++) gap[i] += (need - have) / (b - a);
+    if (a === b) { if (a < who.length - 1) gap[a] = Math.max(gap[a], LOOP + size(l).w + ROOM); continue; }
+    const have = gap.slice(a, b).reduce((s, v) => s + v, 0), need = size(l).w + style.shape.head + ROOM; if (need > have) for (let i = a; i < b; i++) gap[i] += (need - have) / (b - a);
   }
   const x: number[] = [w / 2]; for (let i = 1; i < who.length; i++) x.push(x[i - 1] + snap(gap[i - 1], 8));
 

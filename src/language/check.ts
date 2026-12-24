@@ -1,6 +1,6 @@
 // Reads a diagram file and checks it against grammar.ts. It does not draw.
 import { ALIASES, iconGroups, iconName } from '../icons.ts';
-import { TYPES, type Type } from './grammar.ts';
+import { soft, TYPES, type Type } from './grammar.ts';
 
 type Tok = { k: 'text' | 'num' | 'date' | 'word' | 'arrow'; v: string };
 export type Item = { kind: string; line: number; id?: string; args: any[]; props: Record<string, any>; flags: Set<string>; parent: Item | null; children: Item[]; depth: number };
@@ -100,8 +100,9 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
 }
 
 // ---------------------------------------------------------------- the file
-export function check(src: string): { model: Model; errors: Problem[] } {
-  const errors: Problem[] = [], err = (line: number, msg: string) => { errors.push({ line, msg }); };
+/** `errors` stop the drawing. `warnings` are about a diagram that is larger than what is good to read. */
+export function check(src: string): { model: Model; errors: Problem[]; warnings: Problem[] } {
+  const errors: Problem[] = [], warnings: Problem[] = [], warn = (line: number, msg: string) => { warnings.push({ line, msg }); }, err = (line: number, msg: string) => { errors.push({ line, msg }); };
   let mild = 0;                                                   // errors that do not prevent the later checks, so that one run finds more
   const m: Model = { type: '', title: '', about: '', items: [], links: [], hints: [] };
   const ids = new Map<string, Item>(), refs: [string, string | undefined, number][] = [];
@@ -134,7 +135,7 @@ export function check(src: string): { model: Model; errors: Problem[] } {
       const l: Link = { from: head, to: t[2].v, line, args: r?.args ?? [], props: r?.props ?? {}, flags: r?.flags ?? new Set(), parent };
       refs.push([l.from, undefined, line], [l.to, undefined, line]); m.links.push(l); if (parent) (parent as any).messages = ((parent as any).messages ?? 0) + 1;
       const label = l.args.find(a => typeof a === 'string' && t.some(x => x.k === 'text' && x.v === a));
-      if (label && label.length > T.label!) mild++, fail(`the arrow label "${label}" has ${label.length} characters. The limit is ${T.label}. Make it shorter.`);
+      const size = soft(T.label ?? 99); if (label && label.length > size.max) mild++, fail(`the arrow label "${label}" has ${label.length} characters. The limit is ${size.max}. Make it shorter.`); else if (label && label.length > size.good) warn(line, `the arrow label "${label}" has ${label.length} characters. ${size.good} or fewer are easier to read.`);
       return;
     }
     if (head === 'about' && !parent) { if (t.length !== 2 || t[1].k !== 'text') return fail('Write: about "One sentence that describes the diagram."'); m.about = t[1].v; return; }
@@ -162,8 +163,8 @@ export function check(src: string): { model: Model; errors: Problem[] } {
     if (T.stmts.some(s => s.in!.includes(head)) || ['alt', 'else', 'opt', 'loop'].includes(head) && m.type === 'sequence') stack.push(item);
   });
 
-  if (!T) { if (!dead) err(1, 'the file is empty. Write the type and the title, such as: architecture "Payments".'); return { model: m, errors }; }
-  if (dead) return { model: m, errors };
+  if (!T) { if (!dead) err(1, 'the file is empty. Write the type and the title, such as: architecture "Payments".'); return { model: m, errors, warnings }; }
+  if (dead) return { model: m, errors, warnings };
 
   // ---- rules for all types
   if (!m.about) mild++, err(1, 'there is no "about" line. Add: about "One sentence that describes the diagram."');
@@ -175,13 +176,15 @@ export function check(src: string): { model: Model; errors: Problem[] } {
   if (focal.length > fmax) err(focal[fmax].line, `${focal.length} focal items. The limit is ${fmax}. Remove "focal" from the less important items.`);
   for (const L of T.limits ?? []) { const x = of(...L.of), noun = L.noun ?? (L.of[0] + (x.length === 1 || /s$/.test(L.of[0]) ? '' : 's'));
     if (L.max !== undefined && x.length > L.max) err(x[L.max].line, `${x.length} ${noun}. The limit is ${L.max}. ${L.max === 1 ? 'Remove one.' : L.fix}`);
+    else if (L.good !== undefined && x.length > L.good) warn(x[L.good].line, `${x.length} ${noun}. ${L.good} or fewer are easier to read. If the reader does not need them all in one picture: ${L.fix![0].toLowerCase()}${L.fix!.slice(1)}`);
     if (L.min && x.length < L.min) enough = false, err(1, x.length ? `${x.length} ${noun}. The minimum is ${L.min}.` : `there is no "${L.of[0]}" line. Add: ${usage(T.stmts.find(s => s.p.split(' ')[0] === L.of[0])!.p)}`); }
-  if (T.links && m.links.length > T.links) err(m.links[T.links].line, `${m.links.length} arrows. The limit is ${T.links}. Make an overview diagram and a detail diagram.`);
+  const arrows = soft(T.links ?? Infinity); if (m.links.length > arrows.max) err(m.links[arrows.max].line, `${m.links.length} arrows. The limit is ${arrows.max}. Make an overview diagram and a detail diagram.`);
+  else if (m.links.length > arrows.good) warn(m.links[arrows.good].line, `${m.links.length} arrows. ${arrows.good} or fewer are easier to read.`);
   for (const x of of(...(T.full ?? []))) if (!x.children.length && !(x as any).messages) err(x.line, `this "${x.kind}" block is empty. Add lines below it, with an indent, or remove it.`);
 
   if (bound) { graph(m, T, ids, err); if (enough) RULES[m.type]?.(m, err, of); }
-  errors.sort((a, b) => a.line - b.line);
-  return { model: m, errors };
+  for (const list of [errors, warnings]) list.sort((a, b) => a.line - b.line);
+  return { model: m, errors, warnings };
 }
 
 function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: string) => void) {

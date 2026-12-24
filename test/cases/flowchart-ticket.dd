@@ -1,0 +1,39 @@
+flowchart "Handle a support ticket"
+about "A ticket goes through triage, a fix and a check before it closes."
+
+start begin "Ticket received"
+decision known "Known problem?"
+step link "Link the article" "help centre"
+decision outage "Outage?"
+step page "Page the on-call team" focal "The clock starts here"
+step triage "Set the priority" "P1 to P4"
+decision bug "Is it a bug?"
+step dev "Send to developers"
+step answer "Write an answer"
+step fix "Release a fix"
+decision ok "Customer happy?"
+step again "Open again"
+step survey "Send a survey"
+merge join
+end done "Close ticket"
+
+begin -> known
+known -> link "YES"
+known -> outage "NO"
+outage -> page "YES"
+outage -> triage "NO"
+page -> triage
+triage -> bug
+bug -> dev "YES"
+bug -> answer "NO"
+dev -> fix
+fix -> join
+answer -> join
+link -> join
+join -> ok
+ok -> survey "YES"
+ok -> again "NO"
+again -> triage return
+survey -> done
+
+main begin -> known -> outage -> triage -> bug -> answer -> join -> ok -> survey -> done

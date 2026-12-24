@@ -40,6 +40,6 @@
 <text x="632" y="326" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">App</text>
 <line x1="24" y1="344" x2="948" y2="344" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="367" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">PROBLEM</text>
-<rect x="532" y="356" width="200" height="32" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="2,2"/>
+<rect x="532" y="356" width="200" height="32" fill="none" stroke="#f2f7fd" stroke-width="2"/>
 <text x="632" y="376" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Photo rejected 3 times</text>
 </svg>
