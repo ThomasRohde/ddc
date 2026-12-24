@@ -38,8 +38,9 @@
 <circle cx="123.6" cy="178" r="5.5" fill="#0b6e8f" stroke="#ffffff" stroke-width="0.75" data-value="210"/>
 <circle cx="732" cy="178" r="5.5" fill="#c81d4e" stroke="#c81d4e" stroke-width="0.75" data-value="1900" data-name="Cold start"/>
 <text x="732" y="52" fill="#c81d4e" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Cold start" data-role="label">Cold start</text>
+<text x="722" y="76" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Ten times slower than the others</text>
 <line x1="24" y1="372" x2="792" y2="372" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="398" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <circle cx="108" cy="394" r="5" fill="#0b6e8f" stroke="#ffffff" stroke-width="0.75"/>
-<text x="128" y="398" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">One of 21 values. Up and down has no meaning</text>
+<text x="128" y="398" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">One of 21 values</text>
 </svg>

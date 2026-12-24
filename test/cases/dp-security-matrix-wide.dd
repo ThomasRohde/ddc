@@ -1,0 +1,31 @@
+dp-security-matrix "Access to the data platform"
+about "Partners can read only the shared dashboards."
+
+role eng "Data engineers" "GRP-DATA-ENG"
+role sci "Data scientists" "GRP-DATA-SCI"
+role ana "Analysts" "GRP-ANALYST"
+role adm "Administrators" "GRP-ADMIN"
+role ext "External partners" "GRP-PARTNER"
+role ops "Operations" "GRP-OPS"
+
+component "Object storage, raw data" "S3"
+  access eng rw
+  access sci read
+  access ana none
+  access adm full
+  access ext none
+  access ops none
+component "Query engine" "SQL"
+  access eng rw
+  access sci read
+  access ana read
+  access adm full
+  access ext none
+  access ops read
+component "Dashboards" "HTTPS"
+  access eng rw
+  access sci read
+  access ana rw
+  access adm full
+  access ext read "Shared dashboards only" focal
+  access ops none

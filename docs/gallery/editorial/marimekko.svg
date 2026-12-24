@@ -1,0 +1,31 @@
+<svg viewBox="0 0 880 448" width="880" height="448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="marimekko-title marimekko-desc">
+<title id="marimekko-title">CI minutes by pipeline and system</title>
+<desc id="marimekko-desc">Mobile on macOS uses the most minutes.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="65.25" width="227.02" height="318.75" rx="2" fill="#f5f5f5"/><rect x="24" y="65.25" width="227.02" height="318.75" rx="2" fill="rgba(45,49,66,0.45)" stroke="#4f5d75" stroke-width="1" data-column="Web" data-segment="Linux" data-amount="3000"/>
+<text x="137.51" y="222.54" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">3,000</text>
+<text x="137.51" y="234.83" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">94%</text>
+<rect x="24" y="44" width="227.02" height="21.25" rx="2" fill="#f5f5f5"/><rect x="24" y="44" width="227.02" height="21.25" rx="2" fill="rgba(45,49,66,0.12)" stroke="#4f5d75" stroke-width="1" data-column="Web" data-segment="macOS" data-amount="200"/>
+<text x="137.51" y="58" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="macOS" data-role="label">200</text>
+<rect x="255.02" y="44" width="170.26" height="340" rx="2" fill="#f5f5f5"/><rect x="255.02" y="44" width="170.26" height="340" rx="2" fill="rgba(45,49,66,0.45)" stroke="#4f5d75" stroke-width="1" data-column="API" data-segment="Linux" data-amount="2400"/>
+<text x="340.15" y="218" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="API" data-segment="Linux" data-role="label">2,400</text>
+<rect x="429.28" y="322.8" width="354.72" height="61.2" rx="2" fill="#f5f5f5"/><rect x="429.28" y="322.8" width="354.72" height="61.2" rx="2" fill="rgba(45,49,66,0.45)" stroke="#4f5d75" stroke-width="1" data-column="Mobile" data-segment="Linux" data-amount="900"/>
+<text x="606.64" y="351.31" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-segment="Linux" data-role="label">900</text>
+<text x="606.64" y="363.6" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-segment="Linux" data-role="label">18%</text>
+<rect x="429.28" y="44" width="354.72" height="278.8" rx="2" fill="#f5f5f5"/><rect x="429.28" y="44" width="354.72" height="278.8" rx="2" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8" data-column="Mobile" data-segment="macOS" data-amount="4100" data-focal="true"/>
+<text x="606.64" y="203.24" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The most minutes</text>
+<text x="606.64" y="171.13" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-segment="macOS" data-role="label">4,100</text>
+<text x="606.64" y="183.41" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-segment="macOS" data-role="label">82%</text>
+<text x="137.51" y="407.7" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Web" data-role="caption">Web</text>
+<text x="137.51" y="420.26" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3,200 · 30%</text>
+<text x="340.15" y="407.7" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="API" data-role="caption">API</text>
+<text x="340.15" y="420.26" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2,400 · 23%</text>
+<text x="606.64" y="407.7" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-column="Mobile" data-role="caption">Mobile</text>
+<text x="606.64" y="420.26" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000 · 47%</text>
+<text x="24" y="34" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">MINUTES</text>
+<line x1="790" y1="353.4" x2="804" y2="353.4" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="810" y="358" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-segment="Linux" data-role="key">Linux</text>
+<line x1="790" y1="183.4" x2="804" y2="183.4" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="810" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-segment="macOS" data-role="key">macOS</text>
+</svg>

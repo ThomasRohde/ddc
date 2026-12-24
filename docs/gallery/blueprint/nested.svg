@@ -1,0 +1,19 @@
+<svg viewBox="0 0 488 380" width="488" height="380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nested-title nested-desc">
+<title id="nested-title">What a leaked key can reach</title>
+<desc id="nested-desc">A leaked project key can reach one project, not the full company.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="nested-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#nested-bg)"/>
+<rect x="32" y="24" width="424" height="280" fill="rgba(31,72,119,0.45)" stroke="#a9c4e2" stroke-width="1"/>
+<text x="48" y="48" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">COMPANY</text>
+<rect x="56" y="64" width="376" height="216" fill="rgba(31,72,119,0.45)" stroke="#a9c4e2" stroke-width="1"/>
+<text x="72" y="88" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">CLOUD ACCOUNT</text>
+<rect x="80" y="104" width="328" height="152" fill="rgba(31,72,119,0.45)" stroke="#a9c4e2" stroke-width="1"/>
+<text x="96" y="128" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PROJECT</text>
+<text x="163.44" y="128" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">payments</text>
+<rect x="104" y="144" width="280" height="88" fill="#173a63"/><rect x="104" y="144" width="280" height="88" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/><text x="244" y="192" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">LEAKED KEY</text>
+<line x1="24" y1="328" x2="464" y2="328" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="353" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="344" width="20" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
+<text x="132" y="353" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">What an attacker can reach</text>
+</svg>

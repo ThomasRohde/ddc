@@ -28,4 +28,5 @@
 <rect x="552.5" y="292" width="15" height="15" rx="2" fill="#ffffff"/>
 <text x="560" y="304" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
 <text x="560" y="401" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Mobile</text>
+<text x="184" y="70" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">More than all the others together</text>
 </svg>

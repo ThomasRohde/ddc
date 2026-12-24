@@ -1,0 +1,21 @@
+<svg viewBox="0 0 664 336" width="664" height="336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tree-title tree-desc">
+<title id="tree-title">Payment system parts</title>
+<desc id="tree-desc">The payment system has two parts: a front and a core.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<path d="M 332,88 L 332,104 Q 332,112 324,112 L 178,112 Q 170,112 170,120 L 170,136" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 332,88 L 332,104 Q 332,112 340,112 L 486,112 Q 494,112 494,120 L 494,136" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 170,200 L 170,216 Q 170,224 162,224 L 100,224 Q 92,224 92,232 L 92,248" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 170,200 L 170,216 Q 170,224 178,224 L 240,224 Q 248,224 248,232 L 248,248" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 494,200 L 494,216 Q 494,224 486,224 L 424,224 Q 416,224 416,232 L 416,248" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 494,200 L 494,216 Q 494,224 502,224 L 564,224 Q 572,224 572,232 L 572,248" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<rect x="264" y="24" width="136" height="64" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/><text x="332" y="61" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payments</text>
+<rect x="102" y="136" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="170" y="173" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Front</text>
+<rect x="24" y="248" width="136" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="248" width="136" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="92" y="285" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Checkout page</text>
+<rect x="180" y="248" width="136" height="64" rx="6" fill="#f5f5f5"/><rect x="180" y="248" width="136" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="248" y="285" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card form</text>
+<rect x="426" y="136" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="494" y="173" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Core</text>
+<rect x="348" y="248" width="136" height="64" rx="6" fill="#f5f5f5"/><rect x="348" y="248" width="136" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="416" y="276" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ledger</text><text x="416" y="294" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">books all money</text>
+<rect x="504" y="248" width="136" height="64" rx="6" fill="#f5f5f5"/><rect x="504" y="248" width="136" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="572" y="285" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fraud check</text>
+<text x="406" y="222" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">The only part that</text>
+<text x="406" y="237" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">writes balances</text>
+</svg>

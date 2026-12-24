@@ -1,0 +1,10 @@
+packet-structure "IPv4 fragment word"
+about "Three single bits tell a router if it can divide the packet."
+bits 32
+source "RFC 791"
+
+field "Identification" 16
+field "Reserved" 1
+field "Do not fragment" 1 focal
+field "More fragments" 1
+field "Fragment offset" 13

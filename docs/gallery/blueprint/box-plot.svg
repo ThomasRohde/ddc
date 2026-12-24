@@ -66,6 +66,7 @@
 <rect x="118" y="157" width="20" height="13" rx="2" fill="#173a63"/>
 <text x="128" y="167" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">75</text>
 <text x="151.47" y="167" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">130</text>
+<text x="426.54" y="99" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">The largest spread</text>
 <line x1="24" y1="288" x2="752" y2="288" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="313" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="100" y="304" width="20" height="12" fill="#173a63"/><rect x="100" y="304" width="20" height="12" fill="rgba(242,247,253,0.122)" stroke="#f2f7fd" stroke-width="1"/>

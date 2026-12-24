@@ -1,0 +1,9 @@
+layers "Where a request can fail"
+about "Each layer has its own type of error. Most errors are in the proxy layer."
+
+layer "Browser" "The user sees a blank page, and the console shows a script error with a line number" focal
+layer "Content delivery network"
+layer "Proxy" "timeouts and wrong headers"
+layer "Application server" "exceptions"
+layer "Connection pool"
+layer "Database" "locks, slow queries"

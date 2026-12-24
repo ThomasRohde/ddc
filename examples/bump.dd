@@ -5,4 +5,4 @@ columns "Q1" "Q2" "Q3" "Q4"
 series "react" 1 1 2 2
 series "lodash" 2 3 4 4
 series "axios" 3 4 3 3
-series "zod" 4 2 1 1 focal
+series "zod" 4 2 1 1 focal "From last to first in a year"

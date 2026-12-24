@@ -93,3 +93,18 @@ test('one process has its inputs on the left, its outputs on the right and its e
   assert.equal(at('Lactase').role, 'protein'); assert.equal(at('Water').role, 'molecule');
   assert.ok(at('Lactose').box.x < at('Lactase').box.x && at('Lactase').box.x < at('Glucose').box.x && at('Lactose').box.y === at('Glucose').box.y && at('Lactase').box.y < at('Lactose').box.y);
 });
+
+// The original has a script for this type, but it needs fixed words ("64 complete") and one file format. This is its geometry check.
+test('a unit grid has 100 equal cells, in reading order', () => {
+  for (const [n, focal] of [[0, ''], [64, ' focal 12'], [100, '']] as const) {
+    const { svg } = draw(`unit-grid "A"\nabout "B."\nunit "tests"\nfilled ${n} "Passed"${focal}`), cells = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="28" height="28"[^>]*data-unit-cell="(\w+)" data-unit-index="(\d+)"/g)];
+    assert.equal(cells.length, 100); assert.equal(cells.filter(c => c[3] === 'filled').length, n);
+    cells.forEach((c, i) => { assert.equal(+c[4], i); assert.equal(c[3], i < n ? 'filled' : 'empty'); assert.equal(+c[1] - +cells[0][1], i % 10 * 32); assert.equal(+c[2] - +cells[0][2], Math.floor(i / 10) * 32); });
+    assert.ok(svg.includes(`>${n}%<`) && svg.includes(`>${n} of 100 tests<`));
+  }
+});
+
+test('a cell in a table can have a reason for the focus', () => {
+  const text = 'heatmap "A"\nabout "B."\nunit "calls"\ncolumns "08" "09" "10"\nrow "Mon" 1 9 2 focal "09" "The batch runs"\nrow "Tue" 1 2 3\nrow "Wed" 3 2 1';
+  assert.match(draw(text).svg, /The batch runs/); assert.match(check(text.replace('The batch runs', 'x'.repeat(41))).errors[0].msg, /41 characters/);
+});

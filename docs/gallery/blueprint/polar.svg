@@ -1,0 +1,54 @@
+<svg viewBox="0 0 444 452" width="444" height="452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="polar-title polar-desc" data-polar-chart="true" data-polar-cx="220" data-polar-cy="256" data-polar-radius="170" data-polar-min="0" data-polar-max="100" data-polar-start-angle="-90" data-polar-clockwise="true" data-polar-radius-encoding="linear" data-polar-inner-radius="0">
+<title id="polar-title">Support cases by weekday</title>
+<desc id="polar-desc">Monday has twice as many cases as Friday.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="polar-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect data-polar-background="true" width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#polar-bg)"/>
+<circle cx="220" cy="256" r="34" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="220" cy="256" r="68" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="220" cy="256" r="102" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="220" cy="256" r="136" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="220" cy="256" r="170" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-ring="true"/>
+<line x1="220" y1="256" x2="220" y2="86" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="0"/>
+<line x1="220" y1="256" x2="381.68" y2="203.47" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="1"/>
+<line x1="220" y1="256" x2="319.92" y2="393.53" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="2"/>
+<line x1="220" y1="256" x2="120.08" y2="393.53" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="3"/>
+<line x1="220" y1="256" x2="58.32" y2="203.47" stroke="rgba(242,247,253,0.28)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="4"/>
+<text x="213" y="234" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">20</text>
+<text x="213" y="200" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">40</text>
+<text x="213" y="166" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">60</text>
+<text x="213" y="132" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">80</text>
+<text x="213" y="98" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">100</text>
+<g data-polar-category="Mon" data-polar-index="0" data-polar-value="88" data-polar-focal="true">
+<line x1="220" y1="256" x2="220" y2="106.4" stroke="#ffd166" stroke-width="2.4" data-polar-ray="true"/>
+<circle cx="220" cy="106.4" r="5" fill="#173a63" stroke="#ffd166" stroke-width="1.2" data-polar-marker="true"/>
+<text x="220" y="59.23" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Mon</text>
+<text x="220" y="73.25" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-polar-value-label="true">88</text>
+</g>
+<g data-polar-category="Tue" data-polar-index="1" data-polar-value="61">
+<line x1="220" y1="256" x2="318.62" y2="223.95" stroke="#f2f7fd" stroke-width="2" data-polar-ray="true"/>
+<circle cx="318.62" cy="223.95" r="4" fill="#173a63" stroke="#f2f7fd" stroke-width="1.2" data-polar-marker="true"/>
+<text x="396.9" y="188.62" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Tue</text>
+<text x="396.9" y="202.65" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-polar-value-label="true">61</text>
+</g>
+<g data-polar-category="Wed" data-polar-index="2" data-polar-value="55">
+<line x1="220" y1="256" x2="274.96" y2="331.64" stroke="#f2f7fd" stroke-width="2" data-polar-ray="true"/>
+<circle cx="274.96" cy="331.64" r="4" fill="#173a63" stroke="#f2f7fd" stroke-width="1.2" data-polar-marker="true"/>
+<text x="329.33" y="410.33" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Wed</text>
+<text x="329.33" y="424.36" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" data-polar-value-label="true">55</text>
+</g>
+<g data-polar-category="Thu" data-polar-index="3" data-polar-value="52">
+<line x1="220" y1="256" x2="168.04" y2="327.52" stroke="#f2f7fd" stroke-width="2" data-polar-ray="true"/>
+<circle cx="168.04" cy="327.52" r="4" fill="#173a63" stroke="#f2f7fd" stroke-width="1.2" data-polar-marker="true"/>
+<text x="110.67" y="410.33" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Thu</text>
+<text x="110.67" y="424.36" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-polar-value-label="true">52</text>
+</g>
+<g data-polar-category="Fri" data-polar-index="4" data-polar-value="44">
+<line x1="220" y1="256" x2="148.86" y2="232.89" stroke="#f2f7fd" stroke-width="2" data-polar-ray="true"/>
+<circle cx="148.86" cy="232.89" r="4" fill="#173a63" stroke="#f2f7fd" stroke-width="1.2" data-polar-marker="true"/>
+<text x="43.1" y="188.62" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Fri</text>
+<text x="43.1" y="202.65" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-polar-value-label="true">44</text>
+</g>
+<text x="220" y="34" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">CASES</text>
+<text x="230" y="95" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Two times Friday</text>
+</svg>

@@ -53,7 +53,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     let s = shape(b, look, radius, data(m.data), hides(m));
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
-      const start = style.node.align === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
+      const start = (m.align ?? style.node.align) === 'start', x = start ? b.x + style.node.pad : b.x + b.w / 2, anchor = start ? 'start' : 'middle';
       let y = textMiddle(style, b, m) - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
       for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
       for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
@@ -94,8 +94,8 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   const fonts = embed && style.webFonts ? `<style>@import url('${esc(style.webFonts)}');</style>` : '';
   return [`<svg viewBox="0 0 ${n(scene.width)} ${n(scene.height)}"${embed ? ` width="${n(scene.width)}" height="${n(scene.height)}"` : ''} xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${id}-title ${id}-desc"${data(scene.data)}>`,
     `<title id="${id}-title">${esc(meta.title)}</title>`, `<desc id="${id}-desc">${esc(meta.about)}</desc>`,
-    `<defs>${fonts}${embed ? pattern : ''}${markers.join('')}</defs>`,
-    (embed || !pattern) && `<rect width="100%" height="100%" fill="${paper}"/>`, embed && pattern && `<rect width="100%" height="100%" fill="url(#${id}-bg)"/>`,
+    (embed || markers.length > 0) && `<defs>${fonts}${embed ? pattern : ''}${markers.join('')}</defs>`,
+    (embed || !pattern) && `<rect${data(scene.background)} width="100%" height="100%" fill="${paper}"/>`, embed && pattern && `<rect width="100%" height="100%" fill="url(#${id}-bg)"/>`,
     ...out, '</svg>'].filter(Boolean).join('\n') + '\n';
 }
 

@@ -7,4 +7,4 @@ point "Payments" x 5 y 4
 point "Accounts" x 7 y 6
 point "Search" x 9 y 9
 point "Mobile" x 12 y 14
-point "Risk" x 4 y 13 focal
+point "Risk" x 4 y 13 focal "A small team, but slow"

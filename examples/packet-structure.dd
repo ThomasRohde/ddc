@@ -5,5 +5,5 @@ source "RFC 768"
 
 field "Source port" 16
 field "Destination port" 16
-field "Length" 16 focal
+field "Length" 16 focal "Header and data, in bytes"
 field "Checksum" 16

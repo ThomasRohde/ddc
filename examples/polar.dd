@@ -3,7 +3,7 @@ about "Monday has twice as many cases as Friday."
 unit "cases"
 scale 100
 
-ray "Mon" 88 focal
+ray "Mon" 88 focal "Two times Friday"
 ray "Tue" 61
 ray "Wed" 55
 ray "Thu" 52
