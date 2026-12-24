@@ -15,6 +15,8 @@ export type Style = {
   name: string; description: string;
   palette: Palette;
   fonts: Record<FontRole, string>;
+  /** One font for each role in a PowerPoint file. PowerPoint cannot load web fonts, so use fonts that the readers have. */
+  officeFonts: Record<FontRole, string>;
   /** Average width of one character, in em. A layout uses it to give each text sufficient space. */
   em: Record<FontRole, number>;
   /** Address of the web fonts. Leave it empty to use only the fonts on the computer of the reader. */
@@ -54,7 +56,7 @@ export function color(style: Style, ref: string): string {
   return alpha ? `rgba(${rgb(hex).join(',')},${alpha})` : hex;
 }
 /** The colour that the reader sees when `ref` is on top of `under`. */
-function solid(style: Style, ref: string, under: string): string {
+export function solid(style: Style, ref: string, under: string): string {
   const c = color(style, ref); if (c === 'none') return under; if (HEX.test(c)) return c;
   const [r, g, b, a] = c.slice(5, -1).split(',').map(Number), u = rgb(under);
   return '#' + [r, g, b].map((v, i) => Math.round(v * a + u[i] * (1 - a)).toString(16).padStart(2, '0')).join('');
