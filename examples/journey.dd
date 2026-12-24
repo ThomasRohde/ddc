@@ -2,15 +2,15 @@ journey "Open a bank account"
 about "The customer is happy until the identity check."
 persona "New customer, 24 years"
 
-stage "Find" feeling neutral
+stage "Find" feeling neutral mood "Not sure"
   action "Compares banks"
   touchpoint "Search engine"
-stage "Apply" feeling high
+stage "Apply" feeling good mood "Surprised"
   action "Fills in a short form"
   touchpoint "App"
-stage "Prove identity" feeling low
+stage "Prove identity" feeling low mood "Annoyed"
   action "Takes a photo of a passport"
   touchpoint "App"
   pain "Photo rejected 3 times"
-stage "Use" feeling high
+stage "Use" feeling high mood "Relieved"
   action "Makes a first payment"

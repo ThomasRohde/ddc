@@ -11,15 +11,21 @@ const focalColumn = (r: Item, columns: string[]) => r.props.focal === undefined 
 /** One cell for each value. The numbers are in the cells, so the drawing needs no legend. */
 export function heatmap(m: Model, style: Style): Drawing {
   const rows = items(m, 'row'), columns: string[] = items(m, 'columns')[0].args[0], values = rows.map(r => r.args[1] as number[]), hot = rows.map(r => focalColumn(r, columns)), text = names(style, rows.map(r => r.args[0]), 180);
-  const long = Math.max(...columns.flatMap(c => c.split(' ')).map(w => textWidth(style, 'category', w))) + 8, W = Math.min(120, Math.max(64, Math.ceil(long), Math.floor(640 / columns.length))), H = Math.max(48, Math.ceil(text.height + 12)), G = 4, head = columns.map(c => wrap(style, 'category', c, W)), lh = lineHeight(style, 'category'), deep = Math.max(...head.map(h => h.length)), marks: Mark[] = [];
+  const long = Math.max(...columns.flatMap(c => c.split(' ')).map(w => textWidth(style, 'category', w))) + 8, W = Math.min(140, Math.max(64, Math.ceil(long), Math.floor(720 / columns.length))), H = Math.max(rows.length > 8 ? 40 : 60, Math.ceil(text.height + 12)), G = 4, head = columns.map(c => wrap(style, 'category', c, W)), lh = lineHeight(style, 'category'), deep = Math.max(...head.map(h => h.length)), marks: Mark[] = [];
   // The focal cell has the accent, so the other cells make the scale without it.
   const plain = values.flatMap((v, i) => v.filter((_, k) => k !== hot[i])), lo = Math.min(0, ...plain), hi = Math.max(...plain);
+  // The reason for the focus is in its cell, if it fits.
+  const nh = lineHeight(style, 'note'), why = rows.map((r, i) => { if (hot[i] < 0 || !r.props.why) return []; const l = wrap(style, 'note', r.props.why, W - 12); return l.every(t => textLength(style, 'note', t) <= W - 12) && l.length * nh + lineHeight(style, 'value') + 10 <= H ? l : []; });
   columns.forEach((c, k) => head[k].forEach((t, j) => marks.push(textMark('category', t, k * (W + G) + W / 2, r2(-12 - (head[k].length - 1 - j) * lh), { anchor: 'middle', focal: hot.includes(k), ...(j ? {} : { data: { axis: '0', col: c } }) }))));
   rows.forEach((r, i) => { const y = i * (H + G), label = textLines(style, text.lines[i], -16, y + H / 2, { anchor: 'end', focal: hot[i] >= 0 }); marks.push(...label.map((l, j) => j || l.t !== 'text' ? l : { ...l, data: { 'row-label': r.args[0] } }));
     values[i].forEach((v, k) => { const focal = k === hot[i], level = focal || hi === lo ? 0 : (v - lo) / (hi - lo), box = { x: k * (W + G), y, w: W, h: H };
-      marks.push({ t: 'box', role: 'cell', focal, level, box, data: { row: r.args[0], col: columns[k], value: String(v), ...(focal ? { focal: 'true' } : {}) } }, textMark('value', show(v), box.x + W / 2, middle(style, 'value', y, H), { anchor: 'middle', in: { role: 'cell', focal, level } })); }); });
-  const top = Math.ceil(12 + deep * lh + lineHeight(style, 'zone') + 6); marks.push(textMark('zone', items(m, 'unit')[0].args[0], -16 - text.width, 2 - top + style.text.zone.size));
-  return { marks, area: { x: -16 - text.width, y: -top, w: 16 + text.width + columns.length * (W + G) - G, h: top + rows.length * (H + G) - G }, legend: rows.some(r => r.props.why) ? [{ box: 'cell', focal: true, text: 'Most important cell' }] : [], notes: rows.flatMap((r, i) => hot[i] < 0 ? [] : [{ line: r.line, at: { x: 0, y: i * (H + G), w: columns.length * (W + G) - G, h: H } }]) };
+      marks.push({ t: 'box', role: 'cell', focal, level, box, data: { row: r.args[0], col: columns[k], value: String(v), ...(focal ? { focal: 'true' } : {}) } }, textMark('value', show(v), box.x + W / 2, middle(style, 'value', y, H - (focal ? why[i].length * nh : 0)), { anchor: 'middle', in: { role: 'cell', focal, level } }));
+      if (focal) why[i].forEach((t, j) => marks.push(textMark('note', t, box.x + W / 2, r2(y + (H + lineHeight(style, 'value') - why[i].length * nh) / 2 + 1 + (j + 0.78) * nh), { anchor: 'middle', focal, in: { role: 'cell', focal } }))); }); });
+  // The scale shows the weakest and the strongest colour with their values.
+  const unit: string = items(m, 'unit')[0].args[0], low = Math.min(...plain), level = (v: number) => hi === lo ? 0 : (v - lo) / (hi - lo), legend: LegendEntry[] = low === hi ? [] : [{ box: 'cell', level: level(low), text: `Lowest: ${show(low)}` }, { box: 'cell', level: level(hi), text: `Highest${hot.some(k => k >= 0) ? ' of the others' : ''}: ${show(hi)}` }];
+  rows.forEach((r, i) => { if (hot[i] >= 0 && r.props.why && !why[i].length) legend.push({ box: 'cell', focal: true, keep: true, text: `${r.args[0]}, ${columns[hot[i]]}: ${r.props.why}` }); });
+  const top = Math.ceil(12 + deep * lh + lineHeight(style, 'zone') + 6); marks.push(textMark('zone', unit, -16 - text.width, 2 - top + style.text.zone.size));
+  return { marks, area: { x: -16 - text.width, y: -top, w: 16 + text.width + columns.length * (W + G) - G, h: top + rows.length * (H + G) - G }, legend, notes: rows.flatMap((r, i) => hot[i] < 0 ? [] : [{ line: r.line }]) };
 }
 
 /** Divides an area into tiles that are as near to squares as possible. The weights go from large to small. */
@@ -36,7 +42,7 @@ function tiles(weights: number[], area: Box): Box[] {
 }
 /** The area of each tile is its part of the total. The largest is at the top left. */
 export function treemap(m: Model, style: Style): Drawing {
-  const parts = items(m, 'part').filter(p => p.args[1] > 0).sort((a, b) => b.args[1] - a.args[1] || a.line - b.line), values = parts.map(p => p.args[1] as number), total = sum(values), unit: string = items(m, 'unit')[0].args[0], after = unit.length <= 4, W = 760, H = 400, G = 4, marks: Mark[] = [], legend: LegendEntry[] = [], notes: Drawing['notes'] = [];
+  const parts = items(m, 'part').filter(p => p.args[1] > 0).sort((a, b) => b.args[1] - a.args[1] || a.line - b.line), values = parts.map(p => p.args[1] as number), total = sum(values), unit: string = items(m, 'unit')[0].args[0], after = unit.length <= 14, W = 760, H = 400, G = 4, marks: Mark[] = [], legend: LegendEntry[] = [], notes: Drawing['notes'] = [];
   // The space between the tiles takes more from a small tile than from a large one. This changes the sizes until the visible areas are correct.
   let weights = values, boxes: Box[] = [];
   for (let k = 0; k < 24; k++) { boxes = tiles(weights, { x: 0, y: 0, w: W + G, h: H + G }).map(b => ({ x: r2(b.x), y: r2(b.y), w: r2(Math.max(1, b.w - G)), h: r2(Math.max(1, b.h - G)) })); const seen = boxes.reduce((a, b) => a + b.w * b.h, 0), next = weights.map((w, i) => w * Math.min(4, Math.max(0.25, values[i] / total / (boxes[i].w * boxes[i].h / seen)))); if (next.some((w, i) => i && w > next[i - 1])) break; weights = next; }
@@ -46,7 +52,8 @@ export function treemap(m: Model, style: Style): Drawing {
     const pad = b.w > 90 ? 14 : 8, fits = (role: 'heading' | 'row', sub: 'legend' | 'tick') => { const l = wrap(style, role, name, b.w - 2 * pad), h = l.length * lineHeight(style, role); return l.every(t => textLength(style, role, t) <= b.w - 2 * pad) && textLength(style, sub, amount) <= b.w - 2 * pad && h + 2 * lineHeight(style, sub) + 2 * pad <= b.h ? l : null; };
     const big = b.w * b.h > 24000 ? fits('heading', 'legend') : null, small = big ?? fits('row', 'tick');
     if (small) { const role = big ? 'heading' : 'row', sub = big ? 'legend' : 'tick', lh = lineHeight(style, role); let y = b.y + pad; small.forEach(t => { marks.push(textMark(role, t, r2(b.x + pad), r2(y + lh * 0.75), { in: inside, focal })); y += lh; });
-      for (const t of [part, amount]) { marks.push(textMark(sub, t, r2(b.x + pad), r2(y + 2 + lineHeight(style, sub) * 0.75), { in: inside, focal })); y += lineHeight(style, sub); }
+      const one = `${amount} \u00b7 ${part}`;
+      for (const t of textLength(style, sub, one) <= b.w - 2 * pad ? [one] : [part, amount]) { marks.push(textMark(sub, t, r2(b.x + pad), r2(y + 2 + lineHeight(style, sub) * 0.75), { in: inside, focal })); y += lineHeight(style, sub); }
       // The reason for the focus is in the tile, if it fits.
       if (focal && p.props.why) { const nh = lineHeight(style, 'note'), l = wrap(style, 'note', p.props.why, b.w - 2 * pad); if (l.every(t => textLength(style, 'note', t) <= b.w - 2 * pad) && y + 10 + l.length * nh + pad <= b.y + b.h) { l.forEach((t, j) => marks.push(textMark('note', t, r2(b.x + pad), r2(y + 10 + (j + 0.78) * nh), { in: inside, focal }))); notes.push({ line: p.line }); } } return; }
     const one = `${name} ${part}`; if (textLength(style, 'tick', one) + 8 <= b.w && b.h >= lineHeight(style, 'tick') + 4) marks.push(textMark('tick', one, r2(b.x + b.w / 2), middle(style, 'tick', b.y, b.h), { anchor: 'middle', in: inside, focal }));

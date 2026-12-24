@@ -4,7 +4,7 @@ import { lineHeight, textWidth, type Style } from '../style.ts';
 import { column, fit, items, middle, tallest, textMark, type Drawing, type LegendEntry } from './common.ts';
 
 const PAD = 12, GAP = 16;
-const STATES = { blocked: { role: 'security', text: 'Blocked' }, waiting: { role: 'step', optional: true, text: 'Waiting' }, done: { role: 'leaf', text: 'Done' } } as const;
+const STATES = { blocked: { role: 'problem', text: 'Blocked' }, waiting: { role: 'step', optional: true, text: 'Waiting' }, done: { role: 'leaf', text: 'Done' } } as const;
 
 export function kanban(m: Model, style: Style): Drawing {
   const columns = items(m, 'column'), cards = items(m, 'card'), chipW = (t: string) => snap(textWidth(style, 'sub', t) + 12), state = (c: Item) => (Object.keys(STATES) as (keyof typeof STATES)[]).find(k => c.flags.has(k));

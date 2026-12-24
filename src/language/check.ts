@@ -276,7 +276,7 @@ const RULES: Record<string, Rule> = {
 
   kanban: all(kids('column', 'card', [4, 7]), (_m, err, of) => {  for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); }),
   journey: all(kids('stage', 'action', 1), kids('stage', 'touchpoint', 1), kids('stage', 'note', 1)),
-  'service-blueprint': (_m, err, of) => { for (const s of of('stage')) for (const k of ['customer', 'frontstage', 'backstage']) if (!s.children.some(c => c.kind === k)) err(s.line, `this stage has no "${k}" line. Write "Not applicable" if there is nothing.`); },
+  'service-blueprint': (_m, err, of) => { for (const k of ['customer', 'frontstage', 'backstage']) if (!of(k).length) err(1, `no stage has a "${k}" line. Add it to the stages that have one.`); },
   'story-map': all(kids('activity', 'step', 2), (_m, err, of, warn) => { const r = of('story').filter(s => s.flags.has('risk')); if (r.length > 1) err(r[1].line, 'mark only one story as "risk".'); for (const x of of('release')) { many(of('story').filter(s => s.props.in === x.id), [4, 10], `stories in "${x.id}"`, '', err, warn); } }),
   'requirement-traceability': all(kids('requirement', 'satisfied', 1), kids('requirement', 'verified', 1)),
   'dp-security-matrix': (_m, err, of) => { for (const c of of('component')) { const got = c.children.map(x => x.args[0]); for (const r of of('role')) if (!got.includes(r.id)) err(c.line, `"${c.args[0]}" has no line for the role "${r.id}". Add: access ${r.id} none`); got.forEach((g, i) => { if (got.indexOf(g) !== i) err(c.children[i].line, `the role "${g}" is written two times.`); }); } },

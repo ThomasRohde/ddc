@@ -15,11 +15,14 @@ function draw(m: Model, style: Style, free: boolean): Drawing | null {
   const aside = (l: Link) => !l.flags.has('return') && l.from !== l.to && !main.includes(l.to) && m.links.every(q => q === l || (q.from !== l.to && q.to !== l.to) || (q.from === l.to && q.to === l.from && q.flags.has('return'))) && m.links.some(q => q.from === l.to && q.to === l.from) && !states[index.get(l.to)!].flags.has('final');
   // A state that has only one neighbour, and is not on the main path, can also be directly below or above it.
   const side = (l: Link) => !main.includes(l.to) && l.from !== l.to && m.links.every(q => q === l || q.from !== l.to && q.to !== l.to) && m.links.some(q => q !== l && q.from === l.from);
+  // The usual path: the main path, or the first arrow of each state. All other arrows can go in any direction, so a side state can be near its source.
+  const path = [...main]; if (!path.length && first >= 0) for (let at = states[first].id!; at && !path.includes(at); at = m.links.find(l => l.from === at && l.to !== at && !l.flags.has('return'))?.to ?? '') path.push(at);
+  const usual = (l: Link) => path.some((x, i) => x === l.from && path[i + 1] === l.to);
   const late = ends.filter(i => free && m.links.some(l => l.to === states[i].id && side(l))), last = ends.filter(i => !late.includes(i));
   // The start dot and the end rings are small nodes, so the arrows go around them.
   const g: Graph = {
     nodes: [...states.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1 })), { id: '', w: DOT, h: DOT, group: -1, fit: 'middle' }, ...last.map(() => ({ id: '', w: RING, h: RING, group: -1, fit: 'middle' as const }))], groups: [], peerings: [],
-    edges: [...m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, detour: aside(l), side: side(l), label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: false }; }),
+    edges: [...m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, detour: aside(l), side: side(l), after: !main.length && path.length > 2 && usual(l), loose: path.length > 2 && !usual(l), label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: false }; }),
       { from: n, to: first, kind: 'forward', label: null, weight: 4, dashed: false, next: true }, ...last.map((i, k) => ({ from: i, to: n + 1 + k, kind: 'free' as const, after: true, label: null, weight: 4, dashed: false }))],
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };

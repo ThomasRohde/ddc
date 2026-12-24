@@ -41,7 +41,7 @@ const cases: [string, string | RegExp, string, RegExp][] = [
   ['route-strip', 'span 400 to 1900', 'span 0 to 1900', /at the same place/],
   ['nested', '"Leaked key" focal', '"Leaked key" focal\nlevel "Other"', /only one item at the top/],
   ['kanban', 'column "Done"\n  card "Remove', 'card "Remove', /cannot be at the top level/],
-  ['service-blueprint', '  frontstage "Card form"\n', '', /has no "frontstage"/],
+  ['service-blueprint', /  frontstage .*\n/g, '', /no stage has a "frontstage" line/],
   ['axonometric-plan', 'at 40 120 size 80', 'at 40 60 size 80', /overlaps the box/],
   ['containment', 'for db', 'for pay', /must be the id of a managed/],
   ['quadrant', 'y 0.9', 'y 9', /from 0 to 1/],

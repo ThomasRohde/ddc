@@ -1,4 +1,4 @@
-<svg viewBox="0 0 972 416" width="972" height="416" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="journey-title journey-desc">
+<svg viewBox="0 0 972 464" width="972" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="journey-title journey-desc">
 <title id="journey-title">Open a bank account</title>
 <desc id="journey-desc">The customer is happy until the identity check.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
@@ -13,32 +13,36 @@
 <text x="632" y="88" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Prove identity</text>
 <text x="848" y="69" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">04</text>
 <text x="848" y="88" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Use</text>
-<line x1="100" y1="120" x2="948" y2="120" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
-<text x="24" y="123" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">HAPPY</text>
-<line x1="100" y1="180" x2="948" y2="180" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
-<text x="24" y="183" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">NEUTRAL</text>
-<line x1="100" y1="240" x2="948" y2="240" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
-<text x="24" y="243" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">UNHAPPY</text>
-<path d="M 200 180 C 308 180 308 120 416 120" fill="none" stroke="#2d3142" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 632 240 C 740 240 740 120 848 120" fill="none" stroke="#2d3142" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 416 120 C 524 120 524 240 632 240" fill="none" stroke="#bf4520" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="200" cy="180" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
-<circle cx="416" cy="120" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
-<circle cx="632" cy="240" r="5" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
-<circle cx="848" cy="120" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
-<line x1="24" y1="264" x2="948" y2="264" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
-<text x="24" y="287" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">DOES</text>
-<text x="200" y="288" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Compares banks</text>
-<text x="416" y="288" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fills in a short form</text>
-<text x="632" y="288" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Takes a photo of a passport</text>
-<text x="848" y="288" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Makes a first payment</text>
-<line x1="24" y1="304" x2="948" y2="304" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
-<text x="24" y="327" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">USES</text>
-<text x="200" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Search engine</text>
-<text x="416" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">App</text>
-<text x="632" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">App</text>
-<line x1="24" y1="344" x2="948" y2="344" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
-<text x="24" y="367" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">PROBLEM</text>
-<rect x="532" y="356" width="200" height="32" rx="6" fill="rgba(46,90,168,0.06)" stroke="#2e5aa8" stroke-width="1"/>
-<text x="632" y="377" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Photo rejected 3 times</text>
+<line x1="100" y1="132" x2="948" y2="132" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="24" y="135" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">HAPPY</text>
+<line x1="100" y1="204" x2="948" y2="204" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="24" y="207" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">NEUTRAL</text>
+<line x1="100" y1="276" x2="948" y2="276" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="24" y="279" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">UNHAPPY</text>
+<path d="M 200 204 C 308 204 308 168 416 168" fill="none" stroke="#2d3142" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 632 276 C 740 276 740 132 848 132" fill="none" stroke="#2d3142" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 416 168 C 524 168 524 276 632 276" fill="none" stroke="#bf4520" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="200" cy="204" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<circle cx="416" cy="168" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<circle cx="632" cy="276" r="5" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<circle cx="848" cy="132" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="200" y="229" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Not sure</text>
+<text x="416" y="155" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Surprised</text>
+<text x="632" y="301" fill="#bf4520" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Annoyed</text>
+<text x="848" y="119" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Relieved</text>
+<line x1="24" y1="312" x2="948" y2="312" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="335" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">DOES</text>
+<text x="200" y="336" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Compares banks</text>
+<text x="416" y="336" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fills in a short form</text>
+<text x="632" y="336" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Takes a photo of a passport</text>
+<text x="848" y="336" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Makes a first payment</text>
+<line x1="24" y1="352" x2="948" y2="352" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="375" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">USES</text>
+<text x="200" y="374" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Search engine</text>
+<text x="416" y="374" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">App</text>
+<text x="632" y="374" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">App</text>
+<line x1="24" y1="392" x2="948" y2="392" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="415" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">PROBLEM</text>
+<rect x="532" y="404" width="200" height="32" rx="6" fill="rgba(191,69,32,0.07)" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="632" y="425" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Photo rejected 3 times</text>
 </svg>

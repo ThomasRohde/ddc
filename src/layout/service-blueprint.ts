@@ -1,24 +1,27 @@
 import type { Item, Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
-import { textWidth, type Style } from '../style.ts';
-import { column, detail, fit, heads, isFocal, items, middle, tallest, textMark, type Drawing } from './common.ts';
+import { lineHeight, textWidth, type Style } from '../style.ts';
+import { block, column, detail, fit, heads, isFocal, items, middle, tallest, textMark, type Drawing } from './common.ts';
 
 const ROWS = [['evidence', 'Evidence'], ['customer', 'Customer'], ['frontstage', 'Front stage'], ['backstage', 'Backstage'], ['support', 'Support']] as const, GAP = 12;
 /** The lines between the rows. The line of visibility is the subject of this diagram. */
-const LINES: Record<string, { role: string; text: string }> = { customer: { role: 'interaction', text: 'Interaction' }, frontstage: { role: 'visibility', text: 'Visibility' }, backstage: { role: 'internal-interaction', text: 'Internal' } };
+const LINES: Record<string, { role: string; text: string }> = { customer: { role: 'interaction', text: 'Interaction' }, frontstage: { role: 'visibility', text: 'Line of visibility' }, backstage: { role: 'internal-interaction', text: 'Internal' } };
 
 export function serviceBlueprint(m: Model, style: Style): Drawing {
   const stages = items(m, 'stage'), rows = ROWS.filter(([k]) => items(m, k).length), cells = items(m, ...ROWS.map(r => r[0])), full = (list: Item[]) => list.map(c => ({ args: [c.args[0], detail(c)] }));
-  const W = column(style, full(cells), Math.min(200, Math.floor(1000 / stages.length / 8) * 8 - GAP)), x = (i: number) => i * (W + GAP), right = x(stages.length) - GAP, left = -snap(Math.max(...[...rows.map(r => r[1]), 'Interaction'].map(t => textWidth(style, 'zone', t))) + 16);
+  const W = column(style, full(cells), Math.min(200, Math.floor(1000 / stages.length / 8) * 8 - GAP)), x = (i: number) => i * (W + GAP), right = x(stages.length) - GAP, left = -snap(Math.max(...[...rows.map(r => r[1]), 'visibility'].map(t => textWidth(style, 'zone', t))) + 16);
   const head = heads(style, stages.map(s => s.args[0]), x, W), marks: Mark[] = stages.map((_, i): Mark => ({ t: 'box', role: 'sink', box: { x: x(i), y: 0, w: W, h: head.h }, data: { stage: `s${i + 1}` } })); marks.push(...head.marks);
   let y = snap(head.h + 16);
   for (const [kind, title] of rows) {
     const list = items(m, kind), h = tallest(style, W, 52, full(list)), empty = (t: string) => /^(not applicable|n\/a|-|\u2014)$/i.test(t), hidden = kind === 'backstage' || kind === 'support';
     const row: Mark[] = [textMark('zone', title, left, middle(style, 'zone', y, h))];
-    stages.forEach((s, i) => s.children.filter(c => c.kind === kind).forEach(c => { const t = fit(style, c.args[0], detail(c), W); row.push({ t: 'box', role: hidden ? 'leaf' : 'step', optional: empty(c.args[0]), focal: isFocal(c), box: { x: x(i), y, w: W, h }, name: t.name, sub: t.sub, data: { stage: `s${i + 1}`, name: c.args[0], ...(isFocal(c) ? { focal: 'true' } : {}) } }); }));
+    stages.forEach((s, i) => { const own = s.children.filter(c => c.kind === kind && !empty(c.args[0]));
+      // A cell with nothing in it has a thin border and a dash.
+      if (!own.length) { row.push({ t: 'box', role: 'gone', box: { x: x(i), y, w: W, h }, name: ['\u2014'], data: { stage: `s${i + 1}`, name: '\u2014' } }); return; }
+      own.forEach(c => { const t = fit(style, c.args[0], detail(c), W); row.push({ t: 'box', role: hidden ? 'leaf' : 'step', focal: isFocal(c), box: { x: x(i), y, w: W, h }, name: t.name, sub: t.sub, data: { stage: `s${i + 1}`, name: c.args[0], ...(isFocal(c) ? { focal: 'true' } : {}) } }); }); });
     marks.push({ t: 'group', data: { layer: kind }, marks: row }); y += h;
     const line = LINES[kind]; if (line && !(kind === 'backstage' && rows.at(-1)![0] === 'backstage')) { const at = y + 14, clear = line.role === 'visibility';
-      marks.push({ t: 'line', role: clear ? 'limit' : 'divider', points: [{ x: -4, y: at }, { x: right, y: at }], data: { role: line.role } }); if (clear) marks.push(textMark('zone', line.text, left, middle(style, 'zone', at, 0))); y += 28; } else y += 12;
+      marks.push({ t: 'line', role: clear ? 'limit' : 'divider', points: [{ x: -4, y: at }, { x: right, y: at }], data: { role: line.role } }); if (clear) marks.push(...block(style, 'zone', ['Line of', 'visibility'], left, at - lineHeight(style, 'zone'))); y += 28; } else y += 12;
   }
-  return { marks, area: { x: left, y: 0, w: right - left, h: y - 12 }, legend: [], notes: cells.map(c => ({ line: c.line })) };
+  return { marks, area: { x: left, y: 0, w: right - left, h: y - 12 }, legend: [{ line: 'limit', bare: true, text: 'Line of visibility: the customer sees nothing below it' }], notes: cells.map(c => ({ line: c.line })) };
 }

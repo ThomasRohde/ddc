@@ -8,14 +8,14 @@
 <text x="858" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Result</text>
 <path d="M 144 115 C 318 115 318 115 492 115 L 492 278.33 C 318 278.33 318 278.33 144 278.33 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
 <path d="M 144 278.33 C 318 278.33 318 326.33 492 326.33 L 492 443 C 318 443 318 395 144 395 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
-<path d="M 504 115 C 678 115 678 109 852 109 L 852 272.33 C 678 272.33 678 278.33 504 278.33 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
-<path d="M 504 326.33 C 678 326.33 678 272.33 852 272.33 L 852 365.67 C 678 365.67 678 419.67 504 419.67 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
-<path d="M 504 419.67 C 678 419.67 678 377.67 852 377.67 L 852 401 C 678 401 678 443 504 443 Z" fill="rgba(200,29,78,0.55)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 115 C 678 115 678 101 852 101 L 852 264.33 C 678 264.33 678 278.33 504 278.33 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 326.33 C 678 326.33 678 264.33 852 264.33 L 852 357.67 C 678 357.67 678 419.67 504 419.67 Z" fill="rgba(11,110,143,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 419.67 C 678 419.67 678 385.67 852 385.67 L 852 409 C 678 409 678 443 504 443 Z" fill="rgba(200,29,78,0.55)" stroke="#ffffff" stroke-width="1"/>
 <text x="318" y="202" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">7,000</text>
-<text x="678" y="199" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">7,000</text>
+<text x="678" y="195" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">7,000</text>
 <text x="318" y="366" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5,000</text>
-<text x="678" y="351" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4,000</text>
-<text x="678" y="415" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1,000</text>
+<text x="678" y="347" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4,000</text>
+<text x="678" y="419" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1,000</text>
 <rect x="132" y="115" width="12" height="280" rx="3" fill="#14213d"/>
 <text x="120" y="252" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">CI minutes</text>
 <text x="120" y="269" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">12,000 minutes</text>
@@ -25,13 +25,13 @@
 <rect x="492" y="326.33" width="12" height="116.67" rx="3" fill="#14213d"/>
 <text x="498" y="301" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">End-to-end tests</text>
 <text x="498" y="318" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5,000 minutes</text>
-<rect x="852" y="109" width="12" height="256.67" rx="3" fill="#14213d"/>
-<text x="876" y="234" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Passed</text>
-<text x="876" y="252" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">11,000 minutes</text>
-<rect x="852" y="377.67" width="12" height="23.33" rx="3" fill="#14213d"/>
-<text x="876" y="386" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Flaky</text>
-<text x="876" y="404" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">1,000 minutes</text>
-<text x="628" y="452" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">1 minute in 12 is lost</text>
+<rect x="852" y="101" width="12" height="256.67" rx="3" fill="#14213d"/>
+<text x="876" y="226" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Passed</text>
+<text x="876" y="244" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">11,000 minutes</text>
+<rect x="852" y="385.67" width="12" height="23.33" rx="3" fill="#14213d"/>
+<text x="876" y="394" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Flaky</text>
+<text x="876" y="412" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">1,000 minutes</text>
+<text x="628" y="454" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">1 minute in 12 is lost</text>
 <line x1="24" y1="512" x2="976" y2="512" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="538" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <rect x="100" y="530" width="16" height="8" rx="2" fill="rgba(200,29,78,0.55)"/>

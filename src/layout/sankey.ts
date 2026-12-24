@@ -34,7 +34,7 @@ export function sankey(m: Model, style: Style): Drawing {
   const side = (s: number, i: number) => Math.ceil(block(names[s][i].length) + 6), head = Math.ceil(lineHeight(style, 'zone') + 12), spaces = ordered.map((l, s) => l.reduce((a, _, i) => a + gap(s, i), 0));
   let k = Math.min(...ordered.map((_, s) => (PLOT - spaces[s]) / total)); k = Math.min(k, 280 / total);
   const height = (id: string) => value.get(id)! * k, tops = new Map<string, number>(), X = nodes.map((_, s) => s * SPAN);
-  ordered.forEach((l, s) => { const gaps = l.map((x, i) => inner(s) ? gap(s, i) : i === 0 ? 0 : Math.max(12, side(s, i - 1) / 2 + side(s, i) / 2 + 4 - (height(l[i - 1].id!) + height(x.id!)) / 2)), h = l.reduce((a, x) => a + height(x.id!), 0) + gaps.reduce((a, b) => a + b, 0); let y = head + Math.max(0, (PLOT - h) / 2);
+  ordered.forEach((l, s) => { const gaps = l.map((x, i) => inner(s) ? gap(s, i) : i === 0 ? 0 : Math.max(28, side(s, i - 1) / 2 + side(s, i) / 2 + 4 - (height(l[i - 1].id!) + height(x.id!)) / 2)), h = l.reduce((a, x) => a + height(x.id!), 0) + gaps.reduce((a, b) => a + b, 0); let y = head + Math.max(0, (PLOT - h) / 2);
     l.forEach((x, i) => { y += gaps[i]; tops.set(x.id!, y); y += height(x.id!); }); });
 
   const marks: Mark[] = [], at = (id: string) => ordered.flat().findIndex(x => x.id === id), out = new Map<object, number>(), into = new Map<object, number>();
@@ -46,8 +46,9 @@ export function sankey(m: Model, style: Style): Drawing {
   const th = style.text.value.size, texts: Box[] = [], from = (f: typeof flows[0]) => stage.get(f.from)!, along = (f: typeof flows[0], t: number) => { const a = out.get(f)!, b = into.get(f)!; return a + (b - a) * (3 * t * t - 2 * t ** 3); };
   for (const f of [...flows].sort((a, b) => b.v - a.v)) { const s = from(f), x1 = X[s] + BAR, x2 = X[s + 1], h = f.v * k, text = number(f.v), w = textLength(style, 'value', text) + 8, thin = h < th + 2, same = flows.filter(g => g !== f && from(g) === s);
     const at = (t: number, side: number): Box & { bad: number } => { const y = along(f, t), box = { x: Math.round(x1 + (x2 - x1) * (1.5 * t * (1 - t) + t ** 3)) - w / 2, y: Math.round(!thin ? y + h / 2 - th / 2 - 2 : side < 0 ? y - th - 4 : y + h + 1), w, h: th + 4 };
-      return { ...box, bad: +texts.some(o => overlaps(o, box, 2)) * 4 + same.filter(g => along(g, t) < box.y + box.h - 2 && along(g, t) + g.v * k > box.y + 2).length + Math.abs(t - 0.5) }; };
-    const box = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].flatMap(t => thin ? [at(t, -1), at(t, 1)] : [at(t, 0)]).reduce((a, b) => b.bad < a.bad - 1e-9 ? b : a);
+      return { ...box, bad: +texts.some(o => overlaps(o, box, 2)) * 4 + same.filter(g => [-1, 0, 1].some(d => { const u = Math.max(0, Math.min(1, t + d * (w / 2 + 2) / (x2 - x1))); return along(g, u) < box.y + box.h - 1 && along(g, u) + g.v * k > box.y + 1; })).length + (thin ? 0 : [-1, 1].filter(d => { const u = t + d * (w / 2 - 4) / (x2 - x1); return along(f, u) > box.y + 3 || along(f, u) + h < box.y + box.h - 3; }).length * 0.6) + Math.abs(t - 0.5) }; };
+    // The value is where its band is alone, and the band behind it is as high as the text.
+    const box = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, 0.15, 0.85, 0.1, 0.9].flatMap(t => thin ? [at(t, -1), at(t, 1)] : [at(t, 0)]).reduce((a, b) => b.bad < a.bad - 1e-9 ? b : a);
     texts.push(box); marks.push(textMark('value', text, box.x + w / 2, middle(style, 'value', box.y, box.h), { anchor: 'middle' })); }
   ordered.forEach((l, s) => l.forEach((x, i) => { const y = tops.get(x.id!)!, h = height(x.id!), lines = names[s][i]; marks.push({ t: 'box', role: 'bar', box: { x: X[s], y, w: BAR, h } });
     const anchor = s === 0 ? 'end' as const : inner(s) ? 'middle' as const : 'start' as const, tx = s === 0 ? -12 : inner(s) ? X[s] + BAR / 2 : X[s] + BAR + 12; let ty = inner(s) ? y - block(lines.length) - 5 : y + h / 2 - block(lines.length) / 2;
