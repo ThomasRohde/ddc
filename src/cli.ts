@@ -17,8 +17,10 @@ class Misuse extends Error { help: string; constructor(message: string, help = '
 
 const say = (text: string) => { process.stdout.write(text.endsWith('\n') ? text : text + '\n'); };
 const reason = (e: unknown) => (e as NodeJS.ErrnoException).code === 'ENOENT' ? 'there is no such file' : (e as Error).message;
+/** The text of a file. Windows PowerShell 5 writes UTF-16 for `ddc example sequence > sequence.dd`. */
+const decode = (b: Buffer) => b.toString(b[0] === 0xff && b[1] === 0xfe ? 'utf16le' : 'utf8').replace(/^\uFEFF/, '');
 function read(file: string): string {
-  try { return fs.readFileSync(file === '-' ? 0 : file, 'utf8').replace(/^\uFEFF/, ''); } catch (e) {
+  try { return decode(fs.readFileSync(file === '-' ? 0 : file)); } catch (e) {
     if (Object.hasOwn(TYPES, file)) throw new Misuse(`"${file}" is a diagram type, not a file.`, `ddc help ${file}`);
     const command = /[./\\]/.test(file) ? '' : suggest(file, COMMANDS); throw new Misuse(`cannot read ${file}: ${reason(e)}.${command}`);
   }

@@ -1,8 +1,11 @@
 {
   "name": "diagram-design-compiler",
   "version": "0.1.0",
-  "description": "A small text language for diagrams. The same text always gives the same drawing, and the visual style is separate.",
+  "description": "Makes diagrams from short text files, as SVG, HTML or editable PowerPoint. For people and AI agents. The same text always gives the same drawing.",
   "license": "MIT",
+  "author": "Thomas Rohde",
+  "homepage": "https://github.com/ThomasRohde/ddc#readme",
+  "bugs": "https://github.com/ThomasRohde/ddc/issues",
   "type": "module",
   "repository": {
     "type": "git",
@@ -10,6 +13,10 @@
   },
   "keywords": [
     "diagram",
+    "diagram-as-code",
+    "text-to-diagram",
+    "deterministic",
+    "ai-agents",
     "svg",
     "powerpoint",
     "pptx",
@@ -33,6 +40,7 @@
   },
   "files": [
     "dist",
+    "examples",
     "docs/REFERENCE.md",
     "docs/STYLES.md",
     "NOTICE.md",
@@ -45,6 +53,7 @@
     "build": "node scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\"",
+    "try-package": "node scripts/try-package.mjs",
     "reference": "node scripts/reference.ts > docs/REFERENCE.md",
     "gallery": "node scripts/gallery.ts",
     "prepack": "npm run build"

@@ -1,0 +1,45 @@
+name: Package
+on:
+  pull_request:
+    paths: [package.json, package-lock.json, scripts/**, src/cli.ts, src/package.ts, tsconfig*.json, .github/workflows/**]
+  workflow_call:
+permissions: { contents: read }
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with: { name: package, path: '*.tgz', if-no-files-found: error }
+  try:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 20 }
+          - { os: windows-latest, node: 20 }
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '${{ matrix.node }}' }
+      - uses: actions/download-artifact@v8
+        with: { name: package, path: tgz }
+      - name: Install the package in an empty folder and use it
+        shell: bash
+        run: node scripts/try-package.mjs tgz/*.tgz
+      - name: A file from Windows PowerShell 5 works
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          npm install -g (Get-ChildItem tgz\*.tgz).FullName
+          ddc example sequence > sequence.dd
+          ddc sequence.dd
+          exit $LASTEXITCODE
