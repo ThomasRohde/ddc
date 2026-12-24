@@ -40,7 +40,7 @@ function points(xml: string): Pt[] {
 
 test('each arrow has the same form as in the SVG', () => {
   for (const d of all) {
-    const lines = flat(d.scene.marks).filter((m): m is LineMark => m.t === 'line'), found = [...slides[d.file].matchAll(/<p:cxnSp>.*?<\/p:cxnSp>|<p:sp>(?:(?!<\/p:sp>).)*<a:path [^>]*fill="none">.*?<\/p:sp>/g)].map(m => m[0]);
+    const lines = flat(d.scene.marks).filter((m): m is LineMark => m.t === 'line'), found = [...slides[d.file].matchAll(/<p:cxnSp>.*?<\/p:cxnSp>|<p:sp>(?:(?!<\/p:sp>).)*<a:path [^>]*fill="none">.*?<\/p:sp>/g)].map(m => m[0]).filter(x => !/name="Icon /.test(x));
     assert.equal(found.length, lines.length, d.name);
     // The slide has its own scale and position. The two lines with the largest distance between them give these numbers.
     const pairs = found.flatMap((xml, i) => xml.startsWith('<p:cxnSp') ? [{ got: points(xml), want: lines[i].points, name: /name="([^"]*)"/.exec(xml)![1] }] : []);

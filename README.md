@@ -57,7 +57,7 @@ The help has levels, so that the agent reads only what it needs:
 | `ddc help types` | One line for each diagram type |
 | `ddc help sequence` | The lines, the limits and an example of one type |
 | `ddc example sequence` | Only the example, to start a file |
-| `ddc help language`, `styles`, `json` | More about one subject |
+| `ddc help language`, `icons`, `styles`, `json` | More about one subject |
 | `ddc help all` | All the pages. This is long. |
 
 Each error names the help page that applies. `--json` gives the result as one JSON object, and `ddc help json` describes it.
@@ -116,7 +116,6 @@ It also has types that are not in diagram-design:
 
 ## Limits of this version
 
-- It does not draw icons. It gives a warning for each one.
 - The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
 - An `architecture` diagram with areas, and a `swimlane` diagram, can still be wider than a page. The other types with arrows turn into a new row.
 - `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
@@ -136,4 +135,4 @@ Thank you to Cathryn Lavery for [diagram-design](https://github.com/cathrynlaver
 
 ## License
 
-MIT. [NOTICE.md](NOTICE.md) has the license of diagram-design.
+MIT. [NOTICE.md](NOTICE.md) has the license of diagram-design, and the sources and the licenses of the icons.

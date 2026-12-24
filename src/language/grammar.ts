@@ -20,7 +20,7 @@ export type Type = {
 const s = (p: string, ...parents: string[]): Stmt => ({ p, in: parents.length ? parents : [''] });
 const SPLIT = 'Make an overview diagram and a detail diagram.';
 const lim = (of: string, min: number | undefined, max?: number, noun?: string, fix = SPLIT): Limit => ({ of: of.split(' '), min, max, noun, fix });
-const FLOW = '[text] [icon:word] {async focal return}';
+const FLOW = '[text] {async focal return}';
 const nodes = (tail: string, ...parents: string[]) => ['input', 'service', 'store', 'external', 'security'].map(k => s(`${k} id text text? [icon:word] ${tail}`, ...parents));
 const NODES = 'input service store external security';
 
@@ -52,7 +52,7 @@ export const TYPES: Record<string, Type> = {
     stmts: [s('tier id text text? {focal archive}'), s('tool text', 'tier'), s('format text', 'tier'), s('writer text', 'tier'), s('example texts', 'tier'), s('path text text')],
     link: '[text] {focal async}', links: 5, label: 14, focal: 2, limits: [lim('tier', 3, 6), lim('path', 0, 2)] },
   deployment: { family: G, from: 'deployment', use: 'Where the software runs.',
-    stmts: [s('zone text'), s('host id text text? [copies:num] {focal}', 'zone'), s('artifact text text?', 'host')], link: FLOW, loop: true, hints: true, full: ['zone'], links: 8, label: 14,
+    stmts: [s('zone text'), s('host id text text? [icon:word] [copies:num] {focal}', 'zone'), s('artifact text text?', 'host')], link: FLOW, loop: true, hints: true, full: ['zone'], links: 8, label: 14,
     limits: [lim('zone', 1, 3), lim('host', 1, 6), lim('artifact', 0, 9)] },
   dependency: { family: G, from: 'dependency', use: 'What depends on what.',
     stmts: [s('package id text text? {focal}'), s('external id text text?')], link: '[text] {return focal}', loop: true, hints: true, links: 14, label: 14,

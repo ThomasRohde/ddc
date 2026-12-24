@@ -8,7 +8,7 @@ const AREAS = ['zone', 'admin', 'network'];
 
 export function architecture(m: Model, style: Style): Drawing {
   const nodes = items(m, ...Object.keys(KINDS)), areas = items(m, ...AREAS), index = new Map(nodes.map((x, i) => [x.id!, i]));
-  const sizes = nodes.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind) })), groupOf = (x: Item) => x.parent ? areas.indexOf(x.parent) : -1;
+  const sizes = nodes.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind), icon: x.props.icon })), groupOf = (x: Item) => x.parent ? areas.indexOf(x.parent) : -1;
   // An empty network gets a node that is not drawn, so that it has a size.
   const empty = areas.filter(a => !m.items.some(x => { for (let p = x.parent; p; p = p.parent) if (p === a) return !AREAS.includes(x.kind); return false; }) && !a.children.some(c => AREAS.includes(c.kind)));
   const label = (t: unknown) => typeof t === 'string' ? t : null;
@@ -34,7 +34,7 @@ export function architecture(m: Model, style: Style): Drawing {
   arrows.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l), on(b))); });
   m.links.filter(l => l.flags.has('peering')).forEach((l, i) => { const b = p.peerings[i]?.label; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l), on(b))); });
   nodes.forEach((x, i) => { const kind = x.kind === 'managed' || x.kind === 'endpoint' ? x.kind : 'compute';
-    marks.push({ t: 'box', role: x.kind as BoxRole, box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, x.kind), focal: isFocal(x), optional: x.flags.has('optional'),
+    marks.push({ t: 'box', role: x.kind as BoxRole, box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, x.kind), icon: x.props.icon, focal: isFocal(x), optional: x.flags.has('optional'),
       ...(contained ? { data: { role: 'bounds' }, group: { 'node-id': x.id!, kind, ...parent(x), ...(x.kind === 'endpoint' ? { target: x.props.for } : {}) } } : {}) }); });
 
   const legend: LegendEntry[] = [], plain = nodes.filter(x => !isFocal(x) && !x.flags.has('optional')), used = (k: string) => arrows.some(l => !isFocal(l) && role(l) === k);

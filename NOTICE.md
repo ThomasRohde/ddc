@@ -49,3 +49,23 @@ The layout of `capability-map` is CapViz Flush, from [CapViz](https://github.com
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
+
+## Icons
+
+`src/icons.ts` has the shapes of 239 icons. `scripts/icons.ts` made them from the files of these projects. The colours are removed, and each shape has the same size.
+
+| Source | License | Icons |
+|---|---|---|
+| [Tabler Icons](https://github.com/tabler/tabler-icons), Copyright (c) 2020-2026 Paweł Kuna | MIT | All icons that are lines |
+| [Simple Icons](https://github.com/simple-icons/simple-icons) | CC0 1.0 | The product logos that are not in the lines below |
+| [Apache Software Foundation](https://www.apache.org/), from Simple Icons | Apache 2.0 | `cassandra`, `kafka`, `spark`, `flink`, `airflow`, `nifi`, `superset`, `hive` |
+| [Apache Hop](https://github.com/apache/hop) | Apache 2.0 | `hop` |
+| [Devicon](https://github.com/devicons/devicon), Copyright (c) 2015 konpa | MIT | `spss`, `rstudio` |
+| [log-z/logos](https://github.com/log-z/logos) | MIT | `redis`, `starrocks` |
+| [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SAS_logo_horiz.svg) | Public domain | `sas` |
+
+diagram-design collected many of these icons first, and gave the idea for the list. Some of its icons are not here, because their license is not clear.
+
+The MIT license above also applies to the files from Tabler Icons, Devicon and log-z/logos, with the copyright of each project. The Apache license is at https://www.apache.org/licenses/LICENSE-2.0, and its text is in [LICENSE-APACHE.txt](LICENSE-APACHE.txt).
+
+The logos are trademarks of their owners. They are here only to name a product in a diagram. This does not mean that the owner supports ddc.

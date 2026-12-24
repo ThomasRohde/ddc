@@ -59,6 +59,8 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`, `m
 
 A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`.
 
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+
 Limits: nodes: 2 to 9; zone: up to 3; admin: up to 2; network: up to 4; arrows: up to 12; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
 Examples: [architecture.dd](../examples/architecture.dd), [authority.dd](../examples/authority.dd), [containment.dd](../examples/containment.dd), [two-networks.dd](../examples/two-networks.dd)
@@ -79,6 +81,8 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`; 1 
 
 `before` and `after` are the names of the two versions. An item with no flag did not change. If an arrow goes to a new place, mark the old arrow `removed` and the new arrow `added`.
 
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+
 Limits: nodes: 2 to 8; arrows: up to 10; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
 Examples: [architecture-delta.dd](../examples/architecture-delta.dd)
@@ -92,10 +96,12 @@ it-state "Title"
 zone "text"
   input|service|store|external|security id "text" ["text"] [icon name] [focal "why"]
 footer "text" ["text"] [icon name]
-from -> to ["text"] [icon name] [async] [focal "why"] [return]
+from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `external`, `security`.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
 Limits: zone: 2 to 4; nodes: 2 to 20; footer: up to 3; arrows: up to 12; arrow label: 8 characters; focal: up to 2.
 
@@ -112,10 +118,12 @@ phase "text"
   component id "text" ["text"] [icon name] [focal "why"]
 bar id "text" ["text"] [icon name]
 crosscut "text" ["text"] [icon name]
-from -> to ["text"] [icon name] [async] [focal "why"] [return]
+from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
 Limits: source: 1 to 4; phase: 2 to 6; component: 2 to 9; bar: up to 1; crosscut: up to 3; arrows: up to 14; arrow label: 14 characters; focal: up to 2.
 
@@ -132,10 +140,12 @@ platform "text"
   bar|component id "text" ["text"] [icon name] [focal "why"]
 consumer id "text" ["text"] [icon name]
 footer "text" ["text"] [icon name]
-from -> to ["text"] [icon name] [async] [focal "why"] [return]
+from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: 1 `platform`; at least 1 of `bar`, `component`.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
 Limits: source: up to 6; consumer: up to 6; platform items: 1 to 6; footer: up to 3; arrows: up to 24; arrow label: 14 characters; focal: up to 2.
 
@@ -167,12 +177,14 @@ Where the software runs.
 ```
 deployment "Title"
 zone "text"
-  host id "text" ["text"] [copies 10] [focal "why"]
+  host id "text" ["text"] [icon name] [copies 10] [focal "why"]
     artifact "text" ["text"]
-from -> to ["text"] [icon name] [async] [focal "why"] [return]
+from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `zone`; at least 1 `host`.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
 Limits: zone: 1 to 3; host: 1 to 6; artifact: up to 9; arrows: up to 8; arrow label: 14 characters; focal: up to 2. This type has **hints**.
 
@@ -273,7 +285,7 @@ process "Title"
 stage id "text" [focal "why"]
 lane "text" code "text"
   task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal "why"]
-from -> to ["text"] [icon name] [async] [focal "why"] [return]
+from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
@@ -293,7 +305,7 @@ data-flow "Title"
 stage id "text" [focal "why"]
 lane "text" code "text"
   task id "text" ["text"] at stage-id [tool "text"] [in "text"] [out "text"] [focal "why"]
-from -> to ["text"] [icon name] [async] [focal "why"] [return]
+from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
@@ -499,6 +511,8 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
 
 An arrow from an item to itself is a step that it does alone. An item is active from a call until its answer, so give each call its `return`. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
 
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+
 Limits: participants: 2 to 5; arrows: up to 12; arrow label: 14 characters; focal: up to 2.
 
 Examples: [sequence.dd](../examples/sequence.dd)
@@ -569,6 +583,8 @@ step "text" ["text"] [icon name] [focal "why"]
 ```
 
 Necessary: at least 3 `step`.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
 Limits: step: 3 to 7; focal: up to 1.
 

@@ -7,7 +7,7 @@ const ACTORS = ['input', 'service', 'store', 'external', 'security'] as const;
 type Bar = { who: number; y1: number; y2: number; shift: number };
 
 export function sequence(m: Model, style: Style): Drawing {
-  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind) }));
+  const who = items(m, ...ACTORS), at = new Map(who.map((x, i) => [x.id!, i])), sizes = who.map(x => nodeSize(style, x.args[0], x.args[1], { tag: kindTag(style, x.kind), icon: x.props.icon }));
   const w = Math.max(...sizes.map(s => s.w)), h = Math.max(...sizes.map(s => s.h)), size = (l: Link) => labelSize(style, 'label', l.args[0]);
 
   // Space between the lifelines: each label must fit between the two ends of its arrow.
@@ -66,7 +66,7 @@ export function sequence(m: Model, style: Style): Drawing {
     // The reason goes below the arrow. The label is above it.
     if (isFocal(l)) notes.push({ line: l.line, at: { x: Math.round((x1 + x2) / 2) - 20, y: box.y, w: 40, h: 7 + s.h } }); }
   marks.push(...labels);
-  who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), focal: isFocal(q) }));
+  who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), icon: q.props.icon, focal: isFocal(q) }));
 
   const legend: LegendEntry[] = [], used = (k: string) => links.some(l => !isFocal(l) && role(l) === k), kinds = ACTORS.filter(k => who.some(q => q.kind === k && !isFocal(q)));
   if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });

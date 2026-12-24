@@ -67,7 +67,7 @@ export const editorial: Style = {
   focal: { box: { fill: 'accent@0.18', stroke: 'accent', width: 1.8, dash: '' }, line: { stroke: 'accent', width: 1.6 }, text: 'accent' },
   optional: { fill: 'ink@0.02', stroke: 'ink@0.20', dash: '4,3' },
   shape: { radius: 6, bend: 8, head: 8 },
-  node: { width: 112, height: 64, pad: 14, maxText: 176, align: 'middle', tags: true },
+  node: { width: 112, height: 64, pad: 14, maxText: 176, icon: 20, align: 'middle', tags: true },
 };
 
 export const editorialDark = extend(editorial, {
@@ -126,7 +126,7 @@ export const signal = extend(editorial, {
   tones: ['ink', 'link', 'link@0.72', 'soft@0.60', 'link@0.38', 'soft@0.30'],
   lines: { flow: { width: 2 }, return: { width: 2, dash: '7,5' }, async: { width: 2, dash: '2,5' }, private: { width: 2, dash: '7,5' }, peering: { width: 2 }, lifeline: { stroke: 'soft@0.50', width: 1.5, dash: '' }, grid: { stroke: 'ink@0.10', width: 1 }, axis: { stroke: 'ink@0.50', width: 1.5 }, carry: { width: 1.5 }, divider: { width: 1.5 }, marker: { stroke: 'accent', width: 2 }, trend: { stroke: 'link', width: 2, focalWidth: 4 }, whisker: { stroke: 'soft', width: 2 }, median: { width: 3 }, ray: { stroke: 'link', width: 6, focalWidth: 8 }, trace: { stroke: 'soft', width: 1.5 }, branch: { width: 2 }, limit: { width: 3 } },
   focal: { box: { fill: 'accent', stroke: 'accent', name: '#ffffff', sub: '#ffe3eb' }, line: { width: 3 } }, optional: { fill: 'paper', stroke: 'soft', width: 2, dash: '6,5', name: 'ink', sub: 'muted' },
-  shape: { radius: 12, bend: 12, head: 11 }, node: { width: 136, height: 72, pad: 16, maxText: 200, align: 'middle', tags: false },
+  shape: { radius: 12, bend: 12, head: 11 }, node: { width: 136, height: 72, pad: 16, maxText: 200, icon: 24, align: 'middle', tags: false },
 });
 
 export const STYLES: Record<string, Style> = Object.fromEntries([editorial, editorialDark, blueprint, signal].map(s => [s.name, s]));
