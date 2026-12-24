@@ -1,0 +1,11 @@
+loop "Growth flywheel"
+about "Each new seller makes the market better for buyers."
+
+hub "Marketplace"
+station "Sellers join" "more suppliers" writes "LISTINGS"
+station "Selection grows" writes "CATALOGUE"
+station "Prices fall" "more competition" focal
+station "Buyers arrive" "better offers" writes "ORDERS"
+station "Reviews appear" writes "RATINGS"
+station "Trust grows"
+station "Sellers earn" "higher volume" writes "PAYOUTS"

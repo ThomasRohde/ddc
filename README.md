@@ -92,11 +92,12 @@ else console.log(result.errors); // [{ line, msg }]
 
 ## Types
 
-The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws these:
+The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and this version draws all of them:
 
-- Systems and data: `architecture`, `dependency`, `db-schema`, `sbgn`
-- Behaviour: `flowchart`, `sequence`, `swimlane`, `state`
-- Time and order: `timeline`, `gantt`, `route-strip`, `steps`, `git-graph`, `procedure-chart`, `event-modeling`
+- Systems: `architecture`, `architecture-delta`, `it-state`, `high-level`, `dp-integration`, `medallion`, `deployment`, `dependency`, `arc-diagram`, `wardley`
+- Data and code: `er`, `db-schema`, `uml-class`, `sbgn`
+- Behaviour: `flowchart`, `process`, `data-flow`, `sequence`, `swimlane`, `state`, `loop`
+- Time and order: `timeline`, `gantt`, `schedule-network`, `route-strip`, `steps`, `git-graph`, `procedure-chart`, `event-modeling`
 - Quantities: `waterfall`, `sankey`, `streamgraph`
 - Hierarchy and sets: `tree`, `org-chart`, `nested`, `venn`, `pyramid`, `funnel`, `layers`
 - Boards: `kanban`, `journey`, `service-blueprint`, `story-map`, `requirement-traceability`, `dp-security-matrix`, `fishbone`, `packet-structure`

@@ -1,0 +1,23 @@
+schedule-network "Product launch"
+about "The build and the test set the launch date. Texts and prices have free time."
+unit "weeks"
+
+task scope "Agree scope" 1
+task design "Design" 2.5
+task build "Build" 6
+task text "Write texts" 2
+task price "Set prices" 1.5
+task test "Test with customers" 3
+task train "Train support" 1
+task launch "Launch" 0.5
+
+scope -> design
+scope -> price
+design -> build
+design -> text
+build -> test
+text -> test
+text -> train
+price -> launch
+test -> launch
+train -> launch

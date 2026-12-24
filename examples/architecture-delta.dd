@@ -5,7 +5,7 @@ after "2027.1"
 
 input web "Web shop"
 service mono "Monolith" "v9" was "v8"
-service orders "Orders" "new service" added focal
+service orders "Orders" "new service" added focal "Teams release alone"
 store db "Main DB"
 store odb "Orders DB" added
 

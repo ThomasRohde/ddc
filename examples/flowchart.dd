@@ -4,7 +4,7 @@ about "A change with new data or a new vendor goes to a design review."
 start begin "Change request"
 decision data "New personal data?"
 decision vendor "New vendor?"
-step review "Design review" "weekly forum" focal
+step review "Design review" "weekly forum" focal "Only for a new risk"
 step record "Record decision"
 merge join
 end done "Build"

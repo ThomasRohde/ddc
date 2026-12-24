@@ -20,7 +20,7 @@ const write = (name: string, text: string, style: string) => { const r = compile
 const known = [...examples, ...cases], styles = Object.keys(STYLES);
 for (const style of styles) fs.mkdirSync(path.join(dir, style));
 const files = known.flatMap(d => styles.map(style => ({ ...d, style, file: write(d.name, d.text, style) })));
-const random = [...randomDiagrams(2512, 48, NEW), ...randomDiagrams(20261224, 60), ...randomDiagrams(1868, 90, OTHERS), ...randomDiagrams(1843, CHARTS.length * 6, CHARTS), ...randomDiagrams(1943, 90, SETS), ...randomDiagrams(1984, 120, BOARDS), ...randomDiagrams(1969, 90, ORDERS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
+const random = [...randomDiagrams(2512, 48, NEW), ...randomDiagrams(20261224, 60), ...randomDiagrams(1868, OTHERS.length * 8, OTHERS), ...randomDiagrams(1843, CHARTS.length * 6, CHARTS), ...randomDiagrams(1943, 90, SETS), ...randomDiagrams(1984, 120, BOARDS), ...randomDiagrams(1969, 90, ORDERS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
 
 for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['random diagrams', random]] as const) {
   test(`self_check: ${what}`, () => run(`${skill}/self_check.py`, list));
@@ -32,7 +32,7 @@ const original = files.filter(f => f.style === 'editorial');
 test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && f.name !== 'waterfall-numbers').map(f => f.file)));
 test('verify-architecture-containment', () => run('scripts/verify-architecture-containment.py', original.filter(f => /^(containment|two-networks)$/.test(f.name)).map(f => f.file)));
 // The original needs a compartment in SBGN. This language does not, so one case is not in the list.
-for (const type of ['sankey', 'streamgraph', 'axonometric-plan', 'sbgn', 'exploded']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
+for (const type of ['arc-diagram', 'architecture-delta', 'sankey', 'streamgraph', 'axonometric-plan', 'sbgn', 'exploded']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
 // This script reads the colour of the paper from the page, and this program writes the colour itself in each place.
 test('verify-service-blueprint', () => run('scripts/verify-service-blueprint.py', original.filter(f => f.type === 'service-blueprint').map(f => { const copy = f.file.replace(/\.html$/, '-named.html'); fs.writeFileSync(copy, fs.readFileSync(f.file, 'utf8').replace('<style>', '<style>\n:root { --color-paper: #f5f5f5; --color-accent: #bf4520; }')); return copy; })));
 // The names of near points in "slope-near" move away from their points and get a thin line to them. The original needs a gap between the points. A ridge in the original starts and ends at zero, but this language has no such rule. The names of narrow columns in "mekko-eight" move apart too.

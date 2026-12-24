@@ -1,0 +1,24 @@
+medallion "Payments lakehouse"
+about "Each payment event moves through three tiers. Only the last tier is open to analysts."
+
+tier bronze "Bronze" "s3://pay-bronze"
+  tool "Kafka Connect"
+  format "Avro"
+  writer "Platform team"
+  example "payment_event" "refund_event"
+tier silver "Silver" "s3://pay-silver"
+  tool "Spark"
+  format "Delta"
+  writer "Payments team"
+  example "payment" "refund" "chargeback"
+tier gold "Gold" "s3://pay-gold" focal
+  tool "dbt"
+  format "Delta"
+  writer "Analytics team"
+  example "daily_revenue"
+
+bronze -> silver "CLEAN, JOIN"
+silver -> gold "EACH NIGHT" focal
+
+path "Python" "PySpark jobs in the payments repository"
+path "SQL" "dbt models with tests"

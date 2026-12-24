@@ -1,0 +1,35 @@
+high-level "The data platform from end to end"
+about "Four kinds of source go through one object store. The orchestrator starts each step."
+
+source web "Web" "surveys, admin"
+source ftp "FTP" "business files"
+source db "Databases" "CDC, SQL"
+source old "Legacy system" "trade data"
+
+phase "Ingestion"
+  component nifi "NiFi" "collect, route"
+phase "Storage"
+  component trino "Trino" "SQL on all data"
+  component s3 "MinIO" "object store" focal "All data is here one time"
+phase "Transformation"
+  component model "Data models" "notebooks, R"
+phase "Visualization"
+  component dash "Dashboards" "Superset"
+
+bar flow "Workflow automation" "Airflow"
+crosscut "Identity" "Active Directory"
+crosscut "Monitoring" "Grafana, Loki"
+
+web -> nifi
+ftp -> nifi
+db -> nifi
+old -> nifi
+nifi -> trino
+nifi -> s3 "WRITE"
+trino -> s3
+s3 -> model focal
+trino -> model
+model -> dash
+flow -> trino async
+flow -> model async
+flow -> dash async

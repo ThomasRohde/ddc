@@ -1,0 +1,29 @@
+<svg viewBox="0 0 828 224" width="828" height="224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deployment-title deployment-desc">
+<title id="deployment-title">Payments in production</title>
+<desc id="deployment-desc">Two API pods run in the cluster. The database is a managed service.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="deployment-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<rect x="24" y="24" width="216" height="176" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<text x="36" y="41" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EDGE</text>
+<rect x="320" y="24" width="484" height="176" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<text x="332" y="41" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">PRODUCTION, EU-WEST-1</text>
+<line x1="224" y1="120" x2="336" y2="120" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#deployment-arrow)"/>
+<line x1="520" y1="120" x2="604" y2="120" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#deployment-arrow)"/>
+<rect x="244" y="101" width="64" height="12" rx="2" fill="#2d3142"/>
+<text x="276" y="110" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS:443</text>
+<rect x="528" y="101" width="60" height="12" rx="2" fill="#2d3142"/>
+<text x="558" y="110" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TLS:5432</text>
+<rect x="40" y="88" width="184" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="132" y="133" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CDN</text><rect x="48" y="96" width="44" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="70" y="104.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MANAGED</text>
+<rect x="336" y="56" width="184" height="128" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="428" y="97" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API pods</text><rect x="344" y="64" width="24" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="356" y="72.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POD</text><rect x="492" y="64" width="20" height="12" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/><text x="502" y="72.5" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">x3</text>
+<rect x="346" y="112" width="164" height="28" rx="4" fill="rgba(245,245,245,0.05)" stroke="rgba(245,245,245,0.20)" stroke-width="0.8"/>
+<text x="356" y="130" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">payments-api</text>
+<text x="500" y="130" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">v2.4.1</text>
+<rect x="346" y="146" width="164" height="28" rx="4" fill="rgba(245,245,245,0.05)" stroke="rgba(245,245,245,0.20)" stroke-width="0.8"/>
+<text x="356" y="164" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">envoy</text>
+<text x="500" y="164" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1.31</text>
+<rect x="604" y="72" width="184" height="96" rx="6" fill="#2d3142"/><rect x="604" y="72" width="184" height="96" rx="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8"/><text x="696" y="114" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ledger DB</text><rect x="612" y="80" width="44" height="12" rx="2" fill="none" stroke="#f08a59" stroke-width="0.8"/><text x="634" y="88.5" fill="#f08a59" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MANAGED</text>
+<rect x="614" y="130" width="164" height="28" rx="4" fill="rgba(245,245,245,0.05)" stroke="rgba(245,245,245,0.20)" stroke-width="0.8"/>
+<text x="624" y="148" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">PostgreSQL</text>
+<text x="768" y="148" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">17</text>
+<text x="696" y="187" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Not in the cluster</text>
+</svg>

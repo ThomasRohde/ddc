@@ -1,0 +1,29 @@
+process "Order to delivery"
+about "Four teams handle an order. The warehouse can stop it if there is no stock."
+
+stage s1 "Order"
+stage s2 "Verify"
+stage s3 "Allocate" focal
+stage s4 "Pick"
+stage s5 "Pack"
+stage s6 "Pay"
+stage s7 "Receive"
+
+lane "Customer" code "CUS"
+  task place "Place order" "in the shop" at s1 tool "WEB" out "ORDER"
+  task get "Receive parcel" at s7 in "PARCEL"
+lane "Support" code "SUP"
+  task verify "Verify order" "address, risk" at s2 tool "CRM" in "ORDER" out "ORDER"
+lane "Warehouse" code "WHS"
+  task stock "Allocate stock" at s3 tool "WMS" in "ORDER" out "LIST" focal "Stops if stock is zero"
+  task pick "Pick items" at s4 tool "SCAN" in "LIST" out "ITEMS"
+  task pack "Pack order" at s5 in "ITEMS" out "PARCEL"
+lane "Finance" code "FIN"
+  task pay "Take payment" at s6 tool "ERP" in "ORDER" out "RECEIPT"
+
+place -> verify
+verify -> stock "CLEARED" focal
+stock -> pick
+pick -> pack
+pack -> pay
+pay -> get

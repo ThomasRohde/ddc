@@ -4,7 +4,7 @@ about "A customer places orders. Each order has one or more lines."
 entity customer "Customer"
   field "id" key
   field "email"
-entity order "Order" focal
+entity order "Order" focal "Holds the price"
   field "id" key
   field "customer_id" ref
 entity line "Order line"

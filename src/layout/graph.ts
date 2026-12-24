@@ -1,7 +1,8 @@
 // Boxes and arrows: places the nodes, draws the arrows, puts the labels, and keeps the best result.
-import { near, overlaps, snap, type Box, type Pt } from '../scene.ts';
+import { near, overlaps, snap, type Box, type LineRole, type Mark, type Pt } from '../scene.ts';
+import type { Model } from '../language/check.ts';
 import { lineHeight, textWidth, type Style } from '../style.ts';
-import { labelSize } from './common.ts';
+import { isFocal, labelMark, labelSize, type LegendEntry } from './common.ts';
 import { placeLabels } from './labels.ts';
 import { place, type Cells, type Problem } from './place.ts';
 import { crossings, route, type Port } from './route.ts';
@@ -9,7 +10,7 @@ import { crossings, route, type Port } from './route.ts';
 export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
 export type GraphGroup = { parent: number; kind: string; title: string; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
 export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** The end is in the next column, in the same row, if there is space. */ after?: boolean; /** Two nodes that send each other an arrow can be above each other. */ detour?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number] };
-export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; /** The arrows go down, not to the right. */ down?: boolean; /** The column of each node, if the type gives it, and the smallest width of each column. */ cols?: number[]; widths?: number[]; peerings: { a: number; b: number; label: string | null }[] };
+export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; /** The arrows go down, not to the right. */ down?: boolean; /** The column of each node, if the type gives it, and the smallest width of each column. */ cols?: number[]; widths?: number[]; /** All groups are as high as the drawing. */ even?: boolean; peerings: { a: number; b: number; label: string | null }[] };
 export type Placed = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; paths: Pt[][]; hops: Pt[][]; labels: (Box | null)[]; ends: [Box | null, Box | null][]; peerings: { line: [Pt, Pt]; label: Box | null }[]; area: Box; /** Labels that touch a different thing. */ crowded: number };
 
 type Frame = { nodes: Box[]; groups: Box[]; lanes: Box[]; laneTitle: number; xs: number[]; ys: number[]; mids: { x: number[]; y: number[] }; walls: Box[] };
@@ -37,7 +38,8 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   // How much space the borders of the groups need on each side.
   const G = g.groups.length, box = Array.from({ length: G }, () => ({ c0: 99, c1: -1, r0: 99, r1: -1 }));
   for (let i = 0; i < n; i++) for (let k = g.nodes[i].group; k >= 0; k = g.groups[k].parent) { const b = box[k]; b.c0 = Math.min(b.c0, col[i]); b.c1 = Math.max(b.c1, last[i]); b.r0 = Math.min(b.r0, ri[i]); b.r1 = Math.max(b.r1, ri[i]); }
-  const inset = (k: number, key: 'c0' | 'c1' | 'r0' | 'r1'): number => (key === 'r0' ? header : PAD) + (g.groups[k].closed ? 36 : 0) + Math.max(0, ...g.groups.map((x, j) => x.parent === k && box[j][key] === box[k][key] ? inset(j, key) : 0));
+  if (g.even) for (const b of box) { b.r0 = 0; b.r1 = R - 1; }
+  const inset = (k: number, key: 'c0' | 'c1' | 'r0' | 'r1'): number => (key === 'r0' && g.groups[k].title ? header : PAD) + (g.groups[k].closed ? 36 : 0) + Math.max(0, ...g.groups.map((x, j) => x.parent === k && box[j][key] === box[k][key] ? inset(j, key) : 0));
   const need = (key: 'c0' | 'c1' | 'r0' | 'r1', at: number) => Math.max(0, ...box.map((b, k) => g.groups[k].parent < 0 || box[g.groups[k].parent][key] !== b[key] ? (b[key] === at ? inset(k, key) : 0) : 0));
 
   // Corridors between columns. A label on an arrow to the next column must fit there.
@@ -76,8 +78,15 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   if (g.lanes) { xs.push(-20, right + 20); ys.push(12, bottom - 12); mids.x.push(-20, right + 20); mids.y.push(12, bottom - 12); }
   else if (g.groups.some(q => q.closed)) { const l = x0[0], r = right - need('c1', C - 1), t = y0[0], b = bottom - need('r1', R - 1); for (const k of [20, 32]) { xs.push(l - k, r + k); ys.push(t - k, b + k); } mids.x.push(l - 20, r + 20); mids.y.push(t - 20, b + 20); }
   else for (const k of [0, 1, 2]) { xs.push(-20 - 12 * k, right + 20 + 12 * k); ys.push(-20 - 12 * k, bottom + 20 + 12 * k); if (!k) { mids.x.push(-20, right + 20); mids.y.push(-20, bottom + 20); } }
-  const walls = g.groups.map((q, k): Box => ({ x: groups[k].x + 8, y: groups[k].y + 4, w: textWidth(style, 'zone', q.title) + 8, h: header - 10 }));
+  const walls = g.groups.map((q, k): Box => ({ x: groups[k].x + 8, y: groups[k].y + 4, w: q.title ? textWidth(style, 'zone', q.title) + 8 : 0, h: q.title ? header - 10 : 0 }));
   return { nodes, groups, lanes, laneTitle, xs, ys, mids, walls };
+}
+
+/** Arrows of a type that permits loops. An arrow that closes a loop does not control the position of its nodes. */
+export function acyclic<T extends { from: number; to: number }>(list: T[]): (T & { kind: 'forward' | 'free' })[] {
+  const out: (T & { kind: 'forward' | 'free' })[] = [], reaches = (a: number, b: number, seen = new Set<number>()): boolean => a === b || !seen.has(a) && (seen.add(a), out.some(e => e.kind === 'forward' && e.from === a && reaches(e.to, b, seen)));
+  for (const e of list) out.push({ ...e, kind: reaches(e.to, e.from) ? 'free' : 'forward' });
+  return out;
 }
 
 /** Moves two opposite arrows so that the middle of the smaller node is between them. */
@@ -130,7 +139,7 @@ export function layoutGraph(real: Graph, style: Style): Placed {
   for (const extra of [0, 24, 56, 96]) {
     for (const cells of all) {
       const f = geometry(g, cells, style, extra), frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
-      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, stub: style.shape.head + 6 });
+      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
       if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
       g.edges.forEach((e, i) => { if (!isLoop(e)) return; const q = loop(f.nodes[e.from], sizes[i], paths, f.walls); paths[i] = q.path; if (!q.clear) tight++; });
@@ -152,4 +161,17 @@ export function layoutGraph(real: Graph, style: Style): Placed {
     if ((best as any).ok) break;
   }
   return best!.placed;
+}
+
+const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : 'flow';
+/** The arrows of a type with the usual words `async`, `return` and `focal`, and their labels. */
+export function arrowMarks(style: Style, links: Model['links'], p: Placed): Mark[] {
+  return [...links.map((l, i): Mark => ({ t: 'line', role: role(l.flags), points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) })), ...links.flatMap((l, i) => { const b = p.labels[i]; return b ? [labelMark(style, 'label', l.args[0], b, isFocal(l))] : []; })];
+}
+/** The lines of the legend for these arrows. `box`: a box in the legend explains the focal colour. */
+export function arrowLegend(links: Model['links'], box: boolean, text: { return?: string; async?: string } = {}): LegendEntry[] {
+  const used = (k: string) => links.some(l => !isFocal(l) && role(l.flags) === k), out: LegendEntry[] = [];
+  if (!box && links.some(isFocal)) out.push({ line: 'flow', focal: true, text: 'Most important' });
+  if (used('return')) out.push({ line: 'return', text: text.return ?? 'Return' }); if (used('async')) out.push({ line: 'async', text: text.async ?? 'Event' });
+  return out;
 }

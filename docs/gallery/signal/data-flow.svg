@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1028 408" width="1028" height="408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="data-flow-title data-flow-desc">
+<title id="data-flow-title">From raw files to reports</title>
+<desc id="data-flow-desc">Engineers load and clean the data. Scientists use it, and consumers read the results.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="data-flow-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="data-flow-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="262" y="26" width="28" height="20" rx="5" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="276" y="39" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">01</text>
+<text x="276" y="62" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Store</text>
+<rect x="458" y="26" width="28" height="20" rx="5" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="472" y="39" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">02</text>
+<text x="472" y="62" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Transform</text>
+<rect x="734" y="26" width="28" height="20" rx="5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
+<text x="748" y="39" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">03</text>
+<text x="748" y="62" fill="#c81d4e" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Publish</text>
+<line x1="24" y1="72" x2="864" y2="72" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="36" y="155" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data engineers</text>
+<line x1="24" y1="228" x2="864" y2="228" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="36" y="311" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data scientists</text>
+<line x1="24" y1="384" x2="864" y2="384" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="180" y1="72" x2="180" y2="384" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="344" y1="150" x2="388" y2="150" stroke="#3f4d6b" stroke-width="2" marker-end="url(#data-flow-arrow)"/>
+<path d="M 472,200 L 472,294 Q 472,306 484,306 L 660,306" fill="none" stroke="#c81d4e" stroke-width="3" marker-end="url(#data-flow-arrow1)"/>
+<rect x="524" y="283" width="76" height="16" rx="2" fill="#ffffff"/>
+<text x="562" y="295" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ANON DATA</text>
+<rect x="208" y="100" width="136" height="100" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="276" y="151" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Raw store</text><rect x="216" y="108" width="28" height="16" rx="4" fill="#e9edf6"/><text x="230" y="119.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ENG</text><rect x="300" y="108" width="36" height="16" rx="4" fill="#e9edf6"/><text x="318" y="119.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MinIO</text>
+<line x1="209" y1="172" x2="343" y2="172" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="276" y="190" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FILE → FILE</text>
+<rect x="388" y="100" width="168" height="100" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="472" y="151" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Clean and stage</text><rect x="396" y="108" width="28" height="16" rx="4" fill="#e9edf6"/><text x="410" y="119.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ENG</text><rect x="512" y="108" width="36" height="16" rx="4" fill="#e9edf6"/><text x="530" y="119.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Trino</text>
+<line x1="389" y1="172" x2="555" y2="172" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="472" y="190" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FILE → TABLE</text>
+<rect x="660" y="256" width="176" height="100" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="748" y="307" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Publish findings</text><rect x="668" y="264" width="28" height="16" rx="4" fill="#e9edf6"/><text x="682" y="275.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SCI</text><rect x="772" y="264" width="56" height="16" rx="4" fill="#e9edf6"/><text x="800" y="275.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Superset</text>
+<line x1="661" y1="328" x2="835" y2="328" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="748" y="346" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TABLE → REPORT</text>
+<text x="848" y="310" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">No names in the data</text>
+</svg>

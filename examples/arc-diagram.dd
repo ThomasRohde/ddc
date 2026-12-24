@@ -11,4 +11,4 @@ checkout -> cart
 cart -> pricing
 pricing -> catalog
 catalog -> auth
-checkout -> auth focal
+checkout -> auth focal "Skips three packages"

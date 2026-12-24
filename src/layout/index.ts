@@ -1,6 +1,8 @@
 // To draw a new diagram type, write a layout and add it here.
 import { heatmap, marimekko, treemap, unitGrid } from './area.ts';
 import { architecture } from './architecture.ts';
+import { architectureDelta } from './architecture-delta.ts';
+import { scheduleNetwork } from './schedule-network.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
 import { bar, dumbbell, stackedBar } from './bar.ts';
 import { capabilityMap } from './capability-map.ts';
@@ -44,12 +46,25 @@ import { timeline } from './timeline.ts';
 import { orgChart, tree } from './tree.ts';
 import { venn } from './venn.ts';
 import { waterfall } from './waterfall.ts';
+import { arcDiagram } from './arc-diagram.ts';
+import { er } from './er.ts';
+import { loop } from './loop.ts';
+import { medallion } from './medallion.ts';
+import { umlClass } from './uml-class.ts';
+import { wardley } from './wardley.ts';
+import { deployment } from './deployment.ts';
+import { dpIntegration } from './dp-integration.ts';
+import { highLevel } from './high-level.ts';
+import { itState } from './it-state.ts';
+import { process } from './process.ts';
 
 export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers,
   kanban, journey, 'service-blueprint': serviceBlueprint, 'story-map': storyMap, 'requirement-traceability': requirementTraceability, 'dp-security-matrix': securityMatrix, fishbone, 'packet-structure': packetStructure,
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,
   scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
+  er, loop, medallion, wardley, 'arc-diagram': arcDiagram, 'uml-class': umlClass,
+  deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process, 'architecture-delta': architectureDelta, 'schedule-network': scheduleNetwork,
   timeline, 'route-strip': routeStrip, steps, 'git-graph': gitGraph, 'procedure-chart': procedureChart, 'event-modeling': eventModeling,
   heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
   quadrant, scenarios, exploded,

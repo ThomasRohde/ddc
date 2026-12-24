@@ -1,0 +1,23 @@
+wardley "Online groceries"
+about "Route planning and demand forecasts move to products that the company can buy."
+
+component basket "Weekly basket" "for a family" visible 0.95 evolution 0.6
+component app "Shopping app" visible 0.82 evolution 0.58
+component delivery "Home delivery" visible 0.8 evolution 0.78
+component route "Route planning" visible 0.58 evolution 0.35 to 0.62
+component forecast "Demand forecast" "own model" visible 0.5 evolution 0.18 to 0.45
+component stock "Stock control" visible 0.52 evolution 0.6
+component maps "Map data" visible 0.3 evolution 0.72
+component cloud "Cloud platform" visible 0.15 evolution 0.88
+component power "Electricity" visible 0.04 evolution 0.97
+
+basket -> app
+basket -> delivery
+app -> stock
+delivery -> route
+stock -> forecast
+route -> maps
+forecast -> cloud
+maps -> cloud
+stock -> cloud
+cloud -> power

@@ -4,7 +4,7 @@ about "Three packages use the core package. Core also uses billing, which makes 
 package web "web"
 package admin "admin"
 package billing "billing"
-package core "core" focal
+package core "core" focal "Three packages need it"
 external react "react"
 
 web -> billing

@@ -1,0 +1,18 @@
+architecture-delta "Order fulfilment, before and after"
+about "A queue replaces the direct call. The worker moves behind the queue."
+before "v1, direct dispatch"
+after "v2, queued"
+
+input shop "Storefront" "web"
+service api "Orders API" "/orders v2" was "/orders v1"
+service old "Legacy dispatcher" "dispatcher v1" removed
+store queue "Order queue" "at least once" added focal "No order is lost"
+service worker "Fulfilment worker" "same code" moved
+store db "Orders database" "PostgreSQL"
+
+shop -> api "HTTPS"
+api -> old "CALL" removed
+api -> queue "PUBLISH" added
+old -> worker "CALL" removed
+queue -> worker "READ" added
+worker -> db "SQL"

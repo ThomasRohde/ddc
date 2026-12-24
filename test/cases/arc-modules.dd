@@ -1,0 +1,23 @@
+arc-diagram "Modules of the web shop"
+about "Each arc is an import. One import goes back and makes a cycle."
+
+package web "web"
+package ui "ui-kit"
+package cart "cart"
+package pay "payments"
+package order "orders"
+package stock "stock"
+package auth "auth"
+package db "database"
+
+web -> ui
+web -> cart
+web -> auth "LOGIN"
+cart -> pay
+cart -> order
+pay -> order
+order -> stock
+order -> db "WRITE"
+stock -> db
+auth -> db
+stock -> cart "CYCLE" return focal

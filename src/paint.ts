@@ -5,6 +5,8 @@ import { areaLook, boxLook, color, lineHeight, lineLook, tagSize, textMiddle, ty
 const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => String(Math.round(v * 100) / 100);
 const attrs = (o: Record<string, string | number | undefined>) => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => ` ${k}="${typeof v === 'number' ? n(v) : esc(v!)}"`).join('');
+/** The name of a type for people. */
+const kind = (type: string) => type.replace(/-/g, ' ').replace(/^./, x => x.toUpperCase()).replace(/^(er|uml|it|dp|db|sbgn|raci)\b/i, x => x.toUpperCase());
 const data = (d?: Data) => Object.entries(d ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
 
 /** A box that hides the lines below it, also if its fill is light or empty. */
@@ -65,9 +67,10 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
 
   const line = (m: LineMark) => {
     const look = lineLook(style, m.role, m.focal), w = look.width ?? 1, stroke = c(look.stroke), p = m.points;
-    const at = attrs({ stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, m.head === 'circle' ? 'circle' : look.arrow ?? 'filled', w)})` : undefined, 'marker-start': m.head === 'both' ? `url(#${start(head(stroke, look.arrow ?? 'filled', w))})` : undefined }) + data(m.data);
+    const at = attrs({ class: m.spoke ? 'spoke' : undefined, stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, m.head === 'circle' ? 'circle' : look.arrow ?? 'filled', w)})` : undefined, 'marker-start': m.head === 'both' ? `url(#${start(head(stroke, look.arrow ?? 'filled', w))})` : undefined }) + data(m.data);
     if (m.arc) { out.push(`<path d="M ${n(p[0].x)},${n(p[0].y)} A ${n(m.arc.rx)},${n(m.arc.ry)} 0 0 ${m.arc.back ? 0 : 1} ${n(p[1].x)},${n(p[1].y)}" fill="none"${at}/>`); return; }
-    if (p.length === 2 && !m.hops?.length) { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
+    // The checker of architecture-delta reads the arrows from paths.
+    if (p.length === 2 && !m.hops?.length && m.data?.kind !== 'relationship') { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
     out.push(`<path d="${route(p, style.shape.bend, m.hops ?? [])}" fill="none"${at}/>`);
   };
 
@@ -140,7 +143,7 @@ svg { width: 100%; min-width: ${n(W)}px; display: block; }
 </head>
 <body>
 <div class="frame">
-<p class="eyebrow">${esc(meta.type.replace(/-/g, ' ').replace(/^./, x => x.toUpperCase()))}</p>
+<p class="eyebrow">${esc(kind(meta.type))}</p>
 <h1>${esc(meta.title)}</h1>
 <div class="diagram-container">
 ${toSvg(scene, style, meta, false)}</div>

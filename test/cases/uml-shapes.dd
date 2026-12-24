@@ -1,0 +1,29 @@
+uml-class "Rendering engine"
+about "A canvas owns its shapes. Each shape can be drawn, and a style is shared between shapes."
+
+interface drawable "Drawable"
+  method "+ draw(ctx: Context): void"
+abstract shape "Shape" focal
+  field "# origin: Point"
+  field "# style: Style"
+  method "+ area(): number"
+class circle "Circle"
+  field "- radius: number"
+class rect "Rectangle"
+  field "- width: number"
+  field "- height: number"
+class poly "Polygon"
+  field "- points: Point[]"
+class canvas "Canvas"
+  field "- shapes: Shape[]"
+  method "+ render(): void"
+class style "Style"
+  field "+ fill: Colour"
+
+shape -> drawable implements
+circle -> shape extends
+rect -> shape extends
+poly -> shape extends
+canvas -> shape owns "SHAPES" from "1" to "0..*"
+shape -> style has from "0..*" to "1"
+canvas -> drawable uses

@@ -2,6 +2,46 @@
 
 Each drawing comes from a file in [`examples`](../../examples). `npm run gallery` makes this page.
 
+## arc-diagram
+
+Source: [`arc-diagram.dd`](../../examples/arc-diagram.dd)
+
+**editorial**
+
+![arc-diagram in the editorial style](editorial/arc-diagram.svg)
+
+**editorial-dark**
+
+![arc-diagram in the editorial-dark style](editorial-dark/arc-diagram.svg)
+
+**blueprint**
+
+![arc-diagram in the blueprint style](blueprint/arc-diagram.svg)
+
+**signal**
+
+![arc-diagram in the signal style](signal/arc-diagram.svg)
+
+## architecture-delta
+
+Source: [`architecture-delta.dd`](../../examples/architecture-delta.dd)
+
+**editorial**
+
+![architecture-delta in the editorial style](editorial/architecture-delta.svg)
+
+**editorial-dark**
+
+![architecture-delta in the editorial-dark style](editorial-dark/architecture-delta.svg)
+
+**blueprint**
+
+![architecture-delta in the blueprint style](blueprint/architecture-delta.svg)
+
+**signal**
+
+![architecture-delta in the signal style](signal/architecture-delta.svg)
+
 ## architecture
 
 Source: [`architecture.dd`](../../examples/architecture.dd)
@@ -262,6 +302,26 @@ Source: [`containment.dd`](../../examples/containment.dd)
 
 ![containment in the signal style](signal/containment.svg)
 
+## data-flow
+
+Source: [`data-flow.dd`](../../examples/data-flow.dd)
+
+**editorial**
+
+![data-flow in the editorial style](editorial/data-flow.svg)
+
+**editorial-dark**
+
+![data-flow in the editorial-dark style](editorial-dark/data-flow.svg)
+
+**blueprint**
+
+![data-flow in the blueprint style](blueprint/data-flow.svg)
+
+**signal**
+
+![data-flow in the signal style](signal/data-flow.svg)
+
 ## db-schema
 
 Source: [`db-schema.dd`](../../examples/db-schema.dd)
@@ -322,6 +382,46 @@ Source: [`dependency.dd`](../../examples/dependency.dd)
 
 ![dependency in the signal style](signal/dependency.svg)
 
+## deployment
+
+Source: [`deployment.dd`](../../examples/deployment.dd)
+
+**editorial**
+
+![deployment in the editorial style](editorial/deployment.svg)
+
+**editorial-dark**
+
+![deployment in the editorial-dark style](editorial-dark/deployment.svg)
+
+**blueprint**
+
+![deployment in the blueprint style](blueprint/deployment.svg)
+
+**signal**
+
+![deployment in the signal style](signal/deployment.svg)
+
+## dp-integration
+
+Source: [`dp-integration.dd`](../../examples/dp-integration.dd)
+
+**editorial**
+
+![dp-integration in the editorial style](editorial/dp-integration.svg)
+
+**editorial-dark**
+
+![dp-integration in the editorial-dark style](editorial-dark/dp-integration.svg)
+
+**blueprint**
+
+![dp-integration in the blueprint style](blueprint/dp-integration.svg)
+
+**signal**
+
+![dp-integration in the signal style](signal/dp-integration.svg)
+
 ## dp-security-matrix
 
 Source: [`dp-security-matrix.dd`](../../examples/dp-security-matrix.dd)
@@ -361,6 +461,26 @@ Source: [`dumbbell.dd`](../../examples/dumbbell.dd)
 **signal**
 
 ![dumbbell in the signal style](signal/dumbbell.svg)
+
+## er
+
+Source: [`er.dd`](../../examples/er.dd)
+
+**editorial**
+
+![er in the editorial style](editorial/er.svg)
+
+**editorial-dark**
+
+![er in the editorial-dark style](editorial-dark/er.svg)
+
+**blueprint**
+
+![er in the blueprint style](blueprint/er.svg)
+
+**signal**
+
+![er in the signal style](signal/er.svg)
 
 ## event-modeling
 
@@ -522,6 +642,46 @@ Source: [`heatmap.dd`](../../examples/heatmap.dd)
 
 ![heatmap in the signal style](signal/heatmap.svg)
 
+## high-level
+
+Source: [`high-level.dd`](../../examples/high-level.dd)
+
+**editorial**
+
+![high-level in the editorial style](editorial/high-level.svg)
+
+**editorial-dark**
+
+![high-level in the editorial-dark style](editorial-dark/high-level.svg)
+
+**blueprint**
+
+![high-level in the blueprint style](blueprint/high-level.svg)
+
+**signal**
+
+![high-level in the signal style](signal/high-level.svg)
+
+## it-state
+
+Source: [`it-state.dd`](../../examples/it-state.dd)
+
+**editorial**
+
+![it-state in the editorial style](editorial/it-state.svg)
+
+**editorial-dark**
+
+![it-state in the editorial-dark style](editorial-dark/it-state.svg)
+
+**blueprint**
+
+![it-state in the blueprint style](blueprint/it-state.svg)
+
+**signal**
+
+![it-state in the signal style](signal/it-state.svg)
+
 ## journey
 
 Source: [`journey.dd`](../../examples/journey.dd)
@@ -602,6 +762,26 @@ Source: [`line.dd`](../../examples/line.dd)
 
 ![line in the signal style](signal/line.svg)
 
+## loop
+
+Source: [`loop.dd`](../../examples/loop.dd)
+
+**editorial**
+
+![loop in the editorial style](editorial/loop.svg)
+
+**editorial-dark**
+
+![loop in the editorial-dark style](editorial-dark/loop.svg)
+
+**blueprint**
+
+![loop in the blueprint style](blueprint/loop.svg)
+
+**signal**
+
+![loop in the signal style](signal/loop.svg)
+
 ## marimekko
 
 Source: [`marimekko.dd`](../../examples/marimekko.dd)
@@ -621,6 +801,26 @@ Source: [`marimekko.dd`](../../examples/marimekko.dd)
 **signal**
 
 ![marimekko in the signal style](signal/marimekko.svg)
+
+## medallion
+
+Source: [`medallion.dd`](../../examples/medallion.dd)
+
+**editorial**
+
+![medallion in the editorial style](editorial/medallion.svg)
+
+**editorial-dark**
+
+![medallion in the editorial-dark style](editorial-dark/medallion.svg)
+
+**blueprint**
+
+![medallion in the blueprint style](blueprint/medallion.svg)
+
+**signal**
+
+![medallion in the signal style](signal/medallion.svg)
 
 ## mindmap
 
@@ -741,6 +941,26 @@ Source: [`procedure-chart.dd`](../../examples/procedure-chart.dd)
 **signal**
 
 ![procedure-chart in the signal style](signal/procedure-chart.svg)
+
+## process
+
+Source: [`process.dd`](../../examples/process.dd)
+
+**editorial**
+
+![process in the editorial style](editorial/process.svg)
+
+**editorial-dark**
+
+![process in the editorial-dark style](editorial-dark/process.svg)
+
+**blueprint**
+
+![process in the blueprint style](blueprint/process.svg)
+
+**signal**
+
+![process in the signal style](signal/process.svg)
 
 ## pyramid
 
@@ -961,6 +1181,26 @@ Source: [`scenarios.dd`](../../examples/scenarios.dd)
 **signal**
 
 ![scenarios in the signal style](signal/scenarios.svg)
+
+## schedule-network
+
+Source: [`schedule-network.dd`](../../examples/schedule-network.dd)
+
+**editorial**
+
+![schedule-network in the editorial style](editorial/schedule-network.svg)
+
+**editorial-dark**
+
+![schedule-network in the editorial-dark style](editorial-dark/schedule-network.svg)
+
+**blueprint**
+
+![schedule-network in the blueprint style](blueprint/schedule-network.svg)
+
+**signal**
+
+![schedule-network in the signal style](signal/schedule-network.svg)
 
 ## sequence
 
@@ -1222,6 +1462,26 @@ Source: [`two-networks.dd`](../../examples/two-networks.dd)
 
 ![two-networks in the signal style](signal/two-networks.svg)
 
+## uml-class
+
+Source: [`uml-class.dd`](../../examples/uml-class.dd)
+
+**editorial**
+
+![uml-class in the editorial style](editorial/uml-class.svg)
+
+**editorial-dark**
+
+![uml-class in the editorial-dark style](editorial-dark/uml-class.svg)
+
+**blueprint**
+
+![uml-class in the blueprint style](blueprint/uml-class.svg)
+
+**signal**
+
+![uml-class in the signal style](signal/uml-class.svg)
+
 ## unit-grid
 
 Source: [`unit-grid.dd`](../../examples/unit-grid.dd)
@@ -1261,6 +1521,26 @@ Source: [`venn.dd`](../../examples/venn.dd)
 **signal**
 
 ![venn in the signal style](signal/venn.svg)
+
+## wardley
+
+Source: [`wardley.dd`](../../examples/wardley.dd)
+
+**editorial**
+
+![wardley in the editorial style](editorial/wardley.svg)
+
+**editorial-dark**
+
+![wardley in the editorial-dark style](editorial-dark/wardley.svg)
+
+**blueprint**
+
+![wardley in the blueprint style](blueprint/wardley.svg)
+
+**signal**
+
+![wardley in the signal style](signal/wardley.svg)
 
 ## waterfall
 

@@ -1,0 +1,18 @@
+it-state "Stock counts"
+about "The till data goes directly to finance, around the warehouse."
+
+zone "Shops"
+  service till "Tills"
+  service scan "Hand scanners"
+zone "Warehouse"
+  store wms "Warehouse system"
+  service count "Weekly count" "on paper" focal "Two days of work"
+zone "Finance"
+  service gl "Ledger"
+  external bank "Bank"
+
+till -> gl "SALES"
+scan -> wms
+wms -> count
+count -> gl "TYPED"
+gl -> bank "PAY"

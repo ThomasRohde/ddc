@@ -7,7 +7,7 @@ source sftp "SFTP drop" "partner files"
 phase "Ingestion"
   component nifi "NiFi" "collect"
 phase "Storage"
-  component minio "MinIO" "object store" focal
+  component minio "MinIO" "object store" focal "One copy of all data"
 phase "Transformation"
   component trino "Trino" "SQL"
 phase "Visualization"

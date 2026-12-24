@@ -6,7 +6,7 @@ source files "SFTP drops"
 source mail "Email" "attachments"
 
 platform "Data platform"
-  bar trino "Trino" "federated query" focal
+  bar trino "Trino" "federated query" focal "The only way to read"
   component nifi "NiFi" "ingest"
   component minio "MinIO" "object store"
 

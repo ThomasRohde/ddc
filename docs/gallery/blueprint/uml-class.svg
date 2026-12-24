@@ -1,0 +1,49 @@
+<svg viewBox="0 0 516 344" width="516" height="344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-class-title uml-class-desc">
+<title id="uml-class-title">Payment methods</title>
+<desc id="uml-class-desc">Card and invoice are two kinds of payment method. A checkout uses one of them.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="uml-class-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="uml-class-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polyline points="1,1 8,4 1,7" fill="none" stroke="#f2f7fd" stroke-width="1"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#uml-class-bg)"/>
+<line x1="128" y1="180" x2="128" y2="96" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4"/>
+<path d="M 128 96 L 135 108 L 121 108 Z" fill="#173a63" stroke="#c4d8ee" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M 316,194 L 316,140 L 200,140 L 200,96" fill="none" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4"/>
+<path d="M 200 96 L 207 108 L 193 108 Z" fill="#173a63" stroke="#c4d8ee" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="316" y1="60" x2="232" y2="60" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#uml-class-arrow)"/>
+<rect x="246" y="67" width="64" height="12" rx="2" fill="#173a63"/>
+<text x="278" y="76" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PAYS WITH</text>
+<rect x="295" y="44" width="16" height="12" rx="2" fill="#173a63"/>
+<text x="303" y="53" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="245" y="44" width="16" height="12" rx="2" fill="#173a63"/>
+<text x="253" y="53" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="24" y="24" width="208" height="72" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="25" y="25" width="206" height="43" fill="rgba(242,247,253,0.05)"/>
+<text x="128" y="38" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">«interface»</text>
+<text x="128" y="56" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PAYMENTMETHOD</text>
+<line x1="24" y1="68" x2="232" y2="68" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="36" y="86" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ pay(amount: Money): Receipt</text>
+<rect x="24" y="180" width="208" height="88" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="25" y="181" width="206" height="31" fill="rgba(255,209,102,0.18)"/>
+<text x="128" y="200" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CARDPAYMENT</text>
+<line x1="24" y1="212" x2="232" y2="212" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="36" y="230" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">- token: string</text>
+<line x1="24" y1="240" x2="232" y2="240" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="36" y="258" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ pay(amount: Money): Receipt</text>
+<rect x="284" y="194" width="208" height="60" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="285" y="195" width="206" height="31" fill="rgba(242,247,253,0.05)"/>
+<text x="388" y="214" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">INVOICEPAYMENT</text>
+<line x1="284" y1="226" x2="492" y2="226" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="296" y="244" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ pay(amount: Money): Receipt</text>
+<rect x="316" y="30" width="144" height="60" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="317" y="31" width="142" height="31" fill="rgba(242,247,253,0.05)"/>
+<text x="388" y="50" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CHECKOUT</text>
+<line x1="316" y1="62" x2="460" y2="62" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="328" y="80" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ total: Money</text>
+<text x="138" y="168" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">New in version 2</text>
+<line x1="24" y1="292" x2="492" y2="292" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="317" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="314" x2="124" y2="314" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4"/>
+<path d="M 124 314 L 112 307 L 112 321 Z" fill="#173a63" stroke="#c4d8ee" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="132" y="317" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Implements</text>
+<line x1="216" y1="314" x2="244" y2="314" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#uml-class-arrow)"/>
+<text x="252" y="317" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Uses</text>
+</svg>

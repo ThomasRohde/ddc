@@ -1,0 +1,79 @@
+<svg viewBox="0 0 780 488" width="780" height="488" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="medallion-title medallion-desc">
+<title id="medallion-title">Survey data tiers</title>
+<desc id="medallion-desc">Survey data becomes cleaner in each tier and ends in an archive.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="medallion-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="medallion-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="medallion-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#ffd166"/></marker><marker id="medallion-arrow2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polyline points="1,1 8,4 1,7" fill="none" stroke="#f2f7fd" stroke-width="1"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#medallion-bg)"/>
+<path d="M 122,72 A 80,44 0 0 1 282,72" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#medallion-arrow)"/>
+<rect x="166" y="42" width="72" height="12" rx="2" fill="#173a63"/>
+<text x="202" y="51" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REMOVE PII</text>
+<path d="M 310,72 A 80,44 0 0 1 470,72" fill="none" stroke="#ffd166" stroke-width="1.8" marker-end="url(#medallion-arrow1)"/>
+<rect x="358" y="42" width="64" height="12" rx="2" fill="#173a63"/>
+<text x="390" y="51" fill="#ffd166" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AGGREGATE</text>
+<path d="M 498,72 A 80,44 0 0 1 658,72" fill="none" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#medallion-arrow2)"/>
+<rect x="536" y="42" width="84" height="12" rx="2" fill="#173a63"/>
+<text x="578" y="51" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AFTER 1 YEAR</text>
+<rect x="24" y="72" width="168" height="259" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="25" y="73" width="166" height="59" fill="rgba(242,247,253,0.05)"/>
+<text x="108" y="97" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RAW</text>
+<text x="108" y="116" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">raw-bucket</text>
+<line x1="24" y1="132" x2="192" y2="132" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="38" y="149" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">TOOL</text>
+<text x="38" y="164" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">NiFi</text>
+<line x1="24" y1="176" x2="192" y2="176" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="38" y="194" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">FORMAT</text>
+<text x="38" y="209" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">CSV</text>
+<line x1="24" y1="221" x2="192" y2="221" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="38" y="239" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">WRITER</text>
+<text x="38" y="254" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Data engineer</text>
+<line x1="24" y1="266" x2="192" y2="266" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="38" y="284" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EXAMPLES</text>
+<text x="38" y="299" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Q1 dump</text>
+<text x="38" y="313" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">original export</text>
+<rect x="212" y="72" width="168" height="259" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="213" y="73" width="166" height="59" fill="rgba(242,247,253,0.05)"/>
+<text x="296" y="97" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CLEAN</text>
+<text x="296" y="116" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">clean-bucket</text>
+<line x1="212" y1="132" x2="380" y2="132" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="226" y="149" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">TOOL</text>
+<text x="226" y="164" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Trino</text>
+<line x1="212" y1="176" x2="380" y2="176" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="226" y="194" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">FORMAT</text>
+<text x="226" y="209" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Iceberg</text>
+<line x1="212" y1="221" x2="380" y2="221" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="226" y="239" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">WRITER</text>
+<text x="226" y="254" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Data engineer</text>
+<line x1="212" y1="266" x2="380" y2="266" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<rect x="400" y="72" width="168" height="259" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="401" y="73" width="166" height="59" fill="rgba(255,209,102,0.18)"/>
+<text x="484" y="97" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">INDICATORS</text>
+<text x="484" y="116" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">gold-bucket</text>
+<line x1="400" y1="132" x2="568" y2="132" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="414" y="149" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">TOOL</text>
+<text x="414" y="164" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Trino</text>
+<line x1="400" y1="176" x2="568" y2="176" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<line x1="400" y1="221" x2="568" y2="221" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="414" y="239" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">WRITER</text>
+<text x="414" y="254" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Data scientist</text>
+<line x1="400" y1="266" x2="568" y2="266" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<rect x="588" y="72" width="168" height="259" fill="none" stroke="#a9c4e2" stroke-width="1" stroke-dasharray="2,3"/>
+<rect x="589" y="73" width="166" height="59" fill="rgba(242,247,253,0.05)"/>
+<text x="672" y="97" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ARCHIVE</text>
+<text x="672" y="116" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cold-bucket</text>
+<line x1="588" y1="132" x2="756" y2="132" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="602" y="149" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">TOOL</text>
+<text x="602" y="164" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">MinIO lifecycle</text>
+<line x1="588" y1="176" x2="756" y2="176" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<line x1="588" y1="221" x2="756" y2="221" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<line x1="588" y1="266" x2="756" y2="266" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<rect x="24" y="371" width="732" height="40" fill="#1f4877" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="38" y="394" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SQL</text>
+<text x="76.87" y="395" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Trino INSERT INTO ... SELECT</text>
+<text x="484" y="350" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Open to all analysts</text>
+<line x1="24" y1="436" x2="756" y2="436" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="461" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="452" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="132" y="461" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Archive</text>
+<line x1="200" y1="458" x2="228" y2="458" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#medallion-arrow2)"/>
+<text x="236" y="461" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Moves later</text>
+</svg>

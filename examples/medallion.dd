@@ -10,7 +10,7 @@ tier clean "Clean" "clean-bucket"
   tool "Trino"
   format "Iceberg"
   writer "Data engineer"
-tier gold "Indicators" "gold-bucket" focal
+tier gold "Indicators" "gold-bucket" focal "Open to all analysts"
   tool "Trino"
   writer "Data scientist"
 tier cold "Archive" "cold-bucket" archive

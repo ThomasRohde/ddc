@@ -1,0 +1,26 @@
+it-state "Retail reports today"
+about "File exports and spreadsheets move by hand. Two steps have no owner."
+
+zone "Collection"
+  service pos "Shop tills" "each night, CSV"
+  service web "Online store" "orders, flat file"
+  external price "Supplier prices" "XLSX by email"
+zone "Processing"
+  store share "Shared drive" "no version control" focal "Files get lost here"
+  service sheet "Spreadsheets" "macros, manual checks"
+  store sql "On-site database" "stock, finance"
+zone "Reports"
+  service portal "Report portal" "manual refresh" focal "Often one day late"
+  service pack "Report packs" "each week, PDF"
+  external boss "Area managers" "12 areas"
+
+pos -> share "CSV"
+web -> share "EXPORT"
+price -> share "XLSX" async
+share -> sheet "COPY"
+sheet -> sql "LOAD"
+sheet -> portal "XLSX"
+portal -> pack "PDF"
+pack -> boss "EMAIL" async
+footer "Directory" "sign-in for all systems"
+footer "Backup" "each night"
