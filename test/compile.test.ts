@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { check, compile, DRAWN, STYLES } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
+import type { Mark } from '../src/scene.ts';
 import { randomDiagrams } from './random.ts';
 
 const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
