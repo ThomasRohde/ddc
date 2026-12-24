@@ -37,6 +37,7 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 | --- | --- |
 | `palette` | Seven colours: `paper`, `surface`, `ink`, `muted`, `soft`, `accent`, `link`. Write each one as a hex value with 6 digits. |
 | `fonts` | Font lists for `title`, `sans` and `mono`. |
+| `officeFonts` | One font for each of `title`, `sans` and `mono` in a PowerPoint file. PowerPoint cannot load web fonts, so use fonts that your readers have. |
 | `em` | Average width of a character for each font, in em. Change it if your font is wide or narrow. |
 | `webFonts` | Address of the web fonts for HTML pages. It can be empty. |
 | `background` | `plain`, `grid` or `dots`. |
