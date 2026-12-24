@@ -38,10 +38,12 @@ export function sankey(m: Model, style: Style): Drawing {
   const SPAN = Math.max(last > 2 ? 190 : 300, Math.min(380, near((940 - left - right) / last)));                    // all the drawing is visible on a usual page
   const block = (lines: number) => lines * nh + 2 + sh, gap = (s: number, i: number) => !inner(s) ? 0 : pass.has(ordered[s][i].id!) ? i ? 20 : 0 : Math.ceil(block(names[s][i].length) + 12);
   const side = (s: number, i: number) => Math.ceil(block(names[s][i].length) + 6), head = Math.ceil(lineHeight(style, 'zone') + 12), spaces = ordered.map((l, s) => l.reduce((a, _, i) => a + gap(s, i), 0));
-  let k = Math.min(...ordered.map((_, s) => (PLOT - spaces[s]) / total)); k = Math.min(k, 280 / total);
+  // If the names of many nodes use most of the height, the drawing becomes higher, and the bands stay visible.
+  const k = Math.max(Math.min(...spaces.map(x => (PLOT - x) / total), 280 / total), 140 / total);
   const height = (id: string) => value.get(id)! * k, tops = new Map<string, number>(), X = nodes.map((_, s) => s * SPAN);
-  ordered.forEach((l, s) => { const gaps = l.map((x, i) => inner(s) ? gap(s, i) : i === 0 ? 0 : Math.max(28, side(s, i - 1) / 2 + side(s, i) / 2 + 4 - (height(l[i - 1].id!) + height(x.id!)) / 2)), h = l.reduce((a, x) => a + height(x.id!), 0) + gaps.reduce((a, b) => a + b, 0); let y = head + Math.max(0, (PLOT - h) / 2);
-    l.forEach((x, i) => { y += gaps[i]; tops.set(x.id!, y); y += height(x.id!); }); });
+  const gaps = ordered.map((l, s) => l.map((x, i) => inner(s) ? gap(s, i) : i === 0 ? 0 : Math.max(28, side(s, i - 1) / 2 + side(s, i) / 2 + 4 - (height(l[i - 1].id!) + height(x.id!)) / 2)));
+  const high = ordered.map((l, s) => l.reduce((a, x) => a + height(x.id!), 0) + gaps[s].reduce((a, b) => a + b, 0)), plot = Math.max(PLOT, Math.ceil(Math.max(...high)));
+  ordered.forEach((l, s) => { let y = head + (plot - high[s]) / 2; l.forEach((x, i) => { y += gaps[s][i]; tops.set(x.id!, y); y += height(x.id!); }); });
 
   const marks: Mark[] = [], at = (id: string) => ordered.flat().findIndex(x => x.id === id), out = new Map<object, number>(), into = new Map<object, number>();
   for (const x of ordered.flat()) { let y = tops.get(x.id!)!; for (const f of flows.filter(f => f.from === x.id).sort((a, b) => at(a.to) - at(b.to))) { out.set(f, y); y += f.v * k; } y = tops.get(x.id!)!; for (const f of flows.filter(f => f.to === x.id).sort((a, b) => at(a.from) - at(b.from))) { into.set(f, y); y += f.v * k; } }
@@ -68,5 +70,5 @@ export function sankey(m: Model, style: Style): Drawing {
   const legend: LegendEntry[] = [{ area: 'ribbon', text: `${hot.length ? 'Other flows' : 'Flow'}, in ${unit}` }]; if (hot.length) legend.unshift({ area: 'ribbon', focal: true, keep: true, text: title });
   const notes: Drawing['notes'] = flows.filter(f => isFocal(f.l) && !pass.has(f.from)).map(f => { const h = f.v * k, x1 = X[from(f)] + BAR, w = X[from(f) + 1] - x1; return { line: f.l.line, at: { x: x1 + w / 2 - 50, y: Math.min(along(f, 0.35), along(f, 0.65)), w: 100, h: h + Math.abs(along(f, 0.65) - along(f, 0.35)) } }; });
   const thin = m.links.filter(l => l.args[0] * k < THIN).length, warnings = thin ? [`${thin} ${thin === 1 ? 'flow is' : 'flows are'} too thin to see well. Put small quantities together in one node, such as "Other".`] : [];
-  return { marks, area: { x: -left, y: 0, w: left + X[last] + BAR + right, h: head + PLOT + 28 }, legend, warnings, notes };
+  return { marks, area: { x: -left, y: 0, w: left + X[last] + BAR + right, h: head + plot + 28 }, legend, warnings, notes };
 }
