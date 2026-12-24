@@ -1,0 +1,41 @@
+dependency "Packages in the shop"
+about "The core and the types package carry most of the others."
+
+package web "web"
+package admin "admin"
+package mobile "mobile"
+package cart "cart"
+package orders "orders"
+package catalog "catalog"
+package search "search"
+package pay "payments"
+package auth "auth"
+package ui "ui-kit"
+package http "http-client"
+package log "logging"
+package core "core" focal "Five packages need it"
+package types "types"
+external react "react"
+
+web -> cart
+web -> catalog
+web -> ui
+admin -> orders
+admin -> ui
+mobile -> cart
+mobile -> search
+cart -> pay
+cart -> core
+orders -> pay
+orders -> core
+catalog -> search
+catalog -> core
+search -> http
+pay -> auth
+pay -> http
+auth -> core
+ui -> react
+http -> log
+log -> core
+core -> types
+http -> types

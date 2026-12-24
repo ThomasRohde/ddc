@@ -42,10 +42,19 @@ if (missing) test('a type without a layout gives an error', () => {
   const r = compile(text); assert.equal(r.ok, false); assert.match(r.errors[0].msg, new RegExp(`cannot draw "${missing}"`));
 });
 
-test('a broken limit gives an error with a line number', () => {
-  const nodes = Array.from({ length: 10 }, (_, i) => `service n${i} "Service ${i}"`), arrows = nodes.slice(1).map((_, i) => `n${i} -> n${i + 1}`);
-  const r = compile(['architecture "Too big"', 'about "Ten nodes."', ...nodes, ...arrows].join('\n'));
-  assert.equal(r.ok, false); assert.ok(r.errors.some(e => /9/.test(e.msg) && e.line > 0), JSON.stringify(r.errors));
+test('many nodes give a warning, and too many nodes give an error with a line number', () => {
+  const chain = (n: number) => { const nodes = Array.from({ length: n }, (_, i) => `service n${i} "Service ${i}"`); return compile(['architecture "Big"', 'about "A chain."', ...nodes, ...nodes.slice(1).map((_, i) => `n${i} -> n${i + 1}`)].join('\n')); };
+  const nine = chain(9), ten = chain(10), most = chain(16), many = chain(17);
+  assert.ok(nine.ok && ten.ok && most.ok); assert.deepEqual(nine.warnings, []);
+  assert.equal(ten.warnings.length, 1); assert.match(ten.warnings[0].msg, /^10 nodes\. 9 or fewer are easier to read/); assert.equal(ten.warnings[0].line, 12);
+  assert.equal(many.ok, false); assert.ok(many.errors.some(e => /16/.test(e.msg) && e.line > 0), JSON.stringify(many.errors));
+});
+
+test('a large drawing with areas, lanes or participants is not wider than a page', () => {
+  for (const name of ['architecture-zones', 'architecture-zone-chain', 'swimlane-long', 'sequence-eight', 'arc-many', 'dependency-shop', 'flowchart-ticket']) for (const style of Object.keys(STYLES)) {
+    const r = compile(cases.find(c => c.name === name)!.text, { style }); assert.ok(r.ok);
+    assert.ok(+r.svg.match(/viewBox="0 0 ([\d.]+)/)![1] <= (name === 'swimlane-long' ? 1420 : 1200), `${name} in ${style}: ${r.svg.match(/viewBox="0 0 ([\d.]+)/)![1]}`);
+  }
 });
 
 test('options change only their part', () => {

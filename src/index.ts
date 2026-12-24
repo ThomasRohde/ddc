@@ -35,7 +35,7 @@ const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replac
 
 /** Makes SVG and HTML from the text of a diagram. The same text and options always give the same result. */
 export function compile(source: string, options: Options = {}): Result {
-  const { model, errors } = check(source), warnings: Problem[] = [];
+  const { model, errors, warnings } = check(source);
   if (errors.length) return { ok: false, errors, warnings };
   const layout = Object.hasOwn(LAYOUTS, model.type) ? LAYOUTS[model.type] : undefined;
   if (!layout) return { ok: false, errors: [{ line: 1, msg: cannotDraw(model.type) }], warnings };
