@@ -1,0 +1,40 @@
+swimlane "Handle an insurance claim"
+about "A claim goes from the customer to payment through five teams."
+
+lane "Customer"
+  step file "File claim" "web form"
+  step docs "Send documents"
+  step paid "Receive payment"
+lane "Claims desk"
+  step reg "Register claim"
+  step triage "Triage" "rules"
+  step ask "Ask for documents"
+  step close "Close claim"
+lane "Assessor"
+  step visit "Inspect damage"
+  step report "Write report"
+  step price "Set the amount" focal "Two people agree"
+lane "Fraud team"
+  step score "Score risk" "model"
+  step inv "Investigate"
+lane "Finance"
+  step limit "Check limit"
+  step pay "Pay out" "bank file"
+  step book "Book cost"
+
+file -> reg "FORM"
+reg -> triage
+triage -> ask "INCOMPLETE"
+ask -> docs "EMAIL"
+docs -> triage "FILES" return
+triage -> score "COMPLETE"
+score -> inv "HIGH"
+score -> visit "LOW"
+inv -> visit "CLEARED"
+visit -> report
+report -> price
+price -> limit "AMOUNT"
+limit -> pay "APPROVED"
+pay -> paid "TRANSFER"
+pay -> book async
+book -> close

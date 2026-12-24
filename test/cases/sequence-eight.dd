@@ -1,0 +1,32 @@
+sequence "Sign in with a passkey and load a page"
+about "The gateway checks the session before it asks the other services."
+
+input user "User"
+service app "Web app"
+service gw "Gateway"
+service auth "Auth"
+store sess "Sessions"
+service prof "Profiles"
+store db "Database"
+external mail "Mail"
+
+user -> app "open page"
+app -> gw "GET /start"
+gw -> auth "check token"
+auth -> sess "find session"
+sess -> auth "none" return
+auth -> gw "401" return
+gw -> app "ask to sign in" return
+app -> user "show passkey" return
+user -> app "sign"
+app -> gw "POST /signin"
+gw -> auth "verify"
+auth -> sess "create session"
+auth -> gw "session cookie" return focal "The user is now known"
+gw -> prof "GET /me"
+prof -> db "SELECT"
+db -> prof "row" return
+prof -> gw "profile" return
+gw -> app "page data" return
+app -> user "show page" return
+auth -> mail "new device"

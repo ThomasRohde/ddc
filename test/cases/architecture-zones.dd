@@ -1,0 +1,36 @@
+architecture "Webshop platform"
+about "Two clients use services behind a gateway, with data and external partners."
+
+input web "Web shop" "React" icon react
+input app "Mobile app" "iOS and Android" icon phone
+zone "Edge"
+  security waf "WAF" "rules" icon shield
+  service gw "API gateway" "https:443" focal "All traffic enters here" icon gateway
+zone "Services"
+  service cat "Catalogue" "node" icon nodejs
+  service cart "Cart" "node" icon cart
+  service order "Orders" "java" icon java
+  service pay "Payments" "java" icon card
+  service ship "Shipping" "go" icon truck
+zone "Data"
+  store pg "Orders DB" "postgres" icon postgres
+  store redis "Session cache" "redis" icon redis
+  store es "Search index" "elastic" icon elasticsearch
+  store bus "Event bus" "kafka" icon kafka
+external psp "Card network" icon bank
+external post "Carrier" "REST" icon warehouse
+
+web -> waf "HTTPS"
+app -> waf "HTTPS"
+waf -> gw
+gw -> cat "GET /items"
+gw -> cart "POST /cart"
+gw -> order "POST /orders"
+cat -> es "QUERY"
+cart -> redis "SESSION"
+order -> pg "WRITE"
+order -> pay "CHARGE"
+order -> bus "PLACED" async
+pay -> psp "AUTHORISE"
+bus -> ship "PLACED" async
+ship -> post "LABEL"

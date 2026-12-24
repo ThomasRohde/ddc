@@ -16,7 +16,7 @@ function single(g: Graph, sizes: { w: number; h: number }[], kinds: string[], s:
   const paths = g.edges.map((e): Pt[] => { if (e.kind === 'free') { const b = nodes[e.from], up = b.y < 0; return [{ x: cx, y: up ? b.y + b.h : b.y }, { x: cx, y: up ? -P / 2 : P / 2 }]; }
     const left = e.to === at, list = left ? uses : makes, i = left ? e.from : e.to, k = list.indexOf(i) - (list.length - 1) / 2, b = nodes[i], y = k * (list.length === 2 ? 16 : 10), x1 = left ? b.x + b.w : b.x, x2 = left ? cx - P / 2 : cx + P / 2, mid = rows > 2 && rules.length ? x1 + (left ? 20 : -20) : near((x1 + x2) / 2), path = k ? [{ x: x1, y: b.y + b.h / 2 }, { x: mid, y: b.y + b.h / 2 }, { x: mid, y }, { x: x2, y }] : [{ x: x1, y }, { x: x2, y }]; return left ? path : path.reverse(); });
   const used = nodes.filter(b => b.w), x = 0, y = Math.min(...used.map(b => b.y)), right = Math.max(...used.map(b => b.x + b.w)), bottom = Math.max(...used.map(b => b.y + b.h), P / 2 + 24), top = y - snap(lineHeight(s, 'zone') + 18), group = { x: x - 16, y: top, w: right - x + 32, h: bottom + 16 - top };
-  return { nodes, groups: g.groups.map(() => group), lanes: [], laneTitle: 0, paths, hops: paths.map(() => []), labels: paths.map(() => null), ends: paths.map(() => [null, null]), peerings: [], area: g.groups.length ? group : { x, y, w: right - x, h: bottom - y }, crowded: 0 };
+  return { nodes, groups: g.groups.map(() => group), lanes: [], laneTitle: 0, paths, hops: paths.map(() => []), labels: paths.map(() => null), ends: paths.map(() => [null, null]), peerings: [], area: g.groups.length ? group : { x, y, w: right - x, h: bottom - y }, crowded: 0, crossed: 0 };
 }
 
 const PROCESS = 32, SHORT = 3, SINK = 24;

@@ -2,7 +2,7 @@ import type { Item, Model } from '../language/check.ts';
 import type { Box, BoxRole, Data, LineRole, Mark } from '../scene.ts';
 import { lineHeight, nodeSize, type Style } from '../style.ts';
 import { isFocal, items, KINDS, kindTag, labelMark, textMark, within, type Drawing, type LegendEntry } from './common.ts';
-import { layoutGraph, type Graph } from './graph.ts';
+import { layoutPage, type Graph } from './graph.ts';
 
 const AREAS = ['zone', 'admin', 'network'];
 
@@ -23,7 +23,7 @@ export function architecture(m: Model, style: Style): Drawing {
     main: id(m.hints.find(h => h.kind === 'main')?.ids ?? []), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
     peerings: m.links.filter(l => l.flags.has('peering')).map(l => ({ a: areas.findIndex(a => a.id === l.from), b: areas.findIndex(a => a.id === l.to), label: label(l.args[0]) })).filter(p => p.a >= 0 && p.b >= 0),
   };
-  const p = layoutGraph(g, style), marks: Mark[] = [], contained = areas.some(a => a.kind !== 'zone'), scope = (a: Item) => a.id ?? `scope-${areas.indexOf(a) + 1}`;
+  const p = layoutPage(g, style), marks: Mark[] = [], contained = areas.some(a => a.kind !== 'zone'), scope = (a: Item) => a.id ?? `scope-${areas.indexOf(a) + 1}`;
   const parent = (x: Item): Data => x.parent ? { parent: scope(x.parent) } : {};
   areas.forEach((a, i) => { const data: Data | undefined = a.kind === 'zone' ? undefined : { role: 'bounds', 'scope-id': scope(a), 'scope-kind': a.kind === 'admin' ? 'admin' : 'traffic', ...parent(a) };
     marks.push({ t: 'box', role: a.kind as BoxRole, box: p.groups[i], data }, textMark('zone', a.args[0], p.groups[i].x + 12, p.groups[i].y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))); });

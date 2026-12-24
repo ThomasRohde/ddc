@@ -19,7 +19,7 @@ The text goes through four steps. Each step knows nothing about the next one.
 
 `src/cli.ts` is the command and `src/help.ts` has its help pages. A type page comes from `grammar.ts` and `examples`, so a new type has help automatically. The command must work as one file: get package files only through `src/package.ts`.
 
-Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed. If a drawing without areas is wider than a page, `graph.ts` also tries drawings that turn into a new row.
+Architecture and swimlane use the same three parts: `place.ts` tries positions for the nodes, `route.ts` finds the arrows and `labels.ts` finds clear space for the labels. `graph.ts` connects them. State, SBGN and db-schema use them too: a node can have its own size, an arrow can have its own start and end points (`out` and `in`), and a group can be closed. If a drawing without areas is wider than a page, `graph.ts` also tries drawings that turn into a new row. For areas and lanes, `layoutPage` also tries a drawing that goes down, and keeps the one that fits a page best.
 
 Most types with boxes and arrows use the same parts too. If the text gives the column of a node (a zone, a phase or a stage), give `cols` to `graph.ts`. With `even`, an arrow goes around a zone that it does not stop in. `arrowMarks` and `arrowLegend` draw the arrows, `bands` in `common.ts` draws the wide bars below a drawing, `lineEnd` draws the ends of an ER or UML line, and `laneMarks` in `swimlane.ts` draws lanes.
 
@@ -33,6 +33,7 @@ Most types with boxes and arrows use the same parts too. If the text gives the c
 
 - The same text must give the same drawing on all computers. Do not use `Math.random`, the date, the locale or measured text. Use `textWidth`.
 - A broken limit is an error with a line number and a correction. Do not repair the text silently.
+- A limit can have two numbers, such as `[9, 16]`: above the first number there is a warning, and above the second number there is an error. Before you make a number larger, draw a text of that size and look at it in all styles.
 - No dependencies at run time.
 - An agent must be able to use the command with no other source of information. Each error says what to do next. Keep each help page short.
 - LibreOffice moves the bent arrows of a PowerPoint file when it opens the file. Do not use it to examine arrows: `test/pptx.test.ts` calculates their positions.
@@ -46,4 +47,4 @@ If diagram-design has a `verify-*` script for the type, copy it to `test/vendor`
 
 ## Why there is no layout library
 
-`beautiful-mermaid` uses ELK. ELK is 1.6 MB, and neither has a main path, swimlanes, Gantt or waterfall. A diagram here has 9 nodes at most, so a program can try many positions and keep the best one.
+`beautiful-mermaid` uses ELK. ELK is 1.6 MB, and neither has a main path, swimlanes, Gantt or waterfall. A diagram here has about 16 nodes at most, so a program can try many positions and keep the best one.

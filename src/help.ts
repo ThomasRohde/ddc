@@ -2,7 +2,7 @@
 // The language pages come from grammar.ts. docs/REFERENCE.md uses the same parts.
 import { iconGroups } from './icons.ts';
 import { near, usage } from './language/check.ts';
-import { TYPES } from './language/grammar.ts';
+import { soft, TYPES } from './language/grammar.ts';
 import { DRAWN, STYLES } from './index.ts';
 import { EXAMPLES } from './package.ts';
 import { BOX_ROLES, LINE_ROLES, TEXT_ROLES } from './scene.ts';
@@ -54,8 +54,9 @@ export function necessary(name: string): string {
   return need.length ? `Necessary: ${need.join('; ')}.` : '';
 }
 export function limits(name: string): string {
-  const t = TYPES[name], out = (t.limits ?? []).filter(l => l.max !== 1 || l.min !== 1).map(l => `${l.noun ?? l.of[0]}: ${l.min && l.max ? (l.min === l.max ? l.max : `${l.min} to ${l.max}`) : l.max ? `up to ${l.max}` : `${l.min} or more`}`);
-  if (t.links) out.push(`arrows: up to ${t.links}`); if (t.label && t.link?.includes('text')) out.push(`arrow label: ${t.label} characters`); if (t.focal !== 0) out.push(`focal: up to ${t.focal ?? 2}`);
+  const t = TYPES[name], more = (x: { good?: number; max?: number }) => x.good !== undefined && x.good !== x.max ? ` (more than ${x.good} gives a warning)` : '';
+  const out = (t.limits ?? []).filter(l => l.max !== 1 || l.min !== 1).map(l => `${l.noun ?? l.of[0]}: ${l.min && l.max ? (l.min === l.max ? l.max : `${l.min} to ${l.max}`) : l.max ? `up to ${l.max}` : `${l.min} or more`}${more(l)}`);
+  if (t.links) { const x = soft(t.links); out.push(`arrows: up to ${x.max}${more(x)}`); } if (t.label && t.link?.includes('text')) { const x = soft(t.label); out.push(`arrow label: ${x.max} characters${more(x)}`); } if (t.focal !== 0) out.push(`focal: up to ${t.focal ?? 2}`);
   return `Limits: ${out.join('; ') || 'none'}.`;
 }
 /** One line about icons, for a type that can have them. */

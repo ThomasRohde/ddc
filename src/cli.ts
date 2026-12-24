@@ -36,13 +36,13 @@ function show(list: Report[]) {
 
 function runCheck(files: string[], json?: boolean): number {
   if (!files.length) throw new Misuse('write the name of a file. For example: ddc check diagram.dd');
-  const list = files.flatMap(file => {
-    const text = read(file), { model, errors } = check(text); if (errors.length) return reports(file, text, model.type, 'error', errors).map(r => Object.hasOwn(TYPES, model.type) ? { ...r, help: `ddc help ${model.type}` } : r);
-    return DRAWN.includes(model.type) ? [] : reports(file, text, model.type, 'warning', [{ line: 1, msg: cannotDraw(model.type) }]);
+  let undrawn = 0; const list = files.flatMap(file => {
+    const text = read(file), { model, errors, warnings } = check(text); if (errors.length) return reports(file, text, model.type, 'error', errors).map(r => Object.hasOwn(TYPES, model.type) ? { ...r, help: `ddc help ${model.type}` } : r);
+    return DRAWN.includes(model.type) ? reports(file, text, model.type, 'warning', warnings) : (undrawn++, reports(file, text, model.type, 'warning', [{ line: 1, msg: cannotDraw(model.type) }]));
   });
   const bad = new Set(list.filter(r => r.level === 'error').map(r => r.file));
   if (json) say(JSON.stringify({ ok: !bad.size, problems: list }, null, 2));
-  else { show(list); if (!bad.size) say(`${files.length} ${files.length === 1 ? 'file is' : 'files are'} correct.${list.length ? ` This version cannot draw ${list.length} of ${files.length}.` : ''}`); }
+  else { show(list); if (!bad.size) say(`${files.length} ${files.length === 1 ? 'file is' : 'files are'} correct.${undrawn ? ` This version cannot draw ${undrawn} of ${files.length}.` : ''}`); }
   return bad.size ? 1 : 0;
 }
 
