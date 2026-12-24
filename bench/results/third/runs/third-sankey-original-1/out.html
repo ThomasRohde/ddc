@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where 1000 job applications go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Hiring · website and friends of employees</p>
+    <h1>Where 1000 job applications go</h1>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">Where 1000 job applications go</title>
+      <desc id="out-desc">Of 1000 applications, 360 come from friends of employees and 640 from the website; 180 from friends and 120 from the website get an interview, 700 are refused at once, and the 300 interviews lead to 60 jobs and 240 refusals.</desc>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Column headers -->
+      <text x="166" y="36" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">SOURCE</text>
+      <text x="470" y="36" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">FIRST CHECK</text>
+      <text x="766" y="36" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">AFTER INTERVIEW</text>
+
+      <!-- Ribbons. Scale: 0.4 px per application -->
+      <path d="M172,152 C318,152 318,248 464,248 L464,320 C318,320 318,224 172,224 Z" fill="rgba(79,93,117,0.18)"/>
+      <path d="M172,272 C318,272 318,152 464,152 L464,200 C318,200 318,320 172,320 Z" fill="rgba(79,93,117,0.18)"/>
+      <path d="M172,320 C318,320 318,320 464,320 L464,528 C318,528 318,528 172,528 Z" fill="rgba(79,93,117,0.18)"/>
+      <path d="M476,80 C618,80 618,80 760,80 L760,104 C618,104 618,104 476,104 Z" fill="rgba(79,93,117,0.18)"/>
+      <path d="M476,104 C618,104 618,136 760,136 L760,232 C618,232 618,200 476,200 Z" fill="rgba(79,93,117,0.18)"/>
+
+      <!-- Focal ribbon: friends to interview -->
+      <path d="M172,80 C318,80 318,80 464,80 L464,152 C318,152 318,152 172,152 Z" fill="rgba(191,69,32,0.28)"/>
+
+      <!-- Nodes -->
+      <rect x="160" y="80" width="12" height="144" fill="#2d3142"/>
+      <rect x="160" y="272" width="12" height="256" fill="#2d3142"/>
+      <rect x="464" y="80" width="12" height="120" fill="#2d3142"/>
+      <rect x="464" y="248" width="12" height="280" fill="#2d3142"/>
+      <rect x="760" y="80" width="12" height="24" fill="#2d3142"/>
+      <rect x="760" y="136" width="12" height="96" fill="#2d3142"/>
+
+      <!-- Node labels -->
+      <text x="148" y="148" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Friends of employees</text>
+      <text x="148" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">360</text>
+      <text x="148" y="396" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Website</text>
+      <text x="148" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">640</text>
+      <text x="470" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Interview</text>
+      <text x="470" y="72" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">300</text>
+      <text x="470" y="220" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Refused at once</text>
+      <text x="470" y="236" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">700</text>
+      <text x="784" y="90" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Job</text>
+      <text x="784" y="104" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">60</text>
+      <text x="784" y="180" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Refused after interview</text>
+      <text x="784" y="196" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">240</text>
+
+      <!-- Flow quantities, at the source end where the bands are still apart -->
+      <text x="184" y="119" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">180</text>
+      <text x="184" y="191" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">180</text>
+      <text x="184" y="299" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">120</text>
+      <text x="184" y="427" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">520</text>
+
+      <!-- Callout -->
+      <text x="560" y="364" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">Half of the applications from friends get an interview.</text>
+      <text x="560" y="384" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">From the website, fewer than 1 in 5 do.</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="552" x2="920" y2="552" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="40" y="572" width="16" height="8" fill="rgba(191,69,32,0.28)" stroke="#bf4520" stroke-width="1"/>
+      <text x="64" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Friends who get an interview</text>
+      <rect x="220" y="572" width="16" height="8" fill="rgba(79,93,117,0.18)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="244" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">All other flows</text>
+      <rect x="360" y="572" width="16" height="8" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="384" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Total at each step</text>
+      <text x="920" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="end">The 60 jobs are not split by source in the data.</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

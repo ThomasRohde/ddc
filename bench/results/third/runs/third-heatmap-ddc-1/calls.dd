@@ -1,0 +1,9 @@
+heatmap "Help desk calls by hour and weekday"
+about "Help desk calls fall from Monday to Friday and from morning to afternoon, with the most on Monday from 9 to 11."
+unit "calls"
+columns "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
+
+row "9 to 11" 46 30 25 24 19 focal "Monday" "The most calls"
+row "11 to 13" 38 27 22 20 16
+row "13 to 15" 29 21 18 17 12
+row "15 to 17" 22 16 13 12 7

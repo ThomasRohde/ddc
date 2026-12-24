@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garden club board · Kanban</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1120px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Kanban · Garden club</p>
+    <h1>Garden club board</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Garden club board</title>
+        <desc id="out-desc">Kanban board of a garden club: three wishes, two tasks this week at the limit of two, the water pump stopped while waiting for a spare part, and two ready tasks.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- Wishes -->
+        <rect x="32" y="40" width="240" height="256" rx="8" fill="rgba(45,49,66,0.02)"/>
+        <text x="48" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Wishes</text>
+        <rect x="216" y="48" width="40" height="16" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="236" y="59" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">3</text>
+        <line x1="32" y1="76" x2="272" y2="76" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <rect x="48" y="88" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="60" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">New pond</text>
+        <rect x="48" y="156" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="60" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Bee hotel</text>
+        <rect x="48" y="224" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="60" y="256" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Herb bed</text>
+        <!-- This week -->
+        <rect x="304" y="40" width="240" height="256" rx="8" fill="rgba(45,49,66,0.02)"/>
+        <text x="320" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">This week</text>
+        <rect x="488" y="48" width="40" height="16" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="508" y="59" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2/2</text>
+        <line x1="304" y1="76" x2="544" y2="76" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <rect x="320" y="88" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="332" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Cut the hedge</text>
+        <rect x="320" y="156" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="332" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Repair the shed</text>
+        <!-- Stopped -->
+        <rect x="576" y="40" width="240" height="256" rx="8" fill="rgba(45,49,66,0.02)"/>
+        <text x="592" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Stopped</text>
+        <rect x="760" y="48" width="40" height="16" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="780" y="59" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <line x1="576" y1="76" x2="816" y2="76" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <rect x="592" y="88" width="208" height="56" rx="6" fill="rgba(191,69,32,0.05)" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4"/>
+        <rect x="592" y="88" width="4" height="56" fill="#bf4520"/>
+        <text x="608" y="112" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Water pump</text>
+        <text x="608" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Waiting for a spare part</text>
+        <!-- Ready -->
+        <rect x="848" y="40" width="240" height="256" rx="8" fill="rgba(45,49,66,0.02)"/>
+        <text x="864" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Ready</text>
+        <rect x="1032" y="48" width="40" height="16" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="1052" y="59" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2</text>
+        <line x1="848" y1="76" x2="1088" y2="76" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <rect x="864" y="88" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="876" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Plant the trees</text>
+        <rect x="864" y="156" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="876" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Paint the bench</text>
+        <!-- Legend -->
+        <line x1="32" y1="320" x2="1088" y2="320" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="32" y="336" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="32" y="348" width="16" height="8" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="56" y="356" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Task</text>
+        <rect x="304" y="348" width="16" height="8" fill="rgba(191,69,32,0.05)" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="328" y="356" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Blocked</text>
+        <rect x="576" y="344" width="32" height="16" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="592" y="355" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2/2</text>
+        <text x="616" y="356" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Tasks in column / limit</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

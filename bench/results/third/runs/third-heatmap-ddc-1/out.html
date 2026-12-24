@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help desk calls by hour and weekday</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1050px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 840px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Heatmap</p>
+<h1>Help desk calls by hour and weekday</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 840 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="calls-title calls-desc">
+<title id="calls-title">Help desk calls by hour and weekday</title>
+<desc id="calls-desc">Help desk calls fall from Monday to Friday and from morning to afternoon, with the most on Monday from 9 to 11.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="166" y="56" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Monday">Monday</text>
+<text x="310" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Tuesday">Tuesday</text>
+<text x="454" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Wednesday">Wednesday</text>
+<text x="598" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Thursday">Thursday</text>
+<text x="742" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Friday">Friday</text>
+<text x="80" y="102" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="9 to 11">9 to 11</text>
+<rect x="96" y="68" width="140" height="60" rx="2" fill="#bf4520" data-row="9 to 11" data-col="Monday" data-value="46" data-focal="true"/>
+<text x="166" y="95" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">46</text>
+<text x="166" y="109.9" fill="#f5f5f5" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The most calls</text>
+<rect x="240" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="240" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.347)" data-row="9 to 11" data-col="Tuesday" data-value="30"/>
+<text x="310" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30</text>
+<rect x="384" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="384" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.282)" data-row="9 to 11" data-col="Wednesday" data-value="25"/>
+<text x="454" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">25</text>
+<rect x="528" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="528" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.269)" data-row="9 to 11" data-col="Thursday" data-value="24"/>
+<text x="598" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24</text>
+<rect x="672" y="68" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="672" y="68" width="140" height="60" rx="2" fill="rgba(45,49,66,0.205)" data-row="9 to 11" data-col="Friday" data-value="19"/>
+<text x="742" y="102" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">19</text>
+<text x="80" y="166" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="11 to 13">11 to 13</text>
+<rect x="96" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="96" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.45)" data-row="11 to 13" data-col="Monday" data-value="38"/>
+<text x="166" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">38</text>
+<rect x="240" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="240" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.308)" data-row="11 to 13" data-col="Tuesday" data-value="27"/>
+<text x="310" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">27</text>
+<rect x="384" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="384" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.244)" data-row="11 to 13" data-col="Wednesday" data-value="22"/>
+<text x="454" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">22</text>
+<rect x="528" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="528" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.218)" data-row="11 to 13" data-col="Thursday" data-value="20"/>
+<text x="598" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20</text>
+<rect x="672" y="132" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="672" y="132" width="140" height="60" rx="2" fill="rgba(45,49,66,0.166)" data-row="11 to 13" data-col="Friday" data-value="16"/>
+<text x="742" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">16</text>
+<text x="80" y="230" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="13 to 15">13 to 15</text>
+<rect x="96" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="96" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.334)" data-row="13 to 15" data-col="Monday" data-value="29"/>
+<text x="166" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">29</text>
+<rect x="240" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="240" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.231)" data-row="13 to 15" data-col="Tuesday" data-value="21"/>
+<text x="310" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">21</text>
+<rect x="384" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="384" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.192)" data-row="13 to 15" data-col="Wednesday" data-value="18"/>
+<text x="454" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">18</text>
+<rect x="528" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="528" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.179)" data-row="13 to 15" data-col="Thursday" data-value="17"/>
+<text x="598" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">17</text>
+<rect x="672" y="196" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="672" y="196" width="140" height="60" rx="2" fill="rgba(45,49,66,0.115)" data-row="13 to 15" data-col="Friday" data-value="12"/>
+<text x="742" y="230" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12</text>
+<text x="80" y="294" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="15 to 17">15 to 17</text>
+<rect x="96" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="96" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.244)" data-row="15 to 17" data-col="Monday" data-value="22"/>
+<text x="166" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">22</text>
+<rect x="240" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="240" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.166)" data-row="15 to 17" data-col="Tuesday" data-value="16"/>
+<text x="310" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">16</text>
+<rect x="384" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="384" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.127)" data-row="15 to 17" data-col="Wednesday" data-value="13"/>
+<text x="454" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">13</text>
+<rect x="528" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="528" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.115)" data-row="15 to 17" data-col="Thursday" data-value="12"/>
+<text x="598" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12</text>
+<rect x="672" y="260" width="140" height="60" rx="2" fill="#f5f5f5"/><rect x="672" y="260" width="140" height="60" rx="2" fill="rgba(45,49,66,0.05)" data-row="15 to 17" data-col="Friday" data-value="7"/>
+<text x="742" y="294" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7</text>
+<text x="22" y="34.5" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CALLS</text>
+<line x1="24" y1="344" x2="816" y2="344" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="369" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="100" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.05)"/>
+<text x="132" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">7</text>
+<rect x="168" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="168" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.153)"/>
+<text x="200" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">15</text>
+<rect x="240" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="240" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.256)"/>
+<text x="272" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">23</text>
+<rect x="316" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="316" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.347)"/>
+<text x="348" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">30</text>
+<rect x="392" y="360" width="20" height="12" rx="2" fill="#f5f5f5"/><rect x="392" y="360" width="20" height="12" rx="2" fill="rgba(45,49,66,0.45)"/>
+<text x="424" y="370" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">38</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

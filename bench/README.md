@@ -11,7 +11,7 @@ This compares two ways for an agent to make a diagram: the [diagram-design](http
 - One request has 12 parts and one change makes 10 parts, although diagram-design has a limit of 9 and ddc gives a warning above 9. They show what each side does at its limit.
 - The tokens are those that Claude Code reports. The price is these tokens at the [Claude API prices](prices.json), with the cache prices.
 - Each drawing goes through the scripts of diagram-design. They are the rules of the original, and the tests of ddc use some of them too. Thus they find errors, but they do not show which side is better.
-- The requests whose names begin with `second-` are for the second test. Use `--only` to select requests.
+- The requests whose names begin with `second-` and `third-` are for the second and the third test. Use `--only` to select requests.
 - A judge compares the two drawings of each request, and does not know which tool made them. It does not see the title. It sees all the drawings of a page. It sees each pair two times, with the sides changed over. The two sides look almost the same, because ddc uses its `editorial` style.
 - A correction is a check that found an error: an error from `ddc`, or a finding by a script of diagram-design. An agent can also correct a drawing after it looks at it. The number does not include that.
 - A person must also look at the drawings.
@@ -26,6 +26,7 @@ This compares two ways for an agent to make a diagram: the [diagram-design](http
 | [Final](results/final/report.md), known requests | 7cbf32b | 18 / 84 |
 | [Final](results/final/report.md), new requests | 7cbf32b | 91 / 71 |
 | [Second test](results/second/report.md), one repeat, 15 other new requests | 23c3a10 | 23 / 7 |
+| [Third test](results/third/report.md), one repeat, 15 other new requests | aef764c | 17 / 13 |
 
 In all rounds, the known requests use the diagram-design drawings of the baseline, because diagram-design did not change. The folder of each round has only the drawings that were made in that round.
 

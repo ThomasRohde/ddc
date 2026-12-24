@@ -1,0 +1,16 @@
+deployment "Camera system: where the Recorder runs"
+about "The Recorder runs on a small computer in the Warehouse, sends videos to an object store in the Cloud and calls the Alarm service in a cluster."
+
+zone "Warehouse"
+  zone "Camera network"
+    host computer "Small computer" focal "Runs the Recorder"
+      artifact "Recorder"
+zone "Cloud"
+  host videos "Object store" "VIDEOS"
+  zone "Cluster"
+    host search "Search service"
+    host alarm "Alarm service"
+
+computer -> videos "videos, HTTPS"
+computer -> alarm "calls, MQTT"
+search -> videos "reads videos"

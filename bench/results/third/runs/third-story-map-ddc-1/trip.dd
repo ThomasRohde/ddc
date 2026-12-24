@@ -1,0 +1,15 @@
+story-map "School trip planner"
+about "The first release, which we build now, has one story for each of the three activities, and the second release adds one more to each."
+
+release r1 "First release: we build this now"
+release r2 "Second release"
+
+activity "Choose the trip"
+  story "Compare the prices" in r1
+  story "Vote in the class" in r2
+activity "Tell the parents"
+  story "Send a letter" in r1
+  story "Collect the permission" in r2
+activity "Travel"
+  story "List of pupils" in r1
+  story "Count at the bus" in r2

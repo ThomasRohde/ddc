@@ -1,0 +1,16 @@
+process "How the bakery plans the next day"
+about "The Shop counts the unsold bread, the Planner makes a baking plan from the count, and the Baker makes the dough for the morning."
+
+stage count "Count"
+stage plan "Plan"
+stage make "Make dough"
+
+lane "Shop"
+  task tally "Count unsold bread" at count tool "Paper form" out "Count"
+lane "Planner"
+  task planning "Plan the baking" "enter the count" at plan tool "Excel" in "Count" out "Baking plan" focal "Mistakes happen here"
+lane "Baker"
+  task dough "Make the dough" "for the morning" at make tool "Mixer" in "Baking plan" out "Dough"
+
+tally -> planning
+planning -> dough
