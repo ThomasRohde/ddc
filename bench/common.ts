@@ -8,7 +8,7 @@ export type Run = {
   ok: boolean; problem?: string; seconds: number; requests: number; toolCalls: number; corrections: number;
   usage: Usage; usd: number; claudeCodeUsd: number; reply: string;
 };
-type Case = { id: string; type: string; brief: string; facts: string[]; edits?: { id: string; brief: string; facts: string[] }[] };
+type Case = { id: string; type: string; brief: string; facts: string[]; edits?: { id: string; brief: string; facts: string[]; without?: string[] }[] };
 
 export const here = import.meta.dirname;
 const json = (f: string) => JSON.parse(fs.readFileSync(path.join(here, f), 'utf8'));
@@ -41,9 +41,9 @@ export function readStream(text: string) {
     if (!message || typeof message.content === 'string') continue;
     if (type === 'assistant') ids.add(message.id);
     for (const b of message.content) {
-      if (b.type === 'tool_use') { toolCalls++; if (/\bddc\b(?! +(help|example|styles))|self_check|verify_geometry/.test(b.input?.command ?? '')) checks.add(b.id!); }
+      if (b.type === 'tool_use') { toolCalls++; if (/\bddc\b(?! +(help|example|styles))|self_check|verify[-_]\w+/.test(b.input?.command ?? '')) checks.add(b.id!); }
       // A check that found an error, on either side. The agent must then correct its work.
-      if (b.type === 'tool_result' && checks.has(b.tool_use_id!) && (b.is_error || /\b[1-9]\d* finding\(s\)|^\S+\.dd:\d+: /m.test(JSON.stringify(b.content).replaceAll('\\n', '\n').replaceAll('"', '\n')))) corrections++;
+      if (b.type === 'tool_result' && checks.has(b.tool_use_id!) && (b.is_error || /\b[1-9]\d* finding\(s\)|^FAIL\b|^\S+\.(dd|html):\d+: /m.test(JSON.stringify(b.content).replaceAll(/\\[rn]/g, '\n').replaceAll('"', '\n')))) corrections++;
     }
   }
   const end = lines.findLast(l => l.type === 'result');

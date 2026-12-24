@@ -19,7 +19,7 @@ const checked = last.map(r => {
   const findings = [path.join(skill, 'self_check.py'), path.join(skill, 'verify_geometry.py'), ...(fs.existsSync(own) ? [own] : [])].filter(s => spawnSync(o.python, ['-B', s, file]).status !== 0).map(s => path.basename(s));
   // Text can be in many tspan elements, thus compare without tags and spaces.
   const flat = (s: string) => s.toLowerCase().replace(/[\s\u00ad-]+/g, ''), svg = fs.readFileSync(file, 'utf8').match(/<svg[\s\S]*<\/svg>/)?.[0].replace(/<(title|desc|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '') ?? '';
-  const facts = [...c.facts, ...(c.edits?.find(e => e.id === r.edit)?.facts ?? [])];
+  const edit = c.edits?.find(e => e.id === r.edit), facts = [...c.facts.filter(f => !edit?.without?.includes(f)), ...(edit?.facts ?? [])];
   return { ...r, findings, missing: facts.filter(f => !flat(svg).includes(flat(f))) };
 });
 

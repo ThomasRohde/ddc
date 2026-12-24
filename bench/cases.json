@@ -15,7 +15,7 @@
   { "id": "waterfall", "type": "waterfall",
     "brief": "Draw a waterfall chart of our operating costs in million EUR. They went from 120 in 2025 to 131 in 2026: salaries +14, licences +5, travel -3, offices -5. Salaries are the main cause.",
     "facts": ["120", "131", "14", "5", "3", "salaries", "licences", "travel", "offices"],
-    "edits": [{ "id": "edit", "brief": "We forgot training, +2, after licences. The 2026 total is now 133. Keep everything else.", "facts": ["training", "133"] }] },
+    "edits": [{ "id": "edit", "brief": "We forgot training, +2, after licences. The 2026 total is now 133. Keep everything else.", "facts": ["training", "133"], "without": ["131"] }] },
   { "id": "gantt", "type": "gantt",
     "brief": "Draw a Gantt chart of our office move. Plan phase: find the office from 2027-02-01 to 2027-02-26, sign the lease from 2027-03-01 to 2027-03-05. Build phase: cables from 2027-03-08 to 2027-03-26, furniture from 2027-03-22 to 2027-04-09. Move phase: pack from 2027-04-05 to 2027-04-14, move on 2027-04-15 and 2027-04-16. The cables decide the date. First day in the new office is 2027-04-19.",
     "facts": ["plan", "build", "move", "lease", "cables", "furniture", "pack", "first day"] },
