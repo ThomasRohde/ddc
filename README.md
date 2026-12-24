@@ -52,13 +52,22 @@ else console.log(result.errors); // [{ line, msg }]
 
 ## Types
 
-The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws five: architecture, sequence, swimlane, waterfall and Gantt.
+The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and `ddc check` examines all of them. This version draws eleven:
+
+- Systems and data: `architecture`, `db-schema`, `sbgn`
+- Behaviour: `sequence`, `swimlane`, `state`
+- Quantities and time: `waterfall`, `gantt`, `sankey`, `streamgraph`
+- Space: `axonometric-plan`
 
 ## Limits of this version
 
 - It does not draw icons. It gives a warning for each one.
 - The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
-- A long chain of nodes makes a wide drawing.
+- A long chain of nodes makes a wide drawing. A `state` diagram can turn into a new row, but not if it has a `main` path.
+- `sbgn` cannot show a cycle. The language has no `return` arrow for this type.
+- `sankey` has exactly three stages, and a flow cannot jump over a stage.
+- The curve of a `streamgraph` is smooth between the periods, as in the original. A layer that stops suddenly can go below zero there. The program gives a warning.
+- `axonometric-plan` uses real positions and heights. A high building at the front can hide a room behind it, and a name can hide a very small building. The program gives a warning for the second problem only.
 
 ## Work on the code
 

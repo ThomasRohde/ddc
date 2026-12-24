@@ -1,0 +1,30 @@
+axonometric-plan "Level 3 office"
+about "Five rooms with walls between them. The meeting room is in discussion."
+unit "cm"
+plate 1200 720
+
+room "Open office" "24 desks" at 0 0 size 760 420
+  box at 60 80 size 120 60
+  box at 240 80 size 120 60
+  box at 420 80 size 120 60
+  box at 600 80 size 120 60
+  box at 60 230 size 120 60
+  box at 240 230 size 120 60
+  box at 600 230 size 120 60
+room "Meeting room" "12 seats" at 772 0 size 428 330 focal
+  box "Table" at 860 90 size 230 120
+room "Lobby" "Reception" at 0 432 size 380 288
+  box at 60 520 size 60 140
+room "Booth" "1 person" at 392 432 size 200 288
+room "Kitchen" "Coffee and lockers" at 604 432 size 596 288
+  box at 820 560 size 140 80
+  rack at 1100 470 size 60 200
+wall at 0 0 to 1200 12
+wall at 0 0 to 12 720
+wall at 760 0 to 772 180
+wall at 760 280 to 772 432
+wall at 772 330 to 1200 342
+wall at 0 420 to 250 432
+wall at 340 420 to 680 432
+wall at 380 432 to 392 720
+wall at 592 432 to 604 600

@@ -1,0 +1,32 @@
+db-schema "Shop database"
+about "Two schemas, six foreign keys, a table that refers to itself, and two keys to one column."
+
+schema "public"
+  table customers "customers"
+    column id "uuid" key
+    column email "varchar(320)" unique required
+    column referred_by "uuid" references customers id
+    more 6
+  table orders "orders"
+    column id "uuid" key
+    column customer_id "uuid" required references customers id
+    column paid_by "uuid" references customers id
+    column status "order_status" required
+    column created_at "timestamptz" required
+    more 9
+    index "idx_orders_customer_id_created_at"
+    index "idx_orders_status"
+  table lines "order_lines"
+    column order_id "uuid" key references orders id cascade
+    column line_no "int4" key
+    column product_id "uuid" required references products id
+    column quantity "int4" required
+  table products "products"
+    column id "uuid" key
+    column sku "text" unique required
+    column price "numeric(12,2)" required
+schema "audit"
+  table log "order_events"
+    column id "bigint" key
+    column order_id "uuid" required references orders id cascade
+    column payload "jsonb"

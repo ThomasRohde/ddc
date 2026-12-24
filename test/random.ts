@@ -5,12 +5,15 @@ const NAMES = ['Billing', 'Customer portal', 'Auth', 'Ledger', 'Risk engine', 'O
 const LABELS = ['READ', 'WRITE', 'GET /ORDERS', 'EVENT', 'PUBLISH', 'AUTHORISE ALL'];
 const KINDS = ['service', 'store', 'external', 'input'];
 
-export function randomDiagrams(seed: number, count: number): string[] {
+export function randomDiagrams(seed: number, count: number, make: Maker[] = [one]): string[] {
   const below = (n: number) => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return (seed >> 8) % n; };
   const out: string[] = [];
-  while (out.length < count) { const text = one(below); if (!check(text).errors.length) out.push(text); }
+  while (out.length < count) { const text = make[out.length % make.length](below); if (!check(text).errors.length) out.push(text); }
   return out;
 }
+
+type Below = (n: number) => number;
+type Maker = (below: Below) => string;
 
 function one(below: (n: number) => number): string {
   const lanes = below(3) === 0, n = 4 + below(6), groups = lanes ? 2 + below(3) : below(3);
@@ -35,3 +38,23 @@ function one(below: (n: number) => number): string {
   }
   return lines.join('\n') + '\n';
 }
+
+const times = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i));
+const file = (type: string, lines: string[]) => [`${type} "Random"`, 'about "A random diagram."', ...lines].join('\n') + '\n';
+
+/** One maker for each of the other types. */
+export const OTHERS: Maker[] = [
+  below => { const n = 3 + below(6), lines = times(n, i => `state s${i} "${NAMES[i]}"${below(3) ? '' : ' "one line"'}${i ? '' : ' initial'}${i === n - 1 ? ' final' : ''}`);
+    for (let i = 1; i < n; i++) lines.push(`s${below(i)} -> s${i} "${LABELS[below(6)].toLowerCase()}"`); lines.push(`s${n - 2} -> s0 "again" return`); if (below(2)) lines.push(`s${n - 1} -> s${n - 1} "retry"`); return file('state', lines); },
+  below => { const n = 2 + below(4), size = times(n, () => 1 + below(7)), used = new Set<string>(); let keys = 0; const types = ['uuid', 'text', 'numeric(12,2)', 'timestamptz'];
+    return file('db-schema', times(n, t => t).flatMap(t => [`table t${t} "${NAMES[t].toLowerCase().replace(' ', '_')}"`, ...times(size[t], c => { const to = below(n), row = below(size[to]), ref = c > 0 && below(3) === 0 && keys < 6 && !used.has(`${to} ${t}`); if (ref) { keys++; used.add(`${to} ${t}`); }
+      return `  column c${c} "${types[below(4)]}"${c ? '' : ' key'}${ref ? ` references t${to} c${row}${below(3) ? '' : ' cascade'}` : ''}${below(3) ? '' : ' required'}`; }), ...(below(3) ? [] : [`  more ${1 + below(9)}`]), ...(below(3) ? [] : [`  index "idx_${t}"`])])); },
+  below => { const a = 1 + below(3), b = 1 + below(3), c = 1 + below(2), names = times(8, i => i), left = times(a, () => times(b, () => below(4) ? 1 + below(90) : 0)); times(a, i => { left[i][i % b] += 5; }); times(b, j => { left[j % a][j] += 5; });
+    const flows = left.flatMap((r, i) => r.flatMap((v, j) => v ? [`a${i} -> b${j} ${v}`] : [])); times(b, j => { let sum = left.reduce((s, r) => s + r[j], 0); times(c, k => { const v = k === c - 1 ? sum : Math.min(sum - 1, 1 + below(sum)); if (v > 0) flows.push(`b${j} -> c${k} ${v}`); sum -= v; }); });
+    return file('sankey', ['unit "t"', ...([['a', a], ['b', b], ['c', c]] as const).flatMap(([id, n], s) => [`stage "Stage ${s + 1}"`, ...times(n, i => `  node ${id}${i} "${NAMES[names.shift()!]}"`)]), ...flows]); },
+  below => { const n = 2 + below(5), k = 3 + below(22); return file('streamgraph', ['unit "t"', `columns ${times(k, i => `"P${i + 1}"`).join(' ')}`, ...times(n, s => `series "${NAMES[s]}" ${times(k, () => below(5) ? below(100) / 4 : 0).join(' ')}`)]); },
+  below => { const w = 100 + below(900), d = 100 + below(900), n = 1 + below(8), cols = Math.ceil(Math.sqrt(n)), cw = Math.floor(w / cols), cd = Math.floor(d / Math.ceil(n / cols));
+    return file('axonometric-plan', [`plate ${w} ${d}`, ...times(n, i => { const x = i % cols * cw, y = Math.floor(i / cols) * cd; return below(2) ? `room "${NAMES[i]}" "Detail" at ${x} ${y} size ${cw} ${cd}\n  box at ${x + 5} ${y + 5} size ${Math.floor(cw / 3)} ${Math.floor(cd / 3)}` : `building "${NAMES[i]}" at ${x + 2} ${y + 2} size ${cw - 9} ${cd - 9} height ${1 + below(Math.floor(w / 3))}`; }), `wall at ${cw - 5} 0 to ${cw - 1} ${cd}`]); },
+  below => { const n = 2 + below(3), lines = ['compartment "Cell"', ...times(n + 1, i => `  molecule m${i} "${NAMES[i]}"`), '  molecule e "Enzyme"', ...times(n, i => `  process p${i} "v${i + 1}"`)];
+    times(n, i => lines.push(`m${i} -> p${i}`, `p${i} -> m${i + 1}`)); lines.push(`e -> p${below(n)} modulates`); return file('sbgn', lines); },
+];

@@ -1,0 +1,26 @@
+sankey "Support tickets"
+about "The order in the text gives many crossings. The program finds a better order."
+unit "tickets"
+
+stage "Channel"
+  node mail "Email"
+  node chat "Chat"
+  node phone "Phone"
+stage "Team"
+  node billing "Billing"
+  node tech "Technical support"
+stage "Result"
+  node lost "No answer"
+  node solved "Solved"
+  node moved "Sent to a developer"
+
+mail -> tech 400
+mail -> billing 5
+chat -> billing 220
+phone -> tech 80
+phone -> billing 60
+billing -> solved 280
+billing -> lost 5
+tech -> lost 30 focal
+tech -> solved 300
+tech -> moved 150

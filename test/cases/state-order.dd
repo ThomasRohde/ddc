@@ -1,0 +1,26 @@
+state "Order with payment and return"
+about "An order can fail, wait or go back. The payment check is the state where most orders stop."
+
+state cart "Cart" initial
+state check "Payment check" "3 tries" focal
+state wait "Waits for customer"
+state paid "Paid"
+state pack "Packing"
+state sent "Sent"
+state back "Returned"
+state done "Closed" final
+state dead "Cancelled" final
+
+cart -> check "check out"
+check -> check "retry [tries < 3]"
+check -> wait "3-D secure"
+wait -> check "confirmed" return
+check -> paid "approved" focal
+paid -> pack "stock reserved"
+pack -> pack "add item"
+pack -> sent "collected"
+sent -> back "refused / send back"
+back -> pack "send again" return
+sent -> done "after 30 days"
+wait -> dead "timeout 15 min"
+main cart -> check -> paid -> pack -> sent -> done

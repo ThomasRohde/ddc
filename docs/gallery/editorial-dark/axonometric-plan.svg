@@ -1,0 +1,65 @@
+<svg viewBox="0 0 768 468" width="768" height="468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="axonometric-plan-title axonometric-plan-desc">
+<title id="axonometric-plan-title">New office floor</title>
+<desc id="axonometric-plan-desc">The meeting room is next to the open office.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<g data-axo-plan="" data-origin="312 28">
+<g data-plate="" data-rect="0 0 432 288 0" data-z="0" data-t="6">
+<path d="M 24 166 L 24 166 L 312 22 L 312 22 L 744 238 L 744 238 L 744 244 L 744 244 L 456 388 L 456 388 L 24 172 L 24 172 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 24 166 L 24 166 L 456 382 L 456 382 L 456 388 L 456 388 L 24 172 L 24 172 Z" fill="rgba(245,245,245,0.03)"/>
+<path d="M 456 382 L 456 382 L 744 238 L 744 238 L 744 244 L 744 244 L 456 388 L 456 388 Z" fill="rgba(45,49,66,0.45)"/>
+<path d="M 24 166 L 24 166 L 456 382 L 456 382 L 744 238 L 744 238 M 456 382 L 456 388" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-room="" data-name="Open office" data-rect="0 0 270 288 0">
+<path d="M 294 301 L 294 301 L 24 166 L 24 166 L 312 22 L 312 22 L 582 157 L 582 157 Z" fill="none" stroke="rgba(245,245,245,0.22)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-room="" data-name="Meeting room" data-rect="275.4 0 432 180 0" data-focal="">
+<path d="M 564 328 L 564 328 L 407.4 249.7 L 407.4 249.7 L 587.4 159.7 L 587.4 159.7 L 744 238 L 744 238 Z" fill="rgba(240,138,89,0.12)" stroke="rgba(240,138,89,0.50)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-box="" data-rect="270 0 275.4 234 0" data-z="6" data-h="22" data-kind="wall">
+<path d="M 348 252 L 348 252 L 582 135 L 582 135 L 587.4 137.7 L 587.4 137.7 L 587.4 159.7 L 587.4 159.7 L 353.4 276.7 L 353.4 276.7 L 348 274 L 348 274 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 348 252 L 348 252 L 353.4 254.7 L 353.4 254.7 L 353.4 276.7 L 353.4 276.7 L 348 274 L 348 274 Z" fill="rgba(245,245,245,0.03)"/>
+<path d="M 353.4 254.7 L 353.4 254.7 L 587.4 137.7 L 587.4 137.7 L 587.4 159.7 L 587.4 159.7 L 353.4 276.7 L 353.4 276.7 Z" fill="rgba(45,49,66,0.45)"/>
+<path d="M 348 252 L 348 252 L 353.4 254.7 L 353.4 254.7 L 587.4 137.7 L 587.4 137.7 M 353.4 254.7 L 353.4 276.7" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-box="" data-rect="36 36 108 72 0" data-z="6" data-h="14.4" data-kind="furniture">
+<path d="M 276 61.6 L 276 61.6 L 312 43.6 L 312 43.6 L 384 79.6 L 384 79.6 L 384 94 L 384 94 L 348 112 L 348 112 L 276 76 L 276 76 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 276 61.6 L 276 61.6 L 348 97.6 L 348 97.6 L 348 112 L 348 112 L 276 76 L 276 76 Z" fill="rgba(245,245,245,0.03)"/>
+<path d="M 348 97.6 L 348 97.6 L 384 79.6 L 384 79.6 L 384 94 L 384 94 L 348 112 L 348 112 Z" fill="rgba(45,49,66,0.45)"/>
+<path d="M 276 61.6 L 276 61.6 L 348 97.6 L 348 97.6 L 384 79.6 L 384 79.6 M 348 97.6 L 348 112" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-box="" data-rect="36 108 108 144 0" data-z="6" data-h="14.4" data-kind="furniture">
+<path d="M 204 97.6 L 204 97.6 L 240 79.6 L 240 79.6 L 312 115.6 L 312 115.6 L 312 130 L 312 130 L 276 148 L 276 148 L 204 112 L 204 112 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 204 97.6 L 204 97.6 L 276 133.6 L 276 133.6 L 276 148 L 276 148 L 204 112 L 204 112 Z" fill="rgba(245,245,245,0.03)"/>
+<path d="M 276 133.6 L 276 133.6 L 312 115.6 L 312 115.6 L 312 130 L 312 130 L 276 148 L 276 148 Z" fill="rgba(45,49,66,0.45)"/>
+<path d="M 204 97.6 L 204 97.6 L 276 133.6 L 276 133.6 L 312 115.6 L 312 115.6 M 276 133.6 L 276 148" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-box="" data-rect="306 54 396 97.2 0" data-z="6" data-h="14.4" data-kind="furniture">
+<path d="M 520.8 209.2 L 520.8 209.2 L 564 187.6 L 564 187.6 L 654 232.6 L 654 232.6 L 654 247 L 654 247 L 610.8 268.6 L 610.8 268.6 L 520.8 223.6 L 520.8 223.6 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 520.8 209.2 L 520.8 209.2 L 610.8 254.2 L 610.8 254.2 L 610.8 268.6 L 610.8 268.6 L 520.8 223.6 L 520.8 223.6 Z" fill="rgba(245,245,245,0.03)"/>
+<path d="M 610.8 254.2 L 610.8 254.2 L 654 232.6 L 654 232.6 L 654 247 L 654 247 L 610.8 268.6 L 610.8 268.6 Z" fill="rgba(45,49,66,0.45)"/>
+<path d="M 520.8 209.2 L 520.8 209.2 L 610.8 254.2 L 610.8 254.2 L 654 232.6 L 654 232.6 M 610.8 254.2 L 610.8 268.6" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-box="" data-rect="395 251 415 271 10" data-z="14" data-h="14" data-kind="tree">
+<line x1="456" y1="355" x2="456" y2="347" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<path d="M 441.86 333 A 14.14 7.07 0 0 1 446 328 L 446 328 A 14.14 7.07 0 0 1 466 328 L 466 328 A 14.14 7.07 0 0 1 470.14 333 L 470.14 347 A 14.14 7.07 0 0 1 466 352 L 466 352 A 14.14 7.07 0 0 1 446 352 L 446 352 A 14.14 7.07 0 0 1 441.86 347 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1.2" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 441.86 333 A 14.14 7.07 0 0 0 446 338 L 446 338 A 14.14 7.07 0 0 0 456 340.07 L 456 354.07 A 14.14 7.07 0 0 1 446 352 L 446 352 A 14.14 7.07 0 0 1 441.86 347 Z" fill="rgba(245,245,245,0.03)"/>
+<path d="M 456 340.07 A 14.14 7.07 0 0 0 466 338 L 466 338 A 14.14 7.07 0 0 0 470.14 333 L 470.14 347 A 14.14 7.07 0 0 1 466 352 L 466 352 A 14.14 7.07 0 0 1 456 354.07 Z" fill="rgba(45,49,66,0.45)"/>
+<path d="M 441.86 333 A 14.14 7.07 0 0 0 446 338 L 446 338 A 14.14 7.07 0 0 0 466 338 L 466 338 A 14.14 7.07 0 0 0 470.14 333" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+</g>
+<g data-role="tag" data-name="Open office" data-at="135 172.8 6">
+<rect x="226.2" y="159.9" width="96" height="35" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="274.2" y="176" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-role="name">Open office</text>
+<text x="274.2" y="188" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24 desks</text>
+</g>
+<g data-role="tag" data-name="Meeting room" data-at="416.34 126 6">
+<rect x="550.34" y="277.17" width="104" height="35" rx="2" fill="#2d3142"/><rect x="550.34" y="277.17" width="104" height="35" rx="2" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="0.8"/>
+<text x="602.34" y="293" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-role="name">Meeting room</text>
+<text x="602.34" y="305" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12 seats</text>
+</g>
+</g>
+<line x1="24" y1="416" x2="744" y2="416" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="441" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="434" width="16" height="8" fill="rgba(240,138,89,0.12)"/>
+<text x="128" y="441" fill="#bfc0c0" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Most important room</text>
+</svg>

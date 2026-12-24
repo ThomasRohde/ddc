@@ -1,0 +1,14 @@
+db-schema "Teams and people"
+about "The two tables refer to each other, and a third table connects them."
+
+table teams "teams"
+  column id "uuid" key
+  column lead_id "uuid" references people id
+  column name "text" unique required
+table people "people"
+  column id "uuid" key
+  column home_team "uuid" references teams id
+table members "team_members"
+  column team_id "uuid" key references teams id cascade
+  column person_id "uuid" key references people id cascade
+  column role "text" required

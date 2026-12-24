@@ -1,0 +1,22 @@
+sbgn "Phosphate switch"
+about "A kinase adds phosphate, and a phosphatase removes it. The protein is made and destroyed all the time."
+
+compartment "Nucleus"
+  sink start
+  process make "synthesis"
+  molecule p "Protein"
+  process swap "phosphorylation" focal
+  molecule pp "Protein-P" "active" focal
+  molecule kin "Kinase"
+  molecule drug "Drug" "blocks the kinase"
+  process gone "degradation"
+  sink end
+
+start -> make
+make -> p
+p -> swap reversible
+swap -> pp
+kin -> swap modulates
+drug -> swap modulates
+pp -> gone
+gone -> end

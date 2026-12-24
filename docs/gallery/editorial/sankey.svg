@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1004 560" width="1004" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sankey-title sankey-desc">
+<title id="sankey-title">Where CI minutes go</title>
+<desc id="sankey-desc">Most of the 12,000 minutes end in a passed test. Flaky tests use 1,000 minutes.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="126" y="31" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">BUDGET</text>
+<text x="502" y="31" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TEST STAGE</text>
+<text x="878" y="31" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RESULT</text>
+<path d="M 132 109 C 314 109 314 109 496 109 L 496 272.33 C 314 272.33 314 272.33 132 272.33 Z" fill="rgba(79,93,117,0.18)"/>
+<path d="M 132 272.33 C 314 272.33 314 313.33 496 313.33 L 496 430 C 314 430 314 389 132 389 Z" fill="rgba(79,93,117,0.18)"/>
+<path d="M 508 109 C 690 109 690 103 872 103 L 872 266.33 C 690 266.33 690 272.33 508 272.33 Z" fill="rgba(79,93,117,0.18)"/>
+<path d="M 508 313.33 C 690 313.33 690 266.33 872 266.33 L 872 359.67 C 690 359.67 690 406.67 508 406.67 Z" fill="rgba(79,93,117,0.18)"/>
+<path d="M 508 406.67 C 690 406.67 690 371.67 872 371.67 L 872 395 C 690 395 690 430 508 430 Z" fill="rgba(191,69,32,0.28)"/>
+<rect x="120" y="109" width="12" height="280" fill="#2d3142"/>
+<text x="108" y="247" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">CI minutes</text>
+<text x="108" y="261" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">12,000 minutes</text>
+<rect x="496" y="109" width="12" height="163.33" fill="#2d3142"/>
+<text x="502" y="87" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Unit tests</text>
+<text x="502" y="102" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7,000 minutes</text>
+<rect x="496" y="313.33" width="12" height="116.67" fill="#2d3142"/>
+<text x="502" y="292" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">End-to-end tests</text>
+<text x="502" y="306" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000 minutes</text>
+<rect x="872" y="103" width="12" height="256.67" fill="#2d3142"/>
+<text x="896" y="229" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Passed</text>
+<text x="896" y="243" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">11,000 minutes</text>
+<rect x="872" y="371.67" width="12" height="23.33" fill="#2d3142"/>
+<text x="896" y="381" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Flaky</text>
+<text x="896" y="395" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">1,000 minutes</text>
+<line x1="24" y1="508" x2="980" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="533" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="526" width="16" height="8" fill="rgba(79,93,117,0.18)"/>
+<text x="128" y="533" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Flow, in minutes</text>
+<rect x="244" y="526" width="16" height="8" fill="rgba(191,69,32,0.28)"/>
+<text x="272" y="533" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Most important flow</text>
+</svg>
