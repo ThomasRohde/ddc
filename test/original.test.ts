@@ -32,5 +32,5 @@ const original = files.filter(f => f.style === 'editorial');
 test('verify-waterfall', () => run('scripts/verify-waterfall.py', original.filter(f => f.type === 'waterfall' && f.name !== 'waterfall-numbers').map(f => f.file)));
 test('verify-architecture-containment', () => run('scripts/verify-architecture-containment.py', original.filter(f => /^(containment|two-networks)$/.test(f.name)).map(f => f.file)));
 // The original needs a compartment in SBGN. This language does not, so one case is not in the list.
-for (const type of ['sankey', 'streamgraph', 'axonometric-plan', 'sbgn']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
+for (const type of ['arc-diagram', 'sankey', 'streamgraph', 'axonometric-plan', 'sbgn']) test(`verify-${type}`, () => run(`scripts/verify-${type}.py`, original.filter(f => f.type === type && f.name !== 'sbgn-feedback').map(f => f.file)));
 test('lint-skin', () => run('scripts/lint-skin.py', original.map(f => f.file)));

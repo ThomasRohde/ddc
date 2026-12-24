@@ -2,6 +2,26 @@
 
 Each drawing comes from a file in [`examples`](../../examples). `npm run gallery` makes this page.
 
+## arc-diagram
+
+Source: [`arc-diagram.dd`](../../examples/arc-diagram.dd)
+
+**editorial**
+
+![arc-diagram in the editorial style](editorial/arc-diagram.svg)
+
+**editorial-dark**
+
+![arc-diagram in the editorial-dark style](editorial-dark/arc-diagram.svg)
+
+**blueprint**
+
+![arc-diagram in the blueprint style](blueprint/arc-diagram.svg)
+
+**signal**
+
+![arc-diagram in the signal style](signal/arc-diagram.svg)
+
 ## architecture
 
 Source: [`architecture.dd`](../../examples/architecture.dd)
@@ -122,6 +142,26 @@ Source: [`dependency.dd`](../../examples/dependency.dd)
 
 ![dependency in the signal style](signal/dependency.svg)
 
+## er
+
+Source: [`er.dd`](../../examples/er.dd)
+
+**editorial**
+
+![er in the editorial style](editorial/er.svg)
+
+**editorial-dark**
+
+![er in the editorial-dark style](editorial-dark/er.svg)
+
+**blueprint**
+
+![er in the blueprint style](blueprint/er.svg)
+
+**signal**
+
+![er in the signal style](signal/er.svg)
+
 ## flowchart
 
 Source: [`flowchart.dd`](../../examples/flowchart.dd)
@@ -161,6 +201,46 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 **signal**
 
 ![gantt in the signal style](signal/gantt.svg)
+
+## loop
+
+Source: [`loop.dd`](../../examples/loop.dd)
+
+**editorial**
+
+![loop in the editorial style](editorial/loop.svg)
+
+**editorial-dark**
+
+![loop in the editorial-dark style](editorial-dark/loop.svg)
+
+**blueprint**
+
+![loop in the blueprint style](blueprint/loop.svg)
+
+**signal**
+
+![loop in the signal style](signal/loop.svg)
+
+## medallion
+
+Source: [`medallion.dd`](../../examples/medallion.dd)
+
+**editorial**
+
+![medallion in the editorial style](editorial/medallion.svg)
+
+**editorial-dark**
+
+![medallion in the editorial-dark style](editorial-dark/medallion.svg)
+
+**blueprint**
+
+![medallion in the blueprint style](blueprint/medallion.svg)
+
+**signal**
+
+![medallion in the signal style](signal/medallion.svg)
 
 ## sankey
 
@@ -301,6 +381,46 @@ Source: [`two-networks.dd`](../../examples/two-networks.dd)
 **signal**
 
 ![two-networks in the signal style](signal/two-networks.svg)
+
+## uml-class
+
+Source: [`uml-class.dd`](../../examples/uml-class.dd)
+
+**editorial**
+
+![uml-class in the editorial style](editorial/uml-class.svg)
+
+**editorial-dark**
+
+![uml-class in the editorial-dark style](editorial-dark/uml-class.svg)
+
+**blueprint**
+
+![uml-class in the blueprint style](blueprint/uml-class.svg)
+
+**signal**
+
+![uml-class in the signal style](signal/uml-class.svg)
+
+## wardley
+
+Source: [`wardley.dd`](../../examples/wardley.dd)
+
+**editorial**
+
+![wardley in the editorial style](editorial/wardley.svg)
+
+**editorial-dark**
+
+![wardley in the editorial-dark style](editorial-dark/wardley.svg)
+
+**blueprint**
+
+![wardley in the blueprint style](blueprint/wardley.svg)
+
+**signal**
+
+![wardley in the signal style](signal/wardley.svg)
 
 ## waterfall
 

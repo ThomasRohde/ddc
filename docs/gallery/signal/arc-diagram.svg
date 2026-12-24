@@ -1,0 +1,29 @@
+<svg viewBox="0 0 688 424" width="688" height="424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arc-diagram-title arc-diagram-desc">
+<title id="arc-diagram-title">Imports that skip layers</title>
+<desc id="arc-diagram-desc">Checkout imports auth directly and skips three packages.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="arc-diagram-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="56" y1="316" x2="632" y2="316" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<path d="M 56,316 A 72,72 0 0 1 200,316" fill="none" stroke="#3f4d6b" stroke-width="2" data-from="checkout" data-to="cart" data-span="1"/>
+<path d="M 200,316 A 72,72 0 0 1 344,316" fill="none" stroke="#3f4d6b" stroke-width="2" data-from="cart" data-to="pricing" data-span="1"/>
+<path d="M 344,316 A 72,72 0 0 1 488,316" fill="none" stroke="#3f4d6b" stroke-width="2" data-from="pricing" data-to="catalog" data-span="1"/>
+<path d="M 488,316 A 72,72 0 0 1 632,316" fill="none" stroke="#3f4d6b" stroke-width="2" data-from="catalog" data-to="auth" data-span="1"/>
+<path d="M 56,316 A 288,288 0 0 1 632,316" fill="none" stroke="#c81d4e" stroke-width="3" data-from="checkout" data-to="auth" data-span="4"/>
+<path d="M 632 309 L 629 301 L 635 301 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="56" cy="316" r="6" fill="#14213d" stroke="#14213d" stroke-width="1" data-name="checkout"/>
+<text x="56" y="342" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="checkout">checkout</text>
+<circle cx="200" cy="316" r="6" fill="#14213d" stroke="#14213d" stroke-width="1" data-name="cart"/>
+<text x="200" y="342" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="cart">cart</text>
+<circle cx="344" cy="316" r="6" fill="#14213d" stroke="#14213d" stroke-width="1" data-name="pricing"/>
+<text x="344" y="342" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="pricing">pricing</text>
+<circle cx="488" cy="316" r="6" fill="#14213d" stroke="#14213d" stroke-width="1" data-name="catalog"/>
+<text x="488" y="342" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="catalog">catalog</text>
+<circle cx="632" cy="316" r="6" fill="#14213d" stroke="#14213d" stroke-width="1" data-name="auth"/>
+<text x="632" y="342" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="auth">auth</text>
+<line x1="24" y1="372" x2="664" y2="372" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="398" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<line x1="92" y1="394" x2="120" y2="394" stroke="#c81d4e" stroke-width="3" marker-end="url(#arc-diagram-arrow)"/>
+<text x="128" y="398" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<line x1="244" y1="394" x2="272" y2="394" stroke="#3f4d6b" stroke-width="2"/>
+<text x="280" y="398" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The left item uses the right item</text>
+</svg>

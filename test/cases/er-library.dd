@@ -1,0 +1,34 @@
+er "Content library"
+about "An author writes articles. Tags and articles meet in a small link table."
+
+entity author "Author"
+  field "id" key
+  field "name"
+  field "email"
+entity article "Article" focal
+  field "id" key
+  field "author_id" ref
+  field "title"
+  field "slug"
+  field "published_at"
+entity comment "Comment"
+  field "id" key
+  field "article_id" ref
+  field "body"
+entity link "Article tag"
+  field "article_id" key ref
+  field "tag_id" key ref
+entity tag "Tag"
+  field "id" key
+  field "name"
+entity media "Media file"
+  field "id" key
+  field "article_id" ref
+  field "url"
+
+author -> article "WRITES" from "1" to "0..*"
+article -> comment "RECEIVES" from "1" to "0..*"
+article -> link "HAS" from "1" to "0..*"
+tag -> link "MARKS" from "1" to "0..*"
+article -> media "SHOWS" from "1" to "0..5"
+author -> comment "ANSWERS" from "0..1" to "0..*"

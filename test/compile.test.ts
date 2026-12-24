@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { check, compile, DRAWN, STYLES } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
+import type { Mark } from '../src/scene.ts';
 import { randomDiagrams } from './random.ts';
 
 const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
@@ -68,4 +69,10 @@ test('the kind of a node is in the node or in the legend, but not in both', () =
 test('no grid line goes through a value of a waterfall', () => {
   const { scene } = draw('waterfall "W"\nabout "A."\nunit "EUR"\ntotal "A" 120\nchange "B" +14\ntotal "C" 134\n'), values = scene.marks.filter(m => m.t === 'text' && m.role === 'value');
   assert.equal(values.length, 3); for (const m of values) assert.ok(m.t === 'text' && m.mask);
+});
+test('a drawing shows each text that the author gives', () => {
+  const flat = (t: string) => t.replace(/\s+/g, '').toLowerCase();
+  for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);
+    // The title and the text after "about" are outside the drawing.
+    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(all.includes(flat(t.replace(/\\(.)/g, '$1'))), `${d.name}: "${t}" is not in the drawing`); }
 });

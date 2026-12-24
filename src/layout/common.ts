@@ -1,12 +1,12 @@
 // Parts that all layouts use.
 import type { Item, Model } from '../language/check.ts';
-import { move, near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Scene, type TextRole } from '../scene.ts';
+import { move, near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Pt, type Scene, type TextRole } from '../scene.ts';
 import { lineHeight, textLength, textWidth, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
 export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Data; crowded?: number; warnings?: string[]; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
-export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both' } | { area: AreaRole; focal?: boolean; tone?: number; data?: Data } | { chip: string });
+export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The end is a symbol, and the start if it is a diamond. */ symbol?: Symbol; plain?: boolean } | { ring: true; focal?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; data?: Data } | { chip: string });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
 /** Baseline of a text that is in the middle of `y`..`y + h`. */
@@ -33,7 +33,8 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
     for (const e of d.legend) { const w = key + 8 + textLength(style, 'legend', e.text);
       if (x > left && x + w > width - MARGIN) { x = left; y += lh; }
       if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional });
-      else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker'].includes(e.line), head: e.head, focal: e.focal });
+      else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !e.symbol && !e.plain && !['peering', 'marker'].includes(e.line), head: e.head, focal: e.focal }, ...(e.symbol ? [e.symbol.startsWith('diamond') ? symbol(e.symbol, { x, y: y + 6 }, { x: x + key, y: y + 6 }, e.focal) : symbol(e.symbol, { x: x + key, y: y + 6 }, { x, y: y + 6 }, e.focal)] : []));
+      else if ('ring' in e) out.push({ t: 'circle', role: 'ring', at: { x: x + key / 2, y: y + 6 }, r: 6, focal: e.focal });
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
       else out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
       out.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12), 'area' in e && e.data ? { data: e.data } : {})); x += snap(w + 24); }
@@ -41,6 +42,14 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
     if (d.legendGroup) marks.push({ t: 'group', data: { role: 'legend' }, marks: out }); else marks.push(...out);
   }
   return { width, height: snap(height), marks, data: d.data };
+}
+/** The symbols at the end of a line that have a meaning: a hollow triangle, a diamond, and a full arrowhead. */
+export type Symbol = 'triangle' | 'diamond' | 'diamondFull' | 'arrow';
+export const SYMBOL_SIZE: Record<Symbol, number> = { triangle: 12, diamond: 16, diamondFull: 16, arrow: 8 };
+/** `tip` is the end of the line, and the line comes from `from`. The symbol is on top of the line. */
+export function symbol(kind: Symbol, tip: Pt, from: Pt, focal?: boolean): Mark {
+  const dx = Math.sign(from.x - tip.x), dy = Math.sign(from.y - tip.y), len = SYMBOL_SIZE[kind], half = kind === 'arrow' ? 3 : kind === 'triangle' ? 7 : 5, at = (far: number, side: number): [number, number] => [tip.x + dx * far + dy * side, tip.y + dy * far + dx * side];
+  return { t: 'area', role: kind === 'diamondFull' || kind === 'arrow' ? 'symbolFull' : 'symbol', focal, path: kind === 'triangle' || kind === 'arrow' ? [['M', tip.x, tip.y], ['L', ...at(len, half)], ['L', ...at(len, -half)], ['Z']] : [['M', tip.x, tip.y], ['L', ...at(len / 2, half)], ['L', ...at(len, 0)], ['L', ...at(len / 2, -half)], ['Z']] };
 }
 /** A small box with a code, such as PK. `right` is its right side, and `y` is its middle. */
 export function chip(s: Style, text: string, right: number, y: number): Mark[] {

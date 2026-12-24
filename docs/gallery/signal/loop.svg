@@ -1,0 +1,34 @@
+<svg viewBox="0 0 664 520" width="664" height="520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="loop-title loop-desc">
+<title id="loop-title">The learning loop</title>
+<desc id="loop-desc">Each pass through five steps improves one shared record.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="loop-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 412,71.15 A 240,192 0 0 1 538.96,155" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#loop-arrow)"/>
+<path d="M 570.2,228 A 240,192 0 0 1 520.71,371" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#loop-arrow)"/>
+<path d="M 392,430 A 240,192 0 0 1 273,431" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#loop-arrow)"/>
+<path d="M 144.23,372 A 240,192 0 0 1 93.71,229" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#loop-arrow)"/>
+<path d="M 124.28,156 A 240,192 0 0 1 251,71.35" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#loop-arrow)"/>
+<line x1="332" y1="96" x2="332" y2="200" class="spoke" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<line x1="480" y1="213.05" x2="427.87" y2="226.77" class="spoke" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<line x1="439.69" y1="372" x2="377.75" y2="302.98" class="spoke" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<line x1="224.31" y1="372" x2="286.25" y2="302.98" class="spoke" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<line x1="184" y1="213.05" x2="236.13" y2="226.77" class="spoke" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<rect x="340" y="140" width="60" height="16" rx="2" fill="#ffffff"/>
+<text x="370" y="152" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SIGNALS</text>
+<rect x="271" y="329" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="307" y="341" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OUTCOMES</text>
+<rect x="252" y="24" width="160" height="72" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="332" y="56" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Capture</text><text x="332" y="76" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">signals in</text>
+<rect x="480" y="156" width="160" height="72" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="560" y="188" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Research</text><text x="560" y="208" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">find evidence</text>
+<rect x="392" y="372" width="160" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="472" y="404" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Decide</text><text x="472" y="424" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">a person approves</text>
+<rect x="112" y="372" width="160" height="72" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="192" y="404" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Act</text><text x="192" y="424" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">work ships</text>
+<rect x="24" y="156" width="160" height="72" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="104" y="188" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Learn</text><text x="104" y="208" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">update the playbook</text>
+<rect x="240" y="204" width="184" height="96" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="332" y="248" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shared memory</text><text x="332" y="268" fill="#ffffff" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">one record</text>
+<line x1="24" y1="468" x2="640" y2="468" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="494" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="484" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="128" y="494" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<line x1="244" y1="490" x2="272" y2="490" stroke="#3f4d6b" stroke-width="2" marker-end="url(#loop-arrow)"/>
+<text x="280" y="494" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Next step</text>
+<line x1="364" y1="490" x2="392" y2="490" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<text x="400" y="494" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Writes to the centre</text>
+</svg>

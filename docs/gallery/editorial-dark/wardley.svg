@@ -1,0 +1,47 @@
+<svg viewBox="0 0 980 604" width="980" height="604" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wardley-title wardley-desc">
+<title id="wardley-title">AI assistant</title>
+<desc id="wardley-desc">Agent orchestration moves from custom work to a product.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="wardley-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f08a59"/></marker></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<line x1="332" y1="24" x2="332" y2="504" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="532" y1="24" x2="532" y2="504" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="732" y1="24" x2="732" y2="504" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="108" y1="24" x2="108" y2="504" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="108" y1="504" x2="956" y2="504" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="232" y="524" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">GENESIS</text>
+<text x="432" y="524" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">CUSTOM-BUILT</text>
+<text x="632" y="524" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PRODUCT</text>
+<text x="832" y="524" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">COMMODITY</text>
+<text x="96" y="32.5" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">VISIBLE</text>
+<text x="96" y="44.19" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">TO THE USER</text>
+<text x="96" y="504" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">INVISIBLE</text>
+<line x1="457.71" y1="71.83" x2="646.29" y2="132.17" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="646.4" y1="136.16" x2="377.6" y2="239.84" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="377.79" y1="243.57" x2="686.21" y2="327.43" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="696.97" y1="332.36" x2="847.03" y2="433.64" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="378" y1="242" x2="572" y2="242" stroke="#f08a59" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
+<rect x="382" y="31" width="140" height="30" rx="2" fill="#2d3142"/>
+<text x="452" y="43" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Answer in the flow of</text>
+<text x="452" y="58" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">work</text>
+<rect x="662" y="127" width="52" height="15" rx="2" fill="#2d3142"/>
+<text x="665" y="139" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Chat UI</text>
+<rect x="232" y="235" width="130" height="15" rx="2" fill="#2d3142"/>
+<text x="359" y="247" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Agent orchestration</text>
+<rect x="697" y="305" width="60" height="15" rx="2" fill="#2d3142"/>
+<text x="700" y="317" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">LLM API</text>
+<rect x="862" y="430" width="89" height="15" rx="2" fill="#2d3142"/>
+<text x="865" y="442" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">GPU compute</text>
+<circle cx="452" cy="70" r="6" fill="#2d3142" stroke="#f5f5f5" stroke-width="1"/>
+<circle cx="652" cy="134" r="6" fill="#2d3142" stroke="#f5f5f5" stroke-width="1"/>
+<circle cx="372" cy="242" r="6" fill="#2d3142" stroke="#f08a59" stroke-width="1"/>
+<circle cx="692" cy="329" r="6" fill="#2d3142" stroke="#f5f5f5" stroke-width="1"/>
+<circle cx="852" cy="437" r="6" fill="#2d3142" stroke="#f5f5f5" stroke-width="1"/>
+<line x1="24" y1="552" x2="956" y2="552" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="577" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="110" cy="574" r="6" fill="#2d3142" stroke="#f5f5f5" stroke-width="1"/>
+<text x="132" y="578" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Component</text>
+<line x1="216" y1="574" x2="244" y2="574" stroke="#bfc0c0" stroke-width="1.2"/>
+<text x="252" y="578" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Needs</text>
+<line x1="312" y1="574" x2="340" y2="574" stroke="#f08a59" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
+<text x="348" y="578" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Moves to</text>
+</svg>

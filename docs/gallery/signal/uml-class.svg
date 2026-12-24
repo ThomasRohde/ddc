@@ -1,0 +1,49 @@
+<svg viewBox="0 0 548 376" width="548" height="376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="uml-class-title uml-class-desc">
+<title id="uml-class-title">Payment methods</title>
+<desc id="uml-class-desc">Card and invoice are two kinds of payment method. A checkout uses one of them.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="uml-class-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polyline points="1,1 11,5.13 1,9.25" fill="none" stroke="#3f4d6b" stroke-width="2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="136" y1="198" x2="136" y2="110" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5"/>
+<path d="M 136 110 L 143 122 L 129 122 Z" fill="#ffffff" stroke="#3f4d6b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 340,214 L 340,168 Q 340,156 328,156 L 220,156 Q 208,156 208,144 L 208,110" fill="none" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5"/>
+<path d="M 208 110 L 215 122 L 201 122 Z" fill="#ffffff" stroke="#3f4d6b" stroke-width="2" stroke-linejoin="round"/>
+<line x1="340" y1="68" x2="248" y2="68" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#uml-class-arrow)"/>
+<rect x="262" y="75" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="298" y="87" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PAYS WITH</text>
+<rect x="319" y="48" width="16" height="16" rx="2" fill="#ffffff"/>
+<text x="327" y="60" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<rect x="264" y="48" width="16" height="16" rx="2" fill="#ffffff"/>
+<text x="272" y="60" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
+<rect x="24" y="26" width="224" height="84" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
+<rect x="25" y="27" width="222" height="51" rx="12" fill="#e9edf6"/>
+<text x="136" y="42" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«interface»</text>
+<text x="136" y="65" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PaymentMethod</text>
+<line x1="24" y1="78" x2="248" y2="78" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="36" y="98" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ pay(amount: Money): Receipt</text>
+<rect x="24" y="198" width="224" height="100" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
+<rect x="25" y="199" width="222" height="35" rx="8.75" fill="#c81d4e"/>
+<text x="136" y="221" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CardPayment</text>
+<line x1="24" y1="234" x2="248" y2="234" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="36" y="254" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">- token: string</text>
+<line x1="24" y1="266" x2="248" y2="266" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="36" y="286" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ pay(amount: Money): Receipt</text>
+<rect x="300" y="214" width="224" height="68" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
+<rect x="301" y="215" width="222" height="35" rx="8.75" fill="#e9edf6"/>
+<text x="412" y="237" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">InvoicePayment</text>
+<line x1="300" y1="250" x2="524" y2="250" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="312" y="270" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ pay(amount: Money): Receipt</text>
+<rect x="340" y="34" width="144" height="68" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
+<rect x="341" y="35" width="142" height="35" rx="8.75" fill="#e9edf6"/>
+<text x="412" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Checkout</text>
+<line x1="340" y1="70" x2="484" y2="70" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="352" y="90" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ total: Money</text>
+<line x1="24" y1="324" x2="524" y2="324" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="350" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="340" width="20" height="12" rx="3" fill="#c81d4e"/>
+<text x="128" y="350" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<line x1="244" y1="346" x2="272" y2="346" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5"/>
+<path d="M 272 346 L 260 339 L 260 353 Z" fill="#ffffff" stroke="#3f4d6b" stroke-width="2" stroke-linejoin="round"/>
+<text x="280" y="350" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Implements</text>
+<line x1="376" y1="346" x2="404" y2="346" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#uml-class-arrow)"/>
+<text x="412" y="350" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Uses</text>
+</svg>

@@ -73,6 +73,13 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   return { nodes, groups, lanes, laneTitle, xs, ys, mids, walls };
 }
 
+/** Arrows of a type that permits loops. An arrow that closes a loop does not control the position of its nodes. */
+export function acyclic<T extends { from: number; to: number }>(list: T[]): (T & { kind: 'forward' | 'free' })[] {
+  const out: (T & { kind: 'forward' | 'free' })[] = [], reaches = (a: number, b: number, seen = new Set<number>()): boolean => a === b || !seen.has(a) && (seen.add(a), out.some(e => e.kind === 'forward' && e.from === a && reaches(e.to, b, seen)));
+  for (const e of list) out.push({ ...e, kind: reaches(e.to, e.from) ? 'free' : 'forward' });
+  return out;
+}
+
 const isLoop = (e: GraphEdge) => e.from === e.to && !e.out;
 /** An arrow from a node to itself: a small loop above or below the node, in a clear place. */
 function loop(b: Box, size: { w: number; h: number } | null, paths: Pt[][], walls: Box[]): { path: Pt[]; clear: boolean } {
@@ -113,7 +120,7 @@ export function layoutGraph(real: Graph, style: Style): Placed {
   for (const extra of [0, 24, 56, 96]) {
     for (const cells of all) {
       const f = geometry(g, cells, style, extra), frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
-      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, stub: style.shape.head + 6 });
+      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
       if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
       g.edges.forEach((e, i) => { if (!isLoop(e)) return; const q = loop(f.nodes[e.from], sizes[i], paths, f.walls); paths[i] = q.path; if (!q.clear) tight++; });
