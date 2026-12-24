@@ -1,0 +1,64 @@
+<svg viewBox="0 0 880 580" width="880" height="580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-delta-title architecture-delta-desc" data-diagram="architecture-delta">
+<title id="architecture-delta-title">Move orders to its own service</title>
+<desc id="architecture-delta-desc">Orders leaves the monolith and gets its own database.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="architecture-delta-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="architecture-delta-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#architecture-delta-bg)"/>
+<line x1="320" y1="24" x2="320" y2="504" stroke="#a9c4e2" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="560" y1="24" x2="560" y2="504" stroke="#a9c4e2" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="24" y="40" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">Before</text>
+<text x="24" y="57" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">2026.4</text>
+<text x="336" y="40" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">Changes</text>
+<text x="336" y="57" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">5 in total</text>
+<text x="576" y="40" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">After</text>
+<text x="576" y="57" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">2027.1</text>
+<text x="336" y="95" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="CHANGED" data-target="mono">CHANGED SERVICE</text>
+<text x="336" y="110" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Monolith</text>
+<text x="336" y="124" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">v8 → v9</text>
+<line x1="336" y1="139" x2="544" y2="139" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="336" y="156" fill="#ffd166" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="orders">ADDED SERVICE</text>
+<text x="336" y="171" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Orders</text>
+<line x1="336" y1="206" x2="544" y2="206" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="336" y="223" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="odb">ADDED STORE</text>
+<text x="336" y="238" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Orders DB</text>
+<line x1="336" y1="253" x2="544" y2="253" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="336" y="270" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="r2">ADDED ARROW</text>
+<text x="336" y="285" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Monolith → Orders</text>
+<line x1="336" y1="300" x2="544" y2="300" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="336" y="317" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" data-change="ADDED" data-target="r4">ADDED ARROW</text>
+<text x="336" y="332" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Orders → Orders DB</text>
+<g data-snapshot="before" data-grid="280 420 4" transform="translate(24 84)">
+<path d="M 60,72 L 60,116" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
+<path d="M 120,152 L 220,152 L 220,232" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
+<rect x="67" y="84" width="40" height="12" rx="2" fill="#173a63"/>
+<text x="87" y="93" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+<rect x="158" y="133" width="28" height="12" rx="2" fill="#173a63"/>
+<text x="172" y="142" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SQL</text>
+<g data-kind="component" data-object-id="web" data-status="unchanged" data-signature="component"><path d="M 10,0 H 120 V 62 L 110,72 H 0 V 10 Z" fill="#173a63"/><path d="M 10,0 H 120 V 62 L 110,72 H 0 V 10 Z" fill="none" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="60" y="40" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WEB SHOP</text></g>
+<g data-kind="component" data-object-id="mono" data-status="changed" data-signature="v8"><rect x="0" y="116" width="120" height="72" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="60" y="155" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">MONOLITH</text><text x="60" y="174" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">v8</text><rect x="68" y="124" width="44" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/><text x="90" y="132.5" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHANGED</text></g>
+<g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><path d="M 160,238 A 60,6 0 0 1 280,238 V 298 A 60,6 0 0 1 160,298 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="220" y="276" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">MAIN DB</text></g>
+</g>
+<g data-snapshot="after" data-grid="280 420 4" transform="translate(576 84)">
+<path d="M 60,72 L 60,116" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
+<path d="M 60,188 L 60,232" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r2" data-status="added" data-signature="PLACE" data-from="mono" data-to="orders"/>
+<path d="M 120,152 L 220,152 L 220,232" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
+<path d="M 60,304 L 60,348" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r4" data-status="added" data-signature="SQL" data-from="orders" data-to="odb"/>
+<rect x="67" y="84" width="40" height="12" rx="2" fill="#173a63"/>
+<text x="87" y="93" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+<rect x="67" y="200" width="40" height="12" rx="2" fill="#173a63"/>
+<text x="87" y="209" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PLACE</text>
+<rect x="158" y="133" width="28" height="12" rx="2" fill="#173a63"/>
+<text x="172" y="142" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SQL</text>
+<rect x="67" y="316" width="28" height="12" rx="2" fill="#173a63"/>
+<text x="81" y="325" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SQL</text>
+<g data-kind="component" data-object-id="web" data-status="unchanged" data-signature="component"><path d="M 10,0 H 120 V 62 L 110,72 H 0 V 10 Z" fill="#173a63"/><path d="M 10,0 H 120 V 62 L 110,72 H 0 V 10 Z" fill="none" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="60" y="40" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WEB SHOP</text></g>
+<g data-kind="component" data-object-id="mono" data-status="changed" data-signature="v9"><rect x="0" y="116" width="120" height="72" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="60" y="155" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">MONOLITH</text><text x="60" y="174" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">v9</text><rect x="68" y="124" width="44" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/><text x="90" y="132.5" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHANGED</text></g>
+<g data-kind="component" data-object-id="orders" data-status="added" data-signature="new service"><rect x="0" y="232" width="120" height="72" fill="#173a63"/><rect x="0" y="232" width="120" height="72" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-role="bounds"/><text x="60" y="271" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ORDERS</text><text x="60" y="290" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">new service</text><rect x="76" y="240" width="36" height="12" fill="none" stroke="#ffd166" stroke-width="0.8"/><text x="94" y="248.5" fill="#ffd166" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ADDED</text></g>
+<g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><path d="M 160,238 A 60,6 0 0 1 280,238 V 298 A 60,6 0 0 1 160,298 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="220" y="276" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">MAIN DB</text></g>
+<g data-kind="component" data-object-id="odb" data-status="added" data-signature="component"><path d="M 0,354 A 60,6 0 0 1 120,354 V 414 A 60,6 0 0 1 0,414 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-role="bounds"/><text x="60" y="400" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ORDERS DB</text><rect x="76" y="356" width="36" height="12" fill="none" stroke="#a9c4e2" stroke-width="0.8"/><text x="94" y="364.5" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ADDED</text></g>
+</g>
+<line x1="24" y1="528" x2="856" y2="528" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="553" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="544" width="20" height="12" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<text x="132" y="553" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Teams release alone</text>
+</svg>

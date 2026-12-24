@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { check, compile, DRAWN, STYLES } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
+import { times } from '../src/layout/schedule-network.ts';
 import type { Mark } from '../src/scene.ts';
 import { randomDiagrams } from './random.ts';
 
@@ -83,4 +84,10 @@ test('a drawing shows each text that the author gives', () => {
   for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);
     // The title and the text after "about" are outside the drawing.
     const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(all.includes(flat(t.replace(/\\(.)/g, '$1'))), `${d.name}: "${t}" is not in the drawing`); }
+});
+test('a schedule network has the correct times', () => {
+  // Calculated by hand: A(2) goes to B(5) and C(2.1), and both go to D(3). C can wait 2.9 days.
+  const [a, b, c, d] = times([{ id: 'a', days: 2 }, { id: 'b', days: 5 }, { id: 'c', days: 2.1 }, { id: 'd', days: 3 }], [{ from: 'a', to: 'b' }, { from: 'a', to: 'c' }, { from: 'b', to: 'd' }, { from: 'c', to: 'd' }]);
+  assert.deepEqual(a, { start: 0, end: 2, lateStart: 0, lateEnd: 2, free: 0 }); assert.deepEqual(b, { start: 2, end: 7, lateStart: 2, lateEnd: 7, free: 0 });
+  assert.deepEqual(c, { start: 2, end: 4.1, lateStart: 4.9, lateEnd: 7, free: 2.9 }); assert.deepEqual(d, { start: 7, end: 10, lateStart: 7, lateEnd: 10, free: 0 });
 });

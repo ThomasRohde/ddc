@@ -22,6 +22,26 @@ Source: [`arc-diagram.dd`](../../examples/arc-diagram.dd)
 
 ![arc-diagram in the signal style](signal/arc-diagram.svg)
 
+## architecture-delta
+
+Source: [`architecture-delta.dd`](../../examples/architecture-delta.dd)
+
+**editorial**
+
+![architecture-delta in the editorial style](editorial/architecture-delta.svg)
+
+**editorial-dark**
+
+![architecture-delta in the editorial-dark style](editorial-dark/architecture-delta.svg)
+
+**blueprint**
+
+![architecture-delta in the blueprint style](blueprint/architecture-delta.svg)
+
+**signal**
+
+![architecture-delta in the signal style](signal/architecture-delta.svg)
+
 ## architecture
 
 Source: [`architecture.dd`](../../examples/architecture.dd)
@@ -821,6 +841,26 @@ Source: [`scatter.dd`](../../examples/scatter.dd)
 **signal**
 
 ![scatter in the signal style](signal/scatter.svg)
+
+## schedule-network
+
+Source: [`schedule-network.dd`](../../examples/schedule-network.dd)
+
+**editorial**
+
+![schedule-network in the editorial style](editorial/schedule-network.svg)
+
+**editorial-dark**
+
+![schedule-network in the editorial-dark style](editorial-dark/schedule-network.svg)
+
+**blueprint**
+
+![schedule-network in the blueprint style](blueprint/schedule-network.svg)
+
+**signal**
+
+![schedule-network in the signal style](signal/schedule-network.svg)
 
 ## sequence
 

@@ -1,5 +1,7 @@
 // To draw a new diagram type, write a layout and add it here.
 import { architecture } from './architecture.ts';
+import { architectureDelta } from './architecture-delta.ts';
+import { scheduleNetwork } from './schedule-network.ts';
 import { bar, dumbbell, stackedBar } from './bar.ts';
 import { axonometricPlan } from './axonometric-plan.ts';
 import type { Layout } from './common.ts';
@@ -46,4 +48,4 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,
   scatter, bubble: scatter, beeswarm, 'box-plot': boxPlot,
   er, loop, medallion, wardley, 'arc-diagram': arcDiagram, 'uml-class': umlClass,
-  deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process };
+  deployment, 'dp-integration': dpIntegration, 'high-level': highLevel, 'it-state': itState, process, 'data-flow': process, 'architecture-delta': architectureDelta, 'schedule-network': scheduleNetwork };

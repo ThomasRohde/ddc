@@ -1,0 +1,63 @@
+<svg viewBox="0 0 944 648" width="944" height="648" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-delta-title architecture-delta-desc" data-diagram="architecture-delta">
+<title id="architecture-delta-title">Move orders to its own service</title>
+<desc id="architecture-delta-desc">Orders leaves the monolith and gets its own database.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="architecture-delta-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="352" y1="24" x2="352" y2="572" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="592" y1="24" x2="592" y2="572" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="24" y="42" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">Before</text>
+<text x="24" y="61" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">2026.4</text>
+<text x="368" y="42" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">Changes</text>
+<text x="368" y="61" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">5 in total</text>
+<text x="608" y="42" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif">After</text>
+<text x="608" y="61" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">2027.1</text>
+<text x="368" y="102" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-change="CHANGED" data-target="mono">CHANGED Service</text>
+<text x="368" y="119" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Monolith</text>
+<text x="368" y="136" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">v8 → v9</text>
+<line x1="368" y1="151" x2="576" y2="151" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="368" y="171" fill="#c81d4e" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-change="ADDED" data-target="orders">ADDED Service</text>
+<text x="368" y="188" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Orders</text>
+<line x1="368" y1="226" x2="576" y2="226" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="368" y="246" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-change="ADDED" data-target="odb">ADDED Store</text>
+<text x="368" y="263" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Orders DB</text>
+<line x1="368" y1="279" x2="576" y2="279" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="368" y="299" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-change="ADDED" data-target="r2">ADDED Arrow</text>
+<text x="368" y="316" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Monolith → Orders</text>
+<line x1="368" y1="332" x2="576" y2="332" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="368" y="352" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-change="ADDED" data-target="r4">ADDED Arrow</text>
+<text x="368" y="369" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Orders → Orders DB</text>
+<g data-snapshot="before" data-grid="312 484 4" transform="translate(24 88)">
+<path d="M 68,88 L 68,132" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
+<path d="M 136,176 L 232,176 Q 244,176 244,188 L 244,264" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
+<rect x="75" y="98" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="99" y="110" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS</text>
+<rect x="176" y="153" width="32" height="16" rx="2" fill="#ffffff"/>
+<text x="192" y="165" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text>
+<g data-kind="component" data-object-id="web" data-status="unchanged" data-signature="component"><rect x="0" y="0" width="136" height="88" rx="44" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-role="bounds"/><text x="68" y="49" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Web shop</text></g>
+<g data-kind="component" data-object-id="mono" data-status="changed" data-signature="v8"><rect x="0" y="132" width="136" height="88" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1" data-role="bounds"/><text x="68" y="182" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Monolith</text><text x="68" y="202" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">v8</text><rect x="72" y="140" width="56" height="16" rx="4" fill="#e9edf6"/><text x="100" y="151.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CHANGED</text></g>
+<g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><rect x="176" y="264" width="136" height="88" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="244" y="313" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Main DB</text></g>
+</g>
+<g data-snapshot="after" data-grid="312 484 4" transform="translate(608 88)">
+<path d="M 68,88 L 68,132" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
+<path d="M 68,220 L 68,264" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r2" data-status="added" data-signature="PLACE" data-from="mono" data-to="orders"/>
+<path d="M 136,176 L 232,176 Q 244,176 244,188 L 244,264" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
+<path d="M 68,352 L 68,396" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r4" data-status="added" data-signature="SQL" data-from="orders" data-to="odb"/>
+<rect x="75" y="98" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="99" y="110" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS</text>
+<rect x="75" y="230" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="99" y="242" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PLACE</text>
+<rect x="176" y="153" width="32" height="16" rx="2" fill="#ffffff"/>
+<text x="192" y="165" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text>
+<rect x="75" y="362" width="32" height="16" rx="2" fill="#ffffff"/>
+<text x="91" y="374" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SQL</text>
+<g data-kind="component" data-object-id="web" data-status="unchanged" data-signature="component"><rect x="0" y="0" width="136" height="88" rx="44" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-role="bounds"/><text x="68" y="49" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Web shop</text></g>
+<g data-kind="component" data-object-id="mono" data-status="changed" data-signature="v9"><rect x="0" y="132" width="136" height="88" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1" data-role="bounds"/><text x="68" y="182" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Monolith</text><text x="68" y="202" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">v9</text><rect x="72" y="140" width="56" height="16" rx="4" fill="#e9edf6"/><text x="100" y="151.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CHANGED</text></g>
+<g data-kind="component" data-object-id="orders" data-status="added" data-signature="new service"><rect x="0" y="264" width="136" height="88" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" data-role="bounds"/><text x="68" y="314" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Orders</text><text x="68" y="334" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">new service</text><rect x="84" y="272" width="44" height="16" rx="4" fill="#e9edf6"/><text x="106" y="283.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ADDED</text></g>
+<g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><rect x="176" y="264" width="136" height="88" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="244" y="313" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Main DB</text></g>
+<g data-kind="component" data-object-id="odb" data-status="added" data-signature="component"><rect x="0" y="396" width="136" height="88" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="68" y="455" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Orders DB</text><rect x="84" y="404" width="44" height="16" rx="4" fill="#e9edf6"/><text x="106" y="415.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ADDED</text></g>
+</g>
+<line x1="24" y1="596" x2="920" y2="596" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="622" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="612" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="128" y="622" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Teams release alone</text>
+</svg>

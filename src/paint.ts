@@ -69,7 +69,8 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     const look = lineLook(style, m.role, m.focal), w = look.width ?? 1, stroke = c(look.stroke), p = m.points;
     const at = attrs({ class: m.spoke ? 'spoke' : undefined, stroke, 'stroke-width': w, 'stroke-dasharray': look.dash, 'marker-end': m.arrow ? `url(#${head(stroke, m.head === 'circle' ? 'circle' : look.arrow ?? 'filled', w)})` : undefined, 'marker-start': m.head === 'both' ? `url(#${start(head(stroke, look.arrow ?? 'filled', w))})` : undefined }) + data(m.data);
     if (m.arc) { out.push(`<path d="M ${n(p[0].x)},${n(p[0].y)} A ${n(m.arc.rx)},${n(m.arc.ry)} 0 0 1 ${n(p[1].x)},${n(p[1].y)}" fill="none"${at}/>`); return; }
-    if (p.length === 2 && !m.hops?.length) { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
+    // The checker of architecture-delta reads the arrows from paths.
+    if (p.length === 2 && !m.hops?.length && m.data?.kind !== 'relationship') { out.push(`<line${attrs({ x1: p[0].x, y1: p[0].y, x2: p[1].x, y2: p[1].y })}${at}/>`); return; }
     out.push(`<path d="${route(p, style.shape.bend, m.hops ?? [])}" fill="none"${at}/>`);
   };
 

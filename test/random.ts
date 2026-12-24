@@ -68,6 +68,10 @@ export const OTHERS: Maker[] = [
   below => { const n = 3 + below(6); return file('loop', ['hub "Record" "one place"', ...times(n, i => `station "${NAMES[i]}"${below(2) ? ' "one line of text"' : ''}${below(2) ? ` writes "${LABELS[below(6)]}"` : ''}`)]); },
   below => { const n = 4 + below(6), v = () => (below(99) + 1) / 100, lines = times(n, i => `component c${i} "${NAMES[i]}" visible ${v()} evolution ${v()}`); for (let i = 1; i < n; i++) lines.push(`c${below(i)} -> c${i}`); return file('wardley', lines); },
   below => { const n = 2 + below(3); return file('medallion', [...times(n, i => [`tier t${i} "${NAMES[i]}" "bucket-${i}"`, ...['tool', 'format', 'writer'].flatMap(k => below(3) ? [`  ${k} "${NAMES[below(10)]}"`] : [])]).flat(), ...times(n - 1, i => `t${i} -> t${i + 1} "${LABELS[below(4)]}"`)]); },
+  below => { const n = 4 + below(4), mark = times(n, i => i && i < n - 1 ? ['', '', 'added', 'removed', 'moved'][below(5)] : ''), lines = ['before "one"', 'after "two"', ...times(n, i => `${KINDS[below(3)]} n${i} "${NAMES[i]}"${below(2) ? ` "v2"${mark[i] || below(2) ? '' : ' was "v1"'}` : ''}${mark[i] ? ` ${mark[i]}` : ''}`)]; let changes = 0;
+    for (let i = 1; i < n; i++) { const j = below(i), f = [mark[i], mark[j]], flag = f.includes('removed') ? (f.includes('added') ? null : 'removed') : f.includes('added') ? 'added' : ''; if (flag !== null) lines.push(`n${j} -> n${i}${below(2) ? ` "${LABELS[below(4)]}"` : ''}${flag ? ` ${flag}` : ''}`); if (flag) changes++; }
+    if (!changes && !mark.some(x => x)) lines[lines.length - 1] = lines.at(-1)! + ' added'; return file('architecture-delta', lines); },
+  below => { const n = 3 + below(6), lines = ['unit "days"', ...times(n, i => `task t${i} "${NAMES[i]}" ${1 + below(9)}${below(3) ? '' : '.5'}`)]; for (let i = 1; i < n; i++) lines.push(`t${below(i)} -> t${i}`); return file('schedule-network', lines); },
 ];
 
 const words = (below: Below, n: number) => times(n, () => ['data', 'team', 'review', 'a', 'customer', 'of', 'infrastructure', 'plan', 'cost', 'WMS', 'every'][below(11)]).join(' ');
