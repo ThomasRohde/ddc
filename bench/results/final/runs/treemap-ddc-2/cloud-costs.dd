@@ -1,0 +1,9 @@
+treemap "Monthly cloud costs: databases grew the most"
+about "Of 100 thousand EUR in one month, Compute is 48, Databases 27, Storage 15, Network 6 and Logs 4. Databases grew the most."
+unit "thousand EUR per month, total 100"
+
+part "Compute" 48
+part "Databases" 27 focal "Grew the most"
+part "Storage" 15
+part "Network" 6
+part "Logs" 4

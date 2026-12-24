@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office team</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1360px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 1088px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Kanban</p>
+<h1>Office team</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1088 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="board-title board-desc">
+<title id="board-title">Office team</title>
+<desc id="board-desc">In progress is full at its limit of 2, and painting the hall is blocked because the paint is not delivered.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="24" width="248" height="204" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="53" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">To do</text>
+<rect x="240" y="38" width="20" height="20" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="250" y="52" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2</text>
+<line x1="24" y1="72" x2="272" y2="72" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect x="36" y="84" width="224" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="50" y="119" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Order chairs</text>
+<rect x="36" y="156" width="224" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="50" y="191" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">New door sign</text>
+<rect x="288" y="24" width="248" height="204" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="300" y="53" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">In progress</text>
+<rect x="456" y="38" width="68" height="20" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="490" y="52" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2 / max 2</text>
+<line x1="288" y1="72" x2="536" y2="72" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect x="300" y="84" width="224" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="314" y="119" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Repair the heating</text>
+<rect x="300" y="156" width="224" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="314" y="191" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Plan the party</text>
+<rect x="552" y="24" width="248" height="204" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="564" y="53" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waiting</text>
+<rect x="768" y="38" width="20" height="20" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="778" y="52" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<line x1="552" y1="72" x2="800" y2="72" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect x="564" y="84" width="224" height="60" rx="6" fill="#f5f5f5"/><rect x="564" y="84" width="224" height="60" rx="6" fill="rgba(46,90,168,0.06)" stroke="#2e5aa8" stroke-width="1"/><text x="578" y="110" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Paint the hall</text><text x="578" y="128" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Paint not delivered</text>
+<rect x="816" y="24" width="248" height="204" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="828" y="53" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Done</text>
+<rect x="1032" y="38" width="20" height="20" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="1042" y="52" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<line x1="816" y1="72" x2="1064" y2="72" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect x="828" y="84" width="224" height="60" rx="6" fill="#f5f5f5"/><rect x="828" y="84" width="224" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="842" y="119" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Replace the lamps</text>
+<line x1="24" y1="252" x2="1064" y2="252" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="277" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="268" width="20" height="12" rx="3" fill="rgba(46,90,168,0.06)" stroke="#2e5aa8" stroke-width="1"/>
+<text x="132" y="278" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Blocked</text>
+<rect x="204" y="268" width="20" height="12" rx="3" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="236" y="278" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Done</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

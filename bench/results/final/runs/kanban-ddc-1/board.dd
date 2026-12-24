@@ -1,0 +1,13 @@
+kanban "Office team board"
+about "Painting the hall is blocked, and the In progress column is at its limit of 2."
+
+column "To do"
+  card "Order chairs"
+  card "New door sign"
+column "In progress" limit 2
+  card "Repair the heating"
+  card "Plan the party"
+column "Waiting"
+  card "Paint the hall" "Paint not delivered" blocked
+column "Done"
+  card "Replace the lamps" done

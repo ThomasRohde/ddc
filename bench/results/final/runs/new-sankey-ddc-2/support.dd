@@ -1,0 +1,21 @@
+sankey "Where support requests go in one month"
+about "Of 1,500 requests, 1,150 are solved at first contact and 350 go to a specialist. The robot hands over 200 of its 500."
+unit "requests"
+
+stage "Channel"
+  node email "Email"
+  node phone "Phone"
+stage "First contact"
+  node robot "Chat robot"
+  node agent "Agents"
+stage "Result"
+  node solved "Solved"
+  node spec "Specialist"
+
+email -> robot 500
+email -> agent 400
+phone -> agent 600
+robot -> solved 300
+robot -> spec 200 focal "Robot hands over 2 in 5 emails"
+agent -> solved 850
+agent -> spec 150

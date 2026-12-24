@@ -1,0 +1,10 @@
+waterfall "Cancellations took back 145 of the 245 customers we gained"
+about "Customers grow from 840 in January to 920 in December. 210 new and 35 returning customers are added, 20 move to another plan and 145 cancel."
+unit "Customers"
+
+total "January" 840
+change "New" +210
+change "Came back" +35
+change "Moved to another plan" -20
+change "Cancelled" -145 focal "145 of the 165 customers lost"
+total "December" 920

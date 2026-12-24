@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy flows from source to use, in GWh</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1200px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 960px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Sankey</p>
+<h1>Energy flows from source to use, in GWh</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="energy-title energy-desc">
+<title id="energy-title">Energy flows from source to use, in GWh</title>
+<desc id="energy-desc">Wind and gas supply 800 GWh. 100 GWh of wind goes through storage, and all of it goes to industry.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="90" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SOURCE</text>
+<text x="470" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">GRID AND STORAGE</text>
+<text x="850" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">USE</text>
+<path d="M 96 140 C 280 140 280 189 464 189 L 464 329 C 280 329 280 280 96 280 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 96 292 C 280 292 280 329 464 329 L 464 434 C 280 434 280 397 96 397 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 476 189 C 660 189 660 140 844 140 L 844 262.5 C 660 262.5 660 311.5 476 311.5 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 476 311.5 C 660 311.5 660 274.5 844 274.5 L 844 397 C 660 397 660 434 476 434 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 96 105 C 280 105 280 111 464 111 L 464 146 C 280 146 280 140 96 140 Z" fill="rgba(191,69,32,0.28)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 476 111 C 660 111 660 105 844 105 L 844 140 C 660 140 660 146 476 146 Z" fill="rgba(191,69,32,0.28)" stroke="#f5f5f5" stroke-width="1"/>
+<text x="280" y="238" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">400</text>
+<text x="660" y="229" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">350</text>
+<text x="660" y="358" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">350</text>
+<text x="280" y="367" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">300</text>
+<text x="280" y="129" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100</text>
+<text x="660" y="129" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100</text>
+<rect x="84" y="105" width="12" height="175" fill="#2d3142"/>
+<text x="72" y="190" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Wind</text>
+<text x="72" y="205" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">500 GWh</text>
+<rect x="84" y="292" width="12" height="105" fill="#2d3142"/>
+<text x="72" y="342" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Gas</text>
+<text x="72" y="357" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">300 GWh</text>
+<rect x="464" y="111" width="12" height="35" fill="#2d3142"/>
+<text x="470" y="88" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Storage</text>
+<text x="470" y="103" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100 GWh</text>
+<rect x="464" y="189" width="12" height="245" fill="#2d3142"/>
+<text x="470" y="166" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Grid</text>
+<text x="470" y="181" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">700 GWh</text>
+<rect x="844" y="105" width="12" height="157.5" fill="#2d3142"/>
+<text x="868" y="181" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Industry</text>
+<text x="868" y="196" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">450 GWh</text>
+<rect x="844" y="274.5" width="12" height="122.5" fill="#2d3142"/>
+<text x="868" y="333" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Homes</text>
+<text x="868" y="348" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">350 GWh</text>
+<text x="280" y="95" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A fifth of wind goes to storage</text>
+<text x="660" y="95" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">All stored energy goes to industry</text>
+<line x1="24" y1="508" x2="936" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="526" width="16" height="8" fill="rgba(191,69,32,0.28)"/>
+<text x="132" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Through Storage</text>
+<rect x="256" y="526" width="16" height="8" fill="rgba(79,93,117,0.18)"/>
+<text x="284" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Other flows, in GWh</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

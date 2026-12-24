@@ -1,0 +1,9 @@
+streamgraph "Podcasts grew from 2 to 31 million listening hours, 2020 to 2026"
+about "Total listening rises from 67 to 100 million hours; podcasts grow from 2 to 31 million while radio falls from 40 to 22 million."
+unit "million hours"
+columns "2020" "2021" "2022" "2023" "2024" "2025" "2026"
+
+series "Radio" 40 38 35 31 28 25 22
+series "Podcasts" 2 4 8 13 19 25 31 focal "Level with radio in 2025, ahead in 2026"
+series "Music streaming" 22 26 30 33 35 36 37
+series "Audiobooks" 3 3 4 5 7 8 10

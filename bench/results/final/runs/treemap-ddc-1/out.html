@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud costs in one month: databases grew the most</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1010px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 808px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Treemap</p>
+<h1>Cloud costs in one month: databases grew the most</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 808 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="costs-title costs-desc">
+<title id="costs-title">Cloud costs in one month: databases grew the most</title>
+<desc id="costs-desc">Of 100 thousand EUR in one month, compute costs 48 and databases, which grew the most, cost 27.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="44" width="359.29" height="400" rx="2" fill="#f5f5f5"/><rect x="24" y="44" width="359.29" height="400" rx="2" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="48" data-name="Compute"/>
+<text x="38" y="73" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Compute</text>
+<text x="38" y="89.84" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif">48%</text>
+<text x="38" y="102.97" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif">48</text>
+<rect x="387.29" y="44" width="396.71" height="203.78" rx="2" fill="#f5f5f5"/><rect x="387.29" y="44" width="396.71" height="203.78" rx="2" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.5" data-share="27" data-name="Databases"/>
+<text x="401.29" y="73" fill="#bf4520" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Databases</text>
+<text x="401.29" y="89.84" fill="#bf4520" font-size="10.5" font-family="'Geist', system-ui, sans-serif">27%</text>
+<text x="401.29" y="102.97" fill="#bf4520" font-size="10.5" font-family="'Geist', system-ui, sans-serif">27</text>
+<text x="401.29" y="125.46" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">Grew the most</text>
+<rect x="387.29" y="251.78" width="233.65" height="192.22" rx="2" fill="#f5f5f5"/><rect x="387.29" y="251.78" width="233.65" height="192.22" rx="2" fill="rgba(45,49,66,0.107)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="15" data-name="Storage"/>
+<text x="401.29" y="280.78" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Storage</text>
+<text x="401.29" y="297.62" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif">15%</text>
+<text x="401.29" y="310.75" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif">15</text>
+<rect x="624.93" y="251.78" width="159.07" height="112.93" rx="2" fill="#f5f5f5"/><rect x="624.93" y="251.78" width="159.07" height="112.93" rx="2" fill="rgba(45,49,66,0.082)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="6" data-name="Network"/>
+<text x="638.93" y="277.03" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Network</text>
+<text x="638.93" y="291.69" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">6%</text>
+<text x="638.93" y="303.56" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">6</text>
+<rect x="624.93" y="368.71" width="159.07" height="75.29" rx="2" fill="#f5f5f5"/><rect x="624.93" y="368.71" width="159.07" height="75.29" rx="2" fill="rgba(45,49,66,0.075)" stroke="rgba(45,49,66,0.30)" stroke-width="1" data-share="4" data-name="Logs"/>
+<text x="638.93" y="393.96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Logs</text>
+<text x="638.93" y="408.62" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">4%</text>
+<text x="638.93" y="420.49" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">4</text>
+<text x="24" y="34" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">THOUSAND EUR, TOTAL 100</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

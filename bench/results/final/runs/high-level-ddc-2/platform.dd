@@ -1,0 +1,28 @@
+high-level "Our data platform"
+about "Airflow brings data from three sources into Snowflake, dbt changes it into tables, and Power BI shows it to two groups of users."
+
+source shop "Webshop" icon cart
+source erp "ERP" icon database
+source weather "Weather service" icon cloud
+
+phase "Ingestion"
+  component airflow "Airflow" "brings data in" icon airflow
+phase "Storage"
+  component snow "Snowflake" "stores all data" icon snowflake focal "The centre of the platform"
+phase "Transformation"
+  component dbt "dbt" "makes tables for use" icon transform
+phase "Reporting"
+  component pbi "Power BI" "shows the data" icon powerbi
+phase "Users"
+  component fin "Finance team" icon users
+  component mgr "Store managers" icon store
+
+shop -> airflow
+erp -> airflow
+weather -> airflow
+airflow -> snow
+snow -> dbt "raw data"
+dbt -> snow "tables" return
+snow -> pbi "tables"
+pbi -> fin
+pbi -> mgr

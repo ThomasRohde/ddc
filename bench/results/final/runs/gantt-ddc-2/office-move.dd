@@ -1,0 +1,16 @@
+gantt "Office move plan"
+about "The office move has three phases, from 2027-02-01 to 2027-04-16. The cables decide the date, and the first day in the new office is 2027-04-19."
+
+phase "Plan"
+  task "Find the office" 2027-02-01 to 2027-02-26
+  task "Sign the lease" 2027-03-01 to 2027-03-05
+
+phase "Build"
+  task "Cables" 2027-03-08 to 2027-03-26 focal "The cables decide the date"
+  task "Furniture" 2027-03-22 to 2027-04-09
+
+phase "Move"
+  task "Pack" 2027-04-05 to 2027-04-14
+  task "Move" 2027-04-15 to 2027-04-16
+
+marker "First day in the new office" 2027-04-19

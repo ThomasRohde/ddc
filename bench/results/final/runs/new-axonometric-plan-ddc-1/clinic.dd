@@ -1,0 +1,13 @@
+axonometric-plan "Small clinic floor"
+about "A clinic of 800 by 500 cm has a waiting room with three seats on the left and a larger examination room with a bed and a desk on the right."
+unit "cm"
+plate 800 500
+
+room "Waiting room" at 0 0 size 290 500
+  box "Seat" at 20 200 size 60 60
+  box "Seat" at 20 300 size 60 60
+  box "Seat" at 20 400 size 60 60
+wall at 290 0 to 300 500
+room "Examination room" at 300 0 size 500 500 focal "The larger of the two rooms"
+  box "Bed" at 560 40 size 200 80
+  box "Desk" at 340 200 size 140 70

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search merges into main as v1.4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--font-sans); background:var(--color-paper); color:var(--color-ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 2rem; }
+    .frame { max-width:1200px; width:100%; min-width:0; }
+    .eyebrow { font-family:var(--font-mono); font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--color-muted); margin-bottom:.5rem; }
+    h1 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.4vw + .75rem,2rem); font-weight:400; letter-spacing:-.02em; line-height:1.15; margin-bottom:1.5rem; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:960px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Git graph</p>
+    <h1>Search merges into main as v1.4</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Search merges into main as v1.4</title>
+        <desc id="out-desc">Main has Start and Login; the search branch leaves after Login with Index and Ranking while main gets Fix typo, then search is merged into main and the merge is tagged v1.4.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <g aria-hidden="true" stroke="#4f5d75" stroke-width="2">
+          <line data-lane="main" data-y="140" x1="144" y1="140" x2="824" y2="140"/>
+          <line data-lane="search" data-y="280" x1="416" y1="280" x2="688" y2="280"/>
+        </g>
+        <g fill="none" stroke="#4f5d75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path data-from="start" data-to="login" d="M 144,140 H 280"/>
+          <path data-from="login" data-to="typo" d="M 280,140 H 552"/>
+          <path data-from="typo" data-to="merge" d="M 552,140 H 824"/>
+          <path data-from="login" data-to="index" d="M 280,140 V 280 H 416"/>
+          <path data-from="index" data-to="ranking" d="M 416,280 H 688"/>
+          <path data-from="ranking" data-to="merge" d="M 688,280 H 824 V 140"/>
+        </g>
+
+        <circle aria-hidden="true" cx="824" cy="140" r="14" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.5"/>
+        <g fill="#2d3142">
+          <circle data-commit="start" data-lane="main" data-column="0" cx="144" cy="140" r="8"/>
+          <circle data-commit="login" data-lane="main" data-column="1" cx="280" cy="140" r="8"/>
+          <circle data-commit="index" data-lane="search" data-column="2" cx="416" cy="280" r="8"/>
+          <circle data-commit="typo" data-lane="main" data-column="3" cx="552" cy="140" r="8"/>
+          <circle data-commit="ranking" data-lane="search" data-column="4" cx="688" cy="280" r="8"/>
+          <circle data-commit="merge" data-lane="main" data-column="5" data-kind="merge" cx="824" cy="140" r="8" fill="#bf4520"/>
+        </g>
+
+        <g font-family="'Geist Mono', ui-monospace, monospace" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="end">
+          <text data-lane="main" x="120" y="144">main</text>
+          <text data-lane="search" x="264" y="284">search</text>
+        </g>
+
+        <g font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" fill="#2d3142" text-anchor="middle">
+          <text x="144" y="116">Start</text>
+          <text x="280" y="116">Login</text>
+          <text x="552" y="116">Fix typo</text>
+          <text x="824" y="116">Merge search</text>
+          <text x="416" y="312">Index</text>
+          <text x="688" y="312">Ranking</text>
+        </g>
+
+        <rect x="796" y="68" width="56" height="24" rx="4" fill="#f5f5f5" stroke="#bf4520" stroke-width="1"/>
+        <text data-tag="v1.4" data-commit="merge" x="824" y="84" fill="#bf4520" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" text-anchor="middle">v1.4</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

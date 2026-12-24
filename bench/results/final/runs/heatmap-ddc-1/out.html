@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library visitors by weekday and time of day</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1095px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 876px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Heatmap</p>
+<h1>Library visitors by weekday and time of day</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 876 244" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="visitors-title visitors-desc">
+<title id="visitors-title">Library visitors by weekday and time of day</title>
+<desc id="visitors-desc">Library visitors from Monday to Friday, by morning, afternoon and evening, with the peak of 88 on Wednesday afternoon.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="164" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Monday">Monday</text>
+<text x="288" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Tuesday">Tuesday</text>
+<text x="412" y="56" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Wednesday">Wednesday</text>
+<text x="536" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Thursday">Thursday</text>
+<text x="660" y="56" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-axis="0" data-col="Friday">Friday</text>
+<text x="88" y="96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="Morning">Morning</text>
+<rect x="104" y="68" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="104" y="68" width="120" height="48" rx="2" fill="rgba(45,49,66,0.263)" data-row="Morning" data-col="Monday" data-value="32"/>
+<text x="164" y="96" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">32</text>
+<rect x="228" y="68" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="228" y="68" width="120" height="48" rx="2" fill="rgba(45,49,66,0.237)" data-row="Morning" data-col="Tuesday" data-value="28"/>
+<text x="288" y="96" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">28</text>
+<rect x="352" y="68" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="352" y="68" width="120" height="48" rx="2" fill="rgba(45,49,66,0.323)" data-row="Morning" data-col="Wednesday" data-value="41"/>
+<text x="412" y="96" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">41</text>
+<rect x="476" y="68" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="476" y="68" width="120" height="48" rx="2" fill="rgba(45,49,66,0.25)" data-row="Morning" data-col="Thursday" data-value="30"/>
+<text x="536" y="96" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30</text>
+<rect x="600" y="68" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="600" y="68" width="120" height="48" rx="2" fill="rgba(45,49,66,0.197)" data-row="Morning" data-col="Friday" data-value="22"/>
+<text x="660" y="96" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">22</text>
+<text x="88" y="148" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="Afternoon">Afternoon</text>
+<rect x="104" y="120" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="104" y="120" width="120" height="48" rx="2" fill="rgba(45,49,66,0.417)" data-row="Afternoon" data-col="Monday" data-value="55"/>
+<text x="164" y="148" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">55</text>
+<rect x="228" y="120" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="228" y="120" width="120" height="48" rx="2" fill="rgba(45,49,66,0.45)" data-row="Afternoon" data-col="Tuesday" data-value="60"/>
+<text x="288" y="148" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">60</text>
+<rect x="352" y="120" width="120" height="48" rx="2" fill="#bf4520" data-row="Afternoon" data-col="Wednesday" data-value="88" data-focal="true"/>
+<text x="412" y="148" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">88</text>
+<rect x="476" y="120" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="476" y="120" width="120" height="48" rx="2" fill="rgba(45,49,66,0.437)" data-row="Afternoon" data-col="Thursday" data-value="58"/>
+<text x="536" y="148" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">58</text>
+<rect x="600" y="120" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="600" y="120" width="120" height="48" rx="2" fill="rgba(45,49,66,0.363)" data-row="Afternoon" data-col="Friday" data-value="47"/>
+<text x="660" y="148" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">47</text>
+<text x="88" y="200" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-row-label="Evening">Evening</text>
+<rect x="104" y="172" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="104" y="172" width="120" height="48" rx="2" fill="rgba(45,49,66,0.183)" data-row="Evening" data-col="Monday" data-value="20"/>
+<text x="164" y="200" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20</text>
+<rect x="228" y="172" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="228" y="172" width="120" height="48" rx="2" fill="rgba(45,49,66,0.21)" data-row="Evening" data-col="Tuesday" data-value="24"/>
+<text x="288" y="200" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24</text>
+<rect x="352" y="172" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="352" y="172" width="120" height="48" rx="2" fill="rgba(45,49,66,0.283)" data-row="Evening" data-col="Wednesday" data-value="35"/>
+<text x="412" y="200" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">35</text>
+<rect x="476" y="172" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="476" y="172" width="120" height="48" rx="2" fill="rgba(45,49,66,0.223)" data-row="Evening" data-col="Thursday" data-value="26"/>
+<text x="536" y="200" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">26</text>
+<rect x="600" y="172" width="120" height="48" rx="2" fill="#f5f5f5"/><rect x="600" y="172" width="120" height="48" rx="2" fill="rgba(45,49,66,0.11)" data-row="Evening" data-col="Friday" data-value="9"/>
+<text x="660" y="200" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">9</text>
+<text x="23" y="34.5" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">VISITORS</text>
+<text x="732" y="148" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">Peak: 88 visitors</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+story-map "Recipe app: what we build now and next"
+about "The first release lets a person find a recipe, cook it step by step and send a link. The second release adds a time filter, a timer and photos."
+
+release first "First release: build now"
+release second "Second release"
+
+activity "Find a recipe"
+  story "Search by name" in first
+  story "See the ingredients" in first
+  story "Filter by time" in second
+activity "Cook"
+  story "Step by step view" in first
+  story "Timer" in second
+activity "Share"
+  story "Send a link" in first
+  story "Post a photo" in second
