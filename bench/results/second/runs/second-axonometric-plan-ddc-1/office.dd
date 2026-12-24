@@ -1,0 +1,13 @@
+axonometric-plan "Small office floor"
+about "A floor of 900 by 450 cm has a Meeting room on the left and a Work room, the subject, on the right, with a 15 cm wall between them."
+unit "cm"
+plate 900 450
+
+room "Meeting room" "340 × 450 cm" at 0 0 size 340 450
+  box "Table" at 80 70 size 180 90
+room "Work room" "545 × 450 cm" at 355 0 size 545 450 focal "Three desks and one cabinet"
+  rack "Cabinet" at 640 10 size 100 40
+  box "Desk 1" at 420 130 size 140 70
+  box "Desk 2" at 690 130 size 140 70
+  box "Desk 3" at 420 310 size 140 70
+wall at 340 0 to 355 450

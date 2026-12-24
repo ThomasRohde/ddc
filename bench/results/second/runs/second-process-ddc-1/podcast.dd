@@ -1,0 +1,19 @@
+process "How we publish a podcast"
+about "The Host records the talk, the Editor cuts the audio, and the Producer writes the show notes and publishes the episode."
+
+stage record "Record"
+stage cut "Cut"
+stage notes "Write notes"
+stage publish "Publish"
+
+lane "Host"
+  task rec "Record the talk" at record tool "Microphone kit" out "Audio file"
+lane "Editor"
+  task edit "Cut the audio" at cut tool "Audacity" in "Audio file" out "Final episode" focal "Takes the most time"
+lane "Producer"
+  task write "Write show notes" at notes tool "Google Docs" out "Show notes"
+  task pub "Publish episode" at publish tool "Spotify" in "Final episode"
+
+rec -> edit
+edit -> write
+write -> pub

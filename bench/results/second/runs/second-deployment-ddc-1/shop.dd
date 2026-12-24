@@ -1,0 +1,17 @@
+deployment "Ticket shop deployment"
+about "The Shop site and the Payment worker run on two virtual machines in a private network in Amsterdam, and exchange jobs through a managed Redis."
+
+zone "Outside the region"
+  host content "Content network"
+zone "Amsterdam region"
+  zone "Private network"
+    host shop "Virtual machine"
+      artifact "Shop site"
+    host redis "Redis" "MANAGED"
+    host worker "Virtual machine" focal "Reads the jobs from Redis"
+      artifact "Payment worker"
+
+content -> shop "pictures"
+shop -> redis "jobs" async
+redis -> worker "jobs" async
+main content -> shop -> redis -> worker

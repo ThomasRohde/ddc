@@ -1,0 +1,13 @@
+git-graph "Hotfix v2.0.1 ships before checkout"
+about "The hotfix branch merges into main as v2.0.1, and then the checkout branch merges into main as v2.1."
+
+branch main "main"
+commit init "Init" on main
+commit cart "Add cart" on main
+branch hotfix "hotfix" from cart
+branch checkout "checkout" from cart
+commit addr "Address form" on checkout
+commit card "Card form" on checkout
+commit fix "Fix price" on hotfix focal "Released in v2.0.1, before checkout"
+merge m1 "Merge hotfix" on main from fix tag "v2.0.1"
+merge m2 "Merge checkout" on main from card tag "v2.1"

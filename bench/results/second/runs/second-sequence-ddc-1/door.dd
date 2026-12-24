@@ -1,0 +1,18 @@
+sequence "Open a door with a card"
+about "A controller looks for the card number in its own list, then opens the lock or tells the reader to show a red light."
+
+input visitor "Visitor"
+service reader "Reader"
+service controller "Controller"
+service lock "Lock"
+
+visitor -> reader "hold card"
+reader -> controller "card number"
+controller -> controller "look in list" focal "Decides if the door opens"
+
+alt "card in list"
+  controller -> lock "open"
+  lock -> lock "opens"
+else "card not in list"
+  controller -> reader "show red light" return
+  reader -> visitor "red light" return

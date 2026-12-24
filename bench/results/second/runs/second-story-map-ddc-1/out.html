@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car park app</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1135px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 908px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Story map</p>
+<h1>Car park app</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 908 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="parking-title parking-desc">
+<title id="parking-title">Car park app</title>
+<desc id="parking-desc">Stories for finding a place, parking and paying, split into a first release that is built now, a second release and later.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="172" y="24" width="216" height="52" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/><text x="280" y="55" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Find a place</text>
+<rect x="412" y="24" width="216" height="52" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/><text x="520" y="55" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Park</text>
+<rect x="652" y="24" width="216" height="52" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/><text x="760" y="55" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pay</text>
+<rect x="22" y="100" width="860" height="80" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="138" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">FIRST RELEASE</text>
+<text x="36" y="150" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">(NOW)</text>
+<rect x="172" y="114" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="186" y="145" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">See free places</text>
+<rect x="412" y="114" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="426" y="145" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Scan the ticket</text>
+<rect x="652" y="114" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="666" y="145" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Pay by card</text>
+<line x1="22" y1="194" x2="882" y2="194" stroke="#bf4520" stroke-width="1.6"/>
+<rect x="22" y="208" width="860" height="80" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="252" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SECOND RELEASE</text>
+<rect x="172" y="222" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="186" y="253" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Reserve a place</text>
+<rect x="412" y="222" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="426" y="253" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Read the number plate</text>
+<rect x="652" y="222" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="666" y="253" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Get a receipt by email</text>
+<rect x="22" y="300" width="860" height="80" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="344" fill="#4f5d75" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LATER</text>
+<rect x="172" y="314" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="186" y="345" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Show a map</text>
+<rect x="652" y="314" width="216" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="666" y="345" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Monthly account</text>
+<line x1="24" y1="404" x2="884" y2="404" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="429" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="426" x2="124" y2="426" stroke="#bf4520" stroke-width="1.6"/>
+<text x="132" y="430" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">The first release ends here: &quot;First release (now)&quot; is above</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

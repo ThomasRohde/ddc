@@ -1,0 +1,18 @@
+story-map "Car park app"
+about "Stories for finding a place, parking and paying, split into a first release that is built now, a second release and later."
+
+release first "First release (now)"
+release second "Second release"
+release later "Later"
+
+activity "Find a place"
+  story "See free places" in first
+  story "Reserve a place" in second
+  story "Show a map" in later
+activity "Park"
+  story "Scan the ticket" in first
+  story "Read the number plate" in second
+activity "Pay"
+  story "Pay by card" in first
+  story "Get a receipt by email" in second
+  story "Monthly account" in later

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where the town's water goes in one day</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1250px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 1000px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Sankey</p>
+<h1>Where the town's water goes in one day</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Where the town's water goes in one day</title>
+<desc id="out-desc">Of 1,000 thousand litres from the lake and wells, 900 go through the treatment plant, and 140 of those are lost in leaks.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="162" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SOURCE</text>
+<text x="498" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">TREATMENT</text>
+<text x="834" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">DESTINATION</text>
+<path d="M 168 97 C 330 97 330 111 492 111 L 492 307 C 330 307 330 293 168 293 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 168 321 C 330 321 330 307 492 307 L 492 363 C 330 363 330 377 168 377 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 168 377 C 330 377 330 406 492 406 L 492 434 C 330 434 330 405 168 405 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 504 111 C 666 111 666 69 828 69 L 828 214.6 C 666 214.6 666 256.6 504 256.6 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 504 256.6 C 666 256.6 666 242.6 828 242.6 L 828 309.8 C 666 309.8 666 323.8 504 323.8 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 504 406 C 666 406 666 405 828 405 L 828 433 C 666 433 666 434 504 434 Z" fill="rgba(79,93,117,0.18)" stroke="#f5f5f5" stroke-width="1"/>
+<path d="M 504 323.8 C 666 323.8 666 337.8 828 337.8 L 828 377 C 666 377 666 363 504 363 Z" fill="rgba(191,69,32,0.28)" stroke="#f5f5f5" stroke-width="1"/>
+<text x="330" y="206" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">700</text>
+<text x="666" y="166" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">520</text>
+<text x="666" y="287" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">240</text>
+<text x="330" y="346" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">200</text>
+<text x="666" y="354" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">140</text>
+<text x="330" y="409" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100</text>
+<text x="666" y="423" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100</text>
+<rect x="156" y="97" width="12" height="196" fill="#2d3142"/>
+<text x="144" y="192" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Lake</text>
+<text x="144" y="208" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">700 thousand litres</text>
+<rect x="156" y="321" width="12" height="84" fill="#2d3142"/>
+<text x="144" y="360" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Wells</text>
+<text x="144" y="376" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">300 thousand litres</text>
+<rect x="492" y="111" width="12" height="252" fill="#2d3142"/>
+<text x="498" y="88" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Treatment plant</text>
+<text x="498" y="103" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">900 thousand litres</text>
+<rect x="492" y="406" width="12" height="28" fill="#2d3142"/>
+<text x="498" y="383" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">No treatment</text>
+<text x="498" y="398" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100 thousand litres</text>
+<rect x="828" y="69" width="12" height="145.6" fill="#2d3142"/>
+<text x="852" y="139" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Homes</text>
+<text x="852" y="154" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">520 thousand litres</text>
+<rect x="828" y="242.6" width="12" height="67.2" fill="#2d3142"/>
+<text x="852" y="274" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Industry</text>
+<text x="852" y="289" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">240 thousand litres</text>
+<rect x="828" y="337.8" width="12" height="39.2" fill="#2d3142"/>
+<text x="852" y="355" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Leaks</text>
+<text x="852" y="370" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">140 thousand litres</text>
+<rect x="828" y="405" width="12" height="28" fill="#2d3142"/>
+<text x="852" y="416" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Farms</text>
+<text x="852" y="432" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">100 thousand litres</text>
+<text x="666" y="392" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">16% of treated water is lost</text>
+<line x1="24" y1="508" x2="976" y2="508" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="526" width="16" height="8" fill="rgba(191,69,32,0.28)"/>
+<text x="132" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">From Treatment plant to Leaks</text>
+<rect x="336" y="526" width="16" height="8" fill="rgba(79,93,117,0.18)"/>
+<text x="364" y="534" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Other flows, in thousand litres</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

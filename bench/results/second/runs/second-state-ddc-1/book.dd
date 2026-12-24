@@ -1,0 +1,16 @@
+state "Life of a library book"
+about "A library book is borrowed and returned, and an overdue book is either returned or becomes lost after 60 days."
+
+state available "Available" initial
+state loan "On loan"
+state overdue "Overdue" focal "Ends in a return or a lost book"
+state lost "Lost" final
+state withdrawn "Withdrawn" final
+
+available -> loan "member borrows"
+loan -> available "member returns" return
+loan -> overdue "date passes"
+overdue -> available "returned" return
+overdue -> lost "overdue for 60 days"
+available -> withdrawn "damaged"
+main available -> loan -> overdue -> lost

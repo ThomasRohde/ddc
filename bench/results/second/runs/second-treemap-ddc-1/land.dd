@@ -1,0 +1,9 @@
+treemap "How our town uses its land"
+about "Of 100 square kilometres, forest covers 42, farms 31, homes 14, roads 8 and industry 5; farms lost the most land."
+unit "km²"
+
+part "Forest" 42
+part "Farms" 31 focal "Lost the most land"
+part "Homes" 14
+part "Roads" 8
+part "Industry" 5
