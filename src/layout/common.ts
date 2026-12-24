@@ -93,3 +93,6 @@ export function heads(s: Style, titles: string[], x: (i: number) => number, w: n
   const lines = titles.map(t => wrap(s, 'name', t, w)), most = Math.max(...lines.map(l => l.length)), lh = lineHeight(s, 'name'), num = lineHeight(s, 'zone') + 4;
   return { marks: lines.flatMap((l, i) => [...block(s, 'zone', [String(i + 1).padStart(2, '0')], x(i) + w / 2, top + (most - l.length) * lh, { anchor: 'middle' }), ...block(s, 'name', l, x(i) + w / 2, top + num + (most - l.length) * lh, { anchor: 'middle' })]), h: Math.ceil(num + most * lh) };
 }
+
+/** The smallest space for one bar. With more than 8 bars it can be less than usual, but each word of a name must fit. */
+export const narrow = (style: Style, bars: { args: any[] }[], usual: number): number => bars.length > 8 ? Math.min(usual, Math.max(56, snap(longest(style, 'category', bars.map(b => b.args[0])) + 12, 8))) : usual;

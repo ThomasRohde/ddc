@@ -1,7 +1,7 @@
 import type { Model } from '../language/check.ts';
 import type { BoxRole, Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { isFocal, items, narrow, textMark, type Drawing, type LegendEntry } from './common.ts';
 
 /** 1234567.5 becomes "1,234,567.5". */
 export const number = (v: number) => { const [i, f] = String(Math.abs(v)).split('.'); return i.replace(/\B(?=(\d{3})+$)/g, ',') + (f ? '.' + f : ''); };
@@ -15,7 +15,7 @@ export function waterfall(m: Model, style: Style): Drawing {
   const max = Math.max(0, ...spans.flatMap(s => [s.from, s.to])), min = Math.min(0, ...spans.flatMap(s => [s.from, s.to])), step = niceStep(max - min), top = Math.ceil(max / step - 1e-9) * step, floor = Math.floor(min / step + 1e-9) * step;
   const ticks: number[] = []; for (let v = floor; v <= top + step / 2; v += step) ticks.push(Math.round(v * E) / E);
   const H = 360, k = H / (top - floor), at = (v: number) => Math.round(H - (v - floor) * k), show = (v: number) => (v < 0 ? '\u2212' : '') + number(v);
-  const left = Math.ceil(Math.max(...ticks.map(t => textWidth(style, 'tick', show(t)))) / 4) * 4 + 8, pitch = Math.max(112, Math.min(152, Math.round(880 / bars.length / 8) * 8)), w = Math.round(pitch * 0.66 / 8) * 8, W = pitch * bars.length + 24, x = (i: number) => 12 + pitch * i + (pitch - w) / 2;
+  const left = Math.ceil(Math.max(...ticks.map(t => textWidth(style, 'tick', show(t)))) / 4) * 4 + 8, pitch = Math.max(narrow(style, bars, 112), Math.min(152, Math.round(880 / bars.length / 8) * 8)), w = Math.round(pitch * 0.66 / 8) * 8, W = pitch * bars.length + 24, x = (i: number) => 12 + pitch * i + (pitch - w) / 2;
   const marks: Mark[] = [textMark('category', unit, -left, -28)];
   for (const t of ticks) marks.push({ t: 'line', role: t === 0 ? 'axis' : 'grid', points: [{ x: 0, y: at(t) }, { x: W, y: at(t) }] }, textMark('tick', show(t), -8, at(t) + Math.round(style.text.tick.size * 0.35), { anchor: 'end' }));
   marks.push({ t: 'line', role: 'axis', points: [{ x: 0, y: 0 }, { x: 0, y: H }] });

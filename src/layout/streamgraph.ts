@@ -19,13 +19,20 @@ export function streamgraph(m: Model, style: Style): Drawing {
   const edges: number[][] = [totals.map(t => mid - t * k / 2)]; values.forEach((v, s) => edges.push(v.map((a, i) => edges[s][i] + a * k)));
 
   // A smooth line through the points: each control point comes from the points on its two sides.
-  const curve = (y: number[], back: boolean): Path => { const pts = y.map((v, i) => ({ x: x(i), y: v })); if (back) pts.reverse(); const at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
+  // The curve of a layer that starts or ends quickly can go below zero between two periods. Then each layer gets flat curves at its highest and lowest points:
+  // the thickness of a layer stays between its two values.
+  const below = values.some(v => v.slice(1).some((b, i) => { const a = v[i], p = a + (b - (v[i - 1] ?? a)) / 6, q = b - ((v[i + 2] ?? b) - a) / 6; return [0.25, 0.5, 0.75].some(t => ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t * t * q + t ** 3 * b) * k < -1); }));
+  const flat = values.map(v => v.map((b, i) => { const l = b - (v[i - 1] ?? b), r = (v[i + 1] ?? b) - b; return l * r > 0 ? 2 * l * r / (l + r) : 0; }));
+  const slopes: number[][] = [totals.map((_, i) => -flat.reduce((a, v) => a + v[i], 0) * k / 2)]; flat.forEach((v, s) => slopes.push(v.map((a, i) => slopes[s][i] + a * k)));
+  const curve = (e: number, back: boolean): Path => { const y = edges[e], way = back ? -1 : 1;
+    if (below) { const at = y.map((_, i) => back ? n - 1 - i : i), third = W / (n - 1) / 3 * way; return at.slice(1).map((q, i) => { const p = at[i]; return ['C', x(p) + third, y[p] + slopes[e][p] / 3 * way, x(q) - third, y[q] - slopes[e][q] / 3 * way, x(q), y[q]]; }); }
+    const pts = y.map((v, i) => ({ x: x(i), y: v })); if (back) pts.reverse(); const at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
     return pts.slice(1).map((q, i) => { const p = pts[i], a = at(i - 1), b = at(i + 2); return ['C', p.x + (q.x - a.x) / 6, p.y + (q.y - a.y) / 6, q.x - (b.x - p.x) / 6, q.y - (b.y - p.y) / 6, q.x, q.y]; }); };
   const marks: Mark[] = [textMark('zone', unit, 0, Math.round(lineHeight(style, 'zone') * 0.8))], size = sums.map((_, i) => i).filter(i => !isFocal(series[i])).sort((a, b) => sums[b] - sums[a] || a - b), tone = (i: number) => isFocal(series[i]) ? undefined : size.indexOf(i);
   // Each period has its name. If there is not enough space, the names use two or three rows.
   const rows = Math.min(3, Math.ceil(captions / (W / (n - 1)))), th = lineHeight(style, 'tick') + 2, foot = top + H + 24
   for (let i = 0; i < n; i++) marks.push({ t: 'line', role: 'grid', points: [{ x: x(i), y: top - 8 }, { x: x(i), y: top + H + 8 + (i % rows) * th }] });
-  series.forEach((s, i) => { const a = edges[i], b = edges[i + 1]; marks.push({ t: 'area', role: 'layer', focal: isFocal(s), tone: tone(i), data: { layer: s.args[0], values: values[i].join(',') }, path: [['M', x(0), a[0]], ...curve(a, false), ['L', x(n - 1), b[n - 1]], ...curve(b, true), ['Z']] }); });
+  series.forEach((s, i) => { const a = edges[i], b = edges[i + 1]; marks.push({ t: 'area', role: 'layer', focal: isFocal(s), tone: tone(i), data: { layer: s.args[0], values: values[i].join(',') }, path: [['M', x(0), a[0]], ...curve(i, false), ['L', x(n - 1), b[n - 1]], ...curve(i + 1, true), ['Z']] }); });
   columns.forEach((c, i) => { marks.push(textMark('tick', c, x(i), Math.round(foot + (i % rows) * th), { anchor: 'middle', data: { period: c, index: String(i) } })); });
   // The total at the first period, at the last one, and at the highest one.
   const high = totals.indexOf(Math.max(...totals)), show = new Set([0, n - 1]); if (high > 1 && high < n - 2) show.add(high);
@@ -42,9 +49,6 @@ export function streamgraph(m: Model, style: Style): Drawing {
   names.forEach((q, i) => { const a = W + 6, b = W + 22; marks.push({ t: 'line', role: 'rule', points: Math.abs(ys[i] - q.y) < 1 ? [{ x: a, y: q.y }, { x: b, y: q.y }] : [{ x: a, y: q.y }, { x: a + 8, y: q.y }, { x: a + 8, y: ys[i] }, { x: b, y: ys[i] }] }, textMark('row', q.s.args[0], b + 6, middle(style, 'row', ys[i] - 8, 16), { focal: isFocal(q.s) })); });
   const right = 28 + Math.ceil(wide + Math.max(...values.map(v => textWidth(style, 'value', number(v[n - 1]))))) + 8, half = Math.ceil(Math.max(captions / 2, textWidth(style, 'value', `Total ${number(totals[0])}`) / 2, ...values.map(v => textWidth(style, 'value', number(v[0])) + 14)));
   const warnings: string[] = []; if (captions > rows * W / (n - 1)) warnings.push('The names of the periods are too long, and some are on top of others. Use shorter names.');
-  // The curve is smooth, so a layer that starts or ends quickly can go below zero between two periods.
-  const below = series.filter((_, s) => values[s].slice(1).some((b, i) => { const v = values[s], a = v[i], p = a + (b - (v[i - 1] ?? a)) / 6, q = b - ((v[i + 2] ?? b) - a) / 6; return [0.25, 0.5, 0.75].some(t => ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t * t * q + t ** 3 * b) * k < -1); })).map(s => `"${s.args[0]}"`);
-  if (below.length) warnings.push(`The smooth curve of ${below.join(', ').replace(/, ([^,]*)$/, ' and $1')} goes below zero next to a period with 0. Use longer periods, or put this quantity together with a different one.`);
   const legend: LegendEntry[] = series.map((s, i) => ({ area: 'layer', focal: isFocal(s), tone: tone(i), text: `${s.args[0]} · ${number(sums[i])}`, data: { layer: s.args[0], total: String(sums[i]) } }));
   return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, legendTitle: `Total of ${n} periods`, warnings, notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 28, y: ys[i] - 8, w: right - 28, h: 16 } }] : []) };
 }

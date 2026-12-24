@@ -1,0 +1,88 @@
+raci "Who does what"
+about "A test text at the maximum size."
+
+role adm "Administrators"
+role eng "Engineers"
+role sci "Scientists"
+role ops "Operations"
+role aud "Auditors"
+role dev "Developers"
+role ext "Partners"
+role bot "Robots"
+task "Place order"
+  responsible adm
+  accountable eng
+  consulted aud
+task "Check the stock"
+  responsible eng
+  accountable ops
+  consulted dev
+task "Pay order"
+  responsible sci
+  accountable dev
+  consulted ext
+task "Pack the box"
+  responsible ops
+  accountable bot
+task "Print a label"
+  responsible aud
+  accountable eng
+  consulted adm
+task "Ship order"
+  responsible dev
+  accountable ops
+  consulted eng
+task "Track parcel" focal "A change is expensive after this"
+  responsible ext
+  accountable dev
+  consulted sci
+task "Deliver parcel"
+  responsible bot
+  accountable bot
+  consulted ops
+task "Ask for a refund"
+  responsible adm
+  accountable eng
+  consulted aud
+task "Close the case"
+  responsible eng
+  accountable ops
+  consulted dev
+task "Write a review"
+  responsible sci
+  accountable dev
+  consulted ext
+task "Send a reminder"
+  responsible ops
+  accountable bot
+task "Update address"
+  responsible aud
+  accountable eng
+  consulted adm
+task "Cancel order"
+  responsible dev
+  accountable ops
+  consulted eng
+task "Merge accounts"
+  responsible ext
+  accountable dev
+  consulted sci
+task "Renew contract"
+  responsible bot
+  accountable bot
+  consulted ops
+task "Send invoice"
+  responsible adm
+  accountable eng
+  consulted aud
+task "Book cost"
+  responsible eng
+  accountable ops
+  consulted dev
+task "Count stock"
+  responsible sci
+  accountable dev
+  consulted ext
+task "Close the day"
+  responsible ops
+  accountable bot
