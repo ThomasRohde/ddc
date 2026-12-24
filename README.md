@@ -123,7 +123,7 @@ It also has types that are not in diagram-design:
 
 Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` is much cheaper and faster. The skill still makes better drawings for many types.
 
-The numbers are for [commit 7cbf32b](https://github.com/ThomasRohde/ddc/commit/7cbf32b), just before version 0.1.0. Version 0.1.0 has later corrections to some drawings, such as `process`, `journey` and `state`. The judge has not seen these.
+The numbers are for [commit 7cbf32b](https://github.com/ThomasRohde/ddc/commit/7cbf32b), just before version 0.1.0. Version 0.1.0 has later corrections to some drawings, such as `process`, `journey` and `state`. A second, small test below is for those corrections.
 
 In the 25 new requests and 2 changes, each drawn 3 times on each side:
 
@@ -148,6 +148,8 @@ We improved `ddc` with the results of the first requests, so the new requests ar
 
 - `ddc` won all 6 verdicts of the new requests for `architecture`, `waterfall`, `gantt`, `db-schema`, `streamgraph`, `sbgn`, `nested` and `procedure-chart`.
 - diagram-design won all 6 for `sequence`, `state`, `sankey`, `journey`, `process`, `service-blueprint`, `heatmap`, `high-level`, `requirement-traceability` and `story-map`.
+
+After corrections to 14 of the types that lost, we made a second test at commit 23c3a10: 15 other new requests, one for each of these types and one for `sequence`, each drawn once on each side. diagram-design won 23 verdicts and `ddc` won 7. In the first test, `ddc` won 8 of 90 for the same types. `ddc` won both verdicts for `journey`, `story-map` and `kanban`, and one of two for `requirement-traceability`.
 
 The benchmark has 25 of the 54 types. The [method, its limits and all results](bench/README.md) are in `bench`.
 

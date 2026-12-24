@@ -1,4 +1,6 @@
-# Results
+# Results: second test
+
+This is ddc at commit 23c3a10, with 15 new requests for the types that lost in the final run. There is only one repeat, so it shows a direction and not an exact number.
 
 |  |  |
 | --- | --- |
