@@ -123,6 +123,8 @@ It also has types that are not in diagram-design:
 
 Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` is much cheaper and faster. The skill still makes better drawings for many types.
 
+The numbers are for [commit 7cbf32b](https://github.com/ThomasRohde/ddc/commit/7cbf32b), just before version 0.1.0. Version 0.1.0 has later corrections to some drawings, such as `process`, `journey` and `state`. The judge has not seen these.
+
 In the 25 new requests and 2 changes, each drawn 3 times on each side:
 
 | Median | diagram-design | ddc |
@@ -138,9 +140,9 @@ A judge, which is also a Claude model, compared the drawings and did not know wh
 | Requests | Judge preferred diagram-design | Judge preferred ddc |
 | --- | --- | --- |
 | First version of `ddc`: 12 diagrams, 5 changes | 90 | 12 |
-| This version, the same requests | 18 | 84 |
-| This version, new requests, same types | 31 | 47 |
-| This version, new requests, other types | 60 | 24 |
+| Commit 7cbf32b, the same requests | 18 | 84 |
+| Commit 7cbf32b, new requests, same types | 31 | 47 |
+| Commit 7cbf32b, new requests, other types | 60 | 24 |
 
 We improved `ddc` with the results of the first requests, so the new requests are the fair test. There, diagram-design won 91 of 162 verdicts.
 
