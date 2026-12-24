@@ -39,7 +39,7 @@ export function venn(m: Model, style: Style): Drawing {
     const goal = pole(want); if (!goal) return null;
     let best: { p: Pt; free: number; name: string[]; sub: string[]; h: number } | null = null;
     for (const w of [220, 180, 150, 128, 108, 92, 76]) { const t = { name: wrap(style, 'name', name, w), sub: sub ? wrap(style, 'sub', sub, w) : [] }, W = Math.max(...t.name.map(l => textWidth(style, 'name', l)), ...t.sub.map(l => textWidth(style, 'sub', l))), h = t.name.length * nh + (t.sub.length ? 4 + t.sub.length * sh : 0);
-      for (let dy = -96; dy <= 96; dy += 8) for (let dx = -96; dx <= 96; dx += 8) { const x = goal.x + dx, y = goal.y + dy, free = Math.min(18, clear({ x, y }, W, h, want)) - t.name.length * 2 - t.sub.length; const middle = far({ x, y }, goal) * 0.1; if (clear({ x, y }, W, h, want) >= 5 && (!best || free - middle > best.free)) best = { p: { x, y }, free: free - middle, ...t, h }; } }
+      for (let dy = -96; dy <= 96; dy += 8) for (let dx = -96; dx <= 96; dx += 8) { const x = goal.x + dx, y = goal.y + dy, free = Math.min(18, clear({ x, y }, W, h, want)) - t.name.length * 6 - t.sub.length * 2; const middle = far({ x, y }, goal) * 0.1; if (clear({ x, y }, W, h, want) >= 5 && (!best || free - middle > best.free)) best = { p: { x, y }, free: free - middle, ...t, h }; } }
     return best;
   };
   const marks: Mark[] = c.map(o => ({ t: 'circle', role: 'set', at: { x: o.x, y: o.y }, r: o.r })), area = { ...box }, texts: Mark[] = [], outside: { at: Pt; name: string[]; sub: string[]; h: number; focal: boolean }[] = [];
