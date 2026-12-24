@@ -51,6 +51,8 @@
 <text x="380" y="545" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Store or queue</text>
 <rect x="492" y="536" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/>
 <text x="524" y="545" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External system</text>
-<line x1="640" y1="542" x2="668" y2="542" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#architecture-arrow2)"/>
-<text x="676" y="545" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Event</text>
+<line x1="640" y1="542" x2="668" y2="542" stroke="#f2f7fd" stroke-width="1" marker-end="url(#architecture-arrow)"/>
+<text x="676" y="545" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
+<line x1="724" y1="542" x2="752" y2="542" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#architecture-arrow2)"/>
+<text x="760" y="545" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Event</text>
 </svg>

@@ -48,15 +48,15 @@
 <path d="M 456 340.07 A 14.14 7.07 0 0 0 466 338 L 466 338 A 14.14 7.07 0 0 0 470.14 333 L 470.14 347 A 14.14 7.07 0 0 1 466 352 L 466 352 A 14.14 7.07 0 0 1 456 354.07 Z" fill="rgba(23,58,99,0.65)"/>
 <path d="M 441.86 333 A 14.14 7.07 0 0 0 446 338 L 446 338 A 14.14 7.07 0 0 0 466 338 L 466 338 A 14.14 7.07 0 0 0 470.14 333" fill="none" stroke="rgba(242,247,253,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
 </g>
-<g data-role="tag" data-name="Open office" data-at="135 172.8 6">
-<rect x="222.2" y="159.9" width="104" height="36" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
-<text x="274.2" y="176" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">OPEN OFFICE</text>
-<text x="274.2" y="189" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24 desks</text>
+<g data-role="tag" data-name="Open office" data-at="162 144 6">
+<rect x="278" y="159" width="104" height="36" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
+<text x="330" y="175" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">OPEN OFFICE</text>
+<text x="330" y="188" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24 desks</text>
 </g>
-<g data-role="tag" data-name="Meeting room" data-at="369.36 162 6">
-<rect x="463.36" y="271.68" width="112" height="36" fill="#173a63"/><rect x="463.36" y="271.68" width="112" height="36" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
-<text x="519.36" y="288" fill="#ffd166" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">MEETING ROOM</text>
-<text x="519.36" y="301" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12 seats</text>
+<g data-role="tag" data-name="Meeting room" data-at="353.7 162 6">
+<rect x="447.7" y="263.85" width="112" height="36" fill="#173a63"/><rect x="447.7" y="263.85" width="112" height="36" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
+<text x="503.7" y="280" fill="#ffd166" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">MEETING ROOM</text>
+<text x="503.7" y="293" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12 seats</text>
 </g>
 </g>
 <line x1="24" y1="416" x2="744" y2="416" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>

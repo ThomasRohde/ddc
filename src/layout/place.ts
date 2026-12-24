@@ -101,6 +101,9 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
       for (const [r, x0] of [[row[a], xb], [row[b], xa]]) { let k = 0; for (let x = lo + 1; x < hi; x++) k += free(x, r); k += free(x0, r); for (let y = ylo + 1; y < yhi; y++) k += free(x0, y); best = Math.min(best, k); } }
     c += best * 45;
   }
+  // Side nodes are all below the main path, or all above it, so the drawing has no empty row.
+  let above = 0, below = 0; for (const e of p.edges) if ((e.side || e.detour) && col[e.from] === col[e.to]) { if (row[e.to] < row[e.from]) above++; else below++; }
+  c += Math.min(above, below) * 30 + (above ? 14 : 0);
   if (c > limit) return c;
   // Crossings, with straight lines between the cells.
   const side = (a: number, b: number, q: number) => Math.sign((col[b] - col[a]) * (row[q] - row[a]) - (row[b] - row[a]) * (col[q] - col[a]));
