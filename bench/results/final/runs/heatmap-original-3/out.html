@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library visitors by weekday and time of day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Library visitors · weekday by time of day</p>
+    <h1>Wednesday afternoon is the library’s peak</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Wednesday afternoon is the library’s peak</title>
+        <desc id="out-desc">Heatmap of library visitors, Monday to Friday by morning, afternoon and evening: Wednesday afternoon peaks at 88, afternoons are the busiest time every day, and Friday evening is lowest at 9.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- Fill: ink opacity = value / 60 x 0.39 for all non-focal cells; the focal cell is off the ramp -->
+        <text data-axis="0" data-col="Monday" x="202" y="28" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Monday</text>
+        <text data-axis="1" data-col="Tuesday" x="362" y="28" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Tuesday</text>
+        <text data-axis="2" data-col="Wednesday" x="522" y="28" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Wednesday</text>
+        <text data-axis="3" data-col="Thursday" x="682" y="28" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Thursday</text>
+        <text data-axis="4" data-col="Friday" x="842" y="28" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Friday</text>
+        <text data-row-label="Morning" x="112" y="88" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Morning</text>
+        <rect x="124" y="40" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Morning" data-col="Monday" data-value="32" x="124" y="40" width="156" height="88" fill="rgba(45,49,66,0.208)"/>
+        <text x="202" y="89" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">32</text>
+        <rect x="284" y="40" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Morning" data-col="Tuesday" data-value="28" x="284" y="40" width="156" height="88" fill="rgba(45,49,66,0.182)"/>
+        <text x="362" y="89" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">28</text>
+        <rect x="444" y="40" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Morning" data-col="Wednesday" data-value="41" x="444" y="40" width="156" height="88" fill="rgba(45,49,66,0.267)"/>
+        <text x="522" y="89" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">41</text>
+        <rect x="604" y="40" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Morning" data-col="Thursday" data-value="30" x="604" y="40" width="156" height="88" fill="rgba(45,49,66,0.195)"/>
+        <text x="682" y="89" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30</text>
+        <rect x="764" y="40" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Morning" data-col="Friday" data-value="22" x="764" y="40" width="156" height="88" fill="rgba(45,49,66,0.143)"/>
+        <text x="842" y="89" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">22</text>
+        <text data-row-label="Afternoon" x="112" y="180" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Afternoon</text>
+        <rect x="124" y="132" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Afternoon" data-col="Monday" data-value="55" x="124" y="132" width="156" height="88" fill="rgba(45,49,66,0.357)"/>
+        <text x="202" y="181" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">55</text>
+        <rect x="284" y="132" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Afternoon" data-col="Tuesday" data-value="60" x="284" y="132" width="156" height="88" fill="rgba(45,49,66,0.39)"/>
+        <text x="362" y="181" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">60</text>
+        <rect x="444" y="132" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Afternoon" data-col="Wednesday" data-value="88" data-focal="true" x="444" y="132" width="156" height="88" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="522" y="182" fill="#111111" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">88</text>
+        <rect x="604" y="132" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Afternoon" data-col="Thursday" data-value="58" x="604" y="132" width="156" height="88" fill="rgba(45,49,66,0.377)"/>
+        <text x="682" y="181" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">58</text>
+        <rect x="764" y="132" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Afternoon" data-col="Friday" data-value="47" x="764" y="132" width="156" height="88" fill="rgba(45,49,66,0.305)"/>
+        <text x="842" y="181" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">47</text>
+        <text data-row-label="Evening" x="112" y="272" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Evening</text>
+        <rect x="124" y="224" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Evening" data-col="Monday" data-value="20" x="124" y="224" width="156" height="88" fill="rgba(45,49,66,0.13)"/>
+        <text x="202" y="273" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20</text>
+        <rect x="284" y="224" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Evening" data-col="Tuesday" data-value="24" x="284" y="224" width="156" height="88" fill="rgba(45,49,66,0.156)"/>
+        <text x="362" y="273" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24</text>
+        <rect x="444" y="224" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Evening" data-col="Wednesday" data-value="35" x="444" y="224" width="156" height="88" fill="rgba(45,49,66,0.228)"/>
+        <text x="522" y="273" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">35</text>
+        <rect x="604" y="224" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Evening" data-col="Thursday" data-value="26" x="604" y="224" width="156" height="88" fill="rgba(45,49,66,0.169)"/>
+        <text x="682" y="273" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">26</text>
+        <rect x="764" y="224" width="156" height="88" fill="#f5f5f5"/>
+        <rect data-row="Evening" data-col="Friday" data-value="9" x="764" y="224" width="156" height="88" fill="rgba(45,49,66,0.058)"/>
+        <text x="842" y="273" fill="#2d3142" font-size="14" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">9</text>
+        <!-- Legend -->
+        <line x1="40" y1="344" x2="920" y2="344" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text x="40" y="370" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Visitors</text>
+        <text x="124" y="370" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Low, 9</text>
+        <rect x="172" y="360" width="28" height="12" fill="#f5f5f5"/><rect x="172" y="360" width="28" height="12" fill="rgba(45,49,66,0.058)"/>
+        <rect x="200" y="360" width="28" height="12" fill="#f5f5f5"/><rect x="200" y="360" width="28" height="12" fill="rgba(45,49,66,0.143)"/>
+        <rect x="228" y="360" width="28" height="12" fill="#f5f5f5"/><rect x="228" y="360" width="28" height="12" fill="rgba(45,49,66,0.228)"/>
+        <rect x="256" y="360" width="28" height="12" fill="#f5f5f5"/><rect x="256" y="360" width="28" height="12" fill="rgba(45,49,66,0.305)"/>
+        <rect x="284" y="360" width="28" height="12" fill="#f5f5f5"/><rect x="284" y="360" width="28" height="12" fill="rgba(45,49,66,0.39)"/>
+        <text x="320" y="370" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">High, 60</text>
+        <rect x="444" y="360" width="28" height="12" fill="#f5f5f5"/><rect x="444" y="360" width="28" height="12" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1"/>
+        <text x="480" y="370" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Peak, 88 (Wednesday afternoon, outside the gray scale)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

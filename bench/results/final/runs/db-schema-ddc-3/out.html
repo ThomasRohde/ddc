@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library schema</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 955px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 764px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">DB schema</p>
+<h1>Library schema</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 764 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="library-title library-desc">
+<title id="library-title">Library schema</title>
+<desc id="library-desc">When a book is deleted, its loans are deleted too.</desc>
+<defs><marker id="library-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker><marker id="library-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="232" y1="164" x2="184" y2="164" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-arrow)"/>
+<line x1="564" y1="92" x2="424" y2="92" stroke="#bf4520" stroke-width="1.6" marker-end="url(#library-arrow1)"/>
+<rect x="440" y="73" width="116" height="12" rx="2" fill="#f5f5f5"/>
+<text x="498" y="82" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON DELETE CASCADE</text>
+<rect x="24" y="120" width="160" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="25" y="121" width="158" height="31" rx="6" fill="rgba(45,49,66,0.05)"/>
+<line x1="24" y1="152" x2="184" y2="152" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="36" y="141" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">authors</text>
+<text x="36" y="168" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
+<text x="172" y="168" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="119" y="156" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="129" y="167" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="36" y="192" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">name</text>
+<text x="172" y="192" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+<rect x="119" y="180" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="129" y="191" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<rect x="232" y="48" width="192" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="233" y="49" width="190" height="31" rx="6" fill="rgba(45,49,66,0.05)"/>
+<line x1="232" y1="80" x2="424" y2="80" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="244" y="69" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">books</text>
+<text x="244" y="96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
+<text x="412" y="96" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="359" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="369" y="95" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="244" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">title</text>
+<text x="412" y="120" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+<rect x="359" y="108" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="369" y="119" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<text x="244" y="144" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">isbn</text>
+<text x="412" y="144" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+<rect x="359" y="132" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="369" y="143" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+<text x="244" y="168" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">author_id</text>
+<text x="412" y="168" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="359" y="156" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="369" y="167" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<rect x="335" y="156" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="345" y="167" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<rect x="564" y="24" width="176" height="108" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="565" y="25" width="174" height="31" rx="6" fill="rgba(191,69,32,0.18)"/>
+<line x1="564" y1="56" x2="740" y2="56" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="576" y="45" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">loans</text>
+<text x="576" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
+<text x="728" y="72" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="675" y="60" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="685" y="71" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="576" y="96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">book_id</text>
+<text x="728" y="96" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="675" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="685" y="95" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<rect x="651" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="661" y="95" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="576" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">due_on</text>
+<text x="728" y="120" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">date</text>
+<rect x="675" y="108" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="685" y="119" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<line x1="24" y1="228" x2="740" y2="228" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="253" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="242" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="114" y="253" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="132" y="254" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Primary key</text>
+<rect x="232" y="242" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="242" y="253" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="260" y="254" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Foreign key</text>
+<rect x="356" y="242" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="366" y="253" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+<text x="384" y="254" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Unique</text>
+<rect x="456" y="242" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="466" y="253" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<text x="484" y="254" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Not null</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+swimlane "How we hire"
+about "The Manager asks for a hire, HR checks the budget and posts the job, and the Candidate signs the contract."
+
+lane "Manager"
+  step request "Write request"
+  step interview "Interview"
+
+lane "HR"
+  step budget "Check budget" focal "No budget, no job post"
+  step post "Post job"
+  step contract "Send contract"
+
+lane "Candidate"
+  step sign "Sign contract"
+
+request -> budget
+budget -> request "NO BUDGET" return
+budget -> post "BUDGET OK"
+post -> interview
+interview -> contract
+contract -> sign
+
+main request -> budget -> post -> interview -> contract -> sign

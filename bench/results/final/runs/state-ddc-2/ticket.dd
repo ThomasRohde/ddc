@@ -1,0 +1,16 @@
+state "Life of a support ticket"
+about "A ticket goes from New to Open, can wait for the customer, is solved, and closes after 7 days unless the customer replies."
+
+state new "New" initial
+state open "Open" "an agent has it"
+state waiting "Waiting" "for the customer" focal "We lose time here"
+state solved "Solved"
+state closed "Closed" final
+
+new -> open "agent takes it"
+open -> waiting "we ask the customer"
+waiting -> open "customer answers" return
+open -> solved "fixed"
+solved -> open "customer replies" return
+solved -> closed "after 7 days"
+main new -> open -> solved -> closed

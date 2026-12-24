@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conference plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1230px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 984px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Gantt</p>
+<h1>Conference plan</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 984 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="conference-title conference-desc">
+<title id="conference-title">Conference plan</title>
+<desc id="conference-desc">The plan prepares the conference, sells tickets from 14 June 2027, and runs the conference from 15 to 17 September 2027.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="64" width="936" height="118" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="79" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">PREPARE</text>
+<rect x="24" y="194" width="936" height="118" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="209" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SELL</text>
+<rect x="24" y="324" width="936" height="118" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="36" y="339" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">RUN</text>
+<text x="265" y="35" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">May 2027</text>
+<line x1="342" y1="24" x2="342" y2="450" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="416.5" y="35" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Jun</text>
+<line x1="491" y1="24" x2="491" y2="450" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="568" y="35" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Jul</text>
+<line x1="645" y1="24" x2="645" y2="450" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="722" y="35" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Aug</text>
+<line x1="799" y1="24" x2="799" y2="450" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="873.5" y="35" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sep</text>
+<line x1="188" y1="52" x2="948" y2="52" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="188" y1="24" x2="188" y2="450" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="407" y1="52" x2="407" y2="464" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<path d="M 407 448 L 413 454 L 407 460 L 401 454 Z" fill="#2d3142" stroke="#2d3142" stroke-width="1" stroke-linejoin="round"/>
+<rect x="323" y="466" width="168" height="12" rx="2" fill="#f5f5f5"/>
+<text x="407" y="475" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TICKET SALES OPEN · 14 JUN</text>
+<text x="36" y="107" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Book the speakers</text>
+<text x="36" y="122" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">3 May – 11 Jun</text>
+<rect x="198" y="98" width="199" height="24" rx="4" fill="#bf4520" stroke="#bf4520" stroke-width="1.8"/>
+<text x="36" y="151" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Book the hall</text>
+<text x="36" y="166" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">10 May – 21 May</text>
+<rect x="233" y="142" width="59" height="24" rx="4" fill="#f5f5f5"/><rect x="233" y="142" width="59" height="24" rx="4" fill="rgba(79,93,117,0.35)" stroke="#4f5d75" stroke-width="1"/>
+<text x="36" y="237" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Early tickets</text>
+<text x="36" y="252" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">14 Jun – 16 Jul</text>
+<rect x="407" y="228" width="163" height="24" rx="4" fill="#f5f5f5"/><rect x="407" y="228" width="163" height="24" rx="4" fill="rgba(79,93,117,0.35)" stroke="#4f5d75" stroke-width="1"/>
+<text x="36" y="281" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Normal tickets</text>
+<text x="36" y="296" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">19 Jul – 10 Sep</text>
+<rect x="580" y="272" width="269" height="24" rx="4" fill="#f5f5f5"/><rect x="580" y="272" width="269" height="24" rx="4" fill="rgba(79,93,117,0.35)" stroke="#4f5d75" stroke-width="1"/>
+<text x="36" y="367" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Build the stage</text>
+<text x="36" y="382" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">13 Sep – 14 Sep</text>
+<rect x="859" y="358" width="10" height="24" rx="4" fill="#f5f5f5"/><rect x="859" y="358" width="10" height="24" rx="4" fill="rgba(79,93,117,0.35)" stroke="#4f5d75" stroke-width="1"/>
+<text x="36" y="411" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Conference</text>
+<text x="36" y="426" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">15 Sep – 17 Sep</text>
+<rect x="869" y="402" width="14" height="24" rx="4" fill="#f5f5f5"/><rect x="869" y="402" width="14" height="24" rx="4" fill="rgba(79,93,117,0.35)" stroke="#4f5d75" stroke-width="1"/>
+<text x="297.5" y="86" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The speakers decide the date</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

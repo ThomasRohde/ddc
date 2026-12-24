@@ -1,0 +1,21 @@
+architecture "Sensor platform"
+about "Sensors send readings over MQTT to a broker. A stream processor stores them for a dashboard and sends warnings to an alert service, which calls an external SMS provider."
+
+input sensors "Sensors" icon sensor
+store broker "Message broker" icon queue
+service proc "Stream processor" icon stream focal "Stores readings and sends warnings"
+store tsdb "Time series database" icon database
+service dash "Dashboard" icon dashboard
+service alert "Alert service" icon alert
+external sms "SMS provider" "another company" icon message
+
+sensors -> broker "MQTT"
+broker -> proc "READINGS"
+proc -> tsdb "WRITE"
+tsdb -> dash "READ"
+proc -> alert "WARNINGS"
+alert -> sms "CALL"
+
+main sensors -> broker -> proc -> tsdb -> dash
+rank tsdb alert
+rank dash sms

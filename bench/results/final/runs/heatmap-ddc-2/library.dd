@@ -1,0 +1,8 @@
+heatmap "Library visitors by weekday and time of day"
+about "Afternoons are the busiest time on every weekday, and Wednesday afternoon is the peak with 88 visitors."
+unit "visitors"
+columns "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
+
+row "Morning" 32 28 41 30 22
+row "Afternoon" 55 60 88 58 47 focal "Wednesday" "The peak of the week"
+row "Evening" 20 24 35 26 9

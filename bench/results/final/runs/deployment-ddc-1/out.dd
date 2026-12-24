@@ -1,0 +1,16 @@
+architecture "Booking site deployment"
+about "In the Frankfurt cloud region, one Kubernetes cluster runs three copies of the Web app and two copies of the Booking API, beside a managed PostgreSQL. A server in our own building runs the Printer agent, which calls the Booking API over a VPN."
+
+admin "Cloud region Frankfurt"
+  network k8s "Kubernetes cluster"
+    service web "Web app" "3 copies"
+    service api "Booking API" "2 copies" focal "Web app and Printer agent call it"
+  managed db "PostgreSQL" "managed"
+admin "Our own building"
+  network server "Server"
+    service agent "Printer agent"
+
+web -> api "calls"
+api -> db "uses"
+agent -> api "calls over VPN"
+main web -> api -> db

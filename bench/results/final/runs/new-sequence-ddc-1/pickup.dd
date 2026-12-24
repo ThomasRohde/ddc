@@ -1,0 +1,16 @@
+sequence "A refused code gets a help number, not an open door"
+about "The Customer enters a code at the Locker, which asks the Parcel service to check it, then opens the door or shows a help number."
+
+input customer "Customer"
+service locker "Locker"
+service parcel "Parcel service"
+
+customer -> locker "Enter code"
+locker -> parcel "Check code"
+
+alt "code valid"
+  parcel -> locker "Confirm" return
+  locker -> customer "Open door" return
+else "code not valid"
+  parcel -> locker "Refuse" return focal "The code is not valid"
+  locker -> customer "Help number" return

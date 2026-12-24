@@ -1,0 +1,25 @@
+architecture "Sensor platform"
+about "Sensors send readings through a message broker to a stream processor, which feeds a time series database and an alert service. The stream processor also reads thresholds from a config store."
+
+zone "Our sensor platform"
+  input sensors "Sensors"
+  store broker "Message broker"
+  store config "Config store"
+  service stream "Stream processor" focal "Feeds the database and the alerts"
+  store tsdb "Time series database"
+  service dash "Dashboard"
+  service alert "Alert service"
+
+external sms "SMS provider" "another company"
+
+sensors -> broker "MQTT"
+broker -> stream "READINGS"
+config -> stream "THRESHOLDS"
+stream -> tsdb "WRITE"
+tsdb -> dash "READ"
+stream -> alert "WARNINGS"
+alert -> sms "CALL"
+
+main sensors -> broker -> stream -> tsdb -> dash
+rank broker config
+rank tsdb alert

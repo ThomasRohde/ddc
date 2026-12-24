@@ -1,0 +1,8 @@
+nested "Where the sensor is"
+about "A sensor is in a machine, on a production line, in a factory, in a region, and data is collected at the machine."
+
+level "Region"
+  level "Factory"
+    level "Production line"
+      level "Machine" focal "Where we collect the data"
+        level "Sensor"

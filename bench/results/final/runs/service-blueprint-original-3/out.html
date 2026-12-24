@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel check-in: the wait starts behind the scenes · Service blueprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Service blueprint</p>
+    <h1>Hotel check-in: the wait starts behind the scenes</h1>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1280 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">Hotel check-in: the wait starts behind the scenes</title>
+      <desc id="out-desc">Service blueprint of a hotel check-in in five stages: the guest often waits for the room because housekeeping, below the line of visibility, has not yet reported it clean.</desc>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect x="96" y="232" width="1104" height="144" fill="rgba(45,49,66,0.03)"/>
+      <rect x="96" y="24" width="208" height="48" fill="none" data-stage="arrive"/>
+      <text x="200" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 1</text>
+      <text x="200" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Arrival</text>
+      <rect x="320" y="24" width="208" height="48" fill="none" data-stage="passport"/>
+      <text x="424" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 2</text>
+      <text x="424" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Passport</text>
+      <rect x="544" y="24" width="208" height="48" fill="none" data-stage="wait"/>
+      <text x="648" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 3</text>
+      <text x="648" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Wait</text>
+      <rect x="768" y="24" width="208" height="48" fill="none" data-stage="key"/>
+      <text x="872" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 4</text>
+      <text x="872" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Key</text>
+      <rect x="992" y="24" width="208" height="48" fill="none" data-stage="room"/>
+      <text x="1096" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 5</text>
+      <text x="1096" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Room</text>
+      <line x1="96" y1="152" x2="1200" y2="152" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-role="interaction"/>
+      <line x1="96" y1="232" x2="1200" y2="232" stroke="rgba(45,49,66,0.55)" stroke-width="2" data-role="visibility"/>
+      <line x1="96" y1="312" x2="1200" y2="312" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-role="internal-interaction"/>
+      <g data-layer="customer">
+      <text x="88" y="108" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">CUSTOMER</text>
+      <text x="88" y="122" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">Guest</text>
+      <rect x="96" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="arrive" data-name="Arrives"/>
+      <text x="200" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Arrives</text>
+      <rect x="320" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="passport" data-name="Shows passport"/>
+      <text x="424" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Shows passport</text>
+      <rect x="544" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="wait" data-name="Waits for the room"/>
+      <text x="648" y="108" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Waits for the room</text>
+      <text x="648" y="126" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">often</text>
+      <rect x="768" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="key" data-name="Gets the key"/>
+      <text x="872" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Gets the key</text>
+      <rect x="992" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="room" data-name="Goes to the room"/>
+      <text x="1096" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Goes to the room</text>
+      </g>
+      <g data-layer="frontstage">
+      <text x="88" y="188" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">FRONTSTAGE</text>
+      <text x="88" y="202" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">Receptionist</text>
+      <rect x="96" y="160" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="arrive" data-name="Greets the guest"/>
+      <text x="200" y="196" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Greets the guest</text>
+      <rect x="320" y="160" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="passport" data-name="Checks the booking"/>
+      <text x="424" y="196" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Checks the booking</text>
+      <rect x="544" y="160" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="wait" data-name="—"/>
+      <text x="648" y="196" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="768" y="160" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="key" data-name="Gives the key"/>
+      <text x="872" y="196" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Gives the key</text>
+      <rect x="992" y="160" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="room" data-name="—"/>
+      <text x="1096" y="196" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      </g>
+      <g data-layer="backstage">
+      <text x="88" y="268" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">BACKSTAGE</text>
+      <text x="88" y="282" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">Housekeeping</text>
+      <rect x="96" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="arrive" data-name="—"/>
+      <text x="200" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="320" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="passport" data-name="—"/>
+      <text x="424" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="544" y="240" width="208" height="64" rx="4" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1" data-stage="wait" data-name="Reports the room clean" data-focal="true"/>
+      <text x="648" y="268" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Reports the room clean</text>
+      <text x="648" y="286" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">often not reported yet</text>
+      <rect x="768" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="key" data-name="—"/>
+      <text x="872" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="992" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="room" data-name="—"/>
+      <text x="1096" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      </g>
+      <g data-layer="support">
+      <text x="88" y="340" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">SUPPORT</text>
+      <text x="88" y="354" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">Systems</text>
+      <rect x="96" y="320" width="208" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="arrive" data-name="—"/>
+      <text x="200" y="348" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="320" y="320" width="208" height="48" rx="4" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1" data-stage="passport" data-name="Booking system"/>
+      <text x="424" y="348" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Booking system</text>
+      <rect x="544" y="320" width="208" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="wait" data-name="—"/>
+      <text x="648" y="348" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="768" y="320" width="208" height="48" rx="4" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1" data-stage="key" data-name="Key system"/>
+      <text x="872" y="348" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Key system</text>
+      <rect x="992" y="320" width="208" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="room" data-name="—"/>
+      <text x="1096" y="348" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      </g>
+      <line x1="96" y1="400" x2="1200" y2="400" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <line x1="96" y1="420" x2="124" y2="420" stroke="rgba(45,49,66,0.55)" stroke-width="2"/>
+      <text x="132" y="424" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Line of visibility: the guest sees nothing below it</text>
+      <rect x="424" y="416" width="16" height="8" rx="2" fill="rgba(45,49,66,0.06)" stroke="#4f5d75"/>
+      <text x="448" y="424" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Behind the scenes</text>
+      <rect x="592" y="416" width="16" height="8" rx="2" fill="rgba(191,69,32,0.12)" stroke="#bf4520"/>
+      <text x="616" y="424" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Cause of the wait</text>
+      <text x="760" y="424" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">— No action at this stage</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

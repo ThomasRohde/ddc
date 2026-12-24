@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly cloud costs · Treemap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Cloud costs · one month</p>
+    <h1>Databases grew the most and now take €27k of €100k</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Monthly cloud costs by category</title>
+        <desc id="out-desc">Cloud costs for one month total 100 thousand EUR: Compute 48, Databases 27, Storage 15, Network 6 and Logs 4, with Databases highlighted because they grew the most.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Compute -->
+        <rect x="40" y="40" width="436" height="380" rx="2" fill="#f5f5f5"/>
+        <rect x="40" y="40" width="436" height="380" rx="2" data-share="48" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="56" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Compute</text>
+        <text x="56" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">€48k · 48%</text>
+
+        <!-- Databases -->
+        <rect x="480" y="40" width="244" height="380" rx="2" fill="#f5f5f5"/>
+        <rect x="480" y="40" width="244" height="380" rx="2" data-share="27" fill="rgba(191,69,32,0.16)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="496" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Databases</text>
+        <text x="496" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">€27k · 27%</text>
+        <text x="496" y="108" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Grew the most</text>
+
+        <!-- Storage -->
+        <rect x="728" y="40" width="228" height="224" rx="2" fill="#f5f5f5"/>
+        <rect x="728" y="40" width="228" height="224" rx="2" data-share="15" fill="rgba(45,49,66,0.12)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="744" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Storage</text>
+        <text x="744" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">€15k · 15%</text>
+
+        <!-- Network -->
+        <rect x="728" y="268" width="136" height="152" rx="2" fill="#f5f5f5"/>
+        <rect x="728" y="268" width="136" height="152" rx="2" data-share="6" fill="rgba(45,49,66,0.08)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="744" y="296" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Network</text>
+        <text x="744" y="316" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">€6k · 6%</text>
+
+        <!-- Logs -->
+        <rect x="868" y="268" width="88" height="152" rx="2" fill="#f5f5f5"/>
+        <rect x="868" y="268" width="88" height="152" rx="2" data-share="4" fill="rgba(45,49,66,0.04)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="884" y="296" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Logs</text>
+        <text x="884" y="316" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">€4k · 4%</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="448" x2="956" y2="448" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="40" y="468" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <text x="956" y="468" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">AREA = COST · THOUSAND EUR, ONE MONTH · TOTAL €100K</text>
+        <rect x="40" y="480" width="16" height="10" rx="2" fill="rgba(191,69,32,0.16)" stroke="#bf4520" stroke-width="1"/>
+        <text x="64" y="489" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Databases · grew the most</text>
+        <rect x="240" y="480" width="16" height="10" rx="2" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="264" y="489" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Other categories · stronger contrast is larger</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

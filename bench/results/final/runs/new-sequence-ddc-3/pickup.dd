@@ -1,0 +1,16 @@
+sequence "Parcel pickup: what happens when a code is refused"
+about "The customer enters a code at the locker, and the parcel service confirms it so the door opens, or refuses it so the locker shows a help number."
+
+input customer "Customer"
+service locker "Locker"
+external parcel "Parcel service"
+
+customer -> locker "Enter code"
+locker -> parcel "Check code"
+
+alt "code valid"
+  parcel -> locker "Confirmed" return
+  locker -> customer "Door opens" return
+else "code not valid"
+  parcel -> locker "Refused" return focal "An invalid code leads to a help number"
+  locker -> customer "Help number" return

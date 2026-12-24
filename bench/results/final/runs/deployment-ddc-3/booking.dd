@@ -1,0 +1,16 @@
+deployment "Where the booking site runs"
+about "In the Frankfurt cloud region, a Kubernetes cluster runs three copies of the Web app and two of the Booking API, next to a managed PostgreSQL. A server in our own building runs the Printer agent, which calls the Booking API over a VPN."
+
+zone "Cloud region Frankfurt: Kubernetes cluster"
+  host web "Web app" copies 3
+  host api "Booking API" copies 2 focal "Web app and Printer agent call it"
+zone "Cloud region Frankfurt"
+  host db "PostgreSQL" "MANAGED"
+zone "Our own building"
+  host srv "Server"
+    artifact "Printer agent"
+
+web -> api "calls"
+api -> db "uses"
+srv -> api "calls over VPN"
+main web -> api -> db

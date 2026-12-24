@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life of a print job</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1185px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 948px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">State</p>
+<h1>Life of a print job</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 948 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="job-title job-desc">
+<title id="job-title">Life of a print job</title>
+<desc id="job-desc">A print job waits in a queue, prints, pauses when the paper ends, can fail and go back to the queue, and finishes as Done or Cancelled.</desc>
+<defs><marker id="job-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="196" y1="168" x2="328" y2="168" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<line x1="440" y1="168" x2="592" y2="168" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<path d="M 384,200 L 384,264 Q 384,272 392,272 L 592,272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<path d="M 592,252 L 416,252 Q 408,252 408,244 L 408,200" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<path d="M 384,136 L 384,72 Q 384,64 392,64 L 592,64" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<path d="M 592,44 L 148,44 Q 140,44 140,52 L 140,136" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<path d="M 140,200 L 140,388 Q 140,396 148,396 L 812,396" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<path d="M 648,304 L 648,368 Q 648,376 656,376 L 812,376" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<line x1="44" y1="168" x2="84" y2="168" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<line x1="704" y1="168" x2="744" y2="168" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<line x1="868" y1="344" x2="868" y2="304" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#job-arrow)"/>
+<rect x="208" y="149" width="100" height="12" rx="2" fill="#f5f5f5"/>
+<text x="258" y="158" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PRINTER IS FREE</text>
+<rect x="458" y="149" width="108" height="12" rx="2" fill="#f5f5f5"/>
+<text x="512" y="158" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LAST PAGE IS OUT</text>
+<rect x="448" y="279" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="484" y="288" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PAPER ENDS</text>
+<rect x="434" y="233" width="128" height="12" rx="2" fill="#f5f5f5"/>
+<text x="498" y="242" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SOMEBODY ADDS PAPER</text>
+<rect x="440" y="71" width="88" height="12" rx="2" fill="#f5f5f5"/>
+<text x="484" y="80" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PRINTER ERROR</text>
+<rect x="310" y="25" width="108" height="12" rx="2" fill="#f5f5f5"/>
+<text x="364" y="34" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">USER TRIES AGAIN</text>
+<rect x="430" y="377" width="84" height="12" rx="2" fill="#f5f5f5"/>
+<text x="472" y="386" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">USER CANCELS</text>
+<rect x="684" y="357" width="84" height="12" rx="2" fill="#f5f5f5"/>
+<text x="726" y="366" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">USER CANCELS</text>
+<rect x="84" y="136" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="140" y="173" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Queued</text>
+<rect x="328" y="136" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="384" y="173" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Printing</text>
+<rect x="592" y="240" width="112" height="64" rx="6" fill="#f5f5f5"/><rect x="592" y="240" width="112" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="648" y="277" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Paused</text>
+<rect x="592" y="32" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="648" y="69" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Failed</text>
+<rect x="592" y="136" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="648" y="173" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Done</text>
+<rect x="812" y="344" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="868" y="381" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cancelled</text>
+<circle cx="38" cy="168" r="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<circle cx="752" cy="168" r="8" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="752" cy="168" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<circle cx="868" cy="296" r="8" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="868" cy="296" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="592" y="228" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">Waits until somebody adds paper</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

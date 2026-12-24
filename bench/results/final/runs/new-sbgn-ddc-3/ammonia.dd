@@ -1,0 +1,19 @@
+sbgn "Ammonia removal in the liver cell"
+about "In a liver cell, glutamine synthetase catalyses the reaction of glutamate, ammonia and ATP to glutamine and ADP."
+
+compartment "Liver cell"
+  molecule glu "Glutamate"
+  molecule nh3 "Ammonia"
+  molecule atp "ATP"
+  molecule gs "Glutamine synthetase" "enzyme" protein
+  process v1 "Glutamine synthesis" focal "Takes ammonia away"
+  molecule gln "Glutamine"
+  molecule adp "ADP"
+
+glu -> v1
+nh3 -> v1
+atp -> v1
+gs -> v1 modulates
+v1 -> gln
+v1 -> adp
+main nh3 -> v1 -> gln

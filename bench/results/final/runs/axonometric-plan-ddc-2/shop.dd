@@ -1,0 +1,11 @@
+axonometric-plan "Small shop: the stock room"
+about "A shop floor of 600 by 400 cm: a sales room with a counter on the left, and a stock room with two shelves on the right, with a 10 cm wall between them."
+unit "cm"
+plate 600 400
+
+room "Sales room" "390 × 400 cm" at 0 0 size 390 400
+  box "Counter" at 135 175 size 120 50
+room "Stock room" "200 × 400 cm" at 400 0 size 200 400 focal "Holds the two shelves"
+  rack "Shelf 1" at 560 20 size 40 160
+  rack "Shelf 2" at 560 220 size 40 160
+wall at 390 0 to 400 400

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When the parcel code is refused</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1024px; width: 100%; min-width: 0; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    svg { width: 100%; min-width: 1024px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sequence · Parcel pickup</p>
+    <h1>When the parcel code is refused</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1024 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">When the parcel code is refused</title>
+        <desc id="out-desc">The Locker asks the Parcel service to check the code the Customer enters; a valid code is confirmed and the door opens, while a code that is not valid is refused and the Locker shows a help number.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <line x1="176" y1="104" x2="176" y2="616" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="512" y1="104" x2="512" y2="616" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="848" y1="104" x2="848" y2="616" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- alt fragment -->
+        <rect x="40" y="248" width="944" height="352" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)"/>
+        <rect x="40" y="248" width="40" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)"/>
+        <text x="60" y="259" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+        <line x1="48" y1="416" x2="976" y2="416" stroke="rgba(45,49,66,0.30)" stroke-dasharray="4,3"/>
+        <text x="52" y="288" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">[valid]</text>
+        <text x="52" y="444" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">[not valid]</text>
+        <!-- activation bars -->
+        <rect x="508" y="160" width="8" height="400" fill="#f5f5f5"/><rect x="508" y="160" width="8" height="400" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <rect x="844" y="216" width="8" height="272" fill="#f5f5f5"/><rect x="844" y="216" width="8" height="272" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- messages -->
+        <line x1="176" y1="160" x2="507" y2="160" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="296" y="136" width="96" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="344" y="148" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ENTER CODE</text>
+        <line x1="516" y1="216" x2="843" y2="216" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="632" y="192" width="96" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="680" y="204" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHECK CODE</text>
+        <line x1="844" y1="316" x2="517" y2="316" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="624" y="292" width="112" height="16" rx="2" fill="#f1f1f1"/>
+        <text x="680" y="304" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONFIRM CODE</text>
+        <path d="M 516 348 H 544 A 8 8 0 0 1 552 356 V 372 A 8 8 0 0 1 544 380 H 517" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="564" y="368" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">OPEN DOOR</text>
+        <line x1="844" y1="488" x2="517" y2="488" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+        <rect x="628" y="464" width="104" height="16" rx="2" fill="#f1f1f1"/>
+        <text x="680" y="476" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REFUSE CODE</text>
+        <line x1="508" y1="560" x2="177" y2="560" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="292" y="536" width="104" height="16" rx="2" fill="#f1f1f1"/>
+        <text x="344" y="548" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HELP NUMBER</text>
+        <!-- callout -->
+        <path d="M 680 632 Q 696 564 680 496" fill="none" stroke="rgba(191,69,32,0.50)" stroke-dasharray="4,3"/><circle cx="680" cy="496" r="2" fill="#bf4520"/>
+        <text x="680" y="652" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="middle">The code is not valid, so the door stays closed and the Locker shows a help number.</text>
+        <!-- participants -->
+        <rect x="76" y="40" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="76" y="40" width="200" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/>
+        <text x="176" y="78" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer</text>
+        <rect x="412" y="40" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="412" y="40" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <text x="512" y="78" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Locker</text>
+        <rect x="748" y="40" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="748" y="40" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <text x="848" y="78" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Parcel service</text>
+        <!-- legend -->
+        <line x1="40" y1="688" x2="984" y2="688" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="720" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <line x1="128" y1="716" x2="164" y2="716" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="174" y="720" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Request or action</text>
+        <line x1="320" y1="716" x2="356" y2="716" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="366" y="720" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Answer</text>
+        <line x1="456" y1="716" x2="492" y2="716" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/><text x="502" y="720" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Refusal</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

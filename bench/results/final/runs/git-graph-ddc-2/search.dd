@@ -1,0 +1,11 @@
+git-graph "Search merged into main for v1.4"
+about "The search branch starts after Login, gets two commits, and is merged into main with the tag v1.4 after a typo fix on main."
+
+branch main "main"
+commit start "Start" on main
+commit login "Login" on main
+branch search "search" from login
+commit index "Index" on search
+commit typo "Fix typo" on main
+commit ranking "Ranking" on search
+merge m1 "Merge search" on main from ranking tag "v1.4" focal "Brings search into main"

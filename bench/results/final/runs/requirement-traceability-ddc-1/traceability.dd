@@ -1,0 +1,11 @@
+requirement-traceability "The login log requirement has no test"
+about "Three requirements each have a design. R1 and R2 have a test, and R3 has none."
+
+requirement "R1" "Users can reset a password" source "Not given"
+  satisfied "D1" "Reset by email"
+  verified "T1" "Reset link works"
+requirement "R2" "Sessions end after 15 minutes" source "Not given"
+  satisfied "D2" "Session timer"
+  verified "T2" "Session ends"
+requirement "R3" "All logins are logged" source "Not given" focal "No test yet"
+  satisfied "D3" "Audit log"
