@@ -1,0 +1,18 @@
+state "Life of a support ticket"
+about "A ticket goes from New to Open, Solved and Closed, and time is lost while it waits for the customer."
+
+state new "New" initial
+state open "Open"
+state spam "Spam" final
+state waiting "Waiting" focal "Where we lose time"
+state solved "Solved"
+state closed "Closed" final
+
+new -> open "agent takes it"
+open -> waiting "we ask the customer"
+waiting -> open "customer answers" return
+open -> solved "fixed"
+solved -> open "customer replies" return
+solved -> closed "after 7 days"
+new -> spam
+main new -> open -> solved -> closed

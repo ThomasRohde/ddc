@@ -1,0 +1,13 @@
+architecture "Detail: Payment"
+about "In the shop backend, the Basket service calls the Payment service, which calls an external Card network."
+
+zone "Shop backend"
+  service basket "Basket"
+  service pay "Payment"
+
+external card "Card network"
+
+basket -> pay
+pay -> card
+
+main basket -> pay -> card

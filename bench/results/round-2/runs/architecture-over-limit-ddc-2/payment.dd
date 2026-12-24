@@ -1,0 +1,11 @@
+architecture "Payment detail"
+about "Basket calls the Payment service, which calls an external Card network."
+
+service basket "Basket"
+service pay "Payment"
+external card "Card network"
+
+basket -> pay
+pay -> card
+
+main basket -> pay -> card

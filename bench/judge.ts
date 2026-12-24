@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { cases, readStream, type Run } from './common.ts';
+import { cases, here, readStream, type Run } from './common.ts';
 
 const { values: o } = parseArgs({ options: { original: { type: 'string' }, out: { type: 'string', default: 'bench-out' }, model: { type: 'string', default: 'claude-opus-5-6' }, python: { type: 'string', default: 'python3' } } });
 if (!o.original) { console.error('Give --original <folder>: the clone of diagram-design'); process.exit(2); }
@@ -15,7 +15,7 @@ const schema = JSON.stringify({ type: 'object', additionalProperties: false, req
 
 function render(run: Run): string {
   const png = path.join(out, 'png', `${run.id}.png`); fs.mkdirSync(path.dirname(png), { recursive: true });
-  if (!fs.existsSync(png)) { const r = spawnSync(o.python, [path.join(o.original!, 'skills/diagram-design/scripts/export_png.py'), path.join(out, 'runs', run.id, 'out.html'), png, '1.5'], { encoding: 'utf8' }); if (r.status) throw new Error(`${run.id}: ${r.stderr || r.error}`); }
+  if (!fs.existsSync(png)) { const r = spawnSync(o.python, [path.join(here, 'render.py'), path.join(out, 'runs', run.id, 'out.html'), png, '1.5'], { encoding: 'utf8' }); if (r.status) throw new Error(`${run.id}: ${r.stderr || r.error}`); }
   return png;
 }
 
@@ -26,7 +26,7 @@ for (const a of runs.filter(r => r.ok && r.side === 'original')) {
     const id = `${A.id}|${B.id}`; if (old.includes(JSON.stringify(id))) continue;
     const dir = path.join(out, 'pair'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
     fs.copyFileSync(render(A), path.join(dir, 'A.png')); fs.copyFileSync(render(B), path.join(dir, 'B.png'));
-    const prompt = `Two people drew a diagram for the same request. Look at A.png and B.png in the current folder, and judge them strictly.
+    const prompt = `Two people drew a diagram for the same request. Look at A.png and B.png in the current folder, and judge them strictly. A picture can have more than one drawing, such as an overview and a detail.
 
 The request: ${c.brief}${edit ? `\nThen this change: ${edit.brief}` : ''}
 
@@ -34,7 +34,7 @@ Give each picture 1 (bad) to 5 (very good) for:
 - correct: it has all the facts of the request, and no invented or changed facts. A part that is put together with another part or left out is a loss.
 - readable: a reader understands it quickly. Look for text that is cut, small or on a line, for lines that cross or are hard to follow, and for bad use of space.
 - look: it looks well made.
-List each defect that you can see, in a few words. Then say which picture you would give to the reader. The title is not in the pictures, so ignore that. Do not guess how the pictures were made.`;
+List each defect that you can see, in a few words. Then say which picture you would give to the reader. The title and the headings are not in the pictures, so ignore that. Do not guess how the pictures were made.`;
     const r = spawnSync('claude', ['-p', '--model', o.model, '--effort', 'medium', '--output-format', 'stream-json', '--verbose', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence', '--permission-prompts', 'none', '--tools', 'Read', '--allowedTools', 'Read', '--json-schema', schema], { cwd: dir, input: prompt, encoding: 'utf8', maxBuffer: 1e9 });
     const end = r.stdout.split('\n').filter(l => l.includes('"type":"result"')).map(l => JSON.parse(l)).at(-1);
     if (!end?.structured_output) { console.log(`${id}: no answer. ${end?.result ?? r.stderr}`); continue; }
