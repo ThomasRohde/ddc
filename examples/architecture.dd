@@ -2,7 +2,7 @@ architecture "Payments platform"
 about "A web client calls a gateway. The gateway sends payments to the core services."
 
 input web "Web client" "browser"
-service gw "API gateway" "https:443" focal
+service gw "API gateway" "https:443" focal "The only way in"
 
 zone "Core services"
   service pay "Payments" "java:8080"

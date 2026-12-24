@@ -31,7 +31,7 @@
 <rect x="104" y="446" width="16" height="8" fill="rgba(242,247,253,0.62)"/>
 <text x="132" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="API" data-total="44">API · 44 hours</text>
 <rect x="248" y="446" width="16" height="8" fill="#ffd166"/>
-<text x="276" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Mobile" data-total="74">Mobile · 74 hours</text>
-<rect x="412" y="446" width="16" height="8" fill="rgba(242,247,253,0.78)"/>
-<text x="440" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Web" data-total="54">Web · 54 hours</text>
+<text x="276" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Mobile" data-total="74">Mobile · 74 hours. Most of the growth</text>
+<rect x="528" y="446" width="16" height="8" fill="rgba(242,247,253,0.78)"/>
+<text x="556" y="453" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" data-layer="Web" data-total="54">Web · 54 hours</text>
 </svg>

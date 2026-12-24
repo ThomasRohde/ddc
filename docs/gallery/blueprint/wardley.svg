@@ -32,17 +32,15 @@
 <text x="700" y="317" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">LLM API</text>
 <rect x="862" y="430" width="82" height="14" rx="2" fill="#173a63"/>
 <text x="865" y="441" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">GPU compute</text>
-<circle cx="452" cy="70" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="652" cy="134" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="372" cy="242" r="6" fill="#173a63" stroke="#ffd166" stroke-width="1"/>
-<circle cx="692" cy="329" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1"/>
-<circle cx="852" cy="437" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="452" cy="70" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="652" cy="134" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="372" cy="242" r="6" fill="#173a63" stroke="#ffd166" stroke-width="1.5"/>
+<circle cx="692" cy="329" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="852" cy="437" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
 <line x1="24" y1="552" x2="956" y2="552" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="577" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<circle cx="110" cy="574" r="6" fill="#173a63" stroke="#f2f7fd" stroke-width="1"/>
-<text x="132" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Component</text>
-<line x1="212" y1="574" x2="240" y2="574" stroke="#f2f7fd" stroke-width="1"/>
-<text x="248" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Needs</text>
-<line x1="304" y1="574" x2="332" y2="574" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
-<text x="340" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Moves to</text>
+<line x1="96" y1="574" x2="124" y2="574" stroke="#f2f7fd" stroke-width="1"/>
+<text x="132" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Needs</text>
+<line x1="188" y1="574" x2="216" y2="574" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#wardley-arrow)"/>
+<text x="224" y="577" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Moves to</text>
 </svg>

@@ -31,9 +31,9 @@
 <line x1="24" y1="408" x2="568" y2="408" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="433" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="100" y="424" width="20" height="12" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
-<text x="132" y="433" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important step</text>
-<line x1="268" y1="430" x2="296" y2="430" stroke="#ffd166" stroke-width="1.6" marker-end="url(#swimlane-arrow1)"/>
-<text x="304" y="433" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important handoff</text>
-<line x1="460" y1="430" x2="488" y2="430" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#swimlane-arrow)"/>
-<text x="496" y="433" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
+<text x="132" y="433" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Both reviews end here</text>
+<line x1="280" y1="430" x2="308" y2="430" stroke="#ffd166" stroke-width="1.6" marker-end="url(#swimlane-arrow1)"/>
+<text x="316" y="433" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important handoff</text>
+<line x1="472" y1="430" x2="500" y2="430" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#swimlane-arrow)"/>
+<text x="508" y="433" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
 </svg>

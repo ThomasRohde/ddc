@@ -6,11 +6,13 @@ export type Box = { x: number; y: number; w: number; h: number };
 
 export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step',
   'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'process', 'sink', 'compartment', 'tag',
-  'terminal', 'decision', 'hub', 'stage', 'band', 'artifact'] as const;
-export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule'] as const;
-export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip'] as const;
-/** Shapes that are not boxes: bands, layers, the faces of a solid, and dots. */
-export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring', 'symbol', 'symbolFull'] as const;
+  'terminal', 'decision', 'hub', 'stage', 'band', 'artifact',
+  'column', 'cell', 'tile', 'unit', 'blank', 'region', 'card'] as const;
+export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke'] as const;
+export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName'] as const;
+/** Shapes that are not boxes: bands, layers, the faces of a solid, dots, and the curves and areas of a chart. */
+export const AREA_ROLES = ['ribbon', 'layer', 'solid', 'left', 'right', 'edge', 'floor', 'road', 'dot', 'ring',
+  'curve', 'ranks', 'wash', 'ridge', 'web', 'orbit', 'point', 'bubble', 'speck', 'clear', 'symbol', 'symbolFull'] as const;
 export type BoxRole = typeof BOX_ROLES[number];
 export type AreaRole = typeof AREA_ROLES[number];
 export type LineRole = typeof LINE_ROLES[number];
@@ -19,15 +21,15 @@ export type TextRole = typeof TEXT_ROLES[number];
 /** Values that the drawing repeats as `data-` attributes, so that a checker can read them. */
 export type Data = Record<string, string>;
 
-export type BoxMark = { t: 'box'; role: BoxRole; box: Box; focal?: boolean; optional?: boolean; name?: string[]; sub?: string[]; /** The kind of the node, in its corner. */ tag?: string; /** A short value in the top right corner, such as x3. */ badge?: string; /** Height at the bottom that the layout uses for other marks, so the name stays above it. */ foot?: number; group?: Data; data?: Data; /** Takes the colour of an area, for the legend. */ area?: { area: AreaRole; focal?: boolean; tone?: number } };
+export type BoxMark = { t: 'box'; role: BoxRole; box: Box; focal?: boolean; optional?: boolean; name?: string[]; sub?: string[]; /** The kind of the node, in its corner. */ tag?: string; /** A short value in the top right corner, such as x3. */ badge?: string; /** Height at the bottom that the layout uses for other marks, so the name stays above it. */ foot?: number; /** From 0 to 1: how strong the fill is, between `fill` and `deep` of the style. */ level?: number; group?: Data; data?: Data; /** Takes the colour of an area, for the legend. */ area?: { area: AreaRole; focal?: boolean; tone?: number; series?: number } };
 export type LineMark = { t: 'line'; role: LineRole; points: Pt[]; focal?: boolean; arrow?: boolean; /** The mark at the end is a circle, or there is an arrowhead at each end. */ head?: 'circle' | 'both'; hops?: Pt[]; /** A curve between two points: a part of an ellipse, clockwise. */ arc?: { rx: number; ry: number }; /** A straight line to the centre of a loop. It can slope. */ spoke?: boolean; data?: Data };
 export type TextMark = { t: 'text'; role: TextRole; text: string; at: Pt; anchor?: 'start' | 'middle' | 'end'; focal?: boolean; 
-  /** An area below the text that hides the lines, and the boxes that this area is in. */ mask?: Box; on?: BoxRole[]; data?: Data; /** The text is in this box, so it takes the text colour of the box. */ in?: { role: BoxRole; focal?: boolean } };
+  /** An area below the text that hides the lines, and the boxes that this area is in. */ mask?: Box; on?: BoxRole[]; data?: Data; /** The text is in this box, so it takes the text colour of the box. */ in?: { role: BoxRole; focal?: boolean; level?: number } };
 /** A path with absolute commands, for example ['M', 0, 0], ['L', 10, 0], ['Z']. */
 export type Path = [cmd: 'M' | 'L' | 'C' | 'A' | 'Z', ...numbers: number[]][];
-/** `tone`: the place of a layer in the `tones` of the style, for layers that need different colours. */
-export type AreaMark = { t: 'area'; role: AreaRole; path: Path; focal?: boolean; tone?: number; data?: Data };
-export type CircleMark = { t: 'circle'; role: AreaRole; at: Pt; r: number; focal?: boolean; data?: Data };
+/** `tone`: the place of a layer in the `tones` of the style, for layers that need different colours. `series`: the place of a line in the `series` colours. */
+export type AreaMark = { t: 'area'; role: AreaRole; path: Path; focal?: boolean; tone?: number; series?: number; /** Height of the line that the shape stands on, for a checker. It moves with the shape. */ base?: number; data?: Data };
+export type CircleMark = { t: 'circle'; role: AreaRole; at: Pt; r: number; focal?: boolean; series?: number; data?: Data };
 /** Marks that belong together. `origin` is a point that a checker needs. It moves with the marks. `at`: the marks have their own coordinates, and this is their zero point. */
 export type GroupMark = { t: 'group'; data: Data; origin?: Pt; at?: Pt; marks: Mark[] };
 export type Mark = BoxMark | LineMark | TextMark | AreaMark | CircleMark | GroupMark;
@@ -41,7 +43,7 @@ export function move(m: Mark, dx: number, dy: number): Mark {
   const b = (x: Box): Box => ({ ...x, x: x.x + dx, y: x.y + dy }), p = (q: { x: number; y: number }) => ({ x: q.x + dx, y: q.y + dy });
   if (m.t === 'group') return m.at ? { ...m, at: p(m.at) } : { ...m, origin: m.origin && p(m.origin), marks: m.marks.map(q => move(q, dx, dy)) };
   if (m.t === 'circle') return { ...m, at: p(m.at) };
-  if (m.t === 'area') return { ...m, path: m.path.map(([c, ...v]) => c === 'A' ? [c, ...v.slice(0, 5), v[5] + dx, v[6] + dy] : [c, ...v.map((n, i) => n + (i % 2 ? dy : dx))]) };
+  if (m.t === 'area') return { ...m, base: m.base === undefined ? undefined : m.base + dy, path: m.path.map(([c, ...v]) => c === 'A' ? [c, ...v.slice(0, 5), v[5] + dx, v[6] + dy] : [c, ...v.map((n, i) => n + (i % 2 ? dy : dx))]) };
   return m.t === 'box' ? { ...m, box: b(m.box) } : m.t === 'line' ? { ...m, points: m.points.map(p), hops: m.hops?.map(p) } : { ...m, at: p(m.at), mask: m.mask && b(m.mask) };
 }
 /** The marks of a group with its own coordinates, in the coordinates of the drawing. */

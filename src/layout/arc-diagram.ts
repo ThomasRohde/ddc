@@ -22,5 +22,5 @@ export function arcDiagram(m: Model, style: Style): Drawing {
   const top1 = arcs.find(q => isFocal(q.l)); if (top1) legend.push({ line: top1.back ? 'return' : 'flow', focal: true, text: 'Most important' });
   if (some(q => !isFocal(q.l) && !q.back)) legend.push({ line: 'flow', plain: true, text: 'The left item uses the right item' });
   if (some(q => !isFocal(q.l) && q.back)) legend.push({ line: 'return', text: 'Goes back' });
-  return { marks, area: { x: -half, y: y0, w: x(list.length - 1) + 2 * half, h: 30 + (Math.max(...names.map(n => n.length)) - 1) * lh - y0 }, legend };
+  return { marks, area: { x: -half, y: y0, w: x(list.length - 1) + 2 * half, h: 30 + (Math.max(...names.map(n => n.length)) - 1) * lh - y0 }, legend, notes: arcs.map(q => ({ line: q.l.line, at: { x: x(q.lo) + q.span * step / 2 - 1, y: -q.span * step / 2, w: 2, h: 2 } })) };
 }

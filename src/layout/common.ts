@@ -5,8 +5,8 @@ import { lineHeight, textLength, textWidth, type Style } from '../style.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
-export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Data; crowded?: number; warnings?: string[]; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
-export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The end is a symbol, and the start if it is a diamond. */ symbol?: Symbol; plain?: boolean } | { ring: true; focal?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; data?: Data } | { chip: string });
+export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; data?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. */ notes?: { line: number; at: Box }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
+export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean; level?: number } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The end is a symbol, and the start if it is a diamond. */ symbol?: Symbol; plain?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
 /** Baseline of a text that is in the middle of `y`..`y + h`. */
@@ -30,11 +30,15 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   if (legend) {
     const out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', 'Legend') + 28), key = 28; let x = left, y = height + 16;
     out.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', 'Legend', MARGIN, middle(style, 'legendTitle', y, 12)));
-    for (const e of d.legend) { const w = key + 8 + textLength(style, 'legend', e.text);
-      if (x > left && x + w > width - MARGIN) { x = left; y += lh; }
-      if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional });
+    // The rows get almost the same length, so that no entry is alone on the last row.
+    const size = (e: LegendEntry) => key + 8 + textLength(style, 'legend', e.text), rows = (max: number) => { let n = 1, x = 0; for (const e of d.legend) { if (x && x + size(e) > max) { n++; x = 0; } x += snap(size(e) + 24); } return n; };
+    let max = width - MARGIN - left; const least = Math.max(...d.legend.map(size)), n = rows(max); while (n > 1 && max - 8 >= least && rows(max - 8) === n) max -= 8;
+    for (const e of d.legend) { const w = size(e);
+      if (x > left && x + w > left + max) { x = left; y += lh; }
+      if ('box' in e) out.push({ t: 'box', role: e.box, box: { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional, level: e.level });
+      else if ('dot' in e) out.push({ t: 'circle', role: e.dot, at: { x: x + 16, y: y + 6 }, r: 5, focal: e.focal });
+      else if ('mark' in e) out.push({ t: 'line', role: e.mark, points: e.mark === 'median' ? [{ x: x + 16, y: y - 1 }, { x: x + 16, y: y + 13 }] : [{ x: x + 2, y: y + 6 }, { x: x + key, y: y + 6 }] });
       else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !e.symbol && !e.plain && !['peering', 'marker'].includes(e.line), head: e.head, focal: e.focal }, ...(e.symbol ? [e.symbol.startsWith('diamond') ? symbol(e.symbol, { x, y: y + 6 }, { x: x + key, y: y + 6 }, e.focal) : symbol(e.symbol, { x: x + key, y: y + 6 }, { x, y: y + 6 }, e.focal)] : []));
-      else if ('ring' in e) out.push({ t: 'circle', role: 'ring', at: { x: x + key / 2, y: y + 6 }, r: 6, focal: e.focal });
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
       else out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
       out.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12), 'area' in e && e.data ? { data: e.data } : {})); x += snap(w + 24); }

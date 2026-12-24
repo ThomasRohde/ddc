@@ -4,6 +4,6 @@ about "Each pass through five steps improves one shared record."
 hub "Shared memory" "one record"
 station "Capture" "signals in" writes "SIGNALS"
 station "Research" "find evidence"
-station "Decide" "a person approves" focal
+station "Decide" "a person approves" focal "The only manual step"
 station "Act" "work ships" writes "OUTCOMES"
 station "Learn" "update the playbook"

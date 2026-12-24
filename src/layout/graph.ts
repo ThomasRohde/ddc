@@ -35,8 +35,8 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
 
   // Corridors between columns. A label on an arrow to the next column must fit there.
   const gapX = Array.from({ length: C - 1 }, (_, c) => { let w = 44;
-    const pads = need('c1', c) + need('c0', c + 1);
-    for (const e of g.edges) { const a = Math.min(col[e.from], col[e.to]), b = Math.max(col[e.from], col[e.to]); if (!e.label && !e.ends || a > c || b <= c) continue; const own = (e.heads ?? [0, 0]).reduce((s, v) => s + v, 0) + (e.ends ?? []).reduce((s, t) => s + (t ? size(t) + 4 : 0), 0), size0 = (e.label ? size(e.label) : 0) + own + style.shape.head + 16; if (b === a + 1 || c === a && ri[e.from] !== ri[e.to]) w = Math.max(w, size0 - pads); }
+    const pads = need('c1', c) + need('c0', c + 1);           // if there are borders of groups, the label must fit between them
+    for (const e of g.edges) { const a = Math.min(col[e.from], col[e.to]), b = Math.max(col[e.from], col[e.to]); if (!e.label && !e.ends || a > c || b <= c) continue; const own = (e.heads ?? [0, 0]).reduce((s, v) => s + v, 0) + (e.ends ?? []).reduce((s, t) => s + (t ? size(t) + 4 : 0), 0), size0 = (e.label ? size(e.label) : 0) + own + style.shape.head + 16; if (b === a + 1 || c === a && ri[e.from] !== ri[e.to]) w = Math.max(w, pads ? size0 - 8 : size0); }
     for (const p of g.peerings) if (Math.max(box[p.a].c1, box[p.b].c1) > c && Math.min(box[p.a].c1, box[p.b].c1) === c) w = Math.max(w, p.label ? labelSize(style, 'label', p.label).w + 16 : 40);
     const own = g.edges.filter(e => e.out && (e.from === e.to ? col[e.from] === c || col[e.from] === c + 1 : Math.min(col[e.from], col[e.to]) <= c && Math.max(col[e.from], col[e.to]) > c)).length;       // arrows between rows of tables
     const bends = g.edges.filter(e => !e.out && ri[e.from] !== ri[e.to] && Math.min(col[e.from], col[e.to]) === c && Math.max(col[e.from], col[e.to]) > c).length;

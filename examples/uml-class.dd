@@ -3,7 +3,7 @@ about "Card and invoice are two kinds of payment method. A checkout uses one of 
 
 interface method "PaymentMethod"
   method "+ pay(amount: Money): Receipt"
-class card "CardPayment" focal
+class card "CardPayment" focal "New in version 2"
   field "- token: string"
   method "+ pay(amount: Money): Receipt"
 class invoice "InvoicePayment"

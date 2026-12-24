@@ -17,12 +17,13 @@ export function medallion(m: Model, style: Style): Drawing {
     marks.push({ t: 'box', role: 'table', box: { x: X, y: 0, w, h: height }, optional: dashed(t) }, { t: 'box', role: 'header', box: { x: X + 1, y: 1, w: w - 2, h: HEAD - 1 }, focal });
     let y = (HEAD - text.name.length * nh - text.sub.length * sh - (text.sub.length ? 4 : 0)) / 2; for (const l of text.name) { marks.push(textMark('name', l, cx, Math.round(y + nh * 0.78), { anchor: 'middle', in: into })); y += nh; } y += 4; for (const l of text.sub) { marks.push(textMark('sub', l, cx, Math.round(y + sh * 0.78), { anchor: 'middle', in: into })); y += sh; }
     y = HEAD; rows.forEach((r, k) => { marks.push(rule(y)); if (k) y += 1; if (r.cells[i].length) { marks.push(textMark('zone', r.title, X + PAD, Math.round(y + 6 + zh * 0.75))); r.cells[i].forEach((l, j) => marks.push(textMark('sub', l, X + PAD, Math.round(y + 6 + zh + (j + 0.78) * sh)))); } y += r.h; }); });
-  let bottom = height; const right = x(tiers.length - 1) + w, paths = items(m, 'path');
+  // The reason for the focus is below its tier.
+  const gap = GAP + (tiers.some(t => t.props.why) ? 20 : 0); let bottom = height; const right = x(tiers.length - 1) + w, paths = items(m, 'path');
   if (paths.length) { const each = (right - GAP * (paths.length - 1)) / paths.length, tag = Math.max(...paths.map(p => textWidth(style, 'zone', p.args[0]))) + 20, lines = paths.map(p => wrap(style, 'category', p.args[1], each - tag - 2 * PAD)), lh = lineHeight(style, 'category'), h = snap(Math.max(...lines.map(l => l.length)) * lh + 24);
-    paths.forEach((p, i) => { const b = { x: Math.round(i * (each + GAP)), y: height + GAP, w: Math.round(each), h }; marks.push({ t: 'box', role: 'band', box: b }, textMark('zone', p.args[0], b.x + PAD, middle(style, 'zone', b.y, h))); lines[i].forEach((l, k) => marks.push(textMark('category', l, b.x + PAD + tag, middle(style, 'category', b.y + (h - lines[i].length * lh) / 2 + k * lh, lh)))); }); bottom += GAP + h; }
+    paths.forEach((p, i) => { const b = { x: Math.round(i * (each + GAP)), y: height + gap, w: Math.round(each), h }; marks.push({ t: 'box', role: 'band', box: b }, textMark('zone', p.args[0], b.x + PAD, middle(style, 'zone', b.y, h))); lines[i].forEach((l, k) => marks.push(textMark('category', l, b.x + PAD + tag, middle(style, 'category', b.y + (h - lines[i].length * lh) / 2 + k * lh, lh)))); }); bottom += gap + h; }
   const legend: LegendEntry[] = [];
   if (tiers.some(isFocal)) legend.push({ box: 'header', focal: true, text: 'Most important' }); else if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important' });
   if (tiers.some(dashed)) legend.push({ box: 'table', optional: true, text: 'Archive' });
   if (m.links.some(l => l.flags.has('async'))) legend.push({ line: 'async', text: 'Moves later' });
-  return { marks, area: { x: 0, y: m.links.length ? -RY - 4 : 0, w: right, h: bottom + (m.links.length ? RY + 4 : 0) }, legend };
+  return { marks, area: { x: 0, y: m.links.length ? -RY - 4 : 0, w: right, h: bottom + (m.links.length ? RY + 4 : 0) }, legend, notes: tiers.map((t, i) => ({ line: t.line, at: { x: x(i), y: 0, w, h: height } })) };
 }

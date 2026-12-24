@@ -30,6 +30,6 @@ export function wardley(m: Model, style: Style): Drawing {
     // The area behind the name hides a line that goes through it.
     text[i].name.forEach((t, k) => { marks.push(textMark('category', t, x, Math.round(y + nh * 0.78), { anchor, mask: k ? undefined : b })); y += nh; }); for (const t of text[i].sub) { marks.push(textMark('sub', t, x, Math.round(y + sh * 0.78), { anchor })); y += sh; } });
   at.forEach((p, i) => marks.push({ t: 'circle', role: 'ring', at: p, r: R, focal: !!goal[i] }));
-  const legend: LegendEntry[] = [{ ring: true, text: 'Component' }]; if (links.length) legend.push({ line: 'flow', plain: true, text: 'Needs' }); if (moves.length) legend.push({ line: 'return', focal: true, text: 'Moves to' });
+  const legend: LegendEntry[] = []; if (links.length) legend.push({ line: 'flow', plain: true, text: 'Needs' }); if (moves.length) legend.push({ line: 'return', focal: true, text: 'Moves to' });
   const top = Math.min(-pad, ...pick.map(b => b.y)); return { marks, area: { x: -pad - side, y: top, w: W + 2 * pad + side, h: H + pad + 24 - top }, legend };
 }

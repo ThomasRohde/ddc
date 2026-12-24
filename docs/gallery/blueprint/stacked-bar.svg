@@ -1,0 +1,43 @@
+<svg viewBox="0 0 612 428" width="612" height="428" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stacked-bar-title stacked-bar-desc">
+<title id="stacked-bar-title">Cloud cost by quarter</title>
+<desc id="stacked-bar-desc">The total increases because storage increases.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="stacked-bar-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#stacked-bar-bg)"/>
+<text x="22" y="35" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">DKK THOUSAND</text>
+<line x1="52" y1="372" x2="524" y2="372" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<text x="42" y="375" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="52" y1="292" x2="524" y2="292" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="42" y="295" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="100">100</text>
+<line x1="52" y1="212" x2="524" y2="212" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="42" y="215" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="200">200</text>
+<line x1="52" y1="132" x2="524" y2="132" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="42" y="135" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="300">300</text>
+<line x1="52" y1="52" x2="524" y2="52" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="42" y="55" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="400">400</text>
+<rect x="88" y="212" width="96" height="160" fill="#173a63"/><rect x="88" y="212" width="96" height="160" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-part="Compute" data-value="200" data-name="Q1"/>
+<text x="136" y="295" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">200</text>
+<rect x="88" y="148" width="96" height="64" fill="#173a63"/><rect x="88" y="148" width="96" height="64" fill="rgba(242,247,253,0.1)" stroke="#f2f7fd" stroke-width="1" data-part="Storage" data-value="80" data-name="Q1"/>
+<text x="136" y="183" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">80</text>
+<rect x="122.5" y="130" width="27" height="13" rx="2" fill="#173a63"/>
+<text x="136" y="140" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">280</text>
+<text x="136" y="395" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Q1</text>
+<rect x="240" y="204" width="96" height="168" fill="#173a63"/><rect x="240" y="204" width="96" height="168" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-part="Compute" data-value="210" data-name="Q2"/>
+<text x="288" y="291" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">210</text>
+<rect x="240" y="108" width="96" height="96" fill="#173a63"/><rect x="240" y="108" width="96" height="96" fill="rgba(242,247,253,0.1)" stroke="#f2f7fd" stroke-width="1" data-part="Storage" data-value="120" data-name="Q2"/>
+<text x="288" y="159" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">120</text>
+<rect x="274.5" y="90" width="27" height="13" rx="2" fill="#173a63"/>
+<text x="288" y="100" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">330</text>
+<text x="288" y="395" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Q2</text>
+<rect x="392" y="208" width="96" height="164" fill="#173a63"/><rect x="392" y="208" width="96" height="164" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-part="Compute" data-value="205" data-name="Q3"/>
+<text x="440" y="293" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">205</text>
+<rect x="392" y="56" width="96" height="152" fill="#173a63"/><rect x="392" y="56" width="96" height="152" fill="rgba(242,247,253,0.1)" stroke="#f2f7fd" stroke-width="1" data-part="Storage" data-value="190" data-name="Q3"/>
+<text x="440" y="135" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">190</text>
+<rect x="426.5" y="38" width="27" height="13" rx="2" fill="#173a63"/>
+<text x="440" y="48" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">395</text>
+<text x="440" y="395" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Q3</text>
+<line x1="494" y1="290" x2="532" y2="290" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="538" y="294" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Compute</text>
+<line x1="494" y1="132" x2="532" y2="132" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="538" y="136" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Storage</text>
+</svg>

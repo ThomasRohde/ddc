@@ -23,5 +23,5 @@ export function er(m: Model, style: Style): Drawing {
     e.children.forEach((f, k) => { const y = b.y + HEAD + 4 + k * ROW; marks.push(textMark('category', f.args[0], b.x + PAD, middle(style, 'category', y, ROW))); let x = b.x + b.w - PAD; for (const c of codes(f).reverse()) { marks.push(...chip(style, c, x, y + ROW / 2)); x -= chipWidth(style, c) + 4; } }); });
   const used = new Set(list.flatMap(e => e.children.flatMap(codes))), legend: LegendEntry[] = (Object.keys(CODES) as Code[]).filter(c => used.has(c)).map(c => ({ chip: c, text: CODES[c] }));
   if (list.some(isFocal)) legend.unshift({ box: 'header', focal: true, text: 'Most important' }); else if (m.links.some(isFocal)) legend.unshift({ line: 'flow', focal: true, plain: true, text: 'Most important' });
-  return { marks, area: p.area, legend, crowded: p.crowded };
+  return { marks, area: p.area, legend, crowded: p.crowded, notes: list.map((e, i) => ({ line: e.line, at: p.nodes[i] })) };
 }

@@ -3,7 +3,7 @@ about "An article is a draft, goes to review, and is then published or sent back
 
 state draft "Draft" "not public" initial
 state review "In review"
-state live "Published" focal
+state live "Published" focal "Customers can see it"
 state old "Archived" final
 
 draft -> review "submit"

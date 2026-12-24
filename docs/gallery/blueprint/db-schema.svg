@@ -68,8 +68,8 @@
 <rect x="456" y="234" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
 <text x="466" y="245" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
 <text x="484" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Not null</text>
-<line x1="556" y1="242" x2="584" y2="242" stroke="#f2f7fd" stroke-width="1" marker-end="url(#db-schema-arrow)"/>
-<text x="592" y="245" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Refers to</text>
-<line x1="96" y1="262" x2="124" y2="262" stroke="#ffd166" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
-<text x="132" y="265" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Refers to, and is deleted with it</text>
+<line x1="96" y1="262" x2="124" y2="262" stroke="#f2f7fd" stroke-width="1" marker-end="url(#db-schema-arrow)"/>
+<text x="132" y="265" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Refers to</text>
+<line x1="212" y1="262" x2="240" y2="262" stroke="#ffd166" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
+<text x="248" y="265" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Refers to, and is deleted with it</text>
 </svg>

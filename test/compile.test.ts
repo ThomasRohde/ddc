@@ -70,6 +70,14 @@ test('no grid line goes through a value of a waterfall', () => {
   const { scene } = draw('waterfall "W"\nabout "A."\nunit "EUR"\ntotal "A" 120\nchange "B" +14\ntotal "C" 134\n'), values = scene.marks.filter(m => m.t === 'text' && m.role === 'value');
   assert.equal(values.length, 3); for (const m of values) assert.ok(m.t === 'text' && m.mask);
 });
+
+test('the reason for the focus is near its item or in the legend', () => {
+  const plan = 'gantt "A"\nabout "B."\nphase "C"\n  task "D" 2027-01-04 to 2027-01-15 focal "Decides the date"\n  task "E" 2027-01-11 to 2027-01-22';
+  const near = draw(plan); assert.ok(near.svg.includes('Decides the date')); assert.ok(!near.svg.includes('Legend'), 'the text is clear without a legend');
+  assert.ok(draw(plan.replace(' "Decides the date"', '')).svg.includes('Most important task'));
+  for (const { name, text } of examples) { const why = text.match(/focal "([^"]+)"/)?.[1]; if (!why) continue; for (const style of Object.keys(STYLES)) for (const word of why.split(' ')) assert.ok(draw(text, { style }).svg.split('</desc>')[1].includes(word), `${name} in ${style} does not show "${why}"`); }
+  assert.match(check(plan.replace('Decides the date', 'x'.repeat(41))).errors[0].msg, /41 characters/);
+});
 test('a drawing shows each text that the author gives', () => {
   const flat = (t: string) => t.replace(/\s+/g, '').toLowerCase();
   for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);

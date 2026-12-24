@@ -37,7 +37,7 @@ export function loop(m: Model, style: Style): Drawing {
   marks.push({ t: 'box', role: 'hub', box: H, name: core.name, sub: core.sub });
   const legend: LegendEntry[] = [];
   if (list.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important' });
-  legend.push({ line: 'flow', text: 'Next step' }, { line: 'return', text: 'Writes to the centre' });
+  legend.push({ line: 'return', text: 'Writes to the centre' });
   const x0 = Math.min(-r * WIDE, ...b.map(q => q.x)), y0 = Math.min(-r, ...b.map(q => q.y)), x1 = Math.max(r * WIDE, ...b.map(q => q.x + q.w)), y1 = Math.max(...b.map(q => q.y + q.h));
   return { marks, area: { x: Math.floor(x0), y: Math.floor(y0), w: Math.ceil(x1 - x0), h: Math.ceil(y1 - y0) }, legend };
 }

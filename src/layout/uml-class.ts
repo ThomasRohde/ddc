@@ -37,5 +37,5 @@ export function umlClass(m: Model, style: Style): Drawing {
     let y = b.y + q.head; for (const lines of q.groups) { marks.push(rule(y)); y += 4; for (const t of lines) { marks.push(textMark('sub', t, b.x + PAD, middle(style, 'sub', y, ROW))); y += ROW; } y += 4; } });
   const legend: LegendEntry[] = Object.entries(RELATIONS).filter(([k]) => m.links.some(l => l.args[0] === k)).map(([, r]) => ({ line: r.line, symbol: r.start ?? r.end, text: r.text }));
   if (list.some(isFocal)) legend.unshift({ box: 'header', focal: true, text: 'Most important' });
-  return { marks, area: p.area, legend, crowded: p.crowded };
+  return { marks, area: p.area, legend, crowded: p.crowded, notes: list.map((x, i) => ({ line: x.line, at: p.nodes[i] })) };
 }

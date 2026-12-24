@@ -54,5 +54,5 @@
 <line x1="180" y1="610" x2="208" y2="610" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
 <text x="216" y="613" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
 <line x1="276" y1="610" x2="304" y2="610" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#sequence-arrow1)"/>
-<text x="312" y="613" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important message</text>
+<text x="312" y="613" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">The order is now paid</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg viewBox="0 0 780 496" width="780" height="496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="medallion-title medallion-desc">
+<svg viewBox="0 0 780 516" width="780" height="516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="medallion-title medallion-desc">
 <title id="medallion-title">Survey data tiers</title>
 <desc id="medallion-desc">Survey data becomes cleaner in each tier and ends in an archive.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="medallion-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="medallion-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker><marker id="medallion-arrow2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polyline points="1,1 11,5.13 1,9.25" fill="none" stroke="#3f4d6b" stroke-width="2"/></marker></defs>
@@ -65,15 +65,14 @@
 <line x1="588" y1="184" x2="756" y2="184" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <line x1="588" y1="233" x2="756" y2="233" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <line x1="588" y1="282" x2="756" y2="282" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<rect x="24" y="375" width="732" height="44" rx="10" fill="#e9edf6"/>
-<text x="38" y="401" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">SQL</text>
-<text x="82.01" y="402" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Trino INSERT INTO ... SELECT</text>
-<line x1="24" y1="444" x2="756" y2="444" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
-<text x="24" y="470" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
-<rect x="96" y="460" width="20" height="12" rx="3" fill="#c81d4e"/>
-<text x="128" y="470" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
-<rect x="248" y="460" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2" stroke-dasharray="6,5"/>
-<text x="280" y="470" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Archive</text>
-<line x1="352" y1="466" x2="380" y2="466" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#medallion-arrow2)"/>
-<text x="388" y="470" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Moves later</text>
+<rect x="24" y="395" width="732" height="44" rx="10" fill="#e9edf6"/>
+<text x="38" y="421" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">SQL</text>
+<text x="82.01" y="422" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Trino INSERT INTO ... SELECT</text>
+<text x="484" y="376" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Open to all analysts</text>
+<line x1="24" y1="464" x2="756" y2="464" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="490" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="480" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2" stroke-dasharray="6,5"/>
+<text x="128" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Archive</text>
+<line x1="200" y1="486" x2="228" y2="486" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#medallion-arrow2)"/>
+<text x="236" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Moves later</text>
 </svg>

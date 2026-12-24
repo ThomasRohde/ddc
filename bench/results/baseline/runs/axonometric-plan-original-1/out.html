@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small shop · The stock room behind the counter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Axonometric plan · Stock room</p>
+    <h1>Small shop · The stock room behind the counter</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Small shop · The stock room behind the counter</title>
+        <desc id="out-desc">Axonometric plan of a 600 by 400 cm shop: a sales room with one counter on the left, a 10 cm wall, and the focal stock room with two shelves on the right.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <g data-axo-plan data-origin="420 56">
+        <g data-plate data-rect="0 0 480 320 0" data-z="0" data-t="6"><path data-role="silhouette" d="M 100 210 L 100 210 L 420 50 L 420 50 L 900 290 L 900 290 L 900 296 L 900 296 L 580 456 L 580 456 L 100 216 L 100 216 Z" fill="#ffffff"/><path d="M 100 210 L 100 210 L 580 450 L 580 450 L 580 456 L 580 456 L 100 216 L 100 216 Z" fill="rgba(45,49,66,0.07)"/><path d="M 580 450 L 580 450 L 900 290 L 900 290 L 900 296 L 900 296 L 580 456 L 580 456 Z" fill="rgba(45,49,66,0.15)"/><path d="M 100 210 L 100 210 L 580 450 L 580 450 L 900 290 L 900 290 M 580 450 L 580 456" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 100 210 L 100 210 L 420 50 L 420 50 L 900 290 L 900 290 L 900 296 L 900 296 L 580 456 L 580 456 L 100 216 L 100 216 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g data-room data-name="Sales room" data-rect="0 0 312 320 0"></g>
+        <g data-room data-name="Stock room" data-rect="320 0 480 320 0" data-focal><path d="M 580 450 L 580 450 L 420 370 L 420 370 L 740 210 L 740 210 L 900 290 L 900 290 Z" fill="rgba(191,69,32,0.12)"/></g>
+        <g data-box data-rect="208 112 248 208 0" data-z="6" data-h="20" data-kind="furniture"><path data-role="silhouette" d="M 420 238 L 420 238 L 516 190 L 516 190 L 556 210 L 556 210 L 556 230 L 556 230 L 460 278 L 460 278 L 420 258 L 420 258 Z" fill="#ffffff"/><path d="M 420 238 L 420 238 L 460 258 L 460 258 L 460 278 L 460 278 L 420 258 L 420 258 Z" fill="rgba(45,49,66,0.07)"/><path d="M 460 258 L 460 258 L 556 210 L 556 210 L 556 230 L 556 230 L 460 278 L 460 278 Z" fill="rgba(45,49,66,0.15)"/><path d="M 460 255 L 460 255 L 426 238 L 426 238 L 516 193 L 516 193 L 550 210 L 550 210 Z" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 420 238 L 420 238 L 460 258 L 460 258 L 556 210 L 556 210 M 460 258 L 460 278" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 420 238 L 420 238 L 516 190 L 516 190 L 556 210 L 556 210 L 556 230 L 556 230 L 460 278 L 460 278 L 420 258 L 420 258 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="312 0 320 320 0" data-z="6" data-h="22" data-kind="wall"><path data-role="silhouette" d="M 412 344 L 412 344 L 732 184 L 732 184 L 740 188 L 740 188 L 740 210 L 740 210 L 420 370 L 420 370 L 412 366 L 412 366 Z" fill="#ffffff"/><path d="M 412 344 L 412 344 L 420 348 L 420 348 L 420 370 L 420 370 L 412 366 L 412 366 Z" fill="rgba(45,49,66,0.07)"/><path d="M 420 348 L 420 348 L 740 188 L 740 188 L 740 210 L 740 210 L 420 370 L 420 370 Z" fill="rgba(45,49,66,0.15)"/><path d="M 412 344 L 412 344 L 420 348 L 420 348 L 740 188 L 740 188 M 420 348 L 420 370" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 412 344 L 412 344 L 732 184 L 732 184 L 740 188 L 740 188 L 740 210 L 740 210 L 420 370 L 420 370 L 412 366 L 412 366 Z" fill="none" stroke="#2d3142" stroke-width="1.0" stroke-linejoin="round"/></g>
+        <g data-box data-rect="320 0 448 32 0" data-z="6" data-h="42" data-kind="rack"><path data-role="silhouette" d="M 708 184 L 708 184 L 740 168 L 740 168 L 868 232 L 868 232 L 868 274 L 868 274 L 836 290 L 836 290 L 708 226 L 708 226 Z" fill="#ffffff"/><path d="M 708 184 L 708 184 L 836 248 L 836 248 L 836 290 L 836 290 L 708 226 L 708 226 Z" fill="rgba(45,49,66,0.07)"/><path d="M 836 248 L 836 248 L 868 232 L 868 232 L 868 274 L 868 274 L 836 290 L 836 290 Z" fill="rgba(45,49,66,0.15)"/><path d="M 708 212 L 836 276 L 868 260" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 708 198 L 836 262 L 868 246" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="740" y1="242" x2="740" y2="200" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="772" y1="258" x2="772" y2="216" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="804" y1="274" x2="804" y2="232" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 708 184 L 708 184 L 836 248 L 836 248 L 868 232 L 868 232 M 836 248 L 836 290" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 708 184 L 708 184 L 740 168 L 740 168 L 868 232 L 868 232 L 868 274 L 868 274 L 836 290 L 836 290 L 708 226 L 708 226 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="320 96 352 224 0" data-z="6" data-h="42" data-kind="rack"><path data-role="silhouette" d="M 516 280 L 516 280 L 644 216 L 644 216 L 676 232 L 676 232 L 676 274 L 676 274 L 548 338 L 548 338 L 516 322 L 516 322 Z" fill="#ffffff"/><path d="M 516 280 L 516 280 L 548 296 L 548 296 L 548 338 L 548 338 L 516 322 L 516 322 Z" fill="rgba(45,49,66,0.07)"/><path d="M 548 296 L 548 296 L 676 232 L 676 232 L 676 274 L 676 274 L 548 338 L 548 338 Z" fill="rgba(45,49,66,0.15)"/><path d="M 516 308 L 548 324 L 676 260" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 516 294 L 548 310 L 676 246" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 516 280 L 516 280 L 548 296 L 548 296 L 676 232 L 676 232 M 548 296 L 548 338" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 516 280 L 516 280 L 644 216 L 644 216 L 676 232 L 676 232 L 676 274 L 676 274 L 548 338 L 548 338 L 516 322 L 516 322 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/><line x1="644" y1="290" x2="644" y2="248" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="612" y1="306" x2="612" y2="264" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="580" y1="322" x2="580" y2="280" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/></g>
+        <g data-role="tag" data-name="Sales room" data-at="112 176 6"><rect x="312" y="178" width="88" height="32" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/><text data-role="name" x="356" y="194" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Sales room</text><text x="356" y="205" text-anchor="middle" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">390 × 400 cm</text></g>
+        <g data-role="tag" data-name="Stock room" data-at="424 252 6"><rect x="548" y="372" width="88" height="32" rx="2" fill="#ffffff" stroke="#bf4520" stroke-width="0.8"/><text data-role="name" x="592" y="388" text-anchor="middle" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Stock room</text><text x="592" y="399" text-anchor="middle" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">200 × 400 cm</text></g>
+        </g>
+        <text x="752" y="288" text-anchor="middle" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">Shelf 160 × 40</text>
+        <text x="620" y="350" text-anchor="middle" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">Shelf 160 × 40</text>
+        <text x="396" y="290" text-anchor="middle" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">Counter 120 × 50</text>
+        <text x="100" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Floor 600 × 400 cm, dividing wall 10 cm thick. All sizes in cm, plan to scale.</text>
+        <text x="100" y="508" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Heights and the positions of the shelves and counter are illustrative.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
