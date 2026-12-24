@@ -1,0 +1,42 @@
+<svg viewBox="0 0 620 484" width="620" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bar-grouped-title bar-grouped-desc">
+<title id="bar-grouped-title">Incidents by team, two years</title>
+<desc id="bar-grouped-desc">Payments improved, but search did not.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="23" y="37" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">incidents</text>
+<line x1="48" y1="376" x2="592" y2="376" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<text x="38" y="380" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="48" y1="269.33" x2="592" y2="269.33" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="38" y="273.33" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="5">5</text>
+<line x1="48" y1="162.67" x2="592" y2="162.67" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="38" y="166.67" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="10">10</text>
+<line x1="48" y1="56" x2="592" y2="56" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>
+<text x="38" y="60" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="15">15</text>
+<rect x="78" y="77" width="64" height="299" rx="4" fill="#ffffff"/><rect x="78" y="77" width="64" height="299" rx="4" fill="rgba(11,110,143,0.3)" data-value="14" data-name="Payments"/>
+<rect x="98.5" y="57" width="23" height="15" rx="2" fill="#ffffff"/>
+<text x="110" y="69" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">14</text>
+<rect x="146" y="205" width="64" height="171" rx="4" fill="#ffffff"/><rect x="146" y="205" width="64" height="171" rx="4" fill="rgba(11,110,143,1)" data-value="8" data-name="Payments"/>
+<rect x="170.5" y="185" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="178" y="197" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">8</text>
+<text x="144" y="401" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payments</text>
+<rect x="254" y="248" width="64" height="128" rx="4" fill="#ffffff"/><rect x="254" y="248" width="64" height="128" rx="4" fill="rgba(11,110,143,0.3)" data-value="6" data-name="Accounts"/>
+<rect x="278.5" y="228" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="286" y="240" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">6</text>
+<rect x="322" y="269" width="64" height="107" rx="4" fill="#ffffff"/><rect x="322" y="269" width="64" height="107" rx="4" fill="rgba(11,110,143,1)" data-value="5" data-name="Accounts"/>
+<rect x="346.5" y="249" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="354" y="261" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5</text>
+<text x="320" y="401" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Accounts</text>
+<rect x="430" y="291" width="64" height="85" rx="4" fill="#ffffff"/><rect x="430" y="291" width="64" height="85" rx="4" fill="rgba(11,110,143,0.3)" data-value="4" data-name="Search"/>
+<rect x="454.5" y="271" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="462" y="283" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4</text>
+<rect x="498" y="184" width="64" height="192" rx="4" fill="#c81d4e" data-value="9" data-name="Search"/>
+<rect x="522.5" y="164" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="530" y="176" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">9</text>
+<text x="496" y="401" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Search</text>
+<line x1="24" y1="432" x2="596" y2="432" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="458" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="448" width="20" height="12" rx="3" fill="#ffffff"/><rect x="96" y="448" width="20" height="12" rx="3" fill="rgba(11,110,143,0.3)"/>
+<text x="128" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">2025</text>
+<rect x="184" y="448" width="20" height="12" rx="3" fill="#ffffff"/><rect x="184" y="448" width="20" height="12" rx="3" fill="rgba(11,110,143,1)"/>
+<text x="216" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">2026</text>
+</svg>

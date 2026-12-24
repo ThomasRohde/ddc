@@ -1,0 +1,10 @@
+line "Response time by region"
+about "The new route in week 5 helped Europe most."
+unit "ms, 95th percentile"
+columns "Week 1" "Week 2" "Week 3" "Week 4" "Week 5" "Week 6" "Week 7" "Week 8" "Week 9" "Week 10" "Week 11" "Week 12"
+
+series "Europe" 420 431 440 452 310 286 281 279 280 275 270 268 focal
+series "North America" 300 302 298 305 301 299 296 290 288 284 280 277
+series "South America" 510 520 515 505 498 500 490 488 480 482 479 470
+series "Asia" 470 462 466 470 472 468 460 455 458 462 466 471
+series "Africa" 610 600 620 615 590 585 580 570 565 566 560 555
