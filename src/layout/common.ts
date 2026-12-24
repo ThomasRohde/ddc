@@ -6,8 +6,8 @@ import { symbol } from './symbol.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
-export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; /** Values on the drawing itself. The function gets the final position of the point 0 0. */ data?: Data | ((x: number, y: number) => Data); /** Values on the background, for a checker. */ background?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. Without `at`, the layout shows the reason itself. */ notes?: { line: number; at?: Box }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
-export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both' } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string } | { symbol: string });
+export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; /** Values on the drawing itself. The function gets the final position of the point 0 0. */ data?: Data | ((x: number, y: number) => Data); /** Values on the background, for a checker. */ background?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. Without `at`, the layout shows the reason itself. */ notes?: { line: number; at?: Box }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Used in place of "Legend". */ legendTitle?: string; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
+export type LegendEntry = { text: string } & ({ box: BoxRole; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both' } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string } | { symbol: string } | { /** Only a text, such as a scale. */ plain: true });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
 /** Baseline of a text that is in the middle of `y`..`y + h`. */
@@ -34,10 +34,10 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   const dx = MARGIN + near((inner - d.area.w) / 2) - near(d.area.x), dy = MARGIN - near(d.area.y), width = inner + 2 * MARGIN; let height = snap(d.area.h) + 2 * MARGIN;
   const marks = d.marks.map(m => move(m, dx, dy));
   if (legend) {
-    const out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', 'Legend') + 28), key = 28; let x = left, y = height + 16;
-    out.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', 'Legend', MARGIN, middle(style, 'legendTitle', y, 12)));
+    const title = d.legendTitle ?? 'Legend', out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', title) + 28), key = 28; let x = left, y = height + 16;
+    out.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', title, MARGIN, middle(style, 'legendTitle', y, 12)));
     // The rows get almost the same length, so that no entry is alone on the last row.
-    const size = (e: LegendEntry) => key + 8 + textLength(style, 'legend', e.text), rows = (max: number) => { let n = 1, x = 0; for (const e of d.legend) { if (x && x + size(e) > max) { n++; x = 0; } x += snap(size(e) + 24); } return n; };
+    const pre = (e: LegendEntry) => 'plain' in e ? 0 : key + 8, size = (e: LegendEntry) => pre(e) + textLength(style, 'legend', e.text), rows = (max: number) => { let n = 1, x = 0; for (const e of d.legend) { if (x && x + size(e) > max) { n++; x = 0; } x += snap(size(e) + 24); } return n; };
     let max = width - MARGIN - left; const least = Math.max(...d.legend.map(size)), n = rows(max); while (n > 1 && max - 8 >= least && rows(max - 8) === n) max -= 8;
     for (const e of d.legend) { const w = size(e);
       if (x > left && x + w > left + max) { x = left; y += lh; }
@@ -47,8 +47,8 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
       else if ('mark' in e) out.push({ t: 'line', role: e.mark, points: e.mark === 'median' ? [{ x: x + 16, y: y - 1 }, { x: x + 16, y: y + 13 }] : [{ x: x + 2, y: y + 6 }, { x: x + key, y: y + 6 }] });
       else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !['peering', 'marker', 'limit'].includes(e.line), head: e.head, focal: e.focal });
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
-      else out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
-      out.push(textMark('legend', e.text, x + key + 8, middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += snap(w + 24); }
+      else if (!('plain' in e)) out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
+      out.push(textMark('legend', e.text, x + pre(e), middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += snap(w + 24); }
     height = y + 12 + MARGIN;
     if (d.legendGroup) marks.push({ t: 'group', data: { role: 'legend' }, marks: out }); else marks.push(...out);
   }

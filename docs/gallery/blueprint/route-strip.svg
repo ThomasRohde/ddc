@@ -10,7 +10,7 @@
 <line x1="359" y1="88" x2="359" y2="40.5" stroke="rgba(242,247,253,0.55)" stroke-width="1"/>
 <text x="367" y="51" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">JOINT A</text>
 <text x="367" y="65" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">400 m, measured</text>
-<line x1="956" y1="88" x2="956" y2="25.13" stroke="#ffd166" stroke-width="1.6"/>
+<line x1="956" y1="88" x2="956" y2="25.13" stroke="#ffd166" stroke-width="1.8"/>
 <text x="964" y="36" fill="#ffd166" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">HARBOUR</text>
 <text x="964" y="50" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">1,900 m, surveyed</text>
 <text x="964" y="65" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Work starts at this end</text>

@@ -19,7 +19,7 @@
 <circle cx="560" cy="56" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
 <circle cx="664" cy="56" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
 <circle cx="664" cy="56" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<rect x="432" y="134" width="48" height="16" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6"/>
+<rect x="432" y="134" width="48" height="16" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
 <text x="456" y="145" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">v1.2.1</text>
 <text x="456" y="166" fill="#ffd166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">hotfix</text>
 <text x="456" y="180" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Goes to customers</text>

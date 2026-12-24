@@ -10,7 +10,7 @@
 <text x="728" y="80" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">React</text>
 </g>
 <g data-role="layer" data-name="API">
-<rect x="108" y="116" width="640" height="64" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<rect x="108" y="116" width="640" height="64" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
 <text x="128" y="152" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif">L3</text>
 <text x="170.67" y="153" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">API</text>
 <text x="728" y="152" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">one entry point</text>

@@ -5,7 +5,7 @@ export type Pt = { x: number; y: number };
 export type Box = { x: number; y: number; w: number; h: number };
 
 export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step',
-  'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'process', 'sink', 'compartment', 'tag',
+  'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'protein', 'process', 'sink', 'compartment', 'tag',
   'terminal', 'decision', 'hub', 'stage', 'band', 'artifact',
   'column', 'cell', 'tile', 'unit', 'blank', 'region', 'card', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none', 'bead', 'track', 'backdrop'] as const;
 export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke', 'ray', 'trace', 'branch', 'limit'] as const;

@@ -27,12 +27,12 @@
 <rect x="24" y="24" width="200" height="72" rx="36" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="124" y="65" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Solution architect</text>
 <rect x="312" y="24" width="168" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="396" y="56" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Proposal repo</text><text x="396" y="76" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">git</text>
 <rect x="312" y="136" width="168" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="396" y="168" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Guardrail check</text><text x="396" y="188" fill="#d5dbe8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ci job</text>
-<rect x="24" y="136" width="200" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="124" y="168" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Design authority</text><text x="124" y="188" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">weekly forum</text>
+<rect x="24" y="136" width="200" height="72" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="124" y="168" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Design authority</text><text x="124" y="188" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">weekly forum</text>
 <rect x="24" y="248" width="200" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="124" y="280" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Decision log</text><text x="124" y="300" fill="#e3f3f8" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sqlite</text>
 <rect x="312" y="248" width="168" height="72" rx="12" fill="#ffffff" stroke="#55617d" stroke-width="2"/><text x="396" y="280" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Wiki</text><text x="396" y="300" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">confluence</text>
 <line x1="24" y1="344" x2="480" y2="344" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="370" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
-<rect x="96" y="360" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<rect x="96" y="360" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
 <text x="128" y="370" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
 <rect x="248" y="360" width="20" height="12" rx="6" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/>
 <text x="280" y="370" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">User or input</text>
@@ -42,8 +42,6 @@
 <text x="128" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Store</text>
 <rect x="192" y="384" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2"/>
 <text x="224" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External</text>
-<line x1="300" y1="390" x2="328" y2="390" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>
-<text x="336" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Call</text>
-<line x1="384" y1="390" x2="412" y2="390" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
-<text x="420" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
+<line x1="300" y1="390" x2="328" y2="390" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#authority-arrow)"/>
+<text x="336" y="394" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Return</text>
 </svg>

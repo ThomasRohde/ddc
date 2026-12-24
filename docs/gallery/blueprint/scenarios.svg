@@ -18,7 +18,7 @@
 <text x="472" y="88.29" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EXPENSIVE · REGULATED</text>
 <text x="472" y="114.22" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">Expert tool</text>
 <text x="472" y="136.91" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">Few teams can use it.</text>
-<rect x="84" y="244" width="320" height="136" fill="#173a63"/><rect x="84" y="244" width="320" height="136" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-scenario="bottom-left"/>
+<rect x="84" y="244" width="320" height="136" fill="#173a63"/><rect x="84" y="244" width="320" height="136" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-scenario="bottom-left"/>
 <text x="104" y="272.29" fill="#ffd166" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CHEAP · FREE</text>
 <text x="104" y="298.23" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">Wild growth</text>
 <text x="104" y="320.91" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">All teams build agents.</text>

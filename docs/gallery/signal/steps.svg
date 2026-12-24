@@ -12,7 +12,7 @@
 <rect x="320" y="24" width="56" height="56" rx="28" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="348" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
 <text x="348" y="111" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Write an example</text>
 <text x="348" y="130" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">use real words</text>
-<rect x="536" y="24" width="56" height="56" rx="28" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/><text x="564" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
+<rect x="536" y="24" width="56" height="56" rx="28" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/><text x="564" y="57" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
 <text x="564" y="111" fill="#c81d4e" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Add it to the table</text>
 <text x="564" y="130" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">one entry</text>
 <text x="564" y="152" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The only change to the</text>

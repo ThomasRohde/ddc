@@ -12,7 +12,7 @@
 <text x="36" y="192" fill="#c4d8ee" font-size="9.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MVP</text>
 <rect x="136" y="162" width="216" height="52" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="150" y="192" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">SEARCH BY NAME</text>
 <rect x="376" y="162" width="216" height="52" fill="#173a63"/><rect x="376" y="162" width="216" height="52" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="2,2"/><text x="390" y="192" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PAY WITH A CARD</text>
-<line x1="22" y1="242" x2="606" y2="242" stroke="#ffd166" stroke-width="1.6"/>
+<line x1="22" y1="242" x2="606" y2="242" stroke="#ffd166" stroke-width="1.8"/>
 <rect x="32" y="236" width="88" height="12" rx="2" fill="#173a63"/>
 <text x="76" y="245" fill="#ffd166" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FIRST RELEASE</text>
 <rect x="22" y="256" width="584" height="80" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>

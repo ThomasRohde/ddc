@@ -13,7 +13,7 @@
 <text x="38" y="161.67" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="10">10</text>
 <line x1="48" y1="52" x2="640" y2="52" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
 <text x="38" y="55" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="15">15</text>
-<rect x="84" y="73" width="88" height="299" fill="#173a63"/><rect x="84" y="73" width="88" height="299" fill="rgba(255,209,102,0.14)" stroke="#ffd166" stroke-width="1.6" data-value="14" data-name="Payments"/>
+<rect x="84" y="73" width="88" height="299" fill="#173a63"/><rect x="84" y="73" width="88" height="299" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-value="14" data-name="Payments"/>
 <rect x="118" y="55" width="20" height="13" rx="2" fill="#173a63"/>
 <text x="128" y="65" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">14</text>
 <text x="128" y="395" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Payments</text>
