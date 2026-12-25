@@ -15,7 +15,10 @@ style=(); [ -z "$STYLE" ] || style=(--style "$STYLE")
 before="$(git status --porcelain --untracked-files=all)"
 [ -z "$before" ] || { echo "::error::The working folder has changes before the drawings are made. Run this action directly after actions/checkout."; echo "$before"; exit 2; }
 
-npx --yes "diagram-design-compiler@$VERSION" "${files[@]}" ${style[@]+"${style[@]}"}
+# In its own folder, so that a package of the repository with the same name does not take its place.
+program="$(mktemp -d)"
+npm install --prefix "$program" --no-save --no-audit --no-fund --ignore-scripts --loglevel=error "diagram-design-compiler@$VERSION"
+"$program/node_modules/.bin/ddc" "${files[@]}" ${style[@]+"${style[@]}"}
 
 different="$(git status --porcelain --untracked-files=all)"
 if [ -z "$different" ]; then
