@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1008 508" width="1008" height="508" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="expectation-curve-title expectation-curve-desc">
 <title id="expectation-curve-title">Technology in our industry</title>
-<desc id="expectation-curve-desc">Coding agents are after the peak. Digital twins are in practical use.</desc>
+<desc id="expectation-curve-desc">Coding agents are at the peak. Digital twins are in practical use.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="expectation-curve-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#expectation-curve-bg)"/>
@@ -20,7 +20,7 @@
 <circle cx="75.6" cy="331.61" r="7" fill="#173a63"/>
 <circle cx="121.2" cy="291.34" r="7" fill="#173a63"/>
 <circle cx="196" cy="107.06" r="7" fill="#173a63"/>
-<circle cx="236.64" cy="90.51" r="8" fill="#173a63"/>
+<circle cx="236.64" cy="90.51" r="12" fill="#173a63"/>
 <circle cx="277.28" cy="136.47" r="7" fill="#173a63"/>
 <circle cx="391.2" cy="324.82" r="7" fill="#173a63"/>
 <circle cx="472.8" cy="342.16" r="7" fill="#173a63"/>
@@ -28,10 +28,11 @@
 <circle cx="698.4" cy="240.22" r="7" fill="#173a63"/>
 <circle cx="832.8" cy="201.78" r="7" fill="#173a63"/>
 <circle cx="914.4" cy="202.03" r="7" fill="#173a63"/>
+<circle cx="236.64" cy="90.51" r="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="1.5"/>
 <circle cx="75.6" cy="331.61" r="7" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-item="Home robots" data-years="10"/>
 <circle cx="121.2" cy="291.34" r="7" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-item="AI negotiators" data-years="6"/>
 <circle cx="196" cy="107.06" r="7" fill="rgba(242,247,253,0.16)" stroke="#f2f7fd" stroke-width="1" data-item="Agent teams" data-years="4"/>
-<circle cx="236.64" cy="90.51" r="8" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="1.5" data-item="Coding agents" data-years="2"/>
+<circle cx="236.64" cy="90.51" r="7" fill="rgba(242,247,253,0.16)" stroke="#f2f7fd" stroke-width="1" data-item="Coding agents" data-years="2"/>
 <circle cx="277.28" cy="136.47" r="7" fill="rgba(242,247,253,0.16)" stroke="#f2f7fd" stroke-width="1" data-item="AI search" data-years="3"/>
 <circle cx="391.2" cy="324.82" r="7" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-item="Smart contracts" data-years="8"/>
 <circle cx="472.8" cy="342.16" r="7" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-item="Virtual offices" data-years="7"/>
@@ -39,8 +40,8 @@
 <circle cx="698.4" cy="240.22" r="7" fill="rgba(242,247,253,0.16)" stroke="#f2f7fd" stroke-width="1" data-item="Edge computing" data-years="3"/>
 <circle cx="832.8" cy="201.78" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" data-item="Contract tests" data-years="1"/>
 <circle cx="914.4" cy="202.03" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" data-item="Cloud data platforms" data-years="1"/>
-<rect x="189.14" y="63.51" width="95" height="15" rx="2" fill="#173a63"/>
-<text x="236.47" y="75.06" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Coding agents" data-role="label">Coding agents</text>
+<rect x="189.14" y="59.51" width="95" height="15" rx="2" fill="#173a63"/>
+<text x="236.47" y="71.06" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Coding agents" data-role="label">Coding agents</text>
 <rect x="83.5" y="339.51" width="82" height="15" rx="2" fill="#173a63"/>
 <text x="124.01" y="351.06" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Home robots" data-role="label">Home robots</text>
 <rect x="129.1" y="299.24" width="102" height="15" rx="2" fill="#173a63"/>

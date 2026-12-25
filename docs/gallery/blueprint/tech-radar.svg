@@ -73,7 +73,7 @@
 <text x="515.9" y="250" fill="#173a63" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2</text>
 <circle cx="548.02" cy="193.47" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" data-item="Event modelling" data-ring="Try"/>
 <text x="548.02" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3</text>
-<path d="M 638.55 106.22 L 636.75 116.05 L 628.6 107.25 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 638.55 106.22 L 636.75 116.05 L 628.6 107.25 Z" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" stroke-linejoin="round"/>
 <circle cx="624.6" cy="119.12" r="10" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-item="Long release branches" data-ring="Stop"/>
 <text x="624.6" y="122" fill="#173a63" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4</text>
 <circle cx="504.06" cy="300.06" r="10" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-item="PostgreSQL" data-ring="Use"/>
@@ -104,11 +104,15 @@
 <text x="132" y="557" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">No change</text>
 <circle cx="228" cy="554" r="5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
 <text x="248" y="557" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">New</text>
-<circle cx="308" cy="554" r="5" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<path d="M 296 554 L 302 550 L 302 558 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="298" cy="554" r="4" fill="rgba(242,247,253,0.06)"/>
+<circle cx="298" cy="554" r="4" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<circle cx="317" cy="554" r="5" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 305 554 L 311 550 L 311 558 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
 <text x="328" y="557" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Moved to the centre</text>
-<circle cx="480" cy="554" r="5" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<path d="M 492 554 L 486 550 L 486 558 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="470" cy="554" r="4" fill="rgba(242,247,253,0.06)"/>
+<circle cx="470" cy="554" r="4" fill="none" stroke="rgba(242,247,253,0.28)" stroke-width="0.8"/>
+<circle cx="481" cy="554" r="5" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 493 554 L 487 550 L 487 558 Z" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="500" y="557" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Moved away from the centre</text>
 <circle cx="696" cy="554" r="5" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
 <text x="716" y="557" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important</text>

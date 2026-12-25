@@ -72,7 +72,7 @@
 <text x="539.96" y="250" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
 <circle cx="572.32" cy="193.82" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5" data-item="Event modelling" data-ring="Try"/>
 <text x="572.32" y="198" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">3</text>
-<path d="M 662.99 106.71 L 661.17 116.54 L 653.04 107.71 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 662.99 106.71 L 661.17 116.54 L 653.04 107.71 Z" fill="#ffffff" stroke="#305a76" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="649.01" cy="119.57" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Long release branches" data-ring="Stop"/>
 <text x="649.01" y="123" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
 <circle cx="528.06" cy="300.06" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="PostgreSQL" data-ring="Use"/>
@@ -103,11 +103,15 @@
 <text x="132" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">No change</text>
 <circle cx="236" cy="554" r="5" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
 <text x="256" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">New</text>
-<circle cx="324" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
-<path d="M 312 554 L 318 550 L 318 558 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="314" cy="554" r="4" fill="rgba(0,55,85,0.06)"/>
+<circle cx="314" cy="554" r="4" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8"/>
+<circle cx="333" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<path d="M 321 554 L 327 550 L 327 558 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
 <text x="344" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Moved to the centre</text>
-<circle cx="504" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
-<path d="M 516 554 L 510 550 L 510 558 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="494" cy="554" r="4" fill="rgba(0,55,85,0.06)"/>
+<circle cx="494" cy="554" r="4" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8"/>
+<circle cx="505" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<path d="M 517 554 L 511 550 L 511 558 Z" fill="#ffffff" stroke="#305a76" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="524" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Moved away from the centre</text>
 <circle cx="736" cy="554" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
 <text x="756" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important</text>

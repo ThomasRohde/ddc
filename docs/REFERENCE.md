@@ -1834,7 +1834,7 @@ range "text" ["text"] 10 to 10 [mid 10] [focal ["why"]]
 
 Necessary: 1 `unit`; at least 2 `range`.
 
-The second text says how you calculated the range. `mid` is its middle value. `at` is one value to compare with the ranges, such as an offer.
+The second text says how you calculated the range. `mid` is the usual value, such as the median. `at` is one value to compare with the ranges, such as an offer.
 
 Limits: at: up to 1; range: 2 to 12 (more than 8 gives a warning); focal: up to 1. A range goes from a small to a larger number, and `mid` is in it.
 
@@ -1887,15 +1887,16 @@ Items on two axes. Values are from 0 to 1.
 quadrant "Title"
 x "text" "text" ["text"]
 y "text" "text" ["text"]
+size "text"
 grid 3
 item "text" x 0.2 y 0.8 [size 40] [focal ["why"]]
 ```
 
 Necessary: 1 `x`; 1 `y`; at least 2 `item`.
 
-The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. A third text is the name of the axis, such as "Effort". 0 is left or bottom, and 1 is right or top. `size` makes the area of a dot show a quantity, such as revenue: write it for all items or for none. `grid 3` divides the space in nine squares.
+The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. A third text is the name of the axis, such as "Effort". 0 is left or bottom, and 1 is right or top. `size` makes the area of a dot show a quantity, such as revenue: write it for all items or for none, and say what it is: `size "Revenue, DKK million"`. `grid 3` divides the space in nine squares.
 
-Limits: item: 2 to 18 (more than 12 gives a warning); grid: up to 1; focal: up to 1. A size is more than 0. The number after `grid` is 3.
+Limits: item: 2 to 18 (more than 12 gives a warning); size: up to 1; grid: up to 1; focal: up to 1. A size is more than 0, and items with a size need the line `size`. The number after `grid` is 3.
 
 Examples: [quadrant.dd](../examples/quadrant.dd)
 

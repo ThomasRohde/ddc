@@ -103,8 +103,10 @@
 <text x="128" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Now</text>
 <circle cx="196" cy="438" r="5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
 <text x="216" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Target</text>
-<path d="M 296 444.3 L 302.6 432.9 L 289.4 432.9 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
-<text x="316" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Other organisations</text>
-<circle cx="476" cy="438" r="5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
-<text x="496" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+<rect x="284" y="432" width="20" height="12" rx="3" fill="#ffffff"/><rect x="284" y="432" width="20" height="12" rx="3" fill="rgba(11,110,143,0.269)"/>
+<text x="316" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Level reached</text>
+<path d="M 440 444.3 L 446.6 432.9 L 433.4 432.9 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="460" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Other organisations</text>
+<circle cx="620" cy="438" r="5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
+<text x="640" y="442" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
 </svg>

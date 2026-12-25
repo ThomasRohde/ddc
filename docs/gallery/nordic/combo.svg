@@ -3,7 +3,6 @@
 <desc id="combo-desc">Revenue grows each year, but the margin falls.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="combo-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<line x1="120" y1="130" x2="712" y2="130" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
 <path d="M 184 56 L 280 59 L 376 74 L 472 80 L 568 97 L 664 112" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-series="Margin"/>
 <line x1="136" y1="404" x2="712" y2="404" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
 <path d="M 184,263.25 L 184,160 Q 184,152 192,152 L 656,152 Q 664,152 664,160 L 664,182.13" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#combo-arrow)"/>

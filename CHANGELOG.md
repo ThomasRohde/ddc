@@ -4,12 +4,12 @@
 
 - **Thirteen new types** for plans and decisions: `roadmap`, `scorecard`, `combo`, `forecast`, `cost-curve`, `range`, `issue-tree`, `risk-matrix`, `maturity`, `tech-radar`, `survey`, `pareto` and `expectation-curve`. `ddc` now draws 100 types.
 - **New marks on charts.** You write the names, and the program calculates the numbers:
-  - `growth "2021" to "2026"` in `bar`, `stacked-bar`, `line` and `combo`: the growth for each year, or the total growth if the names are not years.
-  - `difference "2025" to "2026"` in `bar`, `stacked-bar` and `waterfall`: a bracket with the difference.
+  - `growth "2021" to "2026"` in `bar`, `stacked-bar`, `line` and `combo`: the growth for each year, or the total growth if the names are not years. If the values are percentages, it shows percentage points.
+  - `difference "2025" to "2026"` in `bar`, `stacked-bar` and `waterfall`: a bracket with the difference, and the two names that it compares.
   - `limit 95 "Target"` in `bar` and `line`: a line for a target or an average.
   - `share` in `stacked-bar`: all bars have the same height, and show percentages.
-- **quadrant**: `size` gives each item a circle with an area, and `grid 3` makes nine squares.
-- **comparison**: `weight` gives each criterion a weight, and the drawing shows the total of each option.
+- **quadrant**: `size` gives each item a circle with an area, and a line such as `size "Revenue, DKK million"` says what it is. `grid 3` makes nine equal squares.
+- **comparison**: `weight` gives each criterion a weight, and the drawing shows the average of each option with the weights, from 0 to 4.
 - **All types** can have the line `source "Annual report 2026"`. The drawing shows it at the bottom.
 
 The drawings of older texts are the same as in 1.1.0, with one correction: in a **sankey**, a quantity does not touch the name of a node.

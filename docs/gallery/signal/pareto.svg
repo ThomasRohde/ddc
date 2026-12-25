@@ -1,6 +1,6 @@
 <svg viewBox="0 0 956 516" width="956" height="516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pareto-title pareto-desc">
 <title id="pareto-title">Why orders are late</title>
-<desc id="pareto-desc">Four of eight causes make most of the late orders.</desc>
+<desc id="pareto-desc">Four of seven causes make most of the late orders.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24" y="37" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">late orders in 2026</text>
@@ -37,6 +37,9 @@
 <line x1="56" y1="116" x2="896" y2="116" stroke="#c81d4e" stroke-width="2" stroke-dasharray="4,3"/>
 <text x="902" y="120" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">80%</text>
 <path d="M 150 246.34 L 254 169.79 L 358 122.72 L 462 103.07 L 566 87.03 L 670 74.62 L 774 64.79 L 878 56" fill="none" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="150" cy="246.34" r="3.5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<rect x="134.41" y="226" width="31.18" height="14" rx="2" fill="#ffffff"/>
+<text x="150" y="237" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">37%</text>
 <rect x="96.5" y="227" width="31" height="15" rx="2" fill="#ffffff"/>
 <text x="112" y="239" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">212</text>
 <circle cx="254" cy="169.79" r="3.5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
@@ -45,8 +48,7 @@
 <rect x="200.5" y="260" width="31" height="15" rx="2" fill="#ffffff"/>
 <text x="216" y="272" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">148</text>
 <circle cx="358" cy="122.72" r="3.5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
-<rect x="342.41" y="103" width="31.18" height="14" rx="2" fill="#ffffff"/>
-<text x="358" y="114" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">78%</text>
+<text x="365" y="138" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">78%</text>
 <rect x="308.5" y="290" width="23" height="15" rx="2" fill="#ffffff"/>
 <text x="320" y="302" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">91</text>
 <circle cx="462" cy="103.07" r="3.5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>

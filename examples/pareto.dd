@@ -1,5 +1,5 @@
 pareto "Why orders are late"
-about "Four of eight causes make most of the late orders."
+about "Four of seven causes make most of the late orders."
 unit "late orders in 2026"
 cause "Wrong address" 38
 cause "No stock" 212
