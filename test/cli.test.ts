@@ -52,9 +52,9 @@ test('an example is a correct file to start from', () => {
   for (const t of DRAWN) { const text = ddc(['example', t]).stdout, r = ddc(['-'], text); assert.equal(r.status, 0, t); assert.match(r.stdout, /<\/svg>\s*$/); }
 });
 test('JSON tells an agent what to correct, and where to read more', () => {
-  fs.writeFileSync(at('loop.dd'), 'architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\na -> b "a label that is too long"\nb -> a\n');
+  fs.writeFileSync(at('loop.dd'), 'architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\nservice c "C"\na -> b "a label that is too long"\nb -> c\nc -> a\n');
   const r = ddc([at('loop.dd'), '--json']), j = JSON.parse(r.stdout); assert.equal(r.status, 1); assert.equal(r.stderr, ''); assert.equal(j.ok, false); assert.equal(j.output, null);
-  assert.deepEqual(j.problems.map((p: { line: number }) => p.line), [5, 6], 'one run finds the label and the loop'); assert.equal(j.problems[1].source, 'b -> a'); assert.equal(j.problems[1].help, 'ddc help architecture');
+  assert.deepEqual(j.problems.map((p: { line: number }) => p.line), [6, 8], 'one run finds the label and the loop'); assert.equal(j.problems[1].source, 'c -> a'); assert.equal(j.problems[1].help, 'ddc help architecture');
   assert.deepEqual(JSON.parse(ddc(['examples/gantt.dd', '--json', '-o', at('j.svg')]).stdout), { ok: true, output: at('j.svg'), problems: [] });
   const wrong = ddc(['--json', '--stlye', 'x']); assert.equal(wrong.status, 2); assert.match(JSON.parse(wrong.stdout).error, /Did you mean "--style"/);
 });

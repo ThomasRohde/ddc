@@ -17,7 +17,7 @@
 <line x1="772" y1="52" x2="772" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
 <text x="772" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="1000">1,000</text>
 <line x1="52" y1="432" x2="772" y2="432" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<text x="772" y="469" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">P95 LATENCY, MS</text>
+<text x="772" y="469" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">P95 LATENCY, ms</text>
 <text x="22" y="35" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ERROR RATE, %</text>
 <line x1="52" y1="432" x2="772" y2="432" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
 <text x="42" y="435" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0">0</text>

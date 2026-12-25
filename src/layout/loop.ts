@@ -1,7 +1,7 @@
 import type { Model } from '../language/check.ts';
 import { overlaps, snap, type Box, type Mark, type Pt } from '../scene.ts';
 import { nodeSize, type Style } from '../style.ts';
-import { isFocal, items, labelMark, labelSize, type Drawing, type LegendEntry } from './common.ts';
+import { detail, isFocal, items, labelMark, labelSize, type Drawing, type LegendEntry } from './common.ts';
 
 const WIDE = 1.25;                                                            // the ring is wider than it is high, because the boxes are too
 const has = (b: Box, p: Pt) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
@@ -13,7 +13,7 @@ function edge(b: Box, a: Pt, z: Pt): Pt { const dx = z.x - a.x, dy = z.y - a.y, 
 function inside(b: Box, p: Pt): Pt { const level = Math.min(Math.abs(p.y - b.y), Math.abs(p.y - b.y - b.h)) < Math.min(Math.abs(p.x - b.x), Math.abs(p.x - b.x - b.w)), fit = (v: number, lo: number, hi: number) => Math.min(hi - 14, Math.max(lo + 14, v)); return level ? { x: fit(p.x, b.x, b.x + b.w), y: p.y < b.y + b.h / 2 ? b.y : b.y + b.h } : { x: p.x < b.x + b.w / 2 ? b.x : b.x + b.w, y: fit(p.y, b.y, b.y + b.h) }; }
 
 export function loop(m: Model, style: Style): Drawing {
-  const hub = items(m, 'hub')[0], list = items(m, 'station'), n = list.length, sizes = list.map(x => nodeSize(style, x.args[0], x.args[1])), w = Math.max(...sizes.map(s => s.w)), h = Math.max(...sizes.map(s => s.h));
+  const hub = items(m, 'hub')[0], list = items(m, 'station'), n = list.length, sizes = list.map(x => nodeSize(style, x.args[0], detail(x))), w = Math.max(...sizes.map(s => s.w)), h = Math.max(...sizes.map(s => s.h));
   const core = nodeSize(style, hub.args[0], hub.args[1]), H: Box = { x: -snap(core.w + 32, 8) / 2, y: -snap(core.h + 24, 8) / 2, w: snap(core.w + 32, 8), h: snap(core.h + 24, 8) }, angle = (k: number) => -Math.PI / 2 + k * 2 * Math.PI / n;
   const at = (a: number, r: number): Pt => ({ x: Math.cos(a) * r * WIDE, y: Math.sin(a) * r }), tags = list.map(x => x.props.writes ? labelSize(style, 'label', x.props.writes) : null);
   const lines = (b: Box[]) => b.map((q): [Pt, Pt] => { const c = { x: q.x + q.w / 2, y: q.y + q.h / 2 }, o = { x: 0, y: 0 }, end = inside(H, edge(H, o, c)), far = Math.hypot(c.x - end.x, c.y - end.y); return [round(inside(q, edge(q, c, o))), round({ x: end.x + (c.x - end.x) * 4 / far, y: end.y + (c.y - end.y) * 4 / far })]; });
@@ -36,8 +36,8 @@ export function loop(m: Model, style: Style): Drawing {
   list.forEach((x, k) => marks.push({ t: 'box', role: 'step', box: b[k], name: sizes[k].name, sub: sizes[k].sub, focal: isFocal(x) }));
   marks.push({ t: 'box', role: 'hub', box: H, name: core.name, sub: core.sub });
   const legend: LegendEntry[] = [];
-  if (list.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important' });
-  legend.push({ line: 'return', text: 'Writes to the centre' });
+  if (list.some(x => isFocal(x) && !x.props.why)) legend.push({ box: 'step', focal: true, text: 'Most important' });
+  legend.push({ line: 'flow', text: 'Next station' }, { line: 'return', text: 'Writes to the centre' });
   const x0 = Math.min(-r * WIDE, ...b.map(q => q.x)), y0 = Math.min(-r, ...b.map(q => q.y)), x1 = Math.max(r * WIDE, ...b.map(q => q.x + q.w)), y1 = Math.max(...b.map(q => q.y + q.h));
-  return { marks, area: { x: Math.floor(x0), y: Math.floor(y0), w: Math.ceil(x1 - x0), h: Math.ceil(y1 - y0) }, legend };
+  return { marks, area: { x: Math.floor(x0), y: Math.floor(y0), w: Math.ceil(x1 - x0), h: Math.ceil(y1 - y0) }, legend, notes: list.map(x => ({ line: x.line })) };
 }

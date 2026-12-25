@@ -14,14 +14,16 @@ export function dependency(m: Model, style: Style): Drawing {
     edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') }; }),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
+  // The arrows that make the loop, together with the one that closes it.
+  const back = m.links.find(l => l.flags.has('return')), fwd = m.links.filter(l => !l.flags.has('return')), after = (from: string, seen = new Set([from])): Set<string> => { for (const l of fwd) if (l.from === from || seen.has(l.from)) if (!seen.has(l.to)) { seen.add(l.to); after(l.to, seen); } return seen; }, down = back ? after(back.to) : new Set<string>(), inLoop = (l: typeof fwd[0]) => !!back && l !== back && down.has(l.from) && after(l.to).has(back.from);
   const p = layoutGraph(g, style), marks: Mark[] = [], legend: LegendEntry[] = [];
-  m.links.forEach((l, i) => marks.push({ t: 'line', role: l.flags.has('return') ? 'return' : 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) }));
+  m.links.forEach((l, i) => marks.push({ t: 'line', role: l.flags.has('return') ? 'return' : inLoop(l) ? 'strong' : 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) }));
   m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
   nodes.forEach((x, i) => marks.push({ t: 'box', role: x.kind === 'external' ? 'external' : 'service', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x), ...extra[i] }));
   if (nodes.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
   if (!style.node.tags && nodes.some(x => x.kind === 'external')) legend.push({ box: 'external', text: 'External' });
   legend.push({ line: 'flow', text: 'Uses' });
-  const back = m.links.find(l => l.flags.has('return')); if (back) legend.push({ line: 'return', focal: isFocal(back), text: 'Closes a loop' });
+  if (back) legend.push({ line: 'strong', text: 'Part of the loop' },{ line: 'return', focal: isFocal(back), text: 'Closes a loop' });
   if (extra.some(e => e.badge)) legend.push({ chip: 'IN', text: 'Number of items that use it' });
   return { marks, area: p.area, legend, crowded: p.crowded };
 }

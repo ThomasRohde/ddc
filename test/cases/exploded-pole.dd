@@ -1,0 +1,7 @@
+exploded "Table fan"
+about "The parts of a small fan from the foot to the front grille."
+part "Foot" "200 × 200 × 25 mm" size 200 200 25 round
+part "Pole" "30 × 30 × 260 mm" size 30 30 260 round
+part "Motor" "80 × 80 × 60 mm" size 80 80 60 focal "Clean it each year"
+part "Blades" "180 × 180 × 20 mm" size 180 180 20 round
+part "Grille" "210 × 210 × 40 mm" size 210 210 40 round

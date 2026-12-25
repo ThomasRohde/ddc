@@ -1,12 +1,12 @@
-<svg viewBox="0 0 820 272" width="820" height="272" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="db-schema-title db-schema-desc">
+<svg viewBox="0 0 912 272" width="912" height="272" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="db-schema-title db-schema-desc">
 <title id="db-schema-title">Orders schema</title>
 <desc id="db-schema-desc">When an order is deleted, its lines are deleted too.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="db-schema-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker><marker id="db-schema-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f08a59"/></marker></defs>
 <rect width="100%" height="100%" fill="#2d3142"/>
-<line x1="232" y1="92" x2="184" y2="92" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#db-schema-arrow)"/>
-<line x1="628" y1="68" x2="488" y2="68" stroke="#f08a59" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
-<rect x="504" y="49" width="116" height="12" rx="2" fill="#2d3142"/>
-<text x="562" y="58" fill="#f08a59" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON DELETE CASCADE</text>
+<line x1="324" y1="92" x2="184" y2="92" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#db-schema-arrow)"/>
+<line x1="720" y1="68" x2="580" y2="68" stroke="#f08a59" stroke-width="1.6" marker-end="url(#db-schema-arrow1)"/>
+<rect x="596" y="49" width="116" height="12" rx="2" fill="#2d3142"/>
+<text x="654" y="58" fill="#f08a59" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON DELETE CASCADE</text>
 <rect x="24" y="48" width="160" height="84" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
 <rect x="25" y="49" width="158" height="31" rx="6" fill="rgba(245,245,245,0.05)"/>
 <line x1="24" y1="80" x2="184" y2="80" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
@@ -21,39 +21,39 @@
 <text x="129" y="119" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
 <rect x="95" y="108" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
 <text x="105" y="119" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
-<rect x="232" y="24" width="256" height="172" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
-<rect x="233" y="25" width="254" height="31" rx="6" fill="rgba(245,245,245,0.05)"/>
-<line x1="232" y1="56" x2="488" y2="56" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="244" y="45" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.orders</text>
-<text x="244" y="72" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
-<text x="476" y="72" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="367" y="60" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
-<text x="377" y="71" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
-<text x="244" y="96" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">customer_id</text>
-<text x="476" y="96" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="367" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
-<text x="377" y="95" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
-<rect x="343" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
-<text x="353" y="95" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
-<text x="244" y="120" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">total</text>
-<text x="476" y="120" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
-<text x="244" y="142" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ 4 more columns</text>
-<line x1="232" y1="152" x2="488" y2="152" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="244" y="165" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">INDEX</text>
-<text x="244" y="186" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">idx_orders_customer_id</text>
-<rect x="628" y="24" width="168" height="84" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
-<rect x="629" y="25" width="166" height="31" rx="6" fill="rgba(240,138,89,0.18)"/>
-<line x1="628" y1="56" x2="796" y2="56" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
-<text x="640" y="45" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.order_lines</text>
-<text x="640" y="72" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">order_id</text>
-<text x="784" y="72" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
-<rect x="731" y="60" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
-<text x="741" y="71" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
-<text x="640" y="96" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">quantity</text>
-<text x="784" y="96" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int4</text>
-<rect x="731" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
-<text x="741" y="95" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
-<line x1="24" y1="220" x2="796" y2="220" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<rect x="324" y="24" width="256" height="172" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<rect x="325" y="25" width="254" height="31" rx="6" fill="rgba(245,245,245,0.05)"/>
+<line x1="324" y1="56" x2="580" y2="56" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="336" y="45" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.orders</text>
+<text x="336" y="72" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
+<text x="568" y="72" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="459" y="60" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
+<text x="469" y="71" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+<text x="336" y="96" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">customer_id</text>
+<text x="568" y="96" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="459" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
+<text x="469" y="95" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<rect x="435" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
+<text x="445" y="95" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="336" y="120" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">total</text>
+<text x="568" y="120" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
+<text x="336" y="142" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ 4 more columns</text>
+<line x1="324" y1="152" x2="580" y2="152" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="336" y="165" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">INDEX</text>
+<text x="336" y="186" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">idx_orders_customer_id</text>
+<rect x="720" y="24" width="168" height="84" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<rect x="721" y="25" width="166" height="31" rx="6" fill="rgba(240,138,89,0.18)"/>
+<line x1="720" y1="56" x2="888" y2="56" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="732" y="45" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.order_lines</text>
+<text x="732" y="72" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">order_id</text>
+<text x="876" y="72" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
+<rect x="823" y="60" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
+<text x="833" y="71" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+<text x="732" y="96" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">quantity</text>
+<text x="876" y="96" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int4</text>
+<rect x="823" y="84" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
+<text x="833" y="95" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NN</text>
+<line x1="24" y1="220" x2="888" y2="220" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="24" y="245" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="104" y="234" width="20" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>
 <text x="114" y="245" fill="#bfc0c0" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>

@@ -7,7 +7,7 @@ import type { Port } from './route.ts';
 
 const DOT = 10, ROLE: Record<string, BoxRole> = { start: 'terminal', end: 'terminal', step: 'step', decision: 'decision' };
 /** The size of a diamond. Each line of the text must be between its sides, so the program tries some line lengths and keeps the smallest diamond. */
-function diamond(style: Style, text: string): NodeText & { w: number; h: number } {
+export function diamond(style: Style, text: string): NodeText & { w: number; h: number } {
   const lh = lineHeight(style, 'name'), all = [72, 96, 120, 144, 176].map(max => { const name = wrap(style, 'name', text, max), w = Math.max(...name.map(l => textWidth(style, 'name', l))) + 12, h = name.length * lh + 8; return { name, sub: [], w: snap(Math.max(152, w * 1.6), 8), h: snap(Math.max(80, h / (1 - 1 / 1.6)), 8) }; }).filter((q, i) => !i || q.w >= q.h * 1.5);
   return all.reduce((a, b) => a.w < a.h * 1.5 || b.w * b.h < a.w * a.h ? b : a);
 }
@@ -18,7 +18,7 @@ function longest(m: Model, from: string): string[] {
   return walk(from);
 }
 /** An arrow touches a diamond at its four points. If these are not sufficient, an arrow can also go to a sloping side. */
-function points(b: Box): Port[] {
+export function points(b: Box): Port[] {
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2, out: Port[] = [];
   for (const d of b.w > 40 ? [0, -24, 24] : [0]) { const y = Math.abs(d) * b.h / b.w, e = d * 2 / 3, x = Math.abs(e) * b.w / b.h, off = Math.abs(d) * 2;
     out.push({ p: { x: b.x + b.w - x, y: cy + e }, dir: 0, off }, { p: { x: cx + d, y: b.y + b.h - y }, dir: 1, off }, { p: { x: b.x + x, y: cy + e }, dir: 2, off }, { p: { x: cx + d, y: b.y + y }, dir: 3, off }); }

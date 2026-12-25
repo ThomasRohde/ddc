@@ -43,7 +43,7 @@ export const spot = (dots: Dot[], text: Mark[]) => dots.map(d => { const b = tex
 
 const W = 720, H = 380;
 export function scatter(m: Model, style: Style): Drawing {
-  const points = items(m, 'point'), size = items(m, 'size')[0]?.args[0] as string | undefined, xs = scale(points.map(p => p.props.x), true), ys = scale(points.map(p => p.props.y), true);
+  const points = items(m, 'point'), size = items(m, 'size')[0]?.args[0] as string | undefined, from = size ? 0.6 : 0.3, xs = scale(points.map(p => p.props.x), true, from), ys = scale(points.map(p => p.props.y), true, from);
   // The area of a bubble shows its value. The largest one has a radius of 44, and a very small one is still visible.
   const max = Math.max(...points.map(p => p.props.size ?? 1)), K = 44 / Math.sqrt(max), X = place(xs, W), Y = place(ys, H), radius = (p: Item) => size ? r2(K * Math.sqrt(p.props.size)) : isFocal(p) ? 7 : 6;
   const dots = points.map(p => ({ x: p, at: { x: r2(X(p.props.x)), y: r2(H - Y(p.props.y)) }, r: radius(p) })), left = leftAxis(style, ys, W, H, items(m, 'y')[0].args[0]), foot = bottomAxis(style, xs, W, H, items(m, 'x')[0].args[0]);

@@ -19,7 +19,7 @@
 <line x1="736" y1="32" x2="736" y2="220" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
 <text x="736" y="238" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="1500">1,500</text>
 <line x1="96" y1="220" x2="736" y2="220" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<text x="736" y="257" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">MS</text>
+<text x="736" y="257" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">ms</text>
 <g data-name="Checkout" data-q1="160" data-q2="240" data-q3="420" data-wlo="90" data-whi="780">
 <text x="80" y="70" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-name="Checkout">Checkout</text>
 <line x1="134.4" y1="66" x2="164.27" y2="66" stroke="rgba(242,247,253,0.60)" stroke-width="1.2" data-role="whisker-lo"/>

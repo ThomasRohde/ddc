@@ -1,0 +1,5 @@
+unit-grid "People who cycle to work"
+about "42 of 100 colleagues cycle, and 12 of them do it all year."
+unit "colleagues"
+filled 42 "Cycle to work"
+part 12 "Also cycle in winter" focal

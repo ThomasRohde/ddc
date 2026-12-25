@@ -13,14 +13,15 @@ export function requirementTraceability(m: Model, style: Style): Drawing {
   const cells = rows.map(r => r.map((c, i) => c ?? { args: [['No source', '', 'No design', 'No test'][i + skip], 'gap'] as [string, string] })), W = TITLES.map((_, i) => column(style, cells.map(r => r[i]), i + skip === 1 ? 248 : skip ? 224 : 184)), x = (i: number) => W.slice(0, i).reduce((a, w) => a + w + GAP, 0);
   const head = snap(lineHeight(style, 'lane') + 14), marks: Mark[] = TITLES.flatMap((t, i) => block(style, 'lane', [t], x(i), 0)); let y = head;
   marks.push({ t: 'line', role: 'rule', points: [{ x: 0, y: head - 8 }, { x: x(TITLES.length) - GAP, y: head - 8 }] }); y += 8;
-  const boxes: Mark[] = [];
+  // If a requirement has the focus, the gaps do not have its colour too.
+  const boxes: Mark[] = [], gap = items(m, 'requirement').some(isFocal) ? { role: 'leaf' as const, optional: true } : { role: 'problem' as const };
   rows.forEach((r, k) => {
     const h = Math.max(...cells[k].map((c, i) => tallest(style, W[i], 60, [c]))), mid = y + h / 2;
     r.forEach((c, i) => { const t = fit(style, cells[k][i].args[0], cells[k][i].args[1], W[i]);
-      boxes.push({ t: 'box', role: !c ? i + skip ? 'problem' : 'gone' : i + skip === 0 ? 'leaf' : 'step', focal: !!c?.item && isFocal(c.item), box: { x: x(i), y, w: W[i], h }, name: t.name, sub: t.sub, align: 'start' });
+      boxes.push({ t: 'box', ...(!c ? i + skip ? gap : { role: 'gone' as const } : { role: i + skip === 0 ? 'leaf' as const : 'step' as const }), focal: !!c?.item && isFocal(c.item), box: { x: x(i), y, w: W[i], h }, name: t.name, sub: t.sub, align: 'start' });
       if (i) marks.push({ t: 'line', role: c && r[i - 1] ? 'flow' : 'divider', arrow: !!(c && r[i - 1]), points: [{ x: x(i) - GAP, y: mid }, { x: x(i), y: mid }] }); });
     y += h + 16;
   });
-  const legend: LegendEntry[] = rows.some(r => r.slice(1).includes(null)) ? [{ box: 'problem', text: 'Gap: the link is missing' }] : [];
+  const legend: LegendEntry[] = rows.some(r => r.slice(1).includes(null)) ? [{ ...('optional' in gap ? { box: gap.role, optional: true } : { box: gap.role }), text: 'Gap: the link is missing' }] : [];
   return { marks: [...marks, ...boxes], area: { x: 0, y: 0, w: x(TITLES.length) - GAP, h: y - 16 }, legend };
 }

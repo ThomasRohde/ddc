@@ -1,0 +1,9 @@
+gantt "Move to the new office"
+about "The network work decides the first day in the new office."
+phase "Prepare"
+  task "Choose furniture" 2027-02-01 to 2027-02-12
+  task "Paint" 2027-02-08 to 2027-02-26
+phase "Install"
+  task net "Network" 2027-02-22 to 2027-03-12 focal "Decides the first day"
+  task "Furniture" 2027-03-01 to 2027-03-05
+marker "First day" 2027-03-22 after net

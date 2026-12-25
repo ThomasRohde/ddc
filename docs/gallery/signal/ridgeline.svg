@@ -1,4 +1,4 @@
-<svg viewBox="0 0 804 328" width="804" height="328" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ridgeline-title ridgeline-desc">
+<svg viewBox="0 0 812 328" width="812" height="328" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ridgeline-title ridgeline-desc">
 <title id="ridgeline-title">Build time by pipeline</title>
 <desc id="ridgeline-desc">The mobile pipeline has two peaks.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
@@ -35,6 +35,6 @@
 <text x="568" y="297" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="6" data-bin="30">30</text>
 <text x="648" y="297" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-tick="7" data-bin="35">35</text>
 <text x="88" y="40" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">builds</text>
-<text x="717" y="230" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A second peak at</text>
-<text x="717" y="246" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">30 minutes</text>
+<text x="664" y="230" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">A second peak at</text>
+<text x="664" y="246" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">30 minutes</text>
 </svg>

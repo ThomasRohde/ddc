@@ -45,27 +45,30 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
     // The rows get almost the same length, so that no entry is alone on the last row.
     const pre = (e: LegendEntry) => 'plain' in e ? 0 : key + 8, size = (e: LegendEntry) => pre(e) + textLength(style, 'legend', e.text), rows = (max: number) => { let n = 1, x = 0; for (const e of d.legend) { if (x && x + size(e) > max) { n++; x = 0; } x += snap(size(e) + 24); } return n; };
     let max = width - MARGIN - left; const least = Math.max(...d.legend.map(size)), n = rows(max); while (n > 1 && max - 8 >= least && rows(max - 8) === n) max -= 8;
+    // With more than one row, the entries are in columns, if the columns fit.
+    const per = Math.ceil(d.legend.length / n), cols = Array.from({ length: per }, (_, c) => snap(Math.max(...d.legend.filter((_, i) => i % per === c).map(size)) + 24)), grid = n > 1 && cols.reduce((a, w) => a + w, 0) - 24 <= width - MARGIN - left ? cols : null; let turn = 0;
     for (const e of d.legend) { const w = size(e);
-      if (x > left && x + w > left + max) { x = left; y += lh; }
+      if (grid ? turn && turn % per === 0 : x > left && x + w > left + max) { x = left; y += lh; }
       if ('box' in e) out.push({ t: 'box', role: e.box, box: e.square ? { x: x + 8, y, w: 12, h: 12 } : { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional, level: e.level });
       else if ('dot' in e) out.push({ t: 'circle', role: e.dot, at: { x: x + 16, y: y + 6 }, r: 5, focal: e.focal });
       else if ('symbol' in e) out.push(symbol(e.symbol, x + 16, y + 6, 6, { role: 'dot' }));
       else if ('mark' in e) out.push({ t: 'line', role: e.mark, points: e.mark === 'median' ? [{ x: x + 16, y: y - 1 }, { x: x + 16, y: y + 13 }] : [{ x: x + 2, y: y + 6 }, { x: x + key, y: y + 6 }] });
-      else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key, y: y + 6 }], arrow: !e.end && !e.bare && !['peering', 'marker', 'limit'].includes(e.line), head: e.head, focal: e.focal }, ...(e.end ? [e.end.startsWith('diamond') ? lineEnd(e.end, { x, y: y + 6 }, { x: x + key, y: y + 6 }, e.focal) : lineEnd(e.end, { x: x + key, y: y + 6 }, { x, y: y + 6 }, e.focal)] : []));
+      else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key - (e.end === 'bar' ? 4 : 0), y: y + 6 }], arrow: !e.end && !e.bare && !['peering', 'marker', 'limit'].includes(e.line), head: e.head, focal: e.focal }, ...(e.end ? [e.end.startsWith('diamond') ? lineEnd(e.end, { x, y: y + 6 }, { x: x + key, y: y + 6 }, e.focal) : lineEnd(e.end, { x: x + key, y: y + 6 }, { x, y: y + 6 }, e.focal)] : []));
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
       else if (!('plain' in e)) out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
-      out.push(textMark('legend', e.text, x + pre(e), middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += snap(w + 24); }
+      out.push(textMark('legend', e.text, x + pre(e), middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += grid ? grid[turn % per] : snap(w + 24); turn++; }
     height = y + 12 + MARGIN;
     if (d.legendGroup) marks.push({ t: 'group', data: { role: 'legend' }, marks: out }); else marks.push(...out);
   }
   return { width, height: snap(height), marks, data: typeof d.data === 'function' ? d.data(dx, dy) : d.data, background: d.background };
 }
-/** The symbols at the end of a line that have a meaning: a hollow triangle, a diamond, and a full arrowhead. */
-export type LineEnd = 'triangle' | 'diamond' | 'diamondFull' | 'arrow';
-export const END_SIZE: Record<LineEnd, number> = { triangle: 12, diamond: 16, diamondFull: 16, arrow: 8 };
+/** The symbols at the end of a line that have a meaning: a hollow triangle, a diamond, a full arrowhead, and a short bar across the line. */
+export type LineEnd = 'triangle' | 'diamond' | 'diamondFull' | 'arrow' | 'bar';
+export const END_SIZE: Record<LineEnd, number> = { triangle: 12, diamond: 16, diamondFull: 16, arrow: 8, bar: 4 };
 /** `tip` is the end of the line, and the line comes from `from`. The symbol is on top of the line. */
 export function lineEnd(kind: LineEnd, tip: Pt, from: Pt, focal?: boolean): Mark {
   const dx = Math.sign(from.x - tip.x), dy = Math.sign(from.y - tip.y), len = END_SIZE[kind], half = kind === 'arrow' ? 3 : kind === 'triangle' ? 7 : 5, at = (far: number, side: number): [number, number] => [tip.x + dx * far + dy * side, tip.y + dy * far + dx * side];
+  if (kind === 'bar') return { t: 'area', role: 'lineEndFull', focal, path: [['M', ...at(3, 8)], ['L', ...at(5, 8)], ['L', ...at(5, -8)], ['L', ...at(3, -8)], ['Z']] };
   return { t: 'area', role: kind === 'diamondFull' || kind === 'arrow' ? 'lineEndFull' : 'lineEnd', focal, path: kind === 'triangle' || kind === 'arrow' ? [['M', tip.x, tip.y], ['L', ...at(len, half)], ['L', ...at(len, -half)], ['Z']] : [['M', tip.x, tip.y], ['L', ...at(len / 2, half)], ['L', ...at(len, 0)], ['L', ...at(len / 2, -half)], ['Z']] };
 }
 /** A small box with a code, such as PK. `right` is its right side, and `y` is its middle. */

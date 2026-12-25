@@ -1,7 +1,7 @@
 import type { Item, Link, Model } from '../language/check.ts';
 import { near, snap, type Box, type BoxRole, type Data, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, nodeSize, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, items, textMark, type Drawing } from './common.ts';
+import { isFocal, items, lineEnd, textMark, type Drawing } from './common.ts';
 import { layoutGraph, type Graph, type Placed } from './graph.ts';
 import { clear, placed } from './note.ts';
 
@@ -27,10 +27,10 @@ export function sbgn(m: Model, style: Style): Drawing {
   const size = (x: Item) => x.kind === 'molecule' ? nodeSize(style, x.args[0], x.args[1]) : { w: x.kind === 'process' ? PROCESS : SINK, h: x.kind === 'process' ? PROCESS : SINK, name: [], sub: [] }, sizes = nodes.map(size), main = m.hints.find(h => h.kind === 'main')?.ids ?? [];
   // A molecule that only changes the speed of processes is a protein, such as an enzyme.
   const protein = (x: Item) => x.kind === 'molecule' && (x.flags.has('protein') || m.links.every(l => l.from !== x.id && l.to !== x.id || l.flags.has('modulates')));
-  const kind = (l: Link) => l.flags.has('modulates') ? 'modulation' : l.flags.has('reversible') ? 'reversible' : nodes[index.get(l.to)!].kind === 'process' ? 'consumption' : 'production';
+  const control = (l: Link) => l.flags.has('modulates') || l.flags.has('inhibits'), kind = (l: Link) => l.flags.has('inhibits') ? 'inhibition' : l.flags.has('modulates') ? 'modulation' : l.flags.has('reversible') ? 'reversible' : nodes[index.get(l.to)!].kind === 'process' ? 'consumption' : 'production';
   const g: Graph = {
     nodes: nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: x.parent ? 0 : -1, fit: x.kind === 'molecule' ? undefined : 'middle' })), groups: area ? [{ parent: -1, kind: 'zone', title: area.args[0], closed: nodes.every(x => x.parent) }] : [], peerings: [],
-    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('modulates') ? 'free' as const : l.flags.has('return') ? 'back' as const : 'forward' as const, label: null, weight: i >= 0 && main[i + 1] === l.to ? 3 : l.flags.has('modulates') ? 1 : 2, dashed: false }; }),
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: control(l) ? 'free' as const : l.flags.has('return') ? 'back' as const : 'forward' as const, label: null, weight: i >= 0 && main[i + 1] === l.to ? 3 : control(l) ? 1 : 2, dashed: false }; }),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const short = (x: Item) => x.args[0].length <= SHORT;
@@ -38,7 +38,8 @@ export function sbgn(m: Model, style: Style): Drawing {
   const text = Math.max(0, ...nodes.filter(x => x.kind === 'process' && !short(x)).flatMap(x => [textWidth(style, 'category', x.args[0]), ...x.props.why ? wrap(style, 'note', x.props.why, textWidth(style, 'note', x.props.why) * 0.62).map(t => textWidth(style, 'note', t)) : []]));
   const p = single(g, sizes, nodes.map(x => x.kind), style, text) ?? layoutGraph(g, style), marks: Mark[] = [];
   if (area) { const b = p.groups[0]; marks.push({ t: 'box', role: 'compartment', box: b, data: { kind: 'compartment', 'compartment-id': 'compartment', role: 'bounds' } }, textMark('zone', area.args[0], b.x + 12, b.y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))); }
-  m.links.forEach((l, i) => marks.push({ t: 'line', role: 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, head: l.flags.has('modulates') ? 'circle' : l.flags.has('reversible') ? 'both' : undefined, data: { kind: kind(l), from: l.from, to: l.to } }));
+  m.links.forEach((l, i) => { const line = p.paths[i], stop = l.flags.has('inhibits'), tip = line.at(-1)!, from = line.at(-2)!, points = stop ? [...line.slice(0, -1), { x: tip.x + 4 * Math.sign(from.x - tip.x), y: tip.y + 4 * Math.sign(from.y - tip.y) }] : line;       // the bar stops before the process
+    marks.push({ t: 'line', role: 'flow', points, hops: p.hops[i], arrow: !stop, head: l.flags.has('modulates') ? 'circle' : l.flags.has('reversible') ? 'both' : undefined, data: { kind: stop ? 'modulation' : kind(l), from: l.from, to: l.to } }); if (stop) marks.push(lineEnd('bar', tip, from)); });
   nodes.forEach((x, i) => { const b = p.nodes[i], role = x.kind as BoxRole, focal = isFocal(x), inside: Data = x.parent ? { compartment: 'compartment' } : {}, data: Data = { role: 'bounds' };
     if (x.kind === 'molecule') marks.push({ t: 'box', role: protein(x) ? 'protein' : 'molecule', box: b, name: sizes[i].name, sub: sizes[i].sub, focal, data, group: { kind: 'macromolecule', 'entity-id': x.id!, ...inside } });
     else if (x.kind === 'process') marks.push({ t: 'group', data: { kind: 'process', 'process-id': x.id!, ...inside }, marks: [{ t: 'box', role, box: b, focal, data }, ...short(x) ? [textMark('chip', x.args[0], b.x + b.w / 2, b.y + b.h / 2 + Math.round(style.text.chip.size * 0.35), { anchor: 'middle', focal, in: { role, focal } })] : []] });
@@ -53,6 +54,7 @@ export function sbgn(m: Model, style: Style): Drawing {
   const steps = nodes.filter(x => x.kind === 'process'); legend.push({ box: 'process', square: true, focal: steps.every(isFocal), keep: true, text: 'Process' });
   if (has('consumption') || has('production')) legend.push({ line: 'flow', text: 'Uses or makes' });
   if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: m.links.every(l => !l.flags.has('modulates') || protein(nodes[index.get(l.from)!])) ? 'Catalysis' : 'Catalysis or control' });
+  if (has('inhibition')) legend.push({ line: 'flow', end: 'bar', text: 'Inhibition' });
   if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: 'Reversible' });
   if (nodes.some(x => isFocal(x) && !(x.kind === 'process' && steps.every(isFocal)))) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: 'Most important' });
   return d;

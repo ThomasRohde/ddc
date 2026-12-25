@@ -23,9 +23,10 @@
 <circle cx="666.4" cy="135.2" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Rewrite"/>
 <circle cx="272.8" cy="398.4" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="New logo"/>
 <circle cx="404" cy="323.2" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Dark mode"/>
-<text x="238.25" y="101.65" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Cache" data-role="label">Cache</text>
-<text x="703.27" y="139.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Rewrite" data-role="label">Rewrite</text>
-<text x="313.08" y="402.45" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="New logo" data-role="label">New logo</text>
-<text x="447.69" y="327.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Dark mode" data-role="label">Dark mode</text>
-<text x="229.7" y="124" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Large effect, little work</text>
+<text x="220.2" y="101.65" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Cache" data-role="label">Cache</text>
+<text x="678.4" y="139.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Rewrite" data-role="label">Rewrite</text>
+<text x="284.8" y="402.45" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="New logo" data-role="label">New logo</text>
+<text x="416" y="327.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Dark mode" data-role="label">Dark mode</text>
+<text x="220.2" y="122" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Large effect,</text>
+<text x="220.2" y="137" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">little work</text>
 </svg>

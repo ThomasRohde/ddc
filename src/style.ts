@@ -70,7 +70,7 @@ export function contrast(a: string, b: string): number {
 
 // ---------------------------------------------------------------- looks after `focal` and `optional`
 export function boxLook(s: Style, role: BoxRole, focal?: boolean, optional?: boolean, level?: number): BoxLook {
-  const own = s.boxes[role], look: BoxLook = { ...own, ...(optional ? { name: undefined, sub: undefined, ...s.optional } : {}), ...(focal ? { name: undefined, sub: undefined, ...s.focal.box } : {}), ...(focal && own.stroke === 'none' ? { stroke: 'none' } : {}), ...(focal ? own.focal : {}) };
+  const own = s.boxes[role], look: BoxLook = { ...own, ...(optional ? { name: undefined, sub: undefined, ...s.optional } : {}), ...(focal ? { name: undefined, sub: undefined, ...s.focal.box, ...(optional ? { dash: '5,4' } : {}) } : {}), ...(focal && own.stroke === 'none' ? { stroke: 'none' } : {}), ...(focal ? own.focal : {}) };
   if (!own.deep || focal) return look;
   // The text in a box that shows a quantity is dark or light: the one that is easier to read on this fill.
   const opacity = (ref: string) => Number(ref.split('@')[1] ?? 1), a = opacity(own.fill), fill = level === undefined ? own.fill : `${own.fill.split('@')[0]}@${Math.round((a + (opacity(own.deep) - a) * level) * 1000) / 1000}`;
@@ -128,9 +128,12 @@ const ZERO = /\p{Mn}|\p{Me}|\u200d|\ufe0f/u;
 const MONO = /mono|consol|courier|menlo|monaco/i;
 /** Width of a letter, compared with a usual small letter. The values fit Geist, Arial and similar fonts. */
 const letter = (c: string) => /[ijlI.,:;'|!\u00b7 ]/.test(c) ? 0.55 : /[frt()[\]\-1/"]/.test(c) ? 0.76 : /[mwMW@%\u00e6\u00c6]/.test(c) ? 1.5 : /\p{Lu}/u.test(c) ? 1.2 : 1;
+/** Capitals, but a unit keeps its form: kWh, dB or km does not become KWH, DB or KM. */
+const UNIT = /^\W*(?:[a-z]{1,2}[A-Z][a-z]{0,2}|[MGT](?:Wh|Hz)|k[mg]|[cm]m|m[gls]|[kc]?m[\u00b2\u00b3]|(?:km|m)\/[hs])\W*$/;
+export const upper = (text: string): string => text.split(/(\s+)/).map(w => UNIT.test(w) ? w : w.toUpperCase()).join('');
 function width(style: Style, role: TextRole, text: string, scale: (c: string) => number): number {
   const t = style.text[role], em = style.em[t.font], bold = (t.weight ?? 400) >= 700 ? 1.04 : 1, mono = MONO.test(style.fonts[t.font]); let w = 0;
-  for (const c of t.upper ? text.toUpperCase() : text) w += ZERO.test(c) ? 0 : (WIDE.test(c) ? 1 : em * bold * (mono ? 1 : scale(c))) + (t.tracking ?? 0);
+  for (const c of t.upper ? upper(text) : text) w += ZERO.test(c) ? 0 : (WIDE.test(c) ? 1 : em * bold * (mono ? 1 : scale(c))) + (t.tracking ?? 0);
   return w * t.size;
 }
 /** The nearest estimate of the width of a text in px, for the space between texts. */

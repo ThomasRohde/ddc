@@ -50,6 +50,8 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
     const own = g.edges.filter(e => e.out && (e.from === e.to ? col[e.from] === c || col[e.from] === c + 1 : Math.min(col[e.from], col[e.to]) <= c && Math.max(col[e.from], col[e.to]) > c)).length;       // arrows between rows of tables
     const bends = g.edges.filter(e => !e.out && ri[e.from] !== ri[e.to] && Math.min(col[e.from], col[e.to]) === c && Math.max(col[e.from], col[e.to]) > c).length;
     return snap(Math.max(w, 24 + bends * 12, own ? 36 + own * 12 : 0) + extra); });
+  // Equal distances between the columns look calm, if the drawing does not become much wider.
+  if (!g.down && !g.lanes && !g.cols && !g.groups.length && gapX.length > 1) { const most = snap(Math.max(...gapX), grid), all = colW.reduce((a, w) => a + w, 0), now = all + gapX.reduce((a, w) => a + w, 0), limit = Math.min(now * 1.25, PAGE), fill = (v: number) => gapX.map(w => Math.max(w, v)), sum = (list: number[]) => list.reduce((a, w) => a + w, all); let v = most; while (v > 0 && sum(fill(v)) > limit) v -= grid; gapX.splice(0, gapX.length, ...fill(v)); }
   const x0: number[] = []; let x = need('c0', 0); for (let c = 0; c < C; c++) { x0.push(x); x += colW[c] + (c < C - 1 ? need('c1', c) + gapX[c] + need('c0', c + 1) : 0); }
   const right = x0[C - 1] + colW[C - 1] + need('c1', C - 1);
 
@@ -136,7 +138,7 @@ const strips = (p: Pt[]): Box[] => p.slice(1).map((q, i) => ({ x: Math.min(p[i].
 /** A high node also has places for arrows beside each neighbour. */
 const tallPorts = (q: GraphNode, b: Box, o: Box): Port[] | undefined => !q.tall || b.h <= q.h * 1.6 ? undefined : [...ports(b).map(p => ({ ...p, off: p.off + 20 })), ...[0, 16, -16].map(d => ({ y: o.y + o.h / 2 + d, off: Math.abs(d) })).filter(p => p.y >= b.y + 12 && p.y <= b.y + b.h - 12).flatMap(({ y, off }): Port[] => [{ p: { x: b.x + b.w, y }, dir: 0, off }, { p: { x: b.x, y }, dir: 2, off }])];
 
-export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed)): Placed {
+export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed), page = PAGE): Placed {
   // The ports of a drawing that goes down are given for the real box.
   const g: Graph = !real.down ? real : { ...real, nodes: real.nodes.map(q => ({ ...q, w: q.h, h: q.w })), edges: real.edges.map(e => { const port = (f?: (b: Box, o: Box) => Port[]) => f && ((b: Box, o: Box) => f(turn(b), turn(o)).map(turnPort)); return { ...e, out: port(e.out), in: port(e.in) }; }) };
   const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, cols: g.cols };
@@ -145,7 +147,7 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
   const arrows = g.edges.filter(e => !isLoop(e)); let best: { score: number; placed: Placed } | null = null;
   // Arrows go to the right. If that is too wide (a little more is permitted with a main path) for a page, the program also tries drawings that turn into a new row.
   const straight = place(problem, 6), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
-  const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * PAGE && turning;
+  const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * page && turning;
   const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => place({ ...problem, turns: k }, 7))] : straight;
   for (const extra of [0, 24, 56, 96]) {
     for (const cells of all) {

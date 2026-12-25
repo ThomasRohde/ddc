@@ -1,7 +1,7 @@
 // `pyramid`, `funnel` and `layers`: parts on top of each other.
 import type { Model } from '../language/check.ts';
 import { near, snap, type Mark, type Path } from '../scene.ts';
-import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
+import { boxLook, lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, middle, textMark, upAxis, type Drawing } from './common.ts';
 import { number } from './waterfall.ts';
 
@@ -36,8 +36,8 @@ export function funnel(m: Model, style: Style): Drawing {
 export function layers(m: Model, style: Style): Drawing {
   const list = items(m, 'layer'), axis = items(m, 'axis')[0], tags = list.some(l => l.props.tag), tag = tags ? Math.max(...list.map(l => l.props.tag ? textWidth(style, 'sub', l.props.tag) : 0)) + 28 : 0, PAD = 20;
   const names = Math.max(...list.map(l => textWidth(style, 'name', l.args[0]))), notes = list.map(l => l.args[1] ? wrap(style, 'sub', l.args[1], 320) : []), note = Math.max(0, ...notes.flat().map(t => textWidth(style, 'sub', t)));
-  const W = snap(Math.max(640, 2 * PAD + tag + names + 48 + note)), sh = lineHeight(style, 'sub'), H = Math.max(64, snap(Math.max(...notes.map(n => n.length)) * sh + 24)), y = (i: number) => i * (H + 8), marks: Mark[] = [];
-  list.forEach((l, i) => { const focal = isFocal(l), it = { role: 'step' as const, focal }, my = middle(style, 'name', y(i), H);
+  const W = snap(Math.max(640, 2 * PAD + tag + names + 48 + note)), sh = lineHeight(style, 'sub'), H = Math.max(64, snap(Math.max(...notes.map(n => n.length)) * sh + 24)), look = boxLook(style, 'step'), GAP = [look.fill, 'none'].includes(look.stroke) ? 3 : 0, y = (i: number) => i * (H + GAP), marks: Mark[] = [];         // the layers are one stack: they touch, if they have an outline
+  [...list.keys()].sort((a, b) => +isFocal(list[a]) - +isFocal(list[b])).forEach(i => { const l = list[i], focal = isFocal(l), it = { role: 'step' as const, focal }, my = middle(style, 'name', y(i), H);
     marks.push({ t: 'group', data: { role: 'layer', name: l.args[0] }, marks: [{ t: 'box', role: 'step', focal, box: { x: 0, y: y(i), w: W, h: H } }, ...(l.props.tag ? [textMark('sub', l.props.tag, PAD, middle(style, 'sub', y(i), H), { in: it })] : []), textMark('name', l.args[0], PAD + tag, my, { in: it }), ...block(style, 'sub', notes[i], W - PAD, y(i) + (H - notes[i].length * sh) / 2, { anchor: 'end', in: it })] }); });
   let left = 0, top = 0; if (axis) { const w = textWidth(style, 'zone', axis.args[0]), x = -Math.max(28, w / 2 + 12 > 60 ? 28 : w / 2 + 12); marks.push(...upAxis(style, axis.args[0], x, 0, y(list.length - 1) + H)); left = Math.min(x - w / 2, x - 8); top = -10 - Math.ceil(style.text.zone.size); }
   return { marks, area: { x: left, y: top, w: W - left, h: y(list.length - 1) + H - top }, legend: [] };

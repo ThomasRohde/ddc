@@ -57,7 +57,7 @@ from -> to ["text"] [async] [focal "why"] [return] [peering]
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`, `managed`, `endpoint`.
 
-A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use one arrow: `worker -> files "READ, WRITE"`. An arrow starts at the item that acts: `worker -> queue "READ"`.
+A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use two arrows, so that the reader sees both directions: `worker -> files "WRITE"` and `files -> worker "READ"`. If it only reads, the arrow starts at the item that acts: `worker -> queue "READ"`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -100,6 +100,8 @@ from -> to ["text"] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `external`, `security`.
+
+A system with no known connection needs no arrow. Put it in its zone. `footer` is only for something that all zones use.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
@@ -160,16 +162,20 @@ Data tiers, from raw data to archive.
 
 ```
 medallion "Title"
+source id "text" ["text"]
 tier id "text" ["text"] [focal "why"] [archive]
   tool|format|writer "text"
   example "text" "text" ...
+reader "text" ["text"] reads tier-id to tier-id
 path "text" "text"
 from -> to ["text"] [focal "why"] [async]
 ```
 
 Necessary: at least 3 `tier`.
 
-Limits: tier: 3 to 6; path: up to 2; arrows: up to 5; arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
+The text of an arrow is the job that moves the data, such as `bronze -> silver "QUALITY JOB"`. `source` is where the data comes from, on the left, with an arrow to the first tier. `reader "Analysts" reads silver to gold` is a bar below the tiers that these people can read. For one tier, write it two times: `reads gold to gold`.
+
+Limits: source: up to 1; tier: 3 to 6; reader: up to 5; path: up to 2; arrows: up to 6; arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
 
 Examples: [medallion.dd](../examples/medallion.dd)
 
@@ -275,10 +281,13 @@ Who does which step.
 swimlane "Title"
 lane "text"
   step id "text" ["text"] [focal "why"]
+  decision id "text" [focal "why"]
 from -> to ["text"] [focal "why"] [return] [async]
 ```
 
-Necessary: at least 2 `lane`; at least 2 `step`.
+Necessary: at least 2 `lane`; at least 2 of `step`, `decision`.
+
+A `decision` is a question with 2 or 3 exits, and each exit has a label, such as `check -> send "YES"`.
 
 Limits: lane: 2 to 6 (more than 5 gives a warning); step: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
 
@@ -437,12 +446,12 @@ compartment "text"
 molecule id "text" ["text"] [protein] [focal "why"]
 process id "text" [focal "why"]
 sink id
-from -> to [return] [reversible] [modulates]
+from -> to [return] [reversible] [modulates] [inhibits]
 ```
 
 Necessary: at least 1 `molecule`; at least 1 `process`.
 
-An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` changes the speed of a process, so it can go back to an earlier one without `return`. A molecule that only modulates is drawn as a protein, and the others as small molecules. Add `protein` to other proteins.
+An arrow goes from a molecule to a process, or from a process to a molecule. In a cycle, mark one arrow with `return`: the one that closes the cycle. It has the same look as the other arrows. `modulates` makes a process faster, such as an enzyme: `enzyme -> reaction modulates`. `inhibits` makes it slower, such as a medicine that blocks the enzyme: `medicine -> reaction inhibits`. Do not invent a second process for this. These two can go back to an earlier process without `return`. A molecule that only modulates is drawn as a protein, and the others as small molecules. Add `protein` to other proteins.
 
 Limits: compartment: up to 1; molecule: 1 to 12 (more than 7 gives a warning); process: 1 to 8 (more than 6 gives a warning); sink: up to 2; arrows: up to 24 (more than 16 gives a warning); focal: up to 2. This type has **hints**.
 
@@ -532,11 +541,13 @@ Tasks with dates.
 ```
 gantt "Title"
 phase "text"
-  task "text" 2027-01-15 to 2027-01-15 [focal "why"]
-marker "text" 2027-01-15
+  task [id] "text" 2027-01-15 to 2027-01-15 [focal "why"]
+marker "text" 2027-01-15 [after task-id]
 ```
 
 Necessary: at least 1 `task`.
+
+A `marker` is one important day. If a task decides that day, give the task an id: `task roof "Roof" 2027-03-01 to 2027-03-12` and `marker "Open" 2027-03-20 after roof`. This draws an arrow from the task to the day.
 
 Limits: task: 1 to 24 (more than 12 gives a warning); focal: up to 1.
 
@@ -1347,11 +1358,14 @@ A count out of 100.
 unit-grid "Title"
 unit "text"
 filled 10 "text" [focal 10 ["why"]]
+part 10 "text" [focal "why"]
 ```
 
 Necessary: 1 `unit`; 1 `filled`.
 
-Limits: none.
+`part` is a part of the filled squares, such as `filled 37 "Have a bicycle"` and `part 9 "Also have a car" focal`. `focal 3` on the `filled` line marks one square, number 3.
+
+Limits: part: up to 1; focal: up to 1.
 
 Examples: [unit-grid.dd](../examples/unit-grid.dd)
 

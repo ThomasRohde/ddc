@@ -1,0 +1,15 @@
+sbgn "Aspirin and prostaglandin"
+about "COX-2 makes prostaglandin from arachidonic acid, and aspirin stops it."
+compartment "Cell"
+  molecule aa "Arachidonic acid"
+  molecule ox "Oxygen"
+  molecule cox "COX-2"
+  molecule asp "Aspirin"
+  process r "Oxidation" focal
+  molecule pg "Prostaglandin H2"
+aa -> r
+ox -> r
+cox -> r modulates
+asp -> r inhibits
+r -> pg
+main aa -> r -> pg

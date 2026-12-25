@@ -26,5 +26,5 @@
 <text x="268" y="114" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS:443</text>
 <rect x="512" y="105" width="60" height="12" rx="2" fill="#173a63"/>
 <text x="542" y="114" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TLS:5432</text>
-<text x="676" y="179" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Not in the cluster</text>
+<text x="676" y="60" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Not in the cluster</text>
 </svg>

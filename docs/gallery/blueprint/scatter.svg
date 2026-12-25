@@ -5,17 +5,15 @@
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#scatter-bg)"/>
 <line x1="48" y1="52" x2="48" y2="432" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
-<text x="48" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="0">0</text>
-<line x1="168" y1="52" x2="168" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<text x="168" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="2">2</text>
-<line x1="288" y1="52" x2="288" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<text x="288" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="4">4</text>
-<line x1="408" y1="52" x2="408" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<text x="408" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="6">6</text>
-<line x1="528" y1="52" x2="528" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<text x="528" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="8">8</text>
-<line x1="648" y1="52" x2="648" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<text x="648" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="10">10</text>
+<text x="48" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="2">2</text>
+<line x1="192" y1="52" x2="192" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="192" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="4">4</text>
+<line x1="336" y1="52" x2="336" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="336" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="6">6</text>
+<line x1="480" y1="52" x2="480" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="480" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="8">8</text>
+<line x1="624" y1="52" x2="624" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<text x="624" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="10">10</text>
 <line x1="768" y1="52" x2="768" y2="432" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
 <text x="768" y="450" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="12">12</text>
 <line x1="48" y1="432" x2="768" y2="432" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
@@ -29,25 +27,25 @@
 <text x="38" y="181.67" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="10">10</text>
 <line x1="48" y1="52" x2="768" y2="52" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
 <text x="38" y="55" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="15">15</text>
-<circle cx="348" cy="330.67" r="6" fill="#173a63"/>
-<circle cx="468" cy="280" r="6" fill="#173a63"/>
-<circle cx="588" cy="204" r="6" fill="#173a63"/>
+<circle cx="264" cy="330.67" r="6" fill="#173a63"/>
+<circle cx="408" cy="280" r="6" fill="#173a63"/>
+<circle cx="552" cy="204" r="6" fill="#173a63"/>
 <circle cx="768" cy="77.33" r="6" fill="#173a63"/>
-<circle cx="288" cy="102.67" r="7" fill="#173a63"/>
-<circle cx="348" cy="330.67" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Payments"/>
-<circle cx="468" cy="280" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Accounts"/>
-<circle cx="588" cy="204" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Search"/>
+<circle cx="192" cy="102.67" r="7" fill="#173a63"/>
+<circle cx="264" cy="330.67" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Payments"/>
+<circle cx="408" cy="280" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Accounts"/>
+<circle cx="552" cy="204" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Search"/>
 <circle cx="768" cy="77.33" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Mobile"/>
-<circle cx="288" cy="102.67" r="7" fill="#ffd166" stroke="#ffd166" stroke-width="1" data-name="Risk"/>
-<rect x="299" y="95.17" width="34" height="15" rx="2" fill="#173a63"/>
-<text x="315.64" y="106.72" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Risk" data-role="label">Risk</text>
-<rect x="358" y="323.17" width="61" height="15" rx="2" fill="#173a63"/>
-<text x="388.28" y="334.72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Payments" data-role="label">Payments</text>
-<rect x="478" y="272.5" width="61" height="15" rx="2" fill="#173a63"/>
-<text x="508.28" y="284.05" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Accounts" data-role="label">Accounts</text>
-<rect x="598" y="196.5" width="47" height="15" rx="2" fill="#173a63"/>
-<text x="621.46" y="208.05" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Search" data-role="label">Search</text>
+<circle cx="192" cy="102.67" r="7" fill="#ffd166" stroke="#ffd166" stroke-width="1" data-name="Risk"/>
+<rect x="203" y="95.17" width="34" height="15" rx="2" fill="#173a63"/>
+<text x="219.64" y="106.72" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Risk" data-role="label">Risk</text>
+<rect x="274" y="323.17" width="61" height="15" rx="2" fill="#173a63"/>
+<text x="304.28" y="334.72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Payments" data-role="label">Payments</text>
+<rect x="418" y="272.5" width="61" height="15" rx="2" fill="#173a63"/>
+<text x="448.28" y="284.05" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Accounts" data-role="label">Accounts</text>
+<rect x="562" y="196.5" width="47" height="15" rx="2" fill="#173a63"/>
+<text x="585.46" y="208.05" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Search" data-role="label">Search</text>
 <rect x="711" y="69.83" width="47" height="15" rx="2" fill="#173a63"/>
 <text x="734.46" y="81.38" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Mobile" data-role="label">Mobile</text>
-<text x="345" y="106" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">A small team, but slow</text>
+<text x="249" y="106" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">A small team, but slow</text>
 </svg>

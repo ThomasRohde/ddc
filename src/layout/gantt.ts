@@ -43,6 +43,8 @@ export function gantt(m: Model, style: Style): Drawing {
   tasks.forEach((t, i) => { const p = phases.indexOf(t.parent!), y = zones[p].y + head + phases[p].children.indexOf(t) * ROW, x = X(start(t)), text = rowText[i];
     marks.push(...text.map((s, j) => textMark('row', s, -label, middle(style, 'row', y + (ROW - text.length * lh - sh) / 2 + j * lh, lh), { focal: isFocal(t) })), textMark('sub', dates[i], -label, middle(style, 'sub', y + (ROW + text.length * lh - sh) / 2 + 2, sh - 2)));
     marks.push({ t: 'box', role: 'task', focal: isFocal(t), box: { x, y: y + (ROW - BAR) / 2, w: Math.max(4, X(end(t)) - x), h: BAR } }); if (isFocal(t)) notes.push({ line: t.line, at: { x, y: y + (ROW - BAR) / 2, w: Math.max(4, X(end(t)) - x), h: BAR } }); });
+  // An arrow from the task that decides a day.
+  markers.forEach(k => { const i = tasks.findIndex(t => t.id && t.id === k.props.after); if (i < 0) return; const t = tasks[i], p = phases.indexOf(t.parent!), y = zones[p].y + head + phases[p].children.indexOf(t) * ROW + ROW / 2, x1 = X(end(t)), x2 = X(day(k.args[1])); if (x2 - x1 >= 16) marks.push({ t: 'line', role: 'flow', points: [{ x: x1, y }, { x: x2, y }], arrow: true, focal: isFocal(t) }); });
   const legend: LegendEntry[] = []; if (tasks.some(isFocal)) { legend.push({ box: 'task', focal: true, text: 'Most important task' }); if (tasks.some(t => !isFocal(t)) && !tasks.some(t => t.props.why)) legend.push({ box: 'task', text: 'Task' }); }
   return { marks, area: { x: -label - 12, y: 0, w: label + W + 24, h: area }, legend, notes };
 }

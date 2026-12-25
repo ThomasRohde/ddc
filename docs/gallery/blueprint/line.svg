@@ -39,10 +39,8 @@
 <text x="348" y="159" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">40</text>
 <rect x="490" y="176" width="16" height="9.5" rx="2" fill="#173a63"/>
 <text x="498" y="184.17" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">39</text>
-<path d="M 655 171 L 672 171" fill="none" stroke="#8fd3ff" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="694" y="175" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">39</text>
 <text x="704" y="175" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Web</text>
-<path d="M 655 103 L 672 103" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="694" y="107" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">51</text>
 <text x="704" y="107" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Mobile</text>
 <text x="48" y="412" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Jan</text>

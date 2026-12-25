@@ -1,0 +1,22 @@
+swimlane "Repair of a bicycle"
+about "The customer brings a bicycle, and the shop repairs it only if the customer accepts the price."
+lane "Customer"
+  step bring "Bring the bicycle"
+  decision ok "Accept the price?" focal "Nothing starts before this"
+  step fetch "Collect the bicycle"
+lane "Front desk"
+  step price "Calculate the price"
+  step call "Call the customer"
+lane "Workshop"
+  decision parts "Parts in stock?"
+  step order "Order the parts"
+  step fix "Repair the bicycle"
+bring -> price
+price -> ok
+ok -> parts "YES"
+ok -> fetch "NO"
+parts -> fix "YES"
+parts -> order "NO"
+order -> fix
+fix -> call
+call -> fetch
