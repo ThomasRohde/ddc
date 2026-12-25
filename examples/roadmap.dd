@@ -1,0 +1,15 @@
+roadmap "One customer platform"
+about "The identity service must be ready before the new app."
+columns "Q1 2027" "Q2 2027" "Q3 2027" "Q4 2027" "Q1 2028"
+stream "Customer app"
+  item design "Design with customers" from "Q1 2027" to "Q2 2027"
+  item app "New app, first market" from "Q3 2027" to "Q4 2027" after id
+  item more "Four more markets" from "Q1 2028" after app
+stream "Platform"
+  item id "Identity service" from "Q1 2027" to "Q2 2027" focal
+  item data "Customer data in one place" from "Q2 2027" to "Q4 2027"
+  item old "Stop the old system" from "Q1 2028" after data
+stream "People"
+  item team "Two product teams" from "Q1 2027"
+  item train "Train all shops" from "Q3 2027" to "Q4 2027"
+goal "First market live" in "Q4 2027"

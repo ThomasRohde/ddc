@@ -8,7 +8,7 @@ type Tok = { k: 'text' | 'num' | 'date' | 'word' | 'arrow'; v: string };
 export type Item = { kind: string; line: number; id?: string; args: any[]; props: Record<string, any>; flags: Set<string>; parent: Item | null; children: Item[]; depth: number };
 export type Link = Omit<Item, 'kind' | 'id' | 'children' | 'depth'> & { from: string; to: string };
 export type Hint = { kind: 'main' | 'rank'; ids: string[]; line: number };
-export type Model = { type: string; title: string; about: string; items: Item[]; links: Link[]; hints: Hint[] };
+export type Model = { type: string; title: string; about: string; /** Where the facts come from. */ source?: string; items: Item[]; links: Link[]; hints: Hint[] };
 export type Problem = { line: number; msg: string };
 
 // ---------------------------------------------------------------- words
@@ -144,6 +144,9 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
       return;
     }
     if (head === 'about' && !parent) { if (t.length !== 2 || t[1].k !== 'text') return fail('Write: about "One sentence that describes the diagram."'); m.about = t[1].v; return; }
+    // Where the facts come from. In some types "source" with an id is an item, so there only a line with one text is this.
+    if (head === 'source' && !parent && !T.stmts.some(s => s.p === 'source text') && (t[1]?.k === 'text' && t.length === 2 || !T.stmts.some(s => s.p.startsWith('source ')))) {
+      if (t[1]?.k !== 'text' || t.length !== 2 || !t[1].v.trim()) return fail('Write: source "Annual report 2026"'); if (m.source) return fail('there is already a "source" line. Put all sources in one line.'); m.source = t[1].v; return; }
     if (T.hints && !parent && (head === 'main' || head === 'rank')) {
       const kinds = t.map(x => x.k).join(' '), main = head === 'main';
       if (!(main ? /^word word( arrow word)+$/ : /^word word( word)+$/).test(kinds)) return fail(main ? 'Write: main a -> b -> c' : 'Write: rank a b c');
@@ -235,16 +238,22 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
 type Fail = (line: number, msg: string) => void;
 type Rule = (m: Model, err: Fail, of: (...k: string[]) => Item[], warn: Fail) => void;
 const E6 = (x: number) => Math.round(x * 1e6);
-const tableRule = (row: string, more?: Rule): Rule => (m, err, of, warn) => {
+const tableRule = (row: string, more?: Rule, arg = 1): Rule => (m, err, of, warn) => {
   const c = of('columns')[0], want = c?.args[0].length ?? 1, cols = TYPES[m.type].columns;
   if (c && cols && (want < cols[0] || want > cols[1])) err(c.line, `${want} columns. ${cols[0] === cols[1] ? `Write exactly ${cols[0]}.` : `Write ${cols[0]} to ${cols[1]}.`}`);
-  for (const r of of(row)) { const got = r.args[1].length; if (got !== want) err(r.line, `"${r.args[0]}" has ${got} values, but there ${want === 1 ? 'is 1 column' : `are ${want} columns`}.${c ? '' : ' Add a "columns" line, or write one value.'}`); }
+  for (const r of of(row)) { const got = r.args[arg].length; if (got !== want) err(r.line, `"${r.args[0]}" has ${got} values, but there ${want === 1 ? 'is 1 column' : `are ${want} columns`}.${c ? '' : ' Add a "columns" line, or write one value.'}`); }
   more?.(m, err, of, warn);
 };
 const inRange = (kind: string, keys: string[], max = () => 1): Rule => (_m, err, of) => { for (const x of of(kind)) for (const k of keys) if (k in x.props && (x.props[k] < 0 || x.props[k] > max())) err(x.line, `${k} is ${x.props[k]}. Write a value from 0 to ${max()}.`); };
 const positive = (kind: string, arg = 1): Rule => (_m, err, of) => { for (const x of of(kind)) if (![x.args[arg]].flat().every((v: number) => v >= 0)) err(x.line, 'a value cannot be less than 0 in this diagram type.'); };
 const focalColumn = (kind: string): Rule => (_m, err, of) => { const c = of('columns')[0]?.args[0] ?? [], f = of(kind).filter(x => 'focal' in x.props);
   if (f.length > 1) err(f[1].line, 'there can be only one focal cell.'); for (const x of f) if (!c.includes(x.props.focal)) err(x.line, `"${x.props.focal}" is not a column.${near(x.props.focal, c)}`); };
+/** The two names of a `growth` or `difference` line: they are names of `kind`, in their order. */
+const between = (line: string, ...kind: string[]): Rule => (_m, err, of) => { const column = kind[0] === 'columns', list: string[] = column ? of('columns')[0]?.args[0] ?? [] : of(...kind).map(x => x.args[0]), noun = column ? 'a column' : `the name of a "${kind.join('" or "')}"`;
+  for (const x of of(line)) { const names = [x.args[0], x.props.to] as string[], no = names.find(t => !list.includes(t)); if (no !== undefined) { err(x.line, `"${no}" is not ${noun}.${near(no, list)} Use: ${list.join(', ')}.`); continue; }
+    const twice = names.find(t => list.indexOf(t) !== list.lastIndexOf(t)), [a, b] = names.map(t => list.indexOf(t)); if (twice !== undefined) err(x.line, `there are two with the name "${twice}". Give them different names.`); else if (a >= b) err(x.line, a > b ? `"${names[1]}" is before "${names[0]}". Write: ${line} "${names[1]}" to "${names[0]}"` : `the two names are the same. Write: ${line} "${list[0]}" to "${list.at(-1)}"`); } };
+/** All lines of a kind have this value, or none of them has it. */
+const together = (kind: string, key: string): Rule => (_m, err, of) => { const list = of(kind), no = list.find(x => !(key in x.props)); if (no && list.some(x => key in x.props)) err(no.line, `"${no.args[0]}" has no "${key}", but others have one. Add it, or remove "${key}" from all.`); for (const x of list) if (key in x.props && !(x.props[key] > 0)) err(x.line, `"${key}" must be more than 0.`); };
 const all = (...r: Rule[]): Rule => (m, err, of, warn) => r.forEach(f => f(m, err, of, warn));
 /** Too many lines give an error. Many lines, more than the first number of a `Soft`, give a warning. */
 const many = (list: { line: number }[], limit: number | Soft, noun: string, fix: string, err: Fail, warn: Fail) => { const { good, max } = soft(limit), n = list.length;
@@ -313,7 +322,7 @@ const RULES: Record<string, Rule> = {
   raci: (_m, err, of) => { for (const t of of('task')) { const by = new Map<string, string>(), who = (k: string): string[] => t.children.filter(c => c.kind === k).flatMap(c => c.args[0]), a = who('accountable');
     if (a.length !== 1) err(t.line, `"${t.args[0]}" has ${a.length} accountable roles. Write exactly one. A role that helps is "responsible" or "consulted".`); if (!who('responsible').length) err(t.line, `nobody does "${t.args[0]}". Add: responsible role-id`);
     for (const c of t.children) for (const r of c.args[0]) { const old = by.get(r); if (old && [old, c.kind].sort().join() !== 'accountable,responsible') err(c.line, `the role "${r}" is already "${old}" in this task. Remove one of them.`); by.set(r, old ?? c.kind); } } },
-  comparison: (_m, err, of) => { const n = of('option').length; for (const c of of('criterion')) { const v: number[] = c.args[2]; if (v.length !== n) err(c.line, `"${c.args[0]}" has ${v.length} numbers, but there are ${n} options. Write one number for each option.`); else if (v.some(q => !Number.isInteger(q) || q < 0 || q > 4)) err(c.line, 'write whole numbers from 0 to 4.'); } },
+  comparison: all(together('criterion', 'weight'), (_m, err, of) => { const n = of('option').length; for (const c of of('criterion')) { const v: number[] = c.args[2]; if (v.length !== n) err(c.line, `"${c.args[0]}" has ${v.length} numbers, but there are ${n} options. Write one number for each option.`); else if (v.some(q => !Number.isInteger(q) || q < 0 || q > 4)) err(c.line, 'write whole numbers from 0 to 4.'); } }),
 
   'causal-loop': (m, err, of) => { const seen = new Map<string, number>(); for (const l of of('loop')) { const list: string[] = l.args[1], twice = list.find((id, i) => list.indexOf(id) !== i);
     if (twice) { err(l.line, `"${twice}" is two times in this loop. Write each factor one time. The program closes the loop.`); continue; } if (list.length < 2) { err(l.line, 'a loop needs 2 factors or more.'); continue; }
@@ -330,10 +339,12 @@ const RULES: Record<string, Rule> = {
   venn: (_m, err, of) => { for (const x of of('overlap')) if (new Set(x.args[0]).size < 2) err(x.line, 'an overlap must have 2 or 3 different sets.'); },
   funnel: (_m, err, of) => { const s = of('stage'); s.slice(1).forEach((x, i) => { if (x.args[1] > s[i].args[1]) err(x.line, `${x.args[1]} is more than the stage before it (${s[i].args[1]}).`); }); },
 
-  bar: tableRule('bar', positive('bar')), 'stacked-bar': tableRule('bar', positive('bar')), dumbbell: tableRule('row'),
-  waterfall: (_m, err, of) => { const b = of('total', 'subtotal', 'change'); if (b[0].kind !== 'total' || b.at(-1)!.kind !== 'total' || b.slice(1, -1).some(x => x.kind === 'total')) return err(b[0].line, 'the first and last bars must be "total". Use "subtotal" between them.');
-    if (!(b[0].args[1] > 0)) return err(b[0].line, 'the first total must be more than 0.'); let sum = E6(b[0].args[1]); for (const x of b.slice(1)) { if (x.kind === 'change') { if (!x.args[1]) return err(x.line, 'a change of 0 is not visible. Remove it.'); sum += E6(x.args[1]); } else if (E6(x.args[1]) !== sum) return err(x.line, `"${x.args[0]}" is ${x.args[1]}, but the bars before it give ${sum / 1e6}. Correct the total or a change.`); } },
-  line: tableRule('series'), slopegraph: tableRule('series'), ridgeline: tableRule('series', positive('series')), streamgraph: tableRule('series', positive('series')),
+  bar: tableRule('bar', all(positive('bar'), between('growth', 'bar'), between('difference', 'bar'))),
+  'stacked-bar': tableRule('bar', all(positive('bar'), between('growth', 'bar'), between('difference', 'bar'), (_m, err, of) => { if (!of('share').length) return; for (const x of of('growth', 'difference')) err(x.line, `with "share" all bars have the same height, so "${x.kind}" shows nothing. Remove it, or remove "share".`); for (const b of of('bar')) if (b.args[1].every((v: number) => !v)) err(b.line, 'the total is 0, so it has no shares. Remove this bar, or remove "share".'); })),
+  dumbbell: tableRule('row'),
+  waterfall: all((_m, err, of) => { const b = of('total', 'subtotal', 'change'); if (b[0].kind !== 'total' || b.at(-1)!.kind !== 'total' || b.slice(1, -1).some(x => x.kind === 'total')) return err(b[0].line, 'the first and last bars must be "total". Use "subtotal" between them.');
+    if (!(b[0].args[1] > 0)) return err(b[0].line, 'the first total must be more than 0.'); let sum = E6(b[0].args[1]); for (const x of b.slice(1)) { if (x.kind === 'change') { if (!x.args[1]) return err(x.line, 'a change of 0 is not visible. Remove it.'); sum += E6(x.args[1]); } else if (E6(x.args[1]) !== sum) return err(x.line, `"${x.args[0]}" is ${x.args[1]}, but the bars before it give ${sum / 1e6}. Correct the total or a change.`); } }, between('difference', 'total', 'subtotal')),
+  line: tableRule('series', all(between('growth', 'columns'), (_m, err, of) => { const g = of('growth')[0]; if (g && of('series').length > 1 && !of('series').some(x => x.flags.has('focal'))) err(g.line, 'there are two series or more, so add "focal" to the one that this line is about.'); })), slopegraph: tableRule('series'), ridgeline: tableRule('series', positive('series')), streamgraph: tableRule('series', positive('series')),
   bump: tableRule('series', (_m, err, of) => { const s = of('series'), n = s.length; if (!s.every(x => x.args[1].length === s[0].args[1].length)) return; of('columns')[0].args[0].forEach((c: string, i: number) => { const r = s.map(x => x.args[1][i]).sort((a, b) => a - b); if (r.some((v, j) => v !== j + 1)) err(of('columns')[0].line, `the ranks for "${c}" are ${r.join(', ')}. Use each rank from 1 to ${n} one time.`); }); }),
   heatmap: tableRule('row', focalColumn('row')), marimekko: tableRule('group', all(positive('group'), focalColumn('group'))),
   bubble: (_m, err, of) => { for (const p of of('point')) if (!(p.props.size > 0)) err(p.line, 'the size must be more than 0.'); },
@@ -345,7 +356,7 @@ const RULES: Record<string, Rule> = {
   'unit-grid': (_m, err, of) => { const f = of('filled')[0], n = f.args[0]; if (!Number.isInteger(n) || n < 0 || n > 100) err(f.line, 'write a whole number from 0 to 100.'); else if ('focal' in f.props && !(f.props.focal >= 1 && f.props.focal <= n)) err(f.line, `the focal unit must be from 1 to ${n}.`);
     for (const p of of('part')) { if (!Number.isInteger(p.args[0]) || p.args[0] < 1 || p.args[0] >= n) err(p.line, `write a whole number from 1 to ${n - 1}. The part is less than the filled squares.`); if ('focal' in f.props) err(f.line, 'use "part" or a focal square, not the two.'); } },
 
-  quadrant: inRange('item', ['x', 'y']),
+  quadrant: all(inRange('item', ['x', 'y']), together('item', 'size'), (_m, err, of) => { for (const g of of('grid')) if (g.args[0] !== 3) err(g.line, 'write "grid 3" for nine squares. For four squares, remove this line.'); }),
   scenarios: (_m, err, of) => { const seen = new Set(); for (const s of of('scenario')) { if (seen.has(s.args[0])) err(s.line, `"${s.args[0]}" is used two times.`); seen.add(s.args[0]); } },
   exploded: (_m, err, of) => { for (const p of of('part', 'detail')) if (!p.props.size.every((v: number) => v > 0)) err(p.line, 'each size must be more than 0.');
     for (const p of of('part')) if (p.flags.has('hollow') && p.children.length) err(p.children[0].line, `"${p.args[0]}" is hollow, so nothing can be on top of it. Remove "hollow", or put the detail on a different part.`); },
@@ -408,7 +419,29 @@ const RULES: Record<string, Rule> = {
     const ends = steps.filter(s => !user.has(s.id!)); if (ends.length > 1) err(ends[0].line, `no step uses the result of "${ends[0].args[0]}". Add "${ends[0].id}" to a later step.`);
     const timed = steps.filter(s => 'minutes' in s.props); for (const s of timed) if (!(s.props.minutes >= 0)) err(s.line, 'a time cannot be less than 0.'); if (timed.length && timed.length < steps.length) err(steps.find(s => !('minutes' in s.props))!.line, 'this step has no "minutes", but other steps have them. Add them, or remove "minutes" from all steps.');
     for (const s of of('serves')) if (!(s.args[0] > 0)) err(s.line, 'write a number that is more than 0.'); },
+  roadmap: tableRule('none', (_m, err, of) => { const c: string[] = of('columns')[0].args[0], at = (t: string, line: number) => { const i = c.indexOf(t); if (i < 0) err(line, `"${t}" is not a column.${near(t, c)} Use: ${c.join(', ')}.`); return i; }, by = new Map(of('item').map(x => [x.id!, x])); if (!distinct(of('columns')[0], err)) return;
+    for (const g of of('goal')) at(g.props.in, g.line); let good = true; for (const x of of('item')) { const a = at(x.props.from, x.line), b = 'to' in x.props ? at(x.props.to, x.line) : a; if (a < 0 || b < 0) good = false; else if (b < a) { good = false; err(x.line, `"${x.args[0]}" ends in "${c[b]}", before it starts in "${c[a]}". Change "from" or "to".`); } }
+    if (good) for (const x of of('item')) { const p = x.props.after && by.get(x.props.after); if (!p) continue; const a = c.indexOf(x.props.from), b = c.indexOf(p.props.to ?? p.props.from); if (p === x) err(x.line, 'an item cannot be after itself. Remove "after".'); else if (b >= a) err(x.line, `"${x.args[0]}" starts in "${c[a]}", but "${p.args[0]}" ends in "${c[b]}". ${b + 1 < c.length ? `Start it in "${c[b + 1]}" or later, or end the other one earlier.` : 'End the other one earlier.'}`); } }),
+  scorecard: tableRule('measure', undefined, 2),
+  combo: all(tableRule('bars', undefined, 2), tableRule('line', undefined, 2), between('growth', 'columns')),
+  forecast: tableRule('none', (_m, err, of) => { const c = of('columns')[0], [a, b, l, h] = ['actual', 'base', 'low', 'high'].map(k => of(k)[0]), n = c.args[0].length, A = a.args[0].length, B = b.args[0].length; if (A < 2) return err(a.line, '"actual" has 1 number. Write 2 or more.'); if (A + B !== n) return err(b.line, `there are ${n} columns, but "actual" and "base" together have ${A + B} numbers. Write ${n - A > 0 ? `${n - A} for "base"` : 'more columns'}.`);
+    let good = true; for (const x of [l, h]) if (x.args[1].length !== B) { good = false; err(x.line, `"${x.kind}" has ${x.args[1].length} numbers, but "base" has ${B}. Write ${B}.`); }
+    if (good) b.args[0].forEach((v: number, i: number) => { if (v < l.args[1][i]) err(l.line, `in "${c.args[0][A + i]}", "low" is ${l.args[1][i]}, but "base" is ${v}. "low" cannot be more than "base".`); if (v > h.args[1][i]) err(h.line, `in "${c.args[0][A + i]}", "high" is ${h.args[1][i]}, but "base" is ${v}. "high" cannot be less than "base".`); }); }),
+  'cost-curve': (_m, err, of) => { for (const o of of('option')) if (!(o.props.size > 0)) err(o.line, 'the size must be more than 0.'); for (const t of of('target')) if (!(t.args[0] > 0)) err(t.line, 'the target must be more than 0.'); },
+  range: (_m, err, of) => { for (const r of of('range')) { const a = r.args[2], { to, mid } = r.props; if (!(a < to)) err(r.line, `the range goes from ${a} to ${to}. Write the smaller number first.`); else if (mid < a || mid > to) err(r.line, `"mid" is ${mid}, but the range is from ${a} to ${to}. It must be in the range.`); } },
+  'issue-tree': all(roots(['issue']), (_m, err, of) => { for (const x of of('issue')) { const f = ['yes', 'no'].filter(k => x.flags.has(k)); if (f.length > 1) err(x.line, 'write "yes" or "no", not the two.'); if (!x.children.length) continue;
+    if (f.length) err(x.line, `the program finds the answer of "${x.args[0]}" from its smaller questions. Remove "${f[0]}".`); if (x.args[1] !== null || 'owner' in x.props) err(x.line, `"${x.args[0]}" has smaller questions. Write how to find the answer${'owner' in x.props ? ', and the owner,' : ''} on each of them.`); } }),
+  'risk-matrix': (_m, err, of) => { const count = new Map<string, number>(); for (const x of of('risk', 'after')) { const { likelihood, impact } = x.props, wrong = ([['likelihood', likelihood], ['impact', impact]] as const).find(([, v]) => !Number.isInteger(v) || v < 1 || v > 5); if (wrong) { err(x.line, `${wrong[0]} is ${wrong[1]}. Write a whole number from 1 to 5.`); continue; }
+    const k = `${likelihood} ${impact}`, n = (count.get(k) ?? 0) + 1; count.set(k, n); if (n === 10) err(x.line, `10 dots have likelihood ${likelihood} and impact ${impact}. The limit is 9. Put small risks together.`); } },
+  maturity: tableRule('none', (_m, err, of) => { const n = of('columns')[0].args[0].length; for (const a of of('area')) { const { now, target, peers } = a.props, wrong = ([['now', now], ['target', target], ['peers', peers]] as const).find(([, v]) => v < 1 || v > n); if (wrong) err(a.line, `${wrong[0]} is ${wrong[1]}. Write a level from 1 to ${n}.`); else if (target < now) err(a.line, `the target is ${target}, but the level now is ${now}. The target cannot be less.`); } }),
+  'tech-radar': (_m, err, of) => { const r = of('rings')[0], list: string[] = r.args[0]; if (list.length < 3 || list.length > 5) return err(r.line, `${list.length} rings. Write 3 to 5.`); if (!distinct(r, err)) return;
+    for (const x of of('item')) { if (!list.includes(x.props.ring)) err(x.line, `"${x.props.ring}" is not a ring.${near(x.props.ring, list)} Use: ${list.join(', ')}.`); const f = ['in', 'out', 'new'].filter(k => x.flags.has(k)); if (f.length > 1) err(x.line, `"${x.args[0]}" is "${f[0]}" and also "${f[1]}". Write only one of them.`); } },
+  survey: tableRule('question', all(positive('question'), (_m, err, of) => { for (const q of of('question')) if (q.args[1].every((v: number) => v === 0)) err(q.line, 'all numbers are 0. Write the answers, or remove the question.'); })),
+  pareto: (_m, err, of) => { const list = of('cause', 'other'); for (const x of list) if (x.args[1] < 0) err(x.line, 'a value cannot be less than 0 in this diagram type.'); if (list.every(x => !(x.args[1] > 0))) err(list[0].line, 'all values are 0. Write how often each cause occurs.'); },
+  'expectation-curve': (_m, err, of) => { for (const x of of('item')) if (x.props.years < 0) err(x.line, '"years" cannot be less than 0.'); },
 };
+/** Two names cannot be the same, because other lines use them. */
+function distinct(x: Item, err: Fail): boolean { const list: string[] = x.args[0], twice = list.find((t, i) => list.indexOf(t) !== i); if (twice !== undefined) err(x.line, `the name "${twice}" is written two times. Use different names.`); return twice === undefined; }
 /** A lane can have three rows, so one role can have three tasks in a stage. */
 function cells(_m: Model, err: (l: number, s: string) => void, of: (...k: string[]) => Item[]) { const seen = new Map<string, number>(); for (const t of of('task')) { const k = t.parent!.line + ' ' + t.props.at, n = (seen.get(k) ?? 0) + 1; seen.set(k, n); if (n > 3) err(t.line, `this lane has ${n} tasks at "${t.props.at}". The limit is 3. Use another stage.`); } }
 function inBreak(err: (l: number, s: string) => void, of: (...k: string[]) => Item[], points: any[][], ends: any[] = []) {

@@ -1,0 +1,11 @@
+waterfall "Operating profit"
+about "Profit rises by 23, because prices rose more than costs."
+unit "DKK million"
+total "2025" 120
+change "Price" +38
+change "Volume" +14
+change "Salaries" -17
+change "Freight" -12
+total "2026" 143
+difference "2025" to "2026"
+source "Internal accounts"

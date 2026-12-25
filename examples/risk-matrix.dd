@@ -1,0 +1,13 @@
+risk-matrix "Risks of the move to the cloud"
+about "Lost data has the highest score. A copy in a second region decreases it."
+risk "Data is lost in the move" likelihood 4 impact 5 focal
+  after likelihood 2 impact 5
+risk "Cost is more than the budget" likelihood 4 impact 3
+  after likelihood 2 impact 3
+risk "Key people leave" likelihood 3 impact 4
+  after likelihood 2 impact 3
+risk "Supplier is late" likelihood 3 impact 1
+risk "Users do not accept it" likelihood 4 impact 2
+  after likelihood 2 impact 2
+risk "New law on data" likelihood 2 impact 4
+risk "Network is too slow" likelihood 1 impact 3

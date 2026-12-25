@@ -171,6 +171,21 @@ It also has types that are not in diagram-design:
 - `transit-map`: teams as lines of a metro map, with the stops where they meet
 - `train-graph`: trains on one route: where each one is at each time
 - `recipe`: what you need, and what you do with it, in one table. The program finds the shortest time.
+- `roadmap`: work in streams, from quarter to quarter
+- `scorecard`: each measure with its line, its change and its target. The program says which targets are reached.
+- `combo`: bars, with a line of a different unit above them
+- `forecast`: the past, and a low, a base and a high forecast
+- `cost-curve`: options in the order of their cost. The program finds which ones you need for the target.
+- `range`: the lowest and the highest value from each method. The program finds the part that all methods have.
+- `issue-tree`: a question, and the smaller questions that answer it
+- `risk-matrix`: risks by likelihood and impact, before and after a measure
+- `maturity`: the level now, the target, and the gap between them
+- `tech-radar`: technologies in rings, from "use" to "stop"
+- `survey`: answers from "not at all" to "fully", around a middle line
+- `pareto`: the few causes that make 80% of the total
+- `expectation-curve`: new ideas, from the first hopes to normal use
+
+Charts can also have marks that say what the reader must see: `growth` (an arrow with the growth for each year), `difference` (a bracket between two bars), `limit` (a line for a target) and `share` (percentages). The program calculates the numbers. All types can have a `source` line.
 
 ## Benchmark against diagram-design
 

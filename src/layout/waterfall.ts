@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import type { BoxRole, Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, narrow, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { bracket } from './chart.ts';
 import { word } from '../words.ts';
 
 /** 1234567.5 becomes "1,234,567.5". */
@@ -33,6 +34,7 @@ export function waterfall(m: Model, style: Style): Drawing {
   if (bars.some(b => b.kind === 'change' && b.args[1] > 0 && !isFocal(b))) legend.push({ box: 'increase', text: word(style, 'Increase') });
   if (bars.some(b => b.kind === 'change' && b.args[1] < 0 && !isFocal(b))) legend.push({ box: 'decrease', text: word(style, 'Decrease') });
   const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: word(style, 'Most important') });
-  const head = 28 + Math.ceil(style.text.category.size);
-  return { marks, area: { x: -left, y: -head, w: left + W, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend, notes };
+  const head = 28 + Math.ceil(style.text.category.size), d = items(m, 'difference')[0]; let right = 0;
+  if (d) { const [i, j] = [d.args[0], d.props.to].map(t => bars.findIndex(b => b.kind !== 'change' && b.args[0] === t)), g = bracket(style, bars[i].args[1], bars[j].args[1], x(i) + w, at(spans[i].to), x(j) + w, at(spans[j].to), W + 12, H); marks.unshift(...g.lines); marks.push(...g.marks); right = 12 + g.w; }
+  return { marks, area: { x: -left, y: -head, w: left + W + right, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend, notes };
 }

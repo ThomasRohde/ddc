@@ -1,0 +1,18 @@
+risk-matrix "Risks of the new factory"
+about "Many risks have the same score, so their dots share a square."
+risk "The ground is wet" likelihood 3 impact 3
+risk "The permit is late" likelihood 3 impact 3 focal "Seven of ten permits were late in 2026"
+  after likelihood 2 impact 3
+risk "Steel costs more" likelihood 3 impact 3
+  after likelihood 3 impact 2
+risk "The machines are late" likelihood 3 impact 3
+  after likelihood 1 impact 3
+risk "Neighbours complain" likelihood 3 impact 3
+risk "Too few welders" likelihood 4 impact 3
+  after likelihood 3 impact 3
+risk "Power is not sufficient" likelihood 2 impact 5
+  after likelihood 1 impact 5
+risk "The main contractor stops" likelihood 1 impact 5
+risk "The design changes during construction" likelihood 5 impact 4
+  after likelihood 3 impact 4
+risk "Winter stops the work" likelihood 5 impact 2

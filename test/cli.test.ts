@@ -46,7 +46,7 @@ test('the help goes from the first page to each type', () => {
   for (const p of ['language', 'styles', 'json', 'all']) assert.equal(ddc(['help', p]).status, 0, p);
 });
 test('each help page stays short', () => {
-  assert.ok(page()!.length < 2600); assert.ok(page('types')!.length < 6000);
+  assert.ok(page()!.length < 2600); assert.ok(page('types')!.length < 75 * Object.keys(TYPES).length);
   for (const t of Object.keys(TYPES)) assert.ok(page(t)!.length < 3500, `${t}: ${page(t)!.length}`);
 });
 test('an example is a correct file to start from', () => {

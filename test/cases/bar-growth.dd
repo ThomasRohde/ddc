@@ -1,0 +1,13 @@
+bar "Orders"
+about "Orders grow each year, and 2026 is the first year above the plan."
+unit "thousand orders"
+bar "2021" 42
+bar "2022" 47
+bar "2023" 58
+bar "2024" 55
+bar "2025" 66
+bar "2026" 78 focal
+growth "2021" to "2026"
+difference "2025" to "2026"
+limit 70 "Plan for 2026"
+source "Order system, 4 January 2027"

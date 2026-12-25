@@ -18,7 +18,7 @@ const along = (p: Pt[]): Box[] => p.slice(1).flatMap((q, i) => { const a = p[i],
 function used(marks: Mark[], s: Style): Box[] {
   return marks.flatMap((m): Box[] => {
     if (m.t === 'group') return used(m.marks, s).map(b => ({ ...b, x: b.x + (m.at?.x ?? 0), y: b.y + (m.at?.y ?? 0) }));
-    if (m.t === 'box' && m.role === 'region') return [];
+    if (m.t === 'box' && (m.role === 'region' || m.data?.behind)) return [];
     if (m.t === 'box') return AREAS.includes(m.role) ? edges(m.box) : [m.box];
     if (m.t === 'line') return m.role === 'grid' || m.role === 'subgrid' || m.role === 'spoke' ? [] : along(m.points);
     if (m.t !== 'text' && BEHIND.includes(m.role)) return [];

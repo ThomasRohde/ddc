@@ -338,6 +338,30 @@ Source: [`causal-loop.dd`](../../examples/causal-loop.dd)
 
 ![causal-loop in the nordic style](nordic/causal-loop.svg)
 
+## combo
+
+Source: [`combo.dd`](../../examples/combo.dd)
+
+**editorial**
+
+![combo in the editorial style](editorial/combo.svg)
+
+**editorial-dark**
+
+![combo in the editorial-dark style](editorial-dark/combo.svg)
+
+**blueprint**
+
+![combo in the blueprint style](blueprint/combo.svg)
+
+**signal**
+
+![combo in the signal style](signal/combo.svg)
+
+**nordic**
+
+![combo in the nordic style](nordic/combo.svg)
+
 ## comparison
 
 Source: [`comparison.dd`](../../examples/comparison.dd)
@@ -385,6 +409,30 @@ Source: [`containment.dd`](../../examples/containment.dd)
 **nordic**
 
 ![containment in the nordic style](nordic/containment.svg)
+
+## cost-curve
+
+Source: [`cost-curve.dd`](../../examples/cost-curve.dd)
+
+**editorial**
+
+![cost-curve in the editorial style](editorial/cost-curve.svg)
+
+**editorial-dark**
+
+![cost-curve in the editorial-dark style](editorial-dark/cost-curve.svg)
+
+**blueprint**
+
+![cost-curve in the blueprint style](blueprint/cost-curve.svg)
+
+**signal**
+
+![cost-curve in the signal style](signal/cost-curve.svg)
+
+**nordic**
+
+![cost-curve in the nordic style](nordic/cost-curve.svg)
 
 ## data-flow
 
@@ -674,6 +722,30 @@ Source: [`event-modeling.dd`](../../examples/event-modeling.dd)
 
 ![event-modeling in the nordic style](nordic/event-modeling.svg)
 
+## expectation-curve
+
+Source: [`expectation-curve.dd`](../../examples/expectation-curve.dd)
+
+**editorial**
+
+![expectation-curve in the editorial style](editorial/expectation-curve.svg)
+
+**editorial-dark**
+
+![expectation-curve in the editorial-dark style](editorial-dark/expectation-curve.svg)
+
+**blueprint**
+
+![expectation-curve in the blueprint style](blueprint/expectation-curve.svg)
+
+**signal**
+
+![expectation-curve in the signal style](signal/expectation-curve.svg)
+
+**nordic**
+
+![expectation-curve in the nordic style](nordic/expectation-curve.svg)
+
 ## exploded
 
 Source: [`exploded.dd`](../../examples/exploded.dd)
@@ -769,6 +841,30 @@ Source: [`flowchart.dd`](../../examples/flowchart.dd)
 **nordic**
 
 ![flowchart in the nordic style](nordic/flowchart.svg)
+
+## forecast
+
+Source: [`forecast.dd`](../../examples/forecast.dd)
+
+**editorial**
+
+![forecast in the editorial style](editorial/forecast.svg)
+
+**editorial-dark**
+
+![forecast in the editorial-dark style](editorial-dark/forecast.svg)
+
+**blueprint**
+
+![forecast in the blueprint style](blueprint/forecast.svg)
+
+**signal**
+
+![forecast in the signal style](signal/forecast.svg)
+
+**nordic**
+
+![forecast in the nordic style](nordic/forecast.svg)
 
 ## funnel
 
@@ -889,6 +985,30 @@ Source: [`high-level.dd`](../../examples/high-level.dd)
 **nordic**
 
 ![high-level in the nordic style](nordic/high-level.svg)
+
+## issue-tree
+
+Source: [`issue-tree.dd`](../../examples/issue-tree.dd)
+
+**editorial**
+
+![issue-tree in the editorial style](editorial/issue-tree.svg)
+
+**editorial-dark**
+
+![issue-tree in the editorial-dark style](editorial-dark/issue-tree.svg)
+
+**blueprint**
+
+![issue-tree in the blueprint style](blueprint/issue-tree.svg)
+
+**signal**
+
+![issue-tree in the signal style](signal/issue-tree.svg)
+
+**nordic**
+
+![issue-tree in the nordic style](nordic/issue-tree.svg)
 
 ## it-state
 
@@ -1058,6 +1178,30 @@ Source: [`marimekko.dd`](../../examples/marimekko.dd)
 
 ![marimekko in the nordic style](nordic/marimekko.svg)
 
+## maturity
+
+Source: [`maturity.dd`](../../examples/maturity.dd)
+
+**editorial**
+
+![maturity in the editorial style](editorial/maturity.svg)
+
+**editorial-dark**
+
+![maturity in the editorial-dark style](editorial-dark/maturity.svg)
+
+**blueprint**
+
+![maturity in the blueprint style](blueprint/maturity.svg)
+
+**signal**
+
+![maturity in the signal style](signal/maturity.svg)
+
+**nordic**
+
+![maturity in the nordic style](nordic/maturity.svg)
+
 ## medallion
 
 Source: [`medallion.dd`](../../examples/medallion.dd)
@@ -1201,6 +1345,30 @@ Source: [`packet-structure.dd`](../../examples/packet-structure.dd)
 **nordic**
 
 ![packet-structure in the nordic style](nordic/packet-structure.svg)
+
+## pareto
+
+Source: [`pareto.dd`](../../examples/pareto.dd)
+
+**editorial**
+
+![pareto in the editorial style](editorial/pareto.svg)
+
+**editorial-dark**
+
+![pareto in the editorial-dark style](editorial-dark/pareto.svg)
+
+**blueprint**
+
+![pareto in the blueprint style](blueprint/pareto.svg)
+
+**signal**
+
+![pareto in the signal style](signal/pareto.svg)
+
+**nordic**
+
+![pareto in the nordic style](nordic/pareto.svg)
 
 ## polar
 
@@ -1394,6 +1562,30 @@ Source: [`railroad.dd`](../../examples/railroad.dd)
 
 ![railroad in the nordic style](nordic/railroad.svg)
 
+## range
+
+Source: [`range.dd`](../../examples/range.dd)
+
+**editorial**
+
+![range in the editorial style](editorial/range.svg)
+
+**editorial-dark**
+
+![range in the editorial-dark style](editorial-dark/range.svg)
+
+**blueprint**
+
+![range in the blueprint style](blueprint/range.svg)
+
+**signal**
+
+![range in the signal style](signal/range.svg)
+
+**nordic**
+
+![range in the nordic style](nordic/range.svg)
+
 ## recipe
 
 Source: [`recipe.dd`](../../examples/recipe.dd)
@@ -1465,6 +1657,54 @@ Source: [`ridgeline.dd`](../../examples/ridgeline.dd)
 **nordic**
 
 ![ridgeline in the nordic style](nordic/ridgeline.svg)
+
+## risk-matrix
+
+Source: [`risk-matrix.dd`](../../examples/risk-matrix.dd)
+
+**editorial**
+
+![risk-matrix in the editorial style](editorial/risk-matrix.svg)
+
+**editorial-dark**
+
+![risk-matrix in the editorial-dark style](editorial-dark/risk-matrix.svg)
+
+**blueprint**
+
+![risk-matrix in the blueprint style](blueprint/risk-matrix.svg)
+
+**signal**
+
+![risk-matrix in the signal style](signal/risk-matrix.svg)
+
+**nordic**
+
+![risk-matrix in the nordic style](nordic/risk-matrix.svg)
+
+## roadmap
+
+Source: [`roadmap.dd`](../../examples/roadmap.dd)
+
+**editorial**
+
+![roadmap in the editorial style](editorial/roadmap.svg)
+
+**editorial-dark**
+
+![roadmap in the editorial-dark style](editorial-dark/roadmap.svg)
+
+**blueprint**
+
+![roadmap in the blueprint style](blueprint/roadmap.svg)
+
+**signal**
+
+![roadmap in the signal style](signal/roadmap.svg)
+
+**nordic**
+
+![roadmap in the nordic style](nordic/roadmap.svg)
 
 ## route-strip
 
@@ -1609,6 +1849,30 @@ Source: [`schedule-network.dd`](../../examples/schedule-network.dd)
 **nordic**
 
 ![schedule-network in the nordic style](nordic/schedule-network.svg)
+
+## scorecard
+
+Source: [`scorecard.dd`](../../examples/scorecard.dd)
+
+**editorial**
+
+![scorecard in the editorial style](editorial/scorecard.svg)
+
+**editorial-dark**
+
+![scorecard in the editorial-dark style](editorial-dark/scorecard.svg)
+
+**blueprint**
+
+![scorecard in the blueprint style](blueprint/scorecard.svg)
+
+**signal**
+
+![scorecard in the signal style](signal/scorecard.svg)
+
+**nordic**
+
+![scorecard in the nordic style](nordic/scorecard.svg)
 
 ## sequence
 
@@ -1802,6 +2066,30 @@ Source: [`streamgraph.dd`](../../examples/streamgraph.dd)
 
 ![streamgraph in the nordic style](nordic/streamgraph.svg)
 
+## survey
+
+Source: [`survey.dd`](../../examples/survey.dd)
+
+**editorial**
+
+![survey in the editorial style](editorial/survey.svg)
+
+**editorial-dark**
+
+![survey in the editorial-dark style](editorial-dark/survey.svg)
+
+**blueprint**
+
+![survey in the blueprint style](blueprint/survey.svg)
+
+**signal**
+
+![survey in the signal style](signal/survey.svg)
+
+**nordic**
+
+![survey in the nordic style](nordic/survey.svg)
+
 ## swimlane
 
 Source: [`swimlane.dd`](../../examples/swimlane.dd)
@@ -1825,6 +2113,30 @@ Source: [`swimlane.dd`](../../examples/swimlane.dd)
 **nordic**
 
 ![swimlane in the nordic style](nordic/swimlane.svg)
+
+## tech-radar
+
+Source: [`tech-radar.dd`](../../examples/tech-radar.dd)
+
+**editorial**
+
+![tech-radar in the editorial style](editorial/tech-radar.svg)
+
+**editorial-dark**
+
+![tech-radar in the editorial-dark style](editorial-dark/tech-radar.svg)
+
+**blueprint**
+
+![tech-radar in the blueprint style](blueprint/tech-radar.svg)
+
+**signal**
+
+![tech-radar in the signal style](signal/tech-radar.svg)
+
+**nordic**
+
+![tech-radar in the nordic style](nordic/tech-radar.svg)
 
 ## timeline
 

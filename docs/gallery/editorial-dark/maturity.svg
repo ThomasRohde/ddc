@@ -1,0 +1,110 @@
+<svg viewBox="0 0 828 456" width="828" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="maturity-title maturity-desc">
+<title id="maturity-title">How good is our IT?</title>
+<desc id="maturity-desc">Data has the largest gap. Security is almost at the target.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="maturity-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker><marker id="maturity-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f08a59"/></marker></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<line x1="24" y1="65" x2="802" y2="65" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<rect x="139" y="93" width="102" height="38" rx="2" fill="#2d3142"/><rect x="139" y="93" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="243" y="93" width="102" height="38" rx="2" fill="#2d3142"/><rect x="243" y="93" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="347" y="93" width="102" height="38" rx="2" fill="#2d3142"/><rect x="347" y="93" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="451" y="93" width="102" height="38" rx="2" fill="#2d3142"/><rect x="451" y="93" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="555" y="93" width="102" height="38" rx="2" fill="#2d3142"/><rect x="555" y="93" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="139" y="135" width="102" height="38" rx="2" fill="#2d3142"/><rect x="139" y="135" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="243" y="135" width="102" height="38" rx="2" fill="#2d3142"/><rect x="243" y="135" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="347" y="135" width="102" height="38" rx="2" fill="#2d3142"/><rect x="347" y="135" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="451" y="135" width="102" height="38" rx="2" fill="#2d3142"/><rect x="451" y="135" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="555" y="135" width="102" height="38" rx="2" fill="#2d3142"/><rect x="555" y="135" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="139" y="177" width="102" height="38" rx="2" fill="#2d3142"/><rect x="139" y="177" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="243" y="177" width="102" height="38" rx="2" fill="#2d3142"/><rect x="243" y="177" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="347" y="177" width="102" height="38" rx="2" fill="#2d3142"/><rect x="347" y="177" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="451" y="177" width="102" height="38" rx="2" fill="#2d3142"/><rect x="451" y="177" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="555" y="177" width="102" height="38" rx="2" fill="#2d3142"/><rect x="555" y="177" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<line x1="24" y1="226" x2="802" y2="226" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<rect x="139" y="254" width="102" height="38" rx="2" fill="#2d3142"/><rect x="139" y="254" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="243" y="254" width="102" height="38" rx="2" fill="#2d3142"/><rect x="243" y="254" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="347" y="254" width="102" height="38" rx="2" fill="#2d3142"/><rect x="347" y="254" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="451" y="254" width="102" height="38" rx="2" fill="#2d3142"/><rect x="451" y="254" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="555" y="254" width="102" height="38" rx="2" fill="#2d3142"/><rect x="555" y="254" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="139" y="296" width="102" height="38" rx="2" fill="#2d3142"/><rect x="139" y="296" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="243" y="296" width="102" height="38" rx="2" fill="#2d3142"/><rect x="243" y="296" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="347" y="296" width="102" height="38" rx="2" fill="#2d3142"/><rect x="347" y="296" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="451" y="296" width="102" height="38" rx="2" fill="#2d3142"/><rect x="451" y="296" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="555" y="296" width="102" height="38" rx="2" fill="#2d3142"/><rect x="555" y="296" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="139" y="338" width="102" height="38" rx="2" fill="#2d3142"/><rect x="139" y="338" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="243" y="338" width="102" height="38" rx="2" fill="#2d3142"/><rect x="243" y="338" width="102" height="38" rx="2" fill="rgba(245,245,245,0.172)"/>
+<rect x="347" y="338" width="102" height="38" rx="2" fill="#2d3142"/><rect x="347" y="338" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="451" y="338" width="102" height="38" rx="2" fill="#2d3142"/><rect x="451" y="338" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<rect x="555" y="338" width="102" height="38" rx="2" fill="#2d3142"/><rect x="555" y="338" width="102" height="38" rx="2" fill="rgba(245,245,245,0.05)"/>
+<text x="190" y="34" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<text x="190" y="50" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ad hoc</text>
+<text x="294" y="34" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2</text>
+<text x="294" y="50" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Repeated</text>
+<text x="398" y="34" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3</text>
+<text x="398" y="50" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Defined</text>
+<text x="502" y="34" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4</text>
+<text x="502" y="50" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Measured</text>
+<text x="606" y="34" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5</text>
+<text x="606" y="50" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Best</text>
+<text x="699" y="55" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">NOW</text>
+<text x="755" y="55" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">TARGET</text>
+<text x="802" y="55" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">GAP</text>
+<text x="24" y="84" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">RUN</text>
+<line x1="302" y1="112" x2="389" y2="112" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#maturity-arrow)"/>
+<circle cx="398" cy="112" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="294" cy="112" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-area="Suppliers" data-now="2" data-target="3"/>
+<path d="M 346 103.25 L 351.5 93.75 L 340.5 93.75 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="117" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Suppliers</text>
+<text x="699" y="116" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.0</text>
+<text x="755" y="116" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.0</text>
+<text x="802" y="118" fill="#f5f5f5" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">1</text>
+<line x1="458" y1="154" x2="493" y2="154" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#maturity-arrow)"/>
+<circle cx="502" cy="154" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="450" cy="154" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-area="Security" data-now="3.5" data-target="4"/>
+<path d="M 398 145.25 L 403.5 135.75 L 392.5 135.75 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="159" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Security</text>
+<text x="699" y="158" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.5</text>
+<text x="755" y="158" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4.0</text>
+<text x="802" y="160" fill="#f5f5f5" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">0.5</text>
+<circle cx="398" cy="196" r="10" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="398" cy="196" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-area="Operations" data-now="3" data-target="3"/>
+<path d="M 450 187.25 L 455.5 177.75 L 444.5 177.75 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="201" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Operations</text>
+<text x="699" y="200" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.0</text>
+<text x="755" y="200" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.0</text>
+<text x="802" y="202" fill="#f5f5f5" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">–</text>
+<text x="24" y="245" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CHANGE</text>
+<line x1="250" y1="273" x2="493" y2="273" stroke="#f08a59" stroke-width="1.6" marker-end="url(#maturity-arrow1)"/>
+<circle cx="502" cy="273" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="242" cy="273" r="6" fill="#f08a59" stroke="#f08a59" stroke-width="1" data-area="Data" data-now="1.5" data-target="4"/>
+<path d="M 346 264.25 L 351.5 254.75 L 340.5 254.75 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="278" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data</text>
+<text x="699" y="277" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1.5</text>
+<text x="755" y="277" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4.0</text>
+<text x="802" y="279" fill="#f08a59" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">2.5</text>
+<line x1="302" y1="315" x2="493" y2="315" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#maturity-arrow)"/>
+<circle cx="502" cy="315" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="294" cy="315" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-area="Product teams" data-now="2" data-target="4"/>
+<path d="M 294 306.25 L 299.5 296.75 L 288.5 296.75 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="320" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Product teams</text>
+<text x="699" y="319" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.0</text>
+<text x="755" y="319" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4.0</text>
+<text x="802" y="321" fill="#f5f5f5" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">2</text>
+<line x1="354" y1="357" x2="441" y2="357" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#maturity-arrow)"/>
+<circle cx="450" cy="357" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="346" cy="357" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-area="Architecture" data-now="2.5" data-target="3.5"/>
+<path d="M 398 348.25 L 403.5 338.75 L 392.5 338.75 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="362" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Architecture</text>
+<text x="699" y="361" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.5</text>
+<text x="755" y="361" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.5</text>
+<text x="802" y="363" fill="#f5f5f5" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">1</text>
+<line x1="24" y1="404" x2="804" y2="404" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="429" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="112" cy="426" r="5" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="132" y="430" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Now</text>
+<circle cx="196" cy="426" r="5" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<text x="216" y="430" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target</text>
+<path d="M 296 432.3 L 302.6 420.9 L 289.4 420.9 Z" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="316" y="430" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Other organisations</text>
+<circle cx="464" cy="426" r="5" fill="#f08a59" stroke="#f08a59" stroke-width="1"/>
+<text x="484" y="430" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+</svg>

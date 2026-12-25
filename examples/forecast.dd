@@ -1,0 +1,9 @@
+forecast "Active customers"
+about "In the base forecast we reach the target in 2029."
+unit "thousand customers"
+columns "2021" "2022" "2023" "2024" "2025" "2026" "2027" "2028" "2029" "2030" "2031"
+actual 42 47 55 61 70 76
+base 84 93 103 112 120
+low "No new market" 78 81 84 86 87
+high "New market in 2027" 90 106 124 141 158
+target 100 "Target"

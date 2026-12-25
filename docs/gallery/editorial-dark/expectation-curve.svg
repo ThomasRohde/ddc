@@ -1,0 +1,74 @@
+<svg viewBox="0 0 1008 512" width="1008" height="512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="expectation-curve-title expectation-curve-desc">
+<title id="expectation-curve-title">Technology in our industry</title>
+<desc id="expectation-curve-desc">Coding agents are after the peak. Digital twins are in practical use.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<text x="91.2" y="406" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First ideas</text>
+<line x1="158.4" y1="44" x2="158.4" y2="413" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="240" y="406" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Large hopes</text>
+<line x1="321.6" y1="44" x2="321.6" y2="413" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="427.2" y="406" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Disappointment</text>
+<line x1="532.8" y1="44" x2="532.8" y2="413" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="648" y="406" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Practical use</text>
+<line x1="763.2" y1="44" x2="763.2" y2="413" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="873.6" y="406" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Normal use</text>
+<line x1="24" y1="384" x2="984" y2="384" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<path d="M 24 346.99 L 30 345.9 L 36 344.69 L 42 343.33 L 48 341.79 L 54 340.06 L 60 338.09 L 66 335.86 L 72 333.31 L 78 330.4 L 84 327.06 L 90 323.22 L 96 318.8 L 102 313.69 L 108 307.79 L 114 300.96 L 120 293.06 L 126 283.94 L 132 273.45 L 138 261.47 L 144 247.89 L 150 232.71 L 156 216.05 L 162 198.19 L 168 179.64 L 174 161.1 L 180 143.44 L 186 127.57 L 192 114.26 L 198 103.99 L 204 96.88 L 210 92.61 L 216 90.59 L 222 90 L 228 89.97 L 234 90.21 L 240 91.18 L 246 93.38 L 252 97.26 L 258 103.14 L 264 111.21 L 270 121.45 L 276 133.65 L 282 147.43 L 288 162.32 L 294 177.77 L 300 193.29 L 306 208.43 L 312 222.88 L 318 236.39 L 324 248.84 L 330 260.18 L 336 270.41 L 342 279.57 L 348 287.74 L 354 295.01 L 360 301.44 L 366 307.15 L 372 312.2 L 378 316.67 L 384 320.64 L 390 324.16 L 396 327.3 L 402 330.08 L 408 332.57 L 414 334.8 L 420 336.79 L 426 338.57 L 432 340.12 L 438 341.3 L 444 342.15 L 450 342.68 L 456 342.91 L 462 342.87 L 468 342.57 L 474 342.03 L 480 341.26 L 486 340.27 L 492 339.08 L 498 337.69 L 504 336.13 L 510 334.39 L 516 332.49 L 522 330.45 L 528 328.26 L 534 325.95 L 540 323.5 L 546 320.95 L 552 318.29 L 558 315.52 L 564 312.67 L 570 309.74 L 576 306.73 L 582 303.65 L 588 300.51 L 594 297.32 L 600 294.08 L 606 290.8 L 612 287.48 L 618 284.15 L 624 280.79 L 630 277.42 L 636 274.04 L 642 270.67 L 648 267.3 L 654 263.95 L 660 260.62 L 666 257.31 L 672 254.04 L 678 250.81 L 684 247.63 L 690 244.5 L 696 241.43 L 702 238.42 L 708 235.49 L 714 232.64 L 720 229.87 L 726 227.19 L 732 224.61 L 738 222.14 L 744 219.77 L 750 217.53 L 756 215.4 L 762 213.41 L 768 211.55 L 774 209.83 L 780 208.26 L 786 206.84 L 792 205.59 L 798 204.5 L 804 203.58 L 810 202.85 L 816 202.3 L 822 201.94 L 828 201.78 L 834 201.79 L 840 201.81 L 846 201.83 L 852 201.86 L 858 201.88 L 864 201.89 L 870 201.91 L 876 201.93 L 882 201.95 L 888 201.97 L 894 201.98 L 900 202 L 906 202.01 L 912 202.03 L 918 202.04 L 924 202.06 L 930 202.07 L 936 202.08 L 942 202.09 L 948 202.11 L 954 202.12 L 960 202.13 L 966 202.14 L 972 202.15 L 978 202.16 L 984 202.17" fill="none" stroke="#f5f5f5" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="24" y="34" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">EXPECTATIONS</text>
+<text x="984" y="428" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">TIME</text>
+<circle cx="75.6" cy="331.61" r="7" fill="#2d3142"/>
+<circle cx="121.2" cy="291.34" r="7" fill="#2d3142"/>
+<circle cx="196" cy="107.06" r="7" fill="#2d3142"/>
+<circle cx="236.64" cy="90.51" r="8" fill="#2d3142"/>
+<circle cx="277.28" cy="136.47" r="7" fill="#2d3142"/>
+<circle cx="391.2" cy="324.82" r="7" fill="#2d3142"/>
+<circle cx="472.8" cy="342.16" r="7" fill="#2d3142"/>
+<circle cx="607.2" cy="290.14" r="7" fill="#2d3142"/>
+<circle cx="698.4" cy="240.22" r="7" fill="#2d3142"/>
+<circle cx="832.8" cy="201.78" r="7" fill="#2d3142"/>
+<circle cx="914.4" cy="202.03" r="7" fill="#2d3142"/>
+<circle cx="75.6" cy="331.61" r="7" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-item="Home robots" data-years="10"/>
+<circle cx="121.2" cy="291.34" r="7" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-item="AI negotiators" data-years="6"/>
+<circle cx="196" cy="107.06" r="7" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-item="Agent teams" data-years="4"/>
+<circle cx="236.64" cy="90.51" r="8" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.5" data-item="Coding agents" data-years="2"/>
+<circle cx="277.28" cy="136.47" r="7" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-item="AI search" data-years="3"/>
+<circle cx="391.2" cy="324.82" r="7" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-item="Smart contracts" data-years="8"/>
+<circle cx="472.8" cy="342.16" r="7" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1" data-item="Virtual offices" data-years="7"/>
+<circle cx="607.2" cy="290.14" r="7" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-item="Digital twins" data-years="4"/>
+<circle cx="698.4" cy="240.22" r="7" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1" data-item="Edge computing" data-years="3"/>
+<circle cx="832.8" cy="201.78" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5" data-item="Contract tests" data-years="1"/>
+<circle cx="914.4" cy="202.03" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5" data-item="Cloud data platforms" data-years="1"/>
+<rect x="190.64" y="63.51" width="92" height="15" rx="2" fill="#2d3142"/>
+<text x="236.54" y="75.06" fill="#f08a59" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Coding agents" data-role="label">Coding agents</text>
+<rect x="83.5" y="339.51" width="79" height="15" rx="2" fill="#2d3142"/>
+<text x="122.8" y="351.06" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Home robots" data-role="label">Home robots</text>
+<rect x="129.1" y="299.24" width="99" height="15" rx="2" fill="#2d3142"/>
+<text x="178.3" y="310.79" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="AI negotiators" data-role="label">AI negotiators</text>
+<rect x="109.1" y="84.16" width="79" height="15" rx="2" fill="#2d3142"/>
+<text x="148.4" y="95.71" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Agent teams" data-role="label">Agent teams</text>
+<rect x="288.28" y="128.97" width="66" height="15" rx="2" fill="#2d3142"/>
+<text x="320.98" y="140.52" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="AI search" data-role="label">AI search</text>
+<rect x="399.1" y="301.92" width="105" height="15" rx="2" fill="#2d3142"/>
+<text x="451.6" y="313.47" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Smart contracts" data-role="label">Smart contracts</text>
+<rect x="420.3" y="353.16" width="105" height="15" rx="2" fill="#2d3142"/>
+<text x="472.8" y="364.71" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Virtual offices" data-role="label">Virtual offices</text>
+<rect x="615.1" y="298.04" width="92" height="15" rx="2" fill="#2d3142"/>
+<text x="661" y="309.59" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Digital twins" data-role="label">Digital twins</text>
+<rect x="706.3" y="248.12" width="99" height="15" rx="2" fill="#2d3142"/>
+<text x="755.5" y="259.67" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Edge computing" data-role="label">Edge computing</text>
+<rect x="783.3" y="175.78" width="99" height="15" rx="2" fill="#2d3142"/>
+<text x="832.5" y="187.33" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Contract tests" data-role="label">Contract tests</text>
+<rect x="845.4" y="213.03" width="138" height="15" rx="2" fill="#2d3142"/>
+<text x="914.4" y="224.58" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Cloud data platforms" data-role="label">Cloud data platforms</text>
+<line x1="24" y1="460" x2="984" y2="460" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="485" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<text x="132" y="486" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Years to normal use:</text>
+<circle cx="284" cy="482" r="5" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<text x="304" y="486" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">less than 2</text>
+<circle cx="404" cy="482" r="5" fill="rgba(245,245,245,0.18)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="424" y="486" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">2 to 5</text>
+<circle cx="496" cy="482" r="5" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="516" y="486" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">more than 5</text>
+<circle cx="620" cy="482" r="5" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.5"/>
+<text x="640" y="486" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg viewBox="0 0 976 432" width="976" height="432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="issue-tree-title issue-tree-desc">
+<title id="issue-tree-title">Why profit falls</title>
+<desc id="issue-tree-desc">Profit falls because freight costs more, not because we sell less.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<path d="M 220,186 L 234,186 Q 242,186 242,178 L 242,114 Q 242,106 250,106 L 264,106" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 220,186 L 234,186 Q 242,186 242,194 L 242,258 Q 242,266 250,266 L 264,266" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 460,106 L 474,106 Q 482,106 482,98 L 482,82 Q 482,74 490,74 L 504,74" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 460,106 L 474,106 Q 482,106 482,114 L 482,130 Q 482,138 490,138 L 504,138" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 460,266 L 474,266 Q 482,266 482,258 L 482,210 Q 482,202 490,202 L 504,202" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="460" y1="266" x2="504" y2="266" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 460,266 L 474,266 Q 482,266 482,274 L 482,322 Q 482,330 490,330 L 504,330" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="728" y1="106" x2="952" y2="106" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<line x1="728" y1="170" x2="952" y2="170" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<line x1="728" y1="234" x2="952" y2="234" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<line x1="728" y1="298" x2="952" y2="298" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<rect x="24" y="160" width="196" height="52" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1" data-issue="Why does profit fall?" data-answer="yes"/>
+<text x="36" y="183" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Why does profit</text>
+<text x="36" y="198" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">fall?</text>
+<rect x="173" y="177" width="39" height="18" rx="4" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="192.5" y="190" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Yes</text>
+<rect x="264" y="80" width="196" height="52" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8" data-issue="Do we earn less?" data-answer="no"/>
+<text x="276" y="111" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Do we earn less?</text>
+<rect x="413" y="97" width="39" height="18" rx="4" fill="rgba(245,245,245,0.07)" stroke="rgba(245,245,245,0.07)" stroke-width="1"/>
+<text x="432.5" y="110" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">No</text>
+<rect x="504" y="48" width="196" height="52" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8" data-issue="Do we sell fewer units?" data-answer="no"/>
+<text x="516" y="71" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Do we sell fewer</text>
+<text x="516" y="86" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">units?</text>
+<rect x="653" y="65" width="39" height="18" rx="4" fill="rgba(245,245,245,0.07)" stroke="rgba(245,245,245,0.07)" stroke-width="1"/>
+<text x="672.5" y="78" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">No</text>
+<text x="728" y="72" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">Compare units by month</text>
+<text x="728" y="85" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Anna</text>
+<rect x="504" y="112" width="196" height="52" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8" data-issue="Is the price lower?" data-answer="no"/>
+<text x="516" y="135" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Is the price</text>
+<text x="516" y="150" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">lower?</text>
+<rect x="653" y="129" width="39" height="18" rx="4" fill="rgba(245,245,245,0.07)" stroke="rgba(245,245,245,0.07)" stroke-width="1"/>
+<text x="672.5" y="142" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">No</text>
+<text x="728" y="129" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">Compare price lists and</text>
+<text x="728" y="144" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">discounts</text>
+<text x="728" y="157" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Anna</text>
+<rect x="264" y="240" width="196" height="52" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8" data-issue="Do we spend more?" data-answer="yes"/>
+<text x="276" y="271" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Do we spend more?</text>
+<rect x="413" y="257" width="39" height="18" rx="4" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="432.5" y="270" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Yes</text>
+<rect x="504" y="176" width="196" height="52" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8" data-issue="Does material cost more?" data-answer="yes"/>
+<text x="516" y="199" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Does material</text>
+<text x="516" y="214" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">cost more?</text>
+<rect x="653" y="193" width="39" height="18" rx="4" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="672.5" y="206" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Yes</text>
+<text x="728" y="193" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">Compare the ten largest</text>
+<text x="728" y="208" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">contracts</text>
+<text x="728" y="221" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Omar</text>
+<rect x="504" y="240" width="196" height="52" rx="2" fill="#2d3142"/><rect x="504" y="240" width="196" height="52" rx="2" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8" data-issue="Does freight cost more?" data-answer="yes"/>
+<text x="516" y="263" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Does freight cost</text>
+<text x="516" y="278" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">more?</text>
+<rect x="653" y="257" width="39" height="18" rx="4" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="672.5" y="270" fill="#2d3142" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Yes</text>
+<text x="728" y="257" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">Calculate the freight cost of</text>
+<text x="728" y="272" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">each order</text>
+<text x="728" y="285" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Omar</text>
+<rect x="504" y="304" width="196" height="52" rx="2" fill="#393e53" stroke="rgba(245,245,245,0.12)" stroke-width="0.8" data-issue="Do we need more hours?" data-answer="open"/>
+<text x="516" y="327" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Do we need more</text>
+<text x="516" y="342" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">hours?</text>
+<rect x="653" y="321" width="39" height="18" rx="4" fill="none" stroke="rgba(245,245,245,0.15)" stroke-width="0.8"/>
+<text x="672.5" y="334" fill="#949eb2" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Open</text>
+<text x="728" y="328" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif">Measure the hours in two plants</text>
+<text x="728" y="341" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Li</text>
+<text x="728" y="36" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">HOW TO FIND OUT</text>
+<line x1="24" y1="380" x2="952" y2="380" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="405" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<text x="132" y="406" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">4 of 5 questions have an answer</text>
+<rect x="336" y="396" width="20" height="12" rx="2" fill="#2d3142"/><rect x="336" y="396" width="20" height="12" rx="2" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8"/>
+<text x="368" y="406" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important</text>
+</svg>

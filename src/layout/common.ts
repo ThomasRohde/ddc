@@ -48,7 +48,7 @@ export function bands(style: Style, list: Item[], x: number, y: number, w: numbe
 }
 
 const MARGIN = 24;
-export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
+export function finish(d: Drawing, style: Style, withLegend: boolean, source?: string): Scene {
   const legend = withLegend && d.legend.length > 0, inner = Math.max(snap(d.area.w), legend ? 440 : 0);          // a narrow diagram still needs space for its legend
   const dx = MARGIN + near((inner - d.area.w) / 2) - near(d.area.x), dy = MARGIN - near(d.area.y), width = inner + 2 * MARGIN; let height = snap(d.area.h) + 2 * MARGIN;
   const marks = d.marks.map(m => move(m, dx, dy));
@@ -77,6 +77,8 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
     height = y + 12 + MARGIN;
     if (d.legendGroup) marks.push({ t: 'group', data: { role: 'legend' }, marks: out }); else marks.push(...out);
   }
+  // Where the facts come from is the last thing below a drawing.
+  if (source) { const lines = wrap(style, 'legend', word(style, 'Source: {name}', source), width - 2 * MARGIN), top = legend ? height - 8 : height - 4; marks.push(...block(style, 'legend', lines, MARGIN, top)); height = top + Math.ceil(lines.length * lineHeight(style, 'legend')) + 16; }
   return { width, height: snap(height), marks, data: typeof d.data === 'function' ? d.data(dx, dy) : d.data, background: d.background };
 }
 /** The symbols at the end of a line that have a meaning: a hollow triangle, a diamond, a full arrowhead, and a short bar across the line. */

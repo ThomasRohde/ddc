@@ -1,0 +1,110 @@
+<svg viewBox="0 0 848 468" width="848" height="468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="maturity-title maturity-desc">
+<title id="maturity-title">How good is our IT?</title>
+<desc id="maturity-desc">Data has the largest gap. Security is almost at the target.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="maturity-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="maturity-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="24" y1="68" x2="823" y2="68" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<rect x="147" y="100" width="102" height="38" rx="6" fill="#ffffff"/><rect x="147" y="100" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="251" y="100" width="102" height="38" rx="6" fill="#ffffff"/><rect x="251" y="100" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="355" y="100" width="102" height="38" rx="6" fill="#ffffff"/><rect x="355" y="100" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="459" y="100" width="102" height="38" rx="6" fill="#ffffff"/><rect x="459" y="100" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="563" y="100" width="102" height="38" rx="6" fill="#ffffff"/><rect x="563" y="100" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="147" y="142" width="102" height="38" rx="6" fill="#ffffff"/><rect x="147" y="142" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="251" y="142" width="102" height="38" rx="6" fill="#ffffff"/><rect x="251" y="142" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="355" y="142" width="102" height="38" rx="6" fill="#ffffff"/><rect x="355" y="142" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="459" y="142" width="102" height="38" rx="6" fill="#ffffff"/><rect x="459" y="142" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="563" y="142" width="102" height="38" rx="6" fill="#ffffff"/><rect x="563" y="142" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="147" y="184" width="102" height="38" rx="6" fill="#ffffff"/><rect x="147" y="184" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="251" y="184" width="102" height="38" rx="6" fill="#ffffff"/><rect x="251" y="184" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="355" y="184" width="102" height="38" rx="6" fill="#ffffff"/><rect x="355" y="184" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="459" y="184" width="102" height="38" rx="6" fill="#ffffff"/><rect x="459" y="184" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="563" y="184" width="102" height="38" rx="6" fill="#ffffff"/><rect x="563" y="184" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<line x1="24" y1="233" x2="823" y2="233" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<rect x="147" y="265" width="102" height="38" rx="6" fill="#ffffff"/><rect x="147" y="265" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="251" y="265" width="102" height="38" rx="6" fill="#ffffff"/><rect x="251" y="265" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="355" y="265" width="102" height="38" rx="6" fill="#ffffff"/><rect x="355" y="265" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="459" y="265" width="102" height="38" rx="6" fill="#ffffff"/><rect x="459" y="265" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="563" y="265" width="102" height="38" rx="6" fill="#ffffff"/><rect x="563" y="265" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="147" y="307" width="102" height="38" rx="6" fill="#ffffff"/><rect x="147" y="307" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="251" y="307" width="102" height="38" rx="6" fill="#ffffff"/><rect x="251" y="307" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="355" y="307" width="102" height="38" rx="6" fill="#ffffff"/><rect x="355" y="307" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="459" y="307" width="102" height="38" rx="6" fill="#ffffff"/><rect x="459" y="307" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="563" y="307" width="102" height="38" rx="6" fill="#ffffff"/><rect x="563" y="307" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="147" y="349" width="102" height="38" rx="6" fill="#ffffff"/><rect x="147" y="349" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="251" y="349" width="102" height="38" rx="6" fill="#ffffff"/><rect x="251" y="349" width="102" height="38" rx="6" fill="rgba(48,90,118,0.269)"/>
+<rect x="355" y="349" width="102" height="38" rx="6" fill="#ffffff"/><rect x="355" y="349" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="459" y="349" width="102" height="38" rx="6" fill="#ffffff"/><rect x="459" y="349" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<rect x="563" y="349" width="102" height="38" rx="6" fill="#ffffff"/><rect x="563" y="349" width="102" height="38" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="198" y="35" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<text x="198" y="53" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Ad hoc</text>
+<text x="302" y="35" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
+<text x="302" y="53" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Repeated</text>
+<text x="406" y="35" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">3</text>
+<text x="406" y="53" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Defined</text>
+<text x="510" y="35" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
+<text x="510" y="53" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Measured</text>
+<text x="614" y="35" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">5</text>
+<text x="614" y="53" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Best</text>
+<text x="712" y="58" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Now</text>
+<text x="772" y="58" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Target</text>
+<text x="823" y="58" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Gap</text>
+<text x="24" y="90" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Run</text>
+<line x1="310" y1="119" x2="397" y2="119" stroke="#305a76" stroke-width="1.8" marker-end="url(#maturity-arrow)"/>
+<circle cx="406" cy="119" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="302" cy="119" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-area="Suppliers" data-now="2" data-target="3"/>
+<path d="M 354 110.25 L 359.5 100.75 L 348.5 100.75 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="124" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Suppliers</text>
+<text x="712" y="124" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2.0</text>
+<text x="772" y="124" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.0</text>
+<text x="823" y="125" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">1</text>
+<line x1="466" y1="161" x2="501" y2="161" stroke="#305a76" stroke-width="1.8" marker-end="url(#maturity-arrow)"/>
+<circle cx="510" cy="161" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="458" cy="161" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-area="Security" data-now="3.5" data-target="4"/>
+<path d="M 406 152.25 L 411.5 142.75 L 400.5 142.75 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="166" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Security</text>
+<text x="712" y="166" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.5</text>
+<text x="772" y="166" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">4.0</text>
+<text x="823" y="167" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">0.5</text>
+<circle cx="406" cy="203" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="406" cy="203" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-area="Operations" data-now="3" data-target="3"/>
+<path d="M 458 194.25 L 463.5 184.75 L 452.5 184.75 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="208" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Operations</text>
+<text x="712" y="208" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.0</text>
+<text x="772" y="208" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.0</text>
+<text x="823" y="209" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">–</text>
+<text x="24" y="255" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Change</text>
+<line x1="258" y1="284" x2="501" y2="284" stroke="#0077a4" stroke-width="3" marker-end="url(#maturity-arrow1)"/>
+<circle cx="510" cy="284" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="250" cy="284" r="6" fill="#0077a4" stroke="#0077a4" stroke-width="1" data-area="Data" data-now="1.5" data-target="4"/>
+<path d="M 354 275.25 L 359.5 265.75 L 348.5 265.75 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="289" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data</text>
+<text x="712" y="289" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">1.5</text>
+<text x="772" y="289" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">4.0</text>
+<text x="823" y="290" fill="#0077a4" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2.5</text>
+<line x1="310" y1="326" x2="501" y2="326" stroke="#305a76" stroke-width="1.8" marker-end="url(#maturity-arrow)"/>
+<circle cx="510" cy="326" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="302" cy="326" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-area="Product teams" data-now="2" data-target="4"/>
+<path d="M 302 317.25 L 307.5 307.75 L 296.5 307.75 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="331" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Product teams</text>
+<text x="712" y="331" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2.0</text>
+<text x="772" y="331" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">4.0</text>
+<text x="823" y="332" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2</text>
+<line x1="362" y1="368" x2="449" y2="368" stroke="#305a76" stroke-width="1.8" marker-end="url(#maturity-arrow)"/>
+<circle cx="458" cy="368" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="354" cy="368" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-area="Architecture" data-now="2.5" data-target="3.5"/>
+<path d="M 406 359.25 L 411.5 349.75 L 400.5 349.75 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="373" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Architecture</text>
+<text x="712" y="373" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2.5</text>
+<text x="772" y="373" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.5</text>
+<text x="823" y="374" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">1</text>
+<line x1="24" y1="416" x2="824" y2="416" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="442" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<circle cx="112" cy="438" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="132" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Now</text>
+<circle cx="200" cy="438" r="5" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="220" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target</text>
+<path d="M 300 444.3 L 306.6 432.9 L 293.4 432.9 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="320" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Other organisations</text>
+<circle cx="480" cy="438" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<text x="500" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important</text>
+</svg>

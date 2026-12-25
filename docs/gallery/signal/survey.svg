@@ -1,0 +1,87 @@
+<svg viewBox="0 0 940 376" width="940" height="376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="survey-title survey-desc">
+<title id="survey-title">What employees think</title>
+<desc id="survey-desc">People know the goals, but they have too little time to learn.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="500" y1="267" x2="500" y2="277" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="500" y1="223" x2="500" y2="233" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="500" y1="179" x2="500" y2="189" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="500" y1="135" x2="500" y2="145" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="500" y1="91" x2="500" y2="101" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<line x1="500" y1="47" x2="500" y2="57" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
+<rect x="427.04" y="59" width="11.51" height="30" rx="5.75" fill="#ffffff"/><rect x="427.04" y="59" width="11.51" height="30" rx="5.75" fill="rgba(11,110,143,0.5)" data-answer="Not at all" data-value="3"/>
+<text x="421.04" y="78" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">3</text>
+<rect x="439.54" y="59" width="28.19" height="30" rx="6" fill="#ffffff"/><rect x="439.54" y="59" width="28.19" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Not much" data-value="7"/>
+<text x="453.64" y="79" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">7</text>
+<rect x="468.73" y="59" width="61.54" height="30" rx="5" fill="#e9edf6" data-answer="Neutral" data-value="15"/>
+<text x="499.5" y="79" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">15</text>
+<rect x="531.27" y="59" width="186.62" height="30" rx="6" fill="#ffffff"/><rect x="531.27" y="59" width="186.62" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Mostly" data-value="45"/>
+<text x="624.58" y="79" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">45</text>
+<rect x="718.89" y="59" width="124.08" height="30" rx="6" fill="#ffffff"/><rect x="718.89" y="59" width="124.08" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Fully" data-value="30"/>
+<text x="780.93" y="79" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">30</text>
+<text x="23.97" y="79" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">I know our goals</text>
+<text x="914.97" y="80" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">+65</text>
+<rect x="366.58" y="103" width="24.02" height="30" rx="6" fill="#ffffff"/><rect x="366.58" y="103" width="24.02" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Not at all" data-value="6"/>
+<text x="378.59" y="123" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">6</text>
+<rect x="391.6" y="103" width="57.37" height="30" rx="6" fill="#ffffff"/><rect x="391.6" y="103" width="57.37" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Not much" data-value="14"/>
+<text x="420.28" y="123" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">14</text>
+<rect x="449.97" y="103" width="99.07" height="30" rx="5" fill="#e9edf6" data-answer="Neutral" data-value="24"/>
+<text x="499.5" y="123" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">24</text>
+<rect x="550.03" y="103" width="157.44" height="30" rx="6" fill="#ffffff"/><rect x="550.03" y="103" width="157.44" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Mostly" data-value="38"/>
+<text x="628.75" y="123" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">38</text>
+<rect x="708.47" y="103" width="74.05" height="30" rx="6" fill="#ffffff"/><rect x="708.47" y="103" width="74.05" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Fully" data-value="18"/>
+<text x="745.49" y="123" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">18</text>
+<text x="23.97" y="123" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">I get useful advice</text>
+<text x="914.97" y="124" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">+36</text>
+<rect x="329.06" y="147" width="36.52" height="30" rx="6" fill="#ffffff"/><rect x="329.06" y="147" width="36.52" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Not at all" data-value="9"/>
+<text x="347.32" y="167" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">9</text>
+<rect x="366.58" y="147" width="86.56" height="30" rx="6" fill="#ffffff"/><rect x="366.58" y="147" width="86.56" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Not much" data-value="21"/>
+<text x="409.86" y="167" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">21</text>
+<rect x="454.14" y="147" width="90.73" height="30" rx="5" fill="#e9edf6" data-answer="Neutral" data-value="22"/>
+<text x="499.5" y="167" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">22</text>
+<rect x="545.86" y="147" width="149.1" height="30" rx="6" fill="#ffffff"/><rect x="545.86" y="147" width="149.1" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Mostly" data-value="36"/>
+<text x="620.41" y="167" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">36</text>
+<rect x="695.96" y="147" width="49.03" height="30" rx="6" fill="#ffffff"/><rect x="695.96" y="147" width="49.03" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Fully" data-value="12"/>
+<text x="720.48" y="167" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">12</text>
+<text x="23.97" y="167" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">My tools are good</text>
+<text x="914.97" y="168" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">+18</text>
+<rect x="254.01" y="191" width="65.71" height="30" rx="6" fill="#ffffff"/><rect x="254.01" y="191" width="65.71" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Not at all" data-value="16"/>
+<text x="286.86" y="211" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">16</text>
+<rect x="320.72" y="191" width="124.08" height="30" rx="6" fill="#ffffff"/><rect x="320.72" y="191" width="124.08" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Not much" data-value="30"/>
+<text x="382.76" y="211" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">30</text>
+<rect x="445.8" y="191" width="107.4" height="30" rx="5" fill="#e9edf6" data-answer="Neutral" data-value="26"/>
+<text x="499.5" y="211" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">26</text>
+<rect x="554.2" y="191" width="90.73" height="30" rx="6" fill="#ffffff"/><rect x="554.2" y="191" width="90.73" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Mostly" data-value="22"/>
+<text x="599.57" y="211" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">22</text>
+<rect x="645.93" y="191" width="24.02" height="30" rx="6" fill="#ffffff"/><rect x="645.93" y="191" width="24.02" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Fully" data-value="6"/>
+<text x="657.94" y="211" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">6</text>
+<text x="23.97" y="211" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Decisions are fast</text>
+<text x="914.97" y="212" fill="#14213d" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">−18</text>
+<rect x="203.97" y="235" width="115.74" height="30" rx="6" fill="#ffffff"/><rect x="203.97" y="235" width="115.74" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Not at all" data-value="28"/>
+<text x="261.85" y="255" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">28</text>
+<rect x="320.72" y="235" width="140.76" height="30" rx="6" fill="#ffffff"/><rect x="320.72" y="235" width="140.76" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Not much" data-value="34"/>
+<text x="391.1" y="255" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">34</text>
+<rect x="462.48" y="235" width="74.05" height="30" rx="5" fill="#e9edf6" data-answer="Neutral" data-value="18"/>
+<text x="499.5" y="255" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">18</text>
+<rect x="537.52" y="235" width="57.37" height="30" rx="6" fill="#ffffff"/><rect x="537.52" y="235" width="57.37" height="30" rx="6" fill="rgba(11,110,143,0.227)" data-answer="Mostly" data-value="14"/>
+<text x="566.21" y="255" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">14</text>
+<rect x="595.9" y="235" width="24.02" height="30" rx="6" fill="#ffffff"/><rect x="595.9" y="235" width="24.02" height="30" rx="6" fill="rgba(11,110,143,0.5)" data-answer="Fully" data-value="6"/>
+<text x="607.9" y="255" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">6</text>
+<text x="23.97" y="255" fill="#c81d4e" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">I have time to learn</text>
+<text x="914.97" y="256" fill="#c81d4e" font-size="18" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">−42</text>
+<rect x="200.97" y="232" width="421.94" height="36" rx="4" fill="none" stroke="#c81d4e" stroke-width="4"/>
+<text x="914.97" y="40" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Balance</text>
+<line x1="24" y1="300" x2="916" y2="300" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="326" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="316" width="20" height="12" rx="3" fill="#ffffff"/><rect x="96" y="316" width="20" height="12" rx="3" fill="rgba(11,110,143,0.5)"/>
+<text x="128" y="326" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Not at all</text>
+<rect x="212" y="316" width="20" height="12" rx="3" fill="#ffffff"/><rect x="212" y="316" width="20" height="12" rx="3" fill="rgba(11,110,143,0.227)"/>
+<text x="244" y="326" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Not much</text>
+<rect x="328" y="316" width="20" height="12" rx="3" fill="#e9edf6"/>
+<text x="360" y="326" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Neutral</text>
+<rect x="96" y="340" width="20" height="12" rx="3" fill="#ffffff"/><rect x="96" y="340" width="20" height="12" rx="3" fill="rgba(11,110,143,0.227)"/>
+<text x="128" y="350" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Mostly</text>
+<rect x="212" y="340" width="20" height="12" rx="3" fill="#ffffff"/><rect x="212" y="340" width="20" height="12" rx="3" fill="rgba(11,110,143,0.5)"/>
+<text x="244" y="350" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Fully</text>
+<text x="360" y="350" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">In the bars: percentages. Balance: the two on the right minus the two on the left</text>
+</svg>

@@ -1,0 +1,13 @@
+stacked-bar "Revenue by product"
+about "Service grows, and the total is 72% higher than in 2021."
+unit "DKK million"
+columns "Machines" "Parts" "Service"
+bar "2021" 250 120 40
+bar "2022" 260 130 65
+bar "2023" 270 140 110
+bar "2024" 265 145 150
+bar "2025" 280 150 210
+bar "2026" 275 160 270
+growth "2021" to "2026"
+difference "2021" to "2026"
+source "Annual reports 2021 to 2026"

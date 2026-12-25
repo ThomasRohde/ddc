@@ -1,5 +1,19 @@
 # Changes
 
+## 1.2.0
+
+- **Thirteen new types** for plans and decisions: `roadmap`, `scorecard`, `combo`, `forecast`, `cost-curve`, `range`, `issue-tree`, `risk-matrix`, `maturity`, `tech-radar`, `survey`, `pareto` and `expectation-curve`. `ddc` now draws 100 types.
+- **New marks on charts.** You write the names, and the program calculates the numbers:
+  - `growth "2021" to "2026"` in `bar`, `stacked-bar`, `line` and `combo`: the growth for each year, or the total growth if the names are not years.
+  - `difference "2025" to "2026"` in `bar`, `stacked-bar` and `waterfall`: a bracket with the difference.
+  - `limit 95 "Target"` in `bar` and `line`: a line for a target or an average.
+  - `share` in `stacked-bar`: all bars have the same height, and show percentages.
+- **quadrant**: `size` gives each item a circle with an area, and `grid 3` makes nine squares.
+- **comparison**: `weight` gives each criterion a weight, and the drawing shows the total of each option.
+- **All types** can have the line `source "Annual report 2026"`. The drawing shows it at the bottom.
+
+The drawings of older texts are the same as in 1.1.0, with one correction: in a **sankey**, a quantity does not touch the name of a node.
+
 ## 1.1.0
 
 - **Thirteen new types**: `use-case`, `network`, `file-tree`, `decision-table`, `driver-tree`, `value-stream`, `trace`, `tornado`, `calendar`, `railroad`, `transit-map`, `train-graph` and `recipe`. `ddc` now draws 87 types.

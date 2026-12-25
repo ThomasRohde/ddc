@@ -98,6 +98,31 @@ const cases: [string, string | RegExp, string, RegExp][] = [
   ['recipe', 'fry beef', 'fry beef oil', /goes into "Fry" already/],
   ['recipe', 'step fry "Fry" oil onion', 'step fry "Fry" oil', /no step uses "Onion, chopped"/],
   ['recipe', 'minutes 8', '', /has no "minutes"/],
+  ['roadmap', 'from "Q3 2027" to "Q4 2027" after id', 'from "Q2 2027" to "Q4 2027" after id', /Start it in "Q3 2027" or later/],
+  ['roadmap', 'from "Q1 2027" to "Q2 2027"', 'from "Q2 2027" to "Q1 2027"', /before it starts/],
+  ['roadmap', 'in "Q4 2027"', 'in "Q4 2072"', /is not a column.*Use: Q1 2027/],
+  ['scorecard', '91 92 92 94 95 96', '91 92 92 94 95', /has 5 values, but there are 6 columns/],
+  ['combo', '18.2 17.9', '17.9', /has 5 values, but there are 6 columns/],
+  ['combo', 'growth "2021" to "2026"', 'growth "2026" to "2021"', /Write: growth "2021" to "2026"/],
+  ['combo', 'growth "2021" to "2026"', 'growth "2021" to "2027"', /"2027" is not a column/],
+  ['forecast', 'base 84 93', 'base 93', /there are 11 columns/],
+  ['forecast', '78 81', '88 81', /"low" cannot be more than "base"/],
+  ['forecast', '90 106', '80 106', /"high" cannot be less than "base"/],
+  ['cost-curve', 'cost 38 size 22', 'cost 38 size 0', /size must be more than 0/],
+  ['range', '420 to 540 mid 480', '540 to 420 mid 480', /Write the smaller number first/],
+  ['range', '420 to 540 mid 480', '420 to 540 mid 580', /must be in the range/],
+  ['issue-tree', 'issue "Do we earn less?"', 'issue "Do we earn less?" no', /Remove "no"/],
+  ['issue-tree', 'issue "Do we earn less?"', 'issue "Do we earn less?" "Look at it"', /on each of them/],
+  ['issue-tree', 'owner "Li"', 'owner "Li" yes no', /not the two/],
+  ['risk-matrix', 'likelihood 4 impact 5', 'likelihood 6 impact 5', /whole number from 1 to 5/],
+  ['maturity', 'now 3.5 target 4', 'now 3.5 target 3', /cannot be less/],
+  ['maturity', 'now 3.5 target 4', 'now 3.5 target 6', /level from 1 to 5/],
+  ['tech-radar', 'item "PostgreSQL" ring "Use"', 'item "PostgreSQL" ring "Used"', /is not a ring.*Use: Use, Try, Study, Stop/],
+  ['tech-radar', 'ring "Study" new', 'ring "Study" new in', /only one of them/],
+  ['tech-radar', 'rings "Use" "Try" "Study" "Stop"', 'rings "Use" "Try"', /Write 3 to 5/],
+  ['survey', '28 34 18 14 6', '0 0 0 0 0', /all numbers are 0/],
+  ['pareto', '"Customs" 24', '"Customs" -24', /cannot be less than 0/],
+  ['expectation-curve', 'years 10', 'years -1', /cannot be less than 0/],
 ];
 
 for (const [name, from, to, want] of cases) test(`${name}: ${want.source}`, () => {
@@ -128,4 +153,20 @@ test('a damaged file never stops the checker', () => {
       }
     });
   }
+});
+
+const chart = (type: string, ...lines: string[]) => check([`${type} "T"`, 'about "T."', ...lines].join('\n') + '\n').errors.map(e => `${e.line}: ${e.msg}`).join('\n');
+test('the marks on a chart have rules', () => {
+  const bars = ['unit "DKK"', 'bar "2025" 4', 'bar "2026" 5'], parts = ['unit "DKK"', 'columns "A" "B"', 'bar "2025" 4 1', 'bar "2026" 5 2'];
+  assert.equal(chart('bar', ...bars, 'growth "2025" to "2026"', 'difference "2025" to "2026"', 'limit 4.5 "Target"', 'source "Accounts"'), '');
+  assert.match(chart('bar', ...bars, 'growth "2025" to "2027"'), /^6: "2027" is not the name of a "bar"/);
+  assert.match(chart('bar', ...bars, 'difference "2026" to "2025"'), /Write: difference "2025" to "2026"/);
+  assert.match(chart('stacked-bar', ...parts, 'share', 'growth "2025" to "2026"'), /"growth" shows nothing/); assert.equal(chart('stacked-bar', ...parts, 'share'), '');
+  assert.match(chart('quadrant', 'x "a" "b"', 'y "c" "d"', 'item "E" x 0.5 y 0.5 size 4', 'item "F" x 0.2 y 0.5'), /"F" has no "size"/);
+  assert.match(chart('quadrant', 'x "a" "b"', 'y "c" "d"', 'grid 4', 'item "E" x 0.5 y 0.5', 'item "F" x 0.2 y 0.5'), /write "grid 3"/);
+  assert.match(chart('comparison', 'option "A"', 'option "B"', 'criterion "C" 1 2 weight 2', 'criterion "D" 1 2'), /"D" has no "weight"/);
+});
+test('each type can have one line with its source', () => {
+  for (const f of names) { const text = example(f), more = text.trimEnd() + '\nsource "Annual report 2026"\n', own = /\nsource "/.test(text); if (!own) assert.deepEqual(check(more).errors, [], f); }
+  assert.match(chart('bar', 'unit "DKK"', 'bar "A" 1', 'bar "B" 1', 'source "C"', 'source "D"'), /already a "source" line/);
 });

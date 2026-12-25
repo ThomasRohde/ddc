@@ -1,8 +1,9 @@
 import type { Item, Model } from '../language/check.ts';
 import type { Box, Mark } from '../scene.ts';
 import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
-import { r2 } from './chart.ts';
-import { isFocal, items, middle, textMark, type Drawing } from './common.ts';
+import { alike, r2 } from './chart.ts';
+import { word } from '../words.ts';
+import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { dotNames, missing, spot, type Dot } from './scatter.ts';
 
 /** Two axes that cross in the middle, with a word at each end. The space is `W` by `H`, and `gap` is the space between an axis and its word. */
@@ -20,7 +21,9 @@ function cross(m: Model, style: Style, W: number, H: number, both: boolean): { m
 
 /** Items with a value from 0 to 1 on two axes. The quarter of the focal item has a light colour. */
 export function quadrant(m: Model, style: Style): Drawing {
-  const W = 680, H = 400, list = items(m, 'item'), dots: Dot[] = list.map(x => ({ x, at: { x: r2(12 + x.props.x * (W - 24)), y: r2(H - 12 - x.props.y * (H - 24)) }, r: isFocal(x) ? 7 : 6 })), axes = cross(m, style, W, H, false), marks: Mark[] = [];
+  const W = 680, H = 400, list = items(m, 'item'), dots: Dot[] = list.map(x => ({ x, at: { x: r2(12 + x.props.x * (W - 24)), y: r2(H - 12 - x.props.y * (H - 24)) }, r: isFocal(x) ? 7 : 6 }));
+  const sized = list[0].props.size !== undefined, nine = items(m, 'grid').length > 0; if (sized || nine) return portfolio(m, style, list, sized, nine);
+  const axes = cross(m, style, W, H, false), marks: Mark[] = [];
   const hot = dots.find(d => isFocal(d.x)); if (hot) marks.push({ t: 'box', role: 'region', focal: true, box: { x: hot.at.x < W / 2 ? 0 : W / 2, y: hot.at.y < H / 2 ? 0 : H / 2, w: W / 2, h: H / 2 } });
   for (const [a, b] of [[[0, 0], [W, 0]], [[W, 0], [W, H]], [[W, H], [0, H]], [[0, H], [0, 0]]]) marks.push({ t: 'line', role: 'grid', points: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }] });
   marks.push(...axes.marks, ...dots.map((d): Mark => ({ t: 'circle', role: 'clear', at: d.at, r: d.r })), ...dots.map((d): Mark => ({ t: 'circle', role: 'point', focal: isFocal(d.x), at: d.at, r: d.r, data: { name: d.x.args[0] } })));
@@ -29,6 +32,22 @@ export function quadrant(m: Model, style: Style): Drawing {
   const right = (b: Box) => dots.some(d => b.x > d.at.x && b.x < d.at.x + d.r + 16 && d.at.y > b.y && d.at.y < b.y + b.h);
   marks.push(...named.marks.map((t): Mark => t.t !== 'text' ? t : t.mask && right(t.mask) ? { ...t, anchor: 'start', at: { ...t.at, x: t.mask.x + 2 }, mask: undefined } : { ...t, mask: undefined }));
   return { marks, area: axes.area, legend: [], notes: spot(dots.filter(d => isFocal(d.x)), named.marks.filter(t => t.t === 'text')).map(n => { const t = named.marks.find(q => q.t === 'text' && q.focal && q.mask); return t?.t === 'text' && t.mask && right(t.mask) ? { line: n.line, at: { ...t.mask, x: t.mask.x + 2 }, side: 'start' as const } : n; }), warnings: missing(named.left) };
+}
+
+/** A quadrant in which the area of a dot shows a quantity, or a space with nine squares. */
+function portfolio(m: Model, style: Style, list: Item[], sized: boolean, nine: boolean): Drawing {
+  const W = 680, H = 440, most = Math.max(...list.map(x => x.props.size ?? 1)), radius = (x: Item) => sized ? Math.max(4, r2(34 * Math.sqrt(x.props.size / most))) : isFocal(x) ? 8 : 7, pad = Math.max(...list.map(radius)) + 4, X = (v: number) => r2(pad + v * (W - 2 * pad)), Y = (v: number) => r2(H - pad - v * (H - 2 * pad)), dots: Dot[] = list.map(x => ({ x, at: { x: X(x.props.x), y: Y(x.props.y) }, r: radius(x) })), marks: Mark[] = [], legend: LegendEntry[] = [], blocked: Box[] = []; let area: Box;
+  const frame = () => { for (const [a, b] of [[[0, 0], [W, 0]], [[W, 0], [W, H]], [[W, H], [0, H]], [[0, H], [0, 0]]]) marks.push({ t: 'line', role: 'grid', points: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }] }); };
+  if (nine) {
+    // The colour of a square says how near it is to the top right corner.
+    const xs = [0, X(1 / 3), X(2 / 3), W], ys = [H, Y(1 / 3), Y(2 / 3), 0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) marks.push({ t: 'box', role: 'tile', level: (i + j) / 4, box: { x: xs[i] + 1, y: ys[j + 1] + 1, w: r2(xs[i + 1] - xs[i] - 2), h: r2(ys[j] - ys[j + 1] - 2) }, data: { behind: `${i + 1} ${j + 1}` } });
+    const [left, right, across] = items(m, 'x')[0].args as string[], [low, high, up] = items(m, 'y')[0].args as string[], lh = lineHeight(style, 'category'), zh = lineHeight(style, 'zone'), side = [wrap(style, 'category', high, 120), wrap(style, 'category', low, 120), up ? wrap(style, 'zone', up, 120) : []], put = (role: 'category' | 'zone', lines: string[], y: number, h: number) => lines.forEach((t, i) => marks.push(textMark(role, t, -12, Math.round(y + (i + 0.8) * h), { anchor: 'end' })));
+    put('category', side[0], 0, lh); put('category', side[1], H - side[1].length * lh, lh); put('zone', side[2], (H - side[2].length * zh) / 2, zh); const y = H + 8, w = (role: 'category' | 'zone', t: string) => textWidth(style, role, t), below = w('category', left) + w('category', right) + (across ? w('zone', across) : 0) + 40 > W ? y + lh + 4 : y;
+    marks.push(textMark('category', left, 0, Math.round(y + lh * 0.8)), textMark('category', right, W, Math.round(y + lh * 0.8), { anchor: 'end' })); if (across) marks.push(textMark('zone', across, W / 2, Math.round(below + lh * 0.8), { anchor: 'middle' })); const l = 12 + Math.ceil(Math.max(...side[0].concat(side[1]).map(t => w('category', t)), ...side[2].map(t => w('zone', t)))); area = { x: -l, y: 0, w: l + W, h: Math.ceil((across ? below : y) + lh + 4) };
+  } else { const axes = cross(m, style, W, H, false); frame(); marks.push(...axes.marks); area = axes.area; blocked.push({ x: 0, y: H / 2 - 1, w: W, h: 2 }, { x: W / 2 - 1, y: 0, w: 2, h: H }); }
+  const text = alike(list.map(x => x.props.size ?? 0)), front = [...dots].sort((a, b) => b.r - a.r), named = dotNames(style, dots, { x: 4, y: 4, w: W - 8, h: H - 8 }, sized ? x => text(x.props.size) : undefined, blocked);
+  marks.push(...front.flatMap((d): Mark[] => [...(sized ? [] : [{ t: 'circle', role: 'clear', at: d.at, r: d.r } as Mark]), { t: 'circle', role: sized ? 'bubble' : 'point', focal: isFocal(d.x), at: d.at, r: d.r, data: { name: d.x.args[0], ...(sized ? { size: String(d.x.props.size) } : {}) } }]), ...named.marks.map((q): Mark => nine && q.t === 'text' ? { ...q, mask: undefined } : q));
+  if (sized) legend.push({ dot: 'bubble', text: word(style, 'Area and number of a dot: its size') }); return { marks, area, legend, notes: spot(dots.filter(d => isFocal(d.x)), named.marks), warnings: missing(named.left) };
 }
 
 /** Four cards, one for each pair of ends of the two axes. */

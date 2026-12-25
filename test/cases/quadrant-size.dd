@@ -1,0 +1,10 @@
+quadrant "Projects"
+about "Two small projects are easy and give much."
+x "Easy" "Difficult"
+y "Small effect" "Large effect"
+item "New website" x 0.15 y 0.75 size 3
+item "New ERP" x 0.95 y 0.9 size 40 focal
+item "Shorter forms" x 0.1 y 0.55 size 1
+item "Own data centre" x 0.8 y 0.15 size 25
+item "Move to the cloud" x 0.6 y 0.7 size 18
+item "Train all managers" x 0.45 y 0.35 size 6

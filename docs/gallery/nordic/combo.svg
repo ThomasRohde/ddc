@@ -1,0 +1,58 @@
+<svg viewBox="0 0 736 456" width="736" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="combo-title combo-desc">
+<title id="combo-title">Revenue and margin</title>
+<desc id="combo-desc">Revenue grows each year, but the margin falls.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="combo-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="120" y1="130" x2="712" y2="130" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<path d="M 184 56 L 280 59 L 376 74 L 472 80 L 568 97 L 664 112" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-series="Margin"/>
+<line x1="136" y1="404" x2="712" y2="404" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<path d="M 184,263.25 L 184,160 Q 184,152 192,152 L 656,152 Q 664,152 664,160 L 664,182.13" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#combo-arrow)"/>
+<rect x="359" y="139" width="130" height="26" rx="6.5" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="424" y="157" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">+11.5% a year</text>
+<circle cx="184" cy="56" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="164" y="34" width="40" height="15" rx="2" fill="#ffffff"/>
+<text x="184" y="46" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">18.2</text>
+<circle cx="280" cy="59" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="260" y="37" width="40" height="15" rx="2" fill="#ffffff"/>
+<text x="280" y="49" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">17.9</text>
+<circle cx="376" cy="74" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="356" y="52" width="40" height="15" rx="2" fill="#ffffff"/>
+<text x="376" y="64" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">16.4</text>
+<circle cx="472" cy="80" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="452" y="58" width="40" height="15" rx="2" fill="#ffffff"/>
+<text x="472" y="70" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">15.8</text>
+<circle cx="568" cy="97" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="548" y="75" width="40" height="15" rx="2" fill="#ffffff"/>
+<text x="568" y="87" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">14.1</text>
+<circle cx="664" cy="112" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="644" y="90" width="40" height="15" rx="2" fill="#ffffff"/>
+<text x="664" y="102" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">12.6</text>
+<rect x="154" y="291.25" width="60" height="112.75" rx="4" fill="#ffffff"/><rect x="154" y="291.25" width="60" height="112.75" rx="4" fill="rgba(48,90,118,0.72)" data-value="410" data-name="2021"/>
+<rect x="168" y="271" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="184" y="283" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">410</text>
+<rect x="250" y="278.88" width="60" height="125.12" rx="4" fill="#ffffff"/><rect x="250" y="278.88" width="60" height="125.12" rx="4" fill="rgba(48,90,118,0.72)" data-value="455" data-name="2022"/>
+<rect x="264" y="259" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="280" y="271" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">455</text>
+<rect x="346" y="261" width="60" height="143" rx="4" fill="#ffffff"/><rect x="346" y="261" width="60" height="143" rx="4" fill="rgba(48,90,118,0.72)" data-value="520" data-name="2023"/>
+<rect x="360" y="241" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="376" y="253" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">520</text>
+<rect x="442" y="250" width="60" height="154" rx="4" fill="#ffffff"/><rect x="442" y="250" width="60" height="154" rx="4" fill="rgba(48,90,118,0.72)" data-value="560" data-name="2024"/>
+<rect x="456" y="230" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="472" y="242" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">560</text>
+<rect x="538" y="228" width="60" height="176" rx="4" fill="#ffffff"/><rect x="538" y="228" width="60" height="176" rx="4" fill="rgba(48,90,118,0.72)" data-value="640" data-name="2025"/>
+<rect x="552" y="208" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="568" y="220" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">640</text>
+<rect x="634" y="210.13" width="60" height="193.87" rx="4" fill="#ffffff"/><rect x="634" y="210.13" width="60" height="193.87" rx="4" fill="rgba(48,90,118,0.72)" data-value="705" data-name="2026"/>
+<rect x="648" y="190" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="664" y="202" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">705</text>
+<text x="25" y="78" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Margin</text>
+<text x="25" y="94" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">% of revenue</text>
+<text x="25" y="292" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Revenue</text>
+<text x="25" y="308" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">DKK million</text>
+<text x="184" y="425" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2021</text>
+<text x="280" y="425" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2022</text>
+<text x="376" y="425" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2023</text>
+<text x="472" y="425" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2024</text>
+<text x="568" y="425" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2025</text>
+<text x="664" y="425" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2026</text>
+</svg>

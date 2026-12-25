@@ -1,0 +1,88 @@
+<svg viewBox="0 0 656 464" width="656" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scorecard-title scorecard-desc">
+<title id="scorecard-title">Operations in December</title>
+<desc id="scorecard-desc">Four of six measures reach the target. Lead time does not.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="32" y1="49" x2="620" y2="49" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="32" y1="125" x2="620" y2="125" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<rect x="22" y="127" width="608" height="41" rx="10.25" fill="rgba(0,119,164,0.06)" stroke="#0077a4" stroke-width="2.5"/>
+<line x1="32" y1="170" x2="620" y2="170" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="32" y1="215" x2="620" y2="215" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="32" y1="291" x2="620" y2="291" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="32" y1="336" x2="620" y2="336" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="32" y1="381" x2="620" y2="381" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="198" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Jul – Dec</text>
+<text x="411" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Dec</text>
+<text x="502" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Change</text>
+<text x="572" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Target</text>
+<text x="32" y="73" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Customers</text>
+<text x="32" y="100" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">On-time delivery</text>
+<text x="32" y="115" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">%</text>
+<line x1="198" y1="95.6" x2="350" y2="95.6" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<path d="M 198 114 L 228.4 109.4 L 258.8 109.4 L 289.2 100.2 L 319.6 95.6 L 350 91" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-measure="On-time delivery" data-values="91,92,92,94,95,96"/>
+<circle cx="350" cy="91" r="3.5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="411" y="109" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">96</text>
+<text x="502" y="100" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">▲ 1</text>
+<text x="502" y="115" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">better</text>
+<text x="572" y="107" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">95</text>
+<circle cx="608" cy="102.5" r="7" fill="#305a76" stroke="#305a76" stroke-width="1" data-target="reached"/>
+<text x="32" y="145" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Lead time</text>
+<text x="32" y="160" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">days, less is better</text>
+<line x1="198" y1="159" x2="350" y2="159" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<path d="M 198 158 L 228.4 155 L 258.8 151 L 289.2 147 L 319.6 140 L 350 136" fill="none" stroke="#0077a4" stroke-width="4" stroke-linejoin="round" data-measure="Lead time" data-values="6.1,6.4,6.8,7.2,7.9,8.3"/>
+<circle cx="350" cy="136" r="3.5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<text x="411" y="154" fill="#0077a4" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">8.3</text>
+<text x="502" y="145" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">▲ 0.4</text>
+<text x="502" y="160" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">worse</text>
+<text x="572" y="152" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">6.0</text>
+<circle cx="608" cy="147.5" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5" data-target="missed"/>
+<text x="32" y="190" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Satisfaction</text>
+<text x="32" y="205" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">of 100</text>
+<line x1="198" y1="198.25" x2="350" y2="198.25" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<path d="M 198 204 L 228.4 198.25 L 258.8 204 L 289.2 186.75 L 319.6 181 L 350 181" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-measure="Satisfaction" data-values="71,72,71,74,75,75"/>
+<circle cx="350" cy="181" r="3.5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="411" y="199" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">75</text>
+<text x="502" y="190" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">0</text>
+<text x="502" y="205" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">no change</text>
+<text x="572" y="197" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">72</text>
+<circle cx="608" cy="192.5" r="7" fill="#305a76" stroke="#305a76" stroke-width="1" data-target="reached"/>
+<text x="32" y="239" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cost and quality</text>
+<text x="32" y="266" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cost of an order</text>
+<text x="32" y="281" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">DKK, less is better</text>
+<line x1="198" y1="270.8" x2="350" y2="270.8" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<path d="M 198 257 L 228.4 261.6 L 258.8 261.6 L 289.2 270.8 L 319.6 275.4 L 350 280" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-measure="Cost of an order" data-values="48,47,47,45,44,43"/>
+<circle cx="350" cy="280" r="3.5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="411" y="275" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">43</text>
+<text x="502" y="266" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">▼ 1</text>
+<text x="502" y="281" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">better</text>
+<text x="572" y="273" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">45</text>
+<circle cx="608" cy="268.5" r="7" fill="#305a76" stroke="#305a76" stroke-width="1" data-target="reached"/>
+<text x="32" y="311" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Returns</text>
+<text x="32" y="326" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">%, less is better</text>
+<line x1="198" y1="325" x2="350" y2="325" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<path d="M 198 302 L 228.4 304.09 L 258.8 308.27 L 289.2 306.18 L 319.6 312.45 L 350 316.64" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-measure="Returns" data-values="4.1,4,3.8,3.9,3.6,3.4"/>
+<circle cx="350" cy="316.64" r="3.5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="411" y="320" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.4</text>
+<text x="502" y="311" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">▼ 0.2</text>
+<text x="502" y="326" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">better</text>
+<text x="572" y="318" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3.0</text>
+<circle cx="608" cy="313.5" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5" data-target="missed"/>
+<text x="32" y="356" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Stock accuracy</text>
+<text x="32" y="371" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">%</text>
+<line x1="198" y1="358.5" x2="350" y2="358.5" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<path d="M 198 370 L 228.4 370 L 258.8 358.5 L 289.2 358.5 L 319.6 347 L 350 347" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-measure="Stock accuracy" data-values="97,97,98,98,99,99"/>
+<circle cx="350" cy="347" r="3.5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="411" y="365" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">99</text>
+<text x="502" y="356" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">0</text>
+<text x="502" y="371" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">no change</text>
+<text x="572" y="363" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">98</text>
+<circle cx="608" cy="358.5" r="7" fill="#305a76" stroke="#305a76" stroke-width="1" data-target="reached"/>
+<line x1="24" y1="412" x2="632" y2="412" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="438" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<circle cx="112" cy="434" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="132" y="438" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target reached: 4 of 6</text>
+<circle cx="304" cy="434" r="5" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="324" y="438" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target not reached</text>
+<line x1="464" y1="434" x2="492" y2="434" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="500" y="438" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target</text>
+</svg>

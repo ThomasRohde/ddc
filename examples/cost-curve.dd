@@ -1,0 +1,12 @@
+cost-curve "Ways to save power"
+about "The first five options reach the target of 60 GWh."
+unit "øre per kWh"
+size "GWh saved a year"
+target 60 "Target"
+option "Heat pumps" cost 38 size 22
+option "LED light" cost -45 size 12
+option "Better pump control" cost -28 size 9
+option "Heat recovery" cost 12 size 18 focal
+option "New windows" cost 74 size 8
+option "Standby off" cost -12 size 6
+option "Solar on the roof" cost 55 size 14

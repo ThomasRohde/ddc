@@ -1,0 +1,10 @@
+issue-tree "Why profit falls"
+about "Profit falls because freight costs more, not because we sell less."
+issue "Why does profit fall?"
+  issue "Do we earn less?"
+    issue "Do we sell fewer units?" "Compare units by month" owner "Anna" no
+    issue "Is the price lower?" "Compare price lists and discounts" owner "Anna" no
+  issue "Do we spend more?"
+    issue "Does material cost more?" "Compare the ten largest contracts" owner "Omar" yes
+    issue "Does freight cost more?" "Calculate the freight cost of each order" owner "Omar" yes focal
+    issue "Do we need more hours?" "Measure the hours in two plants" owner "Li"

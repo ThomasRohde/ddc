@@ -1,0 +1,10 @@
+line "Orders on time"
+about "Our own cars reach the target in August. The two partners do not."
+unit "% of orders"
+columns "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep"
+series "Own cars" 88 90 91 93 94 96 97 focal
+series "Partner A" 91 92 90 91 93 92 93
+series "Partner B" 84 86 85 88 87 89 88
+growth "Mar" to "Sep"
+limit 95 "Target"
+source "Delivery system"

@@ -1,0 +1,21 @@
+tech-radar "Technology at the end of 2026"
+about "Coding agents move to the centre."
+rings "Use" "Try" "Study" "Stop"
+sector "Methods"
+  item "Coding agents" ring "Use" in focal
+  item "Trunk-based work" ring "Use"
+  item "Event modelling" ring "Try" new
+  item "Long release branches" ring "Stop" out
+sector "Platforms"
+  item "PostgreSQL" ring "Use"
+  item "Kubernetes" ring "Try"
+  item "Edge functions" ring "Study" new
+sector "Tools"
+  item "Diagrams as text" ring "Use" in
+  item "Contract tests" ring "Try"
+  item "Visual test tools" ring "Study"
+sector "Languages"
+  item "TypeScript" ring "Use"
+  item "Rust" ring "Try" in
+  item "Zig" ring "Study" new
+  item "CoffeeScript" ring "Stop"
