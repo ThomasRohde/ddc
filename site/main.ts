@@ -1,6 +1,7 @@
 import { start } from './ask.ts';
 import { FIRST_EXAMPLE, TILES } from './looks.ts';
 import { onStyle, styleNow } from './pick.ts';
+import { broken, SUBJECTS } from './subjects.ts';
 
 declare const SITE_EXAMPLES: Record<string, string>;
 
@@ -32,7 +33,7 @@ async function show() {
 /** Draws the small drawings one by one, so that a change of the text does not wait for all of them. */
 async function showTiles() {
   const mine = ++turn, style = styleNow();
-  for (const name of TILES) {
+  for (const name of [...SUBJECTS.map(s => s.example), ...TILES]) {
     const { drawing: r } = await ask({ kind: 'draw', text: SITE_EXAMPLES[name], style, slug: `tile-${name}` }); if (mine !== turn) return;
     if (r?.svg) document.querySelector(`[data-open="${name}"] .drawing`)!.innerHTML = r.svg;
   }
@@ -40,6 +41,11 @@ async function showTiles() {
 
 function open(name: string) {
   example.value = name; source.value = SITE_EXAMPLES[name]; source.scrollTop = 0; before = undefined; show();
+}
+
+function goToBench() {
+  get('bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  example.focus({ preventScroll: true });
 }
 
 let wait: ReturnType<typeof setTimeout> | undefined;
@@ -66,9 +72,13 @@ breaker.addEventListener('click', () => {
 convert.addEventListener('click', () => { source.value = written; source.scrollTop = 0; show(); });
 
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-open]')) b.addEventListener('click', () => {
-  open(b.dataset.open!);
-  get('bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  example.focus({ preventScroll: true });
+  open(b.dataset.open!); goToBench();
+});
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-mistake]')) b.addEventListener('click', async () => {
+  // The correct drawing comes first, so that it stays behind the error.
+  const s = SUBJECTS.find(x => x.example === b.dataset.mistake)!, text = SITE_EXAMPLES[s.example]; open(s.example); goToBench(); await show();
+  if (source.value !== text) return;
+  before = text; source.value = broken(text, s); show();
 });
 
 get('copy').addEventListener('click', async e => {

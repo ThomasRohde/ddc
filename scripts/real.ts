@@ -4,6 +4,8 @@ import path from 'node:path';
 import type { Model } from '../src/index.ts';
 
 export const MERMAID = '13.0.0';
+/** What `mermaid.getRegisteredDiagramsMetadata()` gives, without its internal names and with one name for the forms of a type. `scripts/real.mjs` makes sure that no type is missing. */
+export const MERMAID_TYPES = ['agentflow', 'architecture', 'block', 'c4', 'classDiagram', 'cynefin', 'er', 'eventmodeling', 'flowchart', 'gantt', 'gitGraph', 'ishikawa', 'journey', 'json', 'kanban', 'mindmap', 'packet', 'pie', 'quadrantChart', 'radar', 'railroad', 'requirement', 'sankey', 'sequence', 'stateDiagram', 'swimlane', 'timeline', 'treemap', 'treeView', 'usecase', 'venn', 'wardley', 'xychart', 'yaml', 'zenuml'];
 /** `faults` are measured. `size` is the smallest text, in px, if the drawing is at most as wide as a README. */
 export type Result = { drawn: true; faults: string[]; size: number } | { drawn: false; error: string };
 export type Real = { name: string; version: string; license: string; /** 1: used to build the import. 2: ddc had never seen it. */ set: 1 | 2; kind: string; /** Set 2: drawn by ddc at the first try, before any correction. */ first?: boolean; /** The boxes and the arrows that Mermaid drew. */ parts?: [number, number]; mermaid: Result; ddc: Result; /** Only if the license permits a copy. */ src?: string };

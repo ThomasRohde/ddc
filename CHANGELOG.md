@@ -9,7 +9,7 @@
 - **A new type, `graph`**, for boxes, arrows and groups of any kind. A drawing that is wider than a README on GitHub turns, so that its texts keep their size there. `ddc` now draws 101 types.
 - **sequence**: a `note` on one or two lifelines, `par` with `and` for things that happen at the same time, blocks in blocks, and more messages. The text of a message is optional.
 - **uml-class** and **er**: two items can have more than one arrow, if the arrows have different texts. A class diagram can have 36 classes.
-- **The website** has your own style, the real diagrams, and an editor that also reads Mermaid, PlantUML and Graphviz.
+- **The website** has your own style, the real diagrams, six tasks with a mistake that `ddc` finds, and an editor that also reads Mermaid, PlantUML and Graphviz.
 
 An arrow with two heads is now also correct in a PNG file. A text in capitals now keeps a name from a program, such as `getUser()`, as it is. Other drawings of older texts are the same as in 1.2.0.
 

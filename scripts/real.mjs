@@ -10,11 +10,12 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { check, compile, fromMermaid } from '../src/index.ts';
 import { embedFonts } from '../src/fonts.ts';
-import { DIAGRAMS, MERMAID, partsOf, readReal } from './real.ts';
+import { DIAGRAMS, MERMAID, MERMAID_TYPES, partsOf, readReal } from './real.ts';
 
 const need = createRequire(path.join(process.env.TOOLS ?? import.meta.dirname, 'x.js')), { chromium } = need('playwright'), root = path.join(path.dirname(need.resolve('mermaid')), '..');
 const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version; if (version !== MERMAID) throw new Error(`this script needs mermaid@${MERMAID}, and not ${version}.`);
 const { default: mermaid } = await import(pathToFileURL(path.join(root, 'dist/index.js')).href);
+const missing = mermaid.getRegisteredDiagramsMetadata().map(d => d.id).filter(id => !['error', '---', 'info'].includes(id) && !MERMAID_TYPES.some(t => id.startsWith(t))); if (missing.length) throw new Error(`scripts/real.ts does not have these types of Mermaid: ${missing.join(', ')}`);
 
 const PAGE = 830; // the width of a README on GitHub, in px
 const OPEN = /^\(?(MIT|Apache-2\.0|ISC|BSD-[23]-Clause|Unlicense|0BSD|CC0-1\.0)\b/;
