@@ -1,0 +1,32 @@
+<svg viewBox="0 0 688 424" width="688" height="424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arc-diagram-title arc-diagram-desc">
+<title id="arc-diagram-title">Imports that skip layers</title>
+<desc id="arc-diagram-desc">Checkout imports auth directly and skips three packages.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="arc-diagram-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="56" y1="316" x2="632" y2="316" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<path d="M 56,316 A 72,72 0 0 1 200,316" fill="none" stroke="#305a76" stroke-width="1.8" data-from="checkout" data-to="cart" data-span="1"/>
+<path d="M 200,316 A 72,72 0 0 1 344,316" fill="none" stroke="#305a76" stroke-width="1.8" data-from="cart" data-to="pricing" data-span="1"/>
+<path d="M 344,316 A 72,72 0 0 1 488,316" fill="none" stroke="#305a76" stroke-width="1.8" data-from="pricing" data-to="catalog" data-span="1"/>
+<path d="M 488,316 A 72,72 0 0 1 632,316" fill="none" stroke="#305a76" stroke-width="1.8" data-from="catalog" data-to="auth" data-span="1"/>
+<path d="M 56,316 A 288,288 0 0 1 632,316" fill="none" stroke="#0077a4" stroke-width="3" data-from="checkout" data-to="auth" data-span="4"/>
+<path d="M 200 309 L 197 301 L 203 301 Z" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 344 309 L 341 301 L 347 301 Z" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 488 309 L 485 301 L 491 301 Z" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 632 309 L 629 301 L 635 301 Z" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 632 309 L 629 301 L 635 301 Z" fill="#0077a4" stroke="#0077a4" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="56" cy="316" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-name="checkout"/>
+<text x="56" y="342" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="checkout">checkout</text>
+<circle cx="200" cy="316" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-name="cart"/>
+<text x="200" y="342" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="cart">cart</text>
+<circle cx="344" cy="316" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-name="pricing"/>
+<text x="344" y="342" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="pricing">pricing</text>
+<circle cx="488" cy="316" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-name="catalog"/>
+<text x="488" y="342" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="catalog">catalog</text>
+<circle cx="632" cy="316" r="6" fill="#305a76" stroke="#305a76" stroke-width="1" data-name="auth"/>
+<text x="632" y="342" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="auth">auth</text>
+<text x="344" y="51" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Skips three packages</text>
+<line x1="24" y1="372" x2="664" y2="372" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="398" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="394" x2="124" y2="394" stroke="#305a76" stroke-width="1.8" marker-end="url(#arc-diagram-arrow)"/>
+<text x="132" y="398" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Uses</text>
+</svg>

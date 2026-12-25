@@ -1,0 +1,32 @@
+<svg viewBox="0 0 668 432" width="668" height="432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bar-title bar-desc">
+<title id="bar-title">Incidents by team</title>
+<desc id="bar-desc">Payments had more incidents than the other teams.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="22" y="37" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">incidents in 2026</text>
+<line x1="48" y1="376" x2="640" y2="376" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="38" y="380" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="48" y1="269.33" x2="640" y2="269.33" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="38" y="273.33" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="5">5</text>
+<line x1="48" y1="162.67" x2="640" y2="162.67" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="38" y="166.67" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="10">10</text>
+<line x1="48" y1="56" x2="640" y2="56" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="38" y="60" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="15">15</text>
+<rect x="84" y="77" width="88" height="299" rx="4" fill="#0077a4" data-value="14" data-name="Payments"/>
+<rect x="116.5" y="57" width="23" height="15" rx="2" fill="#ffffff"/>
+<text x="128" y="69" fill="#0077a4" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">14</text>
+<text x="128" y="401" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payments</text>
+<rect x="228" y="248" width="88" height="128" rx="4" fill="#ffffff"/><rect x="228" y="248" width="88" height="128" rx="4" fill="rgba(48,90,118,0.37)" data-value="6" data-name="Accounts"/>
+<rect x="264.5" y="228" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="272" y="240" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">6</text>
+<text x="272" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Accounts</text>
+<rect x="372" y="291" width="88" height="85" rx="4" fill="#ffffff"/><rect x="372" y="291" width="88" height="85" rx="4" fill="rgba(48,90,118,0.37)" data-value="4" data-name="Search"/>
+<rect x="408.5" y="271" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="416" y="283" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
+<text x="416" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Search</text>
+<rect x="516" y="312" width="88" height="64" rx="4" fill="#ffffff"/><rect x="516" y="312" width="88" height="64" rx="4" fill="rgba(48,90,118,0.37)" data-value="3" data-name="Mobile"/>
+<rect x="552.5" y="292" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="560" y="304" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">3</text>
+<text x="560" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Mobile</text>
+<text x="184" y="70" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">More than all the others together</text>
+</svg>

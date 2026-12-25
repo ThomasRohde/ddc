@@ -1,0 +1,29 @@
+<svg viewBox="0 0 900 448" width="900" height="448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scenarios-title scenarios-desc">
+<title id="scenarios-title">AI in our company, 2030</title>
+<desc id="scenarios-desc">The four futures depend on regulation and on model cost.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="scenarios-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto-start-reverse"><polygon points="0,1 10,4.75 0,8.5" fill="rgba(0,55,85,0.50)"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="80" y1="224" x2="792" y2="224" stroke="rgba(0,55,85,0.50)" stroke-width="1.5" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<line x1="436" y1="396" x2="436" y2="52" stroke="rgba(0,55,85,0.50)" stroke-width="1.5" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<text x="66" y="229" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Cheap</text>
+<text x="806" y="229" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Expensive</text>
+<text x="436" y="42" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Regulated</text>
+<text x="436" y="419" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Unregulated</text>
+<rect x="92" y="64" width="320" height="136" rx="8" fill="#f6f4f2" data-scenario="top-left"/>
+<text x="112" y="95.21" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cheap · Regulated</text>
+<text x="112" y="123.93" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Safe utility</text>
+<text x="112" y="149.11" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">AI is common and audited.</text>
+<rect x="460" y="64" width="320" height="136" rx="8" fill="#f6f4f2" data-scenario="top-right"/>
+<text x="480" y="95.21" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Expensive · Regulated</text>
+<text x="480" y="123.93" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Expert tool</text>
+<text x="480" y="149.11" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Few teams can use it.</text>
+<rect x="92" y="248" width="320" height="136" rx="8" fill="#0077a4" data-scenario="bottom-left"/>
+<text x="112" y="279.21" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cheap · Unregulated</text>
+<text x="112" y="307.93" fill="#ffffff" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Wild growth</text>
+<text x="112" y="333.11" fill="#ffffff" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">All teams build agents.</text>
+<text x="112" y="359.8" fill="#ffffff" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">No rules, and cheap models</text>
+<rect x="460" y="248" width="320" height="136" rx="8" fill="#f6f4f2" data-scenario="bottom-right"/>
+<text x="480" y="279.21" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Expensive · Unregulated</text>
+<text x="480" y="307.93" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Big players</text>
+<text x="480" y="333.11" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Large vendors decide.</text>
+</svg>

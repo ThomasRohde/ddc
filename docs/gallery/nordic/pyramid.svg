@@ -1,0 +1,21 @@
+<svg viewBox="0 0 632 392" width="632" height="392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pyramid-title pyramid-desc">
+<title id="pyramid-title">Test pyramid</title>
+<desc id="pyramid-desc">Write many unit tests and few end-to-end tests.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="pyramid-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 324 24 L 413.82 144 L 234.18 144 Z" fill="rgba(0,119,164,0.16)" stroke="#0077a4" stroke-width="2" stroke-linejoin="round"/>
+<text x="324" y="113" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">End-to-end</text>
+<text x="324" y="131" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">minutes</text>
+<path d="M 229.68 150 L 418.32 150 L 469.22 218 L 178.78 218 Z" fill="rgba(48,90,118,0.20)" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="324" y="181" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Integration</text>
+<text x="324" y="199" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">seconds</text>
+<path d="M 174.29 224 L 473.71 224 L 524.61 292 L 123.39 292 Z" fill="rgba(48,90,118,0.20)" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="324" y="255" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Contract</text>
+<text x="324" y="273" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">seconds</text>
+<path d="M 118.9 298 L 529.1 298 L 580 366 L 68 366 Z" fill="rgba(48,90,118,0.20)" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="324" y="329" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Unit</text>
+<text x="324" y="347" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">milliseconds</text>
+<line x1="44" y1="366" x2="44" y2="52" stroke="#305a76" stroke-width="1.8" marker-end="url(#pyramid-arrow)"/>
+<text x="44" y="42" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Slower</text>
+<text x="425.82" y="88" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Slow, so keep these few</text>
+</svg>

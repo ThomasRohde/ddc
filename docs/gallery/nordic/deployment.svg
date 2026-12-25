@@ -1,0 +1,29 @@
+<svg viewBox="0 0 872 236" width="872" height="236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deployment-title deployment-desc">
+<title id="deployment-title">Payments in production</title>
+<desc id="deployment-desc">Two API pods run in the cluster. The database is a managed service.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="deployment-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="224" height="188" rx="16" fill="#f6f4f2"/>
+<text x="36" y="44" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Edge</text>
+<rect x="340" y="24" width="508" height="188" rx="16" fill="#f6f4f2"/>
+<text x="352" y="44" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Production, eu-west-1</text>
+<rect x="40" y="92" width="192" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="136" y="143" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">CDN</text><rect x="48" y="100" width="60" height="16" rx="4" fill="#f6f4f2"/><text x="78" y="111.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">MANAGED</text>
+<rect x="356" y="60" width="192" height="136" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="452" y="107" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">API pods</text><rect x="364" y="68" width="32" height="16" rx="4" fill="#f6f4f2"/><text x="380" y="79.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">POD</text><rect x="520" y="68" width="20" height="16" rx="4" fill="#f6f4f2"/><text x="530" y="79.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">x3</text>
+<rect x="366" y="124" width="172" height="28" rx="6" fill="#ffffff" stroke="rgba(95,104,117,0.40)" stroke-width="1"/>
+<text x="376" y="143" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">payments-api</text>
+<text x="528" y="142" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">v2.4.1</text>
+<rect x="366" y="158" width="172" height="28" rx="6" fill="#ffffff" stroke="rgba(95,104,117,0.40)" stroke-width="1"/>
+<text x="376" y="177" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">envoy</text>
+<text x="528" y="176" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">1.31</text>
+<rect x="640" y="76" width="192" height="104" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="736" y="124" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Ledger DB</text><rect x="648" y="84" width="60" height="16" rx="4" fill="#f6f4f2"/><text x="678" y="95.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">MANAGED</text>
+<rect x="650" y="142" width="172" height="28" rx="6" fill="#ffffff" stroke="rgba(95,104,117,0.40)" stroke-width="1"/>
+<text x="660" y="161" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">PostgreSQL</text>
+<text x="812" y="160" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">17</text>
+<line x1="232" y1="138" x2="366" y2="138" stroke="#305a76" stroke-width="1.8" marker-end="url(#deployment-arrow)"/>
+<line x1="538" y1="138" x2="640" y2="138" stroke="#305a76" stroke-width="1.8" marker-end="url(#deployment-arrow)"/>
+<rect x="254" y="115" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="290" y="127" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">HTTPS:443</text>
+<rect x="558" y="115" width="64" height="16" rx="2" fill="#ffffff"/>
+<text x="590" y="127" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">TLS:5432</text>
+<text x="736" y="64" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Not in the cluster</text>
+</svg>

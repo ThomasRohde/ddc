@@ -1,0 +1,20 @@
+<svg viewBox="0 0 664 684" width="664" height="684" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="venn-title venn-desc">
+<title id="venn-title">A good first feature</title>
+<desc id="venn-desc">Build what users want, what we can do, and what gives income.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="328.52" cy="217.11" r="194" fill="rgba(48,90,118,0.14)" stroke="#305a76" stroke-width="2"/>
+<circle cx="216" cy="412" r="194" fill="rgba(48,90,118,0.14)" stroke="#305a76" stroke-width="2"/>
+<circle cx="441.04" cy="412" r="194" fill="rgba(48,90,118,0.14)" stroke="#305a76" stroke-width="2"/>
+<path d="M 409.12 393.57 A 194 194 0 0 1 247.92 393.57 A 194 194 0 0 1 328.52 253.96 A 194 194 0 0 1 409.12 393.57 Z" fill="rgba(0,119,164,0.24)" stroke="#0077a4" stroke-width="3" stroke-linejoin="round"/>
+<text x="216" y="290" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Nice demo</text>
+<text x="328" y="352" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Build this</text>
+<text x="328" y="371" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">first</text>
+<text x="328" y="138" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Users want it</text>
+<text x="140" y="458" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">We can build it</text>
+<text x="516" y="462" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">It pays</text>
+<line x1="24" y1="632" x2="640" y2="632" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="658" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="648" width="20" height="12" rx="3" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="132" y="658" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">All three are true here</text>
+</svg>

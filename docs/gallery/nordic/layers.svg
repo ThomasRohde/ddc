@@ -1,0 +1,33 @@
+<svg viewBox="0 0 976 328" width="976" height="328" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="layers-title layers-desc">
+<title id="layers-title">Our stack</title>
+<desc id="layers-desc">The API layer is the only way to the data.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="layers-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g data-role="layer" data-name="Web app">
+<rect x="112" y="44" width="640" height="64" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<text x="132" y="80" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">L4</text>
+<text x="175.18" y="81" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Web app</text>
+<text x="732" y="80" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">React</text>
+</g>
+<g data-role="layer" data-name="Services">
+<rect x="112" y="172" width="640" height="64" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<text x="132" y="208" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">L2</text>
+<text x="175.18" y="209" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Services</text>
+<text x="732" y="208" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Java</text>
+</g>
+<g data-role="layer" data-name="Data">
+<rect x="112" y="236" width="640" height="64" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<text x="132" y="272" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">L1</text>
+<text x="175.18" y="273" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data</text>
+<text x="732" y="272" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">PostgreSQL</text>
+</g>
+<g data-role="layer" data-name="API">
+<rect x="112" y="108" width="640" height="64" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="132" y="144" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">L3</text>
+<text x="175.18" y="145" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">API</text>
+<text x="732" y="144" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">one entry point</text>
+</g>
+<line x1="62.05" y1="300" x2="62.05" y2="44" stroke="#305a76" stroke-width="1.8" marker-end="url(#layers-arrow)"/>
+<text x="62.05" y="34" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Abstraction</text>
+<text x="764" y="144" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">The only way to the data</text>
+</svg>

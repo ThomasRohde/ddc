@@ -1,0 +1,64 @@
+<svg viewBox="0 0 652 680" width="652" height="680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-title sequence-desc">
+<title id="sequence-title">Pay with a card</title>
+<desc id="sequence-desc">The shop asks the bank to approve a card, then tells the shopper the result.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="sequence-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="sequence-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="212" width="604" height="268" rx="12" fill="rgba(246,244,242,0.45)" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="196" y1="96" x2="196" y2="580" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="372" y1="96" x2="372" y2="580" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="548" y1="96" x2="548" y2="580" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<rect x="368" y="140" width="8" height="188" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="544" y="184" width="8" height="100" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="368" y="368" width="8" height="188" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="544" y="368" width="8" height="52" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="24" y="212" width="44" height="20" rx="5" fill="#f6f4f2"/>
+<text x="46" y="226" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ALT</text>
+<line x1="24" y1="348" x2="628" y2="348" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="196" y1="144" x2="368" y2="144" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-arrow)"/>
+<line x1="376" y1="188" x2="544" y2="188" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-arrow)"/>
+<line x1="544" y1="280" x2="376" y2="280" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-arrow)"/>
+<line x1="368" y1="324" x2="196" y2="324" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-arrow1)"/>
+<line x1="544" y1="416" x2="376" y2="416" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-arrow)"/>
+<line x1="368" y1="460" x2="196" y2="460" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-arrow)"/>
+<path d="M 376,528 L 392,528 Q 400,528 400,536 L 400,544 Q 400,552 392,552 L 376,552" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-arrow)"/>
+<rect x="72" y="214" width="120" height="16" rx="2" fill="#ffffff"/>
+<rect x="72" y="214" width="120" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="76" y="226" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">[card approved]</text>
+<rect x="72" y="352" width="113" height="16" rx="2" fill="#ffffff"/>
+<rect x="72" y="352" width="113" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="76" y="364" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">[card refused]</text>
+<rect x="244" y="121" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="280" y="133" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">POST /pay</text>
+<rect x="420" y="165" width="76" height="16" rx="2" fill="#ffffff"/>
+<text x="458" y="177" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">AUTHORISE</text>
+<rect x="426" y="257" width="72" height="16" rx="2" fill="#ffffff"/>
+<rect x="426" y="257" width="72" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="462" y="269" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">APPROVED</text>
+<rect x="252" y="301" width="64" height="16" rx="2" fill="#ffffff"/>
+<rect x="252" y="301" width="64" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="284" y="313" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">201 PAID</text>
+<rect x="430" y="393" width="64" height="16" rx="2" fill="#ffffff"/>
+<rect x="430" y="393" width="64" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="462" y="405" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">REFUSED</text>
+<rect x="270" y="437" width="28" height="16" rx="2" fill="#ffffff"/>
+<rect x="270" y="437" width="28" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="284" y="449" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">402</text>
+<rect x="408" y="532" width="76" height="16" rx="2" fill="#ffffff"/>
+<text x="446" y="544" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">WRITE LOG</text>
+<rect x="128" y="24" width="136" height="72" rx="36" fill="#e2eff4" stroke="#e2eff4" stroke-width="1"/><text x="196" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Shopper</text>
+<rect x="304" y="24" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="372" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Shop API</text>
+<rect x="480" y="24" width="136" height="72" rx="8" fill="#f6f4f2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/><text x="548" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Bank</text>
+<line x1="24" y1="604" x2="628" y2="604" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="630" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="620" width="20" height="12" rx="3" fill="#f6f4f2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="132" y="630" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">External system</text>
+<line x1="284" y1="626" x2="312" y2="626" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-arrow)"/>
+<text x="320" y="630" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Request</text>
+<line x1="480" y1="626" x2="508" y2="626" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-arrow)"/>
+<text x="516" y="630" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Reply</text>
+<line x1="96" y1="650" x2="124" y2="650" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-arrow1)"/>
+<text x="132" y="654" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">The order is now paid</text>
+<rect x="280" y="642" width="32" height="16" rx="4" fill="#f6f4f2"/>
+<text x="296" y="653" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ALT</text>
+<text x="320" y="654" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Only one case happens</text>
+</svg>

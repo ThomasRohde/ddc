@@ -58,6 +58,7 @@ The layout of `capability-map` is CapViz Flush, from [CapViz](https://github.com
 |---|---|
 | Geist | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
 | Geist Mono | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
+| Inter | Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter) |
 | Instrument Serif | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) |
 
 ## Icons

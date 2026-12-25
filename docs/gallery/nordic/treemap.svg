@@ -1,0 +1,25 @@
+<svg viewBox="0 0 808 500" width="808" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="treemap-title treemap-desc">
+<title id="treemap-title">Bundle size</title>
+<desc id="treemap-desc">The chart library is almost half of the bundle.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="341.43" height="400" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.5" data-share="45.65" data-name="Charts"/>
+<text x="38" y="54.88" fill="#ffffff" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Charts</text>
+<text x="38" y="73.28" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">420 kB · 46%</text>
+<text x="38" y="97.55" fill="#ffffff" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Almost half of the bundle</text>
+<rect x="369.43" y="24" width="287.4" height="237.6" rx="8" fill="#ffffff"/><rect x="369.43" y="24" width="287.4" height="237.6" rx="8" fill="rgba(48,90,118,0.193)" stroke="#ffffff" stroke-width="2" data-share="22.83" data-name="App code"/>
+<text x="383.43" y="54.88" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">App code</text>
+<text x="383.43" y="73.28" fill="#003755" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">210 kB · 23%</text>
+<rect x="369.43" y="265.6" width="287.4" height="158.4" rx="8" fill="#ffffff"/><rect x="369.43" y="265.6" width="287.4" height="158.4" rx="8" fill="rgba(48,90,118,0.172)" stroke="#ffffff" stroke-width="2" data-share="15.22" data-name="React"/>
+<text x="383.43" y="296.48" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">React</text>
+<text x="383.43" y="314.88" fill="#003755" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">140 kB · 15%</text>
+<rect x="660.83" y="24" width="123.17" height="237.6" rx="8" fill="#ffffff"/><rect x="660.83" y="24" width="123.17" height="237.6" rx="8" fill="rgba(48,90,118,0.154)" stroke="#ffffff" stroke-width="2" data-share="9.78" data-name="Icons"/>
+<text x="674.83" y="54.88" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Icons</text>
+<text x="674.83" y="73.28" fill="#003755" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">90 kB · 10%</text>
+<rect x="660.83" y="265.6" width="123.17" height="158.4" rx="8" fill="#ffffff"/><rect x="660.83" y="265.6" width="123.17" height="158.4" rx="8" fill="rgba(48,90,118,0.14)" stroke="#ffffff" stroke-width="2" data-share="6.52" data-name="Other"/>
+<text x="674.83" y="291.79" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Other</text>
+<text x="674.83" y="308.63" fill="#003755" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">60 kB · 7%</text>
+<line x1="24" y1="448" x2="784" y2="448" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="474" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Total</text>
+<text x="88" y="474" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">920 kB</text>
+</svg>

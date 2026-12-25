@@ -1,0 +1,38 @@
+<svg viewBox="0 0 656 484" width="656" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="swimlane-title swimlane-desc">
+<title id="swimlane-title">Approve a new system</title>
+<desc id="swimlane-desc">A business owner asks for a system. Architecture and security review it before purchase.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="swimlane-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="swimlane-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="24" y1="24" x2="632" y2="24" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="36" y="93" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Business owner</text>
+<line x1="24" y1="152" x2="632" y2="152" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="36" y="221" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Architecture</text>
+<line x1="24" y1="280" x2="632" y2="280" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="36" y="349" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Security</text>
+<line x1="24" y1="408" x2="632" y2="408" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="176" y1="24" x2="176" y2="408" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="284" y1="124" x2="284" y2="180" stroke="#305a76" stroke-width="1.8" marker-end="url(#swimlane-arrow)"/>
+<line x1="284" y1="252" x2="284" y2="308" stroke="#0077a4" stroke-width="3" marker-end="url(#swimlane-arrow1)"/>
+<path d="M 364,344 L 520,344 Q 528,344 528,336 L 528,252" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#swimlane-arrow)"/>
+<line x1="528" y1="180" x2="528" y2="124" stroke="#305a76" stroke-width="1.8" marker-end="url(#swimlane-arrow)"/>
+<path d="M 452,216 L 416,216 Q 408,216 408,208 L 408,96 Q 408,88 400,88 L 364,88" fill="none" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#swimlane-arrow)"/>
+<rect x="291" y="258" width="64" height="16" rx="2" fill="#ffffff"/>
+<text x="323" y="270" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">HANDOFF</text>
+<rect x="535" y="158" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="571" y="170" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">APPROVED</text>
+<rect x="415" y="144" width="60" height="16" rx="2" fill="#ffffff"/>
+<text x="445" y="156" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">REWORK</text>
+<rect x="204" y="52" width="160" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="284" y="93" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Request system</text>
+<rect x="452" y="52" width="152" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="528" y="93" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Sign contract</text>
+<rect x="204" y="180" width="160" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="284" y="221" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Check fit</text>
+<rect x="452" y="180" width="152" height="72" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="528" y="221" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Decide</text>
+<rect x="204" y="308" width="160" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="284" y="349" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Assess risk</text>
+<line x1="24" y1="432" x2="632" y2="432" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="458" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="448" width="20" height="12" rx="3" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="132" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Both reviews end here</text>
+<line x1="292" y1="454" x2="320" y2="454" stroke="#0077a4" stroke-width="3" marker-end="url(#swimlane-arrow1)"/>
+<text x="328" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important handoff</text>
+<line x1="492" y1="454" x2="520" y2="454" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#swimlane-arrow)"/>
+<text x="528" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Return</text>
+</svg>

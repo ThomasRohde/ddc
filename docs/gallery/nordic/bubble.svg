@@ -1,0 +1,61 @@
+<svg viewBox="0 0 812 556" width="812" height="556" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bubble-title bubble-desc">
+<title id="bubble-title">Risky services</title>
+<desc id="bubble-desc">Checkout is slow, fails often and has much traffic.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="56" y1="56" x2="56" y2="436" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="56" y="455" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="0">0</text>
+<line x1="200" y1="56" x2="200" y2="436" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="200" y="455" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="200">200</text>
+<line x1="344" y1="56" x2="344" y2="436" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="344" y="455" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="400">400</text>
+<line x1="488" y1="56" x2="488" y2="436" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="488" y="455" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="600">600</text>
+<line x1="632" y1="56" x2="632" y2="436" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="632" y="455" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="800">800</text>
+<line x1="776" y1="56" x2="776" y2="436" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="776" y="455" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="1000">1,000</text>
+<line x1="56" y1="436" x2="776" y2="436" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="776" y="477" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">p95 latency, ms</text>
+<text x="24" y="37" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Error rate, %</text>
+<line x1="56" y1="436" x2="776" y2="436" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="46" y="440" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="56" y1="360" x2="776" y2="360" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="364" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="0.5">0.5</text>
+<line x1="56" y1="284" x2="776" y2="284" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="288" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="1">1</text>
+<line x1="56" y1="208" x2="776" y2="208" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="212" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="1.5">1.5</text>
+<line x1="56" y1="132" x2="776" y2="132" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="136" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="2">2</text>
+<line x1="56" y1="56" x2="776" y2="56" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="60" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="2.5">2.5</text>
+<circle cx="401.6" cy="116.8" r="44" fill="#ffffff"/>
+<circle cx="272" cy="375.2" r="38.8" fill="#ffffff"/>
+<circle cx="171.2" cy="405.6" r="29.33" fill="#ffffff"/>
+<circle cx="704" cy="284" r="6.56" fill="#ffffff"/>
+<circle cx="228.8" cy="390.4" r="17.96" fill="#ffffff"/>
+<circle cx="401.6" cy="116.8" r="44" fill="rgba(0,119,164,0.30)" stroke="#0077a4" stroke-width="1.5" data-name="Checkout" data-x="480" data-y="2.1" data-size="900"/>
+<circle cx="272" cy="375.2" r="38.8" fill="rgba(48,90,118,0.30)" stroke="#305a76" stroke-width="1.5" data-name="Search" data-x="300" data-y="0.4" data-size="700"/>
+<circle cx="171.2" cy="405.6" r="29.33" fill="rgba(48,90,118,0.30)" stroke="#305a76" stroke-width="1.5" data-name="Login" data-x="160" data-y="0.2" data-size="400"/>
+<circle cx="228.8" cy="390.4" r="17.96" fill="rgba(48,90,118,0.30)" stroke="#305a76" stroke-width="1.5" data-name="Profile" data-x="240" data-y="0.3" data-size="150"/>
+<circle cx="704" cy="284" r="6.56" fill="rgba(48,90,118,0.30)" stroke="#305a76" stroke-width="1.5" data-name="Export" data-x="900" data-y="1" data-size="20"/>
+<text x="401.6" y="113.12" fill="#0077a4" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="Checkout" data-role="label">Checkout</text>
+<text x="401.6" y="129.12" fill="#0077a4" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">900</text>
+<text x="272" y="371.52" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="Search" data-role="label">Search</text>
+<text x="272" y="387.52" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">700</text>
+<text x="171.2" y="401.92" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="Login" data-role="label">Login</text>
+<text x="171.2" y="417.92" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">400</text>
+<rect x="624.44" y="276" width="69" height="16" rx="2" fill="#ffffff"/>
+<text x="649.04" y="288.32" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="Export" data-role="label">Export</text>
+<text x="683.84" y="288.32" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">20</text>
+<line x1="221.54" y1="372.88" x2="207.39" y2="338.7" stroke="#5f6875" stroke-width="2"/>
+<rect x="165.89" y="321.7" width="83" height="16" rx="2" fill="#ffffff"/>
+<text x="194.09" y="334.02" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="Profile" data-role="label">Profile</text>
+<text x="235.99" y="334.02" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">150</text>
+<text x="401.6" y="181" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Slow, and it fails most often</text>
+<line x1="24" y1="504" x2="788" y2="504" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="530" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<circle cx="112" cy="526" r="5" fill="rgba(48,90,118,0.30)" stroke="#305a76" stroke-width="1.5"/>
+<text x="132" y="530" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Area and number: Requests per second</text>
+</svg>

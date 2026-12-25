@@ -1,0 +1,64 @@
+<svg viewBox="0 0 788 544" width="788" height="544" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="use-case-title use-case-desc">
+<title id="use-case-title">What the library system does</title>
+<desc id="use-case-desc">Members borrow books. The card check is part of two uses.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="use-case-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="148" y="24" width="496" height="418.38" rx="16" fill="#f6f4f2"/>
+<text x="168" y="50" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Library system</text>
+<line x1="82" y1="192" x2="182.8" y2="118.4" class="spoke" stroke="#305a76" stroke-width="1.8"/>
+<line x1="82" y1="192" x2="176" y2="195.7" class="spoke" stroke="#305a76" stroke-width="1.8"/>
+<line x1="82" y1="192" x2="184.3" y2="273" class="spoke" stroke="#305a76" stroke-width="1.8"/>
+<line x1="82" y1="330" x2="177.5" y2="295" class="spoke" stroke="#305a76" stroke-width="1.8"/>
+<line x1="82" y1="330" x2="178.2" y2="372.3" class="spoke" stroke="#305a76" stroke-width="1.8"/>
+<line x1="710" y1="284" x2="616" y2="287.7" class="spoke" stroke="#305a76" stroke-width="1.8"/>
+<line x1="328" y1="196.4" x2="464" y2="196.4" class="spoke" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#use-case-arrow)"/>
+<line x1="464" y1="288.4" x2="328" y2="288.4" class="spoke" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#use-case-arrow)"/>
+<rect x="364" y="188.4" width="64" height="16" rx="2" fill="#ffffff"/>
+<rect x="364" y="188.4" width="64" height="16" rx="2" fill="#f6f4f2"/>
+<text x="396" y="200" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">includes</text>
+<rect x="368" y="280.4" width="56" height="16" rx="2" fill="#ffffff"/>
+<rect x="368" y="280.4" width="56" height="16" rx="2" fill="#f6f4f2"/>
+<text x="396" y="292" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">extends</text>
+<path d="M 176 104.38 A 76 34 0 0 1 328 104.38 A 76 34 0 0 1 176 104.38 Z" fill="#ffffff" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="252" y="110" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Find a book</text>
+<path d="M 176 196.38 A 76 34 0 0 1 328 196.38 A 76 34 0 0 1 176 196.38 Z" fill="#0077a4" stroke="#0077a4" stroke-width="2" stroke-linejoin="round"/>
+<text x="252" y="193" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Borrow a</text>
+<text x="252" y="211" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">book</text>
+<path d="M 176 288.38 A 76 34 0 0 1 328 288.38 A 76 34 0 0 1 176 288.38 Z" fill="#ffffff" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="252" y="285" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Return a</text>
+<text x="252" y="303" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">book</text>
+<path d="M 176 380.38 A 76 34 0 0 1 328 380.38 A 76 34 0 0 1 176 380.38 Z" fill="#ffffff" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="252" y="377" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Add a new</text>
+<text x="252" y="395" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">book</text>
+<path d="M 464 196.38 A 76 34 0 0 1 616 196.38 A 76 34 0 0 1 464 196.38 Z" fill="#ffffff" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="540" y="193" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Check the</text>
+<text x="540" y="211" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">card</text>
+<path d="M 464 288.38 A 76 34 0 0 1 616 288.38 A 76 34 0 0 1 464 288.38 Z" fill="#ffffff" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="540" y="294" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Pay a fine</text>
+<circle cx="60" cy="173" r="8" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<path d="M 60 181 L 60 200" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 47 189 L 73 189" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 49 213 L 60 200 L 71 213" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<text x="60" y="233" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Member</text>
+<circle cx="60" cy="311" r="8" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<path d="M 60 319 L 60 338" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 47 327 L 73 327" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 49 351 L 60 338 L 71 351" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<text x="60" y="371" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Librarian</text>
+<circle cx="732" cy="265" r="8" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<path d="M 732 273 L 732 292" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 719 281 L 745 281" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 721 305 L 732 292 L 743 305" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<text x="732" y="325" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payment</text>
+<text x="732" y="341" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">service</text>
+<line x1="24" y1="468" x2="764" y2="468" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="494" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="490" x2="124" y2="490" stroke="#305a76" stroke-width="1.8"/>
+<text x="132" y="494" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Uses</text>
+<line x1="356" y1="490" x2="384" y2="490" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#use-case-arrow)"/>
+<text x="392" y="494" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">includes: always does this too</text>
+<line x1="96" y1="514" x2="124" y2="514" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#use-case-arrow)"/>
+<text x="132" y="518" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">extends: adds to it in some cases</text>
+<rect x="364" y="510" width="16" height="8" rx="2" fill="#0077a4"/>
+<text x="392" y="518" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important use</text>
+</svg>

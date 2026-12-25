@@ -1,0 +1,49 @@
+<svg viewBox="0 0 700 340" width="700" height="340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heatmap-title heatmap-desc">
+<title id="heatmap-title">Failed builds by service</title>
+<desc id="heatmap-desc">Checkout failed often in sprint 3.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="174" y="60" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 1">Sprint 1</text>
+<text x="318" y="60" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 2">Sprint 2</text>
+<text x="462" y="60" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 3">Sprint 3</text>
+<text x="606" y="60" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-axis="0" data-col="Sprint 4">Sprint 4</text>
+<text x="88" y="107" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-row-label="Checkout">Checkout</text>
+<rect x="104" y="72" width="140" height="60" rx="6" fill="#ffffff"/><rect x="104" y="72" width="140" height="60" rx="6" fill="rgba(48,90,118,0.29)" data-row="Checkout" data-col="Sprint 1" data-value="2"/>
+<text x="174" y="108" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
+<rect x="248" y="72" width="140" height="60" rx="6" fill="#ffffff"/><rect x="248" y="72" width="140" height="60" rx="6" fill="rgba(48,90,118,0.395)" data-row="Checkout" data-col="Sprint 2" data-value="3"/>
+<text x="318" y="108" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">3</text>
+<rect x="392" y="72" width="140" height="60" rx="6" fill="#0077a4" data-row="Checkout" data-col="Sprint 3" data-value="11" data-focal="true"/>
+<text x="462" y="108" fill="#ffffff" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">11</text>
+<rect x="536" y="72" width="140" height="60" rx="6" fill="#ffffff"/><rect x="536" y="72" width="140" height="60" rx="6" fill="rgba(48,90,118,0.5)" data-row="Checkout" data-col="Sprint 4" data-value="4"/>
+<text x="606" y="108" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
+<text x="88" y="171" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-row-label="Search">Search</text>
+<rect x="104" y="136" width="140" height="60" rx="6" fill="#ffffff"/><rect x="104" y="136" width="140" height="60" rx="6" fill="rgba(48,90,118,0.185)" data-row="Search" data-col="Sprint 1" data-value="1"/>
+<text x="174" y="172" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<rect x="248" y="136" width="140" height="60" rx="6" fill="#ffffff"/><rect x="248" y="136" width="140" height="60" rx="6" fill="rgba(48,90,118,0.08)" data-row="Search" data-col="Sprint 2" data-value="0"/>
+<text x="318" y="172" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">0</text>
+<rect x="392" y="136" width="140" height="60" rx="6" fill="#ffffff"/><rect x="392" y="136" width="140" height="60" rx="6" fill="rgba(48,90,118,0.29)" data-row="Search" data-col="Sprint 3" data-value="2"/>
+<text x="462" y="172" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
+<rect x="536" y="136" width="140" height="60" rx="6" fill="#ffffff"/><rect x="536" y="136" width="140" height="60" rx="6" fill="rgba(48,90,118,0.185)" data-row="Search" data-col="Sprint 4" data-value="1"/>
+<text x="606" y="172" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<text x="88" y="235" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-row-label="Login">Login</text>
+<rect x="104" y="200" width="140" height="60" rx="6" fill="#ffffff"/><rect x="104" y="200" width="140" height="60" rx="6" fill="rgba(48,90,118,0.08)" data-row="Login" data-col="Sprint 1" data-value="0"/>
+<text x="174" y="236" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">0</text>
+<rect x="248" y="200" width="140" height="60" rx="6" fill="#ffffff"/><rect x="248" y="200" width="140" height="60" rx="6" fill="rgba(48,90,118,0.185)" data-row="Login" data-col="Sprint 2" data-value="1"/>
+<text x="318" y="236" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<rect x="392" y="200" width="140" height="60" rx="6" fill="#ffffff"/><rect x="392" y="200" width="140" height="60" rx="6" fill="rgba(48,90,118,0.185)" data-row="Login" data-col="Sprint 3" data-value="1"/>
+<text x="462" y="236" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<rect x="536" y="200" width="140" height="60" rx="6" fill="#ffffff"/><rect x="536" y="200" width="140" height="60" rx="6" fill="rgba(48,90,118,0.08)" data-row="Login" data-col="Sprint 4" data-value="0"/>
+<text x="606" y="236" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">0</text>
+<text x="25" y="36.5" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">failed builds</text>
+<line x1="24" y1="288" x2="676" y2="288" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="314" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<text x="96" y="314" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">0</text>
+<rect x="110.9" y="304" width="19" height="12" rx="3" fill="#ffffff"/><rect x="110.9" y="304" width="19" height="12" rx="3" fill="rgba(48,90,118,0.08)"/>
+<rect x="130.9" y="304" width="19" height="12" rx="3" fill="#ffffff"/><rect x="130.9" y="304" width="19" height="12" rx="3" fill="rgba(48,90,118,0.185)"/>
+<rect x="150.9" y="304" width="19" height="12" rx="3" fill="#ffffff"/><rect x="150.9" y="304" width="19" height="12" rx="3" fill="rgba(48,90,118,0.29)"/>
+<rect x="170.9" y="304" width="19" height="12" rx="3" fill="#ffffff"/><rect x="170.9" y="304" width="19" height="12" rx="3" fill="rgba(48,90,118,0.395)"/>
+<rect x="190.9" y="304" width="19" height="12" rx="3" fill="#ffffff"/><rect x="190.9" y="304" width="19" height="12" rx="3" fill="rgba(48,90,118,0.5)"/>
+<text x="218.9" y="314" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">4</text>
+<rect x="256" y="304" width="20" height="12" rx="3" fill="#0077a4"/>
+<text x="288" y="314" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Checkout, Sprint 3: More than its other sprints together</text>
+</svg>

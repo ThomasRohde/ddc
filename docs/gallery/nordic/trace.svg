@@ -1,0 +1,85 @@
+<svg viewBox="0 0 976 468" width="976" height="468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="trace-title trace-desc">
+<title id="trace-title">Why the checkout is slow</title>
+<desc id="trace-desc">One request to the shop, with the operations that it waits for.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="264" y1="24" x2="264" y2="344" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="264" y="363" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="0">0</text>
+<line x1="416.38" y1="24" x2="416.38" y2="344" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="416.38" y="363" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="200">200</text>
+<line x1="568.76" y1="24" x2="568.76" y2="344" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="568.76" y="363" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="400">400</text>
+<line x1="721.14" y1="24" x2="721.14" y2="344" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="721.14" y="363" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="600">600</text>
+<line x1="873.52" y1="24" x2="873.52" y2="344" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="873.52" y="363" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="800">800</text>
+<text x="904" y="385" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">ms</text>
+<line x1="264" y1="344" x2="904" y2="344" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="29" y1="72" x2="37" y2="72" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="29" y1="104" x2="37" y2="104" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<path d="M 45,114 L 45,132 Q 45,136 49,136 L 53,136" fill="none" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="29" y1="168" x2="37" y2="168" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="29" y1="200" x2="37" y2="200" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="29" y1="232" x2="37" y2="232" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="45" y1="264" x2="53" y2="264" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<path d="M 45,242 L 45,292 Q 45,296 49,296 L 53,296" fill="none" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<path d="M 29,50 L 29,324 Q 29,328 33,328 L 37,328" fill="none" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="24" y="45" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">POST /checkout</text>
+<text x="141.2" y="45" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">web</text>
+<rect x="264" y="31" width="640" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="892.57" y="44" width="11.43" height="5" rx="1.25" fill="#0077a4"/>
+<rect x="264" y="44" width="7.62" height="5" rx="1.25" fill="#0077a4"/>
+<text x="912" y="44" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">840 ms</text>
+<text x="40" y="77" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Check session</text>
+<text x="149.4" y="77" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">auth</text>
+<rect x="271.62" y="63" width="38.1" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="271.62" y="76" width="38.1" height="5" rx="1.25" fill="#0077a4"/>
+<text x="317.71" y="76" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">50 ms</text>
+<text x="40" y="109" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Read cart</text>
+<text x="118.2" y="109" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">cart</text>
+<rect x="309.71" y="95" width="91.43" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="393.52" y="108" width="7.62" height="5" rx="1.25" fill="#0077a4"/>
+<rect x="309.71" y="108" width="11.43" height="5" rx="1.25" fill="#0077a4"/>
+<text x="409.14" y="108" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">120 ms</text>
+<text x="56" y="141" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">SELECT items</text>
+<text x="161.97" y="141" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">postgres</text>
+<rect x="321.14" y="127" width="72.38" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="321.14" y="140" width="72.38" height="5" rx="1.25" fill="#0077a4"/>
+<text x="401.52" y="140" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">95 ms</text>
+<text x="40" y="173" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Get prices</text>
+<text x="126" y="173" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">pricing</text>
+<rect x="401.14" y="159" width="91.43" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="401.14" y="172" width="91.43" height="5" rx="1.25" fill="#0077a4"/>
+<text x="500.57" y="172" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">120 ms</text>
+<text x="40" y="205" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Get stock</text>
+<text x="118.2" y="205" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">stock</text>
+<rect x="401.14" y="191" width="60.95" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<text x="470.1" y="204" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">80 ms</text>
+<text x="40" y="237" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Take payment</text>
+<text x="141.68" y="237" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">payments</text>
+<rect x="492.57" y="223" width="373.33" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="858.29" y="236" width="7.62" height="5" rx="1.25" fill="#0077a4"/>
+<rect x="492.57" y="236" width="7.62" height="5" rx="1.25" fill="#0077a4"/>
+<text x="873.9" y="236" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">490 ms</text>
+<text x="56" y="269" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Fraud check</text>
+<text x="149.8" y="269" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">risk</text>
+<rect x="500.19" y="255" width="129.52" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="500.19" y="268" width="129.52" height="5" rx="1.25" fill="#0077a4"/>
+<text x="637.71" y="268" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">170 ms</text>
+<text x="56" y="301" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Charge card</text>
+<text x="149.8" y="301" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">card network</text>
+<rect x="629.71" y="287" width="228.57" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="629.71" y="300" width="228.57" height="5" rx="1.25" fill="#0077a4"/>
+<text x="866.29" y="300" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">300 ms</text>
+<text x="40" y="333" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Send receipt</text>
+<text x="141.6" y="333" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">mail</text>
+<rect x="865.9" y="319" width="26.67" height="18" rx="4" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<rect x="865.9" y="332" width="26.67" height="5" rx="1.25" fill="#0077a4"/>
+<text x="900.57" y="332" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">35 ms</text>
+<line x1="24" y1="416" x2="952" y2="416" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="442" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="432" width="20" height="12" rx="3" fill="#8fa8b9" stroke="#8fa8b9" stroke-width="1"/>
+<text x="132" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Time of an operation</text>
+<rect x="288" y="434" width="16" height="8" rx="2" fill="#0077a4"/>
+<text x="316" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Critical path: a faster operation here makes the request faster</text>
+</svg>

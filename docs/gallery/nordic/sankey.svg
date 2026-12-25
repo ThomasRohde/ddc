@@ -1,0 +1,41 @@
+<svg viewBox="0 0 1000 564" width="1000" height="564" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sankey-title sankey-desc">
+<title id="sankey-title">Where CI minutes go</title>
+<desc id="sankey-desc">Most of the 12,000 minutes end in a passed test. Flaky tests use 1,000 minutes.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="142" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Budget</text>
+<text x="498" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Test stage</text>
+<text x="854" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Result</text>
+<path d="M 148 115 C 320 115 320 115 492 115 L 492 278.33 C 320 278.33 320 278.33 148 278.33 Z" fill="rgba(48,90,118,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 148 278.33 C 320 278.33 320 326.33 492 326.33 L 492 443 C 320 443 320 395 148 395 Z" fill="rgba(48,90,118,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 115 C 676 115 676 101 848 101 L 848 264.33 C 676 264.33 676 278.33 504 278.33 Z" fill="rgba(48,90,118,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 326.33 C 676 326.33 676 264.33 848 264.33 L 848 357.67 C 676 357.67 676 419.67 504 419.67 Z" fill="rgba(48,90,118,0.28)" stroke="#ffffff" stroke-width="1"/>
+<path d="M 504 419.67 C 676 419.67 676 385.67 848 385.67 L 848 409 C 676 409 676 443 504 443 Z" fill="rgba(0,119,164,0.55)" stroke="#ffffff" stroke-width="1"/>
+<text x="320" y="202" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">7,000</text>
+<text x="676" y="195" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">7,000</text>
+<text x="320" y="366" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">5,000</text>
+<text x="676" y="347" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4,000</text>
+<text x="676" y="419" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1,000</text>
+<rect x="136" y="115" width="12" height="280" rx="3" fill="#003755"/>
+<text x="124" y="252" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">CI minutes</text>
+<text x="124" y="269" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">12,000 minutes</text>
+<rect x="492" y="115" width="12" height="163.33" rx="3" fill="#003755"/>
+<text x="498" y="90" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Unit tests</text>
+<text x="498" y="107" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">7,000 minutes</text>
+<rect x="492" y="326.33" width="12" height="116.67" rx="3" fill="#003755"/>
+<text x="498" y="301" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">End-to-end tests</text>
+<text x="498" y="318" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">5,000 minutes</text>
+<rect x="848" y="101" width="12" height="256.67" rx="3" fill="#003755"/>
+<text x="872" y="226" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Passed</text>
+<text x="872" y="244" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">11,000 minutes</text>
+<rect x="848" y="385.67" width="12" height="23.33" rx="3" fill="#003755"/>
+<text x="872" y="394" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Flaky</text>
+<text x="872" y="412" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1,000 minutes</text>
+<text x="626" y="454" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1 of 12 CI minutes is lost</text>
+<line x1="24" y1="512" x2="976" y2="512" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="538" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="104" y="530" width="16" height="8" rx="2" fill="rgba(0,119,164,0.55)"/>
+<text x="132" y="538" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">From End-to-end tests to Flaky</text>
+<rect x="352" y="530" width="16" height="8" rx="2" fill="rgba(48,90,118,0.28)"/>
+<text x="380" y="538" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Other flows, in minutes</text>
+</svg>

@@ -13,6 +13,7 @@ ddc diagram.dd --style our-brand.json
 | `editorial-dark` | The original look on dark paper. |
 | `blueprint` | A technical drawing: white lines on blue grid paper, square corners and capitals. |
 | `signal` | A bold look for slides: solid colours, thick lines, round corners and large text. |
+| `nordic` | A calm look: white cards, warm grey areas, deep blue and one bright blue focus. |
 
 ## Make a style
 

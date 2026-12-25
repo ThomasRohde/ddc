@@ -1,0 +1,70 @@
+<svg viewBox="0 0 1024 300" width="1024" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="db-schema-title db-schema-desc">
+<title id="db-schema-title">Orders schema</title>
+<desc id="db-schema-desc">When an order is deleted, its lines are deleted too.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="db-schema-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="db-schema-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="364" y1="102" x2="200" y2="102" stroke="#305a76" stroke-width="1.8" marker-end="url(#db-schema-arrow)"/>
+<line x1="808" y1="74" x2="644" y2="74" stroke="#0077a4" stroke-width="3" marker-end="url(#db-schema-arrow1)"/>
+<rect x="662" y="51" width="136" height="16" rx="2" fill="#ffffff"/>
+<text x="730" y="63" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ON DELETE CASCADE</text>
+<rect x="24" y="52" width="176" height="96" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<path d="M 25,88 V 61 A 8,8 0 0 1 33,53 H 191 A 8,8 0 0 1 199,61 V 88 Z" fill="#e2eff4"/>
+<line x1="24" y1="88" x2="200" y2="88" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="36" y="75" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">public.customers</text>
+<text x="36" y="107" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">id</text>
+<text x="188" y="106" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">uuid</text>
+<rect x="128" y="94" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="140" y="105" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">PK</text>
+<text x="36" y="135" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">email</text>
+<text x="188" y="134" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">text</text>
+<rect x="128" y="122" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="140" y="133" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">NN</text>
+<rect x="100" y="122" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="112" y="133" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">UQ</text>
+<rect x="364" y="24" width="280" height="200" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<path d="M 365,60 V 33 A 8,8 0 0 1 373,25 H 635 A 8,8 0 0 1 643,33 V 60 Z" fill="#e2eff4"/>
+<line x1="364" y1="60" x2="644" y2="60" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="376" y="47" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">public.orders</text>
+<text x="376" y="79" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">id</text>
+<text x="632" y="78" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">uuid</text>
+<rect x="510" y="66" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="522" y="77" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">PK</text>
+<text x="376" y="107" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">customer_id</text>
+<text x="632" y="106" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">uuid</text>
+<rect x="510" y="94" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="522" y="105" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">NN</text>
+<rect x="482" y="94" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="494" y="105" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">FK</text>
+<text x="376" y="135" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">total</text>
+<text x="632" y="134" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">numeric(12,2)</text>
+<text x="376" y="160" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">+ 4 more columns</text>
+<line x1="364" y1="172" x2="644" y2="172" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="376" y="188" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Index</text>
+<text x="376" y="212" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">idx_orders_customer_id</text>
+<rect x="808" y="24" width="192" height="96" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<path d="M 809,60 V 33 A 8,8 0 0 1 817,25 H 991 A 8,8 0 0 1 999,33 V 60 Z" fill="#0077a4"/>
+<line x1="808" y1="60" x2="1000" y2="60" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="820" y="47" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">public.order_lines</text>
+<text x="820" y="79" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">order_id</text>
+<text x="988" y="78" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">uuid</text>
+<rect x="928" y="66" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="940" y="77" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">FK</text>
+<text x="820" y="107" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">quantity</text>
+<text x="988" y="106" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">int4</text>
+<rect x="928" y="94" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="940" y="105" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">NN</text>
+<line x1="24" y1="248" x2="1000" y2="248" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="274" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="262" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="112" y="273" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">PK</text>
+<text x="132" y="274" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Primary key</text>
+<rect x="232" y="262" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="244" y="273" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">FK</text>
+<text x="264" y="274" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Foreign key</text>
+<rect x="364" y="262" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="376" y="273" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">UQ</text>
+<text x="396" y="274" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Unique</text>
+<rect x="464" y="262" width="24" height="16" rx="4" fill="#f6f4f2"/>
+<text x="476" y="273" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">NN</text>
+<text x="496" y="274" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Not null</text>
+</svg>

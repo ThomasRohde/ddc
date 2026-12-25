@@ -1,0 +1,58 @@
+<svg viewBox="0 0 928 360" width="928" height="360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="value-stream-title value-stream-desc">
+<title id="value-stream-title">From request to live software</title>
+<desc id="value-stream-desc">The work takes less than two weeks. The request takes almost three months.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="value-stream-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="value-stream-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="136" y1="66" x2="216" y2="66" stroke="#305a76" stroke-width="1.8" marker-end="url(#value-stream-arrow)"/>
+<line x1="328" y1="66" x2="408" y2="66" stroke="#305a76" stroke-width="1.8" marker-end="url(#value-stream-arrow)"/>
+<line x1="520" y1="66" x2="600" y2="66" stroke="#305a76" stroke-width="1.8" marker-end="url(#value-stream-arrow)"/>
+<line x1="712" y1="66" x2="792" y2="66" stroke="#0077a4" stroke-width="3" marker-end="url(#value-stream-arrow1)"/>
+<path d="M 24,184 L 128,184 Q 136,184 136,176 L 136,164 Q 136,156 144,156 L 208,156 Q 216,156 216,164 L 216,176 Q 216,184 224,184 L 320,184 Q 328,184 328,176 L 328,164 Q 328,156 336,156 L 400,156 Q 408,156 408,164 L 408,176 Q 408,184 416,184 L 512,184 Q 520,184 520,176 L 520,164 Q 520,156 528,156 L 592,156 Q 600,156 600,164 L 600,176 Q 600,184 608,184 L 704,184 Q 712,184 712,176 L 712,164 Q 712,156 720,156 L 784,156 Q 792,156 792,164 L 792,176 Q 792,184 800,184 L 904,184" fill="none" stroke="#003755" stroke-width="3"/>
+<line x1="24" y1="224" x2="904" y2="224" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<rect x="24" y="24" width="112" height="84" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="80" y="52" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Write the</text><text x="80" y="71" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">request</text><text x="80" y="91" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Product owner</text>
+<text x="80" y="204" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<path d="M 173 49 L 189 77 L 157 77 Z" fill="#ffffff" stroke="#305a76" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="173" y="73" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">W</text>
+<text x="176" y="96" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Next</text>
+<text x="176" y="110" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">planning</text>
+<text x="176" y="149" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">20</text>
+<rect x="216" y="24" width="112" height="84" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="272" y="62" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Design</text><text x="272" y="82" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Architect</text>
+<text x="272" y="204" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
+<path d="M 365 49 L 381 77 L 349 77 Z" fill="#ffffff" stroke="#305a76" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="365" y="73" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">W</text>
+<text x="368" y="96" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Review</text>
+<text x="368" y="110" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">board</text>
+<text x="368" y="149" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">8</text>
+<rect x="408" y="24" width="112" height="84" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="464" y="62" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Build</text><text x="464" y="82" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Team</text>
+<text x="464" y="204" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">6</text>
+<path d="M 557 49 L 573 77 L 541 77 Z" fill="#ffffff" stroke="#305a76" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="557" y="73" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">W</text>
+<text x="560" y="96" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Test queue</text>
+<text x="560" y="149" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
+<rect x="600" y="24" width="112" height="84" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="656" y="62" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Test</text><text x="656" y="82" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Test team</text>
+<text x="656" y="204" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
+<path d="M 749 49 L 765 77 L 733 77 Z" fill="#ffffff" stroke="#0077a4" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="749" y="73" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">W</text>
+<text x="752" y="96" fill="#0077a4" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Release</text>
+<text x="752" y="110" fill="#0077a4" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">window</text>
+<text x="752" y="149" fill="#0077a4" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">35</text>
+<rect x="792" y="24" width="112" height="84" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="848" y="62" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Release</text><text x="848" y="82" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Operations</text>
+<text x="848" y="204" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">0.5</text>
+<text x="24" y="248" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Total time</text>
+<text x="24" y="272" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">78.5 days</text>
+<text x="244" y="248" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Work</text>
+<text x="244" y="272" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">11.5 days</text>
+<text x="464" y="248" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Waiting</text>
+<text x="464" y="272" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">67 days</text>
+<text x="684" y="248" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Share of work</text>
+<text x="684" y="272" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">15%</text>
+<line x1="24" y1="308" x2="904" y2="308" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="334" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="104" y="322" width="20" height="16" rx="4" fill="#f6f4f2"/>
+<text x="114" y="333" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">W</text>
+<text x="132" y="334" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Waiting</text>
+<line x1="200" y1="330" x2="228" y2="330" stroke="#0077a4" stroke-width="3" marker-end="url(#value-stream-arrow1)"/>
+<text x="236" y="334" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Longest wait</text>
+<line x1="340" y1="330" x2="368" y2="330" stroke="#003755" stroke-width="3"/>
+<text x="376" y="334" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Time in days. High: waiting. Low: work</text>
+</svg>

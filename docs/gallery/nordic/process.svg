@@ -1,0 +1,43 @@
+<svg viewBox="0 0 1012 696" width="1012" height="696" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-title process-desc">
+<title id="process-title">Monthly report</title>
+<desc id="process-desc">Finance collects the numbers, IT cleans them, and management approves the report.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="process-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="process-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="278" y="26" width="28" height="20" rx="5" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="292" y="39" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">01</text>
+<text x="292" y="62" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Collect</text>
+<rect x="554" y="26" width="28" height="20" rx="5" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="568" y="39" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">02</text>
+<text x="568" y="62" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Clean</text>
+<rect x="830" y="26" width="28" height="20" rx="5" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="844" y="39" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">03</text>
+<text x="844" y="62" fill="#0077a4" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Approve</text>
+<line x1="24" y1="72" x2="988" y2="72" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="36" y="177" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Finance</text>
+<line x1="24" y1="272" x2="988" y2="272" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="36" y="377" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">IT</text>
+<line x1="24" y1="472" x2="988" y2="472" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="36" y="577" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Management</text>
+<line x1="24" y1="672" x2="988" y2="672" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="148" y1="72" x2="148" y2="672" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<path d="M 292,244 L 292,364 Q 292,372 300,372 L 452,372" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#process-arrow)"/>
+<path d="M 568,444 L 568,564 Q 568,572 576,572 L 728,572" fill="none" stroke="#0077a4" stroke-width="3" marker-end="url(#process-arrow1)"/>
+<rect x="176" y="100" width="232" height="144" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="292" y="136" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Get numbers</text>
+<line x1="177" y1="162" x2="407" y2="162" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="192" y="183" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tool</text>
+<text x="236" y="184" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">SAP</text>
+<text x="192" y="207" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Out</text>
+<text x="236" y="208" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">CSV</text>
+<rect x="452" y="300" width="232" height="144" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="568" y="327" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Clean data</text><text x="568" y="347" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">remove duplicates</text>
+<line x1="453" y1="362" x2="683" y2="362" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="468" y="383" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">In</text>
+<text x="512" y="384" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">CSV</text>
+<text x="468" y="407" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tool</text>
+<text x="512" y="408" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Trino</text>
+<text x="468" y="431" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Out</text>
+<text x="512" y="432" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">TABLE</text>
+<rect x="728" y="500" width="232" height="144" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="844" y="527" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Approve report</text><text x="844" y="547" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Nothing goes out before this</text>
+<line x1="729" y1="562" x2="959" y2="562" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="744" y="583" fill="#ffffff" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">In</text>
+<text x="788" y="584" fill="#ffffff" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">TABLE</text>
+</svg>

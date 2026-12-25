@@ -1,0 +1,29 @@
+<svg viewBox="0 0 696 548" width="696" height="548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="loop-title loop-desc">
+<title id="loop-title">The learning loop</title>
+<desc id="loop-desc">Each pass through five steps improves one shared record.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="loop-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 436,80.91 A 250,200 0 0 1 560.75,163" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#loop-arrow)"/>
+<path d="M 597.23,252 A 250,200 0 0 1 552.99,383" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#loop-arrow)"/>
+<path d="M 408,458 A 250,200 0 0 1 289,459" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#loop-arrow)"/>
+<path d="M 143.92,384 A 250,200 0 0 1 98.65,253" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#loop-arrow)"/>
+<path d="M 134.84,164 A 250,200 0 0 1 259,81.13" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#loop-arrow)"/>
+<line x1="348" y1="112" x2="348" y2="216" class="spoke" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<line x1="240.7" y1="384" x2="300.88" y2="318.94" class="spoke" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<rect x="356" y="156" width="60" height="16" rx="2" fill="#ffffff"/>
+<text x="386" y="168" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">SIGNALS</text>
+<rect x="179" y="343" width="76" height="16" rx="2" fill="#ffffff"/>
+<text x="217" y="355" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">OUTCOMES</text>
+<rect x="260" y="24" width="176" height="88" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="348" y="64" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Capture</text><text x="348" y="84" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">signals in</text>
+<rect x="496" y="164" width="176" height="88" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="584" y="204" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Research</text><text x="584" y="224" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">find evidence</text>
+<rect x="408" y="384" width="176" height="88" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="496" y="416" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Decide</text><text x="496" y="437" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">a person approves</text><text x="496" y="451" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">The only manual step</text>
+<rect x="112" y="384" width="176" height="88" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="200" y="424" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Act</text><text x="200" y="444" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">work ships</text>
+<rect x="24" y="164" width="176" height="88" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="112" y="204" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Learn</text><text x="112" y="224" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">update the playbook</text>
+<rect x="256" y="220" width="184" height="96" rx="8" fill="#003755" stroke="#003755" stroke-width="1"/><text x="348" y="264" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Shared memory</text><text x="348" y="284" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">one record</text>
+<line x1="24" y1="496" x2="672" y2="496" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="522" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="518" x2="124" y2="518" stroke="#305a76" stroke-width="1.8" marker-end="url(#loop-arrow)"/>
+<text x="132" y="522" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Next station</text>
+<line x1="232" y1="518" x2="260" y2="518" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#loop-arrow)"/>
+<text x="268" y="522" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Writes to the centre</text>
+</svg>
