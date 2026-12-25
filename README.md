@@ -1,6 +1,74 @@
-# Diagram Design Compiler
+<div align="center">
 
-`ddc` makes a diagram from a short text file. The same text always gives the same drawing.
+# ddc
+
+**Write what a diagram means. Get a drawing that you can show.**
+
+100 types of diagrams and charts, from a short text to SVG, HTML, PNG or PowerPoint shapes that you can edit.<br>
+For people and for AI agents.
+
+[![npm](https://img.shields.io/npm/v/diagram-design-compiler?label=npm&color=bf4520)](https://www.npmjs.com/package/diagram-design-compiler)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ThomasRohde/ddc/test.yml?branch=main&label=tests)](https://github.com/ThomasRohde/ddc/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
+
+**[Try it in your browser](https://thomasrohde.github.io/ddc/)** · [Gallery](https://thomasrohde.github.io/ddc/gallery/) · [Language](docs/REFERENCE.md) · [Styles](docs/STYLES.md)
+
+<img src="docs/hero/demo.gif" width="900" alt="A person types a text of 14 lines. An architecture diagram grows below it, and then changes its look five times, while the text stays the same.">
+
+</div>
+
+## Start
+
+**With an agent** (Claude Code, Codex, Cursor, Copilot, Gemini CLI and others):
+
+```sh
+npx skills add ThomasRohde/ddc
+```
+
+Then ask for a diagram in your own words: *"Draw how an order goes from the web shop to the warehouse, as a slide that I can edit."* Claude Code can also install it [as a plugin](#use-with-an-agent).
+
+**In a terminal**, with [Node](https://nodejs.org) 20 or later:
+
+```sh
+npm install -g diagram-design-compiler
+ddc example architecture > payments.dd
+ddc payments.dd
+```
+
+The second line writes an example file, so that you have something to change. The third line writes `payments.svg`.
+
+Do not write `npx ddc`: on npm, the name `ddc` is a different package. Without an installation, write `npx diagram-design-compiler` in place of `ddc`.
+
+## Why ddc
+
+- **You write the meaning, not the look.** The text has no colours, sizes or positions. It says which part is most important, and the drawing shows it.
+- **One text, many looks.** A [style](docs/STYLES.md) is a separate file. Five are built in, and ten lines of JSON give you the colours of your company.
+- **PowerPoint that you can edit.** Each box is a shape and each arrow is a connector. There is no picture on the slide.
+- **More than boxes and arrows.** There are also charts, plans, roadmaps, maps and tables. For many types, the program calculates the numbers from your facts.
+- **Errors that tell you what to do.** Each one has a line number and a correction, so an agent can correct its own text.
+- **The same drawing each time.** The same text gives the same file, so a change in Git shows only what you changed. From version 1.0.0, [a correct text stays correct](docs/PROMISE.md).
+
+<table>
+  <tr>
+    <td width="33%"><a href="examples/combo.dd"><img src="docs/gallery/signal/combo.svg" alt="Bars with a line, in the signal style"></a></td>
+    <td width="33%"><a href="examples/trace.dd"><img src="docs/gallery/editorial-dark/trace.svg" alt="Trace of a request, in the editorial-dark style"></a></td>
+    <td width="33%"><a href="examples/axonometric-plan.dd"><img src="docs/gallery/blueprint/axonometric-plan.svg" alt="Plan of a room, in the blueprint style"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="examples/driver-tree.dd"><img src="docs/gallery/nordic/driver-tree.svg" alt="Driver tree, in the nordic style"></a></td>
+    <td width="33%"><a href="examples/waterfall.dd"><img src="docs/gallery/signal/waterfall.svg" alt="Waterfall, in the signal style"></a></td>
+    <td width="33%"><a href="examples/sankey.dd"><img src="docs/gallery/editorial/sankey.svg" alt="Sankey, in the editorial style"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="examples/swimlane.dd"><img src="docs/gallery/signal/swimlane.svg" alt="Swimlane, in the signal style"></a></td>
+    <td width="33%"><a href="examples/capability-map.dd"><img src="docs/gallery/editorial/capability-map.svg" alt="Capability map, in the editorial style"></a></td>
+    <td width="33%"><a href="examples/scorecard.dd"><img src="docs/gallery/nordic/scorecard.svg" alt="Scorecard, in the nordic style"></a></td>
+  </tr>
+</table>
+
+Click a drawing to see its text. The [gallery](docs/gallery/README.md) has all types in all styles.
+
+## The text
 
 ```ddc
 architecture "Payments"
@@ -16,28 +84,11 @@ pay -> db "WRITE"
 
 ![A web client pays through one service.](docs/payments.svg)
 
-The text says what the diagram means. It has no colours, sizes or positions. A separate [style](docs/STYLES.md) controls the look. See the [gallery](docs/gallery/README.md) for the drawings in each style, or [try it in your browser](https://thomasrohde.github.io/ddc/).
-
-A larger example, in the `signal` style:
-
-![An architecture diagram in the signal style](docs/gallery/signal/architecture.svg)
-
-## Use
-
-You need [Node](https://nodejs.org) 20 or later.
-
 ```sh
-npm install -g diagram-design-compiler
-ddc example architecture > payments.dd
-ddc payments.dd
 ddc payments.dd -o payments.html --style blueprint
 ddc payments.dd -o payments.pptx --style signal
 ddc check payments.dd
 ```
-
-The second line writes an example file, so that you have something to change. The third line writes `payments.svg`.
-
-To use it without an installation, write `npx diagram-design-compiler` in place of `ddc`. Do not write `npx ddc` if it is not installed: on npm, the name `ddc` is a different package.
 
 An error has a file name, a line number and a correction that a person or an agent can make:
 
@@ -51,7 +102,7 @@ The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for w
 
 ## Use in a Markdown file
 
-Write the text of a diagram in a Markdown file, and `ddc README.md` puts the drawing below it. Run it again after a change. The drawing at the top of this page is made in this way.
+Write the text of a diagram in a Markdown file, and `ddc README.md` puts the drawing below it. Run it again after a change. The Payments drawing [above](#the-text) is made in this way.
 
 Use a fence that starts with ` ```ddc ` if the reader must see the text, or a comment if the reader must see only the drawing:
 
@@ -83,9 +134,35 @@ A PNG picture needs one more package: `npm install -g @resvg/resvg-js`. All othe
 
 `--embed-fonts` puts the fonts in an SVG or HTML file. Without it, the file gets the fonts from the web.
 
+## Keep the drawings up to date
+
+This GitHub Action fails if a text has an error, or if a person changed a text and did not draw it again:
+
+```yaml
+name: Diagrams
+on: [pull_request]
+permissions: { contents: read }
+jobs:
+  diagrams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ThomasRohde/ddc@main
+        with:
+          files: docs
+```
+
+`files` can have more than one file or folder, one on each line. Use the same `style` as on your computer. With `mode: draw`, the action writes the drawings and does not fail, and a later step can commit them.
+
 ## Use with an agent
 
-An agent needs only the command. Install it, and give the agent this instruction:
+`npx skills add ThomasRohde/ddc` puts a short [skill](skills/ddc/SKILL.md) in the agents that you select. For Claude Code, you can also install it as a plugin:
+
+```text
+/plugin install ddc --marketplace ThomasRohde/ddc
+```
+
+The agent needs Node, and gets the program with `npx`. For an agent without skills, install the command and give the agent this instruction:
 
 > To draw a diagram, run `ddc help` and follow the steps.
 
@@ -137,6 +214,9 @@ Two more functions need Node and do not work in a browser. `embedFonts(result.sv
 
 ## Types
 
+<details>
+<summary>All types, with one line for each new one</summary>
+
 The [language](docs/REFERENCE.md) has all 54 types of [diagram-design](https://github.com/cathrynlavery/diagram-design), and this version draws all of them:
 
 - Systems: `architecture`, `architecture-delta`, `it-state`, `high-level`, `dp-integration`, `medallion`, `deployment`, `dependency`, `arc-diagram`, `wardley`
@@ -184,6 +264,8 @@ It also has types that are not in diagram-design:
 - `survey`: answers from "not at all" to "fully", around a middle line
 - `pareto`: the few causes that make 80% of the total
 - `expectation-curve`: new ideas, from the first hopes to normal use
+
+</details>
 
 Charts can also have marks that say what the reader must see: `growth` (an arrow with the growth for each year), `difference` (a bracket between two bars), `limit` (a line for a target) and `share` (percentages). The program calculates the numbers. All types can have a `source` line.
 
@@ -242,7 +324,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to help, and [CLAUDE.md](CLAUDE.md) for t
 
 ## Thanks
 
-Thank you to Cathryn Lavery for [diagram-design](https://github.com/cathrynlavery/diagram-design). This project started from it. The diagram types, the drawing rules, the taste of the `editorial` style and many of the tests come from that work. If you want an agent to draw the diagram, use the original.
+Thank you to Cathryn Lavery for [diagram-design](https://github.com/cathrynlavery/diagram-design). This project started from it. The diagram types, the drawing rules, the taste of the `editorial` style and many of the tests come from that work. If you want the agent itself to make each drawing by hand, use the original.
 
 ## License
 

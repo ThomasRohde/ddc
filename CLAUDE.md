@@ -42,6 +42,8 @@ Each word that a layout writes itself, such as "Not shown", comes from `word(sty
 
 `src/fonts.ts` puts the fonts in an SVG. `src/fonts.ts`, `src/png.ts` and `src/cli.ts` need Node, so `src/index.ts` must not import them. `src/markdown.ts` finds the diagrams in a Markdown file. After a change that changes the first drawing in the README, run `node src/cli.ts README.md`.
 
+`scripts/hero.ts` makes the moving picture at the top of the README (it needs `ffmpeg`). Run it after a change to a built-in style. `skills/ddc` and `.claude-plugin` give the program to agents, and `action.yml` with `scripts/action.sh` is the GitHub Action. All three get the program from npm as version 1, so they must not name something that is only on main.
+
 A style can write a text in capitals. Use `upper` for this, because a unit such as kWh or m² keeps its form.
 
 `src/icons.ts` has the icons. `scripts/icons.ts` makes them from the files of the icon projects. Add only an icon with a clear license, and write it in `NOTICE.md`.

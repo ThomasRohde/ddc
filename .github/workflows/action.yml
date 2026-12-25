@@ -1,0 +1,34 @@
+# Tries the GitHub Action in action.yml. It uses the version on npm, as a user does.
+name: Action
+on:
+  pull_request:
+    paths: [action.yml, scripts/action.sh, .github/workflows/action.yml]
+permissions: { contents: read }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make a small repository with one diagram
+        run: |
+          mkdir docs/try && cp docs/hero/shop.dd docs/try/
+          git config user.name test && git config user.email test@example.com
+          git add -A && git commit -qm "A diagram"
+      - id: draw
+        uses: ./
+        with: { files: docs/try, mode: draw }
+      - name: The drawing is new
+        run: test "${{ steps.draw.outputs.changed }}" = true && test -s docs/try/shop.svg && git add -A && git commit -qm "Its drawing"
+      - id: check
+        uses: ./
+        with: { files: docs/try }
+      - name: The drawing is up to date
+        run: |
+          test "${{ steps.check.outputs.changed }}" = false
+          sed -i 's/Web shop/Shop/' docs/try/shop.dd && git commit -qam "A change with no new drawing"
+      - id: old
+        continue-on-error: true
+        uses: ./
+        with: { files: docs/try }
+      - name: The check finds the old drawing
+        run: test "${{ steps.old.outcome }}" = failure

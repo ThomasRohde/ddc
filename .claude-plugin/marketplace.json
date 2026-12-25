@@ -1,0 +1,12 @@
+{
+  "name": "ddc",
+  "description": "Diagrams and charts from a short text",
+  "owner": { "name": "Thomas Rohde" },
+  "plugins": [
+    {
+      "name": "ddc",
+      "source": "./",
+      "description": "Draws 100 types of diagrams and charts from a short text, as SVG, HTML, PNG or editable PowerPoint."
+    }
+  ]
+}
