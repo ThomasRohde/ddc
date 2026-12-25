@@ -1,7 +1,7 @@
 // Makes SVG and HTML from a scene and a style. pptx.ts makes PowerPoint from the same parts.
 import type { AreaMark, Box, BoxMark, CircleMark, Data, LineMark, Mark, Path, Pt, Scene, TextMark } from './scene.ts';
 import { icon } from './icons.ts';
-import { areaLook, boxLook, color, iconRoom, lineHeight, lineLook, tagSize, textInk, textMiddle, type BoxLook, type Style } from './style.ts';
+import { areaLook, boxLook, color, iconRoom, lineHeight, lineLook, tagSize, textInk, upper, textMiddle, type BoxLook, type Style } from './style.ts';
 
 const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => String(Math.round(v * 100) / 100);
@@ -36,7 +36,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
 
   const text = (role: TextMark['role'], s: string, x: number, y: number, anchor = 'start', col?: string, extra = '') => {
     const t = style.text[role];
-    return `<text${attrs({ x, y, fill: c(col ?? t.color), 'font-size': t.size, 'font-weight': t.weight, 'font-family': style.fonts[t.font], 'text-anchor': anchor === 'start' ? undefined : anchor, 'letter-spacing': t.tracking ? `${t.tracking}em` : undefined })}${extra}>${esc(t.upper ? s.toUpperCase() : s)}</text>`;
+    return `<text${attrs({ x, y, fill: c(col ?? t.color), 'font-size': t.size, 'font-weight': t.weight, 'font-family': style.fonts[t.font], 'text-anchor': anchor === 'start' ? undefined : anchor, 'letter-spacing': t.tracking ? `${t.tracking}em` : undefined })}${extra}>${esc(t.upper ? upper(s) : s)}</text>`;
   };
   const head = (stroke: string, kind: 'filled' | 'open' | 'circle', width: number) => {
     const key = `${stroke} ${kind} ${width}`; let name = heads.get(key); if (name) return name;

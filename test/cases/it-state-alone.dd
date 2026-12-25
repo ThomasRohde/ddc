@@ -1,0 +1,13 @@
+it-state "Clinic systems today"
+about "Visits go to billing each night, but staff copy lab results by hand."
+zone "Front desk"
+  service visit "Visit system" "from 2004" icon server
+  store notes "Phone notes" "paper" icon clipboard
+zone "Laboratory"
+  store lab "Lab results" "Excel" icon excel
+zone "Billing"
+  store bill "Invoices" icon database
+  store tax "Tax archive" "no known link" icon file
+visit -> bill "VISITS, NIGHTLY"
+notes -> lab "BY HAND" focal "Orders are typed again"
+lab -> bill "BY HAND" focal "Costs are typed again"

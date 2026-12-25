@@ -192,10 +192,13 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
   if (T.link === undefined) return;
   const isNode = (x: Item) => !!x.id && !['stage', 'network', 'tier'].includes(x.kind);
   const nodes = m.items.filter(isNode), linked = new Set(m.links.flatMap(l => [l.from, l.to]));
+  // Two arrows between the same nodes, such as a read and a write, are not a loop. The second one does not control the layout.
+  if (['architecture', 'deployment'].includes(m.type)) { const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], on = (l: Link) => main.some((x, i) => x === l.from && main[i + 1] === l.to);
+    m.links.forEach((l, i) => { const o = m.links.slice(0, i).find(q => q.from === l.to && q.to === l.from); if (o && !l.flags.has('return') && !o.flags.has('return')) (on(l) ? o : l).props.pair = true; }); }
   // An arrow of the software is also an arrow of its host.
   for (const x of m.items) if (x.kind === 'artifact' && x.id && x.parent?.id && linked.has(x.id)) linked.add(x.parent.id);
-  for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed' && x.kind !== 'artifact') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
-  const fwd = m.links.filter(e => !e.flags.has('return') && !e.flags.has('peering') && !e.flags.has('modulates') && !e.flags.has('removed'));
+  if (m.type !== 'it-state') for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed' && x.kind !== 'artifact') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
+  const fwd = m.links.filter(e => !e.flags.has('return') && !e.flags.has('peering') && !e.flags.has('modulates') && !e.flags.has('inhibits') && !e.flags.has('removed') && !e.props.pair);
   const selfOk = m.type === 'state' || m.type === 'sequence';
   for (const e of m.links) if (e.from === e.to && !selfOk) err(e.line, 'an arrow cannot go to its own start. Remove it.');
   const seenPair = new Map<string, number>(); if (!['sequence', 'state'].includes(m.type)) for (const e of m.links) { const k = e.from + ' ' + e.to; if (seenPair.has(k) && !e.flags.has('removed') && !e.flags.has('added')) err(e.line, `the arrow "${e.from} -> ${e.to}" is already on line ${seenPair.get(k)}. Remove one.`); seenPair.set(k, e.line); }
@@ -240,14 +243,19 @@ const depthMax = (max: number, breadth?: number): Rule => (m, err) => { for (con
 const roots = (kind: string[]): Rule => (_m, err, of) => { const r = of(...kind).filter(x => !x.parent); if (r.length > 1) err(r[1].line, 'there can be only one item at the top. Indent this line below another item.'); };
 const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(kind)) { const a = kind === 'task' || (kind === 'span' && typeof x.args[1] !== 'undefined') ? x.args[1] : x.args[0]; if (x.props.to <= a && !(kind === 'task' && x.props.to === a)) err(x.line, 'the end is before the start, or equal to it.'); } };
 
+const exits: Rule = (m, err, of) => { for (const d of of('decision')) { const o = m.links.filter(l => l.from === d.id); if (o.length < 2 || o.length > 3) err(d.line, `a decision must have 2 or 3 exits. This one has ${o.length}.`); for (const l of o) if (!l.args[0]) err(l.line, 'an arrow from a decision must have a label, such as "YES".'); } };
+
 const RULES: Record<string, Rule> = {
   architecture: (_m, err, of) => { for (const e of of('endpoint')) if (!e.parent) err(e.line, 'an endpoint must be in a network.'); },
   'high-level': (m, err) => { for (const x of m.items) if (x.id && x.kind !== 'bar') { const o = m.links.filter(l => l.from === x.id); if (o.length > 3) err(o[3].line, `"${x.id}" has ${o.length} outgoing arrows. The limit is 3. Use a hub.`); } },
-  medallion: all(kids('tier', 'example', 1), (m, err, of) => { const t = of('tier').map(x => x.id); for (const l of m.links) if (t.indexOf(l.to) !== t.indexOf(l.from) + 1) err(l.line, 'an arrow must go to the next tier.'); }),
+  medallion: all(kids('tier', 'example', 1), (m, err, of) => { const t = of('tier').map(x => x.id), s = of('source')[0]; for (const l of m.links) if (l.to === s?.id || (l.from === s?.id ? t.indexOf(l.to) !== 0 : t.indexOf(l.to) !== t.indexOf(l.from) + 1)) err(l.line, 'an arrow must go to the next tier. The arrow of the source goes to the first tier.');
+    for (const r of of('reader')) if (t.indexOf(r.props.to) < t.indexOf(r.props.reads)) err(r.line, `"${r.props.to}" is before "${r.props.reads}". Write the first tier, and then the last one.`); }),
   dependency: (m, err) => { const r = m.links.filter(l => l.flags.has('return')); if (r.length > 1) err(r[1].line, 'a dependency diagram can show only one loop. Make a second diagram.'); },
   'arc-diagram': (m, err, of) => { const o = of('package').map(x => x.id); for (const l of m.links) { const back = o.indexOf(l.to) < o.indexOf(l.from);
     if (back && !l.flags.has('return')) err(l.line, `"${l.to}" is before "${l.from}" in the list. Change the order of the packages, or add "return".`); if (!back && l.flags.has('return')) err(l.line, 'this arrow goes forward. Remove "return".'); } },
-  flowchart: (m, err, of) => { for (const d of of('decision')) { const o = m.links.filter(l => l.from === d.id); if (o.length < 2 || o.length > 3) err(d.line, `a decision must have 2 or 3 exits. This one has ${o.length}.`); for (const l of o) if (!l.args[0]) err(l.line, 'an arrow from a decision must have a label, such as "YES".'); }
+  swimlane: exits,
+  er: (m, _err, _of, warn) => { for (const l of m.links) if (!l.props.from || !l.props.to) warn(l.line, `the quantity at ${l.props.from ? `"${l.to}"` : l.props.to ? `"${l.from}"` : 'the two ends'} is missing. Add ${[l.props.from ? '' : 'from "1"', l.props.to ? '' : 'to "N"'].filter(Boolean).join(' ')}.`); },
+  flowchart: (m, err, of, warn) => { exits(m, err, of, warn);
     for (const x of of('end')) if (m.links.some(l => l.from === x.id)) err(x.line, 'an "end" cannot have an outgoing arrow.'); },
   state: (m, err, of) => { const i = of('state').filter(x => x.flags.has('initial')); if (i.length !== 1) err(i[1]?.line ?? 1, `${i.length} states are marked "initial". Mark exactly one.`); for (const x of of('state')) if (x.flags.has('final') && m.links.some(l => l.from === x.id)) err(x.line, 'a "final" state cannot have an outgoing arrow.'); },
   deployment: (m, err) => { const host = (id: string) => { const x = m.items.find(x => x.id === id); return x?.kind === 'artifact' ? x.parent!.id : id; }; for (const l of m.links) if (l.from !== l.to && host(l.from) === host(l.to)) err(l.line, `"${l.from}" and "${l.to}" are on the same host. An arrow goes from one host to a different one. Remove this arrow.`); },
@@ -266,7 +274,7 @@ const RULES: Record<string, Rule> = {
   sequence: (m, err, of, warn) => { m.links.forEach((e, i) => { if (e.flags.has('return') && !m.links.slice(0, i).some(p => !p.flags.has('return') && p.from === e.to && p.to === e.from)) err(e.line, `"${e.from} -> ${e.to}" is marked "return", but ${e.to} did not call ${e.from} before this line.`); });
     many(of('alt', 'opt', 'loop'), [2, 4], 'blocks', 'Make an overview diagram and a detail diagram.', err, warn);
     for (const x of of('alt', 'else')) { const next = m.items[m.items.indexOf(x) + 1], prev = m.items[m.items.indexOf(x) - 1]; if (x.kind === 'alt' && next?.kind !== 'else') err(x.line, 'an "alt" must have an "else". Use "opt" if there is only one case.'); if (x.kind === 'else' && prev?.kind !== 'alt') err(x.line, '"else" must follow an "alt" block.'); } },
-  gantt: ordered('task'),
+  gantt: all(ordered('task'), (_m, err, of) => { for (const k of of('marker')) { const t = of('task').find(t => t.id && t.id === k.props.after); if (t && t.props.to > k.args[1]) err(k.line, `"${t.args[0]}" ends on ${t.props.to}, after this day. Change a date, or remove "after".`); } }),
   timeline: all((_m, _err, of) => { if (of('unit').length) return;                             // a number with no unit is a year
     const year = (v: any) => Number.isInteger(v) && v >= 1000 && v < 3000 ? String(v) : v; for (const x of of('event', 'span')) x.args[1] = year(x.args[1]); for (const x of of('break')) x.args[0] = year(x.args[0]); for (const x of of('span', 'break')) x.props.to = year(x.props.to); },
     ordered('span'), ordered('break'), (_m, err, of) => { const w = [...of('event').map(x => [x.args[1], x.line]), ...of('span').map(x => [x.args[1], x.line]), ...of('break').map(x => [x.args[0], x.line])] as [any, number][]; const t = typeof w[0]?.[0]; for (const [v, l] of w) if (typeof v !== t) { err(l, 'use dates only, or numbers only.'); return; }
@@ -321,7 +329,8 @@ const RULES: Record<string, Rule> = {
   treemap: (_m, err, of) => { for (const p of of('part')) if (!(p.args[1] > 0)) err(p.line, 'a part must be more than 0.'); },
   radar: tableRule('series', [3, 5], (_m, err, of) => { const s = of('scale')[0].args[0]; for (const x of of('series')) if (x.args[1].some((v: number) => v < 0 || v > s)) err(x.line, `a value is not between 0 and ${s}.`); }),
   polar: (_m, err, of) => { const s = of('scale')[0].args[0]; for (const x of of('ray')) if (x.args[1] < 0 || x.args[1] > s) err(x.line, `${x.args[1]} is not between 0 and ${s}.`); },
-  'unit-grid': (_m, err, of) => { const f = of('filled')[0], n = f.args[0]; if (!Number.isInteger(n) || n < 0 || n > 100) err(f.line, 'write a whole number from 0 to 100.'); else if ('focal' in f.props && !(f.props.focal >= 1 && f.props.focal <= n)) err(f.line, `the focal unit must be from 1 to ${n}.`); },
+  'unit-grid': (_m, err, of) => { const f = of('filled')[0], n = f.args[0]; if (!Number.isInteger(n) || n < 0 || n > 100) err(f.line, 'write a whole number from 0 to 100.'); else if ('focal' in f.props && !(f.props.focal >= 1 && f.props.focal <= n)) err(f.line, `the focal unit must be from 1 to ${n}.`);
+    for (const p of of('part')) { if (!Number.isInteger(p.args[0]) || p.args[0] < 1 || p.args[0] >= n) err(p.line, `write a whole number from 1 to ${n - 1}. The part is less than the filled squares.`); if ('focal' in f.props) err(f.line, 'use "part" or a focal square, not the two.'); } },
 
   quadrant: inRange('item', ['x', 'y']),
   scenarios: (_m, err, of) => { const seen = new Set(); for (const s of of('scenario')) { if (seen.has(s.args[0])) err(s.line, `"${s.args[0]}" is used two times.`); seen.add(s.args[0]); } },
@@ -333,7 +342,8 @@ const RULES: Record<string, Rule> = {
     const s = of('building', 'box', 'rack', 'wall', 'tree'), area = (x: Item) => { const [x0, y0] = x.props.at, [x1, y1] = x.props.size ? [x0 + x.props.size[0], y0 + x.props.size[1]] : x.props.to ?? [x0, y0]; return [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)]; };
     s.forEach((a, i) => s.slice(0, i).forEach(b => { const p = area(a), q = area(b); if (a.kind !== b.kind || !['wall', 'tree'].includes(a.kind)) if (p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3]) err(a.line, `this overlaps the ${b.kind} on line ${b.line}.`); })); },
 };
-function cells(_m: Model, err: (l: number, s: string) => void, of: (...k: string[]) => Item[]) { const seen = new Map<string, number>(); for (const t of of('task')) { const k = t.parent!.line + ' ' + t.props.at; if (seen.has(k)) err(t.line, `this lane already has a task at "${t.props.at}" on line ${seen.get(k)}. Use another stage.`); seen.set(k, t.line); } }
+/** A lane can have three rows, so one role can have three tasks in a stage. */
+function cells(_m: Model, err: (l: number, s: string) => void, of: (...k: string[]) => Item[]) { const seen = new Map<string, number>(); for (const t of of('task')) { const k = t.parent!.line + ' ' + t.props.at, n = (seen.get(k) ?? 0) + 1; seen.set(k, n); if (n > 3) err(t.line, `this lane has ${n} tasks at "${t.props.at}". The limit is 3. Use another stage.`); } }
 function inBreak(err: (l: number, s: string) => void, of: (...k: string[]) => Item[], points: any[][], ends: any[] = []) {
   const all = [...points.map(p => p[0]), ...ends], breaks = of('break').sort((a, b) => a.args[0] < b.args[0] ? -1 : 1);
   breaks.forEach((b, i) => { for (const [v, l] of points) if (v > b.args[0] && v < b.props.to) err(l, `this position is in the break on line ${b.line}.`);

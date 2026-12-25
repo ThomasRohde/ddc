@@ -45,7 +45,7 @@
 <rect x="841.5" y="149" width="29" height="13" rx="2" fill="#173a63"/>
 <text x="856" y="159" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">286</text>
 <text x="856" y="447" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2027 budget</text>
-<text x="280" y="227" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">The largest cause</text>
+<text x="280" y="119" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">The largest cause</text>
 <line x1="24" y1="480" x2="940" y2="480" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="505" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="100" y="496" width="20" height="12" fill="#173a63"/><rect x="100" y="496" width="20" height="12" fill="rgba(242,247,253,0.30)" stroke="#f2f7fd" stroke-width="1"/>

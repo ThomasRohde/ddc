@@ -1,15 +1,15 @@
 <svg viewBox="0 0 536 464" width="536" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dependency-title dependency-desc">
 <title id="dependency-title">Package dependencies</title>
 <desc id="dependency-desc">Three packages use the core package. Core also uses billing, which makes a loop.</desc>
-<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="dependency-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="dependency-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="dependency-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="dependency-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#14213d"/></marker><marker id="dependency-arrow2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <path d="M 160,60 L 432,60 Q 444,60 444,72 L 444,144" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <path d="M 160,84 L 344,84 Q 356,84 356,96 L 356,266 Q 356,276 366,276 L 376,276" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <path d="M 268,216 L 268,288 Q 268,300 280,300 L 376,300" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
-<line x1="432" y1="216" x2="432" y2="264" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
+<line x1="432" y1="216" x2="432" y2="264" stroke="#14213d" stroke-width="3" marker-end="url(#dependency-arrow1)"/>
 <line x1="92" y1="96" x2="92" y2="264" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <path d="M 244,216 L 244,288 Q 244,300 232,300 L 160,300" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
-<line x1="456" y1="264" x2="456" y2="216" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#dependency-arrow1)"/>
+<line x1="456" y1="264" x2="456" y2="216" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#dependency-arrow2)"/>
 <rect x="463" y="232" width="48" height="16" rx="2" fill="#ffffff"/>
 <text x="487" y="244" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CYCLE</text>
 <rect x="24" y="24" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="92" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">web</text>
@@ -24,9 +24,11 @@
 <text x="128" y="414" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External</text>
 <line x1="204" y1="410" x2="232" y2="410" stroke="#3f4d6b" stroke-width="2" marker-end="url(#dependency-arrow)"/>
 <text x="240" y="414" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Uses</text>
-<line x1="296" y1="410" x2="324" y2="410" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#dependency-arrow1)"/>
-<text x="332" y="414" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Closes a loop</text>
-<rect x="100" y="426" width="20" height="16" rx="4" fill="#e9edf6"/>
-<text x="110" y="437" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">IN</text>
-<text x="128" y="438" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Number of items that use it</text>
+<line x1="296" y1="410" x2="324" y2="410" stroke="#14213d" stroke-width="3" marker-end="url(#dependency-arrow1)"/>
+<text x="332" y="414" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Part of the loop</text>
+<line x1="92" y1="434" x2="120" y2="434" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#dependency-arrow2)"/>
+<text x="128" y="438" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Closes a loop</text>
+<rect x="240" y="426" width="20" height="16" rx="4" fill="#e9edf6"/>
+<text x="250" y="437" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">IN</text>
+<text x="268" y="438" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Number of items that use it</text>
 </svg>

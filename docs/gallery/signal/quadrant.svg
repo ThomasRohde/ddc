@@ -22,9 +22,10 @@
 <circle cx="674.4" cy="139.2" r="6" fill="#0b6e8f" stroke="#ffffff" stroke-width="1" data-name="Rewrite"/>
 <circle cx="280.8" cy="402.4" r="6" fill="#0b6e8f" stroke="#ffffff" stroke-width="1" data-name="New logo"/>
 <circle cx="412" cy="327.2" r="6" fill="#0b6e8f" stroke="#ffffff" stroke-width="1" data-name="Dark mode"/>
-<text x="247.92" y="105.92" fill="#c81d4e" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Cache" data-role="label">Cache</text>
-<text x="712.6" y="143.52" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Rewrite" data-role="label">Rewrite</text>
-<text x="322.6" y="406.72" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="New logo" data-role="label">New logo</text>
-<text x="457.44" y="331.52" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="Dark mode" data-role="label">Dark mode</text>
-<text x="239.2" y="130" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Large effect, little work</text>
+<text x="228.2" y="105.92" fill="#c81d4e" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-name="Cache" data-role="label">Cache</text>
+<text x="686.4" y="143.52" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-name="Rewrite" data-role="label">Rewrite</text>
+<text x="292.8" y="406.72" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-name="New logo" data-role="label">New logo</text>
+<text x="424" y="331.52" fill="#14213d" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" data-name="Dark mode" data-role="label">Dark mode</text>
+<text x="228.2" y="128" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">Large effect,</text>
+<text x="228.2" y="145" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">little work</text>
 </svg>

@@ -21,8 +21,11 @@ export function quadrant(m: Model, style: Style): Drawing {
   const hot = dots.find(d => isFocal(d.x)); if (hot) marks.push({ t: 'box', role: 'region', focal: true, box: { x: hot.at.x < W / 2 ? 0 : W / 2, y: hot.at.y < H / 2 ? 0 : H / 2, w: W / 2, h: H / 2 } });
   for (const [a, b] of [[[0, 0], [W, 0]], [[W, 0], [W, H]], [[W, H], [0, H]], [[0, H], [0, 0]]]) marks.push({ t: 'line', role: 'grid', points: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }] });
   marks.push(...axes.marks, ...dots.map((d): Mark => ({ t: 'circle', role: 'clear', at: d.at, r: d.r })), ...dots.map((d): Mark => ({ t: 'circle', role: 'point', focal: isFocal(d.x), at: d.at, r: d.r, data: { name: d.x.args[0] } })));
-  const named = dotNames(style, dots, { x: 4, y: 4, w: W - 8, h: H - 8 }, undefined, [{ x: 0, y: H / 2 - 1, w: W, h: 2 }, { x: W / 2 - 1, y: 0, w: 2, h: H }]); marks.push(...named.marks.map((t): Mark => t.t === 'text' ? { ...t, mask: undefined } : t));
-  return { marks, area: axes.area, legend: [], notes: spot(dots.filter(d => isFocal(d.x)), named.marks), warnings: missing(named.left) };
+  const named = dotNames(style, dots, { x: 4, y: 4, w: W - 8, h: H - 8 }, undefined, [{ x: 0, y: H / 2 - 1, w: W, h: 2 }, { x: W / 2 - 1, y: 0, w: 2, h: H }]); 
+  // A name at the right of its point starts at a fixed distance from it, also if the font is narrower than the calculation.
+  const right = (b: Box) => dots.some(d => b.x > d.at.x && b.x < d.at.x + d.r + 16 && d.at.y > b.y && d.at.y < b.y + b.h);
+  marks.push(...named.marks.map((t): Mark => t.t !== 'text' ? t : t.mask && right(t.mask) ? { ...t, anchor: 'start', at: { ...t.at, x: t.mask.x + 2 }, mask: undefined } : { ...t, mask: undefined }));
+  return { marks, area: axes.area, legend: [], notes: spot(dots.filter(d => isFocal(d.x)), named.marks.filter(t => t.t === 'text')).map(n => { const t = named.marks.find(q => q.t === 'text' && q.focal && q.mask); return t?.t === 'text' && t.mask && right(t.mask) ? { line: n.line, at: { ...t.mask, x: t.mask.x + 2 }, side: 'start' as const } : n; }), warnings: missing(named.left) };
 }
 
 /** Four cards, one for each pair of ends of the two axes. */

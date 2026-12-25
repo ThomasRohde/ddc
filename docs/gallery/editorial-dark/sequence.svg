@@ -50,10 +50,10 @@
 <text x="24" y="593" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="100" y="584" width="20" height="12" rx="3" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="6,4"/>
 <text x="132" y="594" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">External system</text>
-<line x1="248" y1="590" x2="276" y2="590" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
-<text x="284" y="594" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Request</text>
-<line x1="352" y1="590" x2="380" y2="590" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
-<text x="388" y="594" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Reply</text>
+<line x1="276" y1="590" x2="304" y2="590" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+<text x="312" y="594" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Request</text>
+<line x1="460" y1="590" x2="488" y2="590" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sequence-arrow)"/>
+<text x="496" y="594" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Reply</text>
 <line x1="96" y1="614" x2="124" y2="614" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#sequence-arrow1)"/>
 <text x="132" y="618" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">The order is now paid</text>
 <rect x="280" y="606" width="24" height="16" rx="2" fill="none" stroke="rgba(245,245,245,0.35)" stroke-width="0.8"/>

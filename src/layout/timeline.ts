@@ -27,20 +27,22 @@ export function timeline(m: Model, style: Style): Drawing {
 
   const list: Flag[] = [...events.map(e => ({ x: s.X(v(e.args[1])), focal: isFocal(e), lines: [{ role: 'tick' as const, text: show(e.args[1]), focal: isFocal(e) }, { role: 'name' as const, text: e.args[0], focal: isFocal(e) }, ...(e.props.note ? [{ role: 'sub' as const, text: e.props.note }] : []), ...why(e)] })),
     ...breaks.map((b, i) => ({ x: (s.gaps[i].from + s.gaps[i].to) / 2, foot: -12, lines: [{ role: 'tick' as const, text: period(b.args[0], b.props.to) }, { role: 'sub' as const, text: 'Not shown' }] }))];
-  const f = flags(style, list, 0, true); marks.push(...f.marks);
+  // If the texts need more than one level above the axis, every second one goes below it. The focal event stays above.
+  const lh = lineHeight(style, 'tick'), one = flags(style, list, 0, true), order = [...list].sort((a, b) => a.x - b.x), odd = order.findIndex(q => q.focal) % 2 === 1 ? 0 : 1, low = one.levels > 1 && !spans.length && !breaks.length ? order.filter((_, i) => i % 2 === odd) : [], f = low.length ? flags(style, list.filter(q => !low.includes(q)), 0, true) : one, under = low.length ? flags(style, low.map(q => ({ ...q, foot: 0 })), lh + 4, false) : null;
+  marks.push(...f.marks, ...under?.marks ?? []);
   marks.push(...pieces(-20, W + 20, s.gaps).map(([a, b]): Mark => ({ t: 'line', role: 'flow', points: [{ x: a, y: 0 }, { x: b, y: 0 }], arrow: b === W + 20 })), ...slashes(s.gaps, 0, 8));
 
   // The ticks have the same distance in time. A tick that is too near a different one, or in a break, is not there.
   let last = -Infinity, year = '', right = W + 20; const live = s.gaps.reduce((a, g) => a - (g.to - g.from), W), hidden = breaks.reduce((a, b) => a + v(b.props.to) - v(b.args[0]), 0), room = (n: number) => Math.max(1, live / (textWidth(style, 'tick', '0'.repeat(n)) + 20) * (hi - lo) / Math.max(hi - lo - hidden, 1e-9));
-  const ty = 12 + lineHeight(style, 'tick'); for (const t of ticks(lo, hi, dates, unit, room)) { const x = s.X(t.at), text = t.year && t.year !== year ? `${t.text} ${t.year}` : t.text, w = textWidth(style, 'tick', text); if (s.hidden(t.at) || x - w / 2 < last + 8 || s.gaps.some(g => x + w / 2 > g.from && x - w / 2 < g.to)) continue; last = x + w / 2; year = t.year ?? year; right = Math.max(right, last); marks.push({ t: 'line', role: 'axis', points: [{ x, y: 4 }, { x, y: 10 }] }, textMark('tick', text, x, ty, { anchor: 'middle' })); }
+  const ty = 12 + lineHeight(style, 'tick'); for (const t of ticks(lo, hi, dates, unit, room)) { const x = s.X(t.at), text = t.year && t.year !== year ? `${t.text} ${t.year}` : t.text, w = textWidth(style, 'tick', text); if (s.hidden(t.at) || x - w / 2 < last + 8 || low.some(q => Math.abs(q.x - x) < w / 2 + 5) || s.gaps.some(g => x + w / 2 > g.from && x - w / 2 < g.to)) continue; last = x + w / 2; year = t.year ?? year; right = Math.max(right, last); marks.push({ t: 'line', role: 'axis', points: [{ x, y: 4 }, { x, y: 10 }] }, textMark('tick', text, x, ty, { anchor: 'middle' })); }
   marks.push(...events.map((e): Mark => ({ t: 'circle', role: 'dot', focal: isFocal(e), at: { x: s.X(v(e.args[1])), y: 0 }, r: isFocal(e) ? 7 : 5 })));
 
   // Periods are bars below the axis, in as few rows as possible.
-  const rows: { bar: number; text: number }[] = [], BAR = 10, nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), top = snap(ty + 16); let bottom = snap(ty + 4);
+  const rows: { bar: number; text: number }[] = [], BAR = 10, nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), top = snap(ty + 16); let bottom = snap(under ? lh + 4 + under.h : ty + 4);
   const texts = spans.map(x => wrap(style, 'name', x.args[0], 200)), ROW = snap(BAR + 8 + Math.max(1, ...texts.map(t => t.length)) * nh + 2 + sh + 14);
   spans.map((x, i) => ({ x, i, a: s.X(v(x.args[1])), b: Math.max(s.X(end(x.props.to)), s.X(v(x.args[1])) + 4) })).sort((p, q) => p.a - q.a).forEach(({ x, i, a, b }) => {
     const sub = period(x.args[1], x.props.to), end = a + Math.max(...texts[i].map(t => textWidth(style, 'name', t)), textWidth(style, 'sub', sub)); let r = rows.findIndex(e => e.bar <= a && e.text + 16 <= a); if (r < 0) r = rows.length; rows[r] = { bar: b, text: end }; right = Math.max(right, b, end); const y = top + r * ROW;
     for (const [p, q] of pieces(a, b, s.gaps)) marks.push({ t: 'box', role: 'task', box: { x: p, y, w: Math.max(4, q - p - 2), h: BAR } });
     marks.push(...slashes(s.gaps.filter(g => a < g.from && b > g.to), y + BAR / 2, 8), ...block(style, 'name', texts[i], a, y + BAR + 6), ...block(style, 'sub', [sub], a, y + BAR + 8 + texts[i].length * nh)); bottom = Math.max(bottom, y + ROW - 14); });
-  return { marks, area: { x: -20, y: -f.h, w: Math.max(right, f.right) + 20, h: f.h + bottom }, legend: [], notes: events.map(e => ({ line: e.line })) };
+  return { marks, area: { x: -20, y: -f.h, w: Math.max(right, f.right, under?.right ?? 0) + 20, h: f.h + bottom }, legend: [], notes: events.map(e => ({ line: e.line })) };
 }

@@ -1,0 +1,8 @@
+heatmap "Wait time at the counter"
+about "The Friday afternoon has the longest queue."
+unit "minutes"
+columns "Mon" "Tue" "Wed" "Thu" "Fri"
+row "Morning" 11 12 10 13 15
+row "Noon" 17 16 18 17 21
+row "Afternoon" 14 13 15 16 29 focal "Fri" "Twice the usual wait"
+row "Evening" 12 11 12 12 14

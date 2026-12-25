@@ -1,0 +1,12 @@
+medallion "Shop data tiers"
+about "Till files become clean sales and then monthly figures."
+source tills "Shop tills" "one file each night"
+tier bronze "Bronze" "Raw files"
+tier silver "Silver" "Sales, one row for each item" focal "Double sales are removed here"
+tier gold "Gold" "Sales for each month"
+tills -> bronze "LOAD JOB"
+bronze -> silver "CLEAN JOB"
+silver -> gold "MONTH JOB"
+reader "Data team" reads bronze to gold
+reader "Buyers" reads silver to gold
+reader "Management" reads gold to gold

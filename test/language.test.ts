@@ -70,8 +70,11 @@ for (const [name, from, to, want] of cases) test(`${name}: ${want.source}`, () =
 });
 
 test('two loops through one item give two errors', () => {
-  const errors = check('architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\nservice c "C"\na -> b "1"\nb -> a "2"\nc -> b "3"\nb -> c "4"\n').errors;
-  assert.deepEqual(errors.map(e => e.line), [7, 9]);
+  const errors = check('architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\nservice c "C"\nservice d "D"\nservice e "E"\na -> b "1"\nb -> c "2"\nc -> a "3"\nc -> d "4"\nd -> e "5"\ne -> c "6"\n').errors;
+  assert.deepEqual(errors.map(e => e.line), [10, 13]);
+});
+test('two items can send each other one arrow without "return"', () => {
+  assert.deepEqual(check('architecture "x"\nabout "y"\nservice a "A"\nstore b "B"\na -> b "write"\nb -> a "read"\n').errors, []);
 });
 
 test('all examples are correct', () => { for (const f of names) assert.deepEqual(check(example(f)).errors, [], f); });
