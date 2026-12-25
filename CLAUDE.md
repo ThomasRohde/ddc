@@ -32,6 +32,8 @@ Most types with boxes and arrows use the same parts too. If the text gives the c
 
 A long label of an arrow has two lines: get its size from `labelBox`, not from `labelSize`, and draw it with `labelMark`.
 
+In `graph.ts`, arrows with the same `bundle` can share a line: these are the arrows of a node with 8 or more. With more than 24 nodes, `place.ts` starts from `layered`, and `route.ts` searches with `quick`.
+
 In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so that the arrows are straight. A node with `side` on its only arrow can be above or below its neighbour.
 
 `src/language/address.ts` reads the addresses of a `network`, and `cases.ts` finds the cases with no rule in a `decision-table`. `driver-tree`, `trace`, `value-stream`, `recipe`, `scorecard`, `forecast`, `cost-curve`, `issue-tree`, `risk-matrix`, `survey` and `pareto` calculate their numbers in the layout: the text has only the facts.
@@ -55,6 +57,8 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
 
 `src/mermaid.ts` changes a Mermaid diagram into a ddc text: `fromMermaid`. It writes only text, so `check.ts` still finds the errors. What the text does not keep, it says in `notes`. `test/real/diagrams.json` has the real diagrams and the results of both programs. The site and `test/real.test.ts` use it.
+
+`src/plantuml.ts`, `src/graphviz.ts` and `src/d2.ts` do the same for three more languages. They use the parts of `mermaid.ts`: `writeGraph` for boxes and arrows, and `sequence`, `classes`, `er` and `state`. `src/foreign.ts` has the list of the languages: the names of their files and blocks, and how ddc knows a text without a name. The command, the help and the site use it. Nothing may go away silently: call `tell` or add a note. To check a change, compare the result with the program itself (`@viz-js/viz`, `@terrastruct/d2`, `plantuml.jar -syntax`).
 
 `src/taste.ts` makes a style from words: `TASTE` has the words, and the help and the site use this list. Its last step corrects each colour that is not clear. `test/taste.test.ts` tries random tastes with all examples.
 

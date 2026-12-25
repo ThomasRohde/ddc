@@ -121,17 +121,17 @@ app -> user "Session" return
 
 The drawing is an SVG file with its fonts in it, so it looks the same on GitHub as on your computer. `ddc help markdown` tells more.
 
-## Use your Mermaid diagrams, in your own style
+## Use the diagrams that you have, in your own style
 
-`ddc` reads Mermaid. It draws a file as it is, or gives you the text so that you can say more with it:
+`ddc` reads Mermaid, PlantUML, Graphviz and D2. It draws a file as it is, or gives you the text so that you can say more with it:
 
 ```sh
-ddc orders.mmd                                      # draws a Mermaid file
-ddc import README.md -o diagrams                    # changes each Mermaid diagram of a file into a ddc text
+ddc orders.mmd                                      # draws a Mermaid file. Also .puml, .dot and .d2
+ddc import README.md -o diagrams                    # changes each such diagram of a file into a ddc text
 ddc orders.mmd --style "#005f73 round dark large"   # a style from a colour and a few words
 ```
 
-We tried it with 584 real diagrams from the README files of npm packages. [See them all](https://thomasrohde.github.io/ddc/real/), also the ones with a problem, and [read the method](test/real/README.md). [All the words for a style](docs/STYLES.md#write-your-taste) are in the style guide.
+We tried it with 584 real Mermaid diagrams from the README files of npm packages. [See them all](https://thomasrohde.github.io/ddc/real/), also the ones with a problem, and [read the method](test/real/README.md). The other three are newer: of 84 PlantUML, Graphviz and D2 texts that `ddc` had not seen, and that their own programs accept, 76 came out complete at the first try, and 80 do now. [All the words for a style](docs/STYLES.md#write-your-taste) are in the style guide.
 
 ## Draw many files
 

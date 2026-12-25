@@ -150,6 +150,9 @@ function rimPorts(b: Box, o: Box): Port[] {
   return out.map(turned);
 }
 
+/** A node with this number of arrows in one direction gets a line with branches. */
+const HUB = 8;
+
 /** Arrangements that the program knows already, because it tries more than one form of the same drawing. */
 type Known = Map<string, Cells[]>;
 const arrange = (p: Problem, keep: number, known: Known): Cells[] => { const key = `${!!p.both} ${p.turns} ${keep}`; let list = known.get(key); if (!list) known.set(key, list = place(p, keep)); return list; };
@@ -170,15 +173,17 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
   const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * page && turning;
   const fits = Math.max(3, Math.min(span - 1, Math.floor(page * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => arrange({ ...problem, turns: k }, 7, known))] : straight;
   const sheet = (w: number, h: number, cells: Cells) => cells.cost + w * 0.2 + Math.max(0, w - page) * 0.6 + (turns ? Math.max(0, w - 1.2 * page) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + h * 0.35;
+  // If a node has very many arrows without a label, they leave it (or come to it) as one line with branches. An arrow is in one bundle only, so no line shows an arrow that is not in the text.
+  const count = (k: 'from' | 'to', i: number) => g.edges.filter(e => e[k] === i && !e.label && !e.rim).length, bundles = g.edges.map(e => { if (e.label || e.rim || e.dashed || isLoop(e)) return undefined; const out = count('from', e.from), into = count('to', e.to); return Math.max(out, into) < HUB ? undefined : out >= into ? e.from : -1 - e.to; });
   // If no drawing is good with the usual distances, only the best arrangements get a second try with more space. A label between two near arrows is a reason too.
-  const big = g.nodes.length > 16 || arrows.length > 24; let tries = big ? all.slice(0, 4) : all; const scores = new Map<Cells, number>();
-  for (const extra of big ? [0, 24, 72] : [0, 12, 24, 56, 96]) { let useful = false;
+  const big = g.nodes.length > 16 || arrows.length > 24, huge = g.nodes.length > 24 || arrows.length > 40; let tries = big ? all.slice(0, 4) : all; const scores = new Map<Cells, number>();
+  for (const extra of huge ? [0, 48] : big ? [0, 24, 72] : [0, 12, 24, 56, 96]) { let useful = false;
     for (const cells of tries) {
       const f = geometry(g, cells, style, extra); let frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
       // The drawing is at least as large as its boxes. That gives the largest cost that the arrows can have.
       const sides = [...f.nodes, ...frames], W = Math.max(...sides.map(b => b.x + b.w)) - Math.min(...sides.map(b => b.x)), H = Math.max(...sides.map(b => b.y + b.h)) - Math.min(...sides.map(b => b.y));
       const rim = (e: GraphEdge, k: 0 | 1): Box => { const q = e.rim?.[k]; return q === undefined ? f.nodes[k ? e.to : e.from] : f.groups[q]; };
-      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: (e.rim?.[0] !== undefined ? rimPorts(rim(e, 0), rim(e, 1)) : e.out?.(f.nodes[e.from], rim(e, 1))) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: (e.rim?.[1] !== undefined ? rimPorts(rim(e, 1), rim(e, 0)) : e.in?.(f.nodes[e.to], rim(e, 0))) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: rim(e, 0), to: rim(e, 1), back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) }, best ? best.score - sheet(g.down ? H : W, g.down ? W : H, cells) : Infinity);
+      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ bundle: bundles[g.edges.indexOf(e)], out: (e.rim?.[0] !== undefined ? rimPorts(rim(e, 0), rim(e, 1)) : e.out?.(f.nodes[e.from], rim(e, 1))) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: (e.rim?.[1] !== undefined ? rimPorts(rim(e, 1), rim(e, 0)) : e.in?.(f.nodes[e.to], rim(e, 0))) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: rim(e, 0), to: rim(e, 1), back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, quick: huge, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) }, best ? best.score - sheet(g.down ? H : W, g.down ? W : H, cells) : Infinity);
       if (!r) continue; useful = true;
       if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); frames = frames.map(turn); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
@@ -198,7 +203,7 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
       const x = Math.floor(Math.min(...points.map(p => p.x)) / 4) * 4, y = Math.floor(Math.min(...points.map(p => p.y)) / 4) * 4, area = { x, y, w: Math.max(...points.map(p => p.x)) - x, h: Math.max(...points.map(p => p.y)) - y };
       const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + sheet(area.w, area.h, cells);
       if (!extra) scores.set(cells, score);
-      if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing, crossed: 0 } };
+      if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges, bundles), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing, crossed: 0 } };
       (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000 + (big ? 300 * arrows.length : 0) && (extra >= 24 || !labels.squeezed);
     }
     if ((best as any).ok || !useful) break;

@@ -4,6 +4,7 @@ import { iconGroups } from './icons.ts';
 import { near, usage } from './language/check.ts';
 import { soft, TYPES, type Type } from './language/grammar.ts';
 import { DRAWN, STYLES } from './index.ts';
+import { FOREIGN } from './foreign.ts';
 import { READS } from './mermaid.ts';
 import { TASTE } from './taste.ts';
 import { EXAMPLES } from './package.ts';
@@ -89,7 +90,7 @@ To make a diagram:
 Commands:
   ddc <file> ...            draws the diagrams of .dd files, Markdown files and folders
   ddc check <file> ...      finds errors, and writes no file
-  ddc import <file>         makes the text of a diagram from a Mermaid file
+  ddc import <file>         makes the text of a diagram from Mermaid, PlantUML, Graphviz or D2
   ddc example <name>        shows an example to start from. With no name, shows all names
   ddc styles [name]         shows the styles, or one style as JSON. A name can also be a taste
   ddc help [page]           shows a page of help
@@ -115,7 +116,7 @@ Use - as the file name to read from the terminal input.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
 4 a fault in the program, not in the text.
 
-Pages of help: types, <type>, language, icons, styles, mermaid, markdown, json, all
+Pages of help: types, <type>, language, icons, styles, import, markdown, json, all
 `;
 
 const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
@@ -239,17 +240,25 @@ Run ddc README.md again after a change. It writes the SVG again, and the image k
 - ddc . draws all .dd files and Markdown files in this folder and its folders.
 `;
 
-const mermaid = `ddc reads Mermaid: ${READS.join(', ')}.
+const foreign = `ddc reads four other languages. The name of the file, or the word at the start of a Markdown block, tells which one:
 
-  ddc orders.mmd                     draws a .mmd or .mermaid file
+${FOREIGN.map(f => `  ${f.name.padEnd(9)} ${f.files.map(e => '.' + e).join(' ')}`).join('\n')}
+
+Mermaid: ${READS.join(', ')}.
+PlantUML: sequence, class, entity, state, activity, component, deployment and use case diagrams, mindmaps, WBS and C4.
+Graphviz: graph and digraph, with clusters and records. D2: boxes, containers, sequence diagrams, tables and classes.
+
+  ddc orders.mmd                     draws the file as it is
   ddc import orders.mmd              shows the same diagram as ddc text
   ddc import orders.mmd -o orders.dd   writes it to a file
-  ddc import README.md -o diagrams   does this for each Mermaid block in a Markdown file
+  ddc import README.md -o diagrams   does this for each block of these languages in a Markdown file
+
+In a pipe there is no name of a file. ddc then knows Mermaid, PlantUML (from its @start line) and Graphviz, but not D2.
 
 Use "ddc import" if you want to change the diagram. In the ddc text you can mark the most important item with "focal",
 give a second text to a box, and select a type that says more, such as swimlane or deployment.
-- A flowchart becomes "graph", a type for any boxes and arrows. A pie becomes a bar chart.
-- Colours, classes and links of the Mermaid text are left out, because a style gives the look. ddc tells you what it leaves out.
+- A flowchart, a digraph or a component diagram becomes "graph", a type for any boxes and arrows. A pie becomes a bar chart.
+- Colours, classes and links of the text are left out, because a style gives the look. ddc tells you what it leaves out.
 - The names, the arrows, their texts and the groups are the same.
 
 Next: ddc help graph, or ddc help types
@@ -297,10 +306,10 @@ The help for a type shows \`[icon name]\` on the lines that can have an icon. A 
 Next: ddc help types
 `;
 
-const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), mermaid, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), foreign, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
 
-const PAGES: Record<string, () => string> = { types, language, icons: list, styles, mermaid: () => mermaid, markdown: () => markdown, json: () => json, all };
-const ALIAS: Record<string, string> = { mmd: 'mermaid', import: 'mermaid', taste: 'styles', md: 'markdown', readme: 'markdown', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+const PAGES: Record<string, () => string> = { types, language, icons: list, styles, import: () => foreign, markdown: () => markdown, json: () => json, all };
+const ALIAS: Record<string, string> = { mermaid: 'import', mmd: 'import', plantuml: 'import', puml: 'import', graphviz: 'import', dot: 'import', d2: 'import', taste: 'styles', md: 'markdown', readme: 'markdown', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
 /** A page of help, or null if there is no such page. */
 export function page(name?: string): string | null {
   if (!name || name === 'help') return MAIN;

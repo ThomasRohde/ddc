@@ -5,11 +5,11 @@
 
 export type Imported = { ok: true; text: string; /** What is different from the Mermaid diagram. */ notes: Note[] } | { ok: false; errors: Note[] };
 export type Note = { line: number; msg: string };
-type Line = { n: number; s: string; /** The indent. */ pad?: number };
+export type Line = { n: number; s: string; /** The indent. */ pad?: number };
 
 const KINDS: [RegExp, string][] = [[/^(flowchart|graph)\b/i, 'flowchart'], [/^sequenceDiagram\b/i, 'sequenceDiagram'], [/^stateDiagram(-v2)?\b/i, 'stateDiagram'], [/^classDiagram(-v2)?\b/i, 'classDiagram'], [/^erDiagram\b/i, 'erDiagram'], [/^mindmap\b/i, 'mindmap'], [/^pie\b/i, 'pie'], [/^gantt\b/i, 'gantt'], [/^quadrantChart\b/i, 'quadrantChart'], [/^gitGraph\b/i, 'gitGraph']];
 export const READS = KINDS.map(k => k[1]);
-class Stop extends Error { line: number; constructor(line: number, msg: string) { super(msg); this.line = line; } }
+export class Stop extends Error { line: number; constructor(line: number, msg: string) { super(msg); this.line = line; } }
 
 const NAMED: Record<string, string> = { lt: '<', gt: '>', amp: '&', quot: '"', apos: "'", nbsp: ' ', semi: ';', colon: ':', num: '#', lpar: '(', rpar: ')', rarr: '→', larr: '←', harr: '↔', mdash: '—', ndash: '–', middot: '·', bull: '•', hellip: '…', times: '×', le: '≤', ge: '≥', ne: '≠' };
 /** The lines of a Mermaid text, without quotes, tags and codes. */
@@ -20,20 +20,20 @@ export function plain(raw: string): string[] {
   s = s.replace(/\bfa[bsrl]?:fa-[\w-]+/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1');
   return s.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
-const one = (raw: string) => plain(raw).join(' ');
-const quote = (s: string) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
+export const one = (raw: string) => plain(raw).join(' ');
+export const quote = (s: string) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 /** Name and details: the first line of the text, and the other lines. */
-const parts = (raw: string, id: string): string => { const [name, ...rest] = plain(raw); return quote(name ?? id) + (rest.length ? ' ' + rest.map(quote).join('\u0000').replace(/"\u0000"/g, '\\n') : ''); };
+export const parts = (raw: string, id: string): string => { const [name, ...rest] = plain(raw); return quote(name ?? id) + (rest.length ? ' ' + rest.map(quote).join('\u0000').replace(/"\u0000"/g, '\\n') : ''); };
 
 /** Gives each Mermaid name an id that ddc accepts. The same name always gets the same id. */
-function naming() {
+export function naming() {
   const ids = new Map<string, string>(), used = new Set<string>();
   return (name: string): string => { const old = ids.get(name); if (old) return old;
     let s = name.normalize('NFD').replace(/\p{Mn}/gu, '').replace(/[^A-Za-z0-9_]+/g, '_').replace(/^_+|_+$/g, ''); if (!/^[A-Za-z]/.test(s)) s = s ? `n${s}` : 'n';
     let id = s === 'n' ? 'n1' : s; for (let i = 2; used.has(id); i++) id = s === 'n' ? `n${i}` : `${s}_${i}`; used.add(id); ids.set(name, id); return id; };
 }
 
-type Head = { title: string; about: string; lines: Line[]; kind: string; first: Line };
+export type Head = { title: string; about: string; lines: Line[]; kind: string; first: Line };
 function read(source: string): Head {
   const all = source.replace(/^\uFEFF/, '').split(/\r?\n/).map((s, i): Line => ({ n: i + 1, s })); let title = '', about = '', at = all.findIndex(l => l.s.trim());
   if (at >= 0 && all[at].s.trim() === '---') { const end = all.findIndex((l, i) => i > at && l.s.trim() === '---'); if (end < 0) throw new Stop(all[at].n, 'the block that starts with --- has no end.'); title = all.slice(at, end).map(l => l.s.match(/^\s*title:\s*(.+)$/)?.[1]).find(Boolean) ?? ''; at = end + 1; }
@@ -51,10 +51,10 @@ function read(source: string): Head {
 }
 
 // ---------------------------------------------------------------- flowchart
-type Shape = 'box' | 'store' | 'decision' | 'terminal';
-type FNode = { name: string; raw?: string; shape: Shape; group: FGroup | null; order: number };
-type FGroup = { name: string; raw: string; parent: FGroup | null; order: number };
-type FEdge = { from: string; to: string; label: string; flags: string[]; line: number };
+export type Shape = 'box' | 'store' | 'decision' | 'terminal' | 'input' | 'external';
+export type FNode = { name: string; raw?: string; shape: Shape; group: FGroup | null; order: number };
+export type FGroup = { name: string; raw: string; parent: FGroup | null; order: number };
+export type FEdge = { from: string; to: string; label: string; flags: string[]; line: number };
 /** The shapes, with the long signs first. */
 const SHAPES: [string, string, Shape][] = [['(((', ')))', 'terminal'], ['([', '])', 'terminal'], ['((', '))', 'terminal'], ['[(', ')]', 'store'], ['[[', ']]', 'box'], ['{{', '}}', 'box'], ['[/', '/]', 'box'], ['[/', '\\]', 'box'], ['[\\', '\\]', 'box'], ['[\\', '/]', 'box'], ['[', ']', 'box'], ['(', ')', 'box'], ['{', '}', 'decision'], ['>', ']', 'box']];
 const NEW_SHAPES: Record<string, Shape> = { cyl: 'store', cylinder: 'store', db: 'store', database: 'store', 'das': 'store', 'h-cyl': 'store', 'lin-cyl': 'store', disk: 'store', diam: 'decision', diamond: 'decision', decision: 'decision', question: 'decision', stadium: 'terminal', pill: 'terminal', terminal: 'terminal', circle: 'terminal', circ: 'terminal', 'dbl-circ': 'terminal', 'fr-circ': 'terminal', 'sm-circ': 'terminal' };
@@ -93,6 +93,13 @@ function flowchart(h: Head, notes: Note[]): string[] {
     }
   }
   if (open) throw new Stop(h.lines.at(-1)?.n ?? 1, `the subgraph "${(open as FGroup).name}" has no "end".`);
+  const out = writeGraph(nodes, groups, edges, notes);
+  for (const [what, line] of lost) notes.push({ line, msg: `${what} are not in the result.${what === 'colours' ? ' A style gives the colours: ddc help styles.' : ''}`.replace('arrow are', 'arrow is') });
+  return out;
+}
+
+/** The lines of a `graph`: the boxes in their groups, and then the arrows. */
+export function writeGraph(nodes: Map<string, FNode>, groups: FGroup[], edges: FEdge[], notes: Note[]): string[] {
   // An arrow can go to a group. Mermaid writes only its name, so it looks like a node.
   for (const g of groups) { const x = nodes.get(g.name); if (!x) continue; if (x.raw === undefined) nodes.delete(g.name); else if ([...nodes.values()].some(q => q.group === g)) { nodes.delete(g.name); if (g.raw === g.name) g.raw = x.raw; } }
   const has = (g: FGroup): boolean => [...nodes.values()].some(x => x.group === g) || groups.some(q => q.parent === g && has(q));
@@ -103,18 +110,18 @@ function flowchart(h: Head, notes: Note[]): string[] {
   write(null, ''); if (edges.length) out.push('');
   for (const e of edges) { if (e.from === e.to && !nodes.has(e.to)) { notes.push({ line: e.line, msg: `the arrow from the group "${e.from}" to itself is not in the result.` }); continue; }
     out.push([key(e.from), '->', key(e.to), ...(e.label ? [quote(e.label)] : []), ...e.flags].join(' ')); }
-  for (const [what, line] of lost) notes.push({ line, msg: `${what} are not in the result.${what === 'colours' ? ' A style gives the colours: ddc help styles.' : ''}`.replace('arrow are', 'arrow is') });
   return out;
 }
 
 // ---------------------------------------------------------------- sequence
 const MESSAGE = /^(.+?)\s*(<<-->>|<<->>|--?>>|--?>|--?x|--?\)|--?X)\s*([+-]?)\s*([^:]+?)\s*(?::\s*(.*))?$/;
-function sequence(h: Head, notes: Note[]): string[] {
+/** `kinds`: the kinds of participants that Mermaid does not have, such as a store. */
+export function sequence(h: Head, notes: Note[], kinds?: Map<string, string>): string[] {
   const id = naming(), who = new Map<string, { raw: string; kind: string }>(), body: string[] = [], stack: string[] = [], calls: [string, string][] = [], lost = new Set<string>(); let pad = '';
   const known = (name: string) => { if (!who.has(name)) who.set(name, { raw: name, kind: 'service' }); return id(name); }, lose = (n: number, msg: string) => { if (!lost.has(msg)) { lost.add(msg); notes.push({ line: n, msg }); } };
   const isMessage = (s: string) => MESSAGE.test(s) && !/^note\b/i.test(s);
   for (const { n, s: raw } of h.lines) { const s = raw.replace(/;$/, ''); let m: RegExpMatchArray | null;
-    if (m = s.match(/^(?:create\s+)?(participant|actor)\s+(.+?)(?:\s*@\{.*\})?(?:\s+as\s+(.+))?$/i)) { who.set(m[2], { raw: m[3] ?? m[2], kind: m[1].toLowerCase() === 'actor' ? 'input' : 'service' }); id(m[2]); continue; }
+    if (m = s.match(/^(?:create\s+)?(participant|actor)\s+(.+?)(?:\s*@\{.*\})?(?:\s+as\s+(.+))?$/i)) { who.set(m[2], { raw: m[3] ?? m[2], kind: kinds?.get(m[2]) ?? (m[1].toLowerCase() === 'actor' ? 'input' : 'service') }); id(m[2]); continue; }
     if (/^(activate|deactivate|destroy|autonumber|links?|properties|details)\b/i.test(s) && !isMessage(s)) continue;
     if (m = s.match(/^note\s+(over|left of|right of)\s+([^:]+):\s*(.+)$/i)) { const names = m[2].split(',').map(x => x.trim()), ids = names.map(known); body.push(`${pad}note ${[...new Set(ids)].slice(0, 2).join(' ')} ${quote(one(m[3]))}`); continue; }
     if (m = s.match(/^box\b(.*)$/i)) { stack.push('box'); lose(n, 'the boxes around participants are not in the result.'); continue; }
@@ -129,11 +136,14 @@ function sequence(h: Head, notes: Note[]): string[] {
   if (stack.length) throw new Stop(h.lines.at(-1)!.n, `a "${stack.at(-1)}" block has no "end".`);
   // A block with only one case is `opt` here.
   body.forEach((l, i) => { const m = l.match(/^( *)alt /); if (m) { const next = body.slice(i + 1).find(q => !q.startsWith(m[1] + '  ')); if (!next?.startsWith(m[1] + 'else ')) body[i] = l.replace('alt ', 'opt '); } });
+  // ddc has no line for a participant without a message.
+  const busy = new Set(body.flatMap(l => l.match(/^ *(\w+) -> (\w+)/)?.slice(1) ?? [])), idle = [...who].filter(([name]) => !busy.has(id(name)));
+  if (busy.size) for (const [name, x] of idle) { who.delete(name); const key = id(name); notes.push({ line: h.first.n, msg: `"${one(x.raw)}" has no message, so it is not in the result.` }); for (let i = body.length - 1; i >= 0; i--) if (/^ *note /.test(body[i])) { const [, a, ids, b] = body[i].match(/^( *note )([\w ]+?)( ".*)$/)!, left = ids.split(' ').filter(q => q !== key); if (left.length) body[i] = a + left.join(' ') + b; else body.splice(i, 1); } }
   return [...[...who].map(([name, x]) => `${x.kind} ${id(name)} ${parts(x.raw, name).replace(/\\n/g, ' ')}`), '', ...body];
 }
 
 // ---------------------------------------------------------------- state
-function state(h: Head, notes: Note[]): string[] {
+export function state(h: Head, notes: Note[]): string[] {
   type S = { name: string; raw?: string; extra: string[]; shape: Shape; group: FGroup | null; order: number; /** The item that a note is about. */ about?: string }; const all = new Map<string, S>(), groups: FGroup[] = [], links: { from: string; to: string; label: string; line: number }[] = []; let open: FGroup | null = null, order = 0, note: S | null = null; const id = naming();
   const get = (name: string, end = false): string => { const key = name === '[*]' ? `${end ? 'end' : 'start'} ${open?.name ?? ''}`.trim() : name; if (!all.has(key)) all.set(key, { name: key, raw: name === '[*]' ? (end ? 'End' : 'Start') : undefined, extra: [], shape: name === '[*]' ? 'terminal' : 'box', group: open, order: order++ }); return key; };
   for (const { n, s: raw } of h.lines) { const s = raw.replace(/;$/, ''); let m: RegExpMatchArray | null;
@@ -161,7 +171,7 @@ function state(h: Head, notes: Note[]): string[] {
 
 // ---------------------------------------------------------------- class
 const RELATION = /^([^\s"]+?)\s*(?:"([^"]*)")?\s*(<\|--|<\|\.\.|--\|>|\.\.\|>|\*--|--\*|o--|--o|<--|-->|<\.\.|\.\.>|--|\.\.)\s*(?:"([^"]*)")?\s*([^\s":]+)\s*(?::\s*(.*))?$/;
-function classes(h: Head, notes: Note[]): string[] {
+export function classes(h: Head, notes: Note[]): string[] {
   type C = { name: string; raw?: string; kind: string; members: string[] }; const all = new Map<string, C>(), links: string[] = [], id = naming(), kinds: string[] = []; let open: C | null = null, space = false;
   const generic = (s: string) => s.replace(/~([^~]+)~/g, '<$1>'), clean = (s: string) => s.replace(/`/g, '').replace(/:::\w+$/, ''), get = (raw: string) => { const name = clean(raw), key = name.replace(/~.*~$/, ''); let c = all.get(key); if (!c) all.set(key, c = { name: key, raw: generic(name), kind: 'class', members: [] }); return c; };
   const member = (c: C, s: string) => { const k = s.match(/^<<\s*(.+?)\s*>>$/); if (k) { if (/^interface$/i.test(k[1])) c.kind = 'interface'; else if (/^abstract$/i.test(k[1])) c.kind = 'abstract'; else c.raw = `${c.raw} «${k[1]}»`; return; } c.members.push(generic(one(s)).replace(/^([+\-#~])\s*/, '$1 ')); };
@@ -182,7 +192,7 @@ function classes(h: Head, notes: Note[]): string[] {
 
 // ---------------------------------------------------------------- er
 const MANY: Record<string, string> = { '||': '1', '|o': '0..1', 'o|': '0..1', '}|': '1..*', '|{': '1..*', '}o': '0..*', 'o{': '0..*' };
-function er(h: Head): string[] {
+export function er(h: Head): string[] {
   const all = new Map<string, { raw: string; fields: string[] }>(), links: string[] = [], id = naming(); let open = '';
   const get = (raw: string) => { const m = raw.trim().match(/^"?([^"[]+?)"?\s*(?:\["?(.*?)"?\])?$/)!, x = all.get(m[1]); if (!x) all.set(m[1], { raw: m[2] ?? m[1], fields: [] }); else if (m[2]) x.raw = m[2]; return m[1]; };
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null;
@@ -197,7 +207,7 @@ function er(h: Head): string[] {
 // ---------------------------------------------------------------- mindmap, pie, gantt, quadrant and git
 /** The text of a mindmap item is in the sign of its shape. */
 const inShape = (s: string) => s.match(/^[^\s([{)"]*\s*(?:\(\((.*)\)\)|\)\)(.*)\(\(|\)(.*)\(|\{\{(.*)\}\}|\[(.*)\]|\((.*)\))$/s)?.slice(1).find(t => t !== undefined) ?? s;
-function mindmap(h: Head, notes: Note[]): string[] {
+export function mindmap(h: Head, notes: Note[]): string[] {
   const out: string[] = [], pads: number[] = [], many = h.lines.filter(l => !/^(:::|::icon)/.test(l.s)); if (!many.length) return [];
   for (const { n, s, pad = 0 } of h.lines) { if (/^(:::|::icon)/.test(s)) { if (!notes.length) notes.push({ line: n, msg: 'icons and classes are not in the result.' }); continue; }
     while (pads.length > 1 && pad <= pads.at(-1)!) pads.pop(); const text = quote(one(inShape(s)) || s); if (!pads.length) { out.push(`centre ${text}`, ''); pads.push(pad); continue; } out.push(`${'  '.repeat(pads.length - 1)}branch ${text}`); pads.push(pad); }
@@ -250,13 +260,22 @@ function git(h: Head): string[] {
 }
 
 
+/** Writes the first lines of a text around its body. */
+export function assemble(type: string, body: string[], given: { title: string; about: string; first: Line }, title: string, notes: Note[]): Imported {
+  const names = body.flatMap(l => /^\s*(?!(?:unit|x|y|columns|commit|merge|phase) )[\w-]+(?: [\w-]+)? "((?:[^"\\]|\\.)*)"/.exec(l)?.[1] ?? []).map(t => t.trim()).filter(Boolean), about = given.about ? quote(given.about) : `"${names.length > 1 ? `${names[0]}, ${names.length > 3 ? `${names.length - 2} more parts` : names.slice(1, -1).join(', ') || 'then'} and ${names.at(-1)}.`.replace(', then and ', ' and ') : `${names[0] ?? title}.`}"`;
+  if (!names.length) throw new Stop(given.first.n, 'the diagram is empty.');
+  return { ok: true, text: `${type} ${quote(given.title || title)}\nabout ${about}\n\n${body.join('\n').trim()}\n`, notes: notes.sort((a, b) => a.line - b.line) };
+}
+
+/** Runs a reader. Each error has a line and a message. */
+export function reading(read: () => Imported): Imported {
+  try { return read(); } catch (e) { if (e instanceof Stop) return { ok: false, errors: [{ line: e.line, msg: e.message }] }; throw e; }
+}
+
 /** Changes a Mermaid diagram into a ddc text. `title` is for a diagram that has no title. */
 export function fromMermaid(source: string, title = 'Diagram'): Imported {
-  const notes: Note[] = [];
-  try {
-    const h = read(source); let type = { flowchart: 'graph', sequenceDiagram: 'sequence', stateDiagram: '', classDiagram: 'uml-class', erDiagram: 'er', mindmap: 'mindmap', pie: 'bar', gantt: 'gantt', quadrantChart: 'quadrant', gitGraph: 'git-graph' }[h.kind]!, body = { flowchart, sequenceDiagram: sequence, stateDiagram: state, classDiagram: classes, erDiagram: er, mindmap, pie, gantt, quadrantChart: quadrant, gitGraph: git }[h.kind]!(h, notes); if (!type) { type = body[0]; body = body.slice(1); }
-    const names = body.flatMap(l => /^\s*(?!(?:unit|x|y|columns|commit|merge|phase) )[\w-]+(?: [\w-]+)? "((?:[^"\\]|\\.)*)"/.exec(l)?.[1] ?? []).map(t => t.trim()).filter(Boolean), about = h.about ? quote(h.about) : `"${names.length > 1 ? `${names[0]}, ${names.length > 3 ? `${names.length - 2} more parts` : names.slice(1, -1).join(', ') || 'then'} and ${names.at(-1)}.`.replace(', then and ', ' and ') : `${names[0] ?? title}.`}"`;
-    if (!names.length) throw new Stop(h.first.n, 'the diagram is empty.');
-    return { ok: true, text: `${type} ${quote(h.title || title)}\nabout ${about}\n\n${body.join('\n').trim()}\n`, notes: notes.sort((a, b) => a.line - b.line) };
-  } catch (e) { if (e instanceof Stop) return { ok: false, errors: [{ line: e.line, msg: e.message }] }; throw e; }
+  return reading(() => {
+    const notes: Note[] = [], h = read(source); let type = { flowchart: 'graph', sequenceDiagram: 'sequence', stateDiagram: '', classDiagram: 'uml-class', erDiagram: 'er', mindmap: 'mindmap', pie: 'bar', gantt: 'gantt', quadrantChart: 'quadrant', gitGraph: 'git-graph' }[h.kind]!, body = { flowchart, sequenceDiagram: sequence, stateDiagram: state, classDiagram: classes, erDiagram: er, mindmap, pie, gantt, quadrantChart: quadrant, gitGraph: git }[h.kind]!(h, notes); if (!type) { type = body[0]; body = body.slice(1); }
+    return assemble(type, body, h, title, notes);
+  });
 }
