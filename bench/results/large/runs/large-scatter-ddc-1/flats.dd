@@ -1,0 +1,14 @@
+scatter "Size and monthly rent of nine flats"
+about "Rent rises with size, from 710 EUR for 32 m² to 1330 EUR for 85 m². Flat K is far below the others: 70 m² for 760 EUR, because it is above a night club."
+x "Size, m²"
+y "Rent, EUR per month"
+
+point "A" x 32 y 710
+point "B" x 41 y 790
+point "C" x 48 y 880
+point "D" x 55 y 940
+point "E" x 60 y 1010
+point "F" x 68 y 1120
+point "G" x 74 y 1190
+point "H" x 85 y 1330
+point "K" x 70 y 760 focal "Above a night club"

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>New kitchen schedule network</title><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet"><style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;color:#2d3142;font-family:Geist,system-ui,sans-serif;padding:48px 32px}
+.frame{max-width:1200px;margin:0 auto}
+.eyebrow{color:#bf4520;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+h1{font-family:Instrument Serif,system-ui,sans-serif;font-size:40px;line-height:1.1;margin:0 0 12px}
+.subtitle{font-size:20px;line-height:1.4;color:#4f5d75;margin:0 0 28px}
+.canvas{overflow-x:auto}
+svg{display:block;width:100%;min-width:1200px}
+</style></head><body><div class="frame"><p class="eyebrow">Schedule network · New kitchen</p><h1>The new kitchen takes 17 days, and the cupboard order sets the pace</h1><p class="subtitle">The critical path is A, B, F, G. Tasks C, D and E share 2 days of float.</p><div class="canvas"><svg viewBox="0 0 1200 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc" data-diagram-type="schedule-network" data-time-unit="days" data-project-duration="17" data-schedule-origin="0"><title id="out-title">New kitchen schedule network</title><desc id="out-desc">The critical path is A Plan, B Order the cupboards, F Install the cupboards, G Clean, and takes 17 days; C, D and E run in parallel with B and share 2 days of float.</desc><rect width="1200" height="636" fill="#f5f5f5"/>
+<text x="44" y="40" fill="#2d3142" font-size="16" font-family="Geist Mono, monospace" data-schedule-summary="finish">PROJECT FINISH 17 days</text>
+<g data-schedule-link="finish-to-start" data-from="A" data-to="B" data-critical="true" data-diagram-role="precedence"><path d="M 196 160 H 224 H 235" fill="none" stroke="#2d3142" stroke-width="2"/><path d="M 228 154 L 236 160 L 228 166" fill="none" stroke="#2d3142" stroke-width="2"/></g>
+<g data-schedule-link="finish-to-start" data-from="A" data-to="C" data-critical="false" data-diagram-role="precedence"><path d="M 196 212 H 208 Q 216 212 216 220 V 404 Q 216 412 224 412 H 235" fill="none" stroke="#4f5d75" stroke-width="1"/><path d="M 228 406 L 236 412 L 228 418" fill="none" stroke="#4f5d75" stroke-width="1"/></g>
+<g data-schedule-link="finish-to-start" data-from="C" data-to="D" data-critical="false" data-diagram-role="precedence"><path d="M 388 412 H 416 H 427" fill="none" stroke="#4f5d75" stroke-width="1"/><path d="M 420 406 L 428 412 L 420 418" fill="none" stroke="#4f5d75" stroke-width="1"/></g>
+<g data-schedule-link="finish-to-start" data-from="D" data-to="E" data-critical="false" data-diagram-role="precedence"><path d="M 580 412 H 608 H 619" fill="none" stroke="#4f5d75" stroke-width="1"/><path d="M 612 406 L 620 412 L 612 418" fill="none" stroke="#4f5d75" stroke-width="1"/></g>
+<g data-schedule-link="finish-to-start" data-from="B" data-to="F" data-critical="true" data-diagram-role="precedence"><path d="M 388 160 H 800 H 811" fill="none" stroke="#2d3142" stroke-width="2"/><path d="M 804 154 L 812 160 L 804 166" fill="none" stroke="#2d3142" stroke-width="2"/></g>
+<g data-schedule-link="finish-to-start" data-from="E" data-to="F" data-critical="false" data-diagram-role="precedence"><path d="M 772 412 H 784 Q 792 412 792 404 V 220 Q 792 212 800 212 H 811" fill="none" stroke="#4f5d75" stroke-width="1"/><path d="M 804 206 L 812 212 L 804 218" fill="none" stroke="#4f5d75" stroke-width="1"/></g>
+<g data-schedule-link="finish-to-start" data-from="F" data-to="G" data-critical="true" data-diagram-role="precedence"><path d="M 964 160 H 992 H 1003" fill="none" stroke="#2d3142" stroke-width="2"/><path d="M 996 154 L 1004 160 L 996 166" fill="none" stroke="#2d3142" stroke-width="2"/></g>
+<g data-task-id="A" data-task-name="Plan" data-duration="3" data-critical="true" data-rank="0" data-diagram-role="task"><rect x="44" y="72" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="2"/>
+<text x="60" y="96" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">A: Plan</text>
+<text x="60" y="136" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 3 days</text>
+<text x="60" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 0</text>
+<text x="128" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 3</text>
+<text x="60" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 0</text>
+<text x="128" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 3</text>
+<text x="60" y="212" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 0</text>
+<text x="60" y="236" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">CRITICAL</text>
+</g>
+<g data-task-id="B" data-task-name="Order the cupboards" data-duration="10" data-critical="true" data-rank="1" data-diagram-role="task"><rect x="236" y="72" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="2"/>
+<text x="252" y="96" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">B: Order the</text>
+<text x="252" y="112" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">cupboards</text>
+<text x="252" y="136" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 10 days</text>
+<text x="252" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 3</text>
+<text x="320" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 13</text>
+<text x="252" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 3</text>
+<text x="320" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 13</text>
+<text x="252" y="212" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 0</text>
+<text x="252" y="236" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">CRITICAL</text>
+</g>
+<g data-task-id="C" data-task-name="Remove the old kitchen" data-duration="2" data-critical="false" data-rank="1" data-diagram-role="task"><rect x="236" y="324" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+<text x="252" y="348" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">C: Remove the</text>
+<text x="252" y="364" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">old kitchen</text>
+<text x="252" y="388" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 2 days</text>
+<text x="252" y="416" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 3</text>
+<text x="320" y="416" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 5</text>
+<text x="252" y="440" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 5</text>
+<text x="320" y="440" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 7</text>
+<text x="252" y="464" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 2</text>
+<text x="252" y="488" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">FLOAT</text>
+</g>
+<g data-task-id="D" data-task-name="Pipes and cables" data-duration="4" data-critical="false" data-rank="2" data-diagram-role="task"><rect x="428" y="324" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+<text x="444" y="348" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">D: Pipes and</text>
+<text x="444" y="364" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">cables</text>
+<text x="444" y="388" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 4 days</text>
+<text x="444" y="416" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 5</text>
+<text x="512" y="416" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 9</text>
+<text x="444" y="440" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 7</text>
+<text x="512" y="440" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 11</text>
+<text x="444" y="464" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 2</text>
+<text x="444" y="488" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">FLOAT</text>
+</g>
+<g data-task-id="E" data-task-name="Paint" data-duration="2" data-critical="false" data-rank="3" data-diagram-role="task"><rect x="620" y="324" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+<text x="636" y="348" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">E: Paint</text>
+<text x="636" y="388" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 2 days</text>
+<text x="636" y="416" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 9</text>
+<text x="704" y="416" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 11</text>
+<text x="636" y="440" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 11</text>
+<text x="704" y="440" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 13</text>
+<text x="636" y="464" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 2</text>
+<text x="636" y="488" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">FLOAT</text>
+</g>
+<g data-task-id="F" data-task-name="Install the cupboards" data-duration="3" data-critical="true" data-rank="4" data-diagram-role="task"><rect x="812" y="72" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="2"/>
+<text x="828" y="96" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">F: Install the</text>
+<text x="828" y="112" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">cupboards</text>
+<text x="828" y="136" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 3 days</text>
+<text x="828" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 13</text>
+<text x="896" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 16</text>
+<text x="828" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 13</text>
+<text x="896" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 16</text>
+<text x="828" y="212" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 0</text>
+<text x="828" y="236" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">CRITICAL</text>
+</g>
+<g data-task-id="G" data-task-name="Clean" data-duration="1" data-critical="true" data-rank="5" data-diagram-role="task"><rect x="1004" y="72" width="152" height="180" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="2"/>
+<text x="1020" y="96" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" font-weight="600">G: Clean</text>
+<text x="1020" y="136" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="duration">DUR 1 day</text>
+<text x="1020" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="es">ES 16</text>
+<text x="1088" y="164" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ef">EF 17</text>
+<text x="1020" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="ls">LS 16</text>
+<text x="1088" y="188" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="lf">LF 17</text>
+<text x="1020" y="212" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="tf">TF 0</text>
+<text x="1020" y="236" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace" data-schedule-field="status">CRITICAL</text>
+</g>
+<g><path d="M 44 552 H 72 H 83" fill="none" stroke="#2d3142" stroke-width="2"/><path d="M 76 546 L 84 552 L 76 558" fill="none" stroke="#2d3142" stroke-width="2"/></g>
+<text x="96" y="556" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace">Critical path: no spare time</text>
+<g><path d="M 428 552 H 456 H 467" fill="none" stroke="#4f5d75" stroke-width="1"/><path d="M 460 546 L 468 552 L 460 558" fill="none" stroke="#4f5d75" stroke-width="1"/></g>
+<text x="480" y="556" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace">Other dependency: has float</text>
+<text x="44" y="588" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace">DUR duration · ES / EF earliest start / finish · LS / LF latest start / finish · TF total float (spare days)</text>
+<text x="44" y="612" fill="#2d3142" font-size="12" font-family="Geist Mono, monospace">Times are elapsed days from 0. Each task starts when all tasks before it finish. Box size and spacing do not show time.</text>
+</svg></div></div></body></html>

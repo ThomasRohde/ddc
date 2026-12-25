@@ -1,0 +1,12 @@
+waterfall "Weight of the suitcase"
+about "The suitcase goes from 4.0 kg empty to 22.5 kg packed, then to 17.0 kg. Of 5.8 kg of books, 4.3 kg comes out again because we have them as e-books."
+unit "kg"
+
+total "Empty" 4.0
+change "Clothes" +9.5
+change "Shoes" +3.2
+change "Books" +5.8 focal "4.3 kg of these came out again"
+subtotal "Packed" 22.5
+change "Books we have as e-books" -4.3
+change "One pair of shoes" -1.2
+total "Now" 17.0

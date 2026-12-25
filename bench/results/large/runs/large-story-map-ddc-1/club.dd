@@ -1,0 +1,15 @@
+story-map "Sports club app, two releases"
+about "Members join the club, train and compete; the first release, with one story for each activity, is what we build now."
+
+release r1 "First release: build now"
+release r2 "Second release"
+
+activity "Join the club"
+  story "Fill in a form" in r1
+  story "Pay the fee" in r2
+activity "Train"
+  story "See the training times" in r1
+  story "Say that you cannot come" in r2
+activity "Compete"
+  story "Read the results" in r1
+  story "Sign up for a match" in r2

@@ -1,0 +1,14 @@
+git-graph "Print branch merged for v1.2"
+about "Branches search and print both start after Menu. Search merges into main first, then print merges with the tag v1.2, and main continues with New colours."
+
+branch main "main"
+commit c1 "First page" on main
+commit c2 "Menu" on main
+branch search "search" from c2
+branch print "print" from c2
+commit s1 "Search box" on search
+commit p1 "Print view" on print focal "First commit on print"
+commit p2 "Print button" on print focal "Merged into main as v1.2"
+merge m1 "Merge search" on main from s1
+merge m2 "Merge print" on main from p2 tag "v1.2"
+commit c3 "New colours" on main

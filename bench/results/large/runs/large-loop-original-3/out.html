@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a bakery improves its bread</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1024px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1024px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Improvement loop</p>
+    <h1>How a bakery improves its bread</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1024 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">How a bakery improves its bread</title>
+        <desc id="out-desc">A repeating loop: bake a batch, ask the customers (often forgotten), choose one change, change the recipe, then bake again; every station writes to the central Recipe book.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6580"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <path d="M 602.000 91.321 A 272 272 0 0 1 781.446 310.811" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 781.607 384.000 A 272 272 0 0 1 603.132 604.279" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 422.000 604.679 A 272 272 0 0 1 242.554 385.189" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 242.393 312.000 A 272 272 0 0 1 420.868 91.721" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="512" y1="112" x2="512" y2="282" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
+        <line x1="694" y1="348" x2="618" y2="348" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
+        <line x1="512" y1="584" x2="512" y2="414" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
+        <line x1="330" y1="348" x2="406" y2="348" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
+        <rect x="214" y="130" width="100" height="20" fill="#f5f5f5"/>
+        <text x="264" y="144" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" letter-spacing="0.72" text-anchor="middle" fill="#5a6580">BEGIN AGAIN</text>
+        <rect x="422" y="40" width="180" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="422" y="40" width="180" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="512" y="82" font-family="'Geist', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">Bake a batch</text>
+        <rect x="694" y="312" width="180" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="694" y="312" width="180" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="784" y="345" font-family="'Geist', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">Ask the customers</text>
+        <text x="784" y="366" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" text-anchor="middle" fill="#2d3142">often forgotten</text>
+        <rect x="422" y="584" width="180" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="422" y="584" width="180" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="512" y="626" font-family="'Geist', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">Choose one change</text>
+        <rect x="150" y="312" width="180" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="150" y="312" width="180" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="240" y="354" font-family="'Geist', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">Change the recipe</text>
+        <rect x="412" y="288" width="200" height="120" rx="6" fill="#2d3142"/>
+        <text x="512" y="354" font-family="'Geist', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#f5f5f5">Recipe book</text>
+        <line x1="304" y1="712" x2="340" y2="712" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="352" y="716" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" fill="#4f5d75">Next station</text>
+        <line x1="508" y1="712" x2="544" y2="712" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
+        <text x="556" y="716" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" fill="#4f5d75">Writes to the Recipe book</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

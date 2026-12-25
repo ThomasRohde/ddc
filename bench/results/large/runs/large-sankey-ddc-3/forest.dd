@@ -1,0 +1,23 @@
+sankey "Where the wood from the forest goes in one year"
+about "Of 1,200 cubic metres of wood, 900 go through the sawmill, and 200 of those become waste."
+unit "m³"
+
+stage "Wood"
+  node spruce "Spruce"
+  node oak "Oak"
+stage "Processing"
+  node mill "Sawmill"
+stage "Result"
+  node paper "Paper"
+  node boards "Boards"
+  node furniture "Furniture"
+  node waste "Waste"
+  node firewood "Firewood"
+
+spruce -> paper 200
+spruce -> mill 600
+oak -> mill 300
+oak -> firewood 100
+mill -> boards 550
+mill -> furniture 150
+mill -> waste 200 focal "22% of the sawmill's wood"

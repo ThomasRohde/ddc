@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suitcase weight: 5.8 kg of books in, 4.3 kg back out</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Waterfall · Kilograms</p>
+    <h1>Suitcase weight: 5.8 kg of books in, 4.3 kg back out</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 524" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Suitcase weight: 5.8 kg of books in, 4.3 kg back out</title>
+        <desc id="out-desc">Waterfall chart of a suitcase that weighs 4.0 kg empty, 22.5 kg with clothes, shoes and books, and 17.0 kg after 4.3 kg of books owned as e-books and one 1.2 kg pair of shoes are taken out.</desc>
+      <defs>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+      <text transform="rotate(-90 32 232)" x="32" y="232" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">WEIGHT · KG</text>
+      <line x1="80" y1="345" x2="960" y2="345" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+      <line x1="80" y1="270" x2="960" y2="270" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+      <line x1="80" y1="195" x2="960" y2="195" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+      <line x1="80" y1="120" x2="960" y2="120" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+      <line x1="80" y1="45" x2="960" y2="45" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+      <text x="72" y="424" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">0</text>
+      <text x="72" y="349" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">5</text>
+      <text x="72" y="274" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">10</text>
+      <text x="72" y="199" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">15</text>
+      <text x="72" y="124" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">20</text>
+      <text x="72" y="49" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">25</text>
+      <line x1="80" y1="45" x2="80" y2="420" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+      <line x1="80" y1="420" x2="960" y2="420" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+      <line x1="180" y1="360" x2="216" y2="360" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="4"/>
+      <line x1="288" y1="218" x2="324" y2="218" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="13.5"/>
+      <line x1="396" y1="170" x2="432" y2="170" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="16.7"/>
+      <line x1="504" y1="83" x2="540" y2="83" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="22.5"/>
+      <line x1="612" y1="83" x2="648" y2="83" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="22.5"/>
+      <line x1="720" y1="147" x2="756" y2="147" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="18.2"/>
+      <line x1="828" y1="165" x2="864" y2="165" stroke="rgba(45,49,66,0.55)" stroke-width="1" data-carry="17"/>
+      <rect x="108" y="360" width="72" height="60" fill="#f5f5f5"/>
+      <rect x="108" y="360" width="72" height="60" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1" data-role="total" data-value="4.0" data-name="Empty"/>
+      <text x="144" y="352" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">4.0</text>
+      <text x="144" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Empty</text>
+      <text x="144" y="454" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">suitcase</text>
+      <rect x="216" y="218" width="72" height="142" fill="#f5f5f5"/>
+      <rect x="216" y="218" width="72" height="142" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="+9.5" data-name="Clothes"/>
+      <text x="252" y="210" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">+9.5</text>
+      <text x="252" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Clothes</text>
+      <rect x="324" y="170" width="72" height="48" fill="#f5f5f5"/>
+      <rect x="324" y="170" width="72" height="48" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="+3.2" data-name="Shoes"/>
+      <text x="360" y="162" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">+3.2</text>
+      <text x="360" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Shoes</text>
+      <rect x="432" y="83" width="72" height="87" fill="#f5f5f5"/>
+      <rect x="432" y="83" width="72" height="87" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1" data-role="delta" data-value="+5.8" data-name="Books"/>
+      <text x="468" y="75" fill="#bf4520" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">+5.8</text>
+      <text x="468" y="440" fill="#bf4520" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Books</text>
+      <rect x="540" y="83" width="72" height="337" fill="#f5f5f5"/>
+      <rect x="540" y="83" width="72" height="337" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1" data-role="subtotal" data-value="22.5" data-name="Packed"/>
+      <text x="576" y="75" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">22.5</text>
+      <text x="576" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Packed</text>
+      <rect x="648" y="83" width="72" height="64" fill="#f5f5f5"/>
+      <rect x="648" y="83" width="72" height="64" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="-4.3" data-name="Books out"/>
+      <text x="684" y="159" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">−4.3</text>
+      <text x="684" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Books out</text>
+      <text x="684" y="454" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">have as e-books</text>
+      <rect x="756" y="147" width="72" height="18" fill="#f5f5f5"/>
+      <rect x="756" y="147" width="72" height="18" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" data-role="delta" data-value="-1.2" data-name="Shoes out"/>
+      <text x="792" y="177" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">−1.2</text>
+      <text x="792" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Shoes out</text>
+      <text x="792" y="454" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">one pair</text>
+      <rect x="864" y="165" width="72" height="255" fill="#f5f5f5"/>
+      <rect x="864" y="165" width="72" height="255" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1" data-role="total" data-value="17.0" data-name="Now"/>
+      <text x="900" y="157" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">17.0</text>
+      <text x="900" y="440" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Now</text>
+      <line x1="40" y1="476" x2="960" y2="476" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+      <rect x="108" y="491" width="16" height="10" rx="2" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1"/>
+      <text x="132" y="500" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" >Weight of the suitcase</text>
+      <rect x="288" y="491" width="16" height="10" rx="2" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="312" y="500" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" >Put in</text>
+      <rect x="396" y="491" width="16" height="10" rx="2" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+      <text x="420" y="500" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" >Taken out</text>
+      <rect x="520" y="491" width="16" height="10" rx="2" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1"/>
+      <text x="544" y="500" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" >Books put in</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

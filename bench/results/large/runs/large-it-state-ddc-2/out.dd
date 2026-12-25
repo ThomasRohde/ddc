@@ -1,0 +1,15 @@
+it-state "Housing company: repairs and costs are typed by hand"
+about "The Tenant system sends the rent to the Ledger every night, but a person types repairs into the Work order and copies costs into the Ledger by hand."
+
+zone "Rental"
+  service tenant "Tenant system" "from 1998" icon server
+  store repairs "Repairs list" "Excel" icon excel
+zone "Service"
+  store order "Work order" "paper" icon clipboard
+zone "Finance"
+  service ledger "Ledger" "rent arrives nightly" icon receipt
+
+tenant -> ledger "RENT" async
+repairs -> order "TYPED" focal "Repairs are typed by hand"
+order -> ledger "COPIED" focal "Costs are copied by hand"
+footer "Payment file" "Finance, link not known" icon file

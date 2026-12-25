@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How systems connect to the ferry data platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1390px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 1112px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">DP integration</p>
+<h1>How systems connect to the ferry data platform</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1112 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ferry-title ferry-desc">
+<title id="ferry-title">How systems connect to the ferry data platform</title>
+<desc id="ferry-desc">Three sources enter the platform only through the Ingest gateway, and three consumers read from the lake and the warehouse.</desc>
+<defs><marker id="ferry-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="236" y="24" width="596" height="320" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="248" y="41" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">DATA PLATFORM</text>
+<path d="M 184,88 L 200,88 Q 208,88 208,96 L 208,164 Q 208,172 216,172 L 252,172" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<line x1="184" y1="192" x2="252" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<path d="M 184,296 L 200,296 Q 208,296 208,288 L 208,220 Q 208,212 216,212 L 252,212" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<line x1="420" y1="192" x2="464" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<line x1="600" y1="192" x2="648" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<path d="M 816,172 L 868,172 Q 876,172 876,164 L 876,96 Q 876,88 884,88 L 912,88" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<line x1="816" y1="192" x2="912" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<path d="M 532,224 L 532,288 Q 532,296 540,296 L 912,296" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ferry-arrow)"/>
+<rect x="165" y="124" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="183" y="133" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REST</text>
+<rect x="196" y="174" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="214" y="183" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MQTT</text>
+<rect x="165" y="248" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="183" y="257" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SFTP</text>
+<rect x="883" y="124" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="915" y="133" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WEBSOCKET</text>
+<rect x="842" y="199" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="860" y="208" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ODBC</text>
+<rect x="706" y="277" width="24" height="12" rx="2" fill="#f5f5f5"/>
+<text x="718" y="286" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">S3</text>
+<rect x="24" y="56" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="56" width="160" height="64" rx="6" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="6,4"/><path d="M 42.17 95.5 L 42.17 82.17 A 1.67 1.67 0 0 1 43.83 80.5 L 52.17 80.5 A 1.67 1.67 0 0 1 53.83 82.17 L 53.83 95.5 L 51.33 93.83 L 49.67 95.5 L 48 93.83 L 46.33 95.5 L 44.67 93.83 L 42.17 95.5 M 45.5 83.83 L 50.5 83.83 M 45.5 87.17 L 50.5 87.17 M 48.83 90.5 L 50.5 90.5" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="68" y="93" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Ticket system</text>
+<rect x="24" y="160" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="160" width="160" height="64" rx="6" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="6,4"/><path d="M 53.3 198.13 A 7.5 7.5 0 1 0 42.7 198.13 M 50.95 195.78 A 4.17 4.17 0 1 0 45.05 195.78 M 47.17 192.83 A 0.83 0.83 0 1 0 48.83 192.83 A 0.83 0.83 0 1 0 47.17 192.83" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="68" y="197" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Ship sensors</text>
+<rect x="24" y="264" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="24" y="264" width="160" height="64" rx="6" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="6,4"/><path d="M 50.5 288.5 L 50.5 291.83 A 0.83 0.83 0 0 0 51.33 292.67 L 54.67 292.67 M 53 300.17 L 47.17 300.17 A 1.67 1.67 0 0 1 45.5 298.5 L 45.5 290.17 A 1.67 1.67 0 0 1 47.17 288.5 L 50.5 288.5 L 54.67 292.67 L 54.67 298.5 A 1.67 1.67 0 0 1 53 300.17 M 51.33 300.17 L 51.33 301.83 A 1.67 1.67 0 0 1 49.67 303.5 L 43.83 303.5 A 1.67 1.67 0 0 1 42.17 301.83 L 42.17 293.5 A 1.67 1.67 0 0 1 43.83 291.83 L 45.5 291.83" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="68" y="301" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Weather files</text>
+<rect x="252" y="160" width="168" height="64" rx="6" fill="#f5f5f5"/><rect x="252" y="160" width="168" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><path d="M 276.83 192 L 276.83 192.01 M 268.5 199.5 L 283.5 199.5 M 270.17 199.5 L 270.17 186.17 A 1.67 1.67 0 0 1 271.83 184.5 L 276.83 184.5 M 280.17 193.25 L 280.17 199.5 M 283.5 187.83 L 277.67 187.83 M 280.17 185.33 L 277.67 187.83 L 280.17 190.33" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="296" y="197" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Ingest gateway</text>
+<rect x="464" y="160" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><path d="M 481.33 187.83 A 6.67 3.33 0 1 0 494.67 187.83 A 6.67 3.33 0 1 0 481.33 187.83 M 481.33 187.83 C 481.33 188.38 481.41 188.93 481.55 189.48 L 483.83 197.83 C 484.25 199.08 485.7 199.5 488 199.5 C 490.3 199.5 491.75 199.08 492.17 197.83 C 492.44 197 493.21 194.22 494.45 189.48 A 6.21 6.21 0 0 0 494.67 187.83" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="508" y="197" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data lake</text>
+<rect x="648" y="160" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><path d="M 664.5 199.5 L 664.5 188.67 L 672 185.33 L 679.5 188.67 L 679.5 199.5 M 672.83 192.83 L 676.17 192.83 L 676.17 199.5 L 667.83 199.5 L 667.83 194.5 L 672.83 194.5 M 672.83 199.5 L 672.83 192 A 0.83 0.83 0 0 0 672 191.17 L 670.33 191.17 A 0.83 0.83 0 0 0 669.5 192 L 669.5 194.5" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="692" y="197" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data warehouse</text>
+<rect x="912" y="56" width="176" height="64" rx="16" fill="#f5f5f5"/><rect x="912" y="56" width="176" height="64" rx="16" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><path d="M 928.5 82.17 A 0.83 0.83 0 0 1 929.33 81.33 L 942.67 81.33 A 0.83 0.83 0 0 1 943.5 82.17 L 943.5 90.5 A 0.83 0.83 0 0 1 942.67 91.33 L 929.33 91.33 A 0.83 0.83 0 0 1 928.5 90.5 L 928.5 82.17 M 931.83 94.67 L 940.17 94.67 M 933.5 91.33 L 933.5 94.67 M 938.5 91.33 L 938.5 94.67" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="956" y="93" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Harbour screens</text>
+<rect x="912" y="160" width="176" height="64" rx="16" fill="#f5f5f5"/><rect x="912" y="160" width="176" height="64" rx="16" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><path d="M 933.5 186.17 L 931.83 186.17 A 1.67 1.67 0 0 0 930.17 187.83 L 930.17 197.83 A 1.67 1.67 0 0 0 931.83 199.5 L 940.17 199.5 A 1.67 1.67 0 0 0 941.83 197.83 L 941.83 187.83 A 1.67 1.67 0 0 0 940.17 186.17 L 938.5 186.17 M 933.5 186.17 A 1.67 1.67 0 0 1 935.17 184.5 L 936.83 184.5 A 1.67 1.67 0 0 1 938.5 186.17 A 1.67 1.67 0 0 1 936.83 187.83 L 935.17 187.83 A 1.67 1.67 0 0 1 933.5 186.17 M 933.5 196.17 L 933.5 192 M 936 196.17 L 936 195.33 M 938.5 196.17 L 938.5 193.67" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="956" y="197" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Finance reports</text>
+<rect x="912" y="264" width="176" height="64" rx="16" fill="#f5f5f5"/><rect x="912" y="264" width="176" height="64" rx="16" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><path d="M 930.17 291.83 A 3.33 3.33 0 1 0 936.83 291.83 A 3.33 3.33 0 1 0 930.17 291.83 M 928.5 303.5 L 928.5 301.83 A 3.33 3.33 0 0 1 931.83 298.5 L 935.17 298.5 A 3.33 3.33 0 0 1 938.5 301.83 L 938.5 303.5 M 939.33 288.61 A 3.33 3.33 0 0 1 939.33 295.07 M 943.5 303.5 L 943.5 301.83 A 3.33 3.33 0 0 0 941 298.63" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="956" y="301" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Research group</text>
+<text x="336" y="243" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The only way in</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

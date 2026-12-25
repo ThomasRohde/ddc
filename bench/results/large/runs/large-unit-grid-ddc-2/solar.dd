@@ -1,0 +1,6 @@
+unit-grid "9 of the 37 homes with solar panels also have a battery"
+about "Of 100 households in our street, 37 have solar panels, and 9 of those 37 also have a battery."
+unit "households"
+
+# ddc can mark only one square as focal: finish.py marks all 9 and adds the key.
+filled 37 "With solar panels"

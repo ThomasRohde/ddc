@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How a bakery improves its bread</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 895px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 716px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Loop</p>
+<h1>How a bakery improves its bread</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 716 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bakery-title bakery-desc">
+<title id="bakery-title">How a bakery improves its bread</title>
+<desc id="bakery-desc">A cycle of four stations, from baking a batch to changing the recipe and back again, where each station writes to the recipe book.</desc>
+<defs><marker id="bakery-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<path d="M 412,69.4 A 220,176 0 0 1 543.94,199" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#bakery-arrow)"/>
+<path d="M 544.26,264 A 220,176 0 0 1 413,394.07" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#bakery-arrow)"/>
+<path d="M 244,394.6 A 220,176 0 0 1 112.06,265" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#bakery-arrow)"/>
+<path d="M 111.74,200 A 220,176 0 0 1 243,69.93" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#bakery-arrow)"/>
+<line x1="328" y1="88" x2="328" y2="184" class="spoke" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bakery-arrow)"/>
+<line x1="464" y1="232" x2="408" y2="232" class="spoke" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bakery-arrow)"/>
+<line x1="328" y1="376" x2="328" y2="280" class="spoke" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bakery-arrow)"/>
+<line x1="192" y1="232" x2="248" y2="232" class="spoke" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bakery-arrow)"/>
+<rect x="244" y="24" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="328" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bake a batch</text>
+<rect x="464" y="200" width="168" height="64" rx="6" fill="#f5f5f5"/><rect x="464" y="200" width="168" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="548" y="237" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ask the customers</text>
+<rect x="244" y="376" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="328" y="413" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Choose one change</text>
+<rect x="24" y="200" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="108" y="237" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Change the recipe</text>
+<rect x="252" y="188" width="152" height="88" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/><text x="328" y="237" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Recipe book</text>
+<text x="558" y="283" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">The station that we</text>
+<text x="558" y="298" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif">often forget</text>
+<line x1="24" y1="464" x2="692" y2="464" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="489" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="486" x2="124" y2="486" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bakery-arrow)"/>
+<text x="132" y="490" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Writes to the centre</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

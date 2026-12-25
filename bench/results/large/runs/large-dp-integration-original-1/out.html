@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferry company data platform · DP integration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1200px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">DP integration</p>
+    <h1>Every feed boards through one ingest gateway</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Ferry company data platform</title>
+        <desc id="out-desc">Ticket system, ship sensors and weather files enter the platform only through the ingest gateway, which fills the data lake; the lake loads the warehouse, and the two stores serve harbour screens, finance reports and the research group.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <g id="ico-ticket" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-9-6H9V-2a2 2 0 0 0 0 4V6H-9V2a2 2 0 0 0 0-4ZM3-6V-3M3-1V1M3 3V6"/></g><g id="ico-sensor" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="0" r="2"/><path d="M-4-4a5.6 5.6 0 0 0 0 8M4-4a5.6 5.6 0 0 1 0 8M-7-7a10 10 0 0 0 0 14M7-7a10 10 0 0 1 0 14"/></g><g id="ico-cloud" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-5 5H5a3.5 3.5 0 0 0 .6-7A5.5 5.5 0 0 0-5-3a4 4 0 0 0 0 8Z"/></g><g id="ico-screen" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-9-7H9V4H-9ZM0 4V8M-4 8H4"/></g><g id="ico-chart" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-8 8H8M-6 8V1H-3V8M-1 8V-7H2V8M4 8V-3H7V8"/></g><g id="ico-flask" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-3-8H3M-2-8V-2L-7 7H7L2-2V-8M-4.5 3H4.5"/></g><g id="ico-db" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="-5" rx="7" ry="3"/><path d="M-7-5V5c0 4 14 4 14 0V-5M-7 0c0 4 14 4 14 0"/></g><g id="ico-wh" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 9V-3L0-9L10-3V9ZM-5 9V1H5V9M-5 5H5"/></g><g id="ico-gate" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3-10H10V10H3M-10 0H4M0-4L4 0L0 4"/></g>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Deviations from the type formulas: one focal element, because the Ingest gateway is the subject;
+     the gateway spans all three source rows so every inbound wire is straight; zone height and viewBox height
+     are trimmed to three rows, with no footer services in the brief.
+     Assumed, not in the brief: lake loads warehouse; warehouse serves WebSocket and ODBC; lake serves S3.
+     Skin: shipped default. -->
+<rect x="260" y="72" width="696" height="280" rx="8" fill="rgba(45,49,66,0.025)" stroke="rgba(45,49,66,0.32)"/>
+<line x1="200" y1="124" x2="332" y2="124" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="280" y="104" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="296" y="113" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REST</text>
+<line x1="200" y1="212" x2="332" y2="212" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="280" y="192" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="296" y="201" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MQTT</text>
+<line x1="200" y1="300" x2="332" y2="300" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="280" y="280" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="296" y="289" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SFTP</text>
+<line x1="532" y1="300" x2="684" y2="300" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="590" y="280" width="36" height="12" rx="2" fill="#f5f5f5"/><text x="608" y="289" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+<line x1="784" y1="268" x2="784" y2="228" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="796" y="242" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="812" y="251" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOAD</text>
+<line x1="884" y1="124" x2="1000" y2="124" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="890" y="104" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="920" y="113" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WEBSOCKET</text>
+<line x1="884" y1="212" x2="1000" y2="212" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="904" y="192" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="920" y="201" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ODBC</text>
+<line x1="884" y1="300" x2="1000" y2="300" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="910" y="280" width="20" height="12" rx="2" fill="#f5f5f5"/><text x="920" y="289" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">S3</text>
+<rect x="548" y="66" width="120" height="12" rx="2" fill="#f5f5f5"/>
+<text x="608" y="75" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">DATA PLATFORM</text>
+<text x="120" y="75" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">SOURCES</text>
+<text x="1080" y="75" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CONSUMERS</text>
+<rect x="40" y="92" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="40" y="92" width="160" height="64" rx="6" fill="rgba(79,93,117,0.06)" stroke="#5a6580" stroke-width="1"/>
+<use href="#ico-ticket" transform="translate(64 124)" style="color:#4f5d75"/>
+<text x="132" y="128" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ticket system</text>
+<rect x="40" y="180" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="40" y="180" width="160" height="64" rx="6" fill="rgba(79,93,117,0.06)" stroke="#5a6580" stroke-width="1"/>
+<use href="#ico-sensor" transform="translate(64 212)" style="color:#4f5d75"/>
+<text x="132" y="216" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ship sensors</text>
+<rect x="40" y="268" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="40" y="268" width="160" height="64" rx="6" fill="rgba(79,93,117,0.06)" stroke="#5a6580" stroke-width="1"/>
+<use href="#ico-cloud" transform="translate(64 300)" style="color:#4f5d75"/>
+<text x="132" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Weather files</text>
+<rect x="1000" y="92" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="1000" y="92" width="160" height="64" rx="6" fill="rgba(79,93,117,0.06)" stroke="#5a6580" stroke-width="1"/>
+<use href="#ico-screen" transform="translate(1024 124)" style="color:#4f5d75"/>
+<text x="1092" y="128" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Harbour screens</text>
+<rect x="1000" y="180" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="1000" y="180" width="160" height="64" rx="6" fill="rgba(79,93,117,0.06)" stroke="#5a6580" stroke-width="1"/>
+<use href="#ico-chart" transform="translate(1024 212)" style="color:#4f5d75"/>
+<text x="1092" y="216" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Finance reports</text>
+<rect x="1000" y="268" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="1000" y="268" width="160" height="64" rx="6" fill="rgba(79,93,117,0.06)" stroke="#5a6580" stroke-width="1"/>
+<use href="#ico-flask" transform="translate(1024 300)" style="color:#4f5d75"/>
+<text x="1092" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Research group</text>
+<rect x="332" y="92" width="200" height="240" rx="6" fill="#f5f5f5"/><rect x="332" y="92" width="200" height="240" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<use href="#ico-gate" transform="translate(432 180)" style="color:#bf4520"/>
+<text x="432" y="216" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ingest gateway</text>
+<text x="432" y="236" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="middle">the only way in</text>
+<rect x="684" y="92" width="200" height="136" rx="6" fill="#f5f5f5"/><rect x="684" y="92" width="200" height="136" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<use href="#ico-wh" transform="translate(784 140)" style="color:#4f5d75"/>
+<text x="784" y="176" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Data warehouse</text>
+<rect x="684" y="268" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="684" y="268" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<use href="#ico-db" transform="translate(716 300)" style="color:#4f5d75"/>
+<text x="796" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Data lake</text>
+<line x1="40" y1="384" x2="1160" y2="384" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="407" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<rect x="128" y="398" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/>
+<text x="152" y="407" fill="#4f5d75" font-size="8" font-family="'Geist', system-ui, sans-serif">Subject: single entry point</text>
+<rect x="320" y="398" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142"/>
+<text x="344" y="407" fill="#4f5d75" font-size="8" font-family="'Geist', system-ui, sans-serif">Platform store</text>
+<rect x="464" y="398" width="16" height="12" rx="2" fill="rgba(79,93,117,0.06)" stroke="#5a6580"/>
+<text x="488" y="407" fill="#4f5d75" font-size="8" font-family="'Geist', system-ui, sans-serif">Source or consumer</text>
+<line x1="624" y1="404" x2="656" y2="404" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="664" y="407" fill="#4f5d75" font-size="8" font-family="'Geist', system-ui, sans-serif">Inbound path via the gateway</text>
+<line x1="832" y1="404" x2="864" y2="404" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="872" y="407" fill="#4f5d75" font-size="8" font-family="'Geist', system-ui, sans-serif">Load and serve</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

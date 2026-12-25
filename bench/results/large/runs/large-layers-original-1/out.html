@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green roof · The drain mat stores the rain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 960px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 880px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Layer stack · Top to bottom</p>
+    <h1>Green roof · The drain mat stores the rain</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 880 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Green roof · The drain mat stores the rain</title>
+        <desc id="out-desc">Seven green roof layers from plants down to the wood deck; the soil is 10 cm deep, and the drain mat, the fourth layer, stores the rain.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Plants -->
+        <rect x="40" y="40" width="800" height="64" fill="#f5f5f5"/>
+        <text x="64" y="77" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">1</text>
+        <text x="120" y="78" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Plants</text>
+        <!-- Soil -->
+        <rect x="40" y="104" width="800" height="64" fill="#ececec"/>
+        <line x1="40" y1="104" x2="840" y2="104" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="64" y="141" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">2</text>
+        <text x="120" y="142" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Soil</text>
+        <text x="816" y="141" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10 cm</text>
+        <!-- Filter cloth -->
+        <rect x="40" y="168" width="800" height="64" fill="#f5f5f5"/>
+        <line x1="40" y1="168" x2="840" y2="168" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="64" y="205" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">3</text>
+        <text x="120" y="206" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Filter cloth</text>
+        <!-- Drain mat -->
+        <rect x="40" y="232" width="800" height="64" fill="rgba(191,69,32,0.08)"/>
+        <text x="64" y="269" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">4</text>
+        <text x="120" y="270" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Drain mat</text>
+        <text x="816" y="269" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">stores the rain</text>
+        <!-- Root barrier -->
+        <rect x="40" y="296" width="800" height="64" fill="#f5f5f5"/>
+        <text x="64" y="333" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">5</text>
+        <text x="120" y="334" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Root barrier</text>
+        <!-- Waterproof sheet -->
+        <rect x="40" y="360" width="800" height="64" fill="#ececec"/>
+        <line x1="40" y1="360" x2="840" y2="360" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="64" y="397" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">6</text>
+        <text x="120" y="398" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Waterproof sheet</text>
+        <!-- Wood deck -->
+        <rect x="40" y="424" width="800" height="64" fill="#f5f5f5"/>
+        <line x1="40" y1="424" x2="840" y2="424" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="64" y="461" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">7</text>
+        <text x="120" y="462" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Wood deck</text>
+        <!-- Outer silhouette, then the focal outline on top -->
+        <path d="M 40 40 H 840 V 488 H 40 Z" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="40" y="232" width="800" height="64" fill="none" stroke="#bf4520" stroke-width="2"/>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

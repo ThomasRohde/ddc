@@ -1,0 +1,19 @@
+data-flow "Weekly newsletter: from club news to open rate"
+about "The Reporter collects club news, the Editor writes articles and checks the names, and the Office sends the newsletter."
+
+stage collect "Collect"
+stage prepare "Prepare"
+stage send "Send"
+
+lane "Reporter"
+  task gather "Collect club news" at collect tool "Web form" in "Club news" out "Raw notes"
+lane "Editor" code "Writing"
+  task write "Write articles" at prepare tool "Text editor" in "Raw notes" out "Articles"
+lane "Editor" code "Checking"
+  task check "Check the names" at prepare in "Articles, Member list" out "Articles" focal "Names must match the Member list"
+lane "Office"
+  task mail "Send newsletter" at send tool "Mailchimp" in "Articles" out "Open rate"
+
+gather -> write "Raw notes"
+write -> check "Articles"
+check -> mail "Articles"

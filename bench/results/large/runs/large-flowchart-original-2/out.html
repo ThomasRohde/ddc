@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What to do when the smoke alarm sounds</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', system-ui, sans-serif;
+      background: #f5f5f5; color: #2d3142; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 960px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15;
+      margin: 0 0 0.5rem 5.26%;
+    }
+    svg { width: 100%; min-width: 760px; display: block; }
+    .name { font: 600 12px 'Geist', system-ui, sans-serif; fill: #2d3142; text-anchor: middle; }
+    .lab { font: 400 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; fill: #4f5d75; text-anchor: middle; }
+    .key { font: 400 9px 'Geist', system-ui, sans-serif; fill: #4f5d75; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>What to do when the smoke alarm sounds</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 760 744" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">What to do when the smoke alarm sounds</title>
+        <desc id="out-desc">If you see smoke or fire, leave the house and call the fire service; if not, change a low battery, or clean the alarm and replace it if it sounds again.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Connectors -->
+        <g fill="none" stroke="#4f5d75" stroke-width="1.2">
+          <line x1="140" y1="88" x2="140" y2="120" marker-end="url(#arrow)"/>
+          <line x1="140" y1="216" x2="140" y2="256" marker-end="url(#arrow)"/>
+          <line x1="140" y1="352" x2="140" y2="392" marker-end="url(#arrow)"/>
+          <line x1="140" y1="440" x2="140" y2="472" marker-end="url(#arrow)"/>
+          <path d="M 140 568 V 624 Q 140 632 148 632 H 560" marker-end="url(#arrow)"/>
+          <line x1="240" y1="304" x2="320" y2="304" marker-end="url(#arrow)"/>
+          <line x1="240" y1="520" x2="320" y2="520" marker-end="url(#arrow)"/>
+          <line x1="480" y1="168" x2="560" y2="168" marker-end="url(#arrow)"/>
+          <line x1="640" y1="192" x2="640" y2="608" marker-end="url(#arrow)"/>
+          <line x1="480" y1="304" x2="640" y2="304"/>
+          <line x1="480" y1="520" x2="640" y2="520"/>
+        </g>
+        <line x1="240" y1="168" x2="320" y2="168" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <circle cx="640" cy="304" r="4" fill="#2d3142"/>
+        <circle cx="640" cy="520" r="4" fill="#2d3142"/>
+
+        <!-- Branch labels -->
+        <rect x="264" y="148" width="32" height="12" rx="2" fill="#f5f5f5"/><text class="lab" x="280" y="157" style="fill:#bf4520">YES</text>
+        <rect x="264" y="284" width="32" height="12" rx="2" fill="#f5f5f5"/><text class="lab" x="280" y="293">YES</text>
+        <rect x="264" y="500" width="32" height="12" rx="2" fill="#f5f5f5"/><text class="lab" x="280" y="509">YES</text>
+        <rect x="148" y="228" width="20" height="12" rx="2" fill="#f5f5f5"/><text class="lab" x="158" y="237">NO</text>
+        <rect x="148" y="364" width="20" height="12" rx="2" fill="#f5f5f5"/><text class="lab" x="158" y="373">NO</text>
+        <rect x="148" y="588" width="20" height="12" rx="2" fill="#f5f5f5"/><text class="lab" x="158" y="597">NO</text>
+
+        <!-- Start and end -->
+        <rect x="60" y="40" width="160" height="48" rx="20" fill="#efeff0" stroke="#4f5d75"/><text class="name" x="140" y="68">The alarm sounds</text>
+        <rect x="560" y="608" width="160" height="48" rx="20" fill="#efeff0" stroke="#4f5d75"/><text class="name" x="640" y="636">End</text>
+
+        <!-- Decisions -->
+        <g fill="#ffffff" stroke="#2d3142">
+          <polygon points="140,120 240,168 140,216 40,168"/>
+          <polygon points="140,256 240,304 140,352 40,304"/>
+          <polygon points="140,472 240,520 140,568 40,520"/>
+        </g>
+        <text class="name" x="140" y="165">Do you see</text><text class="name" x="140" y="180">smoke or fire?</text>
+        <text class="name" x="140" y="301">Is the</text><text class="name" x="140" y="316">battery low?</text>
+        <text class="name" x="140" y="517">Does it</text><text class="name" x="140" y="532">sound again?</text>
+
+        <!-- Steps -->
+        <rect x="320" y="144" width="160" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="320" y="144" width="160" height="48" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.4"/><text class="name" x="400" y="172">Leave the house</text>
+        <rect x="560" y="144" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142"/><text class="name" x="640" y="172">Call the fire service</text>
+        <rect x="320" y="280" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142"/><text class="name" x="400" y="308">Change the battery</text>
+        <rect x="60" y="392" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142"/><text class="name" x="140" y="420">Clean the alarm</text>
+        <rect x="320" y="496" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142"/><text class="name" x="400" y="524">Replace the alarm</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="688" x2="720" y2="688" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="40" y="704" width="24" height="12" rx="6" fill="#efeff0" stroke="#4f5d75"/><text class="key" x="72" y="713">Start or end</text>
+        <polygon points="184,710 196,704 208,710 196,716" fill="#ffffff" stroke="#2d3142"/><text class="key" x="216" y="713">Question</text>
+        <rect x="320" y="704" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142"/><text class="key" x="352" y="713">Step</text>
+        <rect x="440" y="704" width="24" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.4"/><text class="key" x="472" y="713">Most important step</text>
+        <circle cx="636" cy="710" r="4" fill="#2d3142"/><text class="key" x="648" y="713">Paths join</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

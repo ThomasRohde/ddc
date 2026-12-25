@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canteen waste · Treemap</title>
+  <!-- Uses the shipped default diagram-design skin; can be restyled on request. -->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #f5f5f5;
+      --color-ink:    #2d3142;
+      --color-muted:  #4f5d75;
+      --font-sans:    'Geist', system-ui, sans-serif;
+      --font-serif:   'Instrument Serif', serif;
+      --font-mono:    'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    /* 4% inset lines the header up with the plot's left edge (x=40 of 1000) */
+    header { padding-left: 4%; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <p class="eyebrow">Canteen waste · one week</p>
+      <h1>Bread is 27% of our waste, and the easiest to save</h1>
+    </header>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">Canteen waste in one week, by weight</title>
+      <desc id="out-desc">Of 200 kg of canteen waste in one week, vegetables are 86 kg, bread 54 kg, meat 28 kg, paper 20 kg and plastic 12 kg; bread is the easiest to save.</desc>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Squarified on a 4px grid with 4px gutters; every cell is within 2.3%
+           (relative) of its true share. -->
+
+      <!-- Vegetables -->
+      <rect x="40" y="40" width="388" height="380" rx="2" data-share="43" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="56" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Vegetables</text>
+      <text x="56" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">86 kg · 43%</text>
+
+      <!-- Bread: focal -->
+      <rect x="432" y="40" width="244" height="380" rx="2" data-share="27" fill="rgba(191,69,32,0.16)" stroke="#bf4520" stroke-width="1.5"/>
+      <text x="448" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Bread</text>
+      <text x="448" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">54 kg · 27%</text>
+
+      <!-- Meat -->
+      <rect x="680" y="40" width="276" height="172" rx="2" data-share="14" fill="rgba(45,49,66,0.12)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="696" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Meat</text>
+      <text x="696" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">28 kg · 14%</text>
+
+      <!-- Paper -->
+      <rect x="680" y="216" width="172" height="204" rx="2" data-share="10" fill="rgba(45,49,66,0.08)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="696" y="244" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Paper</text>
+      <text x="696" y="264" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">20 kg · 10%</text>
+
+      <!-- Plastic -->
+      <rect x="856" y="216" width="100" height="204" rx="2" data-share="6" fill="rgba(45,49,66,0.04)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="872" y="244" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Plastic</text>
+      <text x="872" y="264" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">12 kg · 6%</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="448" x2="956" y2="448" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="466" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+      <text x="956" y="466" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="end">AREA = WEIGHT · 200 KG TOTAL</text>
+
+      <rect x="40" y="478" width="16" height="10" rx="2" fill="rgba(191,69,32,0.16)" stroke="#bf4520" stroke-width="1"/>
+      <text x="64" y="487" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Bread · easiest to save</text>
+      <rect x="240" y="478" width="16" height="10" rx="2" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="264" y="487" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Other waste · stronger contrast is larger</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+streamgraph "Older visitors to the pool grew from 9,000 to 24,000"
+about "Yearly swimming pool visitors from 2019 to 2025: all groups fell in 2020 and recovered, but older people grew most, from 9 to 24 thousand."
+unit "thousand visitors"
+columns "2019" "2020" "2021" "2022" "2023" "2024" "2025"
+
+series "Children" 30 12 18 27 31 33 34
+series "Adults" 42 15 22 35 38 40 41
+series "Clubs" 14 3 6 12 15 17 18
+series "Older people" 9 2 4 9 13 18 24 focal "1 in 5 visitors, up from 1 in 10"

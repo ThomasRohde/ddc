@@ -1,0 +1,16 @@
+sequence "How a phone connects to a hotel network"
+about "The access point sends the phone to a login page, which asks the hotel system if the guest is there before the connection opens."
+
+input guest "Guest" icon user
+input phone "Phone" icon phone
+service ap "Access point" icon wifi
+service login "Login page" icon browser
+store hotel "Hotel system" icon database
+
+phone -> ap "Ask to connect"
+ap -> phone "Go to login" return
+guest -> phone "Enter room no."
+phone -> login "Room number"
+login -> hotel "Guest here?" focal "Only a known guest gets a connection"
+hotel -> login "Confirmed" return
+login -> ap "Open access"

@@ -1,0 +1,9 @@
+treemap "Canteen waste in one week: 200 kg"
+about "Of 200 kg of canteen waste in one week, vegetables are 86 kg and bread is 54 kg; bread is the easiest to save."
+unit "kg"
+
+part "Vegetables" 86
+part "Bread" 54 focal "The easiest to save"
+part "Meat" 28
+part "Paper" 20
+part "Plastic" 12

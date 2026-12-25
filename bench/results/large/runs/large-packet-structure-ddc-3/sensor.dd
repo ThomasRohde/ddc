@@ -1,0 +1,11 @@
+packet-structure "Radio sensor message"
+about "A radio sensor message has 96 bits in three rows of 32 bits, and ends with a 16-bit checksum."
+bits 32
+
+field "Version" 4
+field "Type" 4
+field "Battery" 8
+field "Sensor number" 16
+field "Time" 32
+field "Temperature" 16
+field "Checksum" 16 focal "The last 16 of the 96 bits"

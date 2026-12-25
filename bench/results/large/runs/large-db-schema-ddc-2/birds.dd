@@ -1,0 +1,17 @@
+db-schema "Bird count schema"
+about "Each sighting refers to one observer and one species."
+
+table observers "observers"
+  column id "uuid" key
+  column name "text" required
+  column email "text" required unique
+table sightings "sightings"
+  column id "bigint" key
+  column observer_id "uuid" required references observers id
+  column species_code "varchar(6)" required references species code
+  column amount "int4" required
+  column seen_at "timestamptz" required
+  index "seen_at"
+table species "species"
+  column code "varchar(6)" key
+  column common_name "text" required

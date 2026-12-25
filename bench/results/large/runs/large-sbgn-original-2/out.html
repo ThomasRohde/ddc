@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethanol becomes acetaldehyde · SBGN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">SBGN · process description</p>
+    <h1>Ethanol becomes acetaldehyde</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 512" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-labelledby="out-title out-desc" data-diagram="sbgn">
+        <title id="out-title">Ethanol becomes acetaldehyde</title>
+        <desc id="out-desc">In the liver cytosol, one reaction consumes ethanol and NAD+ and produces acetaldehyde and NADH; alcohol dehydrogenase catalyses it, and fomepizole inhibits alcohol dehydrogenase.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="catalysis" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><circle cx="5" cy="5" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/></marker>
+          <marker id="inhibition" markerWidth="6" markerHeight="12" refX="5" refY="6" orient="auto"><rect x="2" y="4" width="4" height="4" fill="#f5f5f5"/><rect x="1" y="0" width="1.4" height="12" fill="#4f5d75"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <rect data-kind="compartment" data-compartment-id="cyt" data-role="bounds"
+              x="40" y="24" width="880" height="416" rx="8" fill="#f5f5f5" stroke="rgba(45,49,66,0.40)" stroke-width="1"/>
+        <rect x="56" y="16" width="112" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="112" y="27" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">LIVER · CYTOSOL</text>
+
+        <!-- Arcs behind glyphs -->
+        <path data-kind="consumption" data-from="etoh" data-to="v1" d="M 240,168 H 352 Q 360,168 360,176 V 216 Q 360,224 368,224 H 464" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="consumption" data-from="nad" data-to="v1" d="M 240,296 H 352 Q 360,296 360,288 V 248 Q 360,240 368,240 H 464" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="production" data-from="v1" data-to="acald" d="M 496,224 H 592 Q 600,224 600,216 V 176 Q 600,168 608,168 H 720" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="production" data-from="v1" data-to="nadh" d="M 496,240 H 592 Q 600,240 600,248 V 288 Q 600,296 608,296 H 720" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-kind="modulation" data-from="adh" data-to="v1" d="M 480,128 V 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#catalysis)"/>
+        <path data-kind="modulation" data-from="fome" data-to="v1" d="M 480,336 V 248" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#inhibition)"/>
+        <rect x="488" y="160" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="518" y="169" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">CATALYSIS</text>
+        <rect x="488" y="300" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="518" y="309" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">INHIBITION</text>
+        <g data-kind="macromolecule" data-entity-id="etoh" data-compartment="cyt">
+          <rect data-role="bounds" x="80" y="136" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="160" y="164" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ethanol</text>
+          <text x="160" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">substrate</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="nad" data-compartment="cyt">
+          <rect data-role="bounds" x="80" y="264" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="160" y="292" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">NAD+</text>
+          <text x="160" y="308" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cofactor</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="acald" data-compartment="cyt">
+          <rect data-role="bounds" x="720" y="136" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="800" y="164" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Acetaldehyde</text>
+          <text x="800" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">product</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="nadh" data-compartment="cyt">
+          <rect data-role="bounds" x="720" y="264" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="800" y="292" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">NADH</text>
+          <text x="800" y="308" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">reduced cofactor</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="adh" data-compartment="cyt">
+          <rect data-role="bounds" x="400" y="64" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="480" y="92" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Alcohol dehydrogenase</text>
+          <text x="480" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">enzyme, ADH</text>
+        </g>
+        <g data-kind="macromolecule" data-entity-id="fome" data-compartment="cyt">
+          <rect data-role="bounds" x="400" y="336" width="160" height="64" rx="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="480" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Fomepizole</text>
+          <text x="480" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">inhibits ADH</text>
+        </g>
+        <!-- Focal process -->
+        <g data-kind="process" data-process-id="v1" data-compartment="cyt">
+          <rect data-role="bounds" x="464" y="216" width="32" height="32" rx="2" fill="#f5f5f5"/>
+          <rect x="464" y="216" width="32" height="32" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        </g>
+        <text x="504" y="264" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Ethanol</text>
+        <text x="504" y="279" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', sans-serif">oxidation</text>
+
+        <g data-role="legend">
+          <line x1="40" y1="464" x2="920" y2="464" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+          <text x="40" y="487" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+          <rect x="128" y="477" width="28" height="14" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect x="260" y="478" width="12" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+          <line x1="376" y1="484" x2="404" y2="484" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <line x1="584" y1="484" x2="612" y2="484" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#catalysis)"/>
+          <line x1="720" y1="484" x2="748" y2="484" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#inhibition)"/>
+          <text x="164" y="487" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Molecule</text>
+          <text x="280" y="487" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Reaction</text>
+          <text x="412" y="487" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Consumption / production</text>
+          <text x="620" y="487" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Catalysis</text>
+          <text x="756" y="487" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Inhibition</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

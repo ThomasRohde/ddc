@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How a phone connects to a hotel network</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1210px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 968px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Sequence</p>
+<h1>How a phone connects to a hotel network</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 968 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hotel-title hotel-desc">
+<title id="hotel-title">How a phone connects to a hotel network</title>
+<desc id="hotel-desc">The access point sends the phone to a login page, which asks the hotel system about the guest before the connection opens.</desc>
+<defs><marker id="hotel-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker><marker id="hotel-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="100" y1="88" x2="100" y2="400" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="292" y1="88" x2="292" y2="400" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="484" y1="88" x2="484" y2="400" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="676" y1="88" x2="676" y2="400" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="868" y1="88" x2="868" y2="400" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="480" y="128" width="8" height="48" fill="#f5f5f5"/><rect x="480" y="128" width="8" height="48" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="672" y="248" width="8" height="128" fill="#f5f5f5"/><rect x="672" y="248" width="8" height="128" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="864" y="288" width="8" height="48" fill="#f5f5f5"/><rect x="864" y="288" width="8" height="48" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="480" y="368" width="8" height="28" fill="#f5f5f5"/><rect x="480" y="368" width="8" height="28" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+<line x1="292" y1="132" x2="480" y2="132" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hotel-arrow)"/>
+<line x1="480" y1="172" x2="292" y2="172" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#hotel-arrow)"/>
+<line x1="100" y1="212" x2="292" y2="212" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hotel-arrow)"/>
+<line x1="292" y1="252" x2="672" y2="252" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hotel-arrow)"/>
+<line x1="680" y1="292" x2="864" y2="292" stroke="#bf4520" stroke-width="1.6" marker-end="url(#hotel-arrow1)"/>
+<line x1="864" y1="332" x2="680" y2="332" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#hotel-arrow)"/>
+<line x1="672" y1="372" x2="488" y2="372" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hotel-arrow)"/>
+<rect x="358" y="113" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="384" y="122" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONNECT</text>
+<rect x="350" y="153" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="388" y="162" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GO TO LOGIN</text>
+<rect x="156" y="193" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="194" y="202" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROOM NUMBER</text>
+<rect x="350" y="233" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="388" y="242" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROOM NUMBER</text>
+<rect x="732" y="273" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="770" y="282" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GUEST HERE?</text>
+<rect x="742" y="313" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="774" y="322" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONFIRMED</text>
+<rect x="544" y="353" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="582" y="362" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OPEN ACCESS</text>
+<rect x="24" y="24" width="152" height="64" rx="16" fill="#f5f5f5"/><rect x="24" y="24" width="152" height="64" rx="16" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><path d="M 44.67 51.83 A 3.33 3.33 0 1 0 51.33 51.83 A 3.33 3.33 0 0 0 44.67 51.83 M 43 63.5 L 43 61.83 A 3.33 3.33 0 0 1 46.33 58.5 L 49.67 58.5 A 3.33 3.33 0 0 1 53 61.83 L 53 63.5" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="68" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Guest</text>
+<rect x="216" y="24" width="152" height="64" rx="16" fill="#f5f5f5"/><rect x="216" y="24" width="152" height="64" rx="16" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><path d="M 235 50.17 A 1.67 1.67 0 0 1 236.67 48.5 L 243.33 48.5 A 1.67 1.67 0 0 1 245 50.17 L 245 61.83 A 1.67 1.67 0 0 1 243.33 63.5 L 236.67 63.5 A 1.67 1.67 0 0 1 235 61.83 L 235 50.17 M 239.17 49.33 L 240.83 49.33 M 240 60.17 L 240 60.18" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="260" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Phone</text>
+<rect x="408" y="24" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><path d="M 432 61 L 432.01 61 M 429.64 58.64 A 3.33 3.33 0 0 1 434.36 58.64 M 427.28 56.28 A 6.67 6.67 0 0 1 436.72 56.28 M 424.93 53.93 C 428.83 50.03 435.17 50.03 439.1 53.93" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="452" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Access point</text>
+<rect x="600" y="24" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><path d="M 617.33 52.67 L 630.67 52.67 M 617.33 51 A 1.67 1.67 0 0 1 619 49.33 L 629 49.33 A 1.67 1.67 0 0 1 630.67 51 L 630.67 61 A 1.67 1.67 0 0 1 629 62.67 L 619 62.67 A 1.67 1.67 0 0 1 617.33 61 L 617.33 51 M 620.67 49.33 L 620.67 52.67" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="644" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Login page</text>
+<rect x="792" y="24" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><path d="M 809.33 51 A 6.67 2.5 0 1 0 822.67 51 A 6.67 2.5 0 1 0 809.33 51 M 809.33 51 L 809.33 56 A 6.67 2.5 0 0 0 822.67 56 L 822.67 51 M 809.33 56 L 809.33 61 A 6.67 2.5 0 0 0 822.67 61 L 822.67 56" fill="none" stroke="#2d3142" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/><text x="836" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Hotel system</text>
+<line x1="24" y1="424" x2="944" y2="424" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="449" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="446" x2="124" y2="446" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hotel-arrow)"/>
+<text x="132" y="450" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Request</text>
+<line x1="200" y1="446" x2="228" y2="446" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#hotel-arrow)"/>
+<text x="236" y="450" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Reply</text>
+<line x1="292" y1="446" x2="320" y2="446" stroke="#bf4520" stroke-width="1.6" marker-end="url(#hotel-arrow1)"/>
+<text x="328" y="450" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Only a known guest gets access</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

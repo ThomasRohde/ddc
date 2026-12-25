@@ -1,0 +1,12 @@
+waterfall "Books in the suitcase: 5.8 kg in, 4.3 kg out"
+about "The suitcase weighs 4.0 kg empty and 22.5 kg when packed. Without the books that we have as e-books and one pair of shoes, it weighs 17.0 kg."
+unit "kg"
+
+total "Empty suitcase" 4.0
+change "Clothes" +9.5
+change "Shoes" +3.2
+change "Books" +5.8 focal "4.3 of these 5.8 kg came out again"
+subtotal "Packed" 22.5
+change "Books we have as e-books" -4.3
+change "One pair of shoes" -1.2
+total "Final weight" 17.0

@@ -1,0 +1,17 @@
+polar "Bicycles past our counter by month"
+about "Bicycle counts rise from 11 thousand in December to a high of 46 thousand in June."
+unit "thousand bicycles"
+scale 50
+
+ray "Jan" 12
+ray "Feb" 14
+ray "Mar" 21
+ray "Apr" 30
+ray "May" 41
+ray "Jun" 46 focal "Highest month"
+ray "Jul" 38
+ray "Aug" 40
+ray "Sep" 37
+ray "Oct" 27
+ray "Nov" 17
+ray "Dec" 11

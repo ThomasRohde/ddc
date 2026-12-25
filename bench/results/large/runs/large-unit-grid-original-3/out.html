@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9 of the 37 solar homes in our street also have a battery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 840px; width: 100%; min-width: 0; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0;
+    }
+
+    .eyebrow, h1 { padding: 0 40px; }
+    @media (max-width: 600px) { .eyebrow, h1 { padding: 0; } }
+
+    svg { width: 100%; min-width: 840px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Our street · 100 households</p>
+    <h1>9 of the 37 solar homes in our street also have a battery</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 840 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc" data-unit-grid="true" data-unit-total="100" data-unit-filled="37" data-unit-rows="10" data-unit-columns="10">
+        <title id="out-title">9 of the 37 solar homes in our street also have a battery</title>
+        <desc id="out-desc">Of 100 households, 37 have solar panels: 9 with a battery and 28 without; the other 63 have no solar panels.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text x="40" y="71" fill="#bf4520" font-size="32" font-weight="600" font-family="'Geist', system-ui, sans-serif">9</text>
+        <text x="96" y="58" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Solar panels and battery</text>
+        <text x="96" y="75" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">9 of the 37 homes with solar</text>
+        <line x1="284" y1="60" x2="356" y2="60" stroke="#4f5d75" stroke-width="1"/>
+        <text x="40" y="159" fill="#2d3142" font-size="32" font-weight="600" font-family="'Geist', system-ui, sans-serif">28</text>
+        <text x="96" y="146" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Solar panels, no battery</text>
+        <text x="96" y="163" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">The other 28 of the 37</text>
+        <line x1="284" y1="148" x2="356" y2="148" stroke="#4f5d75" stroke-width="1"/>
+        <text x="40" y="335" fill="#4f5d75" font-size="32" font-weight="600" font-family="'Geist', system-ui, sans-serif">63</text>
+        <text x="96" y="322" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">No solar panels</text>
+        <text x="96" y="339" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">63 of all 100 households</text>
+        <line x1="284" y1="324" x2="356" y2="324" stroke="#4f5d75" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="0" x="364" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="1" x="408" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="2" x="452" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="3" x="496" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="4" x="540" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="5" x="584" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="6" x="628" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="7" x="672" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="8" x="716" y="40" width="40" height="40" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="9" x="760" y="40" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="10" x="364" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="11" x="408" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="12" x="452" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="13" x="496" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="14" x="540" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="15" x="584" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="16" x="628" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="17" x="672" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="18" x="716" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="19" x="760" y="84" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="20" x="364" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="21" x="408" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="22" x="452" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="23" x="496" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="24" x="540" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="25" x="584" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="26" x="628" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="27" x="672" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="28" x="716" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="29" x="760" y="128" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="30" x="364" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="31" x="408" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="32" x="452" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="33" x="496" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="34" x="540" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="35" x="584" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="filled" data-unit-index="36" x="628" y="172" width="40" height="40" rx="2" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="37" x="672" y="172" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="38" x="716" y="172" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="39" x="760" y="172" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="40" x="364" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="41" x="408" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="42" x="452" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="43" x="496" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="44" x="540" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="45" x="584" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="46" x="628" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="47" x="672" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="48" x="716" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="49" x="760" y="216" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="50" x="364" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="51" x="408" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="52" x="452" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="53" x="496" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="54" x="540" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="55" x="584" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="56" x="628" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="57" x="672" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="58" x="716" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="59" x="760" y="260" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="60" x="364" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="61" x="408" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="62" x="452" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="63" x="496" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="64" x="540" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="65" x="584" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="66" x="628" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="67" x="672" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="68" x="716" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="69" x="760" y="304" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="70" x="364" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="71" x="408" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="72" x="452" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="73" x="496" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="74" x="540" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="75" x="584" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="76" x="628" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="77" x="672" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="78" x="716" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="79" x="760" y="348" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="80" x="364" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="81" x="408" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="82" x="452" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="83" x="496" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="84" x="540" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="85" x="584" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="86" x="628" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="87" x="672" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="88" x="716" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="89" x="760" y="392" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="90" x="364" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="91" x="408" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="92" x="452" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="93" x="496" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="94" x="540" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="95" x="584" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="96" x="628" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="97" x="672" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="98" x="716" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <rect data-unit-cell="empty" data-unit-index="99" x="760" y="436" width="40" height="40" rx="2" fill="#ececec" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="800" y="504" text-anchor="end" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">1 square = 1 household, sorted by group, not by address</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

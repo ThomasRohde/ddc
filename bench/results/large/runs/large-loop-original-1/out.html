@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How a bakery improves its bread</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5; --ink: #2d3142; --muted: #4f5d75; --soft: #5a6580;
+      --accent: #bf4520; --accent-tint: rgba(191,69,32,0.08);
+      --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    .frame { width: 100%; max-width: 1120px; min-width: 0; }
+    h1 { color: var(--ink); font: 400 1.75rem/1.15 var(--serif); letter-spacing: -0.02em; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+    .ring { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+    .spoke { fill: none; stroke: var(--soft); stroke-width: 1; stroke-dasharray: 5 4; }
+    .mask { fill: var(--paper); }
+    .station { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .station.focal { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 1.2; }
+    .hub { fill: var(--ink); }
+    .node-name { fill: var(--ink); font: 600 12px var(--sans); text-anchor: middle; }
+    .sublabel { fill: var(--soft); font: 400 9px var(--mono); text-anchor: middle; }
+    .hub-name { fill: var(--paper); font: 600 14px var(--sans); text-anchor: middle; }
+    .hub-sub { fill: var(--paper); font: 400 9px var(--mono); text-anchor: middle; }
+    .arrow-label { fill: var(--soft); font: 400 8px var(--mono); letter-spacing: 0.06em; text-anchor: middle; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <h1>How a bakery improves its bread</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">How a bakery improves its bread</title>
+      <desc id="out-desc">Bake a batch leads to Ask the customers, then Choose one change, then Change the recipe, and then Bake a batch again; every station writes to the central Recipe book, and Ask the customers is highlighted as the station we often forget.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6580"/></marker>
+      </defs>
+      <rect width="960" height="600" fill="#f5f5f5"/>
+
+      <!-- Clockwise ring: arcs on one circle, centre (480,300), r=220 -->
+      <path class="ring" d="M552 92.115 A220 220 0 0 1 697.482 266.813" marker-end="url(#arrow)"/>
+      <path class="ring" d="M697.660 332 A220 220 0 0 1 553.133 507.489" marker-end="url(#arrow)"/>
+      <path class="ring" d="M408 507.885 A220 220 0 0 1 262.518 333.187" marker-end="url(#arrow)"/>
+      <path class="ring" d="M262.340 268 A220 220 0 0 1 406.867 92.511" marker-end="url(#arrow)"/>
+
+      <!-- Dashed write-backs, ending 6px before the hub -->
+      <path class="spoke" d="M480 112 V246" marker-end="url(#arrow-soft)"/>
+      <path class="spoke" d="M628 300 H566" marker-end="url(#arrow-soft)"/>
+      <path class="spoke" d="M480 488 V354" marker-end="url(#arrow-soft)"/>
+      <path class="spoke" d="M332 300 H394" marker-end="url(#arrow-soft)"/>
+
+      <rect class="mask" x="244" y="122" width="72" height="16"/>
+      <text x="280" y="133" class="arrow-label">BEGINS AGAIN</text>
+
+      <rect class="station" x="408" y="48" width="144" height="64" rx="6"/>
+      <text x="480" y="84" class="node-name">Bake a batch</text>
+
+      <rect class="mask" x="628" y="268" width="144" height="64" rx="6"/>
+      <rect class="station focal" x="628" y="268" width="144" height="64" rx="6"/>
+      <text x="700" y="296" class="node-name">Ask the customers</text>
+      <text x="700" y="316" class="sublabel">we often forget this</text>
+
+      <rect class="station" x="408" y="488" width="144" height="64" rx="6"/>
+      <text x="480" y="524" class="node-name">Choose one change</text>
+
+      <rect class="station" x="188" y="268" width="144" height="64" rx="6"/>
+      <text x="260" y="304" class="node-name">Change the recipe</text>
+
+      <rect class="hub" x="400" y="252" width="160" height="96" rx="8"/>
+      <text x="480" y="296" class="hub-name">Recipe book</text>
+      <text x="480" y="316" class="hub-sub">all stations write here</text>
+    </svg>
+    </div>
+  </main>
+</body>
+</html>

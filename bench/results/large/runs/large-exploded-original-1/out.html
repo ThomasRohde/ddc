@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desk lamp, part by part</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1000px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Exploded axonometric</p>
+    <h1>Desk lamp, part by part</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 1296" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Desk lamp, part by part</title>
+        <desc id="out-desc">Exploded view of a desk lamp, bottom to top: base, switch unit, stem, lamp holder, LED plate and shade, with the LED plate marked as the replaceable part.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <g data-exploded data-origin="348 1192" data-gap="132">
+        <line data-role="trace" x1="204" y1="1176" x2="204" y2="216" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/><line data-role="trace" x1="492" y1="1176" x2="492" y2="216" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+        <g data-part="base" data-name="Base" data-rect="-72 -72 72 72 0" data-z="0" data-t="16" data-level="0"><path data-role="silhouette" d="M 204 1176 L 204 1176 L 348 1104 L 348 1104 L 492 1176 L 492 1176 L 492 1192 L 492 1192 L 348 1264 L 348 1264 L 204 1192 L 204 1192 Z" fill="#ffffff"/><path d="M 204 1176 L 204 1176 L 348 1248 L 348 1248 L 348 1264 L 348 1264 L 204 1192 L 204 1192 Z" fill="rgba(45,49,66,0.07)"/><path d="M 348 1248 L 348 1248 L 492 1176 L 492 1176 L 492 1192 L 492 1192 L 348 1264 L 348 1264 Z" fill="rgba(45,49,66,0.15)"/><path d="M 204 1176 L 204 1176 L 348 1248 L 348 1248 L 492 1176 L 492 1176 M 348 1248 L 348 1264" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 204 1176 L 204 1176 L 348 1104 L 348 1104 L 492 1176 L 492 1176 L 492 1192 L 492 1192 L 348 1264 L 348 1264 L 204 1192 L 204 1192 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><line data-role="leader" x1="498" y1="1184" x2="560" y2="1184" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/><circle cx="492" cy="1184" r="2" fill="#2d3142"/><text data-role="name" x="572" y="1183" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Base</text><text x="572" y="1199" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em">180 × 180 × 20 mm</text></g></g>
+        <g data-part="switch" data-name="Switch unit" data-rect="-24 -24 24 24 0" data-z="148" data-t="24" data-level="1"><path data-role="silhouette" d="M 300 1020 L 300 1020 L 348 996 L 348 996 L 396 1020 L 396 1020 L 396 1044 L 396 1044 L 348 1068 L 348 1068 L 300 1044 L 300 1044 Z" fill="#ffffff"/><path d="M 300 1020 L 300 1020 L 348 1044 L 348 1044 L 348 1068 L 348 1068 L 300 1044 L 300 1044 Z" fill="rgba(45,49,66,0.07)"/><path d="M 348 1044 L 348 1044 L 396 1020 L 396 1020 L 396 1044 L 396 1044 L 348 1068 L 348 1068 Z" fill="rgba(45,49,66,0.15)"/><path d="M 300 1020 L 300 1020 L 348 1044 L 348 1044 L 396 1020 L 396 1020 M 348 1044 L 348 1068" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 300 1020 L 300 1020 L 348 996 L 348 996 L 396 1020 L 396 1020 L 396 1044 L 396 1044 L 348 1068 L 348 1068 L 300 1044 L 300 1044 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><line data-role="leader" x1="402" y1="1032" x2="560" y2="1032" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/><circle cx="396" cy="1032" r="2" fill="#2d3142"/><text data-role="name" x="572" y="1031" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Switch unit</text><text x="572" y="1047" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em">60 × 60 × 30 mm</text></g></g>
+        <g data-part="stem" data-name="Stem" data-rect="-8 -8 8 8 0" data-z="304" data-t="240" data-level="2"><path data-role="silhouette" d="M 332 648 L 332 648 L 348 640 L 348 640 L 364 648 L 364 648 L 364 888 L 364 888 L 348 896 L 348 896 L 332 888 L 332 888 Z" fill="#ffffff"/><path d="M 332 648 L 332 648 L 348 656 L 348 656 L 348 896 L 348 896 L 332 888 L 332 888 Z" fill="rgba(45,49,66,0.07)"/><path d="M 348 656 L 348 656 L 364 648 L 364 648 L 364 888 L 364 888 L 348 896 L 348 896 Z" fill="rgba(45,49,66,0.15)"/><path d="M 332 648 L 332 648 L 348 656 L 348 656 L 364 648 L 364 648 M 348 656 L 348 896" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 332 648 L 332 648 L 348 640 L 348 640 L 364 648 L 364 648 L 364 888 L 364 888 L 348 896 L 348 896 L 332 888 L 332 888 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><line data-role="leader" x1="370" y1="768" x2="560" y2="768" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/><circle cx="364" cy="768" r="2" fill="#2d3142"/><text data-role="name" x="572" y="767" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Stem</text><text x="572" y="783" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em">20 × 20 × 300 mm</text></g></g>
+        <g data-part="holder" data-name="Lamp holder" data-rect="-20 -20 20 20 0" data-z="676" data-t="32" data-level="3"><path data-role="silhouette" d="M 308 484 L 308 484 L 348 464 L 348 464 L 388 484 L 388 484 L 388 516 L 388 516 L 348 536 L 348 536 L 308 516 L 308 516 Z" fill="#ffffff"/><path d="M 308 484 L 308 484 L 348 504 L 348 504 L 348 536 L 348 536 L 308 516 L 308 516 Z" fill="rgba(45,49,66,0.07)"/><path d="M 348 504 L 348 504 L 388 484 L 388 484 L 388 516 L 388 516 L 348 536 L 348 536 Z" fill="rgba(45,49,66,0.15)"/><path d="M 308 484 L 308 484 L 348 504 L 348 504 L 388 484 L 388 484 M 348 504 L 348 536" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 308 484 L 308 484 L 348 464 L 348 464 L 388 484 L 388 484 L 388 516 L 388 516 L 348 536 L 348 536 L 308 516 L 308 516 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><line data-role="leader" x1="394" y1="500" x2="560" y2="500" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/><circle cx="388" cy="500" r="2" fill="#2d3142"/><text data-role="name" x="572" y="499" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Lamp holder</text><text x="572" y="515" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em">50 × 50 × 40 mm</text></g></g>
+        <g data-part="led" data-name="LED plate" data-rect="-36 -36 36 36 0" data-z="840" data-t="4" data-level="4" data-focal><path data-role="silhouette" d="M 276 348 L 276 348 L 348 312 L 348 312 L 420 348 L 420 348 L 420 352 L 420 352 L 348 388 L 348 388 L 276 352 L 276 352 Z" fill="#ffffff"/><path d="M 348 384 L 348 384 L 276 348 L 276 348 L 348 312 L 348 312 L 420 348 L 420 348 Z" fill="rgba(191,69,32,0.10)"/><path d="M 276 348 L 276 348 L 348 384 L 348 384 L 348 388 L 348 388 L 276 352 L 276 352 Z" fill="rgba(191,69,32,0.20)"/><path d="M 348 384 L 348 384 L 420 348 L 420 348 L 420 352 L 420 352 L 348 388 L 348 388 Z" fill="rgba(191,69,32,0.32)"/><path d="M 276 348 L 276 348 L 348 384 L 348 384 L 420 348 L 420 348 M 348 384 L 348 388" fill="none" stroke="rgba(191,69,32,0.70)" stroke-width="0.8"/><path d="M 276 348 L 276 348 L 348 312 L 348 312 L 420 348 L 420 348 L 420 352 L 420 352 L 348 388 L 348 388 L 276 352 L 276 352 Z" fill="none" stroke="#bf4520" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><line data-role="leader" x1="426" y1="350" x2="560" y2="350" stroke="rgba(191,69,32,0.60)" stroke-width="0.8"/><circle cx="420" cy="350" r="2" fill="#bf4520"/><text data-role="name" x="572" y="349" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif">LED plate</text><text x="572" y="365" fill="#bf4520" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em">90 × 90 × 5 mm · replaceable</text></g></g>
+        <g data-part="shade" data-name="Shade" data-rect="-80 -80 80 80 0" data-z="976" data-t="96" data-level="5"><path data-role="silhouette" d="M 188 120 L 188 120 L 348 40 L 348 40 L 508 120 L 508 120 L 508 216 L 508 216 L 348 296 L 348 296 L 188 216 L 188 216 Z" fill="#ffffff"/><path d="M 188 120 L 188 120 L 348 200 L 348 200 L 348 296 L 348 296 L 188 216 L 188 216 Z" fill="rgba(45,49,66,0.07)"/><path d="M 348 200 L 348 200 L 508 120 L 508 120 L 508 216 L 508 216 L 348 296 L 348 296 Z" fill="rgba(45,49,66,0.15)"/><path d="M 188 120 L 188 120 L 348 200 L 348 200 L 508 120 L 508 120 M 348 200 L 348 296" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 188 120 L 188 120 L 348 40 L 348 40 L 508 120 L 508 120 L 508 216 L 508 216 L 348 296 L 348 296 L 188 216 L 188 216 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><line data-role="leader" x1="514" y1="168" x2="560" y2="168" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/><circle cx="508" cy="168" r="2" fill="#2d3142"/><text data-role="name" x="572" y="167" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Shade</text><text x="572" y="183" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" letter-spacing="0.08em">200 × 200 × 120 mm</text></g></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

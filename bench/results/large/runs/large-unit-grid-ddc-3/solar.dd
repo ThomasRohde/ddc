@@ -1,0 +1,5 @@
+unit-grid "9 of the 37 solar households also have a battery"
+about "Of 100 households in our street, 37 have solar panels, and 9 of these 37 also have a battery."
+unit "households in our street"
+
+filled 37 "Have solar panels" focal 9 "Also have a battery"

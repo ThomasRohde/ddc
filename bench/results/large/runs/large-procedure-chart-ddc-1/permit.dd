@@ -1,0 +1,37 @@
+procedure-chart "Building permit on paper: about 3 weeks of waiting"
+about "A paper application goes from the Applicant through Reception and the Engineer to the Head of office, and waits about 3 weeks at the Engineer."
+
+office applicant "Applicant"
+office reception "Reception"
+office engineer "Engineer"
+office head "Head of office"
+document app "Application"
+document copy "Copy" final "Filed at Reception"
+document permit "Permit" final "With the Applicant"
+
+step "Fills in application" by "Applicant"
+  create app at applicant
+step "Adds the drawings" by "Applicant"
+  handle app "Drawings added"
+step "Hands in application" by "Applicant"
+  move app to reception
+step "Stamps application" by "Reception"
+  handle app "Stamped"
+step "Makes a copy" by "Reception"
+  create copy at reception
+  copy app to copy
+step "Passes to Engineer" by "Reception"
+  move app to engineer
+step "Examines the drawings" by "Engineer"
+  inspect app
+step "Application waits" by "Engineer" time "about 3 weeks" focal "The wait is the problem"
+  delay app
+step "Passes to Head" by "Engineer"
+  move app to head
+step "Signs the permit" by "Head of office"
+  create permit at head
+step "Returns the permit" by "Head of office"
+  move permit to reception
+step "Sends permit, files copy" by "Reception"
+  move permit to applicant
+  file copy

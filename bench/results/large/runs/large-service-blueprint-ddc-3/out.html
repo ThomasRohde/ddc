@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City tour by boat</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1430px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 1144px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Service blueprint</p>
+<h1>City tour by boat</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1144 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tour-title tour-desc">
+<title id="tour-title">City tour by boat</title>
+<desc id="tour-desc">The tourist's steps from ticket to review, with the work of the guide, captain and cleaner. Slow cleaning between two tours often makes the boat leave late.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="112" y="24" width="192" height="31" rx="6" fill="none" data-stage="s1"/>
+<rect x="316" y="24" width="192" height="31" rx="6" fill="none" data-stage="s2"/>
+<rect x="520" y="24" width="192" height="31" rx="6" fill="none" data-stage="s3"/>
+<rect x="724" y="24" width="192" height="31" rx="6" fill="none" data-stage="s4"/>
+<rect x="928" y="24" width="192" height="31" rx="6" fill="none" data-stage="s5"/>
+<text x="208" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">01</text>
+<text x="208" y="52" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Buy ticket</text>
+<text x="412" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">02</text>
+<text x="412" y="52" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Wait on the quay</text>
+<text x="616" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">03</text>
+<text x="616" y="52" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Board</text>
+<text x="820" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">04</text>
+<text x="820" y="52" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Take the tour</text>
+<text x="1024" y="33" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">05</text>
+<text x="1024" y="52" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Review</text>
+<g data-layer="customer">
+<text x="24" y="101" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CUSTOMER</text>
+<rect x="112" y="72" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s1" data-name="Buys a ticket"/><text x="208" y="103" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Buys a ticket</text>
+<rect x="316" y="72" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s2" data-name="Waits on the quay"/><text x="412" y="103" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Waits on the quay</text>
+<rect x="520" y="72" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s3" data-name="Gets into the boat"/><text x="616" y="103" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Gets into the boat</text>
+<rect x="724" y="72" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s4" data-name="Listens to the guide"/><text x="820" y="103" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Listens to the guide</text>
+<rect x="928" y="72" width="192" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s5" data-name="Leaves a review"/><text x="1024" y="103" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Leaves a review</text>
+</g>
+<line x1="108" y1="138" x2="1120" y2="138" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3" data-role="interaction"/>
+<g data-layer="frontstage">
+<text x="24" y="185" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">FRONT STAGE</text>
+<rect x="112" y="152" width="192" height="60" rx="6" fill="#f5f5f5"/><rect x="112" y="152" width="192" height="60" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s1" data-name="—"/><text x="208" y="187" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="316" y="152" width="192" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s2" data-name="Guide checks the ticket"/><text x="412" y="178" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Guide checks the</text><text x="412" y="195" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ticket</text>
+<rect x="520" y="152" width="192" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s3" data-name="Guide helps people in"/><text x="616" y="187" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Guide helps people in</text>
+<rect x="724" y="152" width="192" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="s4" data-name="Guide tells the stories"/><text x="820" y="178" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Guide tells the</text><text x="820" y="195" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stories</text>
+<rect x="928" y="152" width="192" height="60" rx="6" fill="#f5f5f5"/><rect x="928" y="152" width="192" height="60" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s5" data-name="—"/><text x="1024" y="187" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+</g>
+<line x1="108" y1="226" x2="1120" y2="226" stroke="rgba(45,49,66,0.75)" stroke-width="1.8" data-role="visibility"/>
+<text x="24" y="224" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">LINE OF</text>
+<text x="24" y="235" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">VISIBILITY</text>
+<g data-layer="backstage">
+<text x="24" y="297" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">BACKSTAGE</text>
+<rect x="112" y="240" width="192" height="108" rx="6" fill="#f5f5f5"/><rect x="112" y="240" width="192" height="108" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s1" data-name="—"/><text x="208" y="299" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="316" y="240" width="192" height="108" rx="6" fill="#f5f5f5"/><rect x="316" y="240" width="192" height="108" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8" data-stage="s2" data-name="Cleaner cleans the boat" data-focal="true"/><text x="412" y="265" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cleaner cleans the</text><text x="412" y="282" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">boat</text><text x="412" y="300" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">between two tours</text>
+<text x="412" y="322" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Takes too long: boat</text>
+<text x="412" y="337" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">often leaves late</text>
+<rect x="520" y="240" width="192" height="108" rx="6" fill="#f5f5f5"/><rect x="520" y="240" width="192" height="108" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1" data-stage="s3" data-name="Captain plans the route"/><text x="616" y="290" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Captain plans the</text><text x="616" y="307" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">route</text>
+<rect x="724" y="240" width="192" height="108" rx="6" fill="#f5f5f5"/><rect x="724" y="240" width="192" height="108" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s4" data-name="—"/><text x="820" y="299" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="928" y="240" width="192" height="108" rx="6" fill="#f5f5f5"/><rect x="928" y="240" width="192" height="108" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s5" data-name="—"/><text x="1024" y="299" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+</g>
+<line x1="108" y1="362" x2="1120" y2="362" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3" data-role="internal-interaction"/>
+<g data-layer="support">
+<text x="24" y="405" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">SUPPORT</text>
+<rect x="112" y="376" width="192" height="52" rx="6" fill="#f5f5f5"/><rect x="112" y="376" width="192" height="52" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1" data-stage="s1" data-name="Ticket system"/><text x="208" y="407" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ticket system</text>
+<rect x="316" y="376" width="192" height="52" rx="6" fill="#f5f5f5"/><rect x="316" y="376" width="192" height="52" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s2" data-name="—"/><text x="412" y="407" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="520" y="376" width="192" height="52" rx="6" fill="#f5f5f5"/><rect x="520" y="376" width="192" height="52" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1" data-stage="s3" data-name="Harbour office"/><text x="616" y="407" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Harbour office</text>
+<rect x="724" y="376" width="192" height="52" rx="6" fill="#f5f5f5"/><rect x="724" y="376" width="192" height="52" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s4" data-name="—"/><text x="820" y="407" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="928" y="376" width="192" height="52" rx="6" fill="#f5f5f5"/><rect x="928" y="376" width="192" height="52" rx="6" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8" data-stage="s5" data-name="—"/><text x="1024" y="407" fill="#5a6580" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+</g>
+<line x1="24" y1="452" x2="1120" y2="452" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="477" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="474" x2="124" y2="474" stroke="rgba(45,49,66,0.75)" stroke-width="1.8"/>
+<text x="132" y="478" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Line of visibility</text>
+<rect x="252" y="468" width="20" height="12" rx="3" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="284" y="478" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Hidden from the customer</text>
+<rect x="452" y="468" width="20" height="12" rx="3" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="0.8"/>
+<text x="484" y="478" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">No action in this stage</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

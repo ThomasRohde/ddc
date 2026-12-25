@@ -1,0 +1,7 @@
+radar "Two tents, scored from 0 to 5"
+about "Alpine is the chosen tent. It scores 5 for weight and wind, and Family scores higher for space and price."
+scale 5
+columns "Weight" "Space" "Rain" "Wind" "Price"
+
+series "Alpine" 5 2 4 5 2 focal "Our choice: best on weight and wind"
+series "Family" 1 5 4 2 4

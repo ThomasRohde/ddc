@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxi company: build or buy the route planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1225px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 980px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Wardley</p>
+<h1>Taxi company: build or buy the route planner</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 980 604" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="taxi-title taxi-desc">
+<title id="taxi-title">Taxi company: build or buy the route planner</title>
+<desc id="taxi-desc">A ride needs a booking app and a driver; the custom-built route planner moves to product, so the decision is to build or buy it.</desc>
+<defs><marker id="taxi-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="332" y1="24" x2="332" y2="504" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="532" y1="24" x2="532" y2="504" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="732" y1="24" x2="732" y2="504" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="108" y1="24" x2="108" y2="504" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<line x1="108" y1="504" x2="956" y2="504" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<text x="232" y="524" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">GENESIS</text>
+<text x="432" y="524" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">CUSTOM-BUILT</text>
+<text x="632" y="524" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PRODUCT</text>
+<text x="832" y="524" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">COMMODITY</text>
+<text x="96" y="32.5" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">VISIBLE</text>
+<text x="96" y="44.19" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">TO THE USER</text>
+<text x="96" y="504" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">INVISIBLE</text>
+<line x1="610.21" y1="75.73" x2="589.79" y2="141.27" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="616.32" y1="74.16" x2="687.68" y2="142.84" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="583.41" y1="150.87" x2="464.59" y2="251.13" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="593.5" y1="149.4" x2="830.5" y2="252.6" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="465.82" y1="256.48" x2="726.18" y2="322.52" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="465.52" y1="257.34" x2="862.48" y2="425.66" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="466" y1="255" x2="644" y2="255" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#taxi-arrow)"/>
+<rect x="596" y="46" width="33" height="15" rx="2" fill="#f5f5f5"/>
+<text x="612.5" y="58" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ride</text>
+<rect x="503" y="123" width="81" height="15" rx="2" fill="#f5f5f5"/>
+<text x="581" y="135" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Booking app</text>
+<rect x="670" y="156" width="44" height="15" rx="2" fill="#f5f5f5"/>
+<text x="692" y="168" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Driver</text>
+<rect x="358" y="241" width="92" height="15" rx="2" fill="#f5f5f5"/>
+<text x="447" y="253" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Route planner</text>
+<text x="447" y="266" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Build or buy?</text>
+<rect x="846" y="248" width="60" height="15" rx="2" fill="#f5f5f5"/>
+<text x="849" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Payment</text>
+<rect x="742" y="317" width="81" height="15" rx="2" fill="#f5f5f5"/>
+<text x="745" y="329" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Map service</text>
+<rect x="822" y="437" width="92" height="15" rx="2" fill="#f5f5f5"/>
+<text x="868" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cloud servers</text>
+<circle cx="612" cy="70" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="588" cy="147" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="692" cy="147" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="460" cy="255" r="6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.5"/>
+<circle cx="836" cy="255" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="732" cy="324" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<circle cx="868" cy="428" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<line x1="24" y1="552" x2="956" y2="552" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="577" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="574" x2="124" y2="574" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="132" y="578" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Needs</text>
+<line x1="192" y1="574" x2="220" y2="574" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#taxi-arrow)"/>
+<text x="228" y="578" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Moves to</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

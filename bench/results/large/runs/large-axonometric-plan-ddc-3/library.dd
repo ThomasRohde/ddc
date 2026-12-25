@@ -1,0 +1,14 @@
+axonometric-plan "Small library floor plan"
+about "A Reading room with two tables and a desk is separated by a wall from a Store room with three shelves."
+unit "cm"
+plate 1000 600
+
+room "Reading room" "2 tables, 1 desk" at 0 0 size 640 600 focal "Has both tables and the desk"
+  box "Desk" at 60 60 size 160 70
+  box "Table 1" at 60 250 size 180 90
+  box "Table 2" at 360 250 size 180 90
+room "Store room" "3 shelves" at 655 0 size 345 600
+  rack "Shelf" at 675 10 size 250 45
+  rack at 675 160 size 250 45
+  rack at 675 310 size 250 45
+wall at 640 0 to 655 600

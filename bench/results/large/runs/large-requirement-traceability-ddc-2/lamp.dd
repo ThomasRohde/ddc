@@ -1,0 +1,12 @@
+requirement-traceability "Bicycle lamp requirements"
+about "Two of four bicycle lamp requirements have a design and a test. L3 has no test, and L4 has no design and no test."
+
+requirement "L1" "A driver sees the lamp at 200 metres"
+  satisfied "M1" "Bright LED"
+  verified "T1" "Look from 200 metres"
+requirement "L2" "The lamp works in rain"
+  satisfied "M2" "Rubber seal"
+  verified "T2" "One hour of water"
+requirement "L3" "The battery lasts 20 hours"
+  satisfied "M3" "Saving mode"
+requirement "L4" "A child can mount it" focal "No design and no test yet"
