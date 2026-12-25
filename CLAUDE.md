@@ -6,6 +6,7 @@ npm test            # needs Python 3 for the scripts in test/vendor
 npm run gallery     # after a change to a drawing: look at docs/gallery, then commit it
 npm run reference   # after a change to src/language/grammar.ts or src/help.ts
 npm run try-package # packs the package, installs it in an empty folder and uses it
+npm run site        # makes site-dist: the landing page, from the files in site
 npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
 ```
 
@@ -33,6 +34,8 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 `src/icons.ts` has the icons. `scripts/icons.ts` makes them from the files of the icon projects. Add only an icon with a clear license, and write it in `NOTICE.md`.
 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
+
+`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. The colours come from the styles. `.github/workflows/pages.yml` publishes each change on main. The page repeats some numbers of the benchmark: if the README changes, change them there too.
 
 ## Rules
 
