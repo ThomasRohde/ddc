@@ -1,0 +1,27 @@
+sequence "Restart a turbine after a fault"
+about "A wind farm operator resets a stopped turbine through the farm control system."
+
+input operator "Operator"
+service scada "Farm SCADA"
+service turbine "Turbine 7"
+external grid "Grid operator"
+store log "Event log"
+
+turbine -> scada "PITCH FAULT" async
+scada -> log "record fault" async
+scada -> operator "raise alarm" async
+operator -> scada "reset T7"
+scada -> turbine "self-test"
+
+alt "self-test passes"
+  turbine -> scada "PASSED" return
+  scada -> grid "request export"
+  grid -> scada "APPROVED" return focal "No restart without this"
+  scada -> turbine "start"
+  turbine -> scada "RUNNING" return
+  scada -> operator "restarted" return
+else "self-test fails"
+  turbine -> scada "FAILED" return
+  scada -> operator "send technician" return
+
+operator -> operator "log shift note"

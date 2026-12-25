@@ -1,0 +1,30 @@
+sankey "Where the school budget goes"
+about "A yearly budget of 5,000 thousand euros comes from three sources. Most of it pays for teaching."
+unit "thousand EUR"
+
+stage "Income"
+  node state "State grant"
+  node city "City funds"
+  node fees "Fees and gifts"
+stage "Budget"
+  node budget "School budget"
+stage "Area"
+  node teach "Teaching"
+  node ops "Operations"
+  node support "Pupil support"
+stage "Spending"
+  node salary "Teacher pay"
+  node books "Books and IT"
+  node energy "Energy"
+  node repair "Repairs"
+
+state -> budget 3500
+city -> budget 1200
+fees -> budget 300
+budget -> teach 3600
+budget -> ops 900
+budget -> support 500
+teach -> salary 3200
+teach -> books 400
+ops -> energy 550 focal "Old boiler uses the most"
+ops -> repair 350

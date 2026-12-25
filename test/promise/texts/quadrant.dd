@@ -1,0 +1,14 @@
+quadrant "Which bakery products to push"
+about "Products are placed by how hard they are to make and what margin they earn."
+x "Little work" "Much work"
+y "Low margin" "High margin"
+
+item "Cinnamon buns" x 0.3 y 0.82 focal "Sells out by 10 am"
+item "Sourdough" x 0.66 y 0.7
+item "Coffee" x 0.1 y 0.92
+item "Croissants" x 0.9 y 0.62
+item "White loaf" x 0.25 y 0.2
+item "Wedding cakes" x 0.82 y 0.9
+item "Rye rolls" x 0.4 y 0.38
+item "Sandwiches" x 0.55 y 0.55
+item "Decorated biscuits" x 0.75 y 0.25

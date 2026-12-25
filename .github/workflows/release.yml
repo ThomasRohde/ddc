@@ -32,7 +32,10 @@ jobs:
       - uses: actions/download-artifact@v8
         with: { name: package }
       - name: Publish on npm the file that the tests used
-        run: npx --yes npm@12 publish "./diagram-design-compiler-${GITHUB_REF_NAME#v}.tgz" --access public
+        # A test version, such as 1.0.0-rc.1, does not become the version that people get without a version number.
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) tag=next ;; *) tag=latest ;; esac
+          npx --yes npm@12 publish "./diagram-design-compiler-${GITHUB_REF_NAME#v}.tgz" --access public --tag "$tag"
   github:
     needs: npm
     runs-on: ubuntu-latest
@@ -45,6 +48,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           awk -v v="## ${GITHUB_REF_NAME#v}" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
-          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
-          gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+          case "$GITHUB_REF_NAME" in *-*) kind=--prerelease ;; *) kind=--prerelease=false ;; esac
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md "$kind"
+          gh release edit "$GITHUB_REF_NAME" --notes-file notes.md "$kind"
           gh release upload "$GITHUB_REF_NAME" "diagram-design-compiler-${GITHUB_REF_NAME#v}.tgz" --clobber

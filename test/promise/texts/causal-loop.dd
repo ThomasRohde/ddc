@@ -1,0 +1,24 @@
+causal-loop "Why the brewery cannot just sell more"
+about "Demand brings money for marketing, but it also fills the tanks and cuts conditioning time."
+
+factor sales "Beer sales"
+factor cash "Cash for marketing"
+factor known "Brand awareness"
+factor demand "Demand"
+factor load "Tank use" focal "Only six fermenters"
+factor age "Conditioning time"
+factor quality "Beer quality"
+factor repute "Reputation"
+
+sales -> cash same
+cash -> known same delay
+known -> demand same
+demand -> sales same
+demand -> load same
+load -> age opposite
+age -> quality same
+quality -> repute same delay
+repute -> demand same
+
+loop "Marketing engine" sales cash known demand
+loop "Full tanks" demand load age quality repute

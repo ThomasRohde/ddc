@@ -2,7 +2,7 @@
 // The language pages come from grammar.ts. docs/REFERENCE.md uses the same parts.
 import { iconGroups } from './icons.ts';
 import { near, usage } from './language/check.ts';
-import { soft, TYPES } from './language/grammar.ts';
+import { soft, TYPES, type Type } from './language/grammar.ts';
 import { DRAWN, STYLES } from './index.ts';
 import { EXAMPLES } from './package.ts';
 import { BOX_ROLES, LINE_ROLES, TEXT_ROLES } from './scene.ts';
@@ -10,11 +10,11 @@ import { PALETTE } from './style.ts';
 
 // ---------------------------------------------------------------- parts of the language, also for docs/REFERENCE.md
 export const RULES = `- The first line is the diagram type and the title: \`architecture "Payments"\`.
-- The second line is \`about "One sentence that describes the diagram."\`. It is necessary in all types. The drawing does not show it: it is a hidden description for a screen reader. An HTML page shows the title, and an SVG hides it too.
+- The second line is \`about "One sentence that describes the diagram."\`. It is necessary in all types. The drawing does not show it: it is a hidden description for a screen reader. The title of the first line shows on an HTML page. In an SVG it is hidden too, so that you can write your own title above the drawing.
 - Write one statement on each line. All texts have double quotes. Use \`\\"\` for a quote in a text.
 - An id has no quotes. It has letters, digits, \`_\` and \`-\`, and starts with a letter. Each id is unique in the file.
 - A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
-- There is one arrow: \`a -> b\`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks. Arrow labels are short, but complete: 1 to 4 words, such as "sends the invoice".
+- There is one arrow: \`a -> b\`. It points where the data or the work goes: \`queue -> worker "jobs"\`. If its text is an action, it starts at the item that acts: \`worker -> queue "reads jobs"\`. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks. Arrow labels are short, but complete: 1 to 4 words, such as "sends the invoice".
 - \`async\` (a dotted line) marks an event or a job: the sender does not wait. \`return\` (a dashed line) marks an arrow that goes back, such as an answer or a retry. \`focal\` (the accent colour) marks the most important item. If you know why, write the reason after it, in 40 characters or fewer: \`focal "Decides the date"\`. The reader sees this text. Write a fact that the drawing does not show, such as a cause, a number or a risk. If you have no such fact, write only \`focal\`: do not invent a reason, and do not repeat what an arrow or a name shows.
 - A loop of arrows must have \`return\` on the arrow that goes back.
 - \`#\` starts a comment.
@@ -53,11 +53,16 @@ export function necessary(name: string): string {
   const need = (TYPES[name].limits ?? []).filter(l => l.min).map(l => `${l.min === l.max ? l.min : `at least ${l.min}`} ${l.of.length > 1 ? 'of ' : ''}${l.of.map(k => '`' + k + '`').join(', ')}`);
   return need.length ? `Necessary: ${need.join('; ')}.` : '';
 }
+const NO_ARROW: Record<string, string> = { architecture: ', but a `managed` or an `endpoint` item can be without one', deployment: ', but an `artifact` can be without one' };
 export function limits(name: string): string {
   const t = TYPES[name], more = (x: { good?: number; max?: number }) => x.good !== undefined && x.good !== x.max ? ` (more than ${x.good} gives a warning)` : '';
   const out = (t.limits ?? []).filter(l => l.max !== 1 || l.min !== 1).map(l => `${l.noun ?? l.of[0]}: ${l.min && l.max ? (l.min === l.max ? l.max : `${l.min} to ${l.max}`) : l.max ? `up to ${l.max}` : `${l.min} or more`}${more(l)}`);
+  if (t.columns) out.splice(1, 0, `names in \`columns\`: ${t.columns[0] === t.columns[1] ? t.columns[0] : t.columns.join(' to ')}`);
+  const each = new Map<string, string[]>(); for (const [k, l] of Object.entries(t.each ?? {})) { const [parent, kind] = k.split(' '), x = soft(l); each.set(parent, [...each.get(parent) ?? [], `${x.max === 1 ? '1' : `up to ${x.max}`} \`${kind}\`${more(x)}`]); }
+  for (const text of new Set([...each.values()].map(l => l.join(', ')))) out.push(`in one ${[...each].filter(([, l]) => l.join(', ') === text).map(([k]) => `\`${k}\``).join(' or ')}: ${text}`);
+  if (t.depth) out.push(`levels: up to ${t.depth}`); if (t.children) out.push(`items below one item: up to ${t.children}`);
   if (t.links) { const x = soft(t.links); out.push(`arrows: up to ${x.max}${more(x)}`); } if (t.label && t.link?.includes('text')) { const x = soft(t.label); out.push(`arrow label: ${x.max} characters${more(x)}`); } if (t.focal !== 0) out.push(`focal: up to ${t.focal ?? 2}`);
-  return `Limits: ${out.join('; ') || 'none'}.`;
+  return `Limits: ${out.join('; ') || 'none'}.${t.columns ? ` Each line has one number for each name in \`columns\`, in the same order.` : ''}${t.link !== undefined && name !== 'it-state' ? ` Each item with an id has an arrow${NO_ARROW[name] ?? ''}.` : ''}${t.rules ? ` ${t.rules}` : ''}`;
 }
 /** One line about icons, for a type that can have them. */
 export const icons = (name: string) => TYPES[name].stmts.some(s => s.p.includes('icon:')) ? 'An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.' : '';
@@ -72,9 +77,10 @@ This version draws ${DRAWN.length} of the ${Object.keys(TYPES).length} types. It
 `}
 To make a diagram:
   1. ddc help types         choose a diagram type
-  2. ddc help <type>        see its lines, its limits and an example
+  2. ddc help <type>        see its lines, its limits and an example. ddc help language has the rules for all types
   3. Write the text in a file, such as orders.dd. Use only facts that you know: the program cannot find an invented one.
   4. ddc orders.dd          writes orders.svg, or gives a line number and a correction for each error
+     A warning does not stop the drawing. Follow it if you can do so without a loss of facts.
   5. Look at the drawing. A correct text can still make a drawing that is not clear.
 
 Commands:
@@ -123,13 +129,14 @@ Next: ddc help <type>
 `;
 }
 
+const DETAIL = (t: Type) => t.stmts.some(s => /text text\?/.test(s.p)) ? 'The second text is optional: a detail, in smaller letters below the first one.' : '';
 function type(name: string): string {
   const t = TYPES[name], [first, ...others] = examplesOf(name);
   return [
     `${name}: ${t.use}${DRAWN.includes(name) ? '' : '\nThis version checks this type, but it cannot draw it. If no type that it draws fits, tell the person.'}`,
     `Lines:\n${forms(name).map((l, i) => '  ' + l + (i ? '' : '\n  about "One sentence that describes the diagram."')).join('\n')}`,
     '`[ ]` means optional, and `a|b` means one of these words. Do not write the brackets.\nPut texts in double quotes. Indent with 2 spaces for each level. Nothing closes a block.',
-    t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '', icons(name),
+    DETAIL(t), t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '', icons(name),
     first ? `Example (ddc example ${first}):\n\n${EXAMPLES[first].trimEnd()}` : '',
     others.length ? `More examples: ${others.map(n => `ddc example ${n}`).join(', ')}` : '',
     'Rules for all types: ddc help language',

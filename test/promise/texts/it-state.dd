@@ -1,0 +1,21 @@
+it-state "City library systems today"
+about "How the city library moves loan, member and purchase data between departments by hand and by script."
+
+zone "Public"
+  input kiosk "Self-check kiosk" "12 units" icon desktop
+  service web "Catalogue site" "old PHP" icon browser focal "No updates since 2021"
+zone "Library operations"
+  service ils "Loan system" "on a local server" icon server
+  store sheet "Acquisition sheet" "shared file" icon excel focal "One person edits it"
+  service mail "Overdue mailer" "nightly script" icon email
+zone "City hall"
+  external finance "City finance" "ERP" icon office
+  external idp "Resident registry" icon users
+
+kiosk -> ils "loans and returns"
+ils -> web "catalogue export" async
+ils -> mail "overdue list"
+sheet -> finance "Ana retypes it, weekly" manual
+idp -> ils "CSV by email" manual
+sheet -> ils "new titles, typed" manual
+footer "Active Directory" "staff sign-in" icon active-directory

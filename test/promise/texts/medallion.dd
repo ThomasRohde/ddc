@@ -1,0 +1,34 @@
+medallion "Subscriber data tiers"
+about "Call, billing and network data of a mobile operator moves through four tiers."
+
+source src "Network and billing" "CDRs, CRM, cells"
+tier raw "Raw" "telco-raw"
+  tool "Kafka"
+  format "Avro"
+  writer "Platform team"
+  example "call record" "cell event"
+tier clean "Clean" "telco-clean" focal "Phone numbers are hashed here"
+  tool "Spark"
+  format "Iceberg"
+  writer "Data engineer"
+  example "rated call"
+tier gold "Products" "telco-gold"
+  tool "Trino"
+  format "Iceberg"
+  writer "Analytics team"
+  example "churn score" "monthly ARPU"
+tier cold "Archive" "telco-cold" archive
+  tool "MinIO"
+  format "Parquet"
+
+reader "Data engineers" reads raw to clean
+reader "Marketing analysts" reads gold to gold
+reader "Auditors" reads cold to cold
+
+src -> raw "STREAM"
+raw -> clean "HASH NUMBERS" focal
+clean -> gold "AGGREGATE"
+gold -> cold "AFTER 13 MONTHS" async
+
+path "SQL" "Trino over Iceberg tables"
+path "API" "Churn score service"

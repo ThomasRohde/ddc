@@ -1,0 +1,29 @@
+db-schema "Hospital admissions schema"
+about "Patients are admitted to wards, and doctors order drugs during each admission."
+
+schema "clinical"
+  table patients "clinical.patients"
+    column id "uuid" key
+    column mrn "text" unique required
+    column born "date" required
+  table admissions "clinical.admissions"
+    column id "uuid" key
+    column patient_id "uuid" required references patients id
+    column ward_id "int4" required references wards id
+    column admitted_at "timestamptz" required
+    more 3
+    index "idx_admissions_patient_id"
+  table orders "clinical.drug_orders"
+    column id "uuid" key
+    column admission_id "uuid" required references admissions id cascade
+    column doctor_id "uuid" required references doctors id
+    column drug "text" required
+schema "staff"
+  table wards "staff.wards"
+    column id "int4" key
+    column name "text" unique required
+    column beds "int2"
+  table doctors "staff.doctors"
+    column id "uuid" key
+    column licence_no "text" unique required
+    column ward_id "int4" references wards id

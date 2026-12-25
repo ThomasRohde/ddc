@@ -1,0 +1,24 @@
+data-flow "From camera footage to the finished film"
+about "Footage is ingested, edited, given effects and delivered by three teams."
+
+stage capture "Capture"
+stage prepare "Prepare"
+stage create "Create" focal
+stage deliver "Deliver"
+
+lane "Camera team" code "CAM"
+  task shoot "Shoot scenes" at capture tool "Camera" out "RAW"
+  task offload "Offload cards" at prepare tool "Ingest cart" in "RAW" out "RAW"
+lane "Editorial" code "ED"
+  task proxy "Make proxies" at prepare tool "Resolve" in "RAW" out "PROXY"
+  task edit "Cut the film" at create tool "Avid" in "PROXY" out "EDL" focal "Locks before effects start"
+  task master "Make master" at deliver tool "Resolve" in "SHOTS" out "DCP"
+lane "Effects team" code "VFX"
+  task vfx "Build effects" at create tool "Nuke" in "EDL" out "SHOTS"
+
+shoot -> offload "camera cards"
+offload -> proxy "copies"
+proxy -> edit "proxy files"
+edit -> vfx "shot list"
+vfx -> master "final shots"
+edit -> master "locked cut"

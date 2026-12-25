@@ -1,0 +1,25 @@
+deployment "Train control in the northern region"
+about "Signalling software runs in two data centres and in trackside cabinets."
+
+zone "Control centre"
+  host desk "Signaller desks" "WORKSTATION" copies 6
+    artifact ui "traffic-console" "v5.2"
+zone "Primary data centre"
+  zone "Safety network"
+    host core "Interlocking servers" "2 of 3 VOTING" copies 3 focal "Two of three must agree"
+      artifact il "interlocking" "v9.1"
+  zone "Operations network"
+    host ops "Operations cluster" "VM" copies 2
+      artifact tt "timetable-service" "v3.4"
+      artifact tms "traffic-manager" "v5.2"
+    host hist "Event recorder" "DATABASE"
+zone "Lineside"
+  host cab "Trackside cabinet" "CONTROLLER" copies 40
+    artifact oc "object-controller" "v2.8"
+
+ui -> tms "sets routes"
+tt -> tms "sends timetable"
+tms -> il "requests routes"
+il -> oc "commands points"
+oc -> il "reports track state" return
+il -> hist "records events" async

@@ -1,0 +1,26 @@
+axonometric-plan "Emergency department, ground floor"
+about "The emergency rooms of a hospital, with the way in from the ambulance road."
+unit "m"
+plate 44 31
+
+room "Waiting room" "30 seats" at 0 19 size 14 12
+  box at 2 22 size 8 1.5 height 0.5
+  box at 2 26 size 8 1.5 height 0.5
+room "Triage" "2 bays" at 0 5 size 10 12
+  box at 2 7 size 2 3 height 0.8
+  box at 6 7 size 2 3 height 0.8
+room "Resuscitation" "3 beds" at 12 5 size 14 12 focal "Closest to the ambulance door"
+  box at 14 7 size 2 3 height 0.9
+  box at 18 7 size 2 3 height 0.9
+  box at 22 7 size 2 3 height 0.9
+room "Treatment" "4 bays" at 16 19 size 14 12
+  box at 18 21 size 2 3 height 0.8
+  box at 24 21 size 2 3 height 0.8
+room "Imaging" "CT scanner" at 28 5 size 12 12
+  box at 32 9 size 3 5 height 1.8
+room "Store" at 32 19 size 8 12
+  rack at 34 21 size 5 1 height 2
+  rack at 34 25 size 5 1 height 2
+wall at 0 18 to 14 18
+road at 0 2 to 44 2
+tree at 42 28

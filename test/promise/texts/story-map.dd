@@ -1,0 +1,27 @@
+story-map "Railway ticket app"
+about "The first release lets a traveller find a train, buy a ticket and show it on board."
+
+release mvp "MVP"
+release r2 "Release 2"
+release r3 "Release 3"
+
+activity "Plan a trip"
+  step "Search"
+  story "Search by station and time" in mvp
+  story "Save a favourite route" in r2
+activity "Buy a ticket"
+  step "Choose fare"
+  story "Buy a single ticket" in mvp
+  story "Buy a season pass" in r2
+  step "Pay"
+  story "Pay with a card" in mvp risk
+  story "Pay with a travel voucher" in r3
+activity "Travel"
+  step "Board"
+  story "Show the QR code" in mvp
+  story "Reserve a seat" in r3
+  step "On the way"
+  story "See live delays" in r2
+activity "After the trip"
+  step "Claim"
+  story "Ask for a delay refund" in r2

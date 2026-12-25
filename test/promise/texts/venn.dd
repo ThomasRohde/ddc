@@ -1,0 +1,10 @@
+venn "Who should be seen first on the ward round?"
+about "Three patient groups on a hospital ward overlap."
+
+set sick "Unstable vital signs" "early warning score" size 8
+set leaving "Ready to go home" "discharge due today" size 12
+set new "Admitted overnight" "not yet reviewed" size 10
+overlap sick new "See first" focal "Least is known and risk is high"
+overlap leaving new "Short stay"
+overlap sick leaving "Recheck before discharge"
+overlap sick leaving new "Senior review"

@@ -1,0 +1,40 @@
+high-level "Hospital data platform"
+about "Clinical and business data goes through four phases to the people who use it."
+
+source ehr "EHR" "patient records" icon database
+source lab "Lab system" "test results" icon files
+source monitors "Bedside monitors" "vital signs" icon server
+
+platform "Clinical data"
+
+phase "Ingestion"
+  component hl7 "Interface engine" "HL7 feeds" icon nifi
+  component stream "Event stream" "live vitals" icon kafka
+phase "Storage"
+  component lake "Data lake" "raw and clean" icon minio focal "One record per patient"
+phase "Transformation"
+  component dbt "dbt" "quality rules" icon transform
+  component model "Risk model" "sepsis score" icon python
+phase "Visualization"
+  component dash "Superset" "ward dashboards" icon superset
+
+consumer nurses "Ward nurses" "alerts" icon users
+consumer managers "Managers" "bed use" icon users
+
+bar airflow "Orchestration" "Airflow" icon airflow
+crosscut "Access control" "Keycloak" icon keycloak
+crosscut "Audit log" "every access" icon files
+
+ehr -> hl7
+lab -> hl7
+monitors -> stream
+hl7 -> lake focal
+stream -> lake
+lake -> dbt
+dbt -> lake "clean tables" return
+lake -> model
+model -> dash "scores"
+dbt -> dash
+dash -> nurses
+dash -> managers
+airflow -> dbt async

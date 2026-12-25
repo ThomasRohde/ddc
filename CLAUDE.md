@@ -5,6 +5,7 @@ npm run typecheck
 npm test            # needs Python 3 for the scripts in test/vendor
 npm run gallery     # after a change to a drawing: look at docs/gallery, then commit it
 npm run reference   # after a change to src/language/grammar.ts or src/help.ts
+npm run promise     # for a release: saves the language that the next versions must keep
 npm run try-package # packs the package, installs it in an empty folder and uses it
 npm run site        # makes site-dist: the landing page, from the files in site
 npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
@@ -48,6 +49,8 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 ## Rules
 
 - The same text must give the same drawing on all computers. Do not use `Math.random`, the date, the locale or measured text. Use `textWidth`.
+- A correct text stays correct: see `docs/PROMISE.md`. If `test/promise.test.ts` fails, change the code, not the test. A new line, option or JSON field is permitted. A new necessary line, a lower limit or a new error is not.
+- Each rule of `check.ts` that can give an error is in the help of the type: as a number in `grammar.ts` (`limits`, `columns`, `each`, `depth`), or as a sentence in `rules` or `note`.
 - A broken limit is an error with a line number and a correction. Do not repair the text silently.
 - A limit can have two numbers, such as `[9, 16]`: above the first number there is a warning, and above the second number there is an error. Before you make a number larger, draw a text of that size and look at it in all styles.
 - No dependencies at run time. `@resvg/resvg-js` is optional: only PNG needs it, and the user installs it.
@@ -63,10 +66,12 @@ If diagram-design has a `verify-*` script for the type, copy it to `test/vendor`
 
 ## Make a release
 
-1. Change the version with `npm version <version> --no-git-tag-version`, write the changes in `CHANGELOG.md`, and merge that to main. npm shows the README of the published version, so correct the README too.
+1. Change the version with `npm version <version> --no-git-tag-version`, run `npm run promise`, write the changes in `CHANGELOG.md`, and merge that to main. npm shows the README of the published version, so correct the README too.
 2. The owner of the repository makes the tag, such as `v0.2.0`, on main. The easiest way is a new release on GitHub.
 
 The tag starts `.github/workflows/release.yml`. It tests the package on Linux, macOS and Windows, publishes it on npm, and puts the notes and the file in the GitHub release.
+
+A version with a hyphen, such as `1.0.0-rc.1`, is a test version: npm gives it only for `diagram-design-compiler@next`, and GitHub marks it as a pre-release.
 
 There is no npm token. npm trusts `release.yml` in this repository, so do not rename that file. If a step fails, run its failed jobs again. npm does not permit a second file for the same version.
 

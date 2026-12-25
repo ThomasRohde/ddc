@@ -1,0 +1,16 @@
+packet-structure "Baggage scan message"
+about "A bag scanner at the airport sends this message to the sorting system."
+bits 32
+source "Airport baggage system design"
+
+field "Version" 4
+field "Message type" 4
+field "Flags" 8
+field "Scanner ID" 16
+field "Bag tag number" 32 focal "Links the bag to one passenger"
+field "Flight number" 16
+field "Belt ID" 8
+field "Read quality" 8
+field "Time of scan" 32
+field "Checksum" 16
+field "Reserved" 16

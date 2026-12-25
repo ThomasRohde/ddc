@@ -1,0 +1,9 @@
+nested "Where a rare book is kept"
+about "The rare book sits inside several layers of protection in the city library."
+
+level "City library" "Central site"
+  level "Special collections" "second floor"
+    level "Strongroom" "18 °C, dry"
+      level "Locked cabinet" "two keys"
+        level "Archive box" "acid free"
+          level "First atlas" "printed 1595" focal "Only copy in the city"

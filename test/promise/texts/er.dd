@@ -1,0 +1,38 @@
+er "City library data model"
+about "Members borrow copies of books, which belong to branches."
+
+entity member "Member"
+  field "id" key
+  field "name"
+  field "card_number"
+entity loan "Loan" focal "An open loan blocks the copy"
+  field "id" key
+  field "member_id" ref
+  field "copy_id" ref
+  field "due_date"
+entity copy "Copy"
+  field "id" key
+  field "book_id" ref
+  field "branch_id" ref
+entity book "Book"
+  field "id" key
+  field "isbn"
+  field "title"
+entity branch "Branch"
+  field "id" key
+  field "name"
+entity hold "Reservation"
+  field "id" key
+  field "member_id" ref
+  field "book_id" ref
+entity author "Author"
+  field "id" key
+  field "name"
+
+member -> loan "TAKES" from "1" to "0..*"
+copy -> loan "LENT IN" from "1" to "0..*"
+book -> copy "HAS" from "1" to "1..*"
+branch -> copy "HOLDS" from "1" to "0..*"
+member -> hold "PLACES" from "1" to "0..*"
+book -> hold "WAITS FOR" from "1" to "0..*"
+author -> book "WRITES" from "1..*" to "0..*"

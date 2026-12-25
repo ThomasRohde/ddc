@@ -1,0 +1,12 @@
+dumbbell "Passenger wait times before and after the terminal upgrade"
+about "Most waits at the airport fell after the upgrade. Security fell the most."
+unit "minutes"
+columns "Spring" "Autumn"
+
+row "Check-in" 18 9
+row "Bag drop" 14 6
+row "Security" 27 12
+row "Passport control" 16 13
+row "Boarding" 11 10
+row "Baggage claim" 22 17
+row "Taxi rank" 9 12

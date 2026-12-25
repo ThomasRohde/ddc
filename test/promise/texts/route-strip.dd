@@ -1,0 +1,16 @@
+route-strip "Visitor route through the maritime museum"
+about "The walking route from the ticket hall to the dry dock, with the data cable that serves the audio guide."
+unit "m"
+
+site "Ticket hall" at 0 as terminal basis surveyed
+site "Map room" at 40 as station basis surveyed
+site "Model gallery" at 95 as station basis surveyed
+site "Stair core" at 130 as junction basis measured
+site "Boat hall" at 185 as enclosure basis measured
+site "Dry dock" at 420 as terminal basis estimated focal "No step-free way yet"
+drop "Cafe" at 65 basis measured
+drop "Cloakroom" at 15 basis surveyed
+span 0 to 130 as indoor basis surveyed
+span 130 to 185 as duct basis measured
+span 185 to 420 as buried basis estimated
+break 230 to 370

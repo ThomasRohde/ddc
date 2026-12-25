@@ -1,0 +1,26 @@
+sbgn "Gold recovery from returned phones"
+about "A mobile phone company's recycling unit uses bacteria to dissolve gold from old circuit boards."
+
+compartment "Bioreactor"
+  molecule gly "Glycine"
+  molecule hcns "HCN synthase" "enzyme"
+  process v1 "Cyanogenesis"
+  molecule hcn "Cyanide"
+  molecule au "Board gold"
+  molecule o2 "Oxygen"
+  process v2 "Leaching" focal "The slowest step"
+  molecule aucn "Gold cyanide" focal
+  molecule cas "Cyanoalanine synthase" "enzyme"
+  process v3 "Detoxification"
+  sink waste
+
+gly -> v1
+hcns -> v1 modulates
+v1 -> hcn
+hcn -> v2
+au -> v2
+o2 -> v2
+v2 -> aucn
+hcn -> v3
+cas -> v3 modulates
+v3 -> waste

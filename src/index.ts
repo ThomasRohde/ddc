@@ -35,7 +35,9 @@ export function resolveStyle(style: string | StyleFile = 'editorial'): Style {
 
 /** The style of `compile`. A change must be a correct style, as in a JSON file. */
 function styleOf(style: Options['style']): Style {
-  if (typeof style === 'object' && !('extends' in style) && Object.keys(STYLES.editorial).every(k => k in style || k === 'words')) return { words: {}, ...style } as Style;
+  // A full style of an older version can have no value for a new role. Then it is a change of the editorial style.
+  const same = (k: string, v: unknown) => k === 'words' || k in (style as Style) && (typeof v !== 'object' || Object.keys(v!).every(r => r in (style as any)[k]));
+  if (typeof style === 'object' && !('extends' in style) && Object.entries(STYLES.editorial).every(([k, v]) => same(k, v))) return { words: {}, ...style } as Style;
   const full = resolveStyle(style as string | StyleFile), wrong = typeof style === 'object' ? checkStyle(full) : []; if (wrong.length) throw new Error(`the style is not correct:\n${wrong.join('\n')}`); return full;
 }
 

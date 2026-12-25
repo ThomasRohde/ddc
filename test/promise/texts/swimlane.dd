@@ -1,0 +1,28 @@
+swimlane "Delayed bag at arrival"
+about "How an airport and an airline handle a bag that does not arrive on the belt."
+
+lane "Passenger"
+  step report "Report missing bag"
+  step receive "Receive bag"
+
+lane "Baggage desk"
+  step file "Open trace file" "tag number"
+  decision found "Bag located?"
+  step claim "Start loss claim"
+
+lane "Ground handler"
+  step search "Search sorting area"
+  step load "Load on next flight" focal "Cut-off is 45 minutes"
+
+lane "Courier"
+  step deliver "Deliver to address"
+
+report -> file
+file -> search "TRACE"
+search -> found "RESULT"
+found -> load "YES"
+found -> claim "NO, DAY 21" focal
+load -> deliver
+deliver -> receive
+
+main report -> file -> search -> found -> load -> deliver -> receive

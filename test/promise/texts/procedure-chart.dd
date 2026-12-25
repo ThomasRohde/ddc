@@ -1,0 +1,31 @@
+procedure-chart "Pupil absence request"
+about "A leave request goes from the parent to the school office, the teacher and the head."
+
+office family "Family"
+office desk "School office"
+office teacher "Class teacher"
+office head "Head teacher"
+document form "Absence request" copies 2 final "Kept until year end"
+document letter "Decision letter"
+
+step "Fills in the form" by "Parent"
+  create form at family
+step "Hands in the form" by "Parent"
+  move form to desk
+step "Checks dates and signature" by "Secretary"
+  inspect form
+step "Sends to the teacher" by "Secretary"
+  move form to teacher
+step "Adds attendance record" by "Teacher" time "1 day"
+  handle form "adds record"
+step "Sends to the head" by "Teacher"
+  move form to head
+step "Waits for a decision" by "Head teacher" time "3 days" focal "Holidays must be booked before this"
+  delay form
+step "Writes the decision" by "Head teacher"
+  create letter at head
+  copy form to letter
+step "Files the request" by "Head teacher"
+  file form
+step "Sends letter home" by "Secretary"
+  move letter to family

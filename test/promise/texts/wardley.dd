@@ -1,0 +1,21 @@
+wardley "Dairy farm"
+about "Herd data moves from custom work to a product on a dairy farm."
+
+component milk "Fresh milk supply" visible 0.95 evolution 0.75
+component quality "Quality proof" "for the dairy" visible 0.85 evolution 0.5
+component herd "Herd health" visible 0.7 evolution 0.4
+component robot "Milking robot" visible 0.6 evolution 0.55 to 0.7
+component sensors "Cow collars" visible 0.45 evolution 0.45
+component analytics "Herd analytics" visible 0.5 evolution 0.25 to 0.5
+component feed "Feed planning" visible 0.35 evolution 0.6
+component forage "Forage crops" visible 0.2 evolution 0.8
+component power "Grid power" visible 0.08 evolution 0.95
+
+milk -> quality
+milk -> robot
+quality -> herd
+herd -> analytics
+analytics -> sensors
+robot -> power
+herd -> feed
+feed -> forage

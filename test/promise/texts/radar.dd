@@ -1,0 +1,8 @@
+radar "Three terminals compared"
+about "Terminal 2 scores highest overall, but its transport links are the weakest."
+scale 10
+columns "Security wait" "Cleanliness" "Signs" "Shops" "Transport" "Seating"
+
+series "Terminal 1" 5 6 7 5 9 4
+series "Terminal 2" 8 9 8 9 4 7 focal "45 of 60 points"
+series "Terminal 3" 7 5 6 4 7 6

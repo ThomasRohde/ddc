@@ -1,0 +1,17 @@
+kanban "Ward 4 discharge board"
+about "Discharges wait on pharmacy and transport, and the Ready column is at its limit."
+
+column "Planned"
+  card "Mr Adler, bed 2" "Hip repair, Friday"
+  card "Ms Brandt, bed 7" "Pneumonia, review"
+  more 4
+column "Waiting" limit 3
+  card "Ms Chen, bed 3" "Pharmacy" waiting
+  card "Mr Diaz, bed 9" "No care home place" blocked
+  card "Ms Evans, bed 11" "Transport" waiting
+column "Ready" limit 2
+  card "Mr Faro, bed 5" "Letter signed"
+  card "Ms Gunn, bed 12" "Family at 15:00"
+column "Discharged"
+  card "Mr Hale, bed 1" "09:40" done
+  card "Ms Iyer, bed 8" "11:15" done

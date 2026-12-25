@@ -1,0 +1,23 @@
+capability-map "Regional railway"
+about "What the railway must be able to do, and how mature each capability is."
+
+scale "Maturity" 5
+group "Plan"
+  capability "Timetable design" level 4
+  capability "Crew rostering" level 3
+  capability "Fleet planning" level 2
+group "Operate"
+  group "Traffic"
+    capability "Train control" level 4
+    capability "Disruption handling" level 2 focal "Delays rose in winter"
+  group "Stations"
+    capability "Platform management" level 3
+    capability "Passenger information" level 2
+group "Maintain"
+  capability "Track inspection" level 3
+  capability "Rolling stock repair" level 3
+  capability "Signalling upkeep" level 2
+group "Sell"
+  capability "Ticketing" level 4
+  capability "Fare setting" level 3
+  capability "Refunds" level 1

@@ -1,0 +1,30 @@
+architecture "Bakery ordering and baking"
+about "Orders from the shop counter and the web reach an order service that plans the baking."
+
+input web "Web shop" "browser" icon browser
+input till "Shop till" "counter" icon desktop
+
+zone "Bakery services"
+  service orders "Order service" "node:8080" focal "All orders pass through here" icon server
+  service plan "Bake planner" "runs at 02:00" icon server
+  service stock "Stock service" "node:8081" icon server
+
+zone "Data"
+  store db "Order DB" "postgres:5432" icon database
+  store queue "Print queue" "bake sheets" icon queue
+
+external pay "Payment provider" "https" icon cloud
+external mill "Flour mill" "email orders" icon cloud
+service printer "Bakehouse printer" "label and sheet" icon server optional
+
+web -> orders "places order" focal
+till -> orders "enters order"
+orders -> pay "charges card"
+orders -> db "saves order"
+plan -> db "reads orders"
+plan -> queue "adds bake sheet" async
+printer -> queue "takes sheet"
+plan -> stock "asks for flour"
+stock -> mill "orders flour" async
+
+main web -> orders -> db

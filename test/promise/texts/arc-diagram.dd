@@ -1,0 +1,22 @@
+arc-diagram "Brewery software dependencies"
+about "Packages of a brewery system, with one shortcut from the taproom to stock."
+
+package taproom "taproom"
+package orders "orders"
+package packaging "packaging"
+package cellar "cellar"
+package brewhouse "brewhouse"
+package recipes "recipes"
+package stock "stock"
+package units "units"
+
+taproom -> orders
+orders -> packaging
+packaging -> cellar
+cellar -> brewhouse
+brewhouse -> recipes
+recipes -> units
+brewhouse -> stock "uses malt"
+stock -> units
+taproom -> stock focal "Skips the order checks"
+stock -> orders "low stock" return

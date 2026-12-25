@@ -1,0 +1,33 @@
+name: A fault
+description: A bad drawing, a wrong error, or a program that stops
+labels: [bug]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: The text of the diagram
+      description: The full text, so that we get the same drawing. Remove secret names first.
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What you see, and what you expected. Add a picture of the drawing if it helps.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The result of `ddc --version`
+    validations: { required: true }
+  - type: input
+    id: command
+    attributes:
+      label: The command
+      placeholder: ddc orders.dd --style signal -o orders.pptx
+  - type: textarea
+    id: message
+    attributes:
+      label: The message of the program, if there is one
+      render: text

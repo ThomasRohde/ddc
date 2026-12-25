@@ -1,0 +1,10 @@
+exploded "City library building"
+about "The library floor by floor, from the book store in the basement to the roof."
+
+part "Basement store" "closed stacks" size 200 140 30
+part "Entrance floor" "desk and returns" size 200 140 30
+part "Children's floor" "story room" size 200 140 30
+  detail "Story room" size 60 50 16 at 10 10 round
+part "Reading floor" "120 seats" size 200 140 30 focal "Full in exam weeks"
+  detail "Quiet room" size 70 50 16 at 120 80
+part "Roof" "solar panels" size 200 140 8 corner 8

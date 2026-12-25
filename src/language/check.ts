@@ -47,11 +47,11 @@ export function pattern(p: string, isLink = false): Pattern {
   cache.set(key, out); return out;
 }
 const NAMES: Record<string, string> = { id: 'id', word: 'name', text: '"text"', texts: '"text" "text" ...', num: '10', nums: '10 20 ...', signed: '+10', date: '2027-01-15', when: '2027-01-15', ref: 'id', refs: 'id id ...' };
-const show = (a: string) => a.includes('|') ? a : a.includes('@') && !a.startsWith('id') ? a.split('@')[1].split('+')[0] + '-id' : NAMES[a.replace('?', '').split('@')[0]];
+const show = (a: string) => a.includes('=') ? a.split('=')[1] : a.includes('|') ? a : a.includes('@') && !a.startsWith('id') ? a.split('@')[1].split('+')[0] + '-id' : NAMES[a.replace('?', '').split('@')[0]];
 export function usage(p: string, isLink = false) {
   const x = pattern(p, isLink);
   return [isLink ? 'from -> to' : x.word, ...x.first.map(a => a.endsWith('?') ? `[${show(a)}]` : show(a)), ...[...x.need].map(([k, v]) => `${k} ${v.map(show).join(' ')}`),
-    ...[...x.may].map(([k, v]) => `[${k} ${v.map(show).join(' ')}${k === 'focal' ? ' ["why"]' : ''}]`), ...x.flags.map(f => f === 'focal' ? '[focal "why"]' : `[${f}]`)].join(' ');
+    ...[...x.may].map(([k, v]) => `[${k} ${v.map(show).join(' ')}${k === 'focal' ? ' ["why"]' : ''}]`), ...x.flags.map(f => f === 'focal' ? '[focal ["why"]]' : `[${f}]`)].join(' ');
 }
 
 /** The length of the reason after `focal`. */
@@ -62,7 +62,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
   const named = (t?: Tok) => !!t && t.k === 'word' && (p.need.has(t.v) || p.may.has(t.v) || p.flags.includes(t.v));
   const bad = (m: string) => { fail(`${m} Write: ${form}`); return null; };
   const one = (atom: string): any => {
-    const [a, kind] = atom.split('@'), t = toks[i];
+    const [a, kind] = atom.split('=')[0].split('@'), t = toks[i];
     if (!t) return undefined;
     if (a.includes('|')) { if (t.k !== 'word' || !a.split('|').includes(t.v)) return undefined; i++; return t.v; }
     const ok = a === 'when' ? t.k === 'date' || t.k === 'num' : a === 'signed' ? t.k === 'num' : a === 'ref' || a === 'id' ? t.k === 'word' : t.k === a;
@@ -185,7 +185,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
   else if (m.links.length > arrows.good) warn(m.links[arrows.good].line, `${m.links.length} arrows. ${arrows.good} or fewer are easier to read.`);
   for (const x of of(...(T.full ?? []))) if (!x.children.length && !(x as any).messages) err(x.line, `this "${x.kind}" block is empty. Add lines below it, with an indent, or remove it.`);
 
-  if (bound) { graph(m, T, ids, err); if (enough) RULES[m.type]?.(m, err, of, warn); }
+  if (bound) { graph(m, T, ids, err); if (T.each) each(m, T.each, err, warn); if (T.depth) depthMax(m, T.depth, T.children, err); if (enough) RULES[m.type]?.(m, err, of, warn); }
   for (const list of [errors, warnings]) list.sort((a, b) => a.line - b.line);
   return { model: m, errors, warnings };
 }
@@ -233,8 +233,8 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
 type Fail = (line: number, msg: string) => void;
 type Rule = (m: Model, err: Fail, of: (...k: string[]) => Item[], warn: Fail) => void;
 const E6 = (x: number) => Math.round(x * 1e6);
-const tableRule = (row: string, cols: [number, number] | null, more?: Rule): Rule => (m, err, of, warn) => {
-  const c = of('columns')[0], want = c?.args[0].length ?? 1;
+const tableRule = (row: string, more?: Rule): Rule => (m, err, of, warn) => {
+  const c = of('columns')[0], want = c?.args[0].length ?? 1, cols = TYPES[m.type].columns;
   if (c && cols && (want < cols[0] || want > cols[1])) err(c.line, `${want} columns. ${cols[0] === cols[1] ? `Write exactly ${cols[0]}.` : `Write ${cols[0]} to ${cols[1]}.`}`);
   for (const r of of(row)) { const got = r.args[1].length; if (got !== want) err(r.line, `"${r.args[0]}" has ${got} values, but there ${want === 1 ? 'is 1 column' : `are ${want} columns`}.${c ? '' : ' Add a "columns" line, or write one value.'}`); }
   more?.(m, err, of, warn);
@@ -247,8 +247,9 @@ const all = (...r: Rule[]): Rule => (m, err, of, warn) => r.forEach(f => f(m, er
 /** Too many lines give an error. Many lines, more than the first number of a `Soft`, give a warning. */
 const many = (list: { line: number }[], limit: number | Soft, noun: string, fix: string, err: Fail, warn: Fail) => { const { good, max } = soft(limit), n = list.length;
   if (n > max) err(list[max].line, `${n} ${noun}. The limit is ${max}. ${fix}`.trim()); else if (n > good) warn(list[good].line, `${n} ${noun}. ${good} or fewer are easier to read.`); };
-const kids = (parent: string, kind: string, limit: number | Soft): Rule => (_m, err, of, warn) => { for (const p of of(parent)) many(p.children.filter(c => c.kind === kind), limit, `"${kind}" lines in one ${parent}`, '', err, warn); };
-const depthMax = (max: number, breadth?: number): Rule => (m, err) => { for (const x of m.items) { if (x.depth >= max) err(x.line, `this is level ${x.depth + 1}. The limit is ${max} levels.`); if (breadth && x.children.length > breadth) err(x.children[breadth].line, `${x.children.length} children. The limit is ${breadth}. Put them in groups.`); } };
+const each = (m: Model, limits: Record<string, number | Soft>, err: Fail, warn: Fail) => { for (const [k, limit] of Object.entries(limits)) { const [parent, kind] = k.split(' ');
+  for (const p of m.items.filter(x => x.kind === parent)) many(p.children.filter(c => c.kind === kind), limit, kind === 'column' ? 'columns' : `"${kind}" lines in one ${parent}`, kind === 'column' ? 'Write "more 5" for five others that are not shown.' : '', err, warn); } };
+const depthMax = (m: Model, max: number, breadth: number | undefined, err: Fail) => { for (const x of m.items) { if (x.depth >= max) err(x.line, `this is level ${x.depth + 1}. The limit is ${max} levels.`); if (breadth && x.children.length > breadth) err(x.children[breadth].line, `${x.children.length} children. The limit is ${breadth}. Put them in groups.`); } };
 const roots = (kind: string[]): Rule => (_m, err, of) => { const r = of(...kind).filter(x => !x.parent); if (r.length > 1) err(r[1].line, 'there can be only one item at the top. Indent this line below another item.'); };
 const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(kind)) { const a = kind === 'task' || (kind === 'span' && typeof x.args[1] !== 'undefined') ? x.args[1] : x.args[0]; if (x.props.to <= a && !(kind === 'task' && x.props.to === a)) err(x.line, `the end is before the start, or equal to it.${String(a).length === 5 && String(a).includes(':') ? ' If it is after midnight, write the day in each time: 2027-01-15T23:50.' : ''}`); } };
 
@@ -257,8 +258,8 @@ const exits: Rule = (m, err, of) => { for (const d of of('decision')) { const o 
 const RULES: Record<string, Rule> = {
   architecture: (_m, err, of) => { for (const e of of('endpoint')) if (!e.parent) err(e.line, 'an endpoint must be in a network.'); },
   'high-level': (m, err) => { for (const x of m.items) if (x.id && x.kind !== 'bar') { const o = m.links.filter(l => l.from === x.id); if (o.length > 3) err(o[3].line, `"${x.id}" has ${o.length} outgoing arrows. The limit is 3. Use a hub.`); } },
-  medallion: all(kids('tier', 'example', 1), (m, err, of) => { const t = of('tier').map(x => x.id), s = of('source')[0]; for (const l of m.links) if (l.to === s?.id || (l.from === s?.id ? t.indexOf(l.to) !== 0 : t.indexOf(l.to) !== t.indexOf(l.from) + 1)) err(l.line, 'an arrow must go to the next tier. The arrow of the source goes to the first tier.');
-    for (const r of of('reader')) if (t.indexOf(r.props.to) < t.indexOf(r.props.reads)) err(r.line, `"${r.props.to}" is before "${r.props.reads}". Write the first tier, and then the last one.`); }),
+  medallion: (m, err, of) => { const t = of('tier').map(x => x.id), s = of('source')[0]; for (const l of m.links) if (l.to === s?.id || (l.from === s?.id ? t.indexOf(l.to) !== 0 : t.indexOf(l.to) !== t.indexOf(l.from) + 1)) err(l.line, 'an arrow must go to the next tier. The arrow of the source goes to the first tier.');
+    for (const r of of('reader')) if (t.indexOf(r.props.to) < t.indexOf(r.props.reads)) err(r.line, `"${r.props.to}" is before "${r.props.reads}". Write the first tier, and then the last one.`); },
   dependency: (m, err) => { const r = m.links.filter(l => l.flags.has('return')); if (r.length > 1) err(r[1].line, 'a dependency diagram can show only one loop. Make a second diagram.'); },
   'arc-diagram': (m, err, of) => { const o = of('package').map(x => x.id); for (const l of m.links) { const back = o.indexOf(l.to) < o.indexOf(l.from);
     if (back && !l.flags.has('return')) err(l.line, `"${l.to}" is before "${l.from}" in the list. Change the order of the packages, or add "return".`); if (!back && l.flags.has('return')) err(l.line, 'this arrow goes forward. Remove "return".'); } },
@@ -274,7 +275,7 @@ const RULES: Record<string, Rule> = {
   sankey: (m, err, of) => { const st = of('stage'), at = (id: string) => st.findIndex(s => s.children.some(c => c.id === id)); const sum = (f: (l: Link) => boolean) => m.links.filter(f).reduce((a, l) => a + E6(l.args[0]), 0);
     for (const l of m.links) { if (!(l.args[0] > 0)) err(l.line, 'a quantity must be more than 0.'); if (at(l.to) <= at(l.from)) err(l.line, 'a flow must go to a later stage.'); }
     for (const n of st.slice(1, -1).flatMap(s => s.children)) { const i = sum(l => l.to === n.id), o = sum(l => l.from === n.id); if (i && o && i !== o) err(n.line, `"${n.id}" receives ${i / 1e6}, but sends ${o / 1e6}. The two values must be equal${o < i ? `, or add a node such as "Other" that receives the ${(i - o) / 1e6} that stay` : ''}.`); } },
-  'db-schema': (_m, err, of, warn) => { for (const t of of('table')) { const c = t.children.filter(x => x.kind === 'column'); many(c, [8, 14], 'columns', `Write "more ${c.length - 13}" for the others.`, err, warn); } many(of('column').filter(c => c.props.references), [6, 12], 'foreign keys', 'Make two diagrams.', err, warn);
+  'db-schema': (_m, err, of, warn) => { many(of('column').filter(c => c.props.references), [6, 12], 'foreign keys', 'Make two diagrams.', err, warn);
     for (const c of of('column')) { const r = c.props.references; if (!r) { if (c.flags.has('cascade')) err(c.line, '"cascade" needs "references".'); continue; }
       const t = of('table').find(x => x.id === r[0]); if (!t) err(c.line, `the table "${r[0]}" is not declared.${near(r[0], of('table').map(x => x.id!))}`); else { const cols = t.children.filter(x => x.kind === 'column').map(x => x.args[0]); if (!cols.includes(r[1])) err(c.line, `the table "${r[0]}" has no column "${r[1]}".${near(r[1], cols)}`); if (t === c.parent && r[1] === c.args[0]) err(c.line, `the column "${r[1]}" refers to itself. Refer to a different column.`); } } },
   'uml-class': (_m, err, of, warn) => { for (const c of of('class', 'abstract', 'interface')) for (const k of ['field', 'method']) many(c.children.filter(x => x.kind === k), [5, 9], `${k}s`, 'Show only the important ones.', err, warn); },
@@ -300,13 +301,10 @@ const RULES: Record<string, Rule> = {
       else if (!where.has(d)) { err(x.line, `"${d}" does not exist yet. Add: create ${d} at an office.`); where.set(d, ''); } else if (x.kind === 'copy') { const to = x.props.to; if (to === d) err(x.line, `"${d}" cannot be copied to itself. Write the document that gets the data.`); else if (!where.has(to)) { err(x.line, `"${to}" does not exist yet. Add before this line: create ${to} at an office.`); where.set(to, ''); } } else if (x.kind === 'move') { if (where.get(d) === x.props.to) err(x.line, `"${d}" is already at "${x.props.to}".`); where.set(d, x.props.to); } } },
   'event-modeling': (_m, err, of) => { for (const s of of('stage')) for (const k of ['command', 'event', 'view']) { const n = s.children.filter(c => c.kind === k).length; if (n > 1) err(s.line, `${n} "${k}" lines in one stage. The limit is 1. Make another stage.`); } },
 
-  kanban: all(kids('column', 'card', [4, 7]), (_m, err, of) => {  for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); }),
-  journey: all(kids('stage', 'action', 1), kids('stage', 'touchpoint', 1), kids('stage', 'note', 1), kids('stage', 'need', 1)),
+  kanban: (_m, err, of) => {  for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); },
   'service-blueprint': (_m, err, of) => { for (const k of ['customer', 'frontstage', 'backstage']) if (!of(k).length) err(1, `no stage has a "${k}" line. Add it to the stages that have one.`); },
-  'story-map': all(kids('activity', 'step', 2), (_m, err, of, warn) => { const r = of('story').filter(s => s.flags.has('risk')); if (r.length > 1) err(r[1].line, 'mark only one story as "risk".'); for (const x of of('release')) { many(of('story').filter(s => s.props.in === x.id), [4, 10], `stories in "${x.id}"`, '', err, warn); } }),
-  'requirement-traceability': all(kids('requirement', 'satisfied', 1), kids('requirement', 'verified', 1)),
+  'story-map': (_m, err, of, warn) => { const r = of('story').filter(s => s.flags.has('risk')); if (r.length > 1) err(r[1].line, 'mark only one story as "risk".'); for (const x of of('release')) { many(of('story').filter(s => s.props.in === x.id), [4, 10], `stories in "${x.id}"`, '', err, warn); } },
   'dp-security-matrix': (_m, err, of) => { for (const c of of('component')) { const got = c.children.map(x => x.args[0]); for (const r of of('role')) if (!got.includes(r.id)) err(c.line, `"${c.args[0]}" has no line for the role "${r.id}". Add: access ${r.id} none`); got.forEach((g, i) => { if (got.indexOf(g) !== i) err(c.children[i].line, `the role "${g}" is written two times.`); }); } },
-  fishbone: kids('category', 'cause', [3, 5]),
   'packet-structure': (_m, err, of) => { const w = of('bits')[0].args[0]; if (![8, 16, 32, 64].includes(w)) err(of('bits')[0].line, 'write 8, 16, 32 or 64 bits.'); let at = 0; for (const f of of('field')) { const n = f.args[1]; if (!(n > 0) || !Number.isInteger(n)) { err(f.line, 'the width must be a whole number, more than 0.'); return; } if (at % w + n > w) { err(f.line, `"${f.args[0]}" is ${n} bits, but this row has only ${w - at % w} bits left. Divide the field into two parts.`); return; } at += n; }
     if (at % w) err(of('field').at(-1)!.line, `the last row has ${at % w} bits. Add a "Reserved" field of ${w - at % w} bits.`); if (at / w > 10) err(1, 'more than 10 rows. Make two diagrams.'); },
 
@@ -319,28 +317,28 @@ const RULES: Record<string, Rule> = {
     if (twice) { err(l.line, `"${twice}" is two times in this loop. Write each factor one time. The program closes the loop.`); continue; } if (list.length < 2) { err(l.line, 'a loop needs 2 factors or more.'); continue; }
     list.forEach((id, i) => { const to = list[(i + 1) % list.length]; if (!m.links.some(e => e.from === id && e.to === to)) err(l.line, `the loop "${l.args[0]}" uses "${id} -> ${to}", but there is no such arrow. Add the arrow, or change the order.`); });
     const from = list.indexOf([...list].sort()[0]), key = [...list.slice(from), ...list.slice(0, from)].join(' '); if (seen.has(key)) err(l.line, `this is the same loop as on line ${seen.get(key)}. Remove one.`); else seen.set(key, l.line); } },
-  mindmap: all(depthMax(4, 8), (_m, err, of) => { const top = of('branch').filter(b => !b.parent); if (top.length < 2) err(1, 'write at least 2 branches with no indent.'); if (top.length > 8) err(top[8].line, `${top.length} main branches. The limit is 8. Put some of them below another branch.`); }),
+  mindmap: (_m, err, of) => { const top = of('branch').filter(b => !b.parent); if (top.length < 2) err(1, 'write at least 2 branches with no indent.'); if (top.length > 8) err(top[8].line, `${top.length} main branches. The limit is 8. Put some of them below another branch.`); },
   'decision-tree': (_m, err, of) => { for (const o of of('option')) { if (o.props.cost < 0) err(o.line, 'a cost cannot be less than 0. Write the number without a sign.'); for (const c of o.children) if (!(c.props.p > 0 && c.props.p <= 1)) err(c.line, `p is ${c.props.p}. Write a probability above 0, up to 1.`);
-    const sum = o.children.reduce((a, c) => a + E6(c.props.p), 0); if (o.children.length && Math.abs(sum - 1e6) > 1) err(o.line, `the probabilities below "${o.args[0]}" add up to ${sum / 1e6}. They must add up to 1.`); if (o.children.length > 4) err(o.children[4].line, `${o.children.length} outcomes. The limit is 4 for one option.`); } },
+    const sum = o.children.reduce((a, c) => a + E6(c.props.p), 0); if (o.children.length && Math.abs(sum - 1e6) > 1) err(o.line, `the probabilities below "${o.args[0]}" add up to ${sum / 1e6}. They must add up to 1.`); } },
   'capability-map': (_m, err, of) => { const s = of('scale')[0], max = s?.args[1]; if (s && ![2, 3, 4, 5].includes(max)) err(s.line, 'the scale must end at 2, 3, 4 or 5.');
     for (const c of of('capability')) if ('level' in c.props) { if (!s) err(c.line, 'a level needs a scale. Add: scale "Maturity" 5'); else if (!Number.isInteger(c.props.level) || c.props.level < 0 || c.props.level > max) err(c.line, `the level is ${c.props.level}. Write a whole number from 0 to ${max}.`); }
     if (s && !of('capability').some(c => 'level' in c.props)) err(s.line, 'no capability has a level. Add levels, or remove the scale.'); for (const g of of('group')) if (g.depth > 2) err(g.line, 'this is group level 4. The limit is 3. Make a second map for the details.'); },
-  tree: all(roots(['node']), depthMax(5, 8)), nested: all(roots(['level']), depthMax(6)), 'org-chart': all(roots(['team', 'person', 'gap', 'gate']), depthMax(5, 8)),
+  tree: roots(['node']), nested: roots(['level']), 'org-chart': roots(['team', 'person', 'gap', 'gate']),
   layers: (_m, err, of) => { for (const l of of('layer')) if ('size' in l.props && !(l.props.size > 0)) err(l.line, 'the size must be more than 0.'); if (of('unit').length && !of('layer').some(l => 'size' in l.props)) err(of('unit')[0].line, 'no layer has a size. Add "size 12" to the layers, or remove the unit.'); },
   venn: (_m, err, of) => { for (const x of of('overlap')) if (new Set(x.args[0]).size < 2) err(x.line, 'an overlap must have 2 or 3 different sets.'); },
   funnel: (_m, err, of) => { const s = of('stage'); s.slice(1).forEach((x, i) => { if (x.args[1] > s[i].args[1]) err(x.line, `${x.args[1]} is more than the stage before it (${s[i].args[1]}).`); }); },
 
-  bar: tableRule('bar', [2, 2], positive('bar')), 'stacked-bar': tableRule('bar', [2, 5], positive('bar')), dumbbell: tableRule('row', [2, 2]),
+  bar: tableRule('bar', positive('bar')), 'stacked-bar': tableRule('bar', positive('bar')), dumbbell: tableRule('row'),
   waterfall: (_m, err, of) => { const b = of('total', 'subtotal', 'change'); if (b[0].kind !== 'total' || b.at(-1)!.kind !== 'total' || b.slice(1, -1).some(x => x.kind === 'total')) return err(b[0].line, 'the first and last bars must be "total". Use "subtotal" between them.');
     if (!(b[0].args[1] > 0)) return err(b[0].line, 'the first total must be more than 0.'); let sum = E6(b[0].args[1]); for (const x of b.slice(1)) { if (x.kind === 'change') { if (!x.args[1]) return err(x.line, 'a change of 0 is not visible. Remove it.'); sum += E6(x.args[1]); } else if (E6(x.args[1]) !== sum) return err(x.line, `"${x.args[0]}" is ${x.args[1]}, but the bars before it give ${sum / 1e6}. Correct the total or a change.`); } },
-  line: tableRule('series', [4, 12]), slopegraph: tableRule('series', [2, 2]), ridgeline: tableRule('series', [8, 40], positive('series')), streamgraph: tableRule('series', [3, 24], positive('series')),
-  bump: tableRule('series', [3, 6], (_m, err, of) => { const s = of('series'), n = s.length; if (!s.every(x => x.args[1].length === s[0].args[1].length)) return; of('columns')[0].args[0].forEach((c: string, i: number) => { const r = s.map(x => x.args[1][i]).sort((a, b) => a - b); if (r.some((v, j) => v !== j + 1)) err(of('columns')[0].line, `the ranks for "${c}" are ${r.join(', ')}. Use each rank from 1 to ${n} one time.`); }); }),
-  heatmap: tableRule('row', [3, 8], focalColumn('row')), marimekko: tableRule('group', [2, 5], all(positive('group'), focalColumn('group'))),
+  line: tableRule('series'), slopegraph: tableRule('series'), ridgeline: tableRule('series', positive('series')), streamgraph: tableRule('series', positive('series')),
+  bump: tableRule('series', (_m, err, of) => { const s = of('series'), n = s.length; if (!s.every(x => x.args[1].length === s[0].args[1].length)) return; of('columns')[0].args[0].forEach((c: string, i: number) => { const r = s.map(x => x.args[1][i]).sort((a, b) => a - b); if (r.some((v, j) => v !== j + 1)) err(of('columns')[0].line, `the ranks for "${c}" are ${r.join(', ')}. Use each rank from 1 to ${n} one time.`); }); }),
+  heatmap: tableRule('row', focalColumn('row')), marimekko: tableRule('group', all(positive('group'), focalColumn('group'))),
   bubble: (_m, err, of) => { for (const p of of('point')) if (!(p.props.size > 0)) err(p.line, 'the size must be more than 0.'); },
   beeswarm: (_m, err, of) => { const v = of('values').flatMap(x => x.args[0]), n = v.length + of('point').length; if (n < 20 || n > 300) err(1, `${n} values. Write 20 to 300.`); },
   'box-plot': (_m, err, of) => { for (const b of of('box')) { const { low, q1, median, q3, high } = b.props; if (!(low <= q1 && q1 <= median && median <= q3 && q3 <= high)) err(b.line, 'the values must increase: low, q1, median, q3, high.'); for (const o of b.children) if (o.args[0].some((v: number) => v >= low && v <= high)) err(o.line, 'an outlier must be less than "low" or more than "high".'); } },
   treemap: (_m, err, of) => { const total = of('part').reduce((a, p) => a + p.args[1], 0); for (const p of of('part')) if (!(p.args[1] > 0)) err(p.line, 'a part must be more than 0.'); else if (p.args[1] < total / 10000) err(p.line, `"${p.args[0]}" is less than 0.01% of the total, so its tile is too small to see. Add it to a different part, such as "Other".`); },
-  radar: tableRule('series', [3, 8], (_m, err, of, warn) => { const c = of('columns')[0]; if (c?.args[0].length > 6) warn(c.line, `${c.args[0].length} criteria. 6 or fewer are easier to read.`); const s = of('scale')[0].args[0]; for (const x of of('series')) if (x.args[1].some((v: number) => v < 0 || v > s)) err(x.line, `a value is not between 0 and ${s}.`); }),
+  radar: tableRule('series', (_m, err, of, warn) => { const c = of('columns')[0]; if (c?.args[0].length > 6) warn(c.line, `${c.args[0].length} criteria. 6 or fewer are easier to read.`); const s = of('scale')[0].args[0]; for (const x of of('series')) if (x.args[1].some((v: number) => v < 0 || v > s)) err(x.line, `a value is not between 0 and ${s}.`); }),
   polar: (_m, err, of) => { const s = of('scale')[0].args[0]; for (const x of of('ray')) if (x.args[1] < 0 || x.args[1] > s) err(x.line, `${x.args[1]} is not between 0 and ${s}.`); },
   'unit-grid': (_m, err, of) => { const f = of('filled')[0], n = f.args[0]; if (!Number.isInteger(n) || n < 0 || n > 100) err(f.line, 'write a whole number from 0 to 100.'); else if ('focal' in f.props && !(f.props.focal >= 1 && f.props.focal <= n)) err(f.line, `the focal unit must be from 1 to ${n}.`);
     for (const p of of('part')) { if (!Number.isInteger(p.args[0]) || p.args[0] < 1 || p.args[0] >= n) err(p.line, `write a whole number from 1 to ${n - 1}. The part is less than the filled squares.`); if ('focal' in f.props) err(f.line, 'use "part" or a focal square, not the two.'); } },

@@ -1,0 +1,12 @@
+slopegraph "Bakery daily sales, 2024 and 2025"
+about "Sourdough overtook white bread while most other goods changed less."
+unit "items per day"
+columns "2024" "2025"
+
+series "Sourdough" 90 165 focal "New weekend oven"
+series "White bread" 140 105
+series "Rye bread" 60 72
+series "Croissants" 120 134
+series "Cinnamon buns" 85 92
+series "Baguettes" 70 55
+series "Cakes" 25 31

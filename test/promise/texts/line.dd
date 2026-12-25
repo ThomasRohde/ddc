@@ -1,0 +1,9 @@
+line "Studio hours by department"
+about "Effects work overtook animation in August as the film moved to its final shots."
+unit "thousand hours"
+columns "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct"
+
+series "Animation" 12 14 15 16 15 13 10 8
+series "Effects" 4 5 7 9 12 16 19 21 focal "Most hours from August"
+series "Lighting" 3 3 4 6 8 10 12 13
+series "Editing" 5 5 6 6 7 7 8 9

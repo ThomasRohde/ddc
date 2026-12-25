@@ -180,9 +180,17 @@ For a change to a diagram, the difference is smaller. An earlier test had 7 chan
 
 This benchmark does not compare how good the drawings look. The [method, its limits and all results](bench/README.md) are in `bench`.
 
+### Can an agent write the language?
+
+Twelve new agents (Claude Sonnet) each got only the command `ddc` and a list of diagrams to make: 74 texts, one for each type. With version 0.5.0, 73 of the 74 texts were correct at the first try, and all 74 after one correction. With version 0.4.0, 67 were correct at the first try. This test tells only that the text is correct, not that the drawing is good.
+
+## What stays the same
+
+From version 1.0.0, a correct text stays correct in all versions 1.x. The options, the exit codes, the JSON fields and the functions stay too. [What stays the same](docs/PROMISE.md) has the details, and tests check them.
+
 ## Limits of this version
 
-- The fonts of the built-in styles come from Google Fonts. An SVG does not contain them. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
+- The fonts of the built-in styles come from Google Fonts. An SVG contains them only if you use `--embed-fonts`. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
 - More than 9 nodes, or many arrows, give a warning: such a drawing is correct, but slower to read. There is an error only when the drawing becomes difficult to read, for example above 16 nodes. `ddc help <type>` shows both numbers.
 - `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
 
@@ -202,7 +210,7 @@ npm run build
 node dist/ddc.mjs examples/architecture.dd -o architecture.svg
 ```
 
-See [CLAUDE.md](CLAUDE.md) for the structure, for the steps to add a diagram type and for the steps to make a release.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to help, and [CLAUDE.md](CLAUDE.md) for the structure, the steps to add a diagram type and the steps to make a release.
 
 ## Thanks
 

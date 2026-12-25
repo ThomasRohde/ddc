@@ -1,0 +1,11 @@
+bump "Reasons for emergency visits by rank"
+about "How the most common reasons for visits to a hospital emergency department changed rank."
+columns "2021" "2022" "2023" "2024" "2025"
+
+series "Falls" 2 2 2 1 1 focal "More patients over 80"
+series "Chest pain" 3 3 1 2 2
+series "Breathing illness" 1 1 3 3 4
+series "Abdominal pain" 4 4 4 4 3
+series "Cuts and wounds" 5 6 5 5 5
+series "Mental health" 7 5 6 6 6
+series "Sports injuries" 6 7 7 7 7

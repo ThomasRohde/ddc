@@ -1,0 +1,9 @@
+scenarios "Our school in 2035"
+about "The four futures depend on the number of pupils and on how much teaching is digital."
+x "Fewer pupils" "More pupils"
+y "Mostly classroom" "Mostly digital"
+
+scenario top-left "Small and online" "Shared courses keep subjects alive." focal "Births in the area are falling"
+scenario top-right "Hybrid campus" "Pupils take turns in the rooms."
+scenario bottom-left "Village school" "Mixed-age classes, close contact."
+scenario bottom-right "Full house" "New rooms and more teachers."

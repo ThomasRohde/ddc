@@ -1,0 +1,14 @@
+comparison "Where to render the next film"
+about "A film studio compares four ways to render its next animated feature."
+
+option "Own render farm"
+option "Cloud rendering"
+option "Hybrid farm" "Own base, cloud peaks" focal "Covers the final-month peak"
+option "Rented service" "Outside render house"
+
+criterion "Low first cost" "Before shot one" 0 4 2 3
+criterion "Low cost per frame" 4 1 3 1
+criterion "Handles peaks" "Last six weeks" 1 4 4 2
+criterion "Keeps footage safe" "Unreleased scenes" 4 2 3 1
+criterion "Easy to run" 1 3 2 4
+criterion "Artist control" "Queue priority" 4 3 4 1

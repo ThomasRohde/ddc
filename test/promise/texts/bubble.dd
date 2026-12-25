@@ -1,0 +1,13 @@
+bubble "Where the regional railway loses time"
+about "The Valley line carries many passengers and is often late."
+x "Trains per day"
+y "Late arrivals, %"
+size "Passengers per day"
+
+point "Valley line" x 96 y 18 size 21000 focal "Single track for 14 km"
+point "Coast line" x 72 y 9 size 14000
+point "Airport link" x 140 y 6 size 18000
+point "Hill branch" x 24 y 14 size 2200
+point "North main" x 118 y 11 size 26000
+point "Port shuttle" x 36 y 4 size 1500
+point "East loop" x 60 y 7 size 6400

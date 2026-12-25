@@ -1,0 +1,10 @@
+layers "Inside the wind farm control system"
+about "Control software of a wind farm in layers, from the grid operator down to the turbines."
+axis "Distance from the turbine"
+
+layer "Grid operator" "power limits and dispatch" tag "L6"
+layer "Control room" "alarms and work orders" tag "L5"
+layer "Farm controller" "shares the limit between turbines" tag "L4" focal "One fault here stops all output control"
+layer "Farm network" "fibre ring" tag "L3"
+layer "Turbine controller" "pitch and yaw" tag "L2"
+layer "Sensors" "wind, vibration, heat" tag "L1"

@@ -1,0 +1,12 @@
+waterfall "Museum operating result 2026"
+about "Visitor income and grants rise from the 2025 budget while energy and staff costs take part of it."
+unit "DKK million"
+
+total "2025 income" 48
+change "Ticket sales" +7 focal "New Viking exhibition"
+change "Shop and cafe" +3
+change "Sponsors" +2
+subtotal "Gross 2026" 60
+change "State grant cut" -4
+change "Venue hire" +1
+total "2026 income" 57
