@@ -1,6 +1,6 @@
 # What stays the same
 
-From version 1.0.0, these things stay in all versions 1.x. Version 0.5.0 already has the tests for them.
+From version 1.0.0, these things stay in all versions 1.x.
 
 | Part | What we promise |
 | --- | --- |
