@@ -121,45 +121,35 @@ It also has types that are not in diagram-design:
 
 ## Benchmark against diagram-design
 
-Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` is much cheaper and faster. The skill still makes better drawings for many types.
+Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` costs about a quarter as much and takes about a third of the time. The skill still makes better drawings for more than half of the types.
 
-The numbers are for [commit 7cbf32b](https://github.com/ThomasRohde/ddc/commit/7cbf32b), just before version 0.1.0. Version 0.1.0 has later corrections to some drawings, such as `process`, `journey` and `state`. The small tests below are for those corrections.
+The large test has 55 new requests: one for each of the 54 types of diagram-design, and one for the streamgraph. Each request was drawn 3 times on each side. The version of `ddc` is [commit 72cf383](https://github.com/ThomasRohde/ddc/commit/72cf383).
 
-In the 25 new requests and 2 changes, each drawn 3 times on each side:
-
-| Median | diagram-design | ddc |
+| Median for a new diagram | diagram-design | ddc |
 | --- | --- | --- |
-| API price, new diagram | $0.55 | $0.15 |
-| API price, change to a diagram | $0.33 | $0.20 |
-| Time, new diagram | 55 s | 20 s |
-| Time, change to a diagram | 31 s | 27 s |
-| Output tokens, new diagram | 5,624 | 1,222 |
+| API price | $0.55 | $0.15 |
+| Time | 56 s | 20 s |
+| Output tokens | 5,780 | 1,103 |
 
-A judge, which is also a Claude model, compared the drawings and did not know which tool made them:
+All 330 runs made a drawing. A judge, which is also a Claude model, compared the drawings and did not know which tool made them:
 
 | Requests | Judge preferred diagram-design | Judge preferred ddc |
 | --- | --- | --- |
-| First version of `ddc`: 12 diagrams, 5 changes | 90 | 12 |
-| Commit 7cbf32b, the same requests | 18 | 84 |
-| Commit 7cbf32b, new requests, same types | 31 | 47 |
-| Commit 7cbf32b, new requests, other types | 60 | 24 |
+| 25 requests, types that we tested and corrected before | 74 | 76 |
+| 30 requests, types that we never tested before | 121 | 59 |
+| All 55 requests | 195 | 135 |
 
-We improved `ddc` with the results of the first requests, so the new requests are the fair test. There, diagram-design won 91 of 162 verdicts.
+The mean scores, from 1 to 5, are 4.67 and 4.61 for correct, 4.23 and 4.15 for readable, and 4.10 and 3.85 for the look. The first number is for diagram-design.
 
-- `ddc` won all 6 verdicts of the new requests for `architecture`, `waterfall`, `gantt`, `db-schema`, `streamgraph`, `sbgn`, `nested` and `procedure-chart`.
-- diagram-design won all 6 for `sequence`, `state`, `sankey`, `journey`, `process`, `service-blueprint`, `heatmap`, `high-level`, `requirement-traceability` and `story-map`.
+- **`ddc` won all 6 verdicts** for `db-schema`, `dp-security-matrix`, `fishbone`, `nested`, `packet-structure`, `service-blueprint`, `story-map`, `streamgraph` and `waterfall`.
+- **`ddc` won 4 or 5** for `event-modeling`, `kanban`, `polar`, `procedure-chart`, `sankey`, `steps` and `wardley`.
+- **Equal, 3 and 3:** `gantt`, `journey`, `org-chart`, `requirement-traceability`, `sequence`, `state`, `treemap` and `uml-class`.
+- **diagram-design won 4 or 5** for `bar`, `loop`, `process`, `pyramid`, `quadrant`, `schedule-network`, `swimlane` and `tree`.
+- **diagram-design won all 6** for `architecture`, `architecture-delta`, `axonometric-plan`, `data-flow`, `dependency`, `deployment`, `dp-integration`, `er`, `flowchart`, `git-graph`, `heatmap`, `high-level`, `it-state`, `layers`, `line`, `medallion`, `radar`, `sbgn`, `scatter`, `timeline` and `venn`.
 
-We then corrected the types that lost, and made two small tests. Each one has 15 other new requests: one for each of 14 corrected types, and one for `sequence`. Each request was drawn once on each side, so the numbers show a direction only.
+`exploded` and `unit-grid` are not in this list. The judge gave them to `ddc` with 6 and 5 of 6, but the agent had changed the drawings of `ddc` with its own script, because the language could not do what the request needed. Without these two types, the total is 194 to 124.
 
-| The same 15 types, new requests each time | Judge preferred diagram-design | Judge preferred ddc |
-| --- | --- | --- |
-| Commit 7cbf32b, 3 drawings for each request | 82 | 8 |
-| Commit 23c3a10, 1 drawing | 23 | 7 |
-| Commit aef764c, 1 drawing | 17 | 13 |
-
-In the last test, `ddc` won both verdicts for `requirement-traceability`, `service-blueprint`, `high-level`, `process`, `kanban` and `treemap`. diagram-design won both for `state`, `journey`, `sankey`, `story-map`, `deployment`, `git-graph`, `axonometric-plan` and `sequence`.
-
-The benchmark has 25 of the 54 types. The [method, its limits and all results](bench/README.md) are in `bench`.
+The large test has no changes to a diagram. In an earlier test, a change cost $0.33 with diagram-design and $0.20 with `ddc` (31 s and 27 s). The [method, its limits and all results](bench/README.md) are in `bench`, with the earlier tests.
 
 ## Limits of this version
 
