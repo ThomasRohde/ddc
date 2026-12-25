@@ -1,5 +1,11 @@
 # Changes
 
+## 1.0.0-rc.1
+
+This is a test version of 1.0.0. The program is the same as 0.5.0. To try it, write `npm install -g diagram-design-compiler@next`.
+
+If nobody finds a fault, this becomes version 1.0.0. Then a correct text stays correct in all versions 1.x: see [What stays the same](https://github.com/ThomasRohde/ddc/blob/main/docs/PROMISE.md). Please [report a fault](https://github.com/ThomasRohde/ddc/issues/new/choose), also a small one.
+
 ## 0.5.0
 
 This version has the last changes to the language before 1.0.0. A correct text from version 0.4.0 is still correct, and all drawings are the same.
