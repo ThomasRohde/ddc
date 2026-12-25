@@ -9,7 +9,7 @@
 - **uml-class** and **er**: two items can have more than one arrow, if the arrows have different texts. A class diagram can have 36 classes.
 - **The website** has your own style, the real diagrams, and an editor that also reads Mermaid.
 
-A text in capitals now keeps a name from a program, such as `getUser()`, as it is. Other drawings of older texts are the same as in 1.2.0.
+An arrow with two heads is now also correct in a PNG file. A text in capitals now keeps a name from a program, such as `getUser()`, as it is. Other drawings of older texts are the same as in 1.2.0.
 
 ## 1.2.0
 

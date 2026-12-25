@@ -131,6 +131,12 @@ test('a drawing shows each text that the author gives', () => {
     // A scorecard shows the first and the last column: the small lines have no space for more names.
     const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line) && !(d.type === 'scorecard' && /^columns /.test(line))) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(sign(t.replace(/\\n/g, ' ').replace(/\\(.)/g, '$1')))), `${d.name}: "${t}" is not in the drawing`); }
 });
+test('an arrow with two heads has a marker for each end that a PNG can show', () => {
+  // The PNG library ignores "auto-start-reverse", and then the other arrows also have wrong heads.
+  const r = compile('graph "Two heads"\nabout "A test."\nbox a "A"\nbox b "B"\na -> b both\n'); assert.ok(r.ok); const svg = r.svg;
+  const start = svg.match(/marker-start="url\(#([^)]+)\)"/)![1], end = svg.match(/marker-end="url\(#([^)]+)\)"/)![1];
+  assert.notEqual(start, end); for (const id of [start, end]) assert.match(svg, new RegExp(`<marker id="${id}"[^>]* orient="auto">`));
+});
 test('a schedule network has the correct times', () => {
   // Calculated by hand: A(2) goes to B(5) and C(2.1), and both go to D(3). C can wait 2.9 days.
   const [a, b, c, d] = times([{ id: 'a', days: 2 }, { id: 'b', days: 5 }, { id: 'c', days: 2.1 }, { id: 'd', days: 3 }], [{ from: 'a', to: 'b' }, { from: 'a', to: 'c' }, { from: 'b', to: 'd' }, { from: 'c', to: 'd' }]);

@@ -1,10 +1,10 @@
 <svg viewBox="0 0 892 444" width="892" height="444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scenarios-title scenarios-desc">
 <title id="scenarios-title">AI in our company, 2030</title>
 <desc id="scenarios-desc">The four futures depend on regulation and on model cost.</desc>
-<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="scenarios-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><polygon points="0,1 8,4 0,7" fill="rgba(45,49,66,0.25)"/></marker></defs>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="scenarios-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="rgba(45,49,66,0.25)"/></marker><marker id="scenarios-arrow-start" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="2" refY="4" orient="auto"><polygon points="10,1 2,4 10,7" fill="rgba(45,49,66,0.25)"/></marker></defs>
 <rect width="100%" height="100%" fill="#f5f5f5"/>
-<line x1="76" y1="220" x2="788" y2="220" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
-<line x1="432" y1="392" x2="432" y2="48" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow)"/>
+<line x1="76" y1="220" x2="788" y2="220" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow-start)"/>
+<line x1="432" y1="392" x2="432" y2="48" stroke="rgba(45,49,66,0.25)" stroke-width="1" marker-end="url(#scenarios-arrow)" marker-start="url(#scenarios-arrow-start)"/>
 <text x="62" y="224" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Cheap</text>
 <text x="802" y="224" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expensive</text>
 <text x="432" y="38" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Regulated</text>

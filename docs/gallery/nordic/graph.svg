@@ -1,7 +1,7 @@
 <svg viewBox="0 0 1192 616" width="1192" height="616" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-desc">
 <title id="graph-title">How an order gets to a customer</title>
 <desc id="graph-desc">The web shop sends each order to a group of services, which pack it and send it, or give the money back.</desc>
-<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="graph-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#003755"/></marker><marker id="graph-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto-start-reverse"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="graph-arrow2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polyline points="1,1 10,4.75 1,8.5" fill="none" stroke="#305a76" stroke-width="1.8"/></marker></defs>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="graph-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#003755"/></marker><marker id="graph-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="graph-arrow1-start" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="2" refY="4.75" orient="auto"><polygon points="12,1 2,4.75 12,8.5" fill="#305a76"/></marker><marker id="graph-arrow2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polyline points="1,1 10,4.75 1,8.5" fill="none" stroke="#305a76" stroke-width="1.8"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <rect x="432" y="24" width="524" height="320" rx="16" fill="#f6f4f2"/>
 <rect x="448" y="188" width="492" height="140" rx="16" fill="#f6f4f2"/>
@@ -10,7 +10,7 @@
 <text x="460" y="208" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Money</text>
 <text x="36" y="420" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Warehouse</text>
 <line x1="256" y1="104" x2="464" y2="104" stroke="#003755" stroke-width="3" marker-end="url(#graph-arrow)"/>
-<line x1="624" y1="104" x2="788" y2="104" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)" marker-start="url(#graph-arrow1)"/>
+<line x1="624" y1="104" x2="788" y2="104" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)" marker-start="url(#graph-arrow1-start)"/>
 <path d="M 624,128 L 712,128 Q 720,128 720,136 L 720,260 Q 720,268 728,268 L 788,268" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
 <path d="M 856,304 L 856,344 Q 856,352 848,352 L 220,352 Q 212,352 212,344 L 212,301.51" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
 <line x1="188" y1="308" x2="188" y2="400" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
