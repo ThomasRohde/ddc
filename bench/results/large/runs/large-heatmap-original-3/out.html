@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The kitchen at 13:00 is the loudest spot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Open office · Noise in decibels by zone and time</p>
+    <h1>The kitchen at 13:00 is the loudest spot</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">The kitchen at 13:00 is the loudest spot</title>
+        <desc id="out-desc">Heatmap of open office noise in decibels for four zones at 09:00, 11:00, 13:00 and 15:00; the kitchen peaks at 71 dB at 13:00, the phone area reaches 66 dB at 11:00, and the quiet room stays between 39 and 42 dB.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text data-axis="0" data-col="09:00" x="250" y="44" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">09:00</text>
+        <text data-axis="1" data-col="11:00" x="442" y="44" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">11:00</text>
+        <text data-axis="2" data-col="13:00" x="634" y="44" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">13:00</text>
+        <text data-axis="3" data-col="15:00" x="826" y="44" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">15:00</text>
+        <text data-row-label="Kitchen" x="144" y="114" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">Kitchen</text>
+        <rect x="156" y="56" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Kitchen" data-col="09:00" data-value="58" x="156" y="56" width="188" height="108" fill="rgba(45,49,66,0.341)"/>
+        <text x="250" y="114" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">58</text>
+        <rect x="348" y="56" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Kitchen" data-col="11:00" data-value="63" x="348" y="56" width="188" height="108" fill="rgba(45,49,66,0.416)"/>
+        <text x="442" y="114" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">63</text>
+        <rect x="540" y="56" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Kitchen" data-col="13:00" data-value="71" data-focal="true" x="540" y="56" width="188" height="108" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="634" y="108" fill="#111111" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">71</text>
+        <text x="634" y="124" fill="#111111" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LOUDEST</text>
+        <rect x="732" y="56" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Kitchen" data-col="15:00" data-value="60" x="732" y="56" width="188" height="108" fill="rgba(45,49,66,0.371)"/>
+        <text x="826" y="114" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">60</text>
+        <text data-row-label="Window side" x="144" y="226" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">Window side</text>
+        <rect x="156" y="168" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Window side" data-col="09:00" data-value="48" x="156" y="168" width="188" height="108" fill="rgba(45,49,66,0.193)"/>
+        <text x="250" y="226" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">48</text>
+        <rect x="348" y="168" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Window side" data-col="11:00" data-value="52" x="348" y="168" width="188" height="108" fill="rgba(45,49,66,0.253)"/>
+        <text x="442" y="226" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">52</text>
+        <rect x="540" y="168" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Window side" data-col="13:00" data-value="50" x="540" y="168" width="188" height="108" fill="rgba(45,49,66,0.223)"/>
+        <text x="634" y="226" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">50</text>
+        <rect x="732" y="168" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Window side" data-col="15:00" data-value="51" x="732" y="168" width="188" height="108" fill="rgba(45,49,66,0.238)"/>
+        <text x="826" y="226" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">51</text>
+        <text data-row-label="Phone area" x="144" y="338" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">Phone area</text>
+        <rect x="156" y="280" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Phone area" data-col="09:00" data-value="61" x="156" y="280" width="188" height="108" fill="rgba(45,49,66,0.386)"/>
+        <text x="250" y="338" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">61</text>
+        <rect x="348" y="280" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Phone area" data-col="11:00" data-value="66" x="348" y="280" width="188" height="108" fill="rgba(45,49,66,0.46)"/>
+        <text x="442" y="338" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">66</text>
+        <rect x="540" y="280" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Phone area" data-col="13:00" data-value="57" x="540" y="280" width="188" height="108" fill="rgba(45,49,66,0.327)"/>
+        <text x="634" y="338" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">57</text>
+        <rect x="732" y="280" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Phone area" data-col="15:00" data-value="64" x="732" y="280" width="188" height="108" fill="rgba(45,49,66,0.43)"/>
+        <text x="826" y="338" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">64</text>
+        <text data-row-label="Quiet room" x="144" y="450" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="end">Quiet room</text>
+        <rect x="156" y="392" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Quiet room" data-col="09:00" data-value="39" x="156" y="392" width="188" height="108" fill="rgba(45,49,66,0.06)"/>
+        <text x="250" y="450" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">39</text>
+        <rect x="348" y="392" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Quiet room" data-col="11:00" data-value="41" x="348" y="392" width="188" height="108" fill="rgba(45,49,66,0.09)"/>
+        <text x="442" y="450" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">41</text>
+        <rect x="540" y="392" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Quiet room" data-col="13:00" data-value="40" x="540" y="392" width="188" height="108" fill="rgba(45,49,66,0.075)"/>
+        <text x="634" y="450" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">40</text>
+        <rect x="732" y="392" width="188" height="108" fill="#f5f5f5"/>
+        <rect data-row="Quiet room" data-col="15:00" data-value="42" x="732" y="392" width="188" height="108" fill="rgba(45,49,66,0.104)"/>
+        <text x="826" y="450" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">42</text>
+        <line x1="156" y1="524.5" x2="920" y2="524.5" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="156" y="551" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">LOW 39 dB</text>
+        <rect x="216" y="540" width="24" height="16" fill="rgba(45,49,66,0.06)"/>
+        <rect x="244" y="540" width="24" height="16" fill="rgba(45,49,66,0.16)"/>
+        <rect x="272" y="540" width="24" height="16" fill="rgba(45,49,66,0.26)"/>
+        <rect x="300" y="540" width="24" height="16" fill="rgba(45,49,66,0.36)"/>
+        <rect x="328" y="540" width="24" height="16" fill="rgba(45,49,66,0.46)"/>
+        <text x="364" y="551" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">HIGH 66 dB</text>
+        <rect x="540" y="540" width="24" height="16" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="576" y="551" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Kitchen at 13:00, 71 dB, outside the gray scale</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

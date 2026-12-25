@@ -1,0 +1,15 @@
+story-map "Sports club app: join, train and compete"
+about "The first release, which we build now, has a form to join, training times and results. The second adds paying the fee, saying you cannot come and match sign-up."
+
+release r1 "Now: release 1"
+release r2 "Release 2"
+
+activity "Join the club"
+  story "Fill in a form" in r1
+  story "Pay the fee" in r2
+activity "Train"
+  story "See the training times" in r1
+  story "Say that you cannot come" in r2
+activity "Compete"
+  story "Read the results" in r1
+  story "Sign up for a match" in r2

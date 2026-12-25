@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Older people went from 9,000 pool visitors to 24,000</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Swimming pool visitors · 2019 to 2025</p>
+    <h1>Older people went from 9,000 pool visitors to 24,000</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Older people went from 9,000 pool visitors to 24,000</title>
+<desc id="out-desc">Streamgraph of swimming pool visitors per year from 2019 to 2025: older people grow from 9 to 24 thousand and pass clubs in 2024, while children, adults and clubs end close to their 2019 level; the total falls from 95 to 32 thousand in 2020 and reaches 117 thousand in 2025.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<path data-layer="Older people" data-values="9,2,4,9,13,18,24" d="M 80 87.5 C 100 103.25, 160 170.75, 200 182 C 240 193.25, 280 167.75, 320 155 C 360 142.25, 400 117.25, 440 105.5 C 480 93.75, 520 90.75, 560 84.5 C 600 78.25, 640 73, 680 68 C 720 63, 780 56.75, 800 54.5 L 800 126.5 C 780 125.75, 720 122.5, 680 122 C 640 121.5, 600 121.75, 560 123.5 C 520 125.25, 480 125.25, 440 132.5 C 400 139.75, 360 157.75, 320 167 C 280 176.25, 240 196.75, 200 188 C 160 179.25, 100 126.75, 80 114.5 Z" fill="#bf4520" stroke="#f5f5f5" stroke-width="1"/>
+<path data-layer="Adults" data-values="42,15,22,35,38,40,41" d="M 80 114.5 C 100 126.75, 160 179.25, 200 188 C 240 196.75, 280 176.25, 320 167 C 360 157.75, 400 139.75, 440 132.5 C 480 125.25, 520 125.25, 560 123.5 C 600 121.75, 640 121.5, 680 122 C 720 122.5, 780 125.75, 800 126.5 L 800 249.5 C 780 248.25, 720 244, 680 242 C 640 240, 600 238.25, 560 237.5 C 520 236.75, 480 238.25, 440 237.5 C 400 236.75, 360 233.75, 320 233 C 280 232.25, 240 231.75, 200 233 C 160 234.25, 100 239.25, 80 240.5 Z" fill="rgba(45,49,66,0.78)" stroke="#f5f5f5" stroke-width="1"/>
+<path data-layer="Children" data-values="30,12,18,27,31,33,34" d="M 80 240.5 C 100 239.25, 160 234.25, 200 233 C 240 231.75, 280 232.25, 320 233 C 360 233.75, 400 236.75, 440 237.5 C 480 238.25, 520 236.75, 560 237.5 C 600 238.25, 640 240, 680 242 C 720 244, 780 248.25, 800 249.5 L 800 351.5 C 780 349.75, 720 344.5, 680 341 C 640 337.5, 600 334.25, 560 330.5 C 520 326.75, 480 325.75, 440 318.5 C 400 311.25, 360 295.25, 320 287 C 280 278.75, 240 261.75, 200 269 C 160 276.25, 100 320.25, 80 330.5 Z" fill="rgba(45,49,66,0.56)" stroke="#f5f5f5" stroke-width="1"/>
+<path data-layer="Clubs" data-values="14,3,6,12,15,17,18" d="M 80 330.5 C 100 320.25, 160 276.25, 200 269 C 240 261.75, 280 278.75, 320 287 C 360 295.25, 400 311.25, 440 318.5 C 480 325.75, 520 326.75, 560 330.5 C 600 334.25, 640 337.5, 680 341 C 720 344.5, 780 349.75, 800 351.5 L 800 405.5 C 780 403.25, 720 397, 680 392 C 640 387, 600 381.75, 560 375.5 C 520 369.25, 480 366.25, 440 354.5 C 400 342.75, 360 317.75, 320 305 C 280 292.25, 240 266.75, 200 278 C 160 289.25, 100 356.75, 80 372.5 Z" fill="rgba(45,49,66,0.34)" stroke="#f5f5f5" stroke-width="1"/>
+<!-- Direct labels: first and last value of each band -->
+<text x="68" y="105" fill="#bf4520" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">9k</text>
+<text x="816" y="87.5" fill="#bf4520" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Older people</text>
+<text x="816" y="103.5" fill="#bf4520" font-size="11" font-family="'Geist Mono', monospace" text-anchor="start">24k</text>
+<text x="68" y="181.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">42k</text>
+<text x="816" y="185" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Adults</text>
+<text x="816" y="201" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="start">41k</text>
+<text x="68" y="289.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">30k</text>
+<text x="816" y="297.5" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Children</text>
+<text x="816" y="313.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="start">34k</text>
+<text x="68" y="355.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="end">14k</text>
+<text x="816" y="375.5" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Clubs</text>
+<text x="816" y="391.5" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="start">18k</text>
+<!-- One landmark -->
+<line x1="680" y1="40" x2="680" y2="64" stroke="rgba(45,49,66,0.55)" stroke-width="1"/>
+<text x="680" y="32" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">Older people pass clubs</text>
+<text x="80" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2019" data-index="0">2019</text>
+<text x="80" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">95k</text>
+<text x="200" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2020" data-index="1">2020</text>
+<text x="200" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">32k</text>
+<text x="320" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2021" data-index="2">2021</text>
+<text x="320" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">50k</text>
+<text x="440" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2022" data-index="3">2022</text>
+<text x="440" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">83k</text>
+<text x="560" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2023" data-index="4">2023</text>
+<text x="560" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">97k</text>
+<text x="680" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2024" data-index="5">2024</text>
+<text x="680" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">108k</text>
+<text x="800" y="436" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle" data-period="2025" data-index="6">2025</text>
+<text x="800" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">117k</text>
+<text x="836" y="452" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">total per year</text>
+<line x1="40" y1="472" x2="960" y2="472" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="492" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.08em">SUM OF SEVEN YEARS</text>
+<rect x="200" y="484" width="16" height="8" fill="#bf4520"/>
+<text x="224" y="492" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" data-layer="Older people" data-total="79">Older people · 79k</text>
+<rect x="392" y="484" width="16" height="8" fill="rgba(45,49,66,0.78)"/>
+<text x="416" y="492" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" data-layer="Adults" data-total="233">Adults · 233k</text>
+<rect x="552" y="484" width="16" height="8" fill="rgba(45,49,66,0.56)"/>
+<text x="576" y="492" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" data-layer="Children" data-total="185">Children · 185k</text>
+<rect x="720" y="484" width="16" height="8" fill="rgba(45,49,66,0.34)"/>
+<text x="744" y="492" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" data-layer="Clubs" data-total="85">Clubs · 85k</text>
+<text x="40" y="516" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">k = thousand visitors. One value per year; curves between years are smoothed. Bands are centred on one midline, so full height = yearly total.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

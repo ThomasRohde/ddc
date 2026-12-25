@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our town library, 1908 to 2019</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1120px; min-width: 0; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1120px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Timeline</p>
+    <h1>Our town library, 1908 to 2019</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Our town library, 1908 to 2019</title>
+        <desc id="out-desc">Six events in the life of the town library from its opening in the school in 1908 to its renewal in 2019, with the 1944 fire that destroyed 3000 books as the most important.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- Year axis: 8px = 1 year -->
+        <line x1="56" y1="184" x2="1016" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="56" y1="176" x2="56" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="56" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1900</text>
+        <line x1="216" y1="176" x2="216" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="216" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1920</text>
+        <line x1="376" y1="176" x2="376" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="376" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1940</text>
+        <line x1="536" y1="176" x2="536" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="536" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1960</text>
+        <line x1="696" y1="176" x2="696" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="696" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1980</text>
+        <line x1="856" y1="176" x2="856" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="856" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2000</text>
+        <line x1="1016" y1="176" x2="1016" y2="184" stroke="#4f5d75" stroke-width="1"/>
+        <text x="1016" y="168" fill="#5a6580" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2020</text>
+        <!-- 1908 -->
+        <line x1="120" y1="184" x2="120" y2="232" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="120" cy="184" r="4" fill="#2d3142"/>
+        <text x="120" y="252" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="middle">1908</text>
+        <text x="120" y="274" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Library opens</text>
+        <text x="120" y="294" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="middle">in the school</text>
+        <!-- 1931 -->
+        <line x1="304" y1="184" x2="304" y2="232" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="304" cy="184" r="4" fill="#2d3142"/>
+        <text x="304" y="252" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="middle">1931</text>
+        <text x="304" y="274" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Library moves</text>
+        <text x="304" y="294" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="middle">to the old bank</text>
+        <!-- 1952 -->
+        <line x1="472" y1="184" x2="472" y2="232" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="472" cy="184" r="4" fill="#2d3142"/>
+        <text x="472" y="252" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="middle">1952</text>
+        <text x="472" y="274" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">New building opens</text>
+        <!-- 1997 -->
+        <line x1="832" y1="184" x2="832" y2="232" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="832" cy="184" r="4" fill="#2d3142"/>
+        <text x="832" y="252" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="middle">1997</text>
+        <text x="832" y="274" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">First computers come</text>
+        <!-- 2019 -->
+        <line x1="1008" y1="184" x2="1008" y2="232" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="1008" cy="184" r="4" fill="#2d3142"/>
+        <text x="1008" y="252" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', monospace" text-anchor="middle">2019</text>
+        <text x="1008" y="274" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Building renewed</text>
+        <!-- 1944: focal event, alone above the axis -->
+        <line x1="408" y1="80" x2="408" y2="184" stroke="#bf4520" stroke-width="1"/>
+        <circle cx="408" cy="184" r="6" fill="#bf4520"/>
+        <text x="408" y="46" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">1944</text>
+        <text x="408" y="68" fill="#bf4520" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Fire destroys 3000 books</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

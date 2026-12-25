@@ -1,0 +1,9 @@
+timeline "History of the town library"
+about "The town library opened in a school in 1908, lost 3000 books in a fire in 1944, and got its own new building in 1952, which was renewed in 2019."
+
+event "Library opens in the school" 1908
+event "Move to the old bank" 1931
+event "Fire" 1944 focal "Destroys 3000 books"
+event "New building opens" 1952
+event "First computers" 1997
+event "Building is renewed" 2019

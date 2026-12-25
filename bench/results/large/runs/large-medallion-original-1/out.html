@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital data: errors are corrected in Silver</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5; --ink: #2d3142; --muted: #4f5d75; --accent: #bf4520;
+      --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', 'Noto Serif', serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    .frame { width: 100%; max-width: 1200px; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { margin-bottom: 0.5rem; color: var(--muted); font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+    h1 { margin-bottom: 1.5rem; font: 400 clamp(1.5rem, 2.4vw + 0.75rem, 2rem)/1.15 var(--serif); letter-spacing: -0.02em; }
+    svg { display: block; width: 100%; min-width: 960px; }
+    .tier { fill: var(--ink); font: 600 14px var(--sans); text-anchor: middle; }
+    .name { fill: var(--ink); font: 600 12px var(--sans); }
+    .note { fill: var(--muted); font: 400 11px var(--sans); }
+    .tag { fill: var(--muted); font: 500 8px var(--mono); letter-spacing: 0.14em; }
+    .arc { fill: var(--muted); font: 500 10px var(--mono); letter-spacing: 0.08em; text-anchor: middle; }
+    .mid { text-anchor: middle; }
+    .hot { fill: var(--accent); }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Medallion · Hospital data</p>
+    <h1>Hospital data: errors are corrected in Silver</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Hospital data: errors are corrected in Silver</title>
+        <desc id="out-desc">The Import job writes raw ward messages to Bronze, the Quality job writes cleaned visits to Silver, where errors are corrected, and the Report job writes waiting times for each ward to Gold; Data engineers can read all levels and Analysts read Gold.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <clipPath id="clip-bronze"><rect x="232" y="80" width="208" height="176" rx="6"/></clipPath>
+          <clipPath id="clip-silver"><rect x="472" y="80" width="208" height="176" rx="6"/></clipPath>
+          <clipPath id="clip-gold"><rect x="712" y="80" width="208" height="176" rx="6"/></clipPath>
+        </defs>
+        <rect width="960" height="444" fill="#f5f5f5"/>
+
+        <!-- Jobs: arcs over the top. In and out ports are 24px apart on each level. -->
+        <path d="M120 80 C120 0 324 0 324 80" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <path d="M348 80 C348 0 564 0 564 80" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+        <path d="M588 80 C588 0 804 0 804 80" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <text x="222" y="50" class="arc">IMPORT JOB</text>
+        <text x="456" y="50" class="arc hot">QUALITY JOB</text>
+        <text x="696" y="50" class="arc">REPORT JOB</text>
+
+        <!-- Source -->
+        <rect x="40" y="80" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="80" width="160" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="#4f5d75"/>
+        <text x="120" y="108" class="name mid">Ward systems</text>
+        <text x="120" y="126" class="note mid">Source of the messages</text>
+
+        <!-- Bronze -->
+        <rect x="232" y="80" width="208" height="176" rx="6" fill="#fff"/>
+        <rect x="232" y="80" width="208" height="40" fill="rgba(79,93,117,0.10)" clip-path="url(#clip-bronze)"/>
+        <rect x="232" y="80" width="208" height="176" rx="6" fill="none" stroke="#4f5d75"/>
+        <text x="336" y="105" class="tier">Bronze</text>
+        <text x="248" y="148" class="tag">HOLDS</text>
+        <text x="248" y="168" class="name">Raw messages</text>
+        <text x="248" y="186" class="note">From the ward systems</text>
+
+        <!-- Silver: focal -->
+        <rect x="472" y="80" width="208" height="176" rx="6" fill="#fff"/>
+        <rect x="472" y="80" width="208" height="176" rx="6" fill="rgba(191,69,32,0.05)"/>
+        <rect x="472" y="80" width="208" height="40" fill="rgba(191,69,32,0.14)" clip-path="url(#clip-silver)"/>
+        <rect x="472" y="80" width="208" height="176" rx="6" fill="none" stroke="#bf4520" stroke-width="1.6"/>
+        <text x="576" y="105" class="tier">Silver</text>
+        <text x="488" y="148" class="tag">HOLDS</text>
+        <text x="488" y="168" class="name">Cleaned visits</text>
+        <text x="488" y="186" class="note">One row for each visit</text>
+        <line x1="488" y1="208" x2="664" y2="208" stroke="rgba(191,69,32,0.40)"/>
+        <text x="488" y="234" class="name hot">Errors are corrected here</text>
+
+        <!-- Gold -->
+        <rect x="712" y="80" width="208" height="176" rx="6" fill="#fff"/>
+        <rect x="712" y="80" width="208" height="40" fill="rgba(45,49,66,0.06)" clip-path="url(#clip-gold)"/>
+        <rect x="712" y="80" width="208" height="176" rx="6" fill="none" stroke="#2d3142"/>
+        <text x="816" y="105" class="tier">Gold</text>
+        <text x="728" y="148" class="tag">HOLDS</text>
+        <text x="728" y="168" class="name">Waiting times</text>
+        <text x="728" y="186" class="note">For each ward</text>
+
+        <!-- Readers: each bar spans the levels that the group can read -->
+        <text x="40" y="311" class="tag">WHO CAN READ</text>
+        <rect x="232" y="288" width="688" height="40" rx="6" fill="rgba(79,93,117,0.12)"/>
+        <text x="248" y="312" class="name">Data engineers</text>
+        <text x="904" y="312" class="note" text-anchor="end">Read all levels</text>
+        <rect x="712" y="340" width="208" height="40" rx="6" fill="rgba(79,93,117,0.12)"/>
+        <text x="728" y="364" class="name">Analysts</text>
+        <text x="904" y="364" class="note" text-anchor="end">Read Gold</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="404" x2="920" y2="404" stroke="rgba(45,49,66,0.12)"/>
+        <text x="40" y="425" class="tag">LEGEND</text>
+        <line x1="232" y1="422" x2="260" y2="422" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <text x="268" y="426" class="note">Job that writes the level</text>
+        <rect x="472" y="416" width="20" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/>
+        <text x="500" y="426" class="note">Subject of the diagram</text>
+        <rect x="712" y="416" width="20" height="12" rx="2" fill="rgba(79,93,117,0.18)"/>
+        <text x="740" y="426" class="note">Levels that a group can read</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

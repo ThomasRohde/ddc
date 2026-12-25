@@ -1,0 +1,19 @@
+state "A washing machine stops in Error until reset"
+about "A wash goes from Idle through Filling, Washing and Spinning to Done; no water or an unbalanced load leads to Error, and a reset leads back to Idle."
+
+state idle "Idle" initial
+state filling "Filling"
+state washing "Washing"
+state spinning "Spinning"
+state done "Done"
+state error "Error" focal "Only a reset leads out"
+
+idle -> filling "press start"
+filling -> washing "water is in"
+washing -> spinning
+spinning -> done
+done -> idle "open door" return
+filling -> error "no water"
+spinning -> error "load not balanced"
+error -> idle "press reset" return
+main idle -> filling -> washing -> spinning -> done

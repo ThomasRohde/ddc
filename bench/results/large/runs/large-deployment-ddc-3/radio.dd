@@ -1,0 +1,18 @@
+deployment "Radio station: from studio to tower"
+about "The Mixer in the studio sends sound to the Encoder in the data centre, which feeds the transmitter on the tower and the Archive service."
+
+zone "Studio"
+  host ws "Workstation"
+    artifact mixer "Mixer"
+zone "Data centre"
+  host s1 "Encoder server"
+    artifact encoder "Encoder" focal "Feeds the transmitter and the archive"
+  host s2 "Archive server"
+    artifact archive "Archive service"
+zone "Tower on the hill"
+  host tx "Transmitter"
+
+mixer -> encoder "sound, fibre"
+encoder -> tx "signal, microwave"
+encoder -> archive "copy"
+main mixer -> encoder -> tx

@@ -1,0 +1,13 @@
+axonometric-plan "Small library"
+about "A small library of 1000 by 600 cm: a Reading room with two tables and a desk, and a Store room with three shelves behind a 15 cm wall."
+unit "cm"
+plate 1000 600
+room "Reading room" "640 × 600 cm" at 0 0 size 640 600 focal "The subject of this plan"
+  box "Table" at 80 70 size 180 90
+  box "Table" at 380 70 size 180 90
+  box "Desk" at 80 300 size 160 70
+room "Store room" "345 × 600 cm" at 655 0 size 345 600
+  rack "Shelf" at 725 30 size 250 45
+  rack "Shelf" at 725 160 size 250 45
+  rack "Shelf" at 725 290 size 250 45
+wall at 640 0 to 655 600

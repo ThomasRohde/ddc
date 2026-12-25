@@ -1,0 +1,11 @@
+org-chart "School visits needs an owner"
+about "Org chart of a small museum. Ida Holm is the Director, and three people report to Ida. Nobody is responsible for School visits, which belongs under Mia Berg."
+
+person "Ida Holm" "Director"
+  person "Per Lund" "Collections"
+    person "Sara Vik" "Conservator"
+  person "Mia Berg" "Exhibitions"
+    person "Tom Dahl" "Guide"
+    person "Eva Moe" "Designer"
+    gap "School visits" focal "Nobody is responsible now"
+  person "Jan Falk" "Building and safety"

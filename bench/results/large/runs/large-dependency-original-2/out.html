@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package dependencies: utils and login form a cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Dependency graph</p>
+    <h1>Package dependencies: utils and login form a cycle</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Package dependencies: utils and login form a cycle</title>
+<desc id="out-desc">Eight packages and their 13 dependencies, where utils has the most dependents (four) and its own dependency on login closes a cycle, both directly and through api.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-ink" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#2d3142"/></marker>
+<marker id="arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#bf4520"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="40" y="71" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">RANK 0</text>
+<text x="40" y="191" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">RANK 1</text>
+<text x="40" y="311" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">RANK 2</text>
+<text x="40" y="431" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">RANK 3</text>
+<!-- app to login -->
+<path d="M 480,96 V 120 Q 480,128 472,128 H 288 Q 280,128 280,136 V 160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- app to reports -->
+<path d="M 520,96 V 160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- app to ui -->
+<path d="M 560,96 V 120 Q 560,128 568,128 H 792 Q 800,128 800,136 V 160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- login to api -->
+<path d="M 308,216 V 240 Q 308,248 316,248 H 364 Q 372,248 372,256 V 280" fill="none" stroke="#2d3142" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+<!-- login to utils -->
+<path d="M 252,216 V 400" fill="none" stroke="#2d3142" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+<!-- reports to api -->
+<path d="M 492,216 V 240 Q 492,248 484,248 H 436 Q 428,248 428,256 V 280" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- reports to charts -->
+<path d="M 548,216 V 240 Q 548,248 556,248 H 632 Q 640,248 640,256 V 280" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- api to utils -->
+<path d="M 400,336 V 360 Q 400,368 392,368 H 316 Q 308,368 308,376 V 400" fill="none" stroke="#2d3142" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+<!-- charts to utils -->
+<path d="M 640,336 V 412 Q 640,420 632,420 H 360" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- ui to utils -->
+<path d="M 752,216 V 428 Q 752,436 744,436 H 360" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- ui to theme -->
+<path d="M 852,216 V 400" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- charts to theme, hops over ui to utils -->
+<path d="M 720,308 H 744 a 8,8 0 0,1 16,0 H 812 Q 820,308 820,316 V 400" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<!-- utils to login: closes the cycle -->
+<path d="M 200,428 H 148 Q 140,428 140,420 V 196 Q 140,188 148,188 H 200" fill="none" stroke="#bf4520" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<rect x="148" y="302" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="168" y="311" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">CYCLE</text>
+<!-- app -->
+<rect x="440" y="40" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="440" y="40" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="564" y="48" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="578" y="57" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0 IN</text>
+<text x="520" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">app</text>
+<!-- login -->
+<rect x="200" y="160" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="160" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="324" y="168" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="338" y="177" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2 IN</text>
+<text x="280" y="192" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">login</text>
+<!-- reports -->
+<rect x="440" y="160" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="440" y="160" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="564" y="168" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="578" y="177" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1 IN</text>
+<text x="520" y="192" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">reports</text>
+<!-- ui -->
+<rect x="720" y="160" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="720" y="160" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="844" y="168" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="858" y="177" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1 IN</text>
+<text x="800" y="192" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ui</text>
+<!-- api -->
+<rect x="320" y="280" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="320" y="280" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="444" y="288" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="458" y="297" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2 IN</text>
+<text x="400" y="312" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">api</text>
+<!-- charts -->
+<rect x="560" y="280" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="560" y="280" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="684" y="288" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="698" y="297" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1 IN</text>
+<text x="640" y="312" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">charts</text>
+<!-- utils -->
+<rect x="200" y="400" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="400" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="324" y="408" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="338" y="417" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">4 IN</text>
+<text x="280" y="432" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">utils</text>
+<!-- theme -->
+<rect x="784" y="400" width="160" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="400" width="160" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="908" y="408" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="922" y="417" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">2 IN</text>
+<text x="864" y="432" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">theme</text>
+<text x="140" y="488" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">The link from utils to login closes two loops: one direct, one through api. Remove it and no cycle is left.</text>
+<line x1="40" y1="516" x2="960" y2="516" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="539" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+<path d="M 112,536 H 144" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="152" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">depends on</text>
+<path d="M 248,536 H 280" fill="none" stroke="#2d3142" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+<text x="288" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">on a loop</text>
+<path d="M 376,536 H 408" fill="none" stroke="#bf4520" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<text x="416" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">closes the loops</text>
+<rect x="540" y="530" width="20" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="568" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">no dependencies</text>
+<rect x="692" y="530" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/><text x="706" y="539" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">N IN</text>
+<text x="728" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">packages that depend on it</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

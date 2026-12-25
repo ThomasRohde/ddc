@@ -1,0 +1,26 @@
+swimlane "How a library buys a book"
+about "A Reader asks for a book. The Librarian reserves it, or asks the Budget office, which approves or refuses the purchase."
+
+lane "Reader"
+  step ask "Ask for a book"
+
+lane "Librarian"
+  step look "Look for the book" "Does the library have it?"
+  step reserve "Reserve the book" "For the Reader"
+  step request "Ask for budget"
+  step tell "Tell the Reader" "Purchase refused"
+  step shelve "Put book on shelf"
+
+lane "Budget office"
+  step decide "Approve or refuse" focal "Decides if the library buys the book"
+
+lane "Supplier"
+  step send "Send the book"
+
+ask -> look
+look -> reserve "YES"
+look -> request "NO"
+request -> decide
+decide -> send "APPROVED"
+decide -> tell "REFUSED"
+send -> shelve

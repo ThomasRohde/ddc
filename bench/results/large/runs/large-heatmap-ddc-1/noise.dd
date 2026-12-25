@@ -1,0 +1,9 @@
+heatmap "Noise in the open office by zone and time"
+about "The kitchen at 13:00 is the loudest at 71 dB, and the quiet room stays near 40 dB all day."
+unit "Noise in decibel"
+columns "09:00" "11:00" "13:00" "15:00"
+
+row "Kitchen" 58 63 71 60 focal "13:00" "5 dB above the next loudest value"
+row "Window side" 48 52 50 51
+row "Phone area" 61 66 57 64
+row "Quiet room" 39 41 40 42

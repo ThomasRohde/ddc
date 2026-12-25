@@ -1,0 +1,12 @@
+waterfall "Most of the weight we took out of the suitcase was books"
+about "The suitcase goes from 4.0 kg empty to 22.5 kg packed, then to 17.0 kg after 4.3 kg of books and 1.2 kg of shoes come out."
+unit "kg"
+
+total "Empty suitcase" 4.0
+change "Clothes" +9.5
+change "Shoes" +3.2
+change "Books" +5.8
+subtotal "First packing" 22.5
+change "Books we have as e-books" -4.3 focal "4.3 of the 5.8 kg of books came out"
+change "One pair of shoes" -1.2
+total "Final weight" 17.0

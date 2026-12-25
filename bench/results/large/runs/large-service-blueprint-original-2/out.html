@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City boat tour: slow cleaning makes the boat leave late · Service blueprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Service blueprint</p>
+    <h1>City boat tour: slow cleaning makes the boat leave late</h1>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1280 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+      <title id="out-title">City boat tour: slow cleaning makes the boat leave late</title>
+      <desc id="out-desc">Service blueprint of a city tour by boat across five stages, from buying a ticket to leaving a review; behind the line of visibility, cleaning the boat between two tours takes too long, so the boat often leaves late.</desc>
+      <defs>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+        </pattern>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+      <rect x="96" y="232" width="1104" height="136" fill="rgba(45,49,66,0.03)"/>
+      <rect x="96" y="24" width="208" height="48" fill="none" data-stage="buy"/>
+      <text x="200" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 1</text>
+      <text x="200" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Buy</text>
+      <rect x="320" y="24" width="208" height="48" fill="none" data-stage="wait"/>
+      <text x="424" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 2</text>
+      <text x="424" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Wait</text>
+      <rect x="544" y="24" width="208" height="48" fill="none" data-stage="board"/>
+      <text x="648" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 3</text>
+      <text x="648" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Board</text>
+      <rect x="768" y="24" width="208" height="48" fill="none" data-stage="tour"/>
+      <text x="872" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 4</text>
+      <text x="872" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Tour</text>
+      <rect x="992" y="24" width="208" height="48" fill="none" data-stage="review"/>
+      <text x="1096" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 5</text>
+      <text x="1096" y="60" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Review</text>
+      <line x1="96" y1="152" x2="1200" y2="152" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-role="interaction"/>
+      <line x1="96" y1="232" x2="1200" y2="232" stroke="rgba(45,49,66,0.55)" stroke-width="2" data-role="visibility"/>
+      <line x1="96" y1="312" x2="1200" y2="312" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-role="internal-interaction"/>
+      <g data-layer="customer">
+      <text x="88" y="109" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">CUSTOMER</text>
+      <text x="88" y="123" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="end">Tourist</text>
+      <rect x="96" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="buy" data-name="Buys a ticket"/>
+      <text x="200" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Buys a ticket</text>
+      <rect x="320" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="wait" data-name="Waits on the quay"/>
+      <text x="424" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Waits on the quay</text>
+      <rect x="544" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="board" data-name="Steps into the boat"/>
+      <text x="648" y="108" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Steps into the boat</text>
+      <text x="648" y="126" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">boat often leaves late</text>
+      <rect x="768" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="tour" data-name="Listens to the guide"/>
+      <text x="872" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Listens to the guide</text>
+      <rect x="992" y="80" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="review" data-name="Leaves a review"/>
+      <text x="1096" y="116" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Leaves a review</text>
+      </g>
+      <g data-layer="frontstage">
+      <text x="88" y="189" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">FRONTSTAGE</text>
+      <text x="88" y="203" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="end">Guide</text>
+      <rect x="96" y="160" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="buy" data-name="—"/>
+      <text x="200" y="196" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="320" y="160" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="wait" data-name="Checks the ticket"/>
+      <text x="424" y="196" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Checks the ticket</text>
+      <rect x="544" y="160" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="board" data-name="Helps people into the boat"/>
+      <text x="648" y="196" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Helps people into the boat</text>
+      <rect x="768" y="160" width="208" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1" data-stage="tour" data-name="Tells the stories"/>
+      <text x="872" y="196" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Tells the stories</text>
+      <rect x="992" y="160" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="review" data-name="—"/>
+      <text x="1096" y="196" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      </g>
+      <g data-layer="backstage">
+      <text x="88" y="269" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">BACKSTAGE</text>
+      <text x="88" y="283" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="end">Cleaner, captain</text>
+      <rect x="96" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="buy" data-name="—"/>
+      <text x="200" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="320" y="240" width="208" height="64" rx="4" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1" data-stage="wait" data-name="Cleaner cleans the boat" data-focal="true"/>
+      <text x="424" y="268" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Cleaner cleans the boat</text>
+      <text x="424" y="286" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">between tours · takes too long</text>
+      <rect x="544" y="240" width="208" height="64" rx="4" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1" data-stage="board" data-name="Captain plans the route"/>
+      <text x="648" y="276" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Captain plans the route</text>
+      <rect x="768" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="tour" data-name="—"/>
+      <text x="872" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="992" y="240" width="208" height="64" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="review" data-name="—"/>
+      <text x="1096" y="276" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      </g>
+      <g data-layer="support">
+      <text x="88" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.12em">SUPPORT</text>
+      <rect x="96" y="320" width="208" height="48" rx="4" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1" data-stage="buy" data-name="Ticket system"/>
+      <text x="200" y="348" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Ticket system</text>
+      <rect x="320" y="320" width="208" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="wait" data-name="—"/>
+      <text x="424" y="348" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="544" y="320" width="208" height="48" rx="4" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1" data-stage="board" data-name="Harbour office"/>
+      <text x="648" y="348" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">Harbour office</text>
+      <rect x="768" y="320" width="208" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="tour" data-name="—"/>
+      <text x="872" y="348" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      <rect x="992" y="320" width="208" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.18)" stroke-width="1" data-stage="review" data-name="—"/>
+      <text x="1096" y="348" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="middle">—</text>
+      </g>
+      <line x1="96" y1="400" x2="1200" y2="400" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="96" y="420" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+      <line x1="96" y1="444" x2="124" y2="444" stroke="rgba(45,49,66,0.55)" stroke-width="2"/>
+      <text x="132" y="448" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Line of visibility: the tourist sees nothing below it</text>
+      <rect x="400" y="439" width="16" height="10" rx="2" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="424" y="448" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Hidden work</text>
+      <rect x="520" y="439" width="16" height="10" rx="2" fill="rgba(191,69,32,0.12)" stroke="#bf4520" stroke-width="1"/>
+      <text x="544" y="448" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">Cause of the late departure</text>
+      <text x="720" y="448" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" text-anchor="start">— No action in this stage</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

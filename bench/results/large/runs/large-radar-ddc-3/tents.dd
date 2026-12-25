@@ -1,0 +1,7 @@
+radar "Two tents: we choose Alpine"
+about "Alpine is the chosen tent, with 18 of 25 points. Family has 16 points and is better for space and price."
+scale 5
+columns "Weight" "Space" "Rain" "Wind" "Price"
+
+series "Alpine" 5 2 4 5 2 focal "Our choice: 18 of 25 points"
+series "Family" 1 5 4 2 4

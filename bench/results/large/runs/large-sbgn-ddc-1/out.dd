@@ -1,0 +1,23 @@
+sbgn "Ethanol oxidation in the liver"
+about "In the liver cytosol, alcohol dehydrogenase catalyses the reaction of ethanol and NAD+ to acetaldehyde and NADH, and fomepizole inhibits the enzyme by binding to it."
+
+compartment "Liver cytosol"
+  molecule etoh "Ethanol"
+  molecule nad "NAD+"
+  molecule adh "Alcohol dehydrogenase" "catalyst" protein
+  molecule fom "Fomepizole" "enzyme inhibitor"
+  process v1 "Oxidation" focal
+  process v2 "Inhibition"
+  molecule cx "Blocked enzyme" "with fomepizole" protein
+  molecule ald "Acetaldehyde"
+  molecule nadh "NADH"
+
+etoh -> v1
+nad -> v1
+adh -> v1 modulates
+fom -> v2
+adh -> v2
+v2 -> cx
+v1 -> ald
+v1 -> nadh
+main etoh -> v1 -> ald

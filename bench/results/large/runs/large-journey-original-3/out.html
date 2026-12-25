@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silence is the worst part of a phone repair</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">User journey · Phone repair</p>
+    <h1>Silence is the worst part of a phone repair</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Silence is the worst part of a phone repair</title>
+        <desc id="out-desc">User journey of a person who repairs a phone: shocked when it falls, unsure after calling three shops, angriest during four days with no news, and relieved when the phone works; the silence is what must change.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <line x1="160" y1="160" x2="1240" y2="160" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+        <text x="40" y="164" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.06em">HIGH</text>
+        <line x1="160" y1="300" x2="1240" y2="300" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+        <text x="40" y="304" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.06em">NEUTRAL</text>
+        <line x1="160" y1="440" x2="1240" y2="440" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+        <text x="40" y="444" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.06em">LOW</text>
+        <text x="286" y="44" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">STAGE 1</text>
+        <text x="286" y="72" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Break</text>
+        <text x="562" y="44" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">STAGE 2</text>
+        <text x="562" y="72" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Compare</text>
+        <text x="838" y="44" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">STAGE 3</text>
+        <text x="838" y="72" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Wait</text>
+        <text x="1114" y="44" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">STAGE 4</text>
+        <text x="1114" y="72" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">Collect</text>
+        <path d="M 286 370 C 424 370 424 300 562 300" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+        <path d="M 838 440 C 976 440 976 160 1114 160" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+        <path d="M 562 300 C 700 300 700 440 838 440" fill="none" stroke="#bf4520" stroke-width="2.5"/>
+        <circle cx="286" cy="370" r="5" fill="#4f5d75"/>
+        <text x="286" y="350" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >Shocked</text>
+        <circle cx="562" cy="300" r="5" fill="#4f5d75"/>
+        <text x="562" y="280" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >Unsure</text>
+        <circle cx="838" cy="440" r="7" fill="#bf4520"/>
+        <text x="838" y="472" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >Angry</text>
+        <circle cx="1114" cy="160" r="5" fill="#4f5d75"/>
+        <text x="1114" y="140" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >Relieved</text>
+        <line x1="40" y1="496" x2="1240" y2="496" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+        <text x="40" y="540" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.06em">WHAT HAPPENS</text>
+        <text x="286" y="540" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >The phone falls</text>
+        <text x="562" y="540" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >Calls three shops</text>
+        <text x="838" y="540" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >Four days with no news</text>
+        <text x="1114" y="540" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" text-anchor="middle" >The phone works</text>
+        <rect x="726" y="560" width="224" height="32" rx="2" fill="rgba(191,69,32,0.08)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="838" y="580" fill="#bf4520" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle" >CHANGE THIS: THE SILENCE</text>
+        <line x1="40" y1="640" x2="1240" y2="640" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+        <text x="40" y="676" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.1em">LEGEND</text>
+        <line x1="160" y1="672" x2="184" y2="672" stroke="#4f5d75" stroke-width="1.5"/><circle cx="172" cy="672" r="4" fill="#4f5d75"/>
+        <text x="196" y="676" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" >How the person feels</text>
+        <line x1="364" y1="672" x2="388" y2="672" stroke="#bf4520" stroke-width="1.5"/><circle cx="376" cy="672" r="4" fill="#bf4520"/>
+        <text x="400" y="676" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" >Lowest point</text>
+        <rect x="544" y="664" width="24" height="16" rx="2" fill="rgba(191,69,32,0.08)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="580" y="676" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="start" >Cause of the low point</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

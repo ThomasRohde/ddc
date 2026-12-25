@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instruments of the orchestra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Tree · Woodwinds lesson</p>
+    <h1>Instruments of the orchestra</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Instruments of the orchestra</title>
+        <desc id="out-desc">The orchestra divides into Strings, Woodwinds, Brass and Percussion, each with its instruments; Woodwinds, the lesson focus, has Flute, Oboe and Clarinet.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+          <rect x="40" y="40" width="880" height="88" rx="8" fill="#ececec" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="52" y="60" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENSEMBLE</text>
+        <rect x="40" y="148" width="880" height="88" rx="8" fill="#ececec" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="52" y="168" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">SECTIONS</text>
+        <rect x="40" y="256" width="880" height="304" rx="8" fill="#ececec" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="52" y="276" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">INSTRUMENTS</text>
+        <!-- Connectors -->
+        <path d="M 520 108 V 138" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 232 168 V 146 Q 232 138 240 138 H 800 Q 808 138 808 146 V 168" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 424 138 V 168" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 616 138 V 168" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 168 216 V 508 Q 168 516 176 516 H 192" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 168 300 H 192" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 168 372 H 192" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 168 444 H 192" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 360 216 V 436 Q 360 444 368 444 H 384" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 360 300 H 384" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 360 372 H 384" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 552 216 V 364 Q 552 372 560 372 H 576" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 552 300 H 576" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 744 216 V 292 Q 744 300 752 300 H 768" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <!-- Nodes -->
+        <rect x="440" y="60" width="160" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="440" y="60" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="520" y="88" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Orchestra</text>
+        <rect x="152" y="168" width="160" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="152" y="168" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="232" y="196" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Strings</text>
+        <rect x="192" y="276" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="192" y="276" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="252" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Violin</text>
+        <rect x="192" y="348" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="192" y="348" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="252" y="376" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Viola</text>
+        <rect x="192" y="420" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="192" y="420" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="252" y="448" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Cello</text>
+        <rect x="192" y="492" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="192" y="492" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="252" y="520" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Double bass</text>
+        <rect x="344" y="168" width="160" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="344" y="168" width="160" height="48" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="424" y="190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Woodwinds</text>
+        <text x="424" y="204" fill="#bf4520" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">this lesson</text>
+        <rect x="384" y="276" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="384" y="276" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="444" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Flute</text>
+        <rect x="384" y="348" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="384" y="348" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="444" y="376" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Oboe</text>
+        <rect x="384" y="420" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="384" y="420" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="444" y="448" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Clarinet</text>
+        <rect x="536" y="168" width="160" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="536" y="168" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="616" y="196" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Brass</text>
+        <rect x="576" y="276" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="576" y="276" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="636" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Horn</text>
+        <rect x="576" y="348" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="576" y="348" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="636" y="376" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Trumpet</text>
+        <rect x="728" y="168" width="160" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="728" y="168" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="808" y="196" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Percussion</text>
+        <rect x="768" y="276" width="120" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="768" y="276" width="120" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="828" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Timpani</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

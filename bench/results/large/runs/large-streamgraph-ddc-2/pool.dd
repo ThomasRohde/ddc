@@ -1,0 +1,9 @@
+streamgraph "Older people drive the growth in pool visitors"
+about "Visitors fell from 95 thousand in 2019 to 32 thousand in 2020 and reached 117 thousand in 2025; older people rose from 9 to 24 thousand, 15 of the 22 thousand added since 2019."
+unit "thousand visitors"
+columns "2019" "2020" "2021" "2022" "2023" "2024" "2025"
+
+series "Children" 30 12 18 27 31 33 34
+series "Adults" 42 15 22 35 38 40 41
+series "Clubs" 14 3 6 12 15 17 18
+series "Older people" 9 2 4 9 13 18 24 focal "From 9 to 24 thousand since 2019"

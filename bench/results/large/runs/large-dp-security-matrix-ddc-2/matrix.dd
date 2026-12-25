@@ -1,0 +1,28 @@
+dp-security-matrix "Data platform access by role"
+about "Only the Doctor can read patient names. The Engineer reads and writes raw and clean data."
+
+role eng "Engineer"
+role ana "Analyst"
+role doc "Doctor"
+role aud "Auditor"
+
+component "Raw data"
+  access eng rw
+  access ana none
+  access doc none
+  access aud none
+component "Clean data"
+  access eng rw
+  access ana read
+  access doc none
+  access aud read
+component "Patient names"
+  access eng none
+  access ana none
+  access doc read focal "Sensitive: only the Doctor reads names"
+  access aud none
+component "Access log"
+  access eng read
+  access ana none
+  access doc none
+  access aud read

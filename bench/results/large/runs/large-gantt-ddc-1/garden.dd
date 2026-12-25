@@ -1,0 +1,16 @@
+gantt "Garden project 2027"
+about "Ground work, building and planting run from 1 March to 14 May 2027. The greenhouse decides the opening date, 20 May."
+
+phase "Ground"
+  task "Dig" 2027-03-01 to 2027-03-12
+  task "New soil" 2027-03-15 to 2027-03-19
+
+phase "Build"
+  task "Path" 2027-03-22 to 2027-04-09
+  task "Greenhouse" 2027-04-05 to 2027-04-30 focal "Decides the opening date"
+
+phase "Plant"
+  task "Hedge" 2027-04-12 to 2027-04-16
+  task "Vegetables" 2027-05-03 to 2027-05-14
+
+marker "Garden opens" 2027-05-20

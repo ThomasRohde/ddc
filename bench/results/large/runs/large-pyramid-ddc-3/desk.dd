@@ -1,0 +1,9 @@
+pyramid "How to stay healthy at a desk job"
+about "Five habits in order of importance: sleep is the wide base, then moving each hour, good light, a good chair and, last, a special keyboard."
+axis "Less important"
+
+layer "Special keyboard"
+layer "Good chair"
+layer "Good light"
+layer "Move each hour" focal "What most people forget"
+layer "Sleep"

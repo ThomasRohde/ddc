@@ -1,0 +1,11 @@
+org-chart "Nobody is responsible for School visits"
+about "Org chart of a small museum. Ida Holm is the Director, with three direct reports. School visits, under Mia Berg, has no responsible person."
+
+person "Ida Holm" "Director"
+  person "Per Lund" "Collections"
+    person "Sara Vik" "Conservator"
+  person "Mia Berg" "Exhibitions"
+    person "Tom Dahl" "Guide"
+    person "Eva Moe" "Designer"
+    gap "School visits" "Nobody responsible" focal "The gap we must fill"
+  person "Jan Falk" "Building and safety"

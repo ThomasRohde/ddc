@@ -1,0 +1,23 @@
+uml-class "Drawing program"
+about "A document owns layers, a layer owns shapes, and circle and square are two kinds of shape."
+
+abstract shape "Shape" focal "Base of every drawn item"
+  field "position"
+  method "draw()"
+class circle "Circle"
+  field "radius"
+class square "Square"
+  field "side"
+class layer "Layer"
+  field "name"
+  method "hide()"
+class document "Document"
+  method "save()"
+class exporter "Exporter"
+  method "toPdf()"
+
+circle -> shape extends
+square -> shape extends
+layer -> shape owns to "*"
+document -> layer owns to "1..*"
+exporter -> document uses

@@ -1,0 +1,9 @@
+pyramid "How to stay healthy at a desk job"
+about "Five habits for desk workers, with sleep as the widest and most important layer at the bottom, then moving each hour, good light, a good chair and a special keyboard at the top."
+axis "Less important"
+
+layer "Special keyboard"
+layer "Good chair"
+layer "Good light"
+layer "Move each hour" focal "What most people forget"
+layer "Sleep" "most important"

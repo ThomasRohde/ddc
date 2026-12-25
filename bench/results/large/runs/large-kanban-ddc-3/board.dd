@@ -1,0 +1,15 @@
+kanban "Theatre group"
+about "The Doing column is full at its limit of 3, and renting the hall is blocked because the owner is on holiday."
+
+column "Wanted"
+  card "Find a piano"
+  card "Print the posters"
+column "Doing" limit 3
+  card "Learn act two"
+  card "Paint the forest"
+  card "Sew the coats"
+column "Waiting"
+  card "Rent the hall" "Owner is on holiday" blocked
+column "Finished"
+  card "Choose the play" done
+  card "Find the actors" done
