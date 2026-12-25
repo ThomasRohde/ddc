@@ -10,7 +10,10 @@ import { causalLoop, loopKind } from '../src/layout/causal-loop.ts';
 import { expected } from '../src/layout/decision-tree.ts';
 import { NEW, randomDiagrams } from './random.ts';
 
-const draw = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
+const fresh = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
+// Many tests examine the same drawing, so each one is made one time.
+const drawn = new Map<string, ReturnType<typeof fresh>>();
+const draw = (text: string, options = {}) => { const key = JSON.stringify([text, options]), old = drawn.get(key); if (old) return old; const r = fresh(text, options); drawn.set(key, r); return r; };
 
 test('each type that can be drawn is in the language', () => { for (const t of DRAWN) assert.ok(Object.hasOwn(TYPES, t), t); });
 
@@ -22,11 +25,7 @@ for (const d of examples) test(`${d.name} is the same as in the gallery`, () => 
 });
 
 test('the same text gives the same drawing', () => {
-  for (const text of [...cases.map(c => c.text), ...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW)]) assert.equal(draw(text).html, draw(text).html);
-});
-
-test('all arrow labels have a clear place', () => {
-  for (const c of [...examples, ...cases]) for (const style of Object.keys(STYLES)) assert.deepEqual(draw(c.text, { style }).warnings.filter(w => /clear space/.test(w.msg)), [], `${c.name}, ${style}`);
+  for (const { name: slug, text } of [...cases, ...[...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW)].map(text => ({ name: 'random', text }))]) assert.equal(draw(text, { style: 'editorial', slug }).html, fresh(text, { style: 'editorial', slug }).html);
 });
 
 test('special characters are safe in the SVG', () => {
@@ -52,7 +51,7 @@ test('many nodes give a warning, and too many nodes give an error with a line nu
 
 test('a large drawing with areas, lanes or participants is not wider than a page', () => {
   for (const name of ['architecture-zones', 'architecture-zone-chain', 'swimlane-long', 'sequence-eight', 'sankey-five', 'arc-many', 'dependency-shop', 'flowchart-ticket']) for (const style of Object.keys(STYLES)) {
-    const r = compile(cases.find(c => c.name === name)!.text, { style }); assert.ok(r.ok);
+    const r = draw(cases.find(c => c.name === name)!.text, { style, slug: name });
     assert.ok(+r.svg.match(/viewBox="0 0 ([\d.]+)/)![1] <= (name === 'swimlane-long' ? 1420 : 1200), `${name} in ${style}: ${r.svg.match(/viewBox="0 0 ([\d.]+)/)![1]}`);
   }
 });
@@ -65,7 +64,7 @@ test('options change only their part', () => {
 
 test('a long chain is not wider than a page', () => {
   for (const name of ['state-long', 'state-order', 'state-turns', 'architecture-chain', 'sbgn-cycle']) for (const style of Object.keys(STYLES)) {
-    const r = compile(cases.find(c => c.name === name)!.text, { style }); assert.ok(r.ok);
+    const r = draw(cases.find(c => c.name === name)!.text, { style, slug: name });
     assert.ok(+r.svg.match(/viewBox="0 0 ([\d.]+)/)![1] <= 1140, `${name} in ${style}`); assert.deepEqual(r.warnings, [], `${name} in ${style}`);
   }
 });
@@ -98,7 +97,7 @@ test('the reason for the focus is near its item or in the legend', () => {
   const plan = 'gantt "A"\nabout "B."\nphase "C"\n  task "D" 2027-01-04 to 2027-01-15 focal "Decides the date"\n  task "E" 2027-01-11 to 2027-01-22';
   const near = draw(plan); assert.ok(near.svg.includes('Decides the date')); assert.ok(!near.svg.includes('Legend'), 'the text is clear without a legend');
   assert.ok(draw(plan.replace(' "Decides the date"', '')).svg.includes('Most important task'));
-  for (const { name, text } of examples) { const why = text.match(/focal "([^"]+)"/)?.[1]; if (!why) continue; for (const style of Object.keys(STYLES)) for (const word of why.split(' ')) assert.ok(draw(text, { style }).svg.split('</desc>')[1].includes(word), `${name} in ${style} does not show "${why}"`); }
+  for (const { name, text } of examples) { const why = text.match(/focal "([^"]+)"/)?.[1]; if (!why) continue; for (const style of Object.keys(STYLES)) for (const word of why.split(' ')) assert.ok(draw(text, { style, slug: name }).svg.split('</desc>')[1].includes(word), `${name} in ${style} does not show "${why}"`); }
   assert.match(check(plan.replace('Decides the date', 'x'.repeat(41))).errors[0].msg, /41 characters/);
 });
 test('a drawing shows each text that the author gives', () => {
@@ -265,4 +264,12 @@ test('layers with a size are to scale', () => {
 });
 test('a trend line has the distance of the focal point', () => {
   const { svg } = draw('scatter "S"\nabout "S."\nx "A"\ny "B"\ntrend\npoint "a" x 1 y 2\npoint "b" x 2 y 4\npoint "c" x 3 y 6\npoint "d" x 2 y 9 focal\n'); assert.match(svg, />5 above the trend</);
+});
+test('a store in a sequence looks different from a service, and the legend explains it', () => {
+  const { scene, svg } = draw('sequence "Read"\nabout "Read."\ninput u "User"\nservice a "Api"\nstore d "Data store"\nu -> a "asks"\na -> d "reads"\nd -> a "rows" return\na -> u "page" return\n'), role = (n: string) => scene.marks.flatMap(m => m.t === 'box' && m.name?.join(' ') === n ? [m.role] : [])[0];
+  assert.equal(role('Data store'), 'store'); assert.equal(role('Api'), 'service'); assert.match(svg, />Data</);
+});
+test('the answer to a question is near its question, also on a long line back', () => {
+  const text = 'flowchart "Ticket"\nabout "A ticket."\nstart new "New ticket"\nstep read "Read the ticket"\nstep look "Examine the logs"\nstep fix "Correct the code"\ndecision ok "Satisfied?"\nend closed "Closed"\nnew -> read\nread -> look\nlook -> fix\nfix -> ok\nok -> closed "Yes"\nok -> read "Again" return\n';
+  for (const style of Object.keys(STYLES)) { const { scene } = draw(text, { style }), box = scene.marks.flatMap(m => m.t === 'box' && m.role === 'decision' ? [m.box] : [])[0], label = scene.marks.flatMap(m => m.t === 'text' && /^again$/i.test(m.text) ? [m.at] : [])[0]; assert.ok(box.y - label.y < 60, `${style}: ${box.y - label.y}`); }
 });

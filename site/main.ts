@@ -1,6 +1,9 @@
-import { draw, file } from './draw.ts';
 import { FIRST_EXAMPLE, TILES } from './looks.ts';
 import { onStyle, styleNow } from './pick.ts';
+import type { Answer, Ask } from './worker.ts';
+
+/** A question without its number. */
+type Question = Ask extends infer Q ? Q extends Ask ? Omit<Q, 'id'> : never : never;
 
 declare const SITE_EXAMPLES: Record<string, string>;
 
@@ -10,26 +13,35 @@ const savers = [...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
 let before: string | undefined; // the correct text, while the text has the error of the button
 let turn = 0;
 
-function show() {
-  const r = draw(source.value, styleNow(), 'live');
-  if (r.svg !== undefined) stage.innerHTML = r.svg; // after an error, the last correct drawing stays
-  stage.classList.toggle('old', !!r.error);
-  status.classList.toggle('error', !!r.error);
-  status.textContent = r.error ? `Line ${r.error.line}: ${r.error.msg}` : r.warning ? `Warning, line ${r.warning.line}: ${r.warning.msg}` : 'The text is correct.';
-  for (const b of savers) b.disabled = !!r.error;
-  breaker.textContent = before === undefined ? 'Make an error' : 'Correct it';
+// The program runs in a worker. It answers one question after the other.
+const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }), waiting = new Map<number, (a: Answer) => void>();
+let asked = 0, latest = 0;
+const ask = (q: Question) => new Promise<Answer>(done => { const id = ++asked; waiting.set(id, done); worker.postMessage({ ...q, id }); });
+worker.onmessage = (e: MessageEvent<Answer>) => { const done = waiting.get(e.data.id); waiting.delete(e.data.id); done?.(e.data); };
+worker.onerror = () => { status.classList.add('error'); status.textContent = 'The program did not load. Load the page again.'; };
+
+const FAULT = 'The program has a fault. It is not an error in your text. Try a different order of the lines.';
+async function show() {
+  const mine = ++latest; breaker.textContent = before === undefined ? 'Make an error' : 'Correct it';
+  const slow = setTimeout(() => { if (mine === latest) status.textContent = 'Drawing...'; }, 400);
+  const { drawing: r, fault } = await ask({ kind: 'draw', text: source.value, style: styleNow(), slug: 'live' }); clearTimeout(slow);
+  if (mine !== latest) return; // the text has changed again
+  const bad = !r || !!r.error;
+  if (r?.svg !== undefined) stage.innerHTML = r.svg; // after an error, the last correct drawing stays
+  if (fault) console.error(fault);
+  stage.classList.toggle('old', bad);
+  status.classList.toggle('error', bad);
+  status.textContent = !r ? FAULT : r.error ? `Line ${r.error.line}: ${r.error.msg}` : r.warning ? `Warning, line ${r.warning.line}: ${r.warning.msg}` : 'The text is correct.';
+  for (const b of savers) b.disabled = bad;
 }
 
-/** Draws the small drawings one by one, so that the page can react between them. */
-function showTiles() {
-  const mine = ++turn, style = styleNow(), left = [...TILES];
-  const next = () => {
-    const name = left.shift(); if (!name || mine !== turn) return;
-    const r = draw(SITE_EXAMPLES[name], style, `tile-${name}`);
-    if (r.svg) document.querySelector(`[data-open="${name}"] .drawing`)!.innerHTML = r.svg;
-    setTimeout(next);
-  };
-  setTimeout(next);
+/** Draws the small drawings one by one, so that a change of the text does not wait for all of them. */
+async function showTiles() {
+  const mine = ++turn, style = styleNow();
+  for (const name of TILES) {
+    const { drawing: r } = await ask({ kind: 'draw', text: SITE_EXAMPLES[name], style, slug: `tile-${name}` }); if (mine !== turn) return;
+    if (r?.svg) document.querySelector(`[data-open="${name}"] .drawing`)!.innerHTML = r.svg;
+  }
 }
 
 function open(name: string) {
@@ -42,8 +54,8 @@ example.addEventListener('change', () => open(example.value));
 
 onStyle(label => { get('style-name').textContent = label; show(); showTiles(); });
 
-for (const b of savers) b.addEventListener('click', () => {
-  const f = file(source.value, styleNow(), b.dataset.save as 'svg' | 'pptx'); if (!f) return show();
+for (const b of savers) b.addEventListener('click', async () => {
+  const { file: f } = await ask({ kind: b.dataset.save as 'svg' | 'pptx', text: source.value, style: styleNow() }); if (!f) return show();
   const a = document.createElement('a'); a.href = URL.createObjectURL(f.data); a.download = f.name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
 });
@@ -70,6 +82,6 @@ get('copy').addEventListener('click', async e => {
 });
 
 // The gallery opens the page with the name of an example. A browser can also keep the text of an earlier visit.
-const asked = new URLSearchParams(location.search).get('example') ?? '', first = Object.hasOwn(SITE_EXAMPLES, asked) ? asked : FIRST_EXAMPLE;
+const wanted = new URLSearchParams(location.search).get('example') ?? '', first = Object.hasOwn(SITE_EXAMPLES, wanted) ? wanted : FIRST_EXAMPLE;
 if (source.value !== SITE_EXAMPLES[first] || example.value !== first) open(first);
 for (const el of document.querySelectorAll<HTMLElement>('[data-needs-script]')) el.hidden = false;

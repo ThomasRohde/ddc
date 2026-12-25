@@ -97,7 +97,8 @@ Other options:
   -h, --help
 
 Use - as the file name to read from the terminal input.
-Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
+4 a fault in the program, not in the text.
 
 Pages of help: types, <type>, language, icons, styles, json, all
 `;
@@ -196,7 +197,9 @@ const json = `With --json, ddc <file> and ddc check write one JSON object to the
   }
 
 Wrong use, such as an unknown option, gives { "ok": false, "error": "...", "help": "ddc help" }.
-Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw.
+A fault in the program also has "fault": true. Then the text is not the cause. "help" is the address for a report.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
+4 a fault in the program, not in the text.
 ddc check gives 0 and a warning for such a text.
 
 --json needs an output file if you read from the terminal input: ddc - --json -o orders.svg

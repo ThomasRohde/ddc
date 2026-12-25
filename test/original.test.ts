@@ -1,31 +1,15 @@
-// Examines the drawings with the scripts from diagram-design. They need Python 3.
+// Examines the drawings with the scripts from diagram-design. They need Python 3. The random diagrams are in random.test.ts, so that the two parts run at the same time.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { after, test } from 'node:test';
+import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
-import { compile, STYLES } from '../src/index.ts';
-import { BOARDS, CHARTS, NEW, ORDERS, OTHERS, SETS, randomDiagrams } from './random.ts';
+import { dir, run, skill, styles, write } from './vendor.ts';
 
-const vendor = path.join(import.meta.dirname, 'vendor/diagram-design'), skill = 'skills/diagram-design/scripts', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-'));
-after(() => fs.rmSync(dir, { recursive: true, force: true }));
-const run = (script: string, files: string[]) => {
-  assert.ok(files.length); const r = spawnSync('python3', ['-B', path.join(vendor, script), ...files], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.error?.message ?? `${r.stdout}\n${r.stderr}`.split('\n').filter(l => !/^OK/.test(l)).join('\n'));
-};
-const write = (name: string, text: string, style: string) => { const r = compile(text, { style, slug: name }); assert.ok(r.ok, JSON.stringify(r.errors)); const f = path.join(dir, style, `${name}.html`); fs.writeFileSync(f, r.html); return f; };
+const files = [...examples, ...cases].flatMap(d => styles.map(style => ({ ...d, style, ...write(d.name, d.text, style) })));
 
-const known = [...examples, ...cases], styles = Object.keys(STYLES);
-for (const style of styles) fs.mkdirSync(path.join(dir, style));
-const files = known.flatMap(d => styles.map(style => ({ ...d, style, file: write(d.name, d.text, style) })));
-const random = [...randomDiagrams(2512, 48, NEW), ...randomDiagrams(20261224, 60), ...randomDiagrams(1868, OTHERS.length * 8, OTHERS), ...randomDiagrams(1843, CHARTS.length * 6, CHARTS), ...randomDiagrams(1943, 90, SETS), ...randomDiagrams(1984, 120, BOARDS), ...randomDiagrams(1969, 90, ORDERS)].map((text, i) => write(`random-${i}`, text, styles[i % styles.length]));
-
-for (const [what, list] of [['examples and cases', files.map(f => f.file)], ['random diagrams', random]] as const) {
-  test(`self_check: ${what}`, () => run(`${skill}/self_check.py`, list));
-  test(`verify_geometry: ${what}`, () => run(`${skill}/verify_geometry.py`, list));
-}
+test('all arrow labels have a clear place', () => { for (const f of files) assert.deepEqual(f.warnings.filter(w => /clear space/.test(w.msg)), [], `${f.name}, ${f.style}`); });
+for (const script of ['self_check', 'verify_geometry']) test(`${script}: examples and cases`, () => run(`${skill}/${script}.py`, files.map(f => f.file)));
 // The scripts below examine the original look itself, for example its corner radius and its colours. Thus they do not apply to the other styles.
 const original = files.filter(f => f.style === 'editorial');
 // The original does not permit a total below zero. This language does, so that case is not in the list. `waterfall-fourteen` has more bars than the original permits.

@@ -1,7 +1,7 @@
 // Finds a position for the label of each arrow: near its own line, and not on a different thing.
 import { overlaps, type Box, type Pt } from '../scene.ts';
 
-export type LabelInput = { paths: Pt[][]; sizes: ({ w: number; h: number } | null)[]; boxes: Box[]; walls: Box[]; frames: Box[] };
+export type LabelInput = { paths: Pt[][]; sizes: ({ w: number; h: number } | null)[]; boxes: Box[]; walls: Box[]; frames: Box[]; /** The label is the answer to a question, so it must be near the start of its arrow. */ early?: boolean[] };
 export type Labels = { at: (Box | null)[]; cost: number; /** Labels that touch a different thing. */ missing: number };
 
 const strip = (a: Pt, b: Pt): Box => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });
@@ -21,6 +21,12 @@ export function placeLabels(inp: LabelInput): Labels {
         const pair = lines.some(l => l.e !== e && l.box.w === 0 && Math.abs(l.box.x - o.x) < 40 && Math.abs(l.box.y - lo) < 2 && Math.abs(l.box.h - len) < 4);
         for (const shift of [0, -0.25, 0.25, -0.4, 0.4]) { const y = Math.round((o.y + q.y) / 2 - (last && !pair ? Math.sign(q.y - o.y) * 4 : 0) + shift * (len - size.h) - size.h / 2); if (len < size.h + 6) continue;
           for (const [x, k] of [[o.x + 7, 6], [o.x - 7 - size.w, 8]]) out.push({ box: { x, y, ...size }, cost: k + Math.abs(shift) * 24 + (1 - len / total) * 16 }); } } });
+    // An answer is near its question. On a long line it is directly after the start, and not in the middle.
+    if (inp.early?.[e]) { const start = p[0], gap = 10;
+      for (let i = 1; i < Math.min(p.length, 3); i++) { const o = p[i - 1], q = p[i];
+        if (o.x === q.x && Math.abs(q.y - o.y) > size.h + 2 * gap) { const y = q.y > o.y ? o.y + gap : o.y - gap - size.h; out.push({ box: { x: o.x + 7, y, ...size }, cost: 9 }, { box: { x: o.x - 7 - size.w, y, ...size }, cost: 11 }); }
+        if (o.y === q.y && Math.abs(q.x - o.x) > size.w + 2 * gap) { const x = Math.round(q.x > o.x ? o.x + gap : o.x - gap - size.w); out.push({ box: { x, y: o.y - 7 - size.h, ...size }, cost: 3 }, { box: { x, y: o.y + 7, ...size }, cost: 8 }); } }
+      for (const c of out) c.cost += Math.max(0, Math.abs(c.box.x + size.w / 2 - start.x) - size.w / 2 + Math.abs(c.box.y + size.h / 2 - start.y) - size.h / 2 - 30) * 0.12; }
     return out.map(c => { let cost = c.cost;
       if (inp.boxes.some(b => overlaps(c.box, b, 3)) || inp.walls.some(b => overlaps(c.box, b, 3)) || lines.some(l => overlaps(c.box, l.box, l.e === e ? 5 : 1.5))) cost += 1000;
       // A label that is near a different line can look like its label.

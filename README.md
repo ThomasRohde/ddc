@@ -43,7 +43,7 @@ An error has a file name, a line number and a correction that a person or an age
 orders.dd:10: these arrows make a loop: queue -> worker -> queue (lines 9, 10). Add "return" to the arrow that goes back.
 ```
 
-The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for wrong use and 3 for a correct text that this version cannot draw.
+The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for wrong use, 3 for a correct text that this version cannot draw, and 4 for a fault in the program itself.
 
 `dist/ddc.mjs` in the package is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node.
 

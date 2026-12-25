@@ -71,13 +71,11 @@ export function sequence(m: Model, style: Style): Drawing {
     const middles = Array.from({ length: Math.abs(b - a) }, (_, i) => Math.min(a, b) + i).filter(i => x[i + 1] - x[i] >= s.w + 24).map(i => (x[i] + x[i + 1]) / 2), mid = (x1 + x2 - d * 4) / 2, cx = middles.length > 1 ? middles.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) - 12 ? q : p) : mid;
     const box = { x: Math.round(cx - s.w / 2), y: y - 7 - s.h, ...s }; labels.push(labelMark(style, 'label', l.args[0], box, isFocal(l), on(box))); }
   marks.push(...labels);
-  // The participants of a sequence are users, systems or external systems. A finer difference has no meaning here.
-  const look = (k: string): BoxRole => k === 'input' || k === 'external' ? k : 'service';
-  who.forEach((q, i) => marks.push({ t: 'box', role: look(q.kind), box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), icon: q.props.icon, focal: isFocal(q) }));
+  who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), icon: q.props.icon, focal: isFocal(q) }));
 
   const legend: LegendEntry[] = [], used = (k: string) => links.some(l => !isFocal(l) && role(l) === k), kinds = ACTORS.filter(k => who.some(q => q.kind === k && !isFocal(q)));
   if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
-  if (!style.node.tags && kinds.includes('external')) legend.push({ box: 'external', text: KINDS.external[1] });
+  if (!style.node.tags) for (const k of ['store', 'security', 'external'] as const) if (kinds.includes(k)) legend.push({ box: k, text: KINDS[k][1] });
   if (used('flow')) legend.push({ line: 'flow', text: 'Request' }); if (used('return')) legend.push({ line: 'return', text: 'Reply' }); if (used('async')) legend.push({ line: 'async', text: 'Event' });
   const top = links.find(isFocal); if (top) legend.push({ line: role(top), focal: true, text: 'Most important message' });
   for (const k of ['alt', 'opt', 'loop'] as const) if (frames.some(f => f.block.kind === k)) legend.push({ chip: k.toUpperCase(), text: { alt: 'Only one case happens', opt: 'Happens only in this case', loop: 'Happens again and again' }[k] });

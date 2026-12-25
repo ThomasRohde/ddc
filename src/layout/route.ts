@@ -19,7 +19,7 @@ type Seg = { h: boolean; c: number; a: number; b: number; edge: number };       
 const segs = (p: Pt[], edge: number): Seg[] => p.slice(1).map((q, i) => { const o = p[i], h = o.y === q.y; return { h, c: h ? o.y : o.x, a: h ? Math.min(o.x, q.x) : Math.min(o.y, q.y), b: h ? Math.max(o.x, q.x) : Math.max(o.y, q.y), edge }; });
 
 export type Port = { p: Pt; dir: number; off: number };                                // dir: 0 right, 1 down, 2 left, 3 up
-const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
+const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], TURN = 46;
 export function ports(b: Box): Port[] {
   const out: Port[] = [], cy = b.y + b.h / 2, cx = b.x + b.w / 2;
   if (b.h < 48) { const wide = b.w >= 72 ? 3 : 1; for (const d of [0, -8, 8]) if (b.h / 2 - Math.abs(d) >= 4) out.push({ p: { x: b.x + b.w, y: cy + d }, dir: 0, off: Math.abs(d) * 3 }, { p: { x: b.x, y: cy + d }, dir: 2, off: Math.abs(d) * 3 }, { p: { x: cx + d * wide, y: b.y + b.h }, dir: 1, off: Math.abs(d) * 3 }, { p: { x: cx + d * wide, y: b.y }, dir: 3, off: Math.abs(d) * 3 }); return out; }
@@ -29,7 +29,28 @@ export function ports(b: Box): Port[] {
   return out;
 }
 
-export function route(inp: RInput): Routed {
+/** A list that gives the smallest key first. */
+class Heap {
+  size = 0; state = 0; private key = new Float64Array(1 << 12); private cost = new Float64Array(1 << 12); private item = new Int32Array(1 << 12);
+  least() { return this.key[0]; }
+  push(key: number, cost: number, item: number) {
+    if (this.size === this.key.length) { const more = <T extends Float64Array | Int32Array>(old: T, next: T) => { next.set(old); return next; }, n = this.size * 2; this.key = more(this.key, new Float64Array(n)); this.cost = more(this.cost, new Float64Array(n)); this.item = more(this.item, new Int32Array(n)); }
+    let i = this.size++; while (i) { const p = (i - 1) >> 1; if (this.key[p] <= key) break; this.key[i] = this.key[p]; this.cost[i] = this.cost[p]; this.item[i] = this.item[p]; i = p; }
+    this.key[i] = key; this.cost[i] = cost; this.item[i] = item;
+  }
+  /** Removes the first one. It gives the cost, and puts the item in `state`. */
+  pop(): number {
+    const { key, cost, item } = this, top = cost[0], n = --this.size, k = key[n], c = cost[n], s = item[n]; this.state = item[0];
+    let i = 0; for (;;) { let q = 2 * i + 1; if (q >= n) break; if (q + 1 < n && key[q + 1] < key[q]) q++; if (key[q] >= k) break; key[i] = key[q]; cost[i] = cost[q]; item[i] = item[q]; i = q; }
+    key[i] = k; cost[i] = c; item[i] = s; return top;
+  }
+}
+/** The memory of the search. A value is correct only if `seen` has the number of the current run, so nothing has to be erased. */
+const memory = (n: number) => ({ dist: new Float64Array(n), seen: new Int32Array(n), piece: new Float64Array(n), pieceSeen: new Int32Array(n), heap: new Heap(), run: 0 });
+let work = memory(1 << 14);
+
+/** The program does not need a result that costs more than `limit`. The result is then `null`, so that it does not lose time. */
+export function route(inp: RInput, limit = Infinity): Routed | null {
   const px = new Set(inp.xs), py = new Set(inp.ys);
   for (const q of [...inp.boxes.flatMap(ports), ...inp.edges.flatMap(e => [...e.out ?? [], ...e.in ?? []])]) q.dir % 2 ? px.add(q.p.x) : py.add(q.p.y);
   const xs = [...px].sort((a, b) => a - b), ys = [...py].sort((a, b) => a - b), X = xs.length, Y = ys.length;
@@ -41,8 +62,9 @@ export function route(inp: RInput): Routed {
   for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) { if (i + 1 < X && hitH(ys[j], xs[i], xs[i + 1])) blockedH[j * X + i] = 1; if (j + 1 < Y && hitV(xs[i], ys[j], ys[j + 1])) blockedV[j * X + i] = 1; }
   const offX = xs.map(x => Math.min(12, ...inp.mids.x.map(m => Math.abs(m - x) / 6))), offY = ys.map(y => Math.min(12, ...inp.mids.y.map(m => Math.abs(m - y) / 6)));
 
-  const paths: Pt[][] = inp.edges.map(() => []), costs = inp.edges.map(() => 0);
-  const N = X * Y * 4, dist = new Float64Array(N), prev = new Int32Array(N);
+  const paths: Pt[][] = inp.edges.map(() => []), costs = inp.edges.map(() => 0), lines: Seg[][] = inp.edges.map(() => []);       // `lines`: the pieces of each path
+  const N = X * Y * 4; if (work.dist.length < N) work = memory(N * 2);
+  const { dist, seen, piece, pieceSeen, heap } = work;
 
   // The place where a port meets the grid, at a distance that has room for the arrowhead.
   const meet = (q: Port): number => {
@@ -52,51 +74,79 @@ export function route(inp: RInput): Routed {
   const clearStub = (q: Port, v: number, own: Box) => { const s: Box = q.dir % 2 === 0 ? { x: Math.min(q.p.x, xs[v % X]), y: q.p.y, w: Math.abs(q.p.x - xs[v % X]), h: 0 } : { x: q.p.x, y: Math.min(q.p.y, ys[(v / X) | 0]), w: 0, h: Math.abs(q.p.y - ys[(v / X) | 0]) };
     return !inp.boxes.some(b => b !== own && overlaps(s, b, CLEAR)) && !inp.walls.some(b => overlaps(s, b, 2)); };
 
-  const one = (e: number): void => {
-    const E = inp.edges[e], others: Seg[] = paths.flatMap((p, i) => i === e ? [] : segs(p, i)), H = others.filter(s => s.h), V = others.filter(s => !s.h);
-    // The extra cost of one piece of line, because of the arrows that are there now.
-    const extra = (h: boolean, c: number, a: number, b: number) => { let k = 0;
-      for (const s of h ? H : V) { const d = Math.abs(s.c - c); if (d < GAP && s.a < b + 8 && s.b > a - 8) k += (d < 2 ? 900 : 260); }
-      for (const s of h ? V : H) if (s.c > a && s.c <= b && s.a < c && s.b > c) k += 70;
-      for (const g of E.avoid) if (h ? c > g.y && c < g.y + g.h && a < g.x + g.w && b > g.x : c > g.x && c < g.x + g.w && a < g.y + g.h && b > g.y) k += (20 + (b - a) * 2) * (inp.avoidCost ?? 1); return k; };
-    const memo = new Map<number, number>(), piece = (h: boolean, i: number, j: number) => { const k = (j * X + i) * 2 + (h ? 1 : 0); let v = memo.get(k); if (v === undefined) memo.set(k, v = h ? extra(true, ys[j], xs[i], xs[i + 1]) : extra(false, xs[i], ys[j], ys[j + 1])); return v; };
-    dist.fill(Infinity); prev.fill(-1);
-    const heap: [number, number][] = [], push = (d: number, s: number) => { let i = heap.length; heap.push([d, s]); while (i) { const p = (i - 1) >> 1; if (heap[p][0] < d || heap[p][0] === d && heap[p][1] <= s) break; heap[i] = heap[p]; i = p; } heap[i] = [d, s]; };
-    const pop = () => { const top = heap[0], last = heap.pop()!; if (heap.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && (heap[c + 1][0] < heap[c][0] || heap[c + 1][0] === heap[c][0] && heap[c + 1][1] < heap[c][1])) c++; if (heap[c][0] > last[0] || heap[c][0] === last[0] && heap[c][1] >= last[1]) break; heap[i] = heap[c]; i = c; } heap[i] = last; } return top; };
+  // The places where each arrow can start and end. They do not depend on the other arrows.
+  type End = { q: Port; v: number; cost: number };
+  const ends = inp.edges.map(E => {
     // Two arrows from one column to the same box go to the same side of it. The same is true for two arrows that leave a box.
     const pair = (a: 'from' | 'to', b: 'from' | 'to') => !E.back && E.from.y !== E.to.y && E.to.x > E.from.x + E.from.w && inp.edges.filter(o => o.from === E[a] || o.to === E[a]).length < 5 && inp.edges.filter(o => o[a] === E[a]).length === 2 && !inp.edges.some(o => o[b] === E[a] && inp.edges.some(q => q[a] === E[a] && q[b] === o[a])) && inp.edges.some(o => o !== E && !o.back && !o.dashed && o[a] === E[a] && Math.abs(o[b].x + o[b].w / 2 - E[b].x - E[b].w / 2) < 8), joins = pair('to', 'from'), splits = pair('from', 'to');
     const portCost = (q: Port, start: boolean) => { let k = q.off * 1.2; if (E.back && q.dir % 2 === 0 && E.from.y === E.to.y) k += 30; const right = E.to.x > E.from.x + E.from.w, left = E.to.x + E.to.w < E.from.x;
       if (!start && q.dir % 2 === 1 && joins) k += 70; if (start && q.dir % 2 === 1 && splits) k += 70;
       if (!E.back) { if (start && q.dir === 2 && !left) k += 60; if (!start && q.dir === 0 && !left) k += 60; } if (!E.back && q.dir % 2 === 1 && (right || left) && E.from.y === E.to.y) k += 20; return k; };
-    const from = new Map<number, Port>(), goal = new Map<number, [Port, number]>();
-    for (const q of E.out ?? ports(E.from)) { const v = meet(q); if (v < 0 || !clearStub(q, v, E.from)) continue; const x = xs[v % X], y = ys[(v / X) | 0], h = q.dir % 2 === 0;
-      const d = portCost(q, true) + Math.abs(x - q.p.x) + Math.abs(y - q.p.y) + (h ? extra(true, y, Math.min(x, q.p.x), Math.max(x, q.p.x)) : extra(false, x, Math.min(y, q.p.y), Math.max(y, q.p.y))), s = v * 4 + q.dir; if (d < dist[s]) { dist[s] = d; from.set(s, q); push(d, s); } }
-    for (const q of E.in ?? ports(E.to)) { const v = meet(q); if (v < 0 || !clearStub(q, v, E.to)) continue; const x = xs[v % X], y = ys[(v / X) | 0], h = q.dir % 2 === 0;
-      const d = portCost(q, false) + Math.abs(x - q.p.x) + Math.abs(y - q.p.y) + (h ? extra(true, y, Math.min(x, q.p.x), Math.max(x, q.p.x)) : extra(false, x, Math.min(y, q.p.y), Math.max(y, q.p.y))), s = v * 4 + (q.dir + 2) % 4; if (!goal.has(s) || goal.get(s)![1] > d) goal.set(s, [q, d]); }
+    const list = (start: boolean, box: Box, given?: Port[]) => (given ?? ports(box)).flatMap((q): End[] => { const v = meet(q); return v < 0 || !clearStub(q, v, box) ? [] : [{ q, v, cost: portCost(q, start) + Math.abs(xs[v % X] - q.p.x) + Math.abs(ys[(v / X) | 0] - q.p.y) }]; });
+    return { out: list(true, E.from, E.out), in: list(false, E.to, E.in) };
+  });
+
+  const one = (e: number): void => {
+    const E = inp.edges[e], H: Seg[] = [], V: Seg[] = []; lines.forEach((l, i) => { if (i !== e) for (const s of l) (s.h ? H : V).push(s); });
+    // The extra cost of one piece of line, because of the arrows that are there now. Each row and each column of the grid has its own short list of arrows.
+    type Lane = { near: Seg[]; cross: Seg[]; avoid: Box[] };
+    const laneOf = (h: boolean, c: number): Lane => ({ near: (h ? H : V).filter(s => Math.abs(s.c - c) < GAP), cross: (h ? V : H).filter(s => s.a < c && s.b > c), avoid: E.avoid.filter(g => h ? c > g.y && c < g.y + g.h : c > g.x && c < g.x + g.w) });
+    const extra = (h: boolean, c: number, a: number, b: number, lane: Lane) => { let k = 0;
+      for (const s of lane.near) if (s.a < b + 8 && s.b > a - 8) k += (Math.abs(s.c - c) < 2 ? 900 : 260);
+      for (const s of lane.cross) if (s.c > a && s.c <= b) k += 70;
+      for (const g of lane.avoid) if (h ? a < g.x + g.w && b > g.x : a < g.y + g.h && b > g.y) k += (20 + (b - a) * 2) * (inp.avoidCost ?? 1); return k; };
+    const rows: Lane[] = [], cols: Lane[] = [], run = ++work.run;
+    const pieceCost = (h: boolean, i: number, j: number) => { const k = (j * X + i) * 2 + (h ? 1 : 0); if (pieceSeen[k] === run) return piece[k]; pieceSeen[k] = run;
+      return piece[k] = h ? extra(true, ys[j], xs[i], xs[i + 1], rows[j] ??= laneOf(true, ys[j])) : extra(false, xs[i], ys[j], ys[j + 1], cols[i] ??= laneOf(false, xs[i])); };
+    const stub = ({ q, v, cost }: End) => { const x = xs[v % X], y = ys[(v / X) | 0]; return cost + (q.dir % 2 === 0 ? extra(true, y, Math.min(x, q.p.x), Math.max(x, q.p.x), rows[(v / X) | 0] ??= laneOf(true, y)) : extra(false, x, Math.min(y, q.p.y), Math.max(y, q.p.y), cols[v % X] ??= laneOf(false, x))); };
+
+    const from = new Map<number, [Port, number]>(), goal = new Map<number, [Port, number]>();
+    for (const o of ends[e].out) { const d = stub(o), s = o.v * 4 + o.q.dir; if (!from.has(s) || d < from.get(s)![1]) from.set(s, [o.q, d]); }
+    for (const o of ends[e].in) { const d = stub(o), s = o.v * 4 + (o.q.dir + 2) % 4; if (!goal.has(s) || goal.get(s)![1] > d) goal.set(s, [o.q, d]); }
+    // The search goes first to the places that can be on a short path: `rest` is never more than the real cost from there to the end.
+    const G = goal.size, gx = new Float64Array(G), gy = new Float64Array(G), gc = new Float64Array(G), gt = new Int32Array(G); { let k = 0; for (const [s, [, d]] of goal) { gx[k] = xs[(s >> 2) % X]; gy[k] = ys[((s >> 2) / X) | 0]; gt[k] = s & 3; gc[k++] = d; } }
+    const rest = (s: number) => { const v = s >> 2, x = xs[v % X], y = ys[(v / X) | 0], dir = s & 3, ox = DX[dir], oy = DY[dir]; let least = Infinity;
+      for (let k = 0; k < G; k++) { const dx = gx[k] - x, dy = gy[k] - y, far = (dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy) + gc[k]; if (far >= least) continue;
+        const t = gt[k], on = dx * ox + dy * oy, turn = (t - dir) & 3, turns = turn === 2 ? 2 : turn ? (on >= 0 && dx * DX[t] + dy * DY[t] >= 0 ? 1 : 3) : on < 0 ? 4 : (ox ? dy : dx) ? 2 : 0;
+        const all = far + turns * TURN; if (all < least) least = all; }
+      return least; };
+    heap.size = 0; const reach = (s: number, d: number) => { if (seen[s] === run && dist[s] <= d) return; seen[s] = run; dist[s] = d; heap.push(d + rest(s), d, s); };
+    if (G) for (const [s, [, d]] of from) reach(s, d);
     let best = Infinity, end = -1;
-    while (heap.length) { const [d, s] = pop(); if (d > dist[s]) continue; if (d >= best) break;
-      const g = goal.get(s); if (g && d + g[1] < best) { best = d + g[1]; end = s; }
+    while (heap.size && heap.least() <= best + 1e-6) { const d = heap.pop(), s = heap.state; if (d > dist[s]) continue;
+      const g = goal.get(s); if (g) { const all = d + g[1]; if (all < best || all === best && (d < dist[end] || d === dist[end] && s < end)) { best = all; end = s; } }
       const v = s >> 2, dir = s & 3, i = v % X, j = (v / X) | 0;
-      const go = (nd: number, ns: number) => { if (nd < dist[ns]) { dist[ns] = nd; prev[ns] = s; push(nd, ns); } };
-      for (const t of [1, 3]) { const nd = (dir + t) % 4; go(d + 46 + (nd % 2 ? offX[i] : offY[j]), v * 4 + nd); }
+      const turned = d + (TURN + (dir % 2 ? offY[j] : offX[i])); reach(v * 4 + (dir + 1) % 4, turned); reach(v * 4 + (dir + 3) % 4, turned);
       const a = i + DX[dir], b = j + DY[dir]; if (a < 0 || b < 0 || a >= X || b >= Y) continue;
-      if (dir % 2 === 0) { const k = Math.min(i, a); if (!blockedH[j * X + k]) go(d + xs[k + 1] - xs[k] + piece(true, k, j), (b * X + a) * 4 + dir); }
-      else { const k = Math.min(j, b); if (!blockedV[k * X + i]) go(d + ys[k + 1] - ys[k] + piece(false, i, k), (b * X + a) * 4 + dir); } }
+      if (dir % 2 === 0) { const k = Math.min(i, a); if (!blockedH[j * X + k]) reach((b * X + a) * 4 + dir, d + xs[k + 1] - xs[k] + pieceCost(true, k, j)); }
+      else { const k = Math.min(j, b); if (!blockedV[k * X + i]) reach((b * X + a) * 4 + dir, d + ys[k + 1] - ys[k] + pieceCost(false, i, k)); } }
     if (end < 0) { paths[e] = []; costs[e] = 5000; return; }
-    const pts: Pt[] = [goal.get(end)![0].p]; let s = end; for (;;) { const v = s >> 2; pts.push({ x: xs[v % X], y: ys[(v / X) | 0] }); if (prev[s] < 0) break; s = prev[s]; }
-    pts.push(from.get(s)!.p); paths[e] = simple(pts.reverse()); costs[e] = best;
+    // Go back from the end. If two ways have the same cost, the one with the smallest number is the best, so the search order has no effect.
+    const before = (s: number): number => { const v = s >> 2, dir = s & 3, i = v % X, j = (v / X) | 0, d = dist[s]; if (from.get(s)?.[1] === d) return -1; let found = -1;
+      const take = (p: number, step: (d: number) => number) => { if (seen[p] === run && step(dist[p]) === d && (found < 0 || dist[p] < dist[found] || dist[p] === dist[found] && p < found)) found = p; };
+      const turned = (q: number) => q + (TURN + (dir % 2 ? offX[i] : offY[j])); take(v * 4 + (dir + 1) % 4, turned); take(v * 4 + (dir + 3) % 4, turned);
+      const a = i - DX[dir], b = j - DY[dir]; if (a < 0 || b < 0 || a >= X || b >= Y) return found;
+      if (dir % 2 === 0) { const k = Math.min(i, a); if (!blockedH[j * X + k]) take((b * X + a) * 4 + dir, q => q + xs[k + 1] - xs[k] + pieceCost(true, k, j)); }
+      else { const k = Math.min(j, b); if (!blockedV[k * X + i]) take((b * X + a) * 4 + dir, q => q + ys[k + 1] - ys[k] + pieceCost(false, i, k)); }
+      return found; };
+    const pts: Pt[] = [goal.get(end)![0].p]; let s = end; for (;;) { const v = s >> 2; pts.push({ x: xs[v % X], y: ys[(v / X) | 0] }); const p = before(s); if (p < 0) break; s = p; }
+    pts.push(from.get(s)![0].p); paths[e] = simple(pts.reverse()); costs[e] = best;
   };
 
   const len = (e: REdge) => Math.abs(e.from.x + e.from.w / 2 - e.to.x - e.to.w / 2) + Math.abs(e.from.y - e.to.y);
   const order = inp.edges.map((_, i) => i).sort((a, b) => inp.edges[b].weight - inp.edges[a].weight || len(inp.edges[a]) - len(inp.edges[b]) || a - b);
-  const attempt = (list: number[]) => { paths.fill([]); costs.fill(0); for (const e of list) one(e);
+  // If no other arrow has a new path, an arrow keeps its path.
+  const moved = paths.map(() => 0), done = paths.map(() => 0); let time = 0;
+  const again = (e: number) => { if (done[e] && moved.every((t, i) => i === e || t < done[e])) return; const old = paths[e]; one(e); done[e] = ++time; if (old.length !== paths[e].length || old.some((p, i) => p.x !== paths[e][i].x || p.y !== paths[e][i].y)) { moved[e] = time; lines[e] = segs(paths[e], e); } };
+  const attempt = (list: number[]) => { paths.fill([]); lines.fill([]); costs.fill(0); done.fill(0); moved.fill(0); let sum = 0;
+    for (const e of list) { again(e); sum += costs[e]; if (sum * 0.9 > limit) return null; }                 // the later rounds almost never make it more than 10% better
     let total = costs.reduce((a, b) => a + b, 0), kept = [...paths], each = [...costs];
-    for (let round = 0; round < 3; round++) { for (const e of list) one(e); const now = costs.reduce((a, b) => a + b, 0); if (now >= total - 0.01) break; total = now; kept = [...paths]; each = [...costs]; }
+    for (let round = 0; round < 3; round++) { for (const e of list) again(e); const now = costs.reduce((a, b) => a + b, 0); if (now >= total - 0.01) break; total = now; kept = [...paths]; each = [...costs]; }
     return { paths: kept, cost: total, each }; };
-  const first = attempt(order);
+  const first = attempt(order); if (!first) return null;
   // An arrow can take the place that a different one needs more. So the arrow with the longest way round is the first one in a second attempt.
-  const round = first.each.map((c, e) => c - len(inp.edges[e])), worst = order.reduce((a, e) => round[e] > round[a] ? e : a, order[0]); if (worst === undefined || worst === order[0] || round[worst] < 120) return first;
-  const second = attempt([worst, ...order.filter(e => e !== worst)]); return second.cost < first.cost - 0.01 ? second : first;
+  const round = first.each.map((c, e) => c - len(inp.edges[e])), worst = order.reduce((a, e) => round[e] > round[a] ? e : a, order[0]); if (worst === undefined || worst === order[0] || round[worst] < 120 || first.cost * 0.95 > limit) return first;
+  const second = attempt([worst, ...order.filter(e => e !== worst)]); return second && second.cost < first.cost - 0.01 ? second : first;
 }
 
 function simple(p: Pt[]): Pt[] {

@@ -23,7 +23,7 @@ export function swimlane(m: Model, style: Style): Drawing {
   const own = steps.map(x => choice(x) ? diamond(style, x.args[0]) : nodeSize(style, x.args[0], x.args[1])), big = (k: 'w' | 'h') => snap(Math.max(0, ...own.filter((_, i) => !choice(steps[i])).map(q => q[k])), 8), sizes = own.map((q, i) => some && !choice(steps[i]) ? { ...q, w: big('w'), h: big('h') } : q), port = (k: string) => choice(steps[index.get(k)!]) ? points : undefined, main = m.hints.find(h => h.kind === 'main')?.ids ?? [];
   const g: Graph = {
     nodes: steps.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1, lane: lanes.indexOf(x.parent!), fit: some ? 'middle' as const : undefined })), groups: [], peerings: [],
-    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') || l.flags.has('async'), out: port(l.from), in: port(l.to) }; }),
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return') || l.flags.has('async'), answer: steps[index.get(l.from)!].kind === 'decision', out: port(l.from), in: port(l.to) }; }),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)), lanes: lanes.map(l => l.args[0]),
   };
   const p = layoutPage(g, style), marks: Mark[] = [];
