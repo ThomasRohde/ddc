@@ -1,0 +1,21 @@
+network "The web shop network"
+about "The proxy is the only way in. The Orders API is the only way to the data."
+
+net dmz "Public zone" "203.0.113.0/28" icon internet
+net app "Application" "10.0.1.0/24" icon aws
+net data "Data" "10.0.2.0/24" icon aws
+
+host fw "Firewall" icon firewall
+  on dmz "203.0.113.1"
+host proxy "Web proxy" icon nginx focal
+  on dmz "203.0.113.4"
+  on app "10.0.1.4"
+host shop "Shop" "2 servers" icon server
+  on app "10.0.1.20"
+host api "Orders API" icon api
+  on app "10.0.1.30"
+  on data "10.0.2.30"
+host db "Database" icon postgres
+  on data "10.0.2.50"
+host backup "Backup" icon backup
+  on data "10.0.2.60"

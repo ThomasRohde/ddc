@@ -1,0 +1,53 @@
+<svg viewBox="0 0 888 300" width="888" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="transit-map-title transit-map-desc">
+<title id="transit-map-title">The road to one shop</title>
+<desc id="transit-map-desc">Three teams, their milestones, and the places where they must meet.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="transit-map-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#transit-map-bg)"/>
+<path d="M 100 40 L 484 40 L 628 40 L 772 40 L 772 32 L 628 32 L 484 32 L 100 32 Z" fill="rgba(143,211,255,0.6)" stroke="#8fd3ff" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="40" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Data</text>
+<path d="M 100 120 L 292 120 L 382.66 120 L 451.66 51 L 484 51 L 516.34 51 L 585.34 120 L 676 120 L 820 120 L 820 112 L 676 112 L 588.66 112 L 519.66 43 L 484 43 L 448.34 43 L 379.34 112 L 292 112 L 100 112 Z" fill="#ffd166" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="120" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Shop</text>
+<path d="M 100 200 L 190.66 200 L 259.66 131 L 292 131 L 324.34 131 L 393.34 200 L 484 200 L 628 200 L 718.66 200 L 787.66 131 L 820 131 L 820 123 L 784.34 123 L 715.34 192 L 628 192 L 484 192 L 396.66 192 L 327.66 123 L 292 123 L 256.34 123 L 187.34 192 L 100 192 Z" fill="rgba(169,230,195,0.6)" stroke="#a9e6c3" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="200" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Payments</text>
+<circle cx="100" cy="36" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="100" y="59" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Event stream</text>
+<path d="M 474 36 A 10 10 0 0 1 494 36 L 494 47 A 10 10 0 0 1 474 47 Z" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="484" cy="36" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="484" cy="47" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<text x="484" y="73" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">One catalogue</text>
+<circle cx="628" cy="36" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="628" y="59" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">New search</text>
+<circle cx="772" cy="36" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="772" y="59" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Personal</text>
+<text x="772" y="73" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">advice</text>
+<circle cx="100" cy="116" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="100" y="139" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">New design</text>
+<path d="M 282 116 A 10 10 0 0 1 302 116 L 302 127 A 10 10 0 0 1 282 127 Z" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="292" cy="116" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<circle cx="292" cy="127" r="3" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<text x="292" y="153" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Shared basket</text>
+<circle cx="676" cy="116" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="676" y="139" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Beta in</text>
+<text x="676" y="153" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Denmark</text>
+<path d="M 810 116 A 10 10 0 0 1 830 116 L 830 127 A 10 10 0 0 1 810 127 Z" fill="#173a63" stroke="#ffd166" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="820" cy="116" r="3" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<circle cx="820" cy="127" r="3" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<text x="820" y="153" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Launch in all</text>
+<text x="820" y="167" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">countries</text>
+<circle cx="100" cy="196" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="100" y="219" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Wallets</text>
+<circle cx="484" cy="196" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="484" y="219" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Fast refunds</text>
+<circle cx="628" cy="196" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="628" y="219" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Invoices</text>
+<line x1="24" y1="248" x2="864" y2="248" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="273" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="112" cy="270" r="6" fill="#1f4877" stroke="#f2f7fd" stroke-width="1.2"/>
+<text x="132" y="273" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Stop</text>
+<rect x="188" y="262" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="198" y="273" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">••</text>
+<text x="216" y="273" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">The lines meet here</text>
+<rect x="360" y="266" width="16" height="8" fill="#ffd166"/>
+<text x="388" y="273" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important line</text>
+</svg>

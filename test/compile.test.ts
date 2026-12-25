@@ -8,7 +8,9 @@ import { times } from '../src/layout/schedule-network.ts';
 import type { Mark } from '../src/scene.ts';
 import { causalLoop, loopKind } from '../src/layout/causal-loop.ts';
 import { expected } from '../src/layout/decision-tree.ts';
-import { NEW, randomDiagrams } from './random.ts';
+import { driverValue } from '../src/layout/driver-tree.ts';
+import { critical } from '../src/layout/trace.ts';
+import { NEW, NEWER, randomDiagrams } from './random.ts';
 
 const fresh = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
 // Many tests examine the same drawing, so each one is made one time.
@@ -25,7 +27,7 @@ for (const d of examples) test(`${d.name} is the same as in the gallery`, () => 
 });
 
 test('the same text gives the same drawing', () => {
-  for (const { name: slug, text } of [...cases, ...[...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW)].map(text => ({ name: 'random', text }))]) assert.equal(draw(text, { style: 'editorial', slug }).html, fresh(text, { style: 'editorial', slug }).html);
+  for (const { name: slug, text } of [...cases, ...[...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW), ...randomDiagrams(7, 13, NEWER)].map(text => ({ name: 'random', text }))]) assert.equal(draw(text, { style: 'editorial', slug }).html, fresh(text, { style: 'editorial', slug }).html);
 });
 
 test('special characters are safe in the SVG', () => {
@@ -103,8 +105,9 @@ test('the reason for the focus is near its item or in the legend', () => {
 test('a drawing shows each text that the author gives', () => {
   const flat = (t: string) => t.replace(/\s+/g, '').toLowerCase();
   for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);
-    // The title and the text after "about" are outside the drawing. "n/a" in a service blueprint is a dash.
-    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(t.replace(/\\(.)/g, '$1'))), `${d.name}: "${t}" is not in the drawing`); }
+    // The title and the text after "about" are outside the drawing. "n/a" in a service blueprint is a dash. A decision table has the signs of mathematics.
+    const sign = (t: string) => d.type === 'decision-table' ? t.replace(/^-$/, '\u2013').replace(/^>=/, '\u2265').replace(/^<=/, '\u2264') : t;
+    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(sign(t.replace(/\\(.)/g, '$1')))), `${d.name}: "${t}" is not in the drawing`); }
 });
 test('a schedule network has the correct times', () => {
   // Calculated by hand: A(2) goes to B(5) and C(2.1), and both go to D(3). C can wait 2.9 days.
@@ -275,7 +278,7 @@ test('the answer to a question is near its question, also on a long line back', 
 });
 test('no number of a chart disappears silently: it is in the drawing or in a warning', () => {
   // The other charts show a value as a position on an axis, or have too many values for numbers.
-  const types = ['bar', 'dumbbell', 'waterfall', 'box-plot', 'polar', 'radar', 'treemap', 'marimekko', 'stacked-bar', 'streamgraph', 'heatmap', 'sankey', 'slopegraph', 'funnel', 'unit-grid'], read = (t: string) => new Set((t.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(\.\d+)?/g) ?? []).map(Number));
+  const types = ['bar', 'dumbbell', 'waterfall', 'box-plot', 'polar', 'radar', 'treemap', 'marimekko', 'stacked-bar', 'streamgraph', 'heatmap', 'sankey', 'slopegraph', 'funnel', 'unit-grid', 'driver-tree', 'value-stream', 'tornado', 'recipe'], read = (t: string) => new Set((t.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(\.\d+)?/g) ?? []).map(Number));
   for (const d of [...examples, ...cases].filter(d => types.includes(d.type))) for (const style of ['editorial', 'signal']) { const { svg, warnings } = draw(d.text, { style }), seen = read([...svg.matchAll(/<text[^>]*>([^<]*)/g)].map(q => q[1]).join(' '));
     const lost = d.text.split('\n').slice(1).flatMap(l => /^\s*(#|about|scale)/.test(l) ? [] : [...l.replace(/"[^"]*"/g, '').matchAll(/(?<![\w.])\d+(\.\d+)?(?!\w)/g)].map(q => Number(q[0])).filter(v => v && !seen.has(v)));
     if (lost.length) assert.ok(warnings.some(w => /too small for a number/.test(w.msg)), `${d.name}, ${style}: ${lost.join(', ')}`); }
@@ -288,4 +291,34 @@ test('the reason of a focus starts on a new line, also in PowerPoint', () => {
   const r = draw('tree "T"\nabout "T."\nnode "A"\n  node "B" "books all money" focal "The only part"\n  node "C"\n'), box = r.scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === 'B' ? [m] : [])[0];
   assert.deepEqual(box.sub, ['books all money', 'The only part']); assert.deepEqual(box.parts, [1]);
   assert.deepEqual(draw(examples.find(e => e.name === 'org-chart')!.text).scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === 'Front desk' ? [m.sub] : [])[0], ['#support \u00b7 All new cases', 'Each case starts here']);
+});
+test('a driver tree calculates sums, products, percentages and parts that go away', () => {
+  const { model } = check(examples.find(e => e.name === 'driver-tree')!.text), at = (name: string) => model.items.find(x => x.args[0] === name)!;
+  assert.equal(driverValue(at('Orders'), 'now'), 1500); assert.equal(driverValue(at('Revenue'), 'before'), 90000);
+  const { model: profit } = check(cases.find(c => c.name === 'driver-tree-profit')!.text); assert.equal(driverValue(profit.items.find(x => x.args[0] === 'Profit')!, 'now'), 1740 - 1585);
+});
+test('the critical path of a trace has each moment one time, and no operation that nobody waits for', () => {
+  for (const text of [examples.find(e => e.name === 'trace')!.text, cases.find(c => c.name === 'trace-async')!.text, ...randomDiagrams(61, 20, [NEWER[6]])]) {
+    const { model } = check(text), root = model.items.find(x => x.kind === 'span')!, path = critical(root), parts = [...path.values()].flat().sort((a, b) => a[0] - b[0]);
+    assert.equal(parts[0][0], root.props.from); assert.equal(parts.at(-1)![1], root.props.to); parts.slice(1).forEach((p, i) => assert.equal(p[0], parts[i][1])); for (const [x, p] of path) if (x.flags.has('async')) assert.equal(p.length, 0);
+  }
+  const { model } = check(examples.find(e => e.name === 'trace')!.text), path = critical(model.items.find(x => x.kind === 'span')!); assert.ok(![...path].some(([x, p]) => x.args[0] === 'Get stock' && p.length));
+});
+test('a decision table finds each case with no rule, also at the edge of a range', () => {
+  const table = (...rules: string[]) => check(['decision-table "T"', 'about "T."', 'range "Age"', 'input "Member" "Yes" "No"', 'output "Price"', ...rules].join('\n') + '\n').errors.map(e => e.msg).join();
+  assert.equal(table('rule "< 18" "-" gives "1"', 'rule ">= 18" "Yes" gives "2"', 'rule ">= 18" "No" gives "3"'), '');
+  assert.match(table('rule "< 18" "-" gives "1"', 'rule "> 18" "-" gives "2"'), /no rule for .*18/); assert.match(table('rule "<= 18" "-" gives "1"', 'rule ">= 18" "No" gives "2"', 'otherwise "3"'), /both true for .*18/);
+  assert.match(table('rule "0 to 18" "-" gives "1"', 'rule ">= 18" "-" gives "2"'), /no rule/); assert.equal(table('rule "18" "Yes" gives "1"', 'rule "18" "No" gives "2"', 'otherwise "3"'), '');
+});
+test('a recipe has the shortest time, and the rows of a step are together', () => {
+  const { svg } = draw(examples.find(e => e.name === 'recipe')!.text); assert.match(svg, />1 h 34 min</); assert.match(svg, />1 h 44 min</);
+  // Each step is as high as the parts that go into it, so no boxes overlap.
+  for (const text of [...cases.filter(c => c.type === 'recipe').map(c => c.text), ...randomDiagrams(62, 20, [NEWER[12]])]) { const box = draw(text).scene.marks.flatMap(m => m.t === 'box' ? [m.box] : []); box.forEach((a, i) => box.slice(0, i).forEach(b => assert.ok(a.x >= b.x + b.w || b.x >= a.x + a.w || a.y >= b.y + b.h || b.y >= a.y + a.h))); }
+});
+test('the lines of a transit map only go to the right', () => {
+  for (const text of [...[...examples, ...cases].filter(c => c.type === 'transit-map').map(c => c.text), ...randomDiagrams(63, 12, [NEWER[10]])]) for (const m of draw(text).scene.marks) if (m.t === 'area' && m.role === 'layer') { const x = m.path.flatMap(([, ...v]) => v.length ? [v[0]] : []), half = x.slice(0, x.length / 2); half.slice(1).forEach((v, i) => assert.ok(v >= half[i] - 8, `${v} after ${half[i]}`)); }
+});
+test('a calendar shows all numbers or none', () => {
+  const week = (n: number) => `calendar "C"\nabout "C."\nunit "visits"\nweek 2027-01-04 1 2 3 4 5 6 ${n}\nweek 2027-01-11 1 0 2\n`, small = draw(week(7)), large = draw(week(1234567));
+  assert.match(small.svg, />7</); assert.equal(small.warnings.length, 0); assert.doesNotMatch(large.svg, />6</); assert.match(large.warnings[0].msg, /only the colours/); assert.match(large.svg, /1,234,591 visits/);
 });

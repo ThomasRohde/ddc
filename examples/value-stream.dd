@@ -1,0 +1,13 @@
+value-stream "From request to live software"
+about "The work takes less than two weeks. The request takes almost three months."
+
+unit "days"
+step "Write the request" "Product owner" work 1
+wait 20 "Next planning"
+step "Design" "Architect" work 2
+wait 8 "Review board"
+step "Build" "Team" work 6
+wait 4 "Test queue"
+step "Test" "Test team" work 2
+wait 35 "Release window"
+step "Release" "Operations" work 0.5

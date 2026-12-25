@@ -1,0 +1,11 @@
+tornado "What moves the profit"
+about "The profit next year if one factor changes and the others do not."
+
+unit "million euro"
+base 42
+factor "Price" low 24 high 58 from "-5%" to "+5%" focal
+factor "Number of customers" low 31 high 50 from "-10%" to "+8%"
+factor "Energy cost" low 35 high 46 from "+30%" to "-15%"
+factor "Exchange rate" low 38 high 47
+factor "Salaries" low 39 high 44
+factor "Rent" low 41 high 43

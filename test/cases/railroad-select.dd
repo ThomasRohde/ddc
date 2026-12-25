@@ -1,0 +1,34 @@
+railroad "SELECT in SQL"
+about "The main parts of a query."
+token "SELECT"
+optional
+  token "DISTINCT"
+choice
+  token "*"
+  repeat ","
+    name "expression"
+    optional
+      token "AS"
+      name "alias"
+token "FROM"
+repeat ","
+  name "table"
+optional
+  token "WHERE"
+  name "condition"
+optional
+  token "GROUP BY"
+  repeat ","
+    name "expression"
+  optional
+    token "HAVING"
+    name "condition"
+optional
+  token "ORDER BY" focal "Without it, the order is not known"
+  repeat ","
+    name "expression"
+    optional
+      choice
+        token "ASC"
+        token "DESC"
+token ";"

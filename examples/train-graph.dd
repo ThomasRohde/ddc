@@ -1,0 +1,42 @@
+train-graph "Morning on the harbour line"
+about "Six trains on one line. The fast train passes the slow one at Bridge."
+
+unit "km"
+station harbour "Harbour" at 0
+station market "Market" at 9
+station bridge "Bridge" at 26
+station college "College" at 38
+station airport "Airport" at 60
+
+train "S1"
+  stop harbour 06:35
+  stop market 06:46 06:47
+  stop bridge 07:06 07:20
+  stop college 07:33 07:34
+  stop airport 07:58
+train "X1" focal
+  stop harbour 06:55
+  stop bridge 07:12 07:13
+  stop airport 07:35
+train "S3"
+  stop harbour 07:35
+  stop market 07:46 07:47
+  stop bridge 08:06 08:08
+  stop college 08:21 08:22
+  stop airport 08:46
+train "S2"
+  stop airport 06:40
+  stop college 07:04 07:05
+  stop bridge 07:18 07:20
+  stop market 07:39 07:40
+  stop harbour 07:51
+train "X2"
+  stop airport 07:25
+  stop bridge 07:47 07:48
+  stop harbour 08:05
+train "S4"
+  stop airport 07:40
+  stop college 08:04 08:05
+  stop bridge 08:18 08:20
+  stop market 08:39 08:40
+  stop harbour 08:51

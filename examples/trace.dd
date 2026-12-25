@@ -1,0 +1,14 @@
+trace "Why the checkout is slow"
+about "One request to the shop, with the operations that it waits for."
+
+unit "ms"
+span "POST /checkout" "web" from 0 to 840
+  span "Check session" "auth" from 10 to 60
+  span "Read cart" "cart" from 60 to 180
+    span "SELECT items" "postgres" from 75 to 170
+  span "Get prices" "pricing" from 180 to 300
+  span "Get stock" "stock" from 180 to 260
+  span "Take payment" "payments" from 300 to 790
+    span "Fraud check" "risk" from 310 to 480
+    span "Charge card" "card network" from 480 to 780
+  span "Send receipt" "mail" from 790 to 825

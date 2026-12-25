@@ -1,0 +1,22 @@
+value-stream "A new bank account"
+about "Fourteen steps, and most of them are short."
+unit "hours"
+step "Send the form" "Customer" work 0.5
+wait 14 "Night"
+step "Read the form" "Front desk" work 0.2
+wait 30 "Work queue"
+step "Ask for the missing documents" "Front desk" work 0.3
+wait 72 "Answer of the customer"
+step "Check the identity" "Compliance" work 1
+step "Check the sanctions lists" "Compliance" work 0.1
+wait 24 "Second person"
+step "Approve" "Compliance" work 0.2
+step "Create the customer" "Operations" work 0.4
+wait 6
+step "Create the account" "Operations" work 0.2
+wait 48 "Card factory"
+step "Print the card" "Card factory" work 0.1
+wait 48 "Mail"
+step "Send the PIN" "Card factory" work 0.1
+wait 24
+step "Activate the card" "Customer" work 0.1

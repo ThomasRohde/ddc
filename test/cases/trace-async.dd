@@ -1,0 +1,14 @@
+trace "An order with work that continues"
+about "The mail and the statistics end after the answer."
+unit "ms"
+span "POST /orders" "gateway" from 0 to 180
+  span "Authorise the user" "auth" from 4 to 22
+  span "Save the order" "orders" from 24 to 150
+    span "INSERT" "postgres" from 30 to 64
+    span "Publish order.created" "kafka" from 66 to 74
+    span "Reserve the stock in all warehouses of the region" "warehouse service" from 76 to 148
+      span "Warehouse north" from 80 to 118
+      span "Warehouse south" from 80 to 144
+  span "Send the mail" "mail" from 152 to 420 async
+    span "Make the PDF" "documents" from 160 to 390
+  span "Statistics" "events" from 152 to 260 async

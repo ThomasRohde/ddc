@@ -222,6 +222,26 @@ Source: [`bump.dd`](../../examples/bump.dd)
 
 ![bump in the signal style](signal/bump.svg)
 
+## calendar
+
+Source: [`calendar.dd`](../../examples/calendar.dd)
+
+**editorial**
+
+![calendar in the editorial style](editorial/calendar.svg)
+
+**editorial-dark**
+
+![calendar in the editorial-dark style](editorial-dark/calendar.svg)
+
+**blueprint**
+
+![calendar in the blueprint style](blueprint/calendar.svg)
+
+**signal**
+
+![calendar in the signal style](signal/calendar.svg)
+
 ## capability-map
 
 Source: [`capability-map.dd`](../../examples/capability-map.dd)
@@ -342,6 +362,26 @@ Source: [`db-schema.dd`](../../examples/db-schema.dd)
 
 ![db-schema in the signal style](signal/db-schema.svg)
 
+## decision-table
+
+Source: [`decision-table.dd`](../../examples/decision-table.dd)
+
+**editorial**
+
+![decision-table in the editorial style](editorial/decision-table.svg)
+
+**editorial-dark**
+
+![decision-table in the editorial-dark style](editorial-dark/decision-table.svg)
+
+**blueprint**
+
+![decision-table in the blueprint style](blueprint/decision-table.svg)
+
+**signal**
+
+![decision-table in the signal style](signal/decision-table.svg)
+
 ## decision-tree
 
 Source: [`decision-tree.dd`](../../examples/decision-tree.dd)
@@ -442,6 +482,26 @@ Source: [`dp-security-matrix.dd`](../../examples/dp-security-matrix.dd)
 
 ![dp-security-matrix in the signal style](signal/dp-security-matrix.svg)
 
+## driver-tree
+
+Source: [`driver-tree.dd`](../../examples/driver-tree.dd)
+
+**editorial**
+
+![driver-tree in the editorial style](editorial/driver-tree.svg)
+
+**editorial-dark**
+
+![driver-tree in the editorial-dark style](editorial-dark/driver-tree.svg)
+
+**blueprint**
+
+![driver-tree in the blueprint style](blueprint/driver-tree.svg)
+
+**signal**
+
+![driver-tree in the signal style](signal/driver-tree.svg)
+
 ## dumbbell
 
 Source: [`dumbbell.dd`](../../examples/dumbbell.dd)
@@ -521,6 +581,26 @@ Source: [`exploded.dd`](../../examples/exploded.dd)
 **signal**
 
 ![exploded in the signal style](signal/exploded.svg)
+
+## file-tree
+
+Source: [`file-tree.dd`](../../examples/file-tree.dd)
+
+**editorial**
+
+![file-tree in the editorial style](editorial/file-tree.svg)
+
+**editorial-dark**
+
+![file-tree in the editorial-dark style](editorial-dark/file-tree.svg)
+
+**blueprint**
+
+![file-tree in the blueprint style](blueprint/file-tree.svg)
+
+**signal**
+
+![file-tree in the signal style](signal/file-tree.svg)
 
 ## fishbone
 
@@ -862,6 +942,26 @@ Source: [`nested.dd`](../../examples/nested.dd)
 
 ![nested in the signal style](signal/nested.svg)
 
+## network
+
+Source: [`network.dd`](../../examples/network.dd)
+
+**editorial**
+
+![network in the editorial style](editorial/network.svg)
+
+**editorial-dark**
+
+![network in the editorial-dark style](editorial-dark/network.svg)
+
+**blueprint**
+
+![network in the blueprint style](blueprint/network.svg)
+
+**signal**
+
+![network in the signal style](signal/network.svg)
+
 ## org-chart
 
 Source: [`org-chart.dd`](../../examples/org-chart.dd)
@@ -1041,6 +1141,46 @@ Source: [`radar.dd`](../../examples/radar.dd)
 **signal**
 
 ![radar in the signal style](signal/radar.svg)
+
+## railroad
+
+Source: [`railroad.dd`](../../examples/railroad.dd)
+
+**editorial**
+
+![railroad in the editorial style](editorial/railroad.svg)
+
+**editorial-dark**
+
+![railroad in the editorial-dark style](editorial-dark/railroad.svg)
+
+**blueprint**
+
+![railroad in the blueprint style](blueprint/railroad.svg)
+
+**signal**
+
+![railroad in the signal style](signal/railroad.svg)
+
+## recipe
+
+Source: [`recipe.dd`](../../examples/recipe.dd)
+
+**editorial**
+
+![recipe in the editorial style](editorial/recipe.svg)
+
+**editorial-dark**
+
+![recipe in the editorial-dark style](editorial-dark/recipe.svg)
+
+**blueprint**
+
+![recipe in the blueprint style](blueprint/recipe.svg)
+
+**signal**
+
+![recipe in the signal style](signal/recipe.svg)
 
 ## requirement-traceability
 
@@ -1402,6 +1542,86 @@ Source: [`timeline.dd`](../../examples/timeline.dd)
 
 ![timeline in the signal style](signal/timeline.svg)
 
+## tornado
+
+Source: [`tornado.dd`](../../examples/tornado.dd)
+
+**editorial**
+
+![tornado in the editorial style](editorial/tornado.svg)
+
+**editorial-dark**
+
+![tornado in the editorial-dark style](editorial-dark/tornado.svg)
+
+**blueprint**
+
+![tornado in the blueprint style](blueprint/tornado.svg)
+
+**signal**
+
+![tornado in the signal style](signal/tornado.svg)
+
+## trace
+
+Source: [`trace.dd`](../../examples/trace.dd)
+
+**editorial**
+
+![trace in the editorial style](editorial/trace.svg)
+
+**editorial-dark**
+
+![trace in the editorial-dark style](editorial-dark/trace.svg)
+
+**blueprint**
+
+![trace in the blueprint style](blueprint/trace.svg)
+
+**signal**
+
+![trace in the signal style](signal/trace.svg)
+
+## train-graph
+
+Source: [`train-graph.dd`](../../examples/train-graph.dd)
+
+**editorial**
+
+![train-graph in the editorial style](editorial/train-graph.svg)
+
+**editorial-dark**
+
+![train-graph in the editorial-dark style](editorial-dark/train-graph.svg)
+
+**blueprint**
+
+![train-graph in the blueprint style](blueprint/train-graph.svg)
+
+**signal**
+
+![train-graph in the signal style](signal/train-graph.svg)
+
+## transit-map
+
+Source: [`transit-map.dd`](../../examples/transit-map.dd)
+
+**editorial**
+
+![transit-map in the editorial style](editorial/transit-map.svg)
+
+**editorial-dark**
+
+![transit-map in the editorial-dark style](editorial-dark/transit-map.svg)
+
+**blueprint**
+
+![transit-map in the blueprint style](blueprint/transit-map.svg)
+
+**signal**
+
+![transit-map in the signal style](signal/transit-map.svg)
+
 ## tree
 
 Source: [`tree.dd`](../../examples/tree.dd)
@@ -1501,6 +1721,46 @@ Source: [`unit-grid.dd`](../../examples/unit-grid.dd)
 **signal**
 
 ![unit-grid in the signal style](signal/unit-grid.svg)
+
+## use-case
+
+Source: [`use-case.dd`](../../examples/use-case.dd)
+
+**editorial**
+
+![use-case in the editorial style](editorial/use-case.svg)
+
+**editorial-dark**
+
+![use-case in the editorial-dark style](editorial-dark/use-case.svg)
+
+**blueprint**
+
+![use-case in the blueprint style](blueprint/use-case.svg)
+
+**signal**
+
+![use-case in the signal style](signal/use-case.svg)
+
+## value-stream
+
+Source: [`value-stream.dd`](../../examples/value-stream.dd)
+
+**editorial**
+
+![value-stream in the editorial style](editorial/value-stream.svg)
+
+**editorial-dark**
+
+![value-stream in the editorial-dark style](editorial-dark/value-stream.svg)
+
+**blueprint**
+
+![value-stream in the blueprint style](blueprint/value-stream.svg)
+
+**signal**
+
+![value-stream in the signal style](signal/value-stream.svg)
 
 ## venn
 

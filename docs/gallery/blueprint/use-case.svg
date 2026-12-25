@@ -1,0 +1,58 @@
+<svg viewBox="0 0 800 472" width="800" height="472" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="use-case-title use-case-desc">
+<title id="use-case-title">What the library system does</title>
+<desc id="use-case-desc">Members borrow books. The card check is part of two uses.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="use-case-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="use-case-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#use-case-bg)"/>
+<rect x="144" y="24" width="492" height="350.63" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
+<text x="164" y="47" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">LIBRARY SYSTEM</text>
+<line x1="78" y1="165" x2="176.5" y2="101.5" class="spoke" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="78" y1="165" x2="172" y2="168.2" class="spoke" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="78" y1="165" x2="177.5" y2="234.9" class="spoke" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="78" y1="279" x2="173" y2="248.8" class="spoke" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="78" y1="279" x2="173.5" y2="315.5" class="spoke" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="702" y1="241" x2="608" y2="244.2" class="spoke" stroke="#f2f7fd" stroke-width="1"/>
+<line x1="324" y1="168.6" x2="456" y2="168.6" class="spoke" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
+<line x1="456" y1="244.6" x2="324" y2="244.6" class="spoke" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
+<rect x="360" y="162.6" width="60" height="12" rx="2" fill="#173a63"/>
+<text x="390" y="172" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INCLUDES</text>
+<rect x="364" y="238.6" width="52" height="12" rx="2" fill="#173a63"/>
+<text x="390" y="248" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EXTENDS</text>
+<path d="M 172 92.63 A 76 26 0 0 1 324 92.63 A 76 26 0 0 1 172 92.63 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="248" y="97" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">FIND A BOOK</text>
+<path d="M 172 168.63 A 76 26 0 0 1 324 168.63 A 76 26 0 0 1 172 168.63 Z" fill="rgba(255,209,102,0.12)" stroke="#ffd166" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="248" y="173" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BORROW A BOOK</text>
+<path d="M 172 244.63 A 76 26 0 0 1 324 244.63 A 76 26 0 0 1 172 244.63 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="248" y="249" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RETURN A BOOK</text>
+<path d="M 172 320.63 A 76 26 0 0 1 324 320.63 A 76 26 0 0 1 172 320.63 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="248" y="325" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ADD A NEW BOOK</text>
+<path d="M 456 168.63 A 76 26 0 0 1 608 168.63 A 76 26 0 0 1 456 168.63 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="532" y="173" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CHECK THE CARD</text>
+<path d="M 456 244.63 A 76 26 0 0 1 608 244.63 A 76 26 0 0 1 456 244.63 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="532" y="249" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PAY A FINE</text>
+<circle cx="56" cy="146" r="8" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<path d="M 56 154 L 56 173" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 43 162 L 69 162" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 45 186 L 56 173 L 67 186" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="56" y="204" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Member</text>
+<circle cx="56" cy="260" r="8" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<path d="M 56 268 L 56 287" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 43 276 L 69 276" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 45 300 L 56 287 L 67 300" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="56" y="318" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Librarian</text>
+<circle cx="724" cy="222" r="8" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<path d="M 724 230 L 724 249" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 711 238 L 737 238" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 713 262 L 724 249 L 735 262" fill="none" stroke="#f2f7fd" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="724" y="280" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Payment service</text>
+<line x1="24" y1="400" x2="776" y2="400" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="425" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="422" x2="124" y2="422" stroke="#f2f7fd" stroke-width="1"/>
+<text x="132" y="425" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Uses</text>
+<line x1="352" y1="422" x2="380" y2="422" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
+<text x="388" y="425" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">includes: always does this too</text>
+<line x1="96" y1="442" x2="124" y2="442" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
+<text x="132" y="445" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">extends: adds to it in some cases</text>
+<rect x="360" y="438" width="16" height="8" fill="rgba(255,209,102,0.12)"/>
+<text x="388" y="445" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important use</text>
+</svg>

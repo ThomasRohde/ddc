@@ -1,0 +1,14 @@
+decision-table "Which discount does an order get?"
+about "Each order gets exactly one rule."
+
+input "Customer" "Business" "Private"
+range "Order value, euro"
+input "Member" "Yes" "No"
+output "Discount"
+
+rule "Business" ">= 5000" "-" gives "15 %" focal
+rule "Business" "1000 to 5000" "-" gives "10 %"
+rule "Business" "< 1000" "-" gives "None"
+rule "Private" ">= 500" "Yes" gives "10 %"
+rule "Private" ">= 500" "No" gives "5 %"
+rule "Private" "< 500" "-" gives "None"

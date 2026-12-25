@@ -32,6 +32,8 @@ A long label of an arrow has two lines: get its size from `labelBox`, not from `
 
 In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so that the arrows are straight. A node with `side` on its only arrow can be above or below its neighbour.
 
+`src/language/address.ts` reads the addresses of a `network`, and `cases.ts` finds the cases with no rule in a `decision-table`. `driver-tree`, `trace`, `value-stream` and `recipe` calculate their numbers in the layout: the text has only the facts.
+
 `note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
 
 Each word that a layout writes itself, such as "Not shown", comes from `word(style, ...)` and is in the list in `src/words.ts`. A new word also goes in `docs/danish.json`. A name from the file never goes through `word`.
@@ -44,7 +46,7 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
 
-`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`. `.github/workflows/pages.yml` publishes each change on main. The page repeats some numbers of the benchmark: if the README changes, change them there too.
+`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`. `.github/workflows/pages.yml` publishes it at the end of each release, so the site shows the version that npm has. To publish main without a release, start that workflow by hand. The page repeats some numbers of the benchmark: if the README changes, change them there too.
 
 ## Rules
 
@@ -69,7 +71,7 @@ If diagram-design has a `verify-*` script for the type, copy it to `test/vendor`
 1. Change the version with `npm version <version> --no-git-tag-version`, run `npm run promise`, write the changes in `CHANGELOG.md`, and merge that to main. npm shows the README of the published version, so correct the README too.
 2. The owner of the repository makes the tag, such as `v0.2.0`, on main. The easiest way is a new release on GitHub.
 
-The tag starts `.github/workflows/release.yml`. It tests the package on Linux, macOS and Windows, publishes it on npm, and puts the notes and the file in the GitHub release.
+The tag starts `.github/workflows/release.yml`. It tests the package on Linux, macOS and Windows, publishes it on npm, and puts the notes and the file in the GitHub release. Then `pages.yml` publishes the site from the same commit.
 
 A version with a hyphen, such as `1.0.0-rc.1`, is a test version: npm gives it only for `diagram-design-compiler@next`, and GitHub marks it as a pre-release.
 

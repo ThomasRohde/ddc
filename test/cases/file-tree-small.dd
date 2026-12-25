@@ -1,0 +1,4 @@
+file-tree "A small site"
+about "Two files at the top, with no folder."
+file "index.html"
+file "style.css"

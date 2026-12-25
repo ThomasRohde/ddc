@@ -1,0 +1,15 @@
+recipe "Make a release"
+about "A recipe also works for work that puts parts together."
+before "Freeze the main branch"
+before "Tell the support team"
+item code "Source code" "main"
+item notes "Release notes"
+item keys "Signing key" "from the vault"
+item help "Help pages in Danish and in English"
+item list "Mailing list"
+step build "Build" code
+step test "Test on Linux, macOS and Windows" build
+step sign "Sign" test keys
+step site "Build the site" help notes
+step publish "Publish" sign site focal "This cannot be undone"
+step mail "Send the mail" publish list

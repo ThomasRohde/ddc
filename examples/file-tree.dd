@@ -1,0 +1,16 @@
+file-tree "Where to add a diagram type"
+about "Four files change, and two are new."
+
+folder "ddc"
+  folder "src"
+    folder "language"
+      file "grammar.ts" "The words of the language" changed
+      file "check.ts" "The rules" changed
+    folder "layout"
+      file "index.ts" "The list of layouts" changed
+      file "your-type.ts" "The drawing" new focal
+      file "graph.ts" "Boxes and arrows, for all types"
+  folder "examples"
+    file "your-type.dd" "The example for the help" new
+  folder "docs"
+    file "REFERENCE.md" "Made by a script" changed

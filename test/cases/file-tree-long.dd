@@ -1,0 +1,13 @@
+file-tree "The move to one configuration"
+about "Three old files go away. One new file takes their place."
+folder "infrastructure" "Terraform and the scripts that start it"
+  folder "environments" "One folder for each environment"
+    folder "production"
+      file "main.tf" "Uses the modules below" changed
+      file "very-long-name-of-the-variables-for-production.auto.tfvars" "Only the values that are different from the default values of the modules" removed
+    folder "test"
+      file "main.tf" changed
+      file "variables.tf" removed
+  file "settings.yaml" "All values, for all environments" new focal "Read this file first"
+  file ".tool-versions"
+file "README.md" "How to start" changed
