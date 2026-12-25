@@ -17,6 +17,7 @@ export const RULES = `- The first line is the diagram type and the title: \`arch
 - There is one arrow: \`a -> b\`. It points where the data or the work goes: \`queue -> worker "jobs"\`. If its text is an action, it starts at the item that acts: \`worker -> queue "reads jobs"\`. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks. Arrow labels are short, but complete: 1 to 4 words, such as "sends the invoice".
 - \`async\` (a dotted line) marks an event or a job: the sender does not wait. \`return\` (a dashed line) marks an arrow that goes back, such as an answer or a retry. \`focal\` (the accent colour) marks the most important item. If you know why, write the reason after it, in 40 characters or fewer: \`focal "Decides the date"\`. The reader sees this text. Write a fact that the drawing does not show, such as a cause, a number or a risk. If you have no such fact, write only \`focal\`: do not invent a reason, and do not repeat what an arrow or a name shows.
 - A loop of arrows must have \`return\` on the arrow that goes back.
+- If the facts have a source, add \`source "Annual report 2026"\`. It is optional in all types, and the drawing shows it at the bottom.
 - \`#\` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.`;
 export const NOTATION = 'In the forms below, `[ ]` means optional and `a|b` means one of these words. Do not write the brackets. `branch-id` means the id of a branch. Values with a name, such as `at 10 10`, and words such as `focal` can be in any order at the end of the line.';
@@ -62,7 +63,7 @@ export function limits(name: string): string {
   for (const text of new Set([...each.values()].map(l => l.join(', ')))) out.push(`in one ${[...each].filter(([, l]) => l.join(', ') === text).map(([k]) => `\`${k}\``).join(' or ')}: ${text}`);
   if (t.depth) out.push(`levels: up to ${t.depth}`); if (t.children) out.push(`items below one item: up to ${t.children}`);
   if (t.links) { const x = soft(t.links); out.push(`arrows: up to ${x.max}${more(x)}`); } if (t.label && t.link?.includes('text')) { const x = soft(t.label); out.push(`arrow label: ${x.max} characters${more(x)}`); } if (t.focal !== 0) out.push(`focal: up to ${t.focal ?? 2}`);
-  return `Limits: ${out.join('; ') || 'none'}.${t.columns ? ` Each line has one number for each name in \`columns\`, in the same order.` : ''}${t.link !== undefined && name !== 'it-state' ? ` Each item with an id has an arrow${NO_ARROW[name] ?? ''}.` : ''}${t.rules ? ` ${t.rules}` : ''}`;
+  return `Limits: ${out.join('; ') || 'none'}.${t.columns && t.stmts.some(s => /nums/.test(s.p)) && !['forecast', 'scorecard', 'combo'].includes(name) ? ` Each line has one number for each name in \`columns\`, in the same order.` : ''}${t.link !== undefined && name !== 'it-state' ? ` Each item with an id has an arrow${NO_ARROW[name] ?? ''}.` : ''}${t.rules ? ` ${t.rules}` : ''}`;
 }
 /** One line about icons, for a type that can have them. */
 export const icons = (name: string) => TYPES[name].stmts.some(s => s.p.includes('icon:')) ? 'An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.' : '';

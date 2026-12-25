@@ -1,0 +1,11 @@
+stacked-bar "Where the revenue comes from"
+about "Service is 10% of the revenue in 2021 and 38% in 2026."
+unit "DKK million"
+columns "Machines" "Parts" "Service"
+bar "2021" 250 120 40
+bar "2022" 260 130 65
+bar "2023" 270 140 110
+bar "2024" 265 145 150
+bar "2025" 280 150 210
+bar "2026" 275 160 270
+share

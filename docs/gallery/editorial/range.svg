@@ -1,0 +1,71 @@
+<svg viewBox="0 0 836 400" width="836" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="range-title range-desc">
+<title id="range-title">Value of the company</title>
+<desc id="range-desc">All four methods include a value from 460 to 510 million kroner.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="470.29" y="52" width="85.71" height="208" fill="rgba(191,69,32,0.06)" data-common="460 510"/>
+<line x1="196" y1="52" x2="196" y2="260" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<text x="196" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="300">300</text>
+<line x1="281.71" y1="52" x2="281.71" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="281.71" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="350">350</text>
+<line x1="367.43" y1="52" x2="367.43" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="367.43" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="400">400</text>
+<line x1="453.14" y1="52" x2="453.14" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="453.14" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="450">450</text>
+<line x1="538.86" y1="52" x2="538.86" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="538.86" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="500">500</text>
+<line x1="624.57" y1="52" x2="624.57" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="624.57" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="550">550</text>
+<line x1="710.29" y1="52" x2="710.29" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="710.29" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="600">600</text>
+<line x1="796" y1="52" x2="796" y2="260" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="796" y="278" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="650">650</text>
+<line x1="196" y1="260" x2="796" y2="260" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<text x="796" y="297" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">DKK MILLION</text>
+<line x1="530.29" y1="46" x2="530.29" y2="260" stroke="rgba(45,49,66,0.75)" stroke-width="1.8"/>
+<text x="24" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Similar companies</text>
+<text x="24" y="89" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">8 to 10 times profit</text>
+<rect x="401.71" y="66" width="205.72" height="24" rx="2" fill="#f5f5f5"/><rect x="401.71" y="66" width="205.72" height="24" rx="2" fill="rgba(45,49,66,0.33)" data-range="Similar companies"/>
+<rect x="370.71" y="72" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="394.71" y="82" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">420</text>
+<rect x="611.43" y="72" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="614.43" y="82" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">540</text>
+<line x1="504.57" y1="66" x2="504.57" y2="90" stroke="#2d3142" stroke-width="2"/>
+<text x="509.57" y="81" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">480</text>
+<text x="24" y="128" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Earlier sales</text>
+<text x="24" y="141" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">6 sales since 2023</text>
+<rect x="453.14" y="118" width="240" height="24" rx="2" fill="#f5f5f5"/><rect x="453.14" y="118" width="240" height="24" rx="2" fill="rgba(45,49,66,0.33)" data-range="Earlier sales"/>
+<rect x="422.14" y="124" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="446.14" y="134" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">450</text>
+<rect x="697.14" y="124" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="700.14" y="134" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">590</text>
+<line x1="564.57" y1="118" x2="564.57" y2="142" stroke="#2d3142" stroke-width="2"/>
+<text x="569.57" y="133" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">515</text>
+<text x="24" y="180" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Discounted cash flow</text>
+<text x="24" y="193" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">8 to 10 % interest</text>
+<rect x="470.29" y="170" width="308.57" height="24" rx="2" fill="#f5f5f5"/><rect x="470.29" y="170" width="308.57" height="24" rx="2" fill="rgba(45,49,66,0.33)" data-range="Discounted cash flow"/>
+<rect x="439.29" y="176" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="463.29" y="186" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">460</text>
+<rect x="782.86" y="176" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="785.86" y="186" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">640</text>
+<line x1="607.43" y1="170" x2="607.43" y2="194" stroke="#2d3142" stroke-width="2"/>
+<text x="612.43" y="185" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">540</text>
+<text x="24" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Share price</text>
+<text x="24" y="245" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">Last 52 weeks</text>
+<rect x="281.71" y="222" width="274.29" height="24" rx="2" fill="#f5f5f5"/><rect x="281.71" y="222" width="274.29" height="24" rx="2" fill="rgba(45,49,66,0.33)" data-range="Share price"/>
+<rect x="250.71" y="228" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="274.71" y="238" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">350</text>
+<rect x="560" y="228" width="27" height="13" rx="2" fill="#f5f5f5"/>
+<text x="563" y="238" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">510</text>
+<line x1="444.57" y1="222" x2="444.57" y2="246" stroke="#2d3142" stroke-width="2"/>
+<text x="449.57" y="237" fill="#2d3142" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">445</text>
+<line x1="530.29" y1="52" x2="530.29" y2="260" stroke="rgba(45,49,66,0.75)" stroke-width="1.8"/>
+<text x="530.29" y="39" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Offer: 495</text>
+<text x="513.14" y="315" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">In all ranges: 460 to 510</text>
+<line x1="24" y1="348" x2="812" y2="348" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="373" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="112" y1="363" x2="112" y2="377" stroke="#2d3142" stroke-width="2"/>
+<text x="132" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Middle value</text>
+<rect x="228" y="364" width="20" height="12" fill="rgba(191,69,32,0.06)"/>
+<text x="260" y="374" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">The part that all ranges have</text>
+</svg>

@@ -1,0 +1,8 @@
+survey "What employees think"
+about "People know the goals, but they have too little time to learn."
+columns "Not at all" "Not much" "Neutral" "Mostly" "Fully"
+question "I have time to learn" 28 34 18 14 6 focal
+question "I know our goals" 3 7 15 45 30
+question "My tools are good" 9 21 22 36 12
+question "I get useful advice" 6 14 24 38 18
+question "Decisions are fast" 16 30 26 22 6

@@ -52,7 +52,7 @@ export function compile(source: string, options: Options = {}): Result {
   let style = styleOf(options.style); if (options.webFonts === false) style = { ...style, webFonts: '' };
   const drawing = layout(model, style); if (drawing.crowded) warnings.push({ line: 1, msg: `there is no clear space for ${drawing.crowded} arrow ${drawing.crowded === 1 ? 'label' : 'labels'}. Use shorter labels or fewer arrows.` });
   for (const msg of drawing.warnings ?? []) warnings.push({ line: 1, msg });
-  const scene = finish(explain(drawing, model, style), style, options.legend !== false);
+  const scene = finish(explain(drawing, model, style), style, options.legend !== false, model.source);
   const meta: Meta = { type: model.type, title: model.title, about: model.about, slug: slugOf(options.slug ?? model.title) };
   return { ok: true, errors: [], warnings, scene, svg: toSvg(scene, style, meta), html: toHtml(scene, style, meta), pptx: () => toPptx(scene, style, meta) };
 }

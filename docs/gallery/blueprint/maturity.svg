@@ -1,0 +1,111 @@
+<svg viewBox="0 0 824 456" width="824" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="maturity-title maturity-desc">
+<title id="maturity-title">How good is our IT?</title>
+<desc id="maturity-desc">Data has the largest gap. Security is almost at the target.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="maturity-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="maturity-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="maturity-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#ffd166"/></marker></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#maturity-bg)"/>
+<line x1="24" y1="64" x2="798" y2="64" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<rect x="134" y="92" width="102" height="38" fill="#173a63"/><rect x="134" y="92" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="238" y="92" width="102" height="38" fill="#173a63"/><rect x="238" y="92" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="342" y="92" width="102" height="38" fill="#173a63"/><rect x="342" y="92" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="446" y="92" width="102" height="38" fill="#173a63"/><rect x="446" y="92" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="550" y="92" width="102" height="38" fill="#173a63"/><rect x="550" y="92" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="134" y="134" width="102" height="38" fill="#173a63"/><rect x="134" y="134" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="238" y="134" width="102" height="38" fill="#173a63"/><rect x="238" y="134" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="342" y="134" width="102" height="38" fill="#173a63"/><rect x="342" y="134" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="446" y="134" width="102" height="38" fill="#173a63"/><rect x="446" y="134" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="550" y="134" width="102" height="38" fill="#173a63"/><rect x="550" y="134" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="134" y="176" width="102" height="38" fill="#173a63"/><rect x="134" y="176" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="238" y="176" width="102" height="38" fill="#173a63"/><rect x="238" y="176" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="342" y="176" width="102" height="38" fill="#173a63"/><rect x="342" y="176" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="446" y="176" width="102" height="38" fill="#173a63"/><rect x="446" y="176" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="550" y="176" width="102" height="38" fill="#173a63"/><rect x="550" y="176" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<line x1="24" y1="225" x2="798" y2="225" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
+<rect x="134" y="253" width="102" height="38" fill="#173a63"/><rect x="134" y="253" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="238" y="253" width="102" height="38" fill="#173a63"/><rect x="238" y="253" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="342" y="253" width="102" height="38" fill="#173a63"/><rect x="342" y="253" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="446" y="253" width="102" height="38" fill="#173a63"/><rect x="446" y="253" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="550" y="253" width="102" height="38" fill="#173a63"/><rect x="550" y="253" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="134" y="295" width="102" height="38" fill="#173a63"/><rect x="134" y="295" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="238" y="295" width="102" height="38" fill="#173a63"/><rect x="238" y="295" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="342" y="295" width="102" height="38" fill="#173a63"/><rect x="342" y="295" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="446" y="295" width="102" height="38" fill="#173a63"/><rect x="446" y="295" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="550" y="295" width="102" height="38" fill="#173a63"/><rect x="550" y="295" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="134" y="337" width="102" height="38" fill="#173a63"/><rect x="134" y="337" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="238" y="337" width="102" height="38" fill="#173a63"/><rect x="238" y="337" width="102" height="38" fill="rgba(242,247,253,0.166)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="342" y="337" width="102" height="38" fill="#173a63"/><rect x="342" y="337" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="446" y="337" width="102" height="38" fill="#173a63"/><rect x="446" y="337" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<rect x="550" y="337" width="102" height="38" fill="#173a63"/><rect x="550" y="337" width="102" height="38" fill="rgba(242,247,253,0.04)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
+<text x="185" y="34" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<text x="185" y="49" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Ad hoc</text>
+<text x="289" y="34" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2</text>
+<text x="289" y="49" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Repeated</text>
+<text x="393" y="34" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3</text>
+<text x="393" y="49" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Defined</text>
+<text x="497" y="34" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4</text>
+<text x="497" y="49" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Measured</text>
+<text x="601" y="34" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5</text>
+<text x="601" y="49" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Best</text>
+<text x="694" y="54" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">NOW</text>
+<text x="750" y="54" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">TARGET</text>
+<text x="798" y="54" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">GAP</text>
+<text x="24" y="83" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">RUN</text>
+<line x1="297" y1="111" x2="384" y2="111" stroke="#f2f7fd" stroke-width="1" marker-end="url(#maturity-arrow)"/>
+<circle cx="393" cy="111" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="289" cy="111" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-area="Suppliers" data-now="2" data-target="3"/>
+<path d="M 341 102.25 L 346.5 92.75 L 335.5 92.75 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="115" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Suppliers</text>
+<text x="694" y="115" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.0</text>
+<text x="750" y="115" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.0</text>
+<text x="798" y="117" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1</text>
+<line x1="453" y1="153" x2="488" y2="153" stroke="#f2f7fd" stroke-width="1" marker-end="url(#maturity-arrow)"/>
+<circle cx="497" cy="153" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="445" cy="153" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-area="Security" data-now="3.5" data-target="4"/>
+<path d="M 393 144.25 L 398.5 134.75 L 387.5 134.75 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="157" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Security</text>
+<text x="694" y="157" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.5</text>
+<text x="750" y="157" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4.0</text>
+<text x="798" y="159" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">0.5</text>
+<circle cx="393" cy="195" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="393" cy="195" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-area="Operations" data-now="3" data-target="3"/>
+<path d="M 445 186.25 L 450.5 176.75 L 439.5 176.75 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="199" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Operations</text>
+<text x="694" y="199" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.0</text>
+<text x="750" y="199" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.0</text>
+<text x="798" y="201" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">–</text>
+<text x="24" y="244" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">CHANGE</text>
+<line x1="245" y1="272" x2="488" y2="272" stroke="#ffd166" stroke-width="1.8" marker-end="url(#maturity-arrow1)"/>
+<circle cx="497" cy="272" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="237" cy="272" r="6" fill="#ffd166" stroke="#ffd166" stroke-width="1" data-area="Data" data-now="1.5" data-target="4"/>
+<path d="M 341 263.25 L 346.5 253.75 L 335.5 253.75 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="276" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Data</text>
+<text x="694" y="276" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1.5</text>
+<text x="750" y="276" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4.0</text>
+<text x="798" y="278" fill="#ffd166" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.5</text>
+<line x1="297" y1="314" x2="488" y2="314" stroke="#f2f7fd" stroke-width="1" marker-end="url(#maturity-arrow)"/>
+<circle cx="497" cy="314" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="289" cy="314" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-area="Product teams" data-now="2" data-target="4"/>
+<path d="M 289 305.25 L 294.5 295.75 L 283.5 295.75 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="318" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Product teams</text>
+<text x="694" y="318" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.0</text>
+<text x="750" y="318" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">4.0</text>
+<text x="798" y="320" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2</text>
+<line x1="349" y1="356" x2="436" y2="356" stroke="#f2f7fd" stroke-width="1" marker-end="url(#maturity-arrow)"/>
+<circle cx="445" cy="356" r="7" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<circle cx="341" cy="356" r="6" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" data-area="Architecture" data-now="2.5" data-target="3.5"/>
+<path d="M 393 347.25 L 398.5 337.75 L 387.5 337.75 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="360" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Architecture</text>
+<text x="694" y="360" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">2.5</text>
+<text x="750" y="360" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">3.5</text>
+<text x="798" y="362" fill="#f2f7fd" font-size="16" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1</text>
+<line x1="24" y1="404" x2="800" y2="404" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="429" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="112" cy="426" r="5" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
+<text x="132" y="429" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Now</text>
+<circle cx="192" cy="426" r="5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="212" y="429" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Target</text>
+<path d="M 288 432.3 L 294.6 420.9 L 281.4 420.9 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
+<text x="308" y="429" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Other organisations</text>
+<circle cx="460" cy="426" r="5" fill="#ffd166" stroke="#ffd166" stroke-width="1"/>
+<text x="480" y="429" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important</text>
+</svg>

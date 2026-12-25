@@ -1,0 +1,6 @@
+combo "Revenue and margin"
+about "Revenue grows each year, but the margin falls."
+columns "2021" "2022" "2023" "2024" "2025" "2026"
+bars "Revenue" "DKK million" 410 455 520 560 640 705
+line "Margin" "% of revenue" 18.2 17.9 16.4 15.8 14.1 12.6
+growth "2021" to "2026"

@@ -1,0 +1,14 @@
+cost-curve "What each power plant costs"
+about "Wind and sun are the cheapest. Gas sets the price."
+unit "euro per MWh"
+size "GW"
+option "Wind at sea" cost 4 size 6
+option "Wind on land" cost 3 size 11
+option "Sun" cost 2 size 14
+option "Water" cost 6 size 5
+option "Nuclear" cost 14 size 9
+option "Wood chips" cost 58 size 4
+option "Coal" cost 71 size 8
+option "Gas, new plants" cost 88 size 10 focal
+option "Gas, old plants" cost 112 size 6
+option "Oil" cost 205 size 2

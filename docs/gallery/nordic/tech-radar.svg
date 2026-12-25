@@ -1,0 +1,114 @@
+<svg viewBox="0 0 988 584" width="988" height="584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tech-radar-title tech-radar-desc">
+<title id="tech-radar-title">Technology at the end of 2026</title>
+<desc id="tech-radar-desc">Coding agents move to the centre.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="492" cy="264" r="80" fill="rgba(0,55,85,0.06)"/>
+<circle cx="492" cy="264" r="80" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8"/>
+<circle cx="492" cy="264" r="133.33" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8"/>
+<circle cx="492" cy="264" r="186.67" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8"/>
+<circle cx="492" cy="264" r="240" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8"/>
+<line x1="492" y1="264" x2="492" y2="24" class="spoke" stroke="rgba(0,55,85,0.16)" stroke-width="0.8"/>
+<line x1="492" y1="264" x2="732" y2="264" class="spoke" stroke="rgba(0,55,85,0.16)" stroke-width="0.8"/>
+<line x1="492" y1="264" x2="492" y2="504" class="spoke" stroke="rgba(0,55,85,0.16)" stroke-width="0.8"/>
+<line x1="492" y1="264" x2="252" y2="264" class="spoke" stroke="rgba(0,55,85,0.16)" stroke-width="0.8"/>
+<rect x="476.5" y="208.81" width="31" height="14.38" rx="2" fill="#ffffff"/>
+<text x="492" y="220" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Use</text>
+<rect x="477.5" y="150.15" width="29" height="14.38" rx="2" fill="#ffffff"/>
+<text x="492" y="161" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Try</text>
+<rect x="470.5" y="96.81" width="43" height="14.38" rx="2" fill="#ffffff"/>
+<text x="492" y="108" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Study</text>
+<rect x="474" y="43.48" width="36" height="14.38" rx="2" fill="#ffffff"/>
+<text x="492" y="55" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Stop</text>
+<text x="772" y="89" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Methods</text>
+<text x="772" y="113" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Use</text>
+<text x="788.8" y="131" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">1</text>
+<text x="796.8" y="131" fill="#0077a4" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Coding agents</text>
+<text x="788.8" y="150" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2</text>
+<text x="796.8" y="150" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Trunk-based work</text>
+<text x="772" y="176" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Try</text>
+<text x="788.8" y="194" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">3</text>
+<text x="796.8" y="194" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Event modelling</text>
+<text x="772" y="220" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Stop</text>
+<text x="788.8" y="237" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">4</text>
+<text x="796.8" y="237" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Long release branches</text>
+<text x="772" y="322" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Platforms</text>
+<text x="772" y="346" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Use</text>
+<text x="788.8" y="364" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">5</text>
+<text x="796.8" y="364" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">PostgreSQL</text>
+<text x="772" y="389" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Try</text>
+<text x="788.8" y="407" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">6</text>
+<text x="796.8" y="407" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Kubernetes</text>
+<text x="772" y="433" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Study</text>
+<text x="788.8" y="451" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">7</text>
+<text x="796.8" y="451" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Edge functions</text>
+<text x="23.2" y="77" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Languages</text>
+<text x="23.2" y="101" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Use</text>
+<text x="40" y="119" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">11</text>
+<text x="48" y="119" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">TypeScript</text>
+<text x="23.2" y="144" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Try</text>
+<text x="40" y="162" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">12</text>
+<text x="48" y="162" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Rust</text>
+<text x="23.2" y="188" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Study</text>
+<text x="40" y="206" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">13</text>
+<text x="48" y="206" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Zig</text>
+<text x="23.2" y="232" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Stop</text>
+<text x="40" y="250" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">14</text>
+<text x="48" y="250" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">CoffeeScript</text>
+<text x="23.2" y="334" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tools</text>
+<text x="23.2" y="358" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Use</text>
+<text x="40" y="376" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">8</text>
+<text x="48" y="376" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Diagrams as text</text>
+<text x="23.2" y="401" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Try</text>
+<text x="40" y="419" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">9</text>
+<text x="48" y="419" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Contract tests</text>
+<text x="23.2" y="445" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Study</text>
+<text x="40" y="463" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">10</text>
+<text x="48" y="463" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Visual test tools</text>
+<path d="M 511.16 238.38 L 520.76 235.56 L 511.15 228.38 Z" fill="#0077a4" stroke="#0077a4" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="522.54" cy="223.16" r="10" fill="#0077a4" stroke="#0077a4" stroke-width="1" data-item="Coding agents" data-ring="Use"/>
+<text x="522.54" y="227" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1</text>
+<circle cx="539.96" cy="246.65" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Trunk-based work" data-ring="Use"/>
+<text x="539.96" y="250" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2</text>
+<circle cx="572.32" cy="193.82" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5" data-item="Event modelling" data-ring="Try"/>
+<text x="572.32" y="198" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">3</text>
+<path d="M 662.99 106.71 L 661.17 116.54 L 653.04 107.71 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="649.01" cy="119.57" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Long release branches" data-ring="Stop"/>
+<text x="649.01" y="123" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
+<circle cx="528.06" cy="300.06" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="PostgreSQL" data-ring="Use"/>
+<text x="528.06" y="304" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">5</text>
+<circle cx="567.42" cy="339.42" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Kubernetes" data-ring="Try"/>
+<text x="567.42" y="343" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">6</text>
+<circle cx="605.14" cy="377.14" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5" data-item="Edge functions" data-ring="Study"/>
+<text x="605.14" y="381" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">7</text>
+<path d="M 469.38 286.62 L 459.48 288.04 L 467.96 296.52 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="455.94" cy="300.06" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Diagrams as text" data-ring="Use"/>
+<text x="455.94" y="304" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">8</text>
+<circle cx="416.58" cy="339.42" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Contract tests" data-ring="Try"/>
+<text x="416.58" y="343" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">9</text>
+<circle cx="378.86" cy="377.14" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Visual test tools" data-ring="Study"/>
+<text x="378.86" y="381" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">10</text>
+<circle cx="451.03" cy="233.63" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="TypeScript" data-ring="Use"/>
+<text x="451.03" y="237" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">11</text>
+<path d="M 425.99 206.32 L 423.91 196.54 L 416.02 205.58 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="411.68" cy="193.82" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="Rust" data-ring="Try"/>
+<text x="411.68" y="198" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">12</text>
+<circle cx="371.6" cy="158.62" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5" data-item="Zig" data-ring="Study"/>
+<text x="371.6" y="162" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">13</text>
+<circle cx="334.99" cy="119.57" r="10" fill="#305a76" stroke="#305a76" stroke-width="1" data-item="CoffeeScript" data-ring="Stop"/>
+<text x="334.99" y="123" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">14</text>
+<line x1="24" y1="532" x2="964" y2="532" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="558" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<circle cx="112" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="132" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">No change</text>
+<circle cx="236" cy="554" r="5" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="256" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">New</text>
+<circle cx="324" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<path d="M 312 554 L 318 550 L 318 558 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="344" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Moved to the centre</text>
+<circle cx="504" cy="554" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<path d="M 516 554 L 510 550 L 510 558 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="524" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Moved away from the centre</text>
+<circle cx="736" cy="554" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<text x="756" y="558" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important</text>
+</svg>

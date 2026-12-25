@@ -1,0 +1,73 @@
+<svg viewBox="0 0 988 460" width="988" height="460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="forecast-title forecast-desc">
+<title id="forecast-title">Active customers</title>
+<desc id="forecast-desc">In the base forecast we reach the target in 2029.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="37" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">thousand customers</text>
+<line x1="56" y1="356" x2="760" y2="356" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="46" y="360" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="56" y1="281" x2="760" y2="281" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="285" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="50">50</text>
+<line x1="56" y1="206" x2="760" y2="206" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="210" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="100">100</text>
+<line x1="56" y1="131" x2="760" y2="131" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="135" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="150">150</text>
+<line x1="56" y1="56" x2="760" y2="56" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="60" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="200">200</text>
+<path d="M 408 242 L 478.4 221 L 548.8 197 L 619.2 170 L 689.6 144.5 L 760 119 L 760 225.5 L 689.6 227 L 619.2 230 L 548.8 234.5 L 478.4 239 L 408 242 Z" fill="rgba(0,119,164,0.08)"/>
+<line x1="408" y1="56" x2="408" y2="356" stroke="#0077a4" stroke-width="2" stroke-dasharray="4,3"/>
+<line x1="408" y1="242" x2="478.4" y2="221" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="478.4" y1="221" x2="548.8" y2="197" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="548.8" y1="197" x2="619.2" y2="170" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="619.2" y1="170" x2="689.6" y2="144.5" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="689.6" y1="144.5" x2="760" y2="119" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="408" y1="242" x2="478.4" y2="239" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="478.4" y1="239" x2="548.8" y2="234.5" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="548.8" y1="234.5" x2="619.2" y2="230" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="619.2" y1="230" x2="689.6" y2="227" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="689.6" y1="227" x2="760" y2="225.5" class="spoke" stroke="#5f6875" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="408" y1="242" x2="478.4" y2="230" class="spoke" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<line x1="478.4" y1="230" x2="548.8" y2="216.5" class="spoke" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<line x1="548.8" y1="216.5" x2="619.2" y2="201.5" class="spoke" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<line x1="619.2" y1="201.5" x2="689.6" y2="188" class="spoke" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<line x1="689.6" y1="188" x2="760" y2="176" class="spoke" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<path d="M 56 293 L 126.4 285.5 L 196.8 273.5 L 267.2 264.5 L 337.6 251 L 408 242" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round" data-series="actual"/>
+<line x1="56" y1="206" x2="760" y2="206" stroke="rgba(0,55,85,0.75)" stroke-width="3"/>
+<rect x="59" y="187" width="99" height="15" rx="2" fill="#ffffff"/>
+<text x="62" y="199" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target: 100</text>
+<circle cx="408" cy="242" r="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="380" y="221" width="23" height="15" rx="2" fill="#ffffff"/>
+<text x="400" y="233" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">76</text>
+<circle cx="760" cy="176" r="4" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<text x="400" y="50" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Actual</text>
+<text x="416" y="50" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Forecast</text>
+<path d="M 766 119 L 776 119 L 781 119" fill="none" stroke="rgba(0,55,85,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="812" y="124" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">158</text>
+<text x="822" y="124" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">New market in 2027</text>
+<text x="822" y="139" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target: 2028</text>
+<path d="M 766 176 L 776 176.01 L 781 176.01" fill="none" stroke="rgba(0,119,164,0.70)" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="812" y="181" fill="#0077a4" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">120</text>
+<text x="822" y="181" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Base forecast</text>
+<text x="822" y="196" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target: 2029</text>
+<path d="M 766 225.5 L 776 225.52 L 781 225.52" fill="none" stroke="rgba(0,55,85,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="812" y="230" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">87</text>
+<text x="822" y="230" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">No new market</text>
+<text x="822" y="245" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target not reached</text>
+<text x="56" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2021</text>
+<text x="126.4" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2022</text>
+<text x="196.8" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2023</text>
+<text x="267.2" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2024</text>
+<text x="337.6" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2025</text>
+<text x="408" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2026</text>
+<text x="478.4" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2027</text>
+<text x="548.8" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2028</text>
+<text x="619.2" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2029</text>
+<text x="689.6" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2030</text>
+<text x="760" y="377" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2031</text>
+<line x1="24" y1="408" x2="964" y2="408" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="434" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="430" x2="124" y2="430" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<text x="132" y="434" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Base forecast</text>
+<rect x="248" y="426" width="16" height="8" rx="2" fill="rgba(0,119,164,0.08)"/>
+<text x="276" y="434" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">From the low forecast to the high forecast</text>
+</svg>

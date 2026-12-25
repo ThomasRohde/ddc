@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { cases, examples } from '../scripts/drawable.ts';
 import { check, compile, DRAWN, STYLES } from '../src/index.ts';
+import type { Item } from '../src/language/check.ts';
 import { TYPES } from '../src/language/grammar.ts';
 import { times } from '../src/layout/schedule-network.ts';
 import type { Mark } from '../src/scene.ts';
@@ -10,7 +11,14 @@ import { causalLoop, loopKind } from '../src/layout/causal-loop.ts';
 import { expected } from '../src/layout/decision-tree.ts';
 import { driverValue } from '../src/layout/driver-tree.ts';
 import { critical } from '../src/layout/trace.ts';
-import { NEW, NEWER, randomDiagrams } from './random.ts';
+import { growthText } from '../src/layout/chart.ts';
+import { choose } from '../src/layout/cost-curve.ts';
+import { reaches } from '../src/layout/forecast.ts';
+import { answer } from '../src/layout/issue-tree.ts';
+import { largest } from '../src/layout/pareto.ts';
+import { reached } from '../src/layout/scorecard.ts';
+import { balance } from '../src/layout/survey.ts';
+import { LATEST, NEW, NEWER, randomDiagrams } from './random.ts';
 
 const fresh = (text: string, options = {}) => { const r = compile(text, options); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
 // Many tests examine the same drawing, so each one is made one time.
@@ -27,7 +35,7 @@ for (const d of examples) test(`${d.name} is the same as in the gallery`, () => 
 });
 
 test('the same text gives the same drawing', () => {
-  for (const { name: slug, text } of [...cases, ...[...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW), ...randomDiagrams(7, 13, NEWER)].map(text => ({ name: 'random', text }))]) assert.equal(draw(text, { style: 'editorial', slug }).html, fresh(text, { style: 'editorial', slug }).html);
+  for (const { name: slug, text } of [...cases, ...[...randomDiagrams(5, 6), ...randomDiagrams(6, 6, NEW), ...randomDiagrams(7, 13, NEWER), ...randomDiagrams(8, LATEST.length, LATEST)].map(text => ({ name: 'random', text }))]) assert.equal(draw(text, { style: 'editorial', slug }).html, fresh(text, { style: 'editorial', slug }).html);
 });
 
 test('special characters are safe in the SVG', () => {
@@ -120,7 +128,8 @@ test('a drawing shows each text that the author gives', () => {
   for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);
     // The title and the text after "about" are outside the drawing. "n/a" in a service blueprint is a dash. A decision table has the signs of mathematics.
     const sign = (t: string) => d.type === 'decision-table' ? t.replace(/^-$/, '\u2013').replace(/^>=/, '\u2265').replace(/^<=/, '\u2264').replace(/^(\S+) to (?=\d)/, '$1 to < ') : t;
-    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(sign(t.replace(/\\(.)/g, '$1')))), `${d.name}: "${t}" is not in the drawing`); }
+    // A scorecard shows the first and the last column: the small lines have no space for more names.
+    const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line) && !(d.type === 'scorecard' && /^columns /.test(line))) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(sign(t.replace(/\\(.)/g, '$1')))), `${d.name}: "${t}" is not in the drawing`); }
 });
 test('a schedule network has the correct times', () => {
   // Calculated by hand: A(2) goes to B(5) and C(2.1), and both go to D(3). C can wait 2.9 days.
@@ -291,8 +300,9 @@ test('the answer to a question is near its question, also on a long line back', 
 });
 test('no number of a chart disappears silently: it is in the drawing or in a warning', () => {
   // The other charts show a value as a position on an axis, or have too many values for numbers.
-  const types = ['bar', 'dumbbell', 'waterfall', 'box-plot', 'polar', 'radar', 'treemap', 'marimekko', 'stacked-bar', 'streamgraph', 'heatmap', 'sankey', 'slopegraph', 'funnel', 'unit-grid', 'driver-tree', 'value-stream', 'tornado', 'recipe'], read = (t: string) => new Set((t.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(\.\d+)?/g) ?? []).map(Number));
-  for (const d of [...examples, ...cases].filter(d => types.includes(d.type))) for (const style of ['editorial', 'signal']) { const { svg, warnings } = draw(d.text, { style }), seen = read([...svg.matchAll(/<text[^>]*>([^<]*)/g)].map(q => q[1]).join(' '));
+  const types = ['bar', 'dumbbell', 'waterfall', 'box-plot', 'polar', 'radar', 'treemap', 'marimekko', 'stacked-bar', 'streamgraph', 'heatmap', 'sankey', 'slopegraph', 'funnel', 'unit-grid', 'driver-tree', 'value-stream', 'tornado', 'recipe', 'combo', 'cost-curve', 'range', 'maturity', 'survey', 'pareto'], read = (t: string) => new Set((t.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(\.\d+)?/g) ?? []).map(Number));
+  // With `share`, a stacked bar shows percentages and totals.
+  for (const d of [...examples, ...cases].filter(d => types.includes(d.type) && !/^share$/m.test(d.text))) for (const style of ['editorial', 'signal']) { const { svg, warnings } = draw(d.text, { style }), seen = read([...svg.matchAll(/<text[^>]*>([^<]*)/g)].map(q => q[1]).join(' '));
     const lost = d.text.split('\n').slice(1).flatMap(l => /^\s*(#|about|scale)/.test(l) ? [] : [...l.replace(/"[^"]*"/g, '').matchAll(/(?<![\w.])\d+(\.\d+)?(?!\w)/g)].map(q => Number(q[0])).filter(v => v && !seen.has(v)));
     if (lost.length) assert.ok(warnings.some(w => /too small for a number/.test(w.msg)), `${d.name}, ${style}: ${lost.join(', ')}`); }
 });
@@ -334,4 +344,17 @@ test('the lines of a transit map only go to the right', () => {
 test('a calendar shows all numbers or none', () => {
   const week = (n: number) => `calendar "C"\nabout "C."\nunit "visits"\nweek 2027-01-04 1 2 3 4 5 6 ${n}\nweek 2027-01-11 1 0 2\n`, small = draw(week(7)), large = draw(week(1234567));
   assert.match(small.svg, />7</); assert.equal(small.warnings.length, 0); assert.doesNotMatch(large.svg, />6</); assert.match(large.warnings[0].msg, /only the colours/); assert.match(large.svg, /1,234,591 visits/);
+});
+
+test('growth is for each year if the names are years, and in total if they are not', () => {
+  const style = STYLES.editorial; assert.equal(growthText(style, 100, 121, '2024', '2026'), '+10% a year'); assert.equal(growthText(style, 100, 121, 'Mar', 'Sep'), '+21%'); assert.equal(growthText(style, 100, 90, '2025', '2026'), '\u221210%');
+});
+test('the types for plans and decisions calculate their answers', () => {
+  const items = (name: string, kind: string) => { const { model } = check(examples.find(e => e.name === name)!.text), all = (l: Item[]): Item[] => l.flatMap(x => [x, ...all(x.children)]); return all(model.items).filter(x => x.kind === kind); };
+  assert.equal(reaches(76, [84, 93, 103], 100), 2); assert.equal(reaches(76, [80], 100), -1); assert.equal(reaches(90, [80, 60], 60), 1);
+  assert.equal(reached(items('scorecard', 'measure')[0]), true); assert.equal(reached(items('scorecard', 'measure')[1]), false);
+  assert.equal(answer(items('issue-tree', 'issue')[0]), 'yes');
+  const options = choose(items('cost-curve', 'option'), 60); assert.deepEqual(options.map(o => o.used), [12, 9, 6, 18, 15, 0, 0]);
+  const p = largest(check(examples.find(e => e.name === 'pareto')!.text).model); assert.equal(p.few, 4); assert.equal(p.total, 580); assert.equal(p.bars.at(-1)!.kind, 'other');
+  assert.equal(balance([28, 34, 18, 14, 6]).net, -42);
 });

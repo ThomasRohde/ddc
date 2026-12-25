@@ -1,8 +1,8 @@
 import type { Item, Model } from '../language/check.ts';
 import { overlaps, type Box, type Data, type Mark, type Path, type Pt } from '../scene.ts';
-import { lineHeight, textWidth, type Style } from '../style.ts';
-import { isFocal, items, textMark, type Drawing } from './common.ts';
-import { alike, leftAxis, names, place, r2, scale, show, spread, textLines } from './chart.ts';
+import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
+import { block, isFocal, items, textMark, widest, type Drawing } from './common.ts';
+import { alike, growthText, leftAxis, names, place, r2, scale, show, spread, textLines } from './chart.ts';
 import { word } from '../words.ts';
 
 const through = (p: Pt[]): Path => p.map((q, i) => [i ? 'L' : 'M', q.x, q.y]);
@@ -10,14 +10,14 @@ const nums = (s: Item) => s.args[1] as number[];
 /** The focal series is last, so it is in front of the others. */
 const inFront = (list: Item[]) => list.map((s, i) => ({ s, i })).sort((a, b) => +isFocal(a.s) - +isFocal(b.s));
 /** Names of columns, in two rows if they do not fit in one. */
-function columnNames(style: Style, list: string[], x: (i: number) => number, y: number, data?: (i: number) => Data): { marks: Mark[]; rows: number; half: number } {
+export function columnNames(style: Style, list: string[], x: (i: number) => number, y: number, data?: (i: number) => Data): { marks: Mark[]; rows: number; half: number } {
   const wide = Math.max(...list.map(c => textWidth(style, 'tick', c))) + 10, rows = Math.min(3, Math.ceil(wide / Math.abs(x(1) - x(0)))), th = lineHeight(style, 'tick') + 2;
   return { rows, half: wide / 2, marks: list.map((c, i) => textMark('tick', c, x(i), Math.round(y + (i % rows) * th), { anchor: 'middle', data: data?.(i) })) };
 }
 
 /** Each series has its name and its last value at its right end. */
 export function line(m: Model, style: Style): Drawing {
-  const series = items(m, 'series'), columns: string[] = items(m, 'columns')[0].args[0], s = scale(series.flatMap(nums), true), n = columns.length, W = Math.max(600, Math.min(760, n * 88)), H = 340, at = place(s, H), x = (i: number) => r2(i * W / (n - 1)), y = (v: number) => r2(H - at(v));
+  const series = items(m, 'series'), columns: string[] = items(m, 'columns')[0].args[0], limits = items(m, 'limit'), s = scale([...series.flatMap(nums), ...limits.map(l => l.args[0])], true), n = columns.length, W = Math.max(600, Math.min(760, n * 88)), H = 340, at = place(s, H), x = (i: number) => r2(i * W / (n - 1)), y = (v: number) => r2(H - at(v));
   const text0 = alike(series.flatMap(nums)), axis = leftAxis(style, s, W, H, items(m, 'unit')[0].args[0], alike(s.ticks)), marks: Mark[] = [...axis.marks], order = inFront(series), plain = series.filter(q => !isFocal(q)), points = series.map(q => nums(q).map((v, i) => ({ x: x(i), y: y(v) })));
   const base = y(0);
   for (const { s: q, i } of order) { const p = points[i], focal = isFocal(q);
@@ -27,14 +27,19 @@ export function line(m: Model, style: Style): Drawing {
     if (focal) for (const c of p) marks.push({ t: 'circle', role: 'dot', focal, at: c, r: 4 }); }
   // Each point has its value above or below it, if the number touches no line and no other number. The last value is at the name. With many values, only the focal series has them: more would hide the lines.
   const taken: Box[] = [], th = style.text.tick.size, dots = points.filter((_, i) => isFocal(series[i])).flat(), steps = points.flatMap(p => p.slice(1).flatMap((b, i) => Array.from({ length: 13 }, (_, k) => ({ x: p[i].x + (b.x - p[i].x) * k / 12, y: p[i].y + (b.y - p[i].y) * k / 12 }))));
+  // The name of a limit goes to the first place on its line where no curve is.
+  for (const l of limits) { const v = y(l.args[0]), text = `${l.args[1]}: ${text0(l.args[0])}`, w = Math.ceil(textWidth(style, 'value', text)) + 6, h = Math.ceil(lineHeight(style, 'value')); marks.push({ t: 'line', role: 'limit', points: [{ x: 0, y: v }, { x: W, y: v }] });
+    const all = Array.from({ length: 25 }, (_, k) => k * (W - w - 8) / 24 + 4).flatMap(x => [v - h - 4, v + 4].map(y => ({ x, y, w, h }))).filter(b => b.y > -8 && b.y + h < H), free = all.find(b => !steps.some(c => c.x > b.x - 4 && c.x < b.x + w + 4 && c.y > b.y - 4 && c.y < b.y + h + 4) && !taken.some(t => overlaps(b, t, 2))) ?? all[0]; taken.push(free, { x: 0, y: v - 1, w: W, h: 2 }); marks.push(textMark('value', text, r2(free.x + 3), Math.round(free.y + h * 0.78), { mask: free })); }
   for (const { s: q, i } of [...order].reverse()) if (isFocal(q) || series.length * n <= 24) points[i].slice(0, -1).forEach((p, k) => { const v = text0(nums(q)[k]), w = Math.ceil(textWidth(style, 'tick', v)) + 4, x0 = Math.max(p.x - w / 2, 3), a = isFocal(q) ? 8 : 5, spot = [0, w / 2 + 2, -w / 2 - 2].flatMap(dx => [p.y - a - th, p.y + a].map(y => ({ x: x0 + dx, y, w, h: th }))).find(b => b.x >= 3 && b.y > -th && b.y + th < H - 3 && !steps.some(c => c.x > b.x - 1 && c.x < b.x + w + 1 && c.y > b.y - 2 && c.y < b.y + th + 2) && !dots.some(c => c !== p && Math.abs(c.x - b.x - w / 2) < w / 2 + 6 && c.y > b.y - 6 && c.y < b.y + th + 6) && !taken.some(t => overlaps(b, t, 2)));
     if (spot) { taken.push(spot); marks.push(textMark('tick', v, r2(spot.x + w / 2), r2(spot.y + th * 0.86), { anchor: 'middle', focal: isFocal(q), mask: isFocal(q) ? undefined : spot })); } });
-  const text = names(style, series.map(q => q.args[0]), 160), last = series.map((_, i) => points[i].at(-1)!.y), gap = Math.max(text.height, lineHeight(style, 'value')) + 5, ys = spread(last, gap, gap / 2, H - gap / 2), values = series.map(q => text0(nums(q).at(-1)!)), vw = Math.ceil(Math.max(...values.map(v => textWidth(style, 'value', v))));
+  const g = items(m, 'growth')[0], hot = series.find(isFocal) ?? series[0], [from, to] = g ? [g.args[0], g.props.to].map(t => columns.indexOf(t)) : [0, 0], grows = g ? wrap(style, 'legend', word(style, '{growth} from {name} to {other}', growthText(style, nums(hot)[from], nums(hot)[to], columns[from], columns[to]), columns[from], columns[to]), 176) : [], extra = grows.length * lineHeight(style, 'legend');
+  const text = names(style, series.map(q => q.args[0]), 160), last = series.map((_, i) => points[i].at(-1)!.y), gap = Math.max(text.height, lineHeight(style, 'value')) + 5 + 2 * extra, ys = spread(last, gap, gap / 2, H - gap / 2), values = series.map(q => text0(nums(q).at(-1)!)), vw = Math.ceil(Math.max(...values.map(v => textWidth(style, 'value', v))));
   const notes: Drawing['notes'] = [];
   series.forEach((q, i) => { const focal = isFocal(q), a = W + 7, b = W + 24, yy = r2(ys[i]), flat = Math.abs(yy - last[i]) < 1, ink = focal ? undefined : plain.indexOf(q);
     // A short line shows which name belongs to which end, if the name is not beside the end.
     if (!flat) marks.push({ t: 'area', role: 'curve', focal, series: ink, path: through([{ x: a, y: last[i] }, { x: b - 5, y: yy }, { x: b, y: yy }]) });
-    marks.push(textMark('value', values[i], b + 8 + vw, yy + Math.round(style.text.value.size * 0.35), { anchor: 'end', focal }), ...textLines(style, text.lines[i], b + 18 + vw, yy, { focal })); if (focal) notes.push({ line: q.line, at: { x: b, y: yy - gap / 2, w: 18 + vw + text.width, h: gap } }); });
+    marks.push(textMark('value', values[i], b + 8 + vw, yy + Math.round(style.text.value.size * 0.35), { anchor: 'end', focal }), ...textLines(style, text.lines[i], b + 18 + vw, yy, { focal })); if (g && q === hot) marks.push(...block(style, 'legend', grows, b + 18 + vw, yy + text.lines[i].length * lineHeight(style, 'row') / 2 + 1)); if (focal) notes.push({ line: q.line, at: { x: b, y: yy - gap / 2, w: 18 + vw + text.width, h: gap } }); });
+  if (g) text.width = Math.max(text.width, widest(style, 'legend', grows));
   const c = columnNames(style, columns, x, H + 10 + style.text.tick.size); marks.push(...c.marks);
   const left = Math.max(axis.left, Math.ceil(c.half));
   return { marks, area: { x: -left, y: -axis.head, w: left + W + 42 + vw + text.width, h: axis.head + H + 14 + Math.ceil(c.rows * (lineHeight(style, 'tick') + 2)) }, legend: [], notes };

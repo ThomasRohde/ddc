@@ -1,0 +1,10 @@
+comparison "Which supplier"
+about "Supplier B wins, because security is the most important criterion."
+option "Supplier A" "Copenhagen"
+option "Supplier B" "Aarhus" focal
+option "Supplier C" "Berlin"
+criterion "Security" 2 4 3 weight 5
+criterion "Low price" 4 2 3 weight 3
+criterion "Good support" "In Danish" 3 4 1 weight 2
+criterion "Fast start" 3 2 4 weight 1.5
+source "Interviews in November 2026"

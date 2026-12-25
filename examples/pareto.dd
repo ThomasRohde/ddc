@@ -1,0 +1,11 @@
+pareto "Why orders are late"
+about "Four of eight causes make most of the late orders."
+unit "late orders in 2026"
+cause "Wrong address" 38
+cause "No stock" 212
+cause "Customs" 24
+cause "Carrier late" 148
+cause "Payment check" 91
+cause "Label error" 19
+cause "Packing" 31
+other "All others" 17

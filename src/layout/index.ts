@@ -70,6 +70,19 @@ import { railroad } from './railroad.ts';
 import { transitMap } from './transit-map.ts';
 import { trainGraph } from './train-graph.ts';
 import { recipe } from './recipe.ts';
+import { roadmap } from './roadmap.ts';
+import { scorecard } from './scorecard.ts';
+import { combo } from './combo.ts';
+import { forecast } from './forecast.ts';
+import { costCurve } from './cost-curve.ts';
+import { range } from './range.ts';
+import { issueTree } from './issue-tree.ts';
+import { riskMatrix } from './risk-matrix.ts';
+import { maturity } from './maturity.ts';
+import { techRadar } from './tech-radar.ts';
+import { survey } from './survey.ts';
+import { pareto } from './pareto.ts';
+import { expectationCurve } from './expectation-curve.ts';
 
 export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers,
@@ -82,4 +95,5 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
   quadrant, scenarios, exploded,
   'capability-map': capabilityMap, raci, comparison, mindmap, 'decision-tree': decisionTree, 'causal-loop': causalLoop,
-  'use-case': useCase, network, 'file-tree': fileTree, 'decision-table': decisionTable, 'driver-tree': driverTree, 'value-stream': valueStream, trace, tornado, calendar, railroad, 'transit-map': transitMap, 'train-graph': trainGraph, recipe };
+  'use-case': useCase, network, 'file-tree': fileTree, 'decision-table': decisionTable, 'driver-tree': driverTree, 'value-stream': valueStream, trace, tornado, calendar, railroad, 'transit-map': transitMap, 'train-graph': trainGraph, recipe,
+  roadmap, scorecard, combo, forecast, 'cost-curve': costCurve, range, 'issue-tree': issueTree, 'risk-matrix': riskMatrix, maturity, 'tech-radar': techRadar, survey, pareto, 'expectation-curve': expectationCurve };

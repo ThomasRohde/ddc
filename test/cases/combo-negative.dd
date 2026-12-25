@@ -1,0 +1,6 @@
+combo "Profit and customers"
+about "Profit was negative for two quarters, while the number of customers grew."
+columns "Q1" "Q2" "Q3" "Q4" "Q5" "Q6"
+bars "Profit" "DKK million" 12 -4 -9 3 15 22
+line "Customers" "thousand" 80 96 118 131 140 152
+source "Accounts, and the customer register"

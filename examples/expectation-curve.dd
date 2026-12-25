@@ -1,0 +1,13 @@
+expectation-curve "Technology in our industry"
+about "Coding agents are after the peak. Digital twins are in practical use."
+item "Home robots" phase trigger years 10
+item "AI negotiators" phase trigger years 6
+item "Agent teams" phase peak years 4
+item "Coding agents" phase peak years 2 focal
+item "AI search" phase peak years 3
+item "Smart contracts" phase trough years 8
+item "Virtual offices" phase trough years 7
+item "Digital twins" phase slope years 4
+item "Edge computing" phase slope years 3
+item "Contract tests" phase plateau years 1
+item "Cloud data platforms" phase plateau years 1

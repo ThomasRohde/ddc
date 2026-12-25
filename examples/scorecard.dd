@@ -1,0 +1,11 @@
+scorecard "Operations in December"
+about "Four of six measures reach the target. Lead time does not."
+columns "Jul" "Aug" "Sep" "Oct" "Nov" "Dec"
+group "Customers"
+  measure "On-time delivery" "%" 91 92 92 94 95 96 target 95
+  measure "Lead time" "days" 6.1 6.4 6.8 7.2 7.9 8.3 target 6 less focal
+  measure "Satisfaction" "of 100" 71 72 71 74 75 75 target 72
+group "Cost and quality"
+  measure "Cost of an order" "DKK" 48 47 47 45 44 43 target 45 less
+  measure "Returns" "%" 4.1 4.0 3.8 3.9 3.6 3.4 target 3 less
+  measure "Stock accuracy" "%" 97 97 98 98 99 99 target 98

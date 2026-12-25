@@ -1,0 +1,9 @@
+forecast "Emissions of our buildings"
+about "The target is lower than the value now. Only the low forecast reaches it."
+unit "thousand tonnes"
+columns "2023" "2024" "2025" "2026" "2027" "2028" "2029" "2030"
+actual 92 90 86 84
+base 80 74 69 63
+low "Heat pumps in all buildings" 76 65 56 45
+high "No more investment" 83 82 82 81
+target 50 "Target for 2030"

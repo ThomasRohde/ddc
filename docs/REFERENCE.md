@@ -12,6 +12,7 @@ This file is made from `src/language/grammar.ts`. The command shows the same inf
 - There is one arrow: `a -> b`. It points where the data or the work goes: `queue -> worker "jobs"`. If its text is an action, it starts at the item that acts: `worker -> queue "reads jobs"`. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks. Arrow labels are short, but complete: 1 to 4 words, such as "sends the invoice".
 - `async` (a dotted line) marks an event or a job: the sender does not wait. `return` (a dashed line) marks an arrow that goes back, such as an answer or a retry. `focal` (the accent colour) marks the most important item. If you know why, write the reason after it, in 40 characters or fewer: `focal "Decides the date"`. The reader sees this text. Write a fact that the drawing does not show, such as a cause, a number or a risk. If you have no such fact, write only `focal`: do not invent a reason, and do not repeat what an arrow or a name shows.
 - A loop of arrows must have `return` on the arrow that goes back.
+- If the facts have a source, add `source "Annual report 2026"`. It is optional in all types, and the drawing shows it at the bottom.
 - `#` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.
 
@@ -523,6 +524,88 @@ Limits: factor: 2 to 14 (more than 9 gives a warning); loop: 1 to 4; arrows: up 
 
 Examples: [causal-loop.dd](../examples/causal-loop.dd)
 
+### use-case
+
+Who uses a system, and what they can do with it.
+
+```
+use-case "Title"
+actor id "text"
+system "text"
+  case id "text" [focal ["why"]]
+from -> to [includes] [extends]
+```
+
+Necessary: at least 1 `actor`; 1 `system`; at least 2 `case`.
+
+An arrow from an actor to a case shows that the actor uses it. `pay -> check includes` means that "pay" always does "check" too. `gift -> pay extends` means that "gift" adds something to "pay", but only in some cases. An actor can also be a different system.
+
+Limits: actor: 1 to 8 (more than 5 gives a warning); case: 2 to 16 (more than 9 gives a warning); arrows: up to 26 (more than 16 gives a warning); focal: up to 2. Each item with an id has an arrow. Each actor and each case has an arrow. An arrow of an actor goes to a case and has no word. An arrow between two cases has `includes` or `extends`. The arrows cannot make a loop.
+
+Examples: [use-case.dd](../examples/use-case.dd)
+
+### network
+
+Networks, the machines in them, and their addresses.
+
+```
+network "Title"
+net id "text" ["text"] [icon name]
+host id "text" ["text"] [icon name] [focal ["why"]]
+  on net-id ["text"]
+```
+
+Necessary: at least 1 `net`; at least 1 `host`.
+
+The second text of a `net` is its range, such as "10.0.1.0/24". Leave it out if you do not know it, or if the network is the internet. A host that is `on` two or more networks connects them. Write the networks in the order from the outside to the inside.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+
+Limits: net: 1 to 6 (more than 4 gives a warning); host: 1 to 16 (more than 10 gives a warning); in one `host`: up to 4 `on` (more than 3 gives a warning); focal: up to 1. An address is in the range of its network, and no two hosts have the same address in a network. A host is on a network one time only.
+
+Examples: [network.dd](../examples/network.dd)
+
+### railroad
+
+The syntax of a command or a language, as a track.
+
+```
+railroad "Title"
+token|name "text" [focal ["why"]]
+choice
+  token|name "text" [focal ["why"]]
+  choice
+  optional
+    token|name "text" [focal ["why"]]
+    choice
+    optional
+    repeat ["text"]
+      token|name "text" [focal ["why"]]
+      choice
+      optional
+      repeat ["text"]
+      sequence
+        token|name "text" [focal ["why"]]
+        choice
+        optional
+        repeat ["text"]
+        sequence
+    sequence
+  repeat ["text"]
+  sequence
+optional
+repeat ["text"]
+sequence
+```
+
+Necessary: at least 1 of `token`, `name`.
+
+A `token` is a text that you write as it is. A `name` is a place for your own value. The items of a `choice` are the possible ways: use `sequence` if one way has two or more items. The text after `repeat` is the separator, such as ",".
+
+Limits: tokens and names: 1 to 40 (more than 20 gives a warning); levels: up to 7; focal: up to 1.
+
+Examples: [railroad.dd](../examples/railroad.dd)
+
 ## Time and order
 
 ### sequence
@@ -682,6 +765,123 @@ A `command` is what somebody asks for, an `event` is what then occurred, and a `
 Limits: stage: 2 to 8 (more than 6 gives a warning); in one `stage`: 1 `command`, 1 `event`, 1 `view`; focal: up to 2.
 
 Examples: [event-modeling.dd](../examples/event-modeling.dd)
+
+### value-stream
+
+The steps from an order to a delivery, and the waiting between them. The program adds the times.
+
+```
+value-stream "Title"
+unit "text"
+step "text" ["text"] work 10
+wait 10 ["text"]
+```
+
+Necessary: 1 `unit`; at least 2 `step`.
+
+Write a `wait` between two steps. The text says what waits, or why. All times have the same unit. A step with no `wait` after it starts immediately.
+
+Limits: step: 2 to 14 (more than 8 gives a warning). The first and the last line of the flow is a step. There are no two `wait` lines one after the other. A time is not less than 0.
+
+Examples: [value-stream.dd](../examples/value-stream.dd)
+
+### trace
+
+One request, and the operations that it waits for. The program finds the critical path.
+
+```
+trace "Title"
+unit "text"
+span "text" ["text"] from 10 to 10 [async]
+  span "text" ["text"] from 10 to 10 [async]
+```
+
+Necessary: 1 `unit`; at least 2 `span`.
+
+The second text is the service that does the operation. `async` is for an operation that nobody waits for. All times start from the same moment.
+
+Limits: span: 2 to 30 (more than 16 gives a warning); levels: up to 7. There is one span at the top. A span is in the time of its parent, but an `async` span can end later.
+
+Examples: [trace.dd](../examples/trace.dd)
+
+### transit-map
+
+Teams or subjects as lines of a metro map, with the stops where they meet.
+
+```
+transit-map "Title"
+line "text" [focal ["why"]]
+  stop id "text" [focal ["why"]]
+  via stop-id
+```
+
+Necessary: at least 2 `line`; at least 3 `stop`.
+
+The stops of a line are in the order of time or of the steps. `via` is a stop of a different line: the two lines meet there.
+
+Limits: line: 2 to 6 (more than 5 gives a warning); stop: 3 to 28 (more than 18 gives a warning); focal: up to 2. All lines go in the same direction, so the stops cannot make a loop. A line stops at a place one time only, and has 2 stops or more.
+
+Examples: [transit-map.dd](../examples/transit-map.dd)
+
+### train-graph
+
+Trains, buses or ships on one route, and where they meet.
+
+```
+train-graph "Title"
+unit "text"
+station id "text" at 10
+train "text" [focal ["why"]]
+  stop station-id 08:15 [08:15]
+```
+
+Necessary: 1 `unit`; at least 2 `station`; at least 1 `train`.
+
+`at` is the distance from the start of the route. A `stop` has the time of arrival and of departure, or one time if the train does not wait. If a train goes over midnight, write the day in all times: 2027-01-15T23:50.
+
+Limits: station: 2 to 16 (more than 10 gives a warning); train: 1 to 20 (more than 10 gives a warning); focal: up to 1. Two stations are not at the same distance. The times of a train go forward, and a train has 2 stops or more. All times have a day, or none has.
+
+Examples: [train-graph.dd](../examples/train-graph.dd)
+
+### recipe
+
+What you need, and what you do with it, in one table. The program finds the shortest time.
+
+```
+recipe "Title"
+serves 10
+before "text"
+item id "text" ["text"]
+step id "text" id id ... [minutes 10] [focal ["why"]]
+```
+
+Necessary: at least 2 `item`; at least 1 `step`.
+
+A step uses items and the results of earlier steps. It is also good for other work that puts parts together. If you use an item two times, write two items, each with its quantity.
+
+Limits: serves: up to 1; "before" lines: up to 4; item: 2 to 24 (more than 14 gives a warning); step: 1 to 14 (more than 10 gives a warning); focal: up to 1. Each item and each result goes into one step, which is after it. Only the last step has a result that no step uses. All steps have `minutes`, or none has.
+
+Examples: [recipe.dd](../examples/recipe.dd)
+
+### roadmap
+
+What each team does in each period, and what must be complete first.
+
+```
+roadmap "Title"
+columns "text" "text" ...
+stream "text"
+  item id "text" from "text" [to "text"] [after item-id] [focal ["why"]]
+goal "text" in "text"
+```
+
+Necessary: 1 `columns`; at least 1 `stream`; at least 2 `item`.
+
+`columns` are the periods, such as "Q1 2027". An item starts in the period `from` and ends in the period `to`. Leave out `to` if it needs one period. `after` is an item that must be complete before this one. A `goal` is at the end of its period. For exact days, use `gantt`.
+
+Limits: stream: 1 to 7 (more than 5 gives a warning); names in `columns`: 3 to 12; item: 2 to 24 (more than 14 gives a warning); goal: up to 5 (more than 3 gives a warning); focal: up to 1. `from`, `to` and `in` are names from `columns`, and two columns cannot have the same name. An item starts after the period in which its `after` item ends.
+
+Examples: [roadmap.dd](../examples/roadmap.dd)
 
 ## Blocks and boards
 
@@ -878,16 +1078,37 @@ Options, compared on some criteria. The marks are from 0 to 4 quarters.
 ```
 comparison "Title"
 option "text" ["text"] [focal ["why"]]
-criterion "text" ["text"] 10 20 ...
+criterion "text" ["text"] 10 20 ... [weight 3]
 ```
 
 Necessary: at least 2 `option`; at least 2 `criterion`.
 
-Each criterion has one number for each option, in the order of the `option` lines. 4 is always good for the reader, so write "Low cost" and not "Cost". Put `focal` on the option that you choose.
+Each criterion has one number for each option, in the order of the `option` lines. 4 is always good for the reader, so write "Low cost" and not "Cost". Put `focal` on the option that you choose. `weight` says how important a criterion is. The program then calculates a total for each option, from 0 to 4.
 
-Limits: option: 2 to 6; criteria: 2 to 16 (more than 10 gives a warning); focal: up to 1. The numbers are whole.
+Limits: option: 2 to 6; criteria: 2 to 16 (more than 10 gives a warning); focal: up to 1. The numbers are whole. `weight` is more than 0. Write it for all criteria or for none.
 
 Examples: [comparison.dd](../examples/comparison.dd)
+
+### decision-table
+
+Rules that give one result for each case. The program finds overlaps and gaps.
+
+```
+decision-table "Title"
+input "text" "text" "text" ...
+range "text"
+output "text"
+rule "text" "text" ... gives "text" [focal ["why"]]
+otherwise "text"
+```
+
+Necessary: at least 1 of `input`, `range`; 1 `output`; at least 2 `rule`.
+
+`input` has a list of values, and `range` is a number. A rule has one text for each of them, in the same order. Use "-" if the value is not important. For a number, write "< 500", "<= 500", "> 500", ">= 500", "500" or "500 to 1000". In "500 to 1000", 500 is included and 1000 is not. `otherwise` is the result of all cases that have no rule.
+
+Limits: inputs: 1 to 6 (more than 4 gives a warning); rule: 2 to 24 (more than 12 gives a warning); otherwise: up to 1; focal: up to 1. Only one rule is true in each case. Each case has a rule, or there is an `otherwise` line.
+
+Examples: [decision-table.dd](../examples/decision-table.dd)
 
 ## Hierarchy and sets
 
@@ -1061,6 +1282,62 @@ Limits: option: 2 to 5; outcome: 2 to 15; in one `option`: up to 4 `outcome`. Th
 
 Examples: [decision-tree.dd](../examples/decision-tree.dd)
 
+### file-tree
+
+Folders and files, with a comment for each one.
+
+```
+file-tree "Title"
+folder "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+  folder "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+  file "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+file "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+```
+
+Necessary: at least 2 of `folder`, `file`.
+
+Write the names without a "/" at the end. `new`, `changed` and `removed` show the plan for a change.
+
+Limits: items: 2 to 60 (more than 30 gives a warning); levels: up to 7; focal: up to 1. An item has only one of `new`, `changed` and `removed`.
+
+Examples: [file-tree.dd](../examples/file-tree.dd)
+
+### driver-tree
+
+A number, and the numbers that it comes from. The program calculates the parents.
+
+```
+driver-tree "Title"
+driver "text" ["text"] [now 10] [before 10] [sum] [product] [minus] [focal ["why"]]
+  driver "text" ["text"] [now 10] [before 10] [sum] [product] [minus] [focal ["why"]]
+```
+
+Necessary: at least 2 `driver`.
+
+The second text is the unit. Give values only to the drivers that have no parts. In a `sum`, a part with `minus` is subtracted. In a `product`, a part with the unit "%" is a percentage. Leave out all values to show only the structure. The values are facts: do not invent them.
+
+Limits: driver: 2 to 20 (more than 12 gives a warning); levels: up to 5; items below one item: up to 6; focal: up to 1. A driver with parts has `sum` or `product`, and no value of its own. All drivers with no parts have `now`, or none has. The same rule is true for `before`. `minus` is only for a part of a `sum`.
+
+Examples: [driver-tree.dd](../examples/driver-tree.dd)
+
+### issue-tree
+
+A question, the smaller questions in it, and how to answer them.
+
+```
+issue-tree "Title"
+issue "text" ["text"] [owner "text"] [yes] [no] [focal ["why"]]
+  issue "text" ["text"] [owner "text"] [yes] [no] [focal ["why"]]
+```
+
+Necessary: at least 3 `issue`.
+
+The second text says how to find the answer, and `owner` is who does it. Add `yes` or `no` when you know the answer. The program finds the answers above: "yes" if one smaller question is yes, "no" if all are no. So write each question in the same direction: "Does freight cost more?".
+
+Limits: questions: 3 to 26 (more than 16 gives a warning); levels: up to 4; items below one item: up to 6; focal: up to 1. One question is at the top. Only a question with no smaller questions has a second text, `owner`, `yes` or `no`.
+
+Examples: [issue-tree.dd](../examples/issue-tree.dd)
+
 ## Charts
 
 ### bar
@@ -1072,13 +1349,15 @@ bar "Title"
 unit "text"
 columns "text" "text" ...
 bar "text" 10 20 ... [focal ["why"]]
+growth|difference "text" to "text"
+limit 10 "text"
 ```
 
 Necessary: 1 `unit`; at least 2 `bar`.
 
-For two values, write their names in `columns`, such as `columns "2025" "2026"`. For one value, leave out `columns`.
+For two values, write their names in `columns`, such as `columns "2025" "2026"`. For one value, leave out `columns`. `growth "2021" to "2026"` draws an arrow with the growth: for each year, if the names are years. `difference "2025" to "2026"` shows the difference between two bars. With two values, both use the last one. `limit 95 "Target"` draws a line across the chart, for a target or an average.
 
-Limits: bar: 2 to 12 (more than 8 gives a warning); names in `columns`: 2; focal: up to 1. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0.
+Limits: bar: 2 to 12 (more than 8 gives a warning); names in `columns`: 2; growth: up to 1; difference: up to 1; limit: up to 2; focal: up to 1. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0. The two names after `growth` or `difference` are from `bar` lines, and the first one is before the second one.
 
 Examples: [bar.dd](../examples/bar.dd), [bar-grouped.dd](../examples/bar-grouped.dd)
 
@@ -1091,13 +1370,15 @@ stacked-bar "Title"
 unit "text"
 columns "text" "text" ...
 bar "text" 10 20 ...
+share
+growth|difference "text" to "text"
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 2 `bar`.
 
-Each bar has one number for each column, in the order of `columns`.
+Each bar has one number for each column, in the order of `columns`. `share` makes all bars the same height, so that the reader compares the percentages. `growth "2021" to "2026"` draws an arrow with the growth: for each year, if the names are years. `difference "2025" to "2026"` shows the difference between two bars. Both use the totals.
 
-Limits: bar: 2 to 14 (more than 8 gives a warning); names in `columns`: 2 to 5. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0.
+Limits: bar: 2 to 14 (more than 8 gives a warning); names in `columns`: 2 to 5; share: up to 1; growth: up to 1; difference: up to 1. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0. With `share`, each bar has a total of more than 0, and there is no `growth` or `difference`. The two names after `growth` or `difference` are from `bar` lines, and the first one is before the second one.
 
 Examples: [stacked-bar.dd](../examples/stacked-bar.dd)
 
@@ -1127,13 +1408,14 @@ waterfall "Title"
 unit "text"
 total|subtotal "text" 10
 change "text" +10 [focal ["why"]]
+difference "text" to "text"
 ```
 
 Necessary: 1 `unit`; at least 3 of `total`, `subtotal`, `change`.
 
-The first and the last lines are `total`. A `change` has a sign, such as `+12` or `-3`. A `subtotal` or a `total` must be equal to the sum of the lines before it.
+The first and the last lines are `total`. A `change` has a sign, such as `+12` or `-3`. A `subtotal` or a `total` must be equal to the sum of the lines before it. `difference "2025" to "2026"` shows the change from one total to a later one.
 
-Limits: bars: 3 to 14 (more than 8 gives a warning); subtotal: up to 3 (more than 1 gives a warning); focal: up to 1.
+Limits: bars: 3 to 14 (more than 8 gives a warning); subtotal: up to 3 (more than 1 gives a warning); difference: up to 1; focal: up to 1. The two names after `difference` are from `total` or `subtotal` lines, and the first one is before the second one.
 
 Examples: [waterfall.dd](../examples/waterfall.dd)
 
@@ -1146,11 +1428,15 @@ line "Title"
 unit "text"
 columns "text" "text" ...
 series "text" 10 20 ... [focal ["why"]]
+growth "text" to "text"
+limit 10 "text"
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 1 `series`.
 
-Limits: series: 1 to 5; names in `columns`: 4 to 12; focal: up to 1. Each line has one number for each name in `columns`, in the same order.
+`growth "2021" to "2026"` writes the growth beside the name of the focal series: for each year, if the names are years. `limit 95 "Target"` draws a line across the chart, for a target or an average.
+
+Limits: series: 1 to 5; names in `columns`: 4 to 12; growth: up to 1; limit: up to 2; focal: up to 1. Each line has one number for each name in `columns`, in the same order. The two names after `growth` are from `columns`, and the first one is before the second one. `growth` needs a focal series, or only one series.
 
 Examples: [line.dd](../examples/line.dd)
 
@@ -1415,6 +1701,182 @@ Limits: part: up to 1; focal: up to 1. `part` is less than `filled`. Use `part` 
 
 Examples: [unit-grid.dd](../examples/unit-grid.dd)
 
+### tornado
+
+Which uncertain factor changes the result the most. The program sorts the factors.
+
+```
+tornado "Title"
+unit "text"
+base 10
+factor "text" low 10 high 10 [from "text"] [to "text"] [focal ["why"]]
+```
+
+Necessary: 1 `unit`; 1 `base`; at least 2 `factor`.
+
+`low` and `high` are the lowest and the highest result if only this factor changes. `from` is the value of the factor that gives `low`, and `to` is the one that gives `high`.
+
+Limits: factor: 2 to 16 (more than 10 gives a warning); focal: up to 1. `low` is less than `high`, and the base is between them.
+
+Examples: [tornado.dd](../examples/tornado.dd)
+
+### calendar
+
+One number for each day, in weeks.
+
+```
+calendar "Title"
+unit "text"
+week 2027-01-15 10 20 ...
+marker "text" 2027-01-15
+```
+
+Necessary: 1 `unit`; at least 2 `week`.
+
+A `week` line has the date of its Monday, and the numbers from Monday to Sunday. Only the last week can have fewer numbers. A week that you leave out is empty.
+
+Limits: week: 2 to 54; marker: up to 8 (more than 4 gives a warning). The weeks are in the order of time. A number is not less than 0. A marker is on a day that has a number.
+
+Examples: [calendar.dd](../examples/calendar.dd)
+
+### scorecard
+
+Some measures: the trend, the value now, the change and the target.
+
+```
+scorecard "Title"
+columns "text" "text" ...
+group "text"
+  measure "text" "text" 10 20 ... target 10 [less] [focal ["why"]]
+```
+
+Necessary: 1 `columns`; at least 1 `group`; at least 2 `measure`.
+
+The numbers of a `measure` are in the order of `columns`, and the last one is now. The drawing shows the names of the first and the last column. The second text is the unit. Add `less` if a small number is good, such as for cost or for time. The program finds which targets are reached. `focal` marks the measure to talk about.
+
+Limits: group: 1 to 6 (more than 4 gives a warning); names in `columns`: 2 to 12; measure: 2 to 16 (more than 10 gives a warning); focal: up to 1. Each measure has one number for each column.
+
+Examples: [scorecard.dd](../examples/scorecard.dd)
+
+### combo
+
+A quantity as columns, and a rate as a line above them, such as revenue and margin.
+
+```
+combo "Title"
+columns "text" "text" ...
+bars "text" "text" 10 20 ...
+line "text" "text" 10 20 ...
+growth "text" to "text"
+```
+
+Necessary: 1 `columns`; 1 `bars`; 1 `line`.
+
+The second text is the unit. The two have different units, so each one has its own space. `growth "2021" to "2026"` draws an arrow with the growth of the columns: for each year, if the names are years.
+
+Limits: growth: up to 1; names in `columns`: 3 to 14. The two have one number for each column. The two names after `growth` are from `columns`, and the first one is before the second one.
+
+Examples: [combo.dd](../examples/combo.dd)
+
+### forecast
+
+What occurred, and three possible futures: base, low and high.
+
+```
+forecast "Title"
+unit "text"
+columns "text" "text" ...
+actual 10 20 ...
+base 10 20 ...
+low "text" 10 20 ...
+high "text" 10 20 ...
+target 10 "text"
+```
+
+Necessary: 1 `unit`; 1 `columns`; 1 `actual`; 1 `base`; 1 `low`; 1 `high`.
+
+`actual` has the numbers of the first columns, and `base` has the others. The text of `low` and `high` says what must happen for it, such as "No new market". `target` is optional: the program finds when each forecast reaches it.
+
+Limits: target: up to 1; names in `columns`: 4 to 20. The numbers of `actual` and `base` together are as many as the columns. `actual` has 2 numbers or more. `low` and `high` have as many numbers as `base`, and `base` is between them.
+
+Examples: [forecast.dd](../examples/forecast.dd)
+
+### cost-curve
+
+Options from cheap to expensive, and which ones the target needs.
+
+```
+cost-curve "Title"
+unit "text"
+size "text"
+target 10 "text"
+option "text" cost 10 size 10 [focal ["why"]]
+```
+
+Necessary: 1 `unit`; 1 `size`; at least 3 `option`.
+
+`unit` is the unit of the cost, and `size` is what the options give, with its unit. An option with a cost below 0 saves money. The program sorts the options and calculates the average cost at the target. Leave out `target` if there is none.
+
+Limits: target: up to 1; option: 3 to 18 (more than 12 gives a warning); focal: up to 1. A size is more than 0, and the target too.
+
+Examples: [cost-curve.dd](../examples/cost-curve.dd)
+
+### range
+
+Ranges of values from different methods, on one scale. The program finds the part that all of them have.
+
+```
+range "Title"
+unit "text"
+at 10 "text"
+range "text" ["text"] 10 to 10 [mid 10] [focal ["why"]]
+```
+
+Necessary: 1 `unit`; at least 2 `range`.
+
+The second text says how you calculated the range. `mid` is its middle value. `at` is one value to compare with the ranges, such as an offer.
+
+Limits: at: up to 1; range: 2 to 12 (more than 8 gives a warning); focal: up to 1. A range goes from a small to a larger number, and `mid` is in it.
+
+Examples: [range.dd](../examples/range.dd)
+
+### survey
+
+Answers on a scale of five, from no to yes.
+
+```
+survey "Title"
+columns "text" "text" ...
+question "text" 10 20 ... [focal ["why"]]
+```
+
+Necessary: 1 `columns`; at least 2 `question`.
+
+`columns` are the five answers, from the most negative one to the most positive one. The third is neutral. The numbers are percentages or numbers of people. The program calculates the balance and sorts the questions by it.
+
+Limits: question: 2 to 16 (more than 10 gives a warning); names in `columns`: 5; focal: up to 1. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0, and each question has one answer or more.
+
+Examples: [survey.dd](../examples/survey.dd)
+
+### pareto
+
+Which few causes make most of the total. The program sorts the causes.
+
+```
+pareto "Title"
+unit "text"
+cause "text" 10
+other "text" 10
+```
+
+Necessary: 1 `unit`; at least 3 `cause`.
+
+`other` is the sum of the small causes, and it is always last. The program finds how many causes make 80% of the total.
+
+Limits: cause: 3 to 15 (more than 10 gives a warning); other: up to 1. A value cannot be less than 0, and the total is more than 0.
+
+Examples: [pareto.dd](../examples/pareto.dd)
+
 ## Positions and shapes
 
 ### quadrant
@@ -1425,14 +1887,15 @@ Items on two axes. Values are from 0 to 1.
 quadrant "Title"
 x "text" "text" ["text"]
 y "text" "text" ["text"]
-item "text" x 0.2 y 0.8 [focal ["why"]]
+grid 3
+item "text" x 0.2 y 0.8 [size 40] [focal ["why"]]
 ```
 
 Necessary: 1 `x`; 1 `y`; at least 2 `item`.
 
-The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. A third text is the name of the axis, such as "Effort". 0 is left or bottom, and 1 is right or top.
+The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. A third text is the name of the axis, such as "Effort". 0 is left or bottom, and 1 is right or top. `size` makes the area of a dot show a quantity, such as revenue: write it for all items or for none. `grid 3` divides the space in nine squares.
 
-Limits: item: 2 to 18 (more than 12 gives a warning); focal: up to 1.
+Limits: item: 2 to 18 (more than 12 gives a warning); grid: up to 1; focal: up to 1. A size is more than 0. The number after `grid` is 3.
 
 Examples: [quadrant.dd](../examples/quadrant.dd)
 
@@ -1497,295 +1960,76 @@ Limits: rooms or buildings: 1 to 8; boxes: up to 40; focal: up to 1. All items a
 
 Examples: [axonometric-plan.dd](../examples/axonometric-plan.dd)
 
-## Boxes and arrows
+### risk-matrix
 
-### use-case
-
-Who uses a system, and what they can do with it.
+Risks by likelihood and impact, now and after a measure.
 
 ```
-use-case "Title"
-actor id "text"
-system "text"
-  case id "text" [focal ["why"]]
-from -> to [includes] [extends]
+risk-matrix "Title"
+risk "text" likelihood 4 impact 5 [focal ["why"]]
+  after likelihood 2 impact 3
 ```
 
-Necessary: at least 1 `actor`; 1 `system`; at least 2 `case`.
+Necessary: at least 2 `risk`.
 
-An arrow from an actor to a case shows that the actor uses it. `pay -> check includes` means that "pay" always does "check" too. `gift -> pay extends` means that "gift" adds something to "pay", but only in some cases. An actor can also be a different system.
+1 is low and 5 is high. `after` says where the risk is when the measure is complete: `  after likelihood 2 impact 3`. Leave it out if there is no measure. The program calculates the score and sorts the risks.
 
-Limits: actor: 1 to 8 (more than 5 gives a warning); case: 2 to 16 (more than 9 gives a warning); arrows: up to 26 (more than 16 gives a warning); focal: up to 2. Each item with an id has an arrow. Each actor and each case has an arrow. An arrow of an actor goes to a case and has no word. An arrow between two cases has `includes` or `extends`. The arrows cannot make a loop.
+Limits: risk: 2 to 16 (more than 10 gives a warning); in one `risk`: 1 `after`; focal: up to 1. `likelihood` and `impact` are whole numbers from 1 to 5. One square has 9 dots at most.
 
-Examples: [use-case.dd](../examples/use-case.dd)
+Examples: [risk-matrix.dd](../examples/risk-matrix.dd)
 
-### network
+### maturity
 
-Networks, the machines in them, and their addresses.
-
-```
-network "Title"
-net id "text" ["text"] [icon name]
-host id "text" ["text"] [icon name] [focal ["why"]]
-  on net-id ["text"]
-```
-
-Necessary: at least 1 `net`; at least 1 `host`.
-
-The second text of a `net` is its range, such as "10.0.1.0/24". Leave it out if you do not know it, or if the network is the internet. A host that is `on` two or more networks connects them. Write the networks in the order from the outside to the inside.
-
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
-
-Limits: net: 1 to 6 (more than 4 gives a warning); host: 1 to 16 (more than 10 gives a warning); in one `host`: up to 4 `on` (more than 3 gives a warning); focal: up to 1. An address is in the range of its network, and no two hosts have the same address in a network. A host is on a network one time only.
-
-Examples: [network.dd](../examples/network.dd)
-
-## Hierarchy and sets
-
-### file-tree
-
-Folders and files, with a comment for each one.
+How good some areas are now, and how good they must be.
 
 ```
-file-tree "Title"
-folder "text" ["text"] [new] [changed] [removed] [focal ["why"]]
-  folder "text" ["text"] [new] [changed] [removed] [focal ["why"]]
-  file "text" ["text"] [new] [changed] [removed] [focal ["why"]]
-file "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+maturity "Title"
+columns "text" "text" ...
+group "text"
+  area "text" now 2 target 4 [peers 3] [focal ["why"]]
 ```
 
-Necessary: at least 2 of `folder`, `file`.
+Necessary: 1 `columns`; at least 1 `group`; at least 2 `area`.
 
-Write the names without a "/" at the end. `new`, `changed` and `removed` show the plan for a change.
+`columns` are the names of the levels, from the lowest one, which is level 1. A level can have a decimal, such as 2.5. `peers` is the level of other organisations. Leave it out if you do not know it. The program sorts the areas of a group by their gap.
 
-Limits: items: 2 to 60 (more than 30 gives a warning); levels: up to 7; focal: up to 1. An item has only one of `new`, `changed` and `removed`.
+Limits: group: 1 to 8 (more than 5 gives a warning); names in `columns`: 3 to 6; area: 2 to 20 (more than 12 gives a warning); focal: up to 1. Each level is from 1 to the number of columns. The target is not less than `now`.
 
-Examples: [file-tree.dd](../examples/file-tree.dd)
+Examples: [maturity.dd](../examples/maturity.dd)
 
-## Blocks and boards
+### tech-radar
 
-### decision-table
-
-Rules that give one result for each case. The program finds overlaps and gaps.
+What to use, to try and to stop, by subject. The most important ring is in the centre.
 
 ```
-decision-table "Title"
-input "text" "text" "text" ...
-range "text"
-output "text"
-rule "text" "text" ... gives "text" [focal ["why"]]
-otherwise "text"
+tech-radar "Title"
+rings "text" "text" ...
+sector "text"
+  item "text" ring "text" [in] [out] [new] [focal ["why"]]
 ```
 
-Necessary: at least 1 of `input`, `range`; 1 `output`; at least 2 `rule`.
+Necessary: 1 `rings`; at least 2 `sector`; at least 3 `item`.
 
-`input` has a list of values, and `range` is a number. A rule has one text for each of them, in the same order. Use "-" if the value is not important. For a number, write "< 500", "<= 500", "> 500", ">= 500", "500" or "500 to 1000". In "500 to 1000", 500 is included and 1000 is not. `otherwise` is the result of all cases that have no rule.
+`rings` are the names of the rings, from the centre. `in` marks an item that moved to the centre since the last version, `out` one that moved away, and `new` one that was not there.
 
-Limits: inputs: 1 to 6 (more than 4 gives a warning); rule: 2 to 24 (more than 12 gives a warning); otherwise: up to 1; focal: up to 1. Only one rule is true in each case. Each case has a rule, or there is an `otherwise` line.
+Limits: sector: 2 to 6 (more than 4 gives a warning); item: 3 to 40 (more than 24 gives a warning); in one `sector`: up to 12 `item` (more than 8 gives a warning); focal: up to 1. There are 3 to 5 rings with different names. `ring` is one of them. An item has one of `in`, `out` and `new`, or none.
 
-Examples: [decision-table.dd](../examples/decision-table.dd)
+Examples: [tech-radar.dd](../examples/tech-radar.dd)
 
-## Hierarchy and sets
+### expectation-curve
 
-### driver-tree
-
-A number, and the numbers that it comes from. The program calculates the parents.
+New technologies or ideas, from the first hopes to normal use.
 
 ```
-driver-tree "Title"
-driver "text" ["text"] [now 10] [before 10] [sum] [product] [minus] [focal ["why"]]
-  driver "text" ["text"] [now 10] [before 10] [sum] [product] [minus] [focal ["why"]]
+expectation-curve "Title"
+item "text" phase trigger|peak|trough|slope|plateau years 10 [focal ["why"]]
 ```
 
-Necessary: at least 2 `driver`.
+Necessary: at least 3 `item`.
 
-The second text is the unit. Give values only to the drivers that have no parts. In a `sum`, a part with `minus` is subtracted. In a `product`, a part with the unit "%" is a percentage. Leave out all values to show only the structure. The values are facts: do not invent them.
+`trigger`: the first ideas. `peak`: people hope for too much. `trough`: they are disappointed. `slope`: they learn how to use it. `plateau`: it is usual. `years` is the time until normal use. Items of one phase are in the order of the lines. The phase is an opinion, so say in `about` whose it is.
 
-Limits: driver: 2 to 20 (more than 12 gives a warning); levels: up to 5; items below one item: up to 6; focal: up to 1. A driver with parts has `sum` or `product`, and no value of its own. All drivers with no parts have `now`, or none has. The same rule is true for `before`. `minus` is only for a part of a `sum`.
+Limits: item: 3 to 20 (more than 14 gives a warning); focal: up to 1. `years` cannot be less than 0.
 
-Examples: [driver-tree.dd](../examples/driver-tree.dd)
-
-## Time and order
-
-### value-stream
-
-The steps from an order to a delivery, and the waiting between them. The program adds the times.
-
-```
-value-stream "Title"
-unit "text"
-step "text" ["text"] work 10
-wait 10 ["text"]
-```
-
-Necessary: 1 `unit`; at least 2 `step`.
-
-Write a `wait` between two steps. The text says what waits, or why. All times have the same unit. A step with no `wait` after it starts immediately.
-
-Limits: step: 2 to 14 (more than 8 gives a warning). The first and the last line of the flow is a step. There are no two `wait` lines one after the other. A time is not less than 0.
-
-Examples: [value-stream.dd](../examples/value-stream.dd)
-
-### trace
-
-One request, and the operations that it waits for. The program finds the critical path.
-
-```
-trace "Title"
-unit "text"
-span "text" ["text"] from 10 to 10 [async]
-  span "text" ["text"] from 10 to 10 [async]
-```
-
-Necessary: 1 `unit`; at least 2 `span`.
-
-The second text is the service that does the operation. `async` is for an operation that nobody waits for. All times start from the same moment.
-
-Limits: span: 2 to 30 (more than 16 gives a warning); levels: up to 7. There is one span at the top. A span is in the time of its parent, but an `async` span can end later.
-
-Examples: [trace.dd](../examples/trace.dd)
-
-## Charts
-
-### tornado
-
-Which uncertain factor changes the result the most. The program sorts the factors.
-
-```
-tornado "Title"
-unit "text"
-base 10
-factor "text" low 10 high 10 [from "text"] [to "text"] [focal ["why"]]
-```
-
-Necessary: 1 `unit`; 1 `base`; at least 2 `factor`.
-
-`low` and `high` are the lowest and the highest result if only this factor changes. `from` is the value of the factor that gives `low`, and `to` is the one that gives `high`.
-
-Limits: factor: 2 to 16 (more than 10 gives a warning); focal: up to 1. `low` is less than `high`, and the base is between them.
-
-Examples: [tornado.dd](../examples/tornado.dd)
-
-### calendar
-
-One number for each day, in weeks.
-
-```
-calendar "Title"
-unit "text"
-week 2027-01-15 10 20 ...
-marker "text" 2027-01-15
-```
-
-Necessary: 1 `unit`; at least 2 `week`.
-
-A `week` line has the date of its Monday, and the numbers from Monday to Sunday. Only the last week can have fewer numbers. A week that you leave out is empty.
-
-Limits: week: 2 to 54; marker: up to 8 (more than 4 gives a warning). The weeks are in the order of time. A number is not less than 0. A marker is on a day that has a number.
-
-Examples: [calendar.dd](../examples/calendar.dd)
-
-## Boxes and arrows
-
-### railroad
-
-The syntax of a command or a language, as a track.
-
-```
-railroad "Title"
-token|name "text" [focal ["why"]]
-choice
-  token|name "text" [focal ["why"]]
-  choice
-  optional
-    token|name "text" [focal ["why"]]
-    choice
-    optional
-    repeat ["text"]
-      token|name "text" [focal ["why"]]
-      choice
-      optional
-      repeat ["text"]
-      sequence
-        token|name "text" [focal ["why"]]
-        choice
-        optional
-        repeat ["text"]
-        sequence
-    sequence
-  repeat ["text"]
-  sequence
-optional
-repeat ["text"]
-sequence
-```
-
-Necessary: at least 1 of `token`, `name`.
-
-A `token` is a text that you write as it is. A `name` is a place for your own value. The items of a `choice` are the possible ways: use `sequence` if one way has two or more items. The text after `repeat` is the separator, such as ",".
-
-Limits: tokens and names: 1 to 40 (more than 20 gives a warning); levels: up to 7; focal: up to 1.
-
-Examples: [railroad.dd](../examples/railroad.dd)
-
-## Time and order
-
-### transit-map
-
-Teams or subjects as lines of a metro map, with the stops where they meet.
-
-```
-transit-map "Title"
-line "text" [focal ["why"]]
-  stop id "text" [focal ["why"]]
-  via stop-id
-```
-
-Necessary: at least 2 `line`; at least 3 `stop`.
-
-The stops of a line are in the order of time or of the steps. `via` is a stop of a different line: the two lines meet there.
-
-Limits: line: 2 to 6 (more than 5 gives a warning); stop: 3 to 28 (more than 18 gives a warning); focal: up to 2. All lines go in the same direction, so the stops cannot make a loop. A line stops at a place one time only, and has 2 stops or more.
-
-Examples: [transit-map.dd](../examples/transit-map.dd)
-
-### train-graph
-
-Trains, buses or ships on one route, and where they meet.
-
-```
-train-graph "Title"
-unit "text"
-station id "text" at 10
-train "text" [focal ["why"]]
-  stop station-id 08:15 [08:15]
-```
-
-Necessary: 1 `unit`; at least 2 `station`; at least 1 `train`.
-
-`at` is the distance from the start of the route. A `stop` has the time of arrival and of departure, or one time if the train does not wait. If a train goes over midnight, write the day in all times: 2027-01-15T23:50.
-
-Limits: station: 2 to 16 (more than 10 gives a warning); train: 1 to 20 (more than 10 gives a warning); focal: up to 1. Two stations are not at the same distance. The times of a train go forward, and a train has 2 stops or more. All times have a day, or none has.
-
-Examples: [train-graph.dd](../examples/train-graph.dd)
-
-### recipe
-
-What you need, and what you do with it, in one table. The program finds the shortest time.
-
-```
-recipe "Title"
-serves 10
-before "text"
-item id "text" ["text"]
-step id "text" id id ... [minutes 10] [focal ["why"]]
-```
-
-Necessary: at least 2 `item`; at least 1 `step`.
-
-A step uses items and the results of earlier steps. It is also good for other work that puts parts together. If you use an item two times, write two items, each with its quantity.
-
-Limits: serves: up to 1; "before" lines: up to 4; item: 2 to 24 (more than 14 gives a warning); step: 1 to 14 (more than 10 gives a warning); focal: up to 1. Each item and each result goes into one step, which is after it. Only the last step has a result that no step uses. All steps have `minutes`, or none has.
-
-Examples: [recipe.dd](../examples/recipe.dd)
+Examples: [expectation-curve.dd](../examples/expectation-curve.dd)
 

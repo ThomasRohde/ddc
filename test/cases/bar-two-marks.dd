@@ -1,0 +1,11 @@
+bar "Visits to the shops"
+about "The north has fewer visits than the target."
+unit "visits a day"
+columns "2025" "2026"
+bar "South" 900 980
+bar "East" 620 700
+bar "West" 540 610
+bar "North" 430 410 focal "One shop closed"
+difference "South" to "North"
+limit 600 "Target"
+limit 675 "Average of all shops in 2026"

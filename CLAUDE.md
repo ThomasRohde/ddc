@@ -32,7 +32,9 @@ A long label of an arrow has two lines: get its size from `labelBox`, not from `
 
 In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so that the arrows are straight. A node with `side` on its only arrow can be above or below its neighbour.
 
-`src/language/address.ts` reads the addresses of a `network`, and `cases.ts` finds the cases with no rule in a `decision-table`. `driver-tree`, `trace`, `value-stream` and `recipe` calculate their numbers in the layout: the text has only the facts.
+`src/language/address.ts` reads the addresses of a `network`, and `cases.ts` finds the cases with no rule in a `decision-table`. `driver-tree`, `trace`, `value-stream`, `recipe`, `scorecard`, `forecast`, `cost-curve`, `issue-tree`, `risk-matrix`, `survey` and `pareto` calculate their numbers in the layout: the text has only the facts.
+
+`chart.ts` has the scale, the axis and the marks on a chart: `growthArrow` with `growthText`, and `bracket` for a difference. `extras` in `bar.ts` puts them on bars. The line `source` is `Model.source`, and `finish` in `common.ts` draws it.
 
 `note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
 

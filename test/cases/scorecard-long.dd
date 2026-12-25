@@ -1,0 +1,16 @@
+scorecard "Service desk"
+about "Nine measures, with small and large numbers."
+columns "Q1" "Q2" "Q3" "Q4"
+group "Work"
+  measure "New cases" "cases" 12400 13100 12800 14250 target 13000 less focal
+  measure "Cases solved in the first call" "% of cases" 61 63 66 71 target 70
+  measure "Time to the first answer" "minutes" 14 12 9 9 target 10 less
+group "Customers"
+  measure "Satisfaction" "of 5" 3.9 4.0 4.0 4.2 target 4.2
+  measure "Complaints" "for each 1,000 cases" 4.1 4.6 3.9 3.2 target 3 less
+group "People"
+  measure "People in the team" "people" 42 41 44 47 target 48
+  measure "Days of illness" "days for each person" 3.1 2.2 1.9 2.8 target 2.5 less
+group "Money"
+  measure "Cost of a case" "DKK" 118.5 114 109.25 104 target 105 less
+  measure "Result against the budget" "DKK thousand" -120 -80 -15 40 target 0

@@ -1,0 +1,22 @@
+roadmap "Move to the new warehouse"
+about "Twelve months. The software must be ready before the first goods move."
+columns "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec"
+stream "Building"
+  item lease "Sign the lease" from "Jan"
+  item racks "Racks and floor" from "Mar" to "May" after lease
+  item fire "Fire inspection" from "Jul" after racks focal "The date is fixed by the city"
+stream "Software"
+  item choose "Choose a system" from "Jan" to "Feb"
+  item build "Connect orders and stock" from "Mar" to "Jul" after choose
+  item test "Test with real orders" from "Aug" to "Sep" after build
+stream "Goods"
+  item count "Count all goods" from "Jun"
+  item first "Move slow goods" from "Oct" after test
+  item rest "Move all other goods" from "Nov" to "Dec" after first
+stream "People"
+  item hire "Hire 20 people" from "Apr" to "Jul"
+  item train "Train the teams" from "Aug" to "Sep" after hire
+  item close "Close the old building" from "Dec"
+goal "Lease signed" in "Jan"
+goal "Building approved" in "Jul"
+goal "First order from the new building" in "Oct"

@@ -1,0 +1,11 @@
+maturity "How good is our IT?"
+about "Data has the largest gap. Security is almost at the target."
+columns "Ad hoc" "Repeated" "Defined" "Measured" "Best"
+group "Run"
+  area "Security" now 3.5 target 4 peers 3
+  area "Operations" now 3 target 3 peers 3.5
+  area "Suppliers" now 2 target 3 peers 2.5
+group "Change"
+  area "Data" now 1.5 target 4 peers 2.5 focal
+  area "Product teams" now 2 target 4 peers 2
+  area "Architecture" now 2.5 target 3.5 peers 3

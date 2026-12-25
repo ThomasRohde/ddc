@@ -1,0 +1,8 @@
+range "Value of the company"
+about "All four methods include a value from 460 to 510 million kroner."
+unit "DKK million"
+at 495 "Offer"
+range "Similar companies" "8 to 10 times profit" 420 to 540 mid 480
+range "Earlier sales" "6 sales since 2023" 450 to 590 mid 515
+range "Discounted cash flow" "8 to 10 % interest" 460 to 640 mid 540
+range "Share price" "Last 52 weeks" 350 to 510 mid 445

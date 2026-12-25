@@ -1,0 +1,73 @@
+<svg viewBox="0 0 972 456" width="972" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="forecast-title forecast-desc">
+<title id="forecast-title">Active customers</title>
+<desc id="forecast-desc">In the base forecast we reach the target in 2029.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="22" y="35" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">THOUSAND CUSTOMERS</text>
+<line x1="52" y1="352" x2="756" y2="352" stroke="rgba(45,49,66,0.25)" stroke-width="1"/>
+<text x="42" y="355" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="52" y1="277" x2="756" y2="277" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="42" y="280" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="50">50</text>
+<line x1="52" y1="202" x2="756" y2="202" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="42" y="205" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="100">100</text>
+<line x1="52" y1="127" x2="756" y2="127" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="42" y="130" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="150">150</text>
+<line x1="52" y1="52" x2="756" y2="52" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="42" y="55" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="200">200</text>
+<path d="M 404 238 L 474.4 217 L 544.8 193 L 615.2 166 L 685.6 140.5 L 756 115 L 756 221.5 L 685.6 223 L 615.2 226 L 544.8 230.5 L 474.4 235 L 404 238 Z" fill="rgba(191,69,32,0.08)"/>
+<line x1="404" y1="52" x2="404" y2="352" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="404" y1="238" x2="474.4" y2="217" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="474.4" y1="217" x2="544.8" y2="193" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="544.8" y1="193" x2="615.2" y2="166" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="615.2" y1="166" x2="685.6" y2="140.5" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="685.6" y1="140.5" x2="756" y2="115" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="404" y1="238" x2="474.4" y2="235" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="474.4" y1="235" x2="544.8" y2="230.5" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="544.8" y1="230.5" x2="615.2" y2="226" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="615.2" y1="226" x2="685.6" y2="223" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="685.6" y1="223" x2="756" y2="221.5" class="spoke" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="404" y1="238" x2="474.4" y2="226" class="spoke" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4"/>
+<line x1="474.4" y1="226" x2="544.8" y2="212.5" class="spoke" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4"/>
+<line x1="544.8" y1="212.5" x2="615.2" y2="197.5" class="spoke" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4"/>
+<line x1="615.2" y1="197.5" x2="685.6" y2="184" class="spoke" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4"/>
+<line x1="685.6" y1="184" x2="756" y2="172" class="spoke" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4"/>
+<path d="M 52 289 L 122.4 281.5 L 192.8 269.5 L 263.2 260.5 L 333.6 247 L 404 238" fill="none" stroke="#2d3142" stroke-width="1.6" stroke-linejoin="round" data-series="actual"/>
+<line x1="52" y1="202" x2="756" y2="202" stroke="rgba(45,49,66,0.75)" stroke-width="1.8"/>
+<rect x="55" y="185" width="82" height="13" rx="2" fill="#f5f5f5"/>
+<text x="58" y="195" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">Target: 100</text>
+<circle cx="404" cy="238" r="4" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<rect x="379" y="219" width="20" height="13" rx="2" fill="#f5f5f5"/>
+<text x="396" y="229" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">76</text>
+<circle cx="756" cy="172" r="4" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<text x="396" y="46" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">ACTUAL</text>
+<text x="412" y="46" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">FORECAST</text>
+<path d="M 762 115 L 772 115 L 777 115" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="803" y="119" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">158</text>
+<text x="813" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">New market in 2027</text>
+<text x="813" y="133" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target: 2028</text>
+<path d="M 762 172 L 772 172.01 L 777 172.01" fill="none" stroke="rgba(191,69,32,0.70)" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="803" y="176" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">120</text>
+<text x="813" y="177" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Base forecast</text>
+<text x="813" y="190" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target: 2029</text>
+<path d="M 762 221.5 L 772 221.52 L 777 221.52" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="803" y="225" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">87</text>
+<text x="813" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">No new market</text>
+<text x="813" y="240" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target not reached</text>
+<text x="52" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2021</text>
+<text x="122.4" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2022</text>
+<text x="192.8" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2023</text>
+<text x="263.2" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2024</text>
+<text x="333.6" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2025</text>
+<text x="404" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2026</text>
+<text x="474.4" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2027</text>
+<text x="544.8" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2028</text>
+<text x="615.2" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2029</text>
+<text x="685.6" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2030</text>
+<text x="756" y="372" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2031</text>
+<line x1="24" y1="404" x2="948" y2="404" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="429" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="426" x2="124" y2="426" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="132" y="430" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Base forecast</text>
+<rect x="240" y="422" width="16" height="8" fill="rgba(191,69,32,0.08)"/>
+<text x="268" y="430" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">From the low forecast to the high forecast</text>
+</svg>
