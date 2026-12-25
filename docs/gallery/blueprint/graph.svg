@@ -1,25 +1,25 @@
-<svg viewBox="0 0 1004 652" width="1004" height="652" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-desc">
+<svg viewBox="0 0 840 776" width="840" height="776" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-desc">
 <title id="graph-title">How an order gets to a customer</title>
 <desc id="graph-desc">The web shop sends each order to a group of services, which pack it and send it, or give the money back.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="graph-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="graph-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="graph-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f2f7fd"/></marker><marker id="graph-arrow1-start" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="2" refY="4" orient="auto"><polygon points="10,1 2,4 10,7" fill="#f2f7fd"/></marker><marker id="graph-arrow2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polyline points="1,1 8,4 1,7" fill="none" stroke="#f2f7fd" stroke-width="1"/></marker></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#graph-bg)"/>
-<rect x="304" y="24" width="480" height="344" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
-<rect x="320" y="200" width="448" height="152" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
+<rect x="304" y="24" width="512" height="344" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
+<rect x="320" y="200" width="480" height="152" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
 <rect x="24" y="424" width="472" height="152" fill="none" stroke="#a9c4e2" stroke-width="0.8" stroke-dasharray="10,3,2,3"/>
 <text x="316" y="41" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ORDER SERVICES</text>
 <text x="332" y="217" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">MONEY</text>
 <text x="36" y="441" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">WAREHOUSE</text>
 <line x1="188" y1="108" x2="336" y2="108" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
-<line x1="480" y1="108" x2="632" y2="108" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)" marker-start="url(#graph-arrow1-start)"/>
-<path d="M 480,132 L 568,132 L 568,284 L 632,284" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
-<path d="M 692,316 L 692,360 L 152,360 L 152,321.82" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
+<line x1="480" y1="108" x2="648" y2="108" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)" marker-start="url(#graph-arrow1-start)"/>
+<path d="M 480,132 L 568,132 L 568,284 L 648,284" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
+<path d="M 708,316 L 708,360 L 152,360 L 152,321.82" fill="none" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
 <line x1="128" y1="336" x2="128" y2="424" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
 <line x1="216" y1="284" x2="348" y2="284" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
 <path d="M 348,264 L 260,264 L 260,128 L 188,128" fill="none" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#graph-arrow2)"/>
 <line x1="188" y1="508" x2="348" y2="508" stroke="#f2f7fd" stroke-width="1" marker-end="url(#graph-arrow1)"/>
-<line x1="468" y1="508" x2="632" y2="508" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
-<line x1="752" y1="508" x2="828" y2="508" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<line x1="468" y1="508" x2="648" y2="508" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<line x1="708" y1="540" x2="708" y2="636" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
 <rect x="226" y="89" width="64" height="12" rx="2" fill="#173a63"/>
 <text x="258" y="98" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NEW ORDER</text>
 <rect x="575" y="202" width="120" height="12" rx="2" fill="#173a63"/>
@@ -30,31 +30,31 @@
 <text x="238" y="300" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
 <rect x="181" y="190" width="72" height="12" rx="2" fill="#173a63"/>
 <text x="217" y="199" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SAYS SORRY</text>
-<rect x="522" y="489" width="48" height="12" rx="2" fill="#173a63"/>
-<text x="546" y="498" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PARCEL</text>
+<rect x="530" y="489" width="48" height="12" rx="2" fill="#173a63"/>
+<text x="554" y="498" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PARCEL</text>
 <path d="M 78,76 H 188 V 130 L 178,140 H 68 V 86 Z" fill="#173a63"/><path d="M 78,76 H 188 V 130 L 178,140 H 68 V 86 Z" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="128" y="112" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WEB SHOP</text>
 <rect x="336" y="68" width="144" height="80" fill="#173a63"/><rect x="336" y="68" width="144" height="80" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/><text x="408" y="97" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ORDERS</text><text x="408" y="115" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Checks the stock</text><text x="408" y="128" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Reserves the goods</text>
-<path d="M 632,82 A 60,6 0 0 1 752,82 V 134 A 60,6 0 0 1 632,134 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><path d="M 632,82 A 60,6 0 0 0 752,82" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="692" y="116" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">STOCK</text>
-<rect x="632" y="252" width="120" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="692" y="288" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PAYMENTS</text>
+<path d="M 648,82 A 60,6 0 0 1 768,82 V 134 A 60,6 0 0 1 648,134 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><path d="M 648,82 A 60,6 0 0 0 768,82" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="708" y="116" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">STOCK</text>
+<rect x="648" y="252" width="120" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="708" y="288" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PAYMENTS</text>
 <rect x="348" y="252" width="120" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="408" y="288" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REFUNDS</text>
 <path d="M 128,232 L 216,284 L 128,336 L 40,284 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="128" y="281" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ALL GOODS IN</text><text x="128" y="296" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">STOCK?</text>
 <rect x="68" y="476" width="120" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="128" y="512" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PICK</text>
 <rect x="348" y="476" width="120" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="408" y="512" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PACK</text>
-<rect x="632" y="476" width="120" height="64" fill="#173a63"/><rect x="632" y="476" width="120" height="64" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/><text x="692" y="512" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">POST</text>
-<rect x="828" y="476" width="152" height="64" rx="32" fill="#173a63"/><rect x="828" y="476" width="152" height="64" rx="32" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="904" y="512" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">AT THE CUSTOMER</text>
+<rect x="648" y="476" width="120" height="64" fill="#173a63"/><rect x="648" y="476" width="120" height="64" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/><text x="708" y="512" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">POST</text>
+<rect x="632" y="636" width="152" height="64" rx="32" fill="#173a63"/><rect x="632" y="636" width="152" height="64" rx="32" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="708" y="672" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">AT THE CUSTOMER</text>
 <text x="408" y="167" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Knows each order</text>
-<line x1="24" y1="600" x2="980" y2="600" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="24" y="625" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<path d="M 103,616 H 120 V 625 L 117,628 H 100 V 619 Z" fill="none" stroke="#f2f7fd" stroke-width="1"/>
-<text x="132" y="625" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">User or client</text>
-<rect x="244" y="616" width="20" height="12" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
-<text x="276" y="625" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Service</text>
-<path d="M 348,618.4 A 10,2.4 0 0 1 368,618.4 V 625.6 A 10,2.4 0 0 1 348,625.6 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><path d="M 348,618.4 A 10,2.4 0 0 0 368,618.4" fill="none" stroke="#f2f7fd" stroke-width="1"/>
-<text x="380" y="625" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Data</text>
-<rect x="432" y="616" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/>
-<text x="464" y="625" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External system</text>
-<line x1="580" y1="622" x2="608" y2="622" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
-<text x="616" y="625" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Strong link</text>
-<line x1="708" y1="622" x2="736" y2="622" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#graph-arrow2)"/>
-<text x="744" y="625" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Weak link</text>
+<line x1="24" y1="724" x2="816" y2="724" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="749" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<path d="M 103,740 H 120 V 749 L 117,752 H 100 V 743 Z" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<text x="132" y="749" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">User or client</text>
+<rect x="244" y="740" width="20" height="12" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
+<text x="276" y="749" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Service</text>
+<path d="M 348,742.4 A 10,2.4 0 0 1 368,742.4 V 749.6 A 10,2.4 0 0 1 348,749.6 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><path d="M 348,742.4 A 10,2.4 0 0 0 368,742.4" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<text x="380" y="749" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Data</text>
+<rect x="432" y="740" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/>
+<text x="464" y="749" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External system</text>
+<line x1="580" y1="746" x2="608" y2="746" stroke="#f2f7fd" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<text x="616" y="749" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Strong link</text>
+<line x1="708" y1="746" x2="736" y2="746" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#graph-arrow2)"/>
+<text x="744" y="749" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Weak link</text>
 </svg>

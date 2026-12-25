@@ -168,8 +168,8 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
   // Arrows go to the right. If that is too wide (a little more is permitted with a main path) for a page, the program also tries drawings that turn into a new row.
   const straight = arrange(problem, 6, known), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
   const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * page && turning;
-  const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => arrange({ ...problem, turns: k }, 7, known))] : straight;
-  const sheet = (w: number, h: number, cells: Cells) => cells.cost + w * 0.2 + Math.max(0, w - PAGE) * 0.6 + (turns ? Math.max(0, w - 1.2 * PAGE) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + h * 0.35;
+  const fits = Math.max(3, Math.min(span - 1, Math.floor(page * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => arrange({ ...problem, turns: k }, 7, known))] : straight;
+  const sheet = (w: number, h: number, cells: Cells) => cells.cost + w * 0.2 + Math.max(0, w - page) * 0.6 + (turns ? Math.max(0, w - 1.2 * page) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + h * 0.35;
   // If no drawing is good with the usual distances, only the best arrangements get a second try with more space. A label between two near arrows is a reason too.
   const big = g.nodes.length > 16 || arrows.length > 24; let tries = big ? all.slice(0, 4) : all; const scores = new Map<Cells, number>();
   for (const extra of big ? [0, 24, 72] : [0, 12, 24, 56, 96]) { let useful = false;
@@ -208,14 +208,14 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
   return best!.placed;
 }
 
-/** A drawing with areas or lanes that is wider than a page goes down, not to the right, if that makes it narrower. */
-export function layoutPage(g: Graph, style: Style): Placed & { down: boolean } {
-  const known: Known = new Map(), draw = (g: Graph, turning?: boolean) => ({ ...layoutGraph(g, style, turning, PAGE, known), down: !!g.down }), areas = g.groups.length > 0 || !!g.lanes;
+/** A drawing with areas or lanes that is wider than a page goes down, not to the right, if that makes it narrower. With a `size` for the page, this is so for each drawing. */
+export function layoutPage(g: Graph, style: Style, size?: { w: number; h: number }): Placed & { down: boolean } {
+  const { w: PW, h: PH } = size ?? { w: PAGE, h: PAGE * 0.8 }, known: Known = new Map(), draw = (g: Graph, turning?: boolean) => ({ ...layoutGraph(g, style, turning, PW, known), down: !!g.down }), areas = !!size || g.groups.length > 0 || !!g.lanes;
   // The program knows the smallest width before it draws the arrows. If a different form is certainly better, it does not draw this one.
-  const least = areas ? smallest(g, style, known) : 0, wide = least > PAGE * 1.1, right = wide ? null : draw(g); if (right && (right.area.w <= PAGE * 1.1 || !areas)) return right;
+  const least = areas ? smallest(g, style, known) : 0, wide = least > PW * 1.1, right = wide ? null : draw(g); if (right && (right.area.w <= PW * 1.1 || !areas)) return right;
   // It can also turn into a new row, so the areas are beside each other and the nodes in them go down. The best form is near the form of a page.
-  const form = (p: Placed) => Math.max(p.area.w / PAGE, p.area.h / (PAGE * 0.8)) + (p.area.w > PAGE * 1.1 ? 1 : 0) + p.crossed * 0.1 + p.crowded;
-  const others = [draw({ ...g, down: true }), ...(g.lanes ? [] : [draw(g, true)])], all = right ? [right, ...others] : others.some(p => form(p) < least / PAGE + 1) ? others : [draw(g), ...others];
+  const form = (p: Placed) => Math.max(p.area.w / PW, p.area.h / PH) + (p.area.w > PW * 1.1 ? 1 : 0) + p.crossed * 0.1 + p.crowded;
+  const others = [draw({ ...g, down: true }), ...(g.lanes ? [] : [draw(g, true)])], all = right ? [right, ...others] : others.some(p => form(p) < least / PW + 1) ? others : [draw(g), ...others];
   return all.reduce((a, b) => form(b) < form(a) ? b : a);
 }
 
