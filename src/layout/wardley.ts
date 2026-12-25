@@ -30,7 +30,9 @@ export function wardley(m: Model, style: Style): Drawing {
     for (const [k, far] of [9, 16, 26].entries()) for (const [j, [x, y]] of [[p.x - w / 2, p.y - far - h], [p.x - w / 2, p.y + far], [p.x + far + 1, p.y - h / 2], [p.x - far - w - 1, p.y - h / 2], [p.x + far / 2, p.y - far - h], [p.x - far / 2 - w, p.y - far - h], [p.x + far / 2, p.y + far], [p.x - far / 2 - w, p.y + far]].entries()) {
       const b = { x: Math.round(x), y: Math.round(y), w, h }; let cost = k * 9 + [0, 4, 3, 5, 5, 6, 7, 8][j]; if (b.x < -pad + 4 || b.x + w > W + pad || b.y < -pad - 12 || b.y + h > H + pad - 2) cost += 400;
       for (const [a, z] of [...links, ...moves]) { let hits = 0; for (let s = 0; s <= 40; s++) { const q = between(a, z, s / 40); if (q.x > b.x - 2 && q.x < b.x + w + 2 && q.y > b.y - 2 && q.y < b.y + h + 2) hits++; } if (hits) cost += 40 + hits * 4; }
-      for (const d of dots) if (overlaps(b, d, 1)) cost += 200; for (const v of [1, 2, 3]) if (b.x < v * W / 4 + 2 && b.x + w > v * W / 4 - 2) cost += 3; out.push({ b, cost }); }
+      for (const d of dots) if (overlaps(b, d, 1)) cost += 200; for (const v of [1, 2, 3]) if (b.x < v * W / 4 + 2 && b.x + w > v * W / 4 - 2) cost += 3;
+      // The name is in the column of its component, if possible.
+      const from = Math.min(3, Math.floor(p.x * 4 / W)) * W / 4, inside = Math.max(0, Math.min(b.x + w, from + W / 4) - Math.max(b.x, from)) / w; if (inside < 0.5) cost += 30; out.push({ b, cost }); }
     return out; });
   const pick = options.map(o => o.reduce((a, c) => c.cost < a.cost ? c : a).b);
   for (let round = 0; round < 6; round++) options.forEach((o, i) => { const full = (c: { b: Box; cost: number }) => c.cost + pick.reduce((s, q, j) => s + (j !== i && overlaps(c.b, q, 3) ? 300 : 0), 0); pick[i] = o.reduce((a, c) => full(c) < full(a) ? c : a).b; });

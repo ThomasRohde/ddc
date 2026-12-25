@@ -12,7 +12,8 @@ type Status = 'added' | 'removed' | 'moved' | 'changed';
 export function architectureDelta(m: Model, style: Style): Drawing {
   const nodes = items(m, ...Object.keys(KINDS)), index = new Map(nodes.map((x, i) => [x.id!, i])), name = (id: string) => nodes[index.get(id)!].args[0] as string;
   const status = (x: Item | Link) => { const out: Status[] = (['added', 'removed', 'moved'] as const).filter(f => x.flags.has(f)); if (x.props.was !== undefined) out.push('changed'); return out; }, there = (x: Item | Link, side: Side) => !x.flags.has(side === 'before' ? 'added' : 'removed');
-  const text = (x: Item, side: Side) => side === 'before' && x.props.was !== undefined ? x.props.was as string : x.args[1] as string | undefined, extra = nodes.map(x => ({ tag: kindTag(style, x.kind), icon: x.props.icon as string | undefined, badge: status(x).map(s => word(style, s.toUpperCase() as Uppercase<Status>)).join(', ') || undefined }));
+  const badge = (list: Status[]) => list.map(s => word(style, s.toUpperCase() as Uppercase<Status>)).join(', ') || undefined;
+  const text = (x: Item, side: Side) => side === 'before' && x.props.was !== undefined ? x.props.was as string : x.args[1] as string | undefined, extra = nodes.map(x => ({ tag: kindTag(style, x.kind), icon: x.props.icon as string | undefined, badge: badge(status(x)) }));
   const both = nodes.map((x, i) => (['before', 'after'] as Side[]).map(side => nodeSize(style, x.args[0], text(x, side), extra[i]))), w = Math.max(...both.flat().map(s => s.w)), h = Math.max(...both.flat().map(s => s.h));
   // An item that moves is in the graph two times: at its old place and at its new place.
   const copy = new Map<number, number>(); nodes.forEach((x, i) => { if (x.flags.has('moved')) copy.set(i, nodes.length + copy.size); });
@@ -53,7 +54,7 @@ export function architectureDelta(m: Model, style: Style): Drawing {
     ways.forEach((q, i) => { if (!here(i)) return; const l = q.link; out.push({ t: 'line', role: role(l), points: p.paths[road[i]].map(v => ({ x: v.x - a.x, y: v.y - a.y })), arrow: true, focal: isFocal(l), data: { kind: 'relationship', 'object-id': `r${m.links.indexOf(l) + 1}`, ...state(l), signature: label(l, side) ?? 'arrow', from: l.from, to: l.to } }); });
     ways.forEach((q, i) => { const b = p.labels[road[i]], t = label(q.link, side); if (here(i) && b && t) out.push(labelMark(style, 'label', t, local(b), isFocal(q.link))); });
     nodes.forEach((x, i) => { if (!there(x, side)) return; const box = local(p.nodes[at(i, side)]), s = both[i][side === 'before' ? 0 : 1];
-      out.push({ t: 'box', role: x.kind as BoxRole, box, name: s.name, sub: s.sub, ...extra[i], focal: isFocal(x), optional: x.flags.has('removed'), data: { role: 'bounds' }, group: { kind: 'component', 'object-id': x.id!, ...state(x), signature: text(x, side) ?? 'component' } }); });
+      out.push({ t: 'box', role: x.kind as BoxRole, box, name: s.name, sub: s.sub, ...extra[i], ...(side === 'before' ? { badge: badge(status(x).filter(q => q !== 'changed')) } : {}), focal: isFocal(x), optional: x.flags.has('removed'), data: { role: 'bounds' }, group: { kind: 'component', 'object-id': x.id!, ...state(x), signature: text(x, side) ?? 'component' } }); });
     marks.push({ t: 'group', at: { x: shift, y: 0 }, data: { snapshot: side, grid: `${W} ${H} 4` }, marks: out }); }
   const legend: LegendEntry[] = nodes.some(isFocal) ? [{ box: 'service', focal: true, text: word(style, 'Most important') }] : m.links.some(isFocal) ? [{ line: 'flow', focal: true, text: word(style, 'Most important') }] : [];
   if (m.links.some(l => role(l) === 'strong')) legend.push({ line: 'strong', text: word(style, 'Added arrow') });

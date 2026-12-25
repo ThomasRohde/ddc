@@ -1,14 +1,14 @@
 // Parts that all layouts use.
 import type { Item, Model } from '../language/check.ts';
 import { move, near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Pt, type Scene, type TextRole } from '../scene.ts';
-import { lineHeight, tagSize, textLength, textWidth, wrap, type Style } from '../style.ts';
+import { lineHeight, subText, tagSize, textLength, textWidth, wrap, type Style } from '../style.ts';
 import { ball, symbol } from './symbol.ts';
 import { word } from '../words.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
 export type Drawing = { marks: Mark[]; area: Box; legend: LegendEntry[]; /** Values on the drawing itself. The function gets the final position of the point 0 0. */ data?: Data | ((x: number, y: number) => Data); /** Values on the background, for a checker. */ background?: Data; crowded?: number; warnings?: string[]; /** Where the reason of a focal item goes, if the item is not a box with its name. `line` is its line in the text. `side`: the reason can only be on this side, or only start at the left side of `at`. `under`: below or above is better, because `at` is only a text and the two must not look like one text. Without `at`, the layout shows the reason itself. */ notes?: { line: number; at?: Box; side?: 'right' | 'start' | 'under' }[]; /** The area has a frame, so a reason cannot go out of it. */ framed?: boolean; /** Used in place of "Legend". */ legendTitle?: string; /** Puts the legend in a group, for a checker that needs it. */ legendGroup?: boolean };
-export type LegendEntry = { text: string; /** The reason of the focus does not replace this entry. */ keep?: boolean } & ({ box: BoxRole; /** The box is a square in the drawing. */ square?: boolean; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The symbol at the end, or at the start if it is a diamond. */ end?: LineEnd; /** The line has no arrow. */ bare?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string } | { /** A row of cells, from the weakest to the strongest colour. The text is the highest value. */ steps: number[]; low: string } | { /** The five circles of a score, with this radius. */ balls: number; low: string } | { symbol: string } | { /** Only a text, such as a scale. */ plain: true });
+export type LegendEntry = { text: string; /** The reason of the focus does not replace this entry. */ keep?: boolean } & ({ box: BoxRole; /** The box is a square in the drawing. */ square?: boolean; focal?: boolean; optional?: boolean; level?: number; data?: Data } | { mark: LineRole } | { dot: AreaRole; focal?: boolean } | { line: LineRole; focal?: boolean; head?: 'circle' | 'both'; /** The symbol at the end, or at the start if it is a diamond. */ end?: LineEnd; /** The line has no arrow. */ bare?: boolean } | { area: AreaRole; focal?: boolean; tone?: number; series?: number; data?: Data } | { chip: string; /** The chip looks like this box. */ as?: BoxRole } | { /** A row of cells, from the weakest to the strongest colour. The text is the highest value. */ steps: number[]; low: string } | { /** The five circles of a score, with this radius. */ balls: number; low: string } | { symbol: string; /** Only the outline. */ open?: boolean } | { /** Only a text, such as a scale. */ plain: true });
 
 export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(textWidth(s, role, text) + 8), h: snap(s.text[role].size + 3) });
 /** The label of an arrow. A long one has two lines of almost the same width, so that the space between two boxes stays small. */
@@ -29,8 +29,8 @@ export const month = (s: Style, m: number) => word(s, MONTHS[m]);
 export const dayMonth = (s: Style, d: Date) => word(s, '{day} {month}', d.getUTCDate(), month(s, d.getUTCMonth()));
 export const DATES = { day: (s: string) => Date.parse(s + 'T00:00:00Z') / DAY, of: (d: number) => new Date(d * DAY), first: (y: number, m: number) => Date.UTC(y, m, 1) / DAY };
 export const isFocal = (x: { flags: Set<string> }) => x.flags.has('focal');
-/** The second text of an item, with the reason of its focus. For a box that has space for the two. */
-export const detail = (x: Item): string => [x.args[1], x.props.why].filter(Boolean).join('. ');
+/** The second text of an item, with the reason of its focus on a new line. For a box that has space for the two. */
+export const detail = (x: Item): string => [x.args[1], x.props.why].filter(Boolean).join('\n');
 export const items = (m: Model, ...kinds: string[]): Item[] => m.items.filter(x => kinds.includes(x.kind));
 
 export const within = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
@@ -62,11 +62,12 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
       if (grid ? turn && turn % per === 0 : x > left && x + w > left + max) { x = left; y += lh; }
       if ('box' in e) out.push({ t: 'box', role: e.box, box: e.square ? { x: x + 8, y, w: 12, h: 12 } : { x: x + 4, y, w: 20, h: 12 }, focal: e.focal, optional: e.optional, level: e.level });
       else if ('dot' in e) out.push({ t: 'circle', role: e.dot, at: { x: x + 16, y: y + 6 }, r: 5, focal: e.focal });
-      else if ('symbol' in e) out.push(symbol(e.symbol, x + 16, y + 6, 6, { role: 'dot' }));
+      else if ('symbol' in e) out.push(symbol(e.symbol, x + 16, y + 6, 6, { role: e.open ? 'symbol' : 'dot' }));
       else if ('mark' in e) out.push({ t: 'line', role: e.mark, points: e.mark === 'median' ? [{ x: x + 16, y: y - 1 }, { x: x + 16, y: y + 13 }] : [{ x: x + 2, y: y + 6 }, { x: x + key, y: y + 6 }] });
       else if ('line' in e) out.push({ t: 'line', role: e.line, points: [{ x, y: y + 6 }, { x: x + key - (e.end === 'bar' ? 4 : 0), y: y + 6 }], arrow: !e.end && !e.bare && !['peering', 'marker', 'limit'].includes(e.line), head: e.head, focal: e.focal }, ...(e.end ? [e.end.startsWith('diamond') ? lineEnd(e.end, { x, y: y + 6 }, { x: x + key, y: y + 6 }, e.focal) : lineEnd(e.end, { x: x + key, y: y + 6 }, { x, y: y + 6 }, e.focal)] : []));
       else if ('steps' in e) { const x0 = x + textLength(style, 'legend', e.low) + 8; out.push(textMark('legend', e.low, x, middle(style, 'legend', y, 12)), ...e.steps.map((level, i): Mark => ({ t: 'box', role: 'cell', level, box: { x: x0 + i * 20, y, w: 19, h: 12 } }))); }
       else if ('balls' in e) { const x0 = x + textLength(style, 'legend', e.low) + 8 + e.balls; out.push(textMark('legend', e.low, x, middle(style, 'legend', y, 12)), ...[0, 1, 2, 3, 4].flatMap(q => ball({ x: x0 + q * (2 * e.balls + 6), y: y + 6 }, e.balls, q, false))); }
+      else if ('chip' in e && e.as) out.push({ t: 'box', role: e.as, box: { x: x + 4, y: y - 2, w: 24, h: 16 } }, textMark('chip', e.chip, x + 16, middle(style, 'chip', y - 2, 16), { anchor: 'middle', in: { role: e.as } }));
       else if ('chip' in e) out.push(...chip(style, e.chip, x + key, y + 6));
       else if (!('plain' in e)) out.push({ t: 'box', role: 'bar', box: { x: x + 8, y: y + 2, w: 16, h: 8 }, area: e });
       out.push(textMark('legend', e.text, x + pre(e), middle(style, 'legend', y, 12), ('area' in e || 'box' in e) && e.data ? { data: e.data } : {})); x += grid ? grid[turn % per] : snap(w + 24); turn++; }
@@ -90,8 +91,8 @@ export function chip(s: Style, text: string, right: number, y: number): Mark[] {
 }
 export const chipWidth = (s: Style, text: string) => snap(textWidth(s, 'chip', text) + 8);
 /** The text of a node with a fixed width, and the smallest height for it. */
-export function fit(s: Style, name: string, sub: string | null | undefined, w: number, tag?: string): { name: string[]; sub: string[]; h: number } {
-  const max = w - 2 * s.node.pad, lines = { name: wrap(s, 'name', name, max), sub: sub ? wrap(s, 'sub', sub, max) : [] };
+export function fit(s: Style, name: string, sub: string | null | undefined, w: number, tag?: string): { name: string[]; sub: string[]; parts?: number[]; h: number } {
+  const max = w - 2 * s.node.pad, lines = { name: wrap(s, 'name', name, max), ...subText(s, sub, max) };
   return { ...lines, h: snap(lines.name.length * lineHeight(s, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(s, 'sub') : 0) + 2 * Math.min(s.node.pad, 12) + (tag ? tagSize(s, tag).h - 4 : 0)) };
 }
 /** The width of the longest word. A column must not be narrower. */

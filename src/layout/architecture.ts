@@ -49,7 +49,7 @@ export function architecture(m: Model, style: Style): Drawing {
   if (areas.some(a => a.kind === 'network')) legend.push({ box: 'network', text: word(style, 'Network') });
   if (arrows.some(isFocal) && !nodes.some(isFocal)) legend.push({ line: 'flow', focal: true, text: word(style, 'Most important') });
   // A dashed or dotted arrow has a meaning only if the reader knows the solid one.
-  if (used('flow') && (used('return') || used('async'))) legend.push({ line: 'flow', text: word(style, 'Call') });
+  if (used('flow') && (used('return') || used('async') || endpoints.length > 0 || g.peerings.length > 0)) legend.push({ line: 'flow', text: word(style, 'Call') });
   if (used('return')) legend.push({ line: 'return', text: word(style, 'Return') });
   if (used('async')) legend.push({ line: 'async', text: word(style, 'Event') });
   if (endpoints.length) legend.push({ line: 'private', text: word(style, 'Private link') });

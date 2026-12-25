@@ -159,7 +159,7 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
   const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * page && turning;
   const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => arrange({ ...problem, turns: k }, 7, known))] : straight;
   const sheet = (w: number, h: number, cells: Cells) => cells.cost + w * 0.2 + Math.max(0, w - PAGE) * 0.6 + (turns ? Math.max(0, w - 1.2 * PAGE) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + h * 0.35;
-  // If no drawing is good with the usual distances, only the best arrangements get a second try with more space.
+  // If no drawing is good with the usual distances, only the best arrangements get a second try with more space. A label between two near arrows is a reason too.
   let tries = all; const scores = new Map<Cells, number>();
   for (const extra of [0, 12, 24, 56, 96]) { let useful = false;
     for (const cells of tries) {
@@ -185,7 +185,7 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
       const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + sheet(area.w, area.h, cells);
       if (!extra) scores.set(cells, score);
       if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing, crossed: 0 } };
-      (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000;
+      (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000 && (extra >= 24 || !labels.squeezed);
     }
     if ((best as any).ok || !useful) break;
     if (!extra) { const limit = [...scores.values()].sort((a, b) => a - b)[3] ?? Infinity; tries = all.filter(c => (scores.get(c) ?? Infinity) <= limit); }

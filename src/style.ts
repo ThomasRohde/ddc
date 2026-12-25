@@ -148,7 +148,9 @@ export const textLength = (style: Style, role: TextRole, text: string) => width(
 /** Width of a text in px. It is a budget, not a measurement, so it is the same on each computer. A narrow letter gets the space of a usual one, because the font of the reader can be different. */
 export const textWidth = (style: Style, role: TextRole, text: string) => Math.max(width(style, role, text, () => 1), textLength(style, role, text));
 /** Divides a text into lines that are not wider than `max`, at the spaces. */
+/** A line break in the text stays a line break. */
 export function wrap(style: Style, role: TextRole, text: string, max: number): string[] {
+  if (text.includes('\n')) return text.split('\n').flatMap(t => wrap(style, role, t, max));
   const lines: string[] = []; let line = '';
   for (const word of text.split(/\s+/).filter(Boolean)) { const next = line ? `${line} ${word}` : word; if (line && textWidth(style, role, next) > max) { lines.push(line); line = word; } else line = next; }
   if (line) lines.push(line); return lines.length ? lines : [''];
@@ -164,10 +166,15 @@ export const iconRoom = (style: Style, x: Extra) => x.icon ? style.node.icon + 1
 /** The middle of the text in a node. The text goes down a little if there is a tag above it, and up if there is something below it. */
 export const textMiddle = (style: Style, b: { y: number; h: number }, x: Extra) => b.y + (b.h - (x.foot ?? 0)) / 2 + (x.tag || x.badge ? (tagSize(style, 'X').h + 4) / 2 : 0);
 
-export type NodeText = { name: string[]; sub: string[] };
+export type NodeText = { name: string[]; sub: string[]; /** The lines of `sub` that start a new part of the text. PowerPoint breaks the other lines itself. */ parts?: number[] };
+/** The second text of a box, in lines. */
+export function subText(style: Style, sub: string | null | undefined, max: number): { sub: string[]; parts?: number[] } {
+  if (!sub?.includes('\n')) return { sub: sub ? wrap(style, 'sub', sub, max) : [] };
+  const lines: string[] = [], parts: number[] = []; for (const t of sub.split('\n')) { if (lines.length) parts.push(lines.length); lines.push(...wrap(style, 'sub', t, max)); } return { sub: lines, parts };
+}
 /** The size that a node needs for its text. */
 export function nodeSize(style: Style, name: string, sub?: string | null, x: Extra = {}): NodeText & { w: number; h: number } {
-  const n = style.node, lines = { name: wrap(style, 'name', name, n.maxText), sub: sub ? wrap(style, 'sub', sub, n.maxText) : [] };
+  const n = style.node, lines = { name: wrap(style, 'name', name, n.maxText), ...subText(style, sub, n.maxText) };
   const text = Math.max(x.tag || x.badge ? (x.tag ? tagSize(style, x.tag).w : 0) + (x.badge ? tagSize(style, x.badge).w : 0) + (x.tag && x.badge ? 8 : 0) - 2 * n.pad + 16 : 0, ...lines.name.map(l => textWidth(style, 'name', l)), ...lines.sub.map(l => textWidth(style, 'sub', l)));
   const height = lines.name.length * lineHeight(style, 'name') + (lines.sub.length ? 5 + lines.sub.length * lineHeight(style, 'sub') : 0);
   return { ...lines, w: Math.max(n.width, snap(Math.max(text + iconRoom(style, x), 0) + 2 * n.pad, 8)), h: Math.max(n.height, snap(height + 2 * n.pad + (x.tag || x.badge ? tagSize(style, 'X').h - 4 : 0), 8)) + (x.foot ?? 0) };

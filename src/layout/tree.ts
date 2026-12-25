@@ -34,7 +34,7 @@ function hierarchy(tops: Item[], style: Style, look: (x: Item) => Look): { marks
     for (const n of all) for (const k of n.kids) { const x1 = n.x + W / 2, x2 = k.x + W / 2, y = k.y - 24;
       line(n.hang ? [{ x: n.x + INDENT / 2, y: n.y + n.h }, { x: n.x + INDENT / 2, y: k.y + k.h / 2 }, { x: k.x, y: k.y + k.h / 2 }] : Math.abs(x1 - x2) < 1 ? [{ x: x1, y: n.y + n.h }, { x: x1, y: k.y }] : [{ x: x1, y: n.y + n.h }, { x: x1, y }, { x: x2, y }, { x: x2, y: k.y }]); }
   }
-  for (const n of all) marks.push({ t: 'box', role: n.look.role, optional: n.look.optional, focal: isFocal(n.item), box: { x: n.x, y: n.y, w: W, h: n.h }, name: n.text.name, sub: n.text.sub, tag: n.look.tag });
+  for (const n of all) marks.push({ t: 'box', role: n.look.role, optional: n.look.optional, focal: isFocal(n.item), box: { x: n.x, y: n.y, w: W, h: n.h }, name: n.text.name, sub: n.text.sub, parts: n.text.parts, tag: n.look.tag });
   return { marks, w: Math.max(...all.map(n => n.x)) + W - Math.min(...all.map(n => n.x)), h: Math.max(...all.map(n => n.y + n.h)) };
 }
 const left = (marks: Mark[]) => Math.min(...marks.flatMap(m => m.t === 'box' ? [m.box.x] : []));
@@ -47,7 +47,9 @@ export function tree(m: Model, style: Style): Drawing {
 const KINDS = { team: { role: 'step', tag: 'TEAM', text: 'Team' }, person: { role: 'leaf', tag: 'PERSON', text: 'Person' }, gap: { role: 'leaf', optional: true, tag: 'GAP', text: 'Nobody is responsible' }, gate: { role: 'security', tag: 'APPROVAL', text: 'Approval' } } as const;
 export function orgChart(m: Model, style: Style): Drawing {
   const all = items(m, 'team', 'person', 'gap', 'gate'), of = (x: Item) => KINDS[x.kind as keyof typeof KINDS], tags = style.node.tags;
-  const { marks, w, h } = hierarchy(all.filter(x => !x.parent), style, x => ({ role: of(x).role, optional: 'optional' in of(x), tag: tags ? word(style, of(x).tag) : undefined, sub: [x.args[1], x.props.scope, x.props.why].filter(Boolean).join(' \u00b7 ') || null }));
+  // The two texts are on one line if there is space. A line never starts or ends with the dot between them.
+  const facts = (x: Item) => { const list = [x.args[1], x.props.scope].filter(Boolean) as string[], one = list.join(' \u00b7 '); return textWidth(style, 'sub', one) <= style.node.maxText ? [one] : list; };
+  const { marks, w, h } = hierarchy(all.filter(x => !x.parent), style, x => ({ role: of(x).role, optional: 'optional' in of(x), tag: tags ? word(style, of(x).tag) : undefined, sub: [...facts(x), x.props.why].filter(Boolean).join('\n') || null }));
   // The notes are below the chart, on a strip with the full width.
   const x = left(marks), W = Math.max(w, 360); let y = h;
   for (const n of items(m, 'note')) { const lines = wrap(style, 'legend', n.args[0], W - 32 - textWidth(style, 'zone', word(style, 'Note'))), lh = lineHeight(style, 'legend'), box = { x: x - (W - w) / 2, y: y + 24, w: W, h: snap(lines.length * lh + 16) }, side = box.x + 24 + textWidth(style, 'zone', word(style, 'Note'));

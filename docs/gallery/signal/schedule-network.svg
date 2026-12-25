@@ -44,5 +44,7 @@
 <text x="24" y="466" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <line x1="92" y1="462" x2="120" y2="462" stroke="#c81d4e" stroke-width="3" marker-end="url(#schedule-network-arrow)"/>
 <text x="128" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Critical path: a delay here moves the finish</text>
+<rect x="412" y="456" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="444" y="466" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Has free time</text>
 <text x="128" y="490" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Early and late: start → finish</text>
 </svg>

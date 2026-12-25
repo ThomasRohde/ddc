@@ -42,8 +42,7 @@
 <line x1="418" y1="314" x2="418" y2="353" stroke="#3f4d6b" stroke-width="2"/>
 <path d="M 418,374 L 418,384 Q 418,394 428,394 L 552.5,394 Q 562,394 562,403.5 L 562,413" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#procedure-chart-arrow)"/>
 <line x1="562" y1="434" x2="562" y2="473" stroke="#3f4d6b" stroke-width="2"/>
-<line x1="702" y1="434" x2="702" y2="454" stroke="#3f4d6b" stroke-width="2"/>
-<path d="M 562,434 L 562,444 Q 562,454 572,454 L 698,454" fill="none" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#procedure-chart-arrow1)"/>
+<path d="M 562,434 L 562,444 Q 562,454 572,454 L 692.5,454 Q 702,454 702,444.5 L 702,435" fill="none" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#procedure-chart-arrow1)"/>
 <text x="24" y="555" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Documents</text>
 <text x="136" y="555" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
 <text x="269" y="555" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">1 copy. At the end: Filed for 5 years</text>
@@ -68,7 +67,6 @@
 <path d="M 554 414 L 561 414 L 572 424 L 561 434 L 554 434 L 564 424 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
 <text x="580" y="430" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Data copied</text>
 <text x="580" y="445" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>
-<circle cx="702" cy="454" r="4" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
 <path d="M 562 494.5 L 573 475.5 L 551 475.5 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2" stroke-linejoin="round"/>
 <text x="580" y="490" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Filed</text>
 <text x="580" y="505" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Expense claim</text>

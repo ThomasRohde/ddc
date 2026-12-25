@@ -4,7 +4,7 @@
 
 This is a test version of 1.0.0. To try it, write `npm install -g diagram-design-compiler@next`.
 
-An inspection of all example drawings found faults, and this version corrects them. The language is the same, with three new optional parts. A correct text from version 0.5.0 is still correct, but these drawings are different:
+Two inspections of all example drawings found faults, and this version corrects them. The language is the same, with three new optional parts. A correct text from version 0.5.0 is still correct, but these drawings are different:
 
 - **Tables** (`db-schema`, `er`, `uml-class`, `medallion`): the title of a table has round corners only at the top.
 - **marimekko**: each part has its name, so the reader does not need to compare colours.
@@ -15,6 +15,12 @@ An inspection of all example drawings found faults, and this version corrects th
 - **Legends**: `comparison` shows the five circles, `box-plot` says that its line is without the outliers, and `schedule-network` explains its numbers.
 - **The reason of `focal`** stays away from an arrow that leaves the box. In `mindmap`, `scatter` and `beeswarm` it is not on the same line as the name.
 - **axonometric-plan**: the name of a room stays in the room, if there is space. **radar**: fewer numbers of the scale are missing.
+- **Numbers**: `box-plot` shows all its numbers, also those of a small box. `streamgraph` gives a warning if a number does not fit. A new test makes sure that no number of a chart disappears silently.
+- **loop**: only a station with `writes` has a line to the centre. The lowest arrow does not go through the legend.
+- **The reason of `focal`** starts on a new line in `loop`, `tree`, `org-chart`, `process`, `high-level` and `event-modeling`.
+- **Labels**: the label of an arrow is not between two arrows that are near each other, if there is a different place. In `wardley`, a name is in the column of its component.
+- **procedure-chart**: the arrow for copied data goes to the new document. **architecture-delta**: only the new version has the sign CHANGED.
+- **Legends**: `schedule-network` explains the dashed border, `decision-tree` the triangle, and `architecture` the usual arrow. The letters of `raci` look the same as in the table. In `service-blueprint`, each line between the rows has its name.
 - **New**: `hollow` for a part in `exploded`, `x "minutes"` in `ridgeline`, and a third text for the name of an axis in `quadrant`.
 - **Examples**: some texts said something that the drawing did not show. They are correct now.
 

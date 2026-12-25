@@ -1,63 +1,67 @@
-<svg viewBox="0 0 976 560" width="976" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-blueprint-title service-blueprint-desc">
+<svg viewBox="0 0 1008 560" width="1008" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-blueprint-title service-blueprint-desc">
 <title id="service-blueprint-title">Failed card payment</title>
 <desc id="service-blueprint-desc">The customer sees two messages. The retry work stays hidden.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="116" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s1"/>
-<rect x="328" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s2"/>
-<rect x="540" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s3"/>
-<rect x="752" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s4"/>
-<text x="216" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">01</text>
-<text x="216" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payment fails</text>
-<text x="428" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">02</text>
-<text x="428" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retry</text>
-<text x="640" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">03</text>
-<text x="640" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Tell customer</text>
-<text x="852" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">04</text>
-<text x="852" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Update card</text>
+<rect x="148" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s1"/>
+<rect x="360" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s2"/>
+<rect x="572" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s3"/>
+<rect x="784" y="24" width="200" height="38" rx="9.5" fill="none" data-stage="s4"/>
+<text x="248" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">01</text>
+<text x="248" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payment fails</text>
+<text x="460" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">02</text>
+<text x="460" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retry</text>
+<text x="672" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">03</text>
+<text x="672" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Tell customer</text>
+<text x="884" y="36" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">04</text>
+<text x="884" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Update card</text>
 <g data-layer="evidence">
 <text x="24" y="110" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Evidence</text>
-<rect x="116" y="80" width="200" height="52" rx="12" fill="#ffffff"/><rect x="116" y="80" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s1" data-name="—"/><text x="216" y="111" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-<rect x="328" y="80" width="200" height="52" rx="12" fill="#ffffff"/><rect x="328" y="80" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s2" data-name="—"/><text x="428" y="111" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-<rect x="540" y="80" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s3" data-name="Email"/><text x="640" y="111" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email</text>
-<rect x="752" y="80" width="200" height="52" rx="12" fill="#ffffff"/><rect x="752" y="80" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s4" data-name="—"/><text x="852" y="111" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="148" y="80" width="200" height="52" rx="12" fill="#ffffff"/><rect x="148" y="80" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s1" data-name="—"/><text x="248" y="111" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="360" y="80" width="200" height="52" rx="12" fill="#ffffff"/><rect x="360" y="80" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s2" data-name="—"/><text x="460" y="111" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="572" y="80" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s3" data-name="Email"/><text x="672" y="111" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email</text>
+<rect x="784" y="80" width="200" height="52" rx="12" fill="#ffffff"/><rect x="784" y="80" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s4" data-name="—"/><text x="884" y="111" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
 </g>
 <g data-layer="customer">
 <text x="24" y="174" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Customer</text>
-<rect x="116" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s1" data-name="Sees an error"/><text x="216" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sees an error</text>
-<rect x="328" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s2" data-name="Waits"/><text x="428" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Waits</text>
-<rect x="540" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s3" data-name="Reads email"/><text x="640" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Reads email</text>
-<rect x="752" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s4" data-name="Adds a new card"/><text x="852" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Adds a new card</text>
+<rect x="148" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s1" data-name="Sees an error"/><text x="248" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sees an error</text>
+<rect x="360" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s2" data-name="Waits"/><text x="460" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Waits</text>
+<rect x="572" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s3" data-name="Reads email"/><text x="672" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Reads email</text>
+<rect x="784" y="144" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s4" data-name="Adds a new card"/><text x="884" y="175" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Adds a new card</text>
 </g>
-<line x1="112" y1="210" x2="952" y2="210" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3" data-role="interaction"/>
+<line x1="144" y1="210" x2="984" y2="210" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3" data-role="interaction"/>
+<text x="24" y="207" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Line of</text>
+<text x="24" y="222" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">interaction</text>
 <g data-layer="frontstage">
 <text x="24" y="254" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Front stage</text>
-<rect x="116" y="224" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s1" data-name="Error message"/><text x="216" y="255" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Error message</text>
-<rect x="328" y="224" width="200" height="52" rx="12" fill="#ffffff"/><rect x="328" y="224" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s2" data-name="—"/><text x="428" y="255" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-<rect x="540" y="224" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s3" data-name="Email with a link"/><text x="640" y="255" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email with a link</text>
-<rect x="752" y="224" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s4" data-name="Card form"/><text x="852" y="255" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card form</text>
+<rect x="148" y="224" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s1" data-name="Error message"/><text x="248" y="255" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Error message</text>
+<rect x="360" y="224" width="200" height="52" rx="12" fill="#ffffff"/><rect x="360" y="224" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s2" data-name="—"/><text x="460" y="255" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="572" y="224" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s3" data-name="Email with a link"/><text x="672" y="255" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Email with a link</text>
+<rect x="784" y="224" width="200" height="52" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-stage="s4" data-name="Card form"/><text x="884" y="255" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card form</text>
 </g>
-<line x1="112" y1="290" x2="952" y2="290" stroke="rgba(20,33,61,0.75)" stroke-width="3" data-role="visibility"/>
+<line x1="144" y1="290" x2="984" y2="290" stroke="rgba(20,33,61,0.75)" stroke-width="3" data-role="visibility"/>
 <text x="24" y="287" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Line of</text>
 <text x="24" y="302" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">visibility</text>
 <g data-layer="backstage">
 <text x="24" y="358" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Backstage</text>
-<rect x="116" y="304" width="200" height="100" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s1" data-name="Log failure"/><text x="216" y="359" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Log failure</text>
-<rect x="328" y="304" width="200" height="100" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8" data-stage="s2" data-name="Retry job" data-focal="true"/><text x="428" y="331" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retry job</text><text x="428" y="352" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">every 4 hours</text>
-<text x="428" y="376" fill="#ffffff" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The customer waits</text>
-<text x="428" y="392" fill="#ffffff" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">for this job</text>
-<rect x="540" y="304" width="200" height="100" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s3" data-name="Send notice"/><text x="640" y="359" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Send notice</text>
-<rect x="752" y="304" width="200" height="100" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s4" data-name="Charge again"/><text x="852" y="359" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Charge again</text>
+<rect x="148" y="304" width="200" height="100" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s1" data-name="Log failure"/><text x="248" y="359" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Log failure</text>
+<rect x="360" y="304" width="200" height="100" rx="12" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8" data-stage="s2" data-name="Retry job" data-focal="true"/><text x="460" y="331" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retry job</text><text x="460" y="352" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">every 4 hours</text>
+<text x="460" y="376" fill="#ffffff" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The customer waits</text>
+<text x="460" y="392" fill="#ffffff" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">for this job</text>
+<rect x="572" y="304" width="200" height="100" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s3" data-name="Send notice"/><text x="672" y="359" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Send notice</text>
+<rect x="784" y="304" width="200" height="100" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s4" data-name="Charge again"/><text x="884" y="359" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Charge again</text>
 </g>
-<line x1="112" y1="418" x2="952" y2="418" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3" data-role="internal-interaction"/>
+<line x1="144" y1="418" x2="984" y2="418" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3" data-role="internal-interaction"/>
+<text x="24" y="415" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Line of internal</text>
+<text x="24" y="430" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">interaction</text>
 <g data-layer="support">
 <text x="24" y="462" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Support</text>
-<rect x="116" y="432" width="200" height="52" rx="12" fill="#ffffff"/><rect x="116" y="432" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s1" data-name="—"/><text x="216" y="463" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-<rect x="328" y="432" width="200" height="52" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s2" data-name="Card network"/><text x="428" y="463" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card network</text>
-<rect x="540" y="432" width="200" height="52" rx="12" fill="#ffffff"/><rect x="540" y="432" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s3" data-name="—"/><text x="640" y="463" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-<rect x="752" y="432" width="200" height="52" rx="12" fill="#ffffff"/><rect x="752" y="432" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s4" data-name="—"/><text x="852" y="463" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="148" y="432" width="200" height="52" rx="12" fill="#ffffff"/><rect x="148" y="432" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s1" data-name="—"/><text x="248" y="463" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="360" y="432" width="200" height="52" rx="12" fill="#ffffff" stroke="rgba(85,97,125,0.60)" stroke-width="1.5" data-stage="s2" data-name="Card network"/><text x="460" y="463" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Card network</text>
+<rect x="572" y="432" width="200" height="52" rx="12" fill="#ffffff"/><rect x="572" y="432" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s3" data-name="—"/><text x="672" y="463" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
+<rect x="784" y="432" width="200" height="52" rx="12" fill="#ffffff"/><rect x="784" y="432" width="200" height="52" rx="12" fill="none" stroke="rgba(85,97,125,0.25)" stroke-width="1.2" data-stage="s4" data-name="—"/><text x="884" y="463" fill="#55617d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
 </g>
-<line x1="24" y1="508" x2="952" y2="508" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<line x1="24" y1="508" x2="984" y2="508" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="534" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <line x1="92" y1="530" x2="120" y2="530" stroke="rgba(20,33,61,0.75)" stroke-width="3"/>
 <text x="128" y="534" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Line of visibility</text>

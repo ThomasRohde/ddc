@@ -62,10 +62,11 @@ export function treemap(m: Model, style: Style): Drawing {
       if (focal && p.props.why) { const nh = lineHeight(style, 'note'), l = wrap(style, 'note', p.props.why, b.w - 2 * pad); if (l.every(t => textLength(style, 'note', t) <= b.w - 2 * pad) && y + 10 + l.length * nh + pad <= b.y + b.h) { l.forEach((t, j) => marks.push(textMark('note', t, r2(b.x + pad), r2(y + 10 + (j + 0.78) * nh), { in: inside, focal }))); notes.push({ line: p.line }); } } return; }
     const one = `${name} ${part}`; if (textLength(style, 'tick', one) + 8 <= b.w && b.h >= lineHeight(style, 'tick') + 4) marks.push(textMark('tick', one, r2(b.x + b.w / 2), middle(style, 'tick', b.y, b.h), { anchor: 'middle', in: inside, focal }));
     legend.push({ box: 'tile', focal, level, text: `${name}: ${amount}, ${part}` }); });
-  if (!parts.some(p => /total/i.test(p.args[0]))) legend.unshift({ plain: true, text: word(style, 'Total: {amount}', `${show(total)} ${unit}`) });
+  // If the total is the only entry, its name takes the place of "Legend".
+  const alone = !legend.length, sumText = `${show(total)} ${unit}`, legendTitle = alone ? word(style, 'Total') : undefined; if (alone || !parts.some(p => /total/i.test(p.args[0]))) legend.unshift({ plain: true, text: alone ? sumText : word(style, 'Total: {amount}', sumText) });
   // A long unit is above the drawing, so that the tiles have only the numbers.
-  if (after) return { marks, area: { x: 0, y: 0, w: W, h: H }, legend, notes };
-  const head = Math.ceil(lineHeight(style, 'zone')) + 8; marks.push(textMark('zone', unit, 0, -10)); return { marks, area: { x: 0, y: -head, w: W, h: H + head }, legend, notes };
+  if (after) return { marks, area: { x: 0, y: 0, w: W, h: H }, legend, legendTitle, notes };
+  const head = Math.ceil(lineHeight(style, 'zone')) + 8; marks.push(textMark('zone', unit, 0, -10)); return { marks, area: { x: 0, y: -head, w: W, h: H + head }, legend, legendTitle, notes };
 }
 
 /** Moves texts with different widths apart. Texts that would touch become one group, and the group stays in the middle of its positions. */
