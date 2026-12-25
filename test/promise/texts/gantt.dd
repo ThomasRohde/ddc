@@ -1,0 +1,21 @@
+gantt "Instant payments rollout at the bank"
+about "The bank builds instant payments in four phases and opens the service in June 2027."
+
+phase "Design"
+  task "Requirements" 2027-01-04 to 2027-01-29
+  task "Architecture review" 2027-01-25 to 2027-02-12
+
+phase "Build"
+  task core "Core banking changes" 2027-02-15 to 2027-04-16 focal "Longest task, one vendor team"
+  task "Fraud screening" 2027-03-01 to 2027-04-09
+  task "Mobile app screens" 2027-03-08 to 2027-04-02
+
+phase "Test"
+  task "Integration test" 2027-04-19 to 2027-05-07
+  task "Clearing house test" 2027-05-03 to 2027-05-21
+  task sign "Risk sign-off" 2027-05-24 to 2027-06-04
+
+phase "Launch"
+  task "Staff pilot" 2027-06-07 to 2027-06-18
+
+marker "Service opens" 2027-06-21 after sign

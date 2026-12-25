@@ -1,0 +1,13 @@
+decision-tree "How should the brewery add capacity?"
+about "The expected value over three years of three ways to meet summer demand, after cost."
+unit "thousand euro"
+decision "How do we meet summer demand?"
+  option "Buy two tanks" cost 180
+    outcome "Demand grows" p 0.6 value 450
+    outcome "Demand is flat" p 0.4 value 150
+  option "Contract brewing" cost 40
+    outcome "Quality holds" p 0.75 value 220
+    outcome "Batches rejected" p 0.25 value -60
+  option "Stay as we are"
+    outcome "Keep all pubs" p 0.5 value 90
+    outcome "Lose pub taps" p 0.5 value -30

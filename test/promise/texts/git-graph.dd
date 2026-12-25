@@ -1,0 +1,19 @@
+git-graph "Bakery ordering app"
+about "A seasonal menu and a payment hotfix reach main of the bakery app."
+
+branch main "main"
+commit c0 "menu page" on main tag "v1.0"
+branch dev "develop" from c0
+commit d1 "pickup times" on dev
+branch season "feature/easter" from d1
+commit s1 "bun menu" on season
+commit d2 "stock count" on dev
+branch fix "hotfix/payment" from c0
+commit h1 "card retry" on fix focal "Orders were charged twice"
+merge m1 "release fix" on main from h1 tag "v1.0.1"
+merge m2 "take fix" on dev from m1
+commit s2 "preorders" on season
+merge m3 "add Easter" on dev from s2
+branch rel "release/1.1" from m3
+commit r1 "allergen text" on rel
+merge m4 "go live" on main from r1 tag "v1.1"

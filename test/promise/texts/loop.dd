@@ -1,0 +1,10 @@
+loop "The daily bake cycle"
+about "Each day at the bakery feeds one shared order book that shapes the next bake."
+
+hub "Order book" "sales and waste"
+station "Forecast" "tomorrow's demand" writes "BAKE PLAN"
+station "Mix dough" "evening shift"
+station "Proof" "cold, overnight" focal "Takes 14 hours, no shortcut"
+station "Bake" "from 03:00" writes "BATCHES"
+station "Sell" "shop and cafes" writes "SALES"
+station "Count waste" "at closing" writes "LEFTOVERS"

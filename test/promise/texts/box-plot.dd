@@ -1,0 +1,12 @@
+box-plot "Fermentation time by beer"
+about "Lager takes longest and saison varies most."
+unit "days"
+
+box "Pale ale" low 5 q1 6 median 7 q3 8 high 10
+box "Lager" low 18 q1 21 median 24 q3 27 high 32
+  outliers 41
+box "Stout" low 7 q1 9 median 10 q3 12 high 15
+box "Wheat beer" low 4 q1 5 median 6 q3 7 high 9
+box "Saison" low 6 q1 9 median 13 q3 19 high 26 focal "Hardest to plan tank space for"
+  outliers 33 36
+box "IPA" low 8 q1 10 median 11 q3 13 high 16

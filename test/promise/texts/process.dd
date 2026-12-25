@@ -1,0 +1,30 @@
+process "Museum loan of an artwork"
+about "A museum borrows an artwork: the curator asks, the registrar arranges, the conservator checks and the technicians install it."
+
+stage request "Request"
+stage agree "Agree"
+stage move "Move" focal "The courier date is fixed early"
+stage show "Show"
+
+lane "Curator" code "CUR"
+  task pick "Choose work" at request tool "Catalogue" out "LOAN LIST"
+  task label "Write label" at show in "LOAN LIST" out "LABEL"
+lane "Registrar" code "REG"
+  task ask "Send request" at request in "LOAN LIST" out "REQUEST"
+  task insure "Insure work" at agree in "AGREEMENT" out "POLICY"
+  task ship "Book courier" at move in "POLICY" out "BOOKING"
+lane "Lender" code "LEN"
+  task sign "Sign loan" at agree in "REQUEST" out "AGREEMENT" focal "No work moves without it"
+lane "Conservator" code "CON"
+  task check "Check condition" at move tool "UV lamp" in "BOOKING" out "REPORT"
+lane "Technicians" code "TEC"
+  task hang "Install work" at show in "REPORT"
+
+pick -> ask
+ask -> sign
+sign -> insure
+insure -> ship
+ship -> check
+check -> hang
+pick -> label
+label -> hang "label" async

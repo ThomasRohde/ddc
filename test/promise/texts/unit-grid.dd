@@ -1,0 +1,6 @@
+unit-grid "Visual effects shots approved"
+about "62 of 100 shots in the film are approved, and some of them need a new grade."
+unit "shots"
+
+filled 62 "Approved by the director" 
+part 9 "Approved, but need a new grade" focal "Colour changed after approval"

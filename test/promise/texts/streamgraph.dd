@@ -1,0 +1,10 @@
+streamgraph "Loans at the city library by format"
+about "Total loans grow over eight years, mostly because of e-books and audiobooks."
+unit "thousand loans"
+columns "2018" "2019" "2020" "2021" "2022" "2023" "2024" "2025"
+
+series "Printed books" 410 405 270 300 370 385 390 388
+series "E-books" 40 48 95 105 100 112 124 138
+series "Audiobooks" 22 28 46 58 70 88 108 131 focal "Grew about sixfold"
+series "Films and music" 80 70 40 36 34 30 27 24
+series "Games and things" 8 10 7 12 18 24 29 35

@@ -1,0 +1,13 @@
+timeline "The new pier at the regional airport"
+about "The airport builds and opens a new pier between 2024 and 2027."
+
+event "Planning consent" 2024-03
+event "Ground broken" 2024-09-16
+event "Steel frame complete" 2025-06
+event "Baggage test failed" 2026-02-10 focal "Opening moved by five months"
+event "Second test passed" 2026-05-22
+event "Public trial day" 2026-09-12 note "900 volunteers"
+event "First flight" 2026-10-25
+event "Old pier closes" 2027-03
+span "Construction" 2024-09-16 to 2026-01
+span "Fit-out and testing" 2026-01 to 2026-10-24

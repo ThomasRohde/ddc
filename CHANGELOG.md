@@ -1,5 +1,15 @@
 # Changes
 
+## 0.5.0
+
+This version has the last changes to the language before 1.0.0. A correct text from version 0.4.0 is still correct, and all drawings are the same.
+
+- **What stays the same**: [docs/PROMISE.md](https://github.com/ThomasRohde/ddc/blob/main/docs/PROMISE.md) says what does not change after version 1.0.0. New tests check it for each change.
+- **Help**: each rule that can give an error is now in the help of the type, such as the number of columns and levels. Many words have an explanation that was missing, and the examples of numbers are correct: `visible 0.8`, not `visible 10`.
+- **Agents**: new agents that had only the command wrote 73 of 74 texts correctly at the first try. With version 0.4.0, it was 67.
+- **Code**: `compile` also accepts a full style of an older version, if the style has no value for a new part.
+- There is a [guide](https://github.com/ThomasRohde/ddc/blob/main/CONTRIBUTING.md) for people who want to help, and a form for faults.
+
 ## 0.4.0
 
 This version is for daily work. All drawings are the same as in 0.3.0.

@@ -1,0 +1,3758 @@
+{
+ "why": 40,
+ "types": {
+  "architecture": {
+   "stmts": [
+    {
+     "p": "zone text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "admin text",
+     "in": [
+      "",
+      "admin"
+     ]
+    },
+    {
+     "p": "network id text",
+     "in": [
+      "",
+      "admin",
+      "network"
+     ]
+    },
+    {
+     "p": "input id text text? [icon:word] {focal optional}",
+     "in": [
+      "",
+      "zone",
+      "network"
+     ]
+    },
+    {
+     "p": "service id text text? [icon:word] {focal optional}",
+     "in": [
+      "",
+      "zone",
+      "network"
+     ]
+    },
+    {
+     "p": "store id text text? [icon:word] {focal optional}",
+     "in": [
+      "",
+      "zone",
+      "network"
+     ]
+    },
+    {
+     "p": "external id text text? [icon:word] {focal optional}",
+     "in": [
+      "",
+      "zone",
+      "network"
+     ]
+    },
+    {
+     "p": "security id text text? [icon:word] {focal optional}",
+     "in": [
+      "",
+      "zone",
+      "network"
+     ]
+    },
+    {
+     "p": "managed id text text? [icon:word] {focal}",
+     "in": [
+      "admin"
+     ]
+    },
+    {
+     "p": "endpoint id text text? for:ref@managed {focal}",
+     "in": [
+      "network"
+     ]
+    }
+   ],
+   "link": "[text] {async focal return peering}",
+   "hints": true,
+   "loop": true,
+   "full": [
+    "zone",
+    "admin"
+   ],
+   "focal": 2,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "input",
+      "service",
+      "store",
+      "external",
+      "security",
+      "managed",
+      "endpoint"
+     ],
+     "min": 2,
+     "max": 16
+    },
+    {
+     "of": [
+      "zone"
+     ],
+     "min": 0,
+     "max": 5
+    },
+    {
+     "of": [
+      "admin"
+     ],
+     "min": 0,
+     "max": 2
+    },
+    {
+     "of": [
+      "network"
+     ],
+     "min": 0,
+     "max": 4
+    }
+   ]
+  },
+  "architecture-delta": {
+   "stmts": [
+    {
+     "p": "before text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "after text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "input id text text? [icon:word] [was:text] {focal added removed moved}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "service id text text? [icon:word] [was:text] {focal added removed moved}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "store id text text? [icon:word] [was:text] {focal added removed moved}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "external id text text? [icon:word] [was:text] {focal added removed moved}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "security id text text? [icon:word] [was:text] {focal added removed moved}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] [was:text] {async focal return added removed}",
+   "hints": true,
+   "loop": true,
+   "focal": 2,
+   "links": 14,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "input",
+      "service",
+      "store",
+      "external",
+      "security"
+     ],
+     "min": 2,
+     "max": 10
+    },
+    {
+     "of": [
+      "before"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "after"
+     ],
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "it-state": {
+   "stmts": [
+    {
+     "p": "zone text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "input id text text? [icon:word] {focal}",
+     "in": [
+      "zone"
+     ]
+    },
+    {
+     "p": "service id text text? [icon:word] {focal}",
+     "in": [
+      "zone"
+     ]
+    },
+    {
+     "p": "store id text text? [icon:word] {focal}",
+     "in": [
+      "zone"
+     ]
+    },
+    {
+     "p": "external id text text? [icon:word] {focal}",
+     "in": [
+      "zone"
+     ]
+    },
+    {
+     "p": "security id text text? [icon:word] {focal}",
+     "in": [
+      "zone"
+     ]
+    },
+    {
+     "p": "footer text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {manual async focal return}",
+   "full": [
+    "zone"
+   ],
+   "focal": 2,
+   "links": 24,
+   "label": 36,
+   "limits": [
+    {
+     "of": [
+      "zone"
+     ],
+     "min": 2,
+     "max": 5
+    },
+    {
+     "of": [
+      "input",
+      "service",
+      "store",
+      "external",
+      "security"
+     ],
+     "min": 2,
+     "max": 20
+    },
+    {
+     "of": [
+      "footer"
+     ],
+     "min": 0,
+     "max": 3
+    }
+   ]
+  },
+  "high-level": {
+   "stmts": [
+    {
+     "p": "source id text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "platform text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "phase text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "component id text text? [icon:word] {focal}",
+     "in": [
+      "phase"
+     ]
+    },
+    {
+     "p": "consumer id text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "bar id text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "crosscut text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {async focal return}",
+   "full": [
+    "phase"
+   ],
+   "focal": 2,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "source"
+     ],
+     "min": 1,
+     "max": 6
+    },
+    {
+     "of": [
+      "phase"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "component"
+     ],
+     "min": 2,
+     "max": 16
+    },
+    {
+     "of": [
+      "consumer"
+     ],
+     "min": 0,
+     "max": 6
+    },
+    {
+     "of": [
+      "platform"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "bar"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "crosscut"
+     ],
+     "min": 0,
+     "max": 3
+    }
+   ]
+  },
+  "dp-integration": {
+   "stmts": [
+    {
+     "p": "source id text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "platform text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "bar id text text? [icon:word] {focal}",
+     "in": [
+      "platform"
+     ]
+    },
+    {
+     "p": "component id text text? [icon:word] {focal}",
+     "in": [
+      "platform"
+     ]
+    },
+    {
+     "p": "consumer id text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "footer text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {async focal return}",
+   "full": [
+    "platform"
+   ],
+   "focal": 2,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "source"
+     ],
+     "min": 0,
+     "max": 6
+    },
+    {
+     "of": [
+      "consumer"
+     ],
+     "min": 0,
+     "max": 6
+    },
+    {
+     "of": [
+      "platform"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "bar",
+      "component"
+     ],
+     "min": 1,
+     "max": 9
+    },
+    {
+     "of": [
+      "footer"
+     ],
+     "min": 0,
+     "max": 3
+    }
+   ]
+  },
+  "medallion": {
+   "stmts": [
+    {
+     "p": "source id text text?",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "tier id text text? {focal archive}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "tool text",
+     "in": [
+      "tier"
+     ]
+    },
+    {
+     "p": "format text",
+     "in": [
+      "tier"
+     ]
+    },
+    {
+     "p": "writer text",
+     "in": [
+      "tier"
+     ]
+    },
+    {
+     "p": "example texts",
+     "in": [
+      "tier"
+     ]
+    },
+    {
+     "p": "reader text text? reads:ref@tier to:ref@tier",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "path text text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {focal async}",
+   "focal": 2,
+   "links": 6,
+   "label": 22,
+   "each": {
+    "tier example": 1
+   },
+   "limits": [
+    {
+     "of": [
+      "source"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "tier"
+     ],
+     "min": 3,
+     "max": 6
+    },
+    {
+     "of": [
+      "reader"
+     ],
+     "min": 0,
+     "max": 5
+    },
+    {
+     "of": [
+      "path"
+     ],
+     "min": 0,
+     "max": 2
+    }
+   ]
+  },
+  "deployment": {
+   "stmts": [
+    {
+     "p": "zone text",
+     "in": [
+      "",
+      "zone"
+     ]
+    },
+    {
+     "p": "host id text text? [icon:word] [copies:num] {focal}",
+     "in": [
+      "zone"
+     ]
+    },
+    {
+     "p": "artifact id? text text? {focal}",
+     "in": [
+      "host"
+     ]
+    }
+   ],
+   "link": "[text] {async focal return}",
+   "hints": true,
+   "loop": true,
+   "full": [
+    "zone"
+   ],
+   "focal": 2,
+   "links": 16,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "zone"
+     ],
+     "min": 1,
+     "max": 5
+    },
+    {
+     "of": [
+      "host"
+     ],
+     "min": 1,
+     "max": 10
+    },
+    {
+     "of": [
+      "artifact"
+     ],
+     "min": 0,
+     "max": 18
+    }
+   ]
+  },
+  "dependency": {
+   "stmts": [
+    {
+     "p": "package id text text? {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "external id text text?",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {return focal}",
+   "hints": true,
+   "loop": true,
+   "focal": 2,
+   "links": 28,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "package",
+      "external"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "arc-diagram": {
+   "stmts": [
+    {
+     "p": "package id text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {return focal}",
+   "focal": 1,
+   "links": 28,
+   "label": 14,
+   "limits": [
+    {
+     "of": [
+      "package"
+     ],
+     "min": 3,
+     "max": 16
+    }
+   ]
+  },
+  "flowchart": {
+   "stmts": [
+    {
+     "p": "start id text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "step id text text? {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "decision id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "merge id",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "end id text {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {focal return}",
+   "hints": true,
+   "loop": true,
+   "focal": 2,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "start",
+      "step",
+      "decision",
+      "end"
+     ],
+     "min": 2,
+     "max": 16
+    },
+    {
+     "of": [
+      "start"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "end"
+     ],
+     "min": 1
+    }
+   ]
+  },
+  "state": {
+   "stmts": [
+    {
+     "p": "state id text text? {initial final focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "[text] {focal return}",
+   "hints": true,
+   "loop": true,
+   "focal": 2,
+   "links": 24,
+   "label": 36,
+   "limits": [
+    {
+     "of": [
+      "state"
+     ],
+     "min": 2,
+     "max": 14
+    }
+   ]
+  },
+  "swimlane": {
+   "stmts": [
+    {
+     "p": "lane text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "step id text text? {focal}",
+     "in": [
+      "lane"
+     ]
+    },
+    {
+     "p": "decision id text {focal}",
+     "in": [
+      "lane"
+     ]
+    }
+   ],
+   "link": "[text] {focal return async}",
+   "hints": true,
+   "loop": true,
+   "full": [
+    "lane"
+   ],
+   "focal": 2,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "lane"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "step",
+      "decision"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "process": {
+   "stmts": [
+    {
+     "p": "stage id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "lane text [code:text]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}",
+     "in": [
+      "lane"
+     ]
+    }
+   ],
+   "link": "[text] {async focal return}",
+   "full": [
+    "lane"
+   ],
+   "focal": 3,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "lane"
+     ],
+     "min": 1,
+     "max": 6
+    },
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 2,
+     "max": 12
+    },
+    {
+     "of": [
+      "task"
+     ],
+     "min": 2,
+     "max": 18
+    }
+   ]
+  },
+  "data-flow": {
+   "stmts": [
+    {
+     "p": "stage id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "lane text [code:text]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "task id text text? at:ref@stage [tool:text] [in:text] [out:text] {focal}",
+     "in": [
+      "lane"
+     ]
+    }
+   ],
+   "link": "[text] {async focal return}",
+   "full": [
+    "lane"
+   ],
+   "focal": 3,
+   "links": 24,
+   "label": 32,
+   "limits": [
+    {
+     "of": [
+      "lane"
+     ],
+     "min": 1,
+     "max": 4
+    },
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "task"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "loop": {
+   "stmts": [
+    {
+     "p": "hub text text?",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "station text text? [writes:text] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "hub"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "station"
+     ],
+     "min": 3,
+     "max": 9
+    }
+   ]
+  },
+  "sankey": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "stage text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "node id text",
+     "in": [
+      "stage"
+     ]
+    }
+   ],
+   "link": "num {focal}",
+   "full": [
+    "stage"
+   ],
+   "focal": 2,
+   "links": 20,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 2,
+     "max": 5
+    },
+    {
+     "of": [
+      "node"
+     ],
+     "min": 3,
+     "max": 14
+    }
+   ]
+  },
+  "er": {
+   "stmts": [
+    {
+     "p": "entity id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "field text {key ref}",
+     "in": [
+      "entity"
+     ]
+    }
+   ],
+   "link": "[text] [from:text] [to:text] {focal}",
+   "hints": true,
+   "focal": 1,
+   "links": 20,
+   "label": 28,
+   "limits": [
+    {
+     "of": [
+      "entity"
+     ],
+     "min": 2,
+     "max": 12
+    }
+   ]
+  },
+  "db-schema": {
+   "stmts": [
+    {
+     "p": "schema text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "table id text",
+     "in": [
+      "",
+      "schema"
+     ]
+    },
+    {
+     "p": "column word text [references:word,word] {key unique required cascade}",
+     "in": [
+      "table"
+     ]
+    },
+    {
+     "p": "more num",
+     "in": [
+      "table"
+     ]
+    },
+    {
+     "p": "index text",
+     "in": [
+      "table"
+     ]
+    }
+   ],
+   "full": [
+    "table",
+    "schema"
+   ],
+   "focal": 0,
+   "each": {
+    "table column": 14
+   },
+   "limits": [
+    {
+     "of": [
+      "table"
+     ],
+     "min": 1,
+     "max": 8
+    }
+   ]
+  },
+  "uml-class": {
+   "stmts": [
+    {
+     "p": "class id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "abstract id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "interface id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "field text",
+     "in": [
+      "class",
+      "abstract"
+     ]
+    },
+    {
+     "p": "method text",
+     "in": [
+      "class",
+      "abstract",
+      "interface"
+     ]
+    }
+   ],
+   "link": "extends|implements|owns|has|uses|knows [text] [from:text] [to:text]",
+   "hints": true,
+   "focal": 1,
+   "links": 18,
+   "label": 14,
+   "each": {
+    "class field": 9,
+    "class method": 9,
+    "abstract field": 9,
+    "abstract method": 9,
+    "interface method": 9
+   },
+   "limits": [
+    {
+     "of": [
+      "class",
+      "abstract",
+      "interface"
+     ],
+     "min": 2,
+     "max": 12
+    }
+   ]
+  },
+  "sbgn": {
+   "stmts": [
+    {
+     "p": "compartment text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "molecule id text text? {protein focal}",
+     "in": [
+      "",
+      "compartment"
+     ]
+    },
+    {
+     "p": "process id text {focal}",
+     "in": [
+      "",
+      "compartment"
+     ]
+    },
+    {
+     "p": "sink id",
+     "in": [
+      "",
+      "compartment"
+     ]
+    }
+   ],
+   "link": "{return reversible modulates inhibits}",
+   "hints": true,
+   "loop": true,
+   "focal": 2,
+   "links": 24,
+   "limits": [
+    {
+     "of": [
+      "compartment"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "molecule"
+     ],
+     "min": 1,
+     "max": 12
+    },
+    {
+     "of": [
+      "process"
+     ],
+     "min": 1,
+     "max": 8
+    },
+    {
+     "of": [
+      "sink"
+     ],
+     "min": 0,
+     "max": 2
+    }
+   ]
+  },
+  "schedule-network": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "task id text num",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "",
+   "loop": true,
+   "focal": 0,
+   "links": 24,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "task"
+     ],
+     "min": 2,
+     "max": 14
+    }
+   ]
+  },
+  "wardley": {
+   "stmts": [
+    {
+     "p": "component id text text? visible:num=0.8 evolution:num=0.4 [to:num=0.6]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "",
+   "focal": 0,
+   "links": 24,
+   "limits": [
+    {
+     "of": [
+      "component"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "causal-loop": {
+   "stmts": [
+    {
+     "p": "factor id text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "loop text refs",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "same|opposite {delay}",
+   "focal": 1,
+   "links": 20,
+   "limits": [
+    {
+     "of": [
+      "factor"
+     ],
+     "min": 2,
+     "max": 14
+    },
+    {
+     "of": [
+      "loop"
+     ],
+     "min": 1,
+     "max": 4
+    }
+   ]
+  },
+  "sequence": {
+   "stmts": [
+    {
+     "p": "input id text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "service id text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "store id text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "external id text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "security id text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "alt text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "else text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "opt text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "loop text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "link": "text {async focal return}",
+   "full": [
+    "alt",
+    "else",
+    "opt",
+    "loop"
+   ],
+   "focal": 2,
+   "links": 24,
+   "label": 28,
+   "limits": [
+    {
+     "of": [
+      "input",
+      "service",
+      "store",
+      "external",
+      "security"
+     ],
+     "min": 2,
+     "max": 8
+    }
+   ]
+  },
+  "gantt": {
+   "stmts": [
+    {
+     "p": "phase text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "task id? text date to:date {focal}",
+     "in": [
+      "phase"
+     ]
+    },
+    {
+     "p": "marker text date [after:ref@task]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "full": [
+    "phase"
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "task"
+     ],
+     "min": 1,
+     "max": 24
+    }
+   ]
+  },
+  "timeline": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "event text when [note:text] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "span text when to:when",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "break when to:when",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "event"
+     ],
+     "min": 2,
+     "max": 14
+    },
+    {
+     "of": [
+      "span"
+     ],
+     "min": 0,
+     "max": 12
+    },
+    {
+     "of": [
+      "break"
+     ],
+     "min": 0,
+     "max": 2
+    }
+   ]
+  },
+  "route-strip": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "site text at:num as:terminal|station|junction|enclosure|chamber|support [basis:measured|surveyed|estimated] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "drop text at:num [basis:measured|surveyed|estimated]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "span num to:num as:buried|duct|aerial|surface|indoor|subsea [basis:measured|surveyed|estimated]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "break num to:num",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "site"
+     ],
+     "min": 2,
+     "max": 14
+    },
+    {
+     "of": [
+      "span"
+     ],
+     "min": 1,
+     "max": 8
+    },
+    {
+     "of": [
+      "drop"
+     ],
+     "min": 0,
+     "max": 6
+    },
+    {
+     "of": [
+      "break"
+     ],
+     "min": 0,
+     "max": 2
+    }
+   ]
+  },
+  "steps": {
+   "stmts": [
+    {
+     "p": "step text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "step"
+     ],
+     "min": 3,
+     "max": 10
+    }
+   ]
+  },
+  "git-graph": {
+   "stmts": [
+    {
+     "p": "branch id text [from:ref@commit+merge]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "commit id text? on:ref@branch [tag:text] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "merge id text? on:ref@branch from:ref@commit+merge [tag:text] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 2,
+   "limits": [
+    {
+     "of": [
+      "branch"
+     ],
+     "min": 2,
+     "max": 7
+    },
+    {
+     "of": [
+      "commit",
+      "merge"
+     ],
+     "min": 4,
+     "max": 20
+    }
+   ]
+  },
+  "procedure-chart": {
+   "stmts": [
+    {
+     "p": "office id text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "document id text [copies:num] [source:text] [final:text]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "step text by:text [time:text] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "create ref@document at:ref@office",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "move ref@document to:ref@office",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "handle ref@document text?",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "inspect ref@document text?",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "delay ref@document text?",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "file ref@document text?",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "destroy ref@document text?",
+     "in": [
+      "step"
+     ]
+    },
+    {
+     "p": "copy ref@document to:ref@document",
+     "in": [
+      "step"
+     ]
+    }
+   ],
+   "focal": 2,
+   "limits": [
+    {
+     "of": [
+      "office"
+     ],
+     "min": 1,
+     "max": 4
+    },
+    {
+     "of": [
+      "document"
+     ],
+     "min": 1,
+     "max": 3
+    },
+    {
+     "of": [
+      "step"
+     ],
+     "min": 2,
+     "max": 12
+    },
+    {
+     "of": [
+      "move"
+     ],
+     "min": 0,
+     "max": 6
+    },
+    {
+     "of": [
+      "create",
+      "move",
+      "handle",
+      "inspect",
+      "delay",
+      "file",
+      "destroy",
+      "copy"
+     ],
+     "min": 1,
+     "max": 24
+    }
+   ]
+  },
+  "event-modeling": {
+   "stmts": [
+    {
+     "p": "stage text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "command text {focal}",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "event text {focal}",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "view text {focal}",
+     "in": [
+      "stage"
+     ]
+    }
+   ],
+   "full": [
+    "stage"
+   ],
+   "focal": 2,
+   "each": {
+    "stage command": 1,
+    "stage event": 1,
+    "stage view": 1
+   },
+   "limits": [
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 2,
+     "max": 8
+    }
+   ]
+  },
+  "kanban": {
+   "stmts": [
+    {
+     "p": "column text [limit:num]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "card text text? {blocked waiting done}",
+     "in": [
+      "column"
+     ]
+    },
+    {
+     "p": "more num",
+     "in": [
+      "column"
+     ]
+    }
+   ],
+   "focal": 0,
+   "each": {
+    "column card": 7
+   },
+   "limits": [
+    {
+     "of": [
+      "column"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "card"
+     ],
+     "min": 1,
+     "max": 24
+    }
+   ]
+  },
+  "journey": {
+   "stmts": [
+    {
+     "p": "persona text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "stage text feeling:high|good|neutral|poor|low [mood:text]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "action text",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "touchpoint text",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "note text",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "pain text",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "need text",
+     "in": [
+      "stage"
+     ]
+    }
+   ],
+   "full": [
+    "stage"
+   ],
+   "focal": 0,
+   "each": {
+    "stage action": 1,
+    "stage touchpoint": 1,
+    "stage note": 1,
+    "stage need": 1
+   },
+   "limits": [
+    {
+     "of": [
+      "persona"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 3,
+     "max": 8
+    },
+    {
+     "of": [
+      "pain"
+     ],
+     "min": 0,
+     "max": 2
+    },
+    {
+     "of": [
+      "need"
+     ],
+     "min": 0,
+     "max": 3
+    }
+   ]
+  },
+  "service-blueprint": {
+   "stmts": [
+    {
+     "p": "stage text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "evidence text text? {focal}",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "customer text text? {focal}",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "frontstage text text? {focal}",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "backstage text text? {focal}",
+     "in": [
+      "stage"
+     ]
+    },
+    {
+     "p": "support text text? {focal}",
+     "in": [
+      "stage"
+     ]
+    }
+   ],
+   "full": [
+    "stage"
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 4,
+     "max": 7
+    }
+   ]
+  },
+  "story-map": {
+   "stmts": [
+    {
+     "p": "release id text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "activity text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "step text",
+     "in": [
+      "activity"
+     ]
+    },
+    {
+     "p": "story text text? in:ref@release {risk}",
+     "in": [
+      "activity"
+     ]
+    }
+   ],
+   "full": [
+    "activity"
+   ],
+   "focal": 0,
+   "each": {
+    "activity step": 2
+   },
+   "limits": [
+    {
+     "of": [
+      "release"
+     ],
+     "min": 1,
+     "max": 3
+    },
+    {
+     "of": [
+      "activity"
+     ],
+     "min": 1,
+     "max": 7
+    },
+    {
+     "of": [
+      "story"
+     ],
+     "min": 1,
+     "max": 24
+    }
+   ]
+  },
+  "requirement-traceability": {
+   "stmts": [
+    {
+     "p": "requirement text text [source:text] [citation:text] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "satisfied text text",
+     "in": [
+      "requirement"
+     ]
+    },
+    {
+     "p": "verified text text",
+     "in": [
+      "requirement"
+     ]
+    }
+   ],
+   "focal": 1,
+   "each": {
+    "requirement satisfied": 1,
+    "requirement verified": 1
+   },
+   "limits": [
+    {
+     "of": [
+      "requirement"
+     ],
+     "min": 1,
+     "max": 10
+    }
+   ]
+  },
+  "dp-security-matrix": {
+   "stmts": [
+    {
+     "p": "role id text text?",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "component text text?",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "access ref@role full|rw|read|none text? {focal}",
+     "in": [
+      "component"
+     ]
+    }
+   ],
+   "full": [
+    "component"
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "role"
+     ],
+     "min": 2,
+     "max": 8
+    },
+    {
+     "of": [
+      "component"
+     ],
+     "min": 2,
+     "max": 20
+    }
+   ]
+  },
+  "layers": {
+   "stmts": [
+    {
+     "p": "axis text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "layer text text? [tag:text] [size:num] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "layer"
+     ],
+     "min": 3,
+     "max": 9
+    },
+    {
+     "of": [
+      "axis"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "fishbone": {
+   "stmts": [
+    {
+     "p": "effect text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "category text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "cause text {focal}",
+     "in": [
+      "category"
+     ]
+    }
+   ],
+   "full": [
+    "category"
+   ],
+   "focal": 1,
+   "each": {
+    "category cause": 5
+   },
+   "limits": [
+    {
+     "of": [
+      "effect"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "category"
+     ],
+     "min": 2,
+     "max": 8
+    }
+   ]
+  },
+  "packet-structure": {
+   "stmts": [
+    {
+     "p": "bits num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "source text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "field text num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "bits"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "source"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "field"
+     ],
+     "min": 1,
+     "max": 20
+    }
+   ]
+  },
+  "raci": {
+   "stmts": [
+    {
+     "p": "role id text text?",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "task text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "responsible refs",
+     "in": [
+      "task"
+     ]
+    },
+    {
+     "p": "accountable refs",
+     "in": [
+      "task"
+     ]
+    },
+    {
+     "p": "consulted refs",
+     "in": [
+      "task"
+     ]
+    },
+    {
+     "p": "informed refs",
+     "in": [
+      "task"
+     ]
+    }
+   ],
+   "full": [
+    "task"
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "role"
+     ],
+     "min": 2,
+     "max": 8
+    },
+    {
+     "of": [
+      "task"
+     ],
+     "min": 2,
+     "max": 20
+    }
+   ]
+  },
+  "comparison": {
+   "stmts": [
+    {
+     "p": "option text text? {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "criterion text text? nums",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "option"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "criterion"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "tree": {
+   "stmts": [
+    {
+     "p": "node text text? {focal}",
+     "in": [
+      "",
+      "node"
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 5,
+   "children": 8,
+   "limits": [
+    {
+     "of": [
+      "node"
+     ],
+     "min": 2
+    }
+   ]
+  },
+  "org-chart": {
+   "stmts": [
+    {
+     "p": "team text text? [scope:text] {focal}",
+     "in": [
+      "",
+      "team",
+      "person"
+     ]
+    },
+    {
+     "p": "person text text? [scope:text] {focal}",
+     "in": [
+      "",
+      "team",
+      "person"
+     ]
+    },
+    {
+     "p": "gap text text? [scope:text] {focal}",
+     "in": [
+      "",
+      "team",
+      "person"
+     ]
+    },
+    {
+     "p": "gate text text? [scope:text] {focal}",
+     "in": [
+      "",
+      "team",
+      "person"
+     ]
+    },
+    {
+     "p": "note text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 5,
+   "children": 8,
+   "limits": [
+    {
+     "of": [
+      "team",
+      "person",
+      "gap",
+      "gate"
+     ],
+     "min": 2,
+     "max": 24
+    },
+    {
+     "of": [
+      "note"
+     ],
+     "min": 0,
+     "max": 2
+    }
+   ]
+  },
+  "nested": {
+   "stmts": [
+    {
+     "p": "level text text? {focal}",
+     "in": [
+      "",
+      "level"
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 6,
+   "limits": [
+    {
+     "of": [
+      "level"
+     ],
+     "min": 2
+    }
+   ]
+  },
+  "venn": {
+   "stmts": [
+    {
+     "p": "set id text text? [size:num]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "overlap refs text {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "set"
+     ],
+     "min": 2,
+     "max": 3
+    }
+   ]
+  },
+  "pyramid": {
+   "stmts": [
+    {
+     "p": "axis text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "layer text text? {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "layer"
+     ],
+     "min": 3,
+     "max": 8
+    }
+   ]
+  },
+  "funnel": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "stage text num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "stage"
+     ],
+     "min": 3,
+     "max": 9
+    }
+   ]
+  },
+  "capability-map": {
+   "stmts": [
+    {
+     "p": "scale text num=5",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "group text {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "capability text [level:num=3] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    }
+   ],
+   "full": [
+    "group"
+   ],
+   "focal": 2,
+   "limits": [
+    {
+     "of": [
+      "scale"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "capability"
+     ],
+     "min": 3,
+     "max": 60
+    }
+   ]
+  },
+  "mindmap": {
+   "stmts": [
+    {
+     "p": "centre text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "branch text {focal}",
+     "in": [
+      "",
+      "branch"
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 4,
+   "children": 8,
+   "limits": [
+    {
+     "of": [
+      "centre"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "branch"
+     ],
+     "min": 3,
+     "max": 40
+    }
+   ]
+  },
+  "decision-tree": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "decision text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "option text [cost:num]",
+     "in": [
+      "decision"
+     ]
+    },
+    {
+     "p": "outcome text p:num=0.4 value:num",
+     "in": [
+      "option"
+     ]
+    }
+   ],
+   "full": [
+    "decision",
+    "option"
+   ],
+   "focal": 0,
+   "each": {
+    "option outcome": 4
+   },
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "decision"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "option"
+     ],
+     "min": 2,
+     "max": 5
+    },
+    {
+     "of": [
+      "outcome"
+     ],
+     "min": 2,
+     "max": 15
+    }
+   ]
+  },
+  "bar": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "bar text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    2,
+    2
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "bar"
+     ],
+     "min": 2,
+     "max": 12
+    }
+   ]
+  },
+  "stacked-bar": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "bar text nums",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "columns": [
+    2,
+    5
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "bar"
+     ],
+     "min": 2,
+     "max": 14
+    }
+   ]
+  },
+  "dumbbell": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "row text nums",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "columns": [
+    2,
+    2
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "row"
+     ],
+     "min": 4,
+     "max": 16
+    }
+   ]
+  },
+  "waterfall": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "total text num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "subtotal text num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "change text signed {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "total",
+      "subtotal",
+      "change"
+     ],
+     "min": 3,
+     "max": 14
+    },
+    {
+     "of": [
+      "subtotal"
+     ],
+     "min": 0,
+     "max": 3
+    }
+   ]
+  },
+  "line": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    4,
+    12
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "series"
+     ],
+     "min": 1,
+     "max": 5
+    }
+   ]
+  },
+  "slopegraph": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    2,
+    2
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "series"
+     ],
+     "min": 4,
+     "max": 14
+    }
+   ]
+  },
+  "ridgeline": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    8,
+    40
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "series"
+     ],
+     "min": 3,
+     "max": 12
+    }
+   ]
+  },
+  "streamgraph": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    3,
+    24
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "series"
+     ],
+     "min": 2,
+     "max": 6
+    }
+   ]
+  },
+  "bump": {
+   "stmts": [
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    3,
+    6
+   ],
+   "limits": [
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "series"
+     ],
+     "min": 3,
+     "max": 12
+    }
+   ]
+  },
+  "heatmap": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "row text nums [focal:text]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "columns": [
+    3,
+    8
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "row"
+     ],
+     "min": 2,
+     "max": 14
+    }
+   ]
+  },
+  "scatter": {
+   "stmts": [
+    {
+     "p": "x text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "y text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "trend",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "point text x:num y:num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "x"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "y"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "trend"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "point"
+     ],
+     "min": 3,
+     "max": 45
+    }
+   ]
+  },
+  "bubble": {
+   "stmts": [
+    {
+     "p": "x text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "y text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "size text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "point text x:num y:num size:num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "x"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "y"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "size"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "point"
+     ],
+     "min": 3,
+     "max": 20
+    }
+   ]
+  },
+  "beeswarm": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "values nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "point text num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "point"
+     ],
+     "min": 0,
+     "max": 6
+    }
+   ]
+  },
+  "box-plot": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "box text low:num q1:num median:num q3:num high:num {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "outliers nums",
+     "in": [
+      "box"
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "box"
+     ],
+     "min": 2,
+     "max": 14
+    }
+   ]
+  },
+  "treemap": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "part text num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "part"
+     ],
+     "min": 3,
+     "max": 10
+    }
+   ]
+  },
+  "marimekko": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "group text nums [focal:text]",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "columns": [
+    2,
+    5
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "group"
+     ],
+     "min": 3,
+     "max": 8
+    }
+   ]
+  },
+  "radar": {
+   "stmts": [
+    {
+     "p": "scale num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    3,
+    8
+   ],
+   "limits": [
+    {
+     "of": [
+      "scale"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "series"
+     ],
+     "min": 1,
+     "max": 5
+    }
+   ]
+  },
+  "polar": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "scale num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "ray text num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "scale"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "ray"
+     ],
+     "min": 4,
+     "max": 12
+    }
+   ]
+  },
+  "unit-grid": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "filled num text [focal:num]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "part num text {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "filled"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "part"
+     ],
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "quadrant": {
+   "stmts": [
+    {
+     "p": "x text text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "y text text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "item text x:num=0.2 y:num=0.8 {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "x"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "y"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "item"
+     ],
+     "min": 2,
+     "max": 18
+    }
+   ]
+  },
+  "scenarios": {
+   "stmts": [
+    {
+     "p": "x text text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "y text text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "scenario top-left|top-right|bottom-left|bottom-right text text? {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "x"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "y"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "scenario"
+     ],
+     "min": 4,
+     "max": 4
+    }
+   ]
+  },
+  "exploded": {
+   "stmts": [
+    {
+     "p": "part text text? size:num,num,num [level:num] [corner:num] {round focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "detail text size:num,num,num at:num,num {round}",
+     "in": [
+      "part"
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "part"
+     ],
+     "min": 2,
+     "max": 7
+    }
+   ]
+  },
+  "axonometric-plan": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "plate num num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "room text text? at:num,num size:num,num {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "building text text? at:num,num size:num,num [height:num] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "box text? at:num,num size:num,num [height:num]",
+     "in": [
+      "",
+      "room"
+     ]
+    },
+    {
+     "p": "rack text? at:num,num size:num,num [height:num]",
+     "in": [
+      "",
+      "room"
+     ]
+    },
+    {
+     "p": "wall at:num,num to:num,num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "road at:num,num to:num,num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "tree at:num,num",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "plate"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "room",
+      "building"
+     ],
+     "min": 1,
+     "max": 8
+    },
+    {
+     "of": [
+      "box",
+      "rack",
+      "building"
+     ],
+     "min": 0,
+     "max": 40
+    }
+   ]
+  }
+ }
+}

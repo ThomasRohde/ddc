@@ -1,0 +1,10 @@
+funnel "Switching to a new mobile plan"
+about "How many visitors to a mobile operator's plan page end as active subscribers."
+unit "people"
+
+stage "View plans" 48000
+stage "Pick a plan" 19500
+stage "Enter details" 11200
+stage "Pass ID check" 6100 focal "Photo upload fails on old phones"
+stage "Activate SIM" 5300
+stage "Active after 30 days" 4700

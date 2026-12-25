@@ -1,0 +1,30 @@
+dp-integration "Harbour data platform"
+about "Port systems send data to one platform, which serves operators, customs and hauliers."
+
+source ais "Vessel tracking" "AIS receiver" icon ship
+source tos "Terminal system" "container moves" icon database
+source crane "Crane sensors" "load and wind" icon sensor
+source edi "Shipping lines" "manifests" icon files
+
+platform "Harbour data platform"
+  bar stream "Kafka" "event backbone" icon kafka
+  component ingest "NiFi" "file ingest" icon nifi
+  component store "MinIO" "raw and curated" icon minio
+  component query "Trino" "one query layer" icon trino focal "All reads pass here"
+
+consumer ops "Berth planning" "duty officers" icon dashboard
+consumer customs "Customs" "declarations" icon api
+consumer trucks "Haulier portal" "pickup slots" icon web
+
+footer "Active Directory" "sign in and roles" icon active-directory
+
+ais -> stream "TCP" async
+crane -> stream "MQTT" async
+tos -> ingest "JDBC"
+edi -> ingest "SFTP"
+ingest -> store "WRITE"
+stream -> store "WRITE" async
+store -> query "READ"
+query -> ops "ODBC"
+query -> customs "REST"
+query -> trucks "REST"

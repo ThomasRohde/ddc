@@ -1,0 +1,15 @@
+scatter "Price and churn of mobile plans"
+about "Churn of the mobile plans against their monthly price."
+x "Monthly price, euros"
+y "Customers lost per year, %"
+trend
+
+point "Mini" x 8 y 22
+point "Student" x 12 y 20
+point "Basic" x 15 y 19
+point "Family" x 22 y 11
+point "Plus" x 28 y 15
+point "Travel" x 34 y 27 focal "Roaming cap was cut in May"
+point "Unlimited" x 39 y 12
+point "Business" x 45 y 8
+point "Premium" x 55 y 7

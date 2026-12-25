@@ -1,0 +1,15 @@
+name: An idea
+description: A new diagram type, or something that the language cannot say
+labels: [enhancement]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Which question of a reader must the diagram answer?
+    validations: { required: true }
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A picture, a link, or the text as you would like to write it
+    validations: { required: true }

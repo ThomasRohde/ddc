@@ -1,6 +1,6 @@
 {
   "name": "diagram-design-compiler",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Makes diagrams from short text files, as SVG, HTML or editable PowerPoint. For people and AI agents. The same text always gives the same drawing.",
   "license": "MIT",
   "author": "Thomas Rohde",
@@ -52,6 +52,7 @@
     "examples/*.dd",
     "docs/REFERENCE.md",
     "docs/STYLES.md",
+    "docs/PROMISE.md",
     "docs/danish.json",
     "NOTICE.md",
     "LICENSE-APACHE.txt",
@@ -66,6 +67,7 @@
     "test": "node --test \"test/*.test.ts\"",
     "try-package": "node scripts/try-package.mjs",
     "reference": "node scripts/reference.ts > docs/REFERENCE.md",
+    "promise": "node scripts/promise.ts",
     "gallery": "node scripts/gallery.ts",
     "site": "node scripts/site.ts",
     "prepack": "npm run build"

@@ -1,0 +1,27 @@
+schedule-network "Renewal of a railway junction"
+about "Track and signalling work at a junction, with design and approval before the line closure."
+unit "weeks"
+
+task survey "Site survey" 3
+task design "Track design" 6
+task signal "Signal design" 8
+task permit "Safety approval" 4
+task order "Order rails" 10
+task drain "Drainage works" 5
+task close "Line closure" 1
+task track "Lay track" 3
+task cable "Install signals" 4
+task test "Test runs" 2
+
+survey -> design
+survey -> signal
+design -> order
+design -> drain
+signal -> permit
+order -> close
+drain -> close
+permit -> close
+close -> track
+close -> cable
+track -> test
+cable -> test

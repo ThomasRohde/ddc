@@ -1,0 +1,25 @@
+dependency "What the dairy herd depends on"
+about "Milk sales rest on feed, water and power. The well pump is the weak point."
+
+package sales "Milk sales"
+package parlour "Milking parlour"
+package tank "Cooling tank"
+package herd "Dairy herd"
+package silage "Silage store"
+package barley "Barley field"
+package water "Water troughs"
+package pump "Well pump" focal "No backup pump"
+external grid "Power grid"
+external vet "Vet service"
+
+sales -> tank
+tank -> parlour
+parlour -> herd
+herd -> silage
+herd -> water
+herd -> vet
+silage -> barley
+water -> pump
+pump -> grid
+tank -> grid
+parlour -> water "wash-down"

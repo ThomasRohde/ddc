@@ -1,0 +1,11 @@
+treemap "Where the wind farm lost energy this year"
+about "Lost energy of an offshore wind farm by cause. Gearbox faults are the largest part."
+unit "MWh"
+
+part "Gearbox faults" 4200 focal "Parts wait for calm seas"
+part "Grid curtailment" 3100
+part "Blade repairs" 1800
+part "Planned service" 1500
+part "Cable fault" 1200
+part "Icing" 700
+part "Other" 400

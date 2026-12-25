@@ -1,0 +1,17 @@
+polar "Museum visitors by month"
+about "Summer is the busiest season and January is the quietest."
+unit "visitors"
+scale 12000
+
+ray "Jan" 3200
+ray "Feb" 4100
+ray "Mar" 5200
+ray "Apr" 6800
+ray "May" 7100
+ray "Jun" 8400
+ray "Jul" 11200 focal "Summer family tours"
+ray "Aug" 10400
+ray "Sep" 6300
+ray "Oct" 6900
+ray "Nov" 4300
+ray "Dec" 5600

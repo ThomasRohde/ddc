@@ -1,0 +1,25 @@
+state "Life of a loan application"
+about "A loan application at a bank goes from draft through checks and a decision to payout."
+
+state draft "Draft" "customer fills in" initial
+state sent "Submitted"
+state credit "Credit check" "score and debt"
+state manual "Manual review" focal "Takes most of the time"
+state offer "Offer made" "valid 30 days"
+state signed "Signed"
+state paid "Paid out" final
+state no "Declined" final
+state lapsed "Expired" final
+
+draft -> sent "submits"
+sent -> credit "starts check"
+credit -> offer "score is high"
+credit -> manual "score is unclear"
+manual -> draft "asks for papers" return
+manual -> offer "approves"
+manual -> no "rejects"
+credit -> no "score is low"
+offer -> signed "customer signs"
+offer -> lapsed "30 days pass"
+signed -> paid "transfers money"
+main draft -> sent -> credit -> offer -> signed -> paid

@@ -1,0 +1,13 @@
+org-chart "Who is responsible at Hillside School"
+about "The head leads two deputies and the office. Nobody owns student wellbeing after hours."
+
+person "Maria Lopez" "Head teacher" scope "Whole school"
+  person "James Okoro" "Deputy, teaching" scope "Lessons, exams"
+    team "Science faculty" scope "Years 7 to 11"
+    team "Languages faculty" scope "English, French"
+    team "Sixth form" scope "Years 12 and 13"
+  person "Priya Nair" "Deputy, pastoral" scope "Behaviour, care" focal "First call for safety"
+    person "Tom Reid" "SEN lead" scope "Support plans"
+    gap "After-hours care" scope "16:00 to 18:00"
+  team "School office" scope "Admissions, fees"
+note "The safeguarding lead reports straight to the governors."

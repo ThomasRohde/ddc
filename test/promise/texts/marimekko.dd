@@ -1,0 +1,11 @@
+marimekko "Loan book by segment and risk"
+about "Mortgages are the largest part of the loan book, and most of them are low risk."
+unit "DKK billion"
+columns "Low risk" "Medium risk" "High risk"
+
+group "Mortgages" 520 140 20
+group "Corporate" 180 210 60 focal "High risk" "Mostly property developers"
+group "Small firms" 60 90 35
+group "Consumer" 25 45 30
+group "Public sector" 80 10 0
+group "Agriculture" 30 40 25

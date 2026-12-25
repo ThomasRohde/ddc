@@ -1,0 +1,28 @@
+flowchart "Should a turbine be restarted after a trip?"
+about "The control room decides if a tripped turbine restarts remotely or needs a crew."
+
+start trip "Turbine trips"
+step log "Read fault code" "SCADA"
+decision safety "Safety fault?" focal "A reset here can damage the turbine"
+decision wind "Wind below 25 m/s?"
+decision count "Third trip today?"
+step reset "Remote restart"
+step wait "Wait for calmer wind"
+step crew "Send service crew" "work order"
+merge join
+end run "Turbine running"
+
+trip -> log
+log -> safety
+safety -> crew "YES"
+safety -> count "NO"
+count -> crew "YES"
+count -> wind "NO"
+wind -> reset "YES"
+wind -> wait "NO"
+wait -> wind "check again" return
+reset -> join
+crew -> join "after repair"
+join -> run
+
+main trip -> log -> safety -> count -> wind -> reset -> join -> run

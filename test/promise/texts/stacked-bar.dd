@@ -1,0 +1,11 @@
+stacked-bar "Bank lending by quarter"
+about "Total lending grows, mostly through business loans."
+unit "EUR million"
+columns "Mortgages" "Business" "Consumer" "Public sector"
+
+bar "Q1 2025" 420 180 75 60
+bar "Q2 2025" 428 196 78 58
+bar "Q3 2025" 431 215 80 61
+bar "Q4 2025" 437 238 86 59
+bar "Q1 2026" 440 251 83 62
+bar "Q2 2026" 446 270 85 64

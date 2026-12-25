@@ -1,0 +1,46 @@
+raci "Open a new museum exhibition"
+about "Roles for each task from the idea to the opening night."
+
+role dir "Director"
+role cur "Curator"
+role reg "Registrar" "loans"
+role cons "Conservator"
+role des "Designer"
+role edu "Education"
+role com "Communications"
+
+task "Approve the concept"
+  responsible cur
+  accountable dir
+  consulted edu des
+  informed com
+task "Agree the loans" focal "Lenders need 12 months notice"
+  responsible reg
+  accountable cur
+  consulted cons
+  informed dir
+task "Check object condition"
+  responsible cons
+  accountable reg
+  consulted cur
+task "Design the gallery"
+  responsible des
+  accountable cur
+  consulted cons edu
+task "Write the labels"
+  responsible cur edu
+  accountable cur
+  consulted des
+task "Install the objects"
+  responsible des cons reg
+  accountable reg
+  informed cur
+task "Plan the school visits"
+  responsible edu
+  accountable edu
+  informed com
+task "Announce the opening"
+  responsible com
+  accountable dir
+  consulted cur
+  informed edu reg

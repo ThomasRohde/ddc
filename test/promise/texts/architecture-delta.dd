@@ -1,0 +1,23 @@
+architecture-delta "School records move to a parent portal"
+about "Attendance and grades leave the old school system for a portal that parents can open."
+before "Spring term"
+after "Autumn term"
+
+input teacher "Teachers"
+input parent "Parents"
+service office "School office" "prints letters" removed
+service portal "Parent portal" "sign-in for families" added focal "Parents see absence the same day"
+service sis "School system" "records and grades" was "all school work"
+service notify "Message service" "SMS and email" added
+store records "Student records"
+external district "District register"
+
+teacher -> sis "enters grades"
+sis -> records "saves"
+sis -> office "sends lists" removed
+office -> parent "mails letters" removed
+sis -> notify "reports absence" async added
+notify -> parent "sends alert" async added
+parent -> portal "reads grades" added
+portal -> records "reads" added
+sis -> district "nightly report" async

@@ -1,0 +1,10 @@
+pyramid "What a harbour must get right"
+about "Safety is the most important duty of the harbour, and it rests on wider services below."
+axis "More important"
+
+layer "Safety of life" "rescue and fire cover" focal "A failure here closes the port"
+layer "Safe navigation" "buoys, depth, pilots"
+layer "Sound quays" "walls and fenders"
+layer "Cargo handling" "cranes and sheds"
+layer "Vessel services" "water, fuel, power"
+layer "Visitor amenities" "cafe and parking"

@@ -1,0 +1,12 @@
+bar "Energy by turbine in November"
+about "Eight turbines of the wind farm. Turbine 6 made much less energy than the others."
+unit "MWh"
+
+bar "T1" 820
+bar "T2" 795
+bar "T3" 840
+bar "T4" 780
+bar "T5" 810
+bar "T6" 430 focal "Gearbox fault stopped it for 12 days"
+bar "T7" 805
+bar "T8" 770

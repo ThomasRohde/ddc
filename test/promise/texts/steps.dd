@@ -1,0 +1,10 @@
+steps "How a film gets made at the studio"
+about "Seven steps, from a pitch to the release of a film."
+
+step "Pitch the story" "one page" icon idea
+step "Write the script" "three drafts" icon document
+step "Plan the shoot" "cast and places" icon calendar
+step "Shoot the film" "30 days" icon video focal "Most of the budget is spent here"
+step "Edit the cut" "picture and sound" icon edit
+step "Test screening" "50 viewers" icon users
+step "Release" "cinemas first" icon play

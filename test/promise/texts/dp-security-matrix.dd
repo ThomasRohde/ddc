@@ -1,0 +1,38 @@
+dp-security-matrix "Brewery data platform access"
+about "Brewers, lab staff, sales and administrators have different access to the brewery data."
+
+role adm "Administrators" "BR-ADM"
+role brew "Brewers" "BR-BREW"
+role lab "Lab staff" "BR-LAB"
+role sales "Sales" "BR-SAL"
+
+component "Sign-in" "SSO"
+  access adm full
+  access brew none
+  access lab none
+  access sales none
+component "Recipe store" "SQL"
+  access adm full
+  access brew rw
+  access lab read
+  access sales none focal "Recipes are a trade secret"
+component "Sensor data" "MQTT"
+  access adm full
+  access brew read
+  access lab read
+  access sales none
+component "Lab results" "LIMS"
+  access adm full
+  access brew read
+  access lab rw
+  access sales none
+component "Order book" "ERP"
+  access adm full
+  access brew read "PLAN"
+  access lab none
+  access sales rw
+component "Dashboards" "BI"
+  access adm full
+  access brew read
+  access lab read
+  access sales read
