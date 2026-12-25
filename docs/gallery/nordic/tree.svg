@@ -1,0 +1,19 @@
+<svg viewBox="0 0 952 392" width="952" height="392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tree-title tree-desc">
+<title id="tree-title">Payment system parts</title>
+<desc id="tree-desc">The payment system has two parts: a front and a core.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 476,96 L 476,112 Q 476,120 468,120 L 250,120 Q 242,120 242,128 L 242,144" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 476,96 L 476,112 Q 476,120 484,120 L 702,120 Q 710,120 710,128 L 710,144" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 242,216 L 242,232 Q 242,240 234,240 L 136,240 Q 128,240 128,248 L 128,264" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 242,216 L 242,232 Q 242,240 250,240 L 348,240 Q 356,240 356,248 L 356,264" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 710,216 L 710,232 Q 710,240 702,240 L 604,240 Q 596,240 596,248 L 596,264" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 710,216 L 710,232 Q 710,240 718,240 L 816,240 Q 824,240 824,248 L 824,264" fill="none" stroke="#4b5563" stroke-width="2"/>
+<rect x="372" y="24" width="208" height="72" rx="8" fill="#003755" stroke="#003755" stroke-width="1"/><text x="476" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payments</text>
+<rect x="138" y="144" width="208" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="242" y="185" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Front</text>
+<rect x="24" y="264" width="208" height="104" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/><text x="128" y="321" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Checkout page</text>
+<rect x="252" y="264" width="208" height="104" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/><text x="356" y="321" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Card form</text>
+<rect x="606" y="144" width="208" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="710" y="185" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Core</text>
+<rect x="492" y="264" width="208" height="104" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="596" y="297" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Ledger</text><text x="596" y="318" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">books all money</text><text x="596" y="332" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">The only part that writes</text><text x="596" y="346" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">balances</text>
+<rect x="720" y="264" width="208" height="104" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/><text x="824" y="321" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Fraud check</text>
+</svg>

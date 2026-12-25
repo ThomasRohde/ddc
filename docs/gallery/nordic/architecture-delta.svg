@@ -1,0 +1,64 @@
+<svg viewBox="0 0 944 648" width="944" height="648" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-delta-title architecture-delta-desc" data-diagram="architecture-delta">
+<title id="architecture-delta-title">Move orders to its own service</title>
+<desc id="architecture-delta-desc">Orders leaves the monolith and gets its own database.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="architecture-delta-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="architecture-delta-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#003755"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="352" y1="24" x2="352" y2="572" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="592" y1="24" x2="592" y2="572" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="24" y="42" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Before</text>
+<text x="24" y="61" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">2026.4</text>
+<text x="368" y="42" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Changes</text>
+<text x="368" y="61" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">5 in total</text>
+<text x="608" y="42" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">After</text>
+<text x="608" y="61" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">2027.1</text>
+<text x="368" y="102" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-change="CHANGED" data-target="mono">CHANGED Service</text>
+<text x="368" y="119" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Monolith</text>
+<text x="368" y="136" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">v8 → v9</text>
+<line x1="368" y1="151" x2="576" y2="151" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="368" y="171" fill="#0077a4" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-change="ADDED" data-target="orders">ADDED Service</text>
+<text x="368" y="188" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Orders</text>
+<text x="368" y="209" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Teams release alone</text>
+<line x1="368" y1="224" x2="576" y2="224" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="368" y="244" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-change="ADDED" data-target="odb">ADDED Data</text>
+<text x="368" y="261" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Orders DB</text>
+<line x1="368" y1="277" x2="576" y2="277" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="368" y="297" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-change="ADDED" data-target="r2">ADDED Arrow</text>
+<text x="368" y="314" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Monolith → Orders</text>
+<line x1="368" y1="330" x2="576" y2="330" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="368" y="350" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-change="ADDED" data-target="r4">ADDED Arrow</text>
+<text x="368" y="367" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Orders → Orders DB</text>
+<g data-snapshot="before" data-grid="312 484 4" transform="translate(24 88)">
+<path d="M 68,88 L 68,132" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
+<path d="M 136,176 L 236,176 Q 244,176 244,184 L 244,264" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
+<rect x="75" y="98" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="99" y="110" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">HTTPS</text>
+<rect x="176" y="153" width="32" height="16" rx="2" fill="#ffffff"/>
+<text x="192" y="165" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">SQL</text>
+<g data-kind="component" data-object-id="web" data-status="unchanged" data-signature="component"><rect x="0" y="0" width="136" height="88" rx="44" fill="#e2eff4" stroke="#e2eff4" stroke-width="1" data-role="bounds"/><text x="68" y="49" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Web shop</text></g>
+<g data-kind="component" data-object-id="mono" data-status="changed" data-signature="v8"><rect x="0" y="132" width="136" height="88" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-role="bounds"/><text x="68" y="172" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Monolith</text><text x="68" y="192" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">v8</text></g>
+<g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><rect x="176" y="264" width="136" height="88" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1" data-role="bounds"/><text x="244" y="313" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Main DB</text></g>
+</g>
+<g data-snapshot="after" data-grid="312 484 4" transform="translate(608 88)">
+<path d="M 68,88 L 68,132" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
+<path d="M 68,220 L 68,264" fill="none" stroke="#003755" stroke-width="3" marker-end="url(#architecture-delta-arrow1)" data-kind="relationship" data-object-id="r2" data-status="added" data-signature="PLACE" data-from="mono" data-to="orders"/>
+<path d="M 136,176 L 236,176 Q 244,176 244,184 L 244,264" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
+<path d="M 68,352 L 68,396" fill="none" stroke="#003755" stroke-width="3" marker-end="url(#architecture-delta-arrow1)" data-kind="relationship" data-object-id="r4" data-status="added" data-signature="SQL" data-from="orders" data-to="odb"/>
+<rect x="75" y="98" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="99" y="110" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">HTTPS</text>
+<rect x="75" y="230" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="99" y="242" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">PLACE</text>
+<rect x="176" y="153" width="32" height="16" rx="2" fill="#ffffff"/>
+<text x="192" y="165" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">SQL</text>
+<rect x="75" y="362" width="32" height="16" rx="2" fill="#ffffff"/>
+<text x="91" y="374" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">SQL</text>
+<g data-kind="component" data-object-id="web" data-status="unchanged" data-signature="component"><rect x="0" y="0" width="136" height="88" rx="44" fill="#e2eff4" stroke="#e2eff4" stroke-width="1" data-role="bounds"/><text x="68" y="49" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Web shop</text></g>
+<g data-kind="component" data-object-id="mono" data-status="changed" data-signature="v9"><rect x="0" y="132" width="136" height="88" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-role="bounds"/><text x="68" y="182" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Monolith</text><text x="68" y="202" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">v9</text><rect x="72" y="140" width="56" height="16" rx="4" fill="#f6f4f2"/><text x="100" y="151.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">CHANGED</text></g>
+<g data-kind="component" data-object-id="orders" data-status="added" data-signature="new service"><rect x="0" y="264" width="136" height="88" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8" data-role="bounds"/><text x="68" y="314" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Orders</text><text x="68" y="334" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">new service</text><rect x="84" y="272" width="44" height="16" rx="4" fill="#f6f4f2"/><text x="106" y="283.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ADDED</text></g>
+<g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><rect x="176" y="264" width="136" height="88" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1" data-role="bounds"/><text x="244" y="313" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Main DB</text></g>
+<g data-kind="component" data-object-id="odb" data-status="added" data-signature="component"><rect x="0" y="396" width="136" height="88" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1" data-role="bounds"/><text x="68" y="455" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Orders DB</text><rect x="84" y="404" width="44" height="16" rx="4" fill="#f6f4f2"/><text x="106" y="415.5" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ADDED</text></g>
+</g>
+<line x1="24" y1="596" x2="920" y2="596" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="622" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="618" x2="124" y2="618" stroke="#003755" stroke-width="3" marker-end="url(#architecture-delta-arrow1)"/>
+<text x="132" y="622" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Added arrow</text>
+</svg>

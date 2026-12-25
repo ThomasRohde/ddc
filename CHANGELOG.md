@@ -4,6 +4,7 @@
 
 - **Thirteen new types**: `use-case`, `network`, `file-tree`, `decision-table`, `driver-tree`, `value-stream`, `trace`, `tornado`, `calendar`, `railroad`, `transit-map`, `train-graph` and `recipe`. `ddc` now draws 87 types.
 - **The program does more of the work.** It checks that each address is in its network, finds the cases that a decision table does not have, calculates the parents of a driver tree, and finds the critical path of a trace and the shortest time of a recipe.
+- **A new style**, `nordic`: a calm look with white cards, warm grey areas, deep blue and one bright blue focus. Its font is Inter, and the program has it for `--embed-fonts` and PNG.
 - **Four new icons** for networks: `switch`, `nat`, `proxy` and `jump-host`.
 - **The website** now changes with a release, so it always shows the version that npm has.
 

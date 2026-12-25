@@ -1,0 +1,76 @@
+<svg viewBox="0 0 1036 372" width="1036" height="372" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="raci-title raci-desc">
+<title id="raci-title">Choose a new supplier</title>
+<desc id="raci-desc">Who does the work, who answers for it, and who gives advice.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="272" y="58" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Purchasing</text>
+<text x="376" y="58" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">IT</text>
+<text x="480" y="58" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Legal</text>
+<text x="584" y="39" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Finance</text>
+<text x="584" y="58" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">director</text>
+<text x="688" y="58" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Operations</text>
+<line x1="24" y1="76" x2="740" y2="76" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="24" y="103" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Write the requirements</text>
+<rect x="252" y="84" width="40" height="28" rx="7" fill="#003755" stroke="#003755" stroke-width="1"/>
+<text x="272" y="103" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">A</text>
+<rect x="356" y="84" width="40" height="28" rx="7" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="376" y="103" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">R</text>
+<rect x="564" y="84" width="40" height="28" rx="7" fill="none" stroke="rgba(95,104,117,0.40)" stroke-width="1.5"/>
+<text x="584" y="103" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">I</text>
+<rect x="668" y="84" width="40" height="28" rx="7" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="688" y="103" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">R</text>
+<line x1="24" y1="120" x2="740" y2="120" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="147" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Compare the offers</text>
+<rect x="240" y="128" width="64" height="28" rx="7" fill="#003755" stroke="#003755" stroke-width="1"/>
+<text x="272" y="147" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">A + R</text>
+<rect x="356" y="128" width="40" height="28" rx="7" fill="rgba(48,90,118,0.18)" stroke="rgba(48,90,118,0.18)" stroke-width="1"/>
+<text x="376" y="147" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">C</text>
+<rect x="668" y="128" width="40" height="28" rx="7" fill="rgba(48,90,118,0.18)" stroke="rgba(48,90,118,0.18)" stroke-width="1"/>
+<text x="688" y="147" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">C</text>
+<line x1="24" y1="164" x2="740" y2="164" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="191" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Examine the contract</text>
+<rect x="252" y="172" width="40" height="28" rx="7" fill="#003755" stroke="#003755" stroke-width="1"/>
+<text x="272" y="191" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">A</text>
+<rect x="460" y="172" width="40" height="28" rx="7" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="480" y="191" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">R</text>
+<rect x="564" y="172" width="40" height="28" rx="7" fill="rgba(48,90,118,0.18)" stroke="rgba(48,90,118,0.18)" stroke-width="1"/>
+<text x="584" y="191" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">C</text>
+<line x1="24" y1="208" x2="740" y2="208" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="235" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Sign the contract</text>
+<rect x="252" y="216" width="40" height="28" rx="7" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="272" y="235" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">R</text>
+<rect x="356" y="216" width="40" height="28" rx="7" fill="none" stroke="rgba(95,104,117,0.40)" stroke-width="1.5"/>
+<text x="376" y="235" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">I</text>
+<rect x="460" y="216" width="40" height="28" rx="7" fill="rgba(48,90,118,0.18)" stroke="rgba(48,90,118,0.18)" stroke-width="1"/>
+<text x="480" y="235" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">C</text>
+<rect x="564" y="216" width="40" height="28" rx="7" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="584" y="235" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">A</text>
+<rect x="668" y="216" width="40" height="28" rx="7" fill="none" stroke="rgba(95,104,117,0.40)" stroke-width="1.5"/>
+<text x="688" y="235" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">I</text>
+<line x1="24" y1="252" x2="740" y2="252" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="279" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Start the service</text>
+<rect x="252" y="260" width="40" height="28" rx="7" fill="none" stroke="rgba(95,104,117,0.40)" stroke-width="1.5"/>
+<text x="272" y="279" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">I</text>
+<rect x="356" y="260" width="40" height="28" rx="7" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="376" y="279" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">R</text>
+<rect x="564" y="260" width="40" height="28" rx="7" fill="none" stroke="rgba(95,104,117,0.40)" stroke-width="1.5"/>
+<text x="584" y="279" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">I</text>
+<rect x="668" y="260" width="40" height="28" rx="7" fill="#003755" stroke="#003755" stroke-width="1"/>
+<text x="688" y="279" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">A</text>
+<line x1="24" y1="296" x2="740" y2="296" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="752" y="234" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">After this, a change is expensive</text>
+<line x1="24" y1="320" x2="1012" y2="320" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="346" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="334" width="24" height="16" rx="4" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="112" y="345" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">R</text>
+<text x="132" y="346" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Responsible: does the work</text>
+<rect x="324" y="334" width="24" height="16" rx="4" fill="#003755" stroke="#003755" stroke-width="1"/>
+<text x="336" y="345" fill="#ffffff" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">A</text>
+<text x="356" y="346" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Accountable: answers for the result</text>
+<rect x="600" y="334" width="24" height="16" rx="4" fill="rgba(48,90,118,0.18)" stroke="rgba(48,90,118,0.18)" stroke-width="1"/>
+<text x="612" y="345" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">C</text>
+<text x="632" y="346" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Consulted: gives advice</text>
+<rect x="800" y="334" width="24" height="16" rx="4" fill="none" stroke="rgba(95,104,117,0.40)" stroke-width="1.5"/>
+<text x="812" y="345" fill="#5f6875" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">I</text>
+<text x="832" y="346" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Informed: is told</text>
+</svg>

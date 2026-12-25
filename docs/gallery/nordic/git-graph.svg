@@ -1,0 +1,27 @@
+<svg viewBox="0 0 736 260" width="736" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="git-graph-title git-graph-desc">
+<title id="git-graph-title">Hotfix during a release</title>
+<desc id="git-graph-desc">A hotfix on the release branch goes back to main.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="24" y1="60" x2="692" y2="60" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="53" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">main</text>
+<line x1="156" y1="60" x2="676" y2="60" stroke="#4b5563" stroke-width="2"/>
+<line x1="24" y1="140" x2="692" y2="140" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="133" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">release/1.2</text>
+<line x1="364" y1="140" x2="468" y2="140" stroke="#0077a4" stroke-width="3"/>
+<path d="M 260,60 L 260,132 Q 260,140 268,140 L 364,140" fill="none" stroke="#0077a4" stroke-width="3"/>
+<path d="M 468,140 L 668,140 Q 676,140 676,132 L 676,60" fill="none" stroke="#0077a4" stroke-width="3"/>
+<circle cx="156" cy="60" r="6" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="260" cy="60" r="6" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="364" cy="140" r="6" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="468" cy="140" r="6" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<circle cx="572" cy="60" r="6" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="676" cy="60" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="676" cy="60" r="6" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<rect x="435.5" y="154" width="65" height="23.5" rx="4" fill="#0077a4"/>
+<text x="468" y="171" fill="#ffffff" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">v1.2.1</text>
+<text x="468" y="196" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">hotfix</text>
+<text x="468" y="217" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Goes to</text>
+<text x="468" y="233" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">customers today</text>
+<text x="676" y="43" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">merge back</text>
+</svg>

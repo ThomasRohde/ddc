@@ -1,0 +1,37 @@
+<svg viewBox="0 0 568 420" width="568" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sbgn-title sbgn-desc" data-diagram="sbgn">
+<title id="sbgn-title">Beta-carotene cleavage</title>
+<desc id="sbgn-desc">An enzyme divides beta-carotene into two products.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="sbgn-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="sbgn-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><circle cx="6" cy="6" r="5" fill="#ffffff" stroke="#305a76" stroke-width="1.8"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="520" height="296" rx="16" fill="#f6f4f2" stroke="#d1d5db" stroke-width="1.5" data-kind="compartment" data-compartment-id="compartment" data-role="bounds"/>
+<text x="36" y="44" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cytosol</text>
+<line x1="192" y1="212" x2="276" y2="212" stroke="#305a76" stroke-width="1.8" marker-end="url(#sbgn-arrow)" data-kind="consumption" data-from="bcar" data-to="v1"/>
+<line x1="292" y1="132" x2="292" y2="196" stroke="#305a76" stroke-width="1.8" marker-end="url(#sbgn-arrow1)" data-kind="modulation" data-from="ccd" data-to="v1"/>
+<path d="M 308,204 L 344,204 Q 352,204 352,196 L 352,164 Q 352,156 360,156 L 392,156" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="apo"/>
+<path d="M 308,220 L 344,220 Q 352,220 352,228 L 352,260 Q 352,268 360,268 L 392,268" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#sbgn-arrow)" data-kind="production" data-from="v1" data-to="bio"/>
+<g data-kind="macromolecule" data-entity-id="bcar" data-compartment="compartment"><rect x="40" y="176" width="152" height="72" rx="36" fill="#0077a4" stroke="#0077a4" stroke-width="1.8" data-role="bounds"/><text x="116" y="217" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Beta-carotene</text></g>
+<g data-kind="macromolecule" data-entity-id="ccd" data-compartment="compartment"><rect x="224" y="60" width="136" height="72" rx="8" fill="#003755" stroke="#003755" stroke-width="1" data-role="bounds"/><text x="292" y="92" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">CCD1</text><text x="292" y="112" fill="#d5dbe8" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">enzyme</text></g>
+<g data-kind="process" data-process-id="v1" data-compartment="compartment">
+<rect x="276" y="196" width="32" height="32" rx="4" fill="#0077a4" stroke="#0077a4" stroke-width="1.8" data-role="bounds"/>
+</g>
+<g data-kind="macromolecule" data-entity-id="apo" data-compartment="compartment"><rect x="392" y="120" width="136" height="72" rx="36" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1" data-role="bounds"/><text x="460" y="161" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Beta-10-apo</text></g>
+<g data-kind="macromolecule" data-entity-id="bio" data-compartment="compartment"><rect x="392" y="232" width="136" height="72" rx="36" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1" data-role="bounds"/><text x="460" y="273" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Beta-ionone</text></g>
+<text x="292" y="249" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Cleavage</text>
+<text x="323.5" y="274" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">The enzyme cuts here</text>
+<g data-role="legend">
+<line x1="24" y1="344" x2="544" y2="344" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="370" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="360" width="20" height="12" rx="6" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="132" y="370" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Small molecule</text>
+<rect x="252" y="360" width="20" height="12" rx="3" fill="#003755" stroke="#003755" stroke-width="1"/>
+<text x="284" y="370" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Protein</text>
+<rect x="372" y="360" width="12" height="12" rx="3" fill="#ffffff" stroke="#003755" stroke-width="2"/>
+<text x="400" y="370" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Process</text>
+<line x1="96" y1="390" x2="124" y2="390" stroke="#305a76" stroke-width="1.8" marker-end="url(#sbgn-arrow)"/>
+<text x="132" y="394" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Uses or makes</text>
+<line x1="248" y1="390" x2="276" y2="390" stroke="#305a76" stroke-width="1.8" marker-end="url(#sbgn-arrow1)"/>
+<text x="284" y="394" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Catalysis</text>
+<rect x="368" y="384" width="20" height="12" rx="6" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="400" y="394" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 472 340" width="472" height="340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nested-title nested-desc">
+<title id="nested-title">What a leaked key can reach</title>
+<desc id="nested-desc">A leaked project key can reach one project, not the full company.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="424" height="292" rx="16" fill="rgba(48,90,118,0.07)" stroke="rgba(48,90,118,0.40)" stroke-width="1.5"/>
+<text x="40" y="51" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Company</text>
+<rect x="48" y="68" width="376" height="224" rx="16" fill="rgba(48,90,118,0.07)" stroke="rgba(48,90,118,0.40)" stroke-width="1.5"/>
+<text x="64" y="95" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cloud account</text>
+<rect x="72" y="112" width="328" height="156" rx="16" fill="rgba(48,90,118,0.07)" stroke="rgba(48,90,118,0.40)" stroke-width="1.5"/>
+<text x="88" y="139" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Project</text>
+<text x="163" y="139" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">payments</text>
+<rect x="96" y="156" width="280" height="88" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="236" y="196" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Leaked key</text><text x="236" y="216" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">What an attacker can reach</text>
+</svg>

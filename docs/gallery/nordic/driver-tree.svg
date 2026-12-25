@@ -1,0 +1,68 @@
+<svg viewBox="0 0 912 484" width="912" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="driver-tree-title driver-tree-desc">
+<title id="driver-tree-title">Why did the revenue of the shop go up?</title>
+<desc id="driver-tree-desc">More visitors came, but fewer of them bought. So only the larger orders made the growth.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 192,278 L 216,278 Q 224,278 224,270 L 224,196 Q 224,188 232,188 L 256,188" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 192,278 L 216,278 Q 224,278 224,286 L 224,360 Q 224,368 232,368 L 256,368" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 424,188 L 448,188 Q 456,188 456,180 L 456,120 Q 456,112 464,112 L 488,112" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 424,188 L 448,188 Q 456,188 456,196 L 456,256 Q 456,264 464,264 L 488,264" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 656,112 L 680,112 Q 688,112 688,104 L 688,72 Q 688,64 696,64 L 720,64" fill="none" stroke="#4b5563" stroke-width="2"/>
+<path d="M 656,112 L 680,112 Q 688,112 688,120 L 688,152 Q 688,160 696,160 L 720,160" fill="none" stroke="#4b5563" stroke-width="2"/>
+<rect x="24" y="238" width="168" height="80" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-driver="Revenue"/>
+<text x="36" y="261" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Revenue</text>
+<text x="36" y="283" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">96,000</text>
+<text x="93.4" y="283" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">euro a month</text>
+<text x="36" y="307" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▲ 6.7%</text>
+<text x="180" y="307" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 90,000</text>
+<circle cx="224" cy="278" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="224" y="282" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">×</text>
+<rect x="256" y="148" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="268" y="171" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Orders</text>
+<text x="268" y="193" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1,500</text>
+<text x="317" y="193" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">a month</text>
+<text x="268" y="217" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">no change</text>
+<text x="412" y="217" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 1,500</text>
+<circle cx="456" cy="188" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="456" y="192" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">×</text>
+<rect x="488" y="72" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="500" y="95" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Visitors</text>
+<text x="500" y="117" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">60,000</text>
+<text x="557.4" y="117" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">a month</text>
+<text x="500" y="141" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▲ 20%</text>
+<text x="644" y="141" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 50,000</text>
+<circle cx="688" cy="112" r="10" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="688" y="116" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">+</text>
+<rect x="720" y="24" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="732" y="47" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">From search</text>
+<text x="732" y="69" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">42,000</text>
+<text x="732" y="93" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▲ 40%</text>
+<text x="876" y="93" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 30,000</text>
+<rect x="720" y="120" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="732" y="143" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">From email</text>
+<text x="732" y="165" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">18,000</text>
+<text x="732" y="189" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▼ 10%</text>
+<text x="876" y="189" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 20,000</text>
+<rect x="488" y="224" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="500" y="247" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Share that buys</text>
+<text x="500" y="269" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">2.5</text>
+<text x="532.2" y="269" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">%</text>
+<text x="500" y="293" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▼ 0.5 points</text>
+<text x="644" y="293" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 3</text>
+<rect x="256" y="328" width="168" height="80" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8" data-driver="Value of an order"/>
+<text x="268" y="351" fill="#ffffff" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Value of an order</text>
+<text x="268" y="373" fill="#ffffff" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">64</text>
+<text x="291.8" y="373" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">euro</text>
+<text x="268" y="397" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▲ 6.7%</text>
+<text x="412" y="397" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 60</text>
+<line x1="24" y1="432" x2="888" y2="432" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="458" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="108" y="446" width="16" height="16" rx="4" fill="#f6f4f2"/>
+<text x="116" y="457" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">×</text>
+<text x="132" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Multiply the parts</text>
+<rect x="276" y="446" width="16" height="16" rx="4" fill="#f6f4f2"/>
+<text x="284" y="457" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">+</text>
+<text x="300" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Add the parts</text>
+<rect x="408" y="448" width="20" height="12" rx="3" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="440" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important driver</text>
+</svg>

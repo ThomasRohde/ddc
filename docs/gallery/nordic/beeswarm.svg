@@ -1,0 +1,46 @@
+<svg viewBox="0 0 816 432" width="816" height="432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="beeswarm-title beeswarm-desc">
+<title id="beeswarm-title">Latency of one endpoint</title>
+<desc id="beeswarm-desc">Most requests are fast, but one needed almost two seconds.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="48" y1="36" x2="48" y2="308" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="48" y="327" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="0">0</text>
+<line x1="228" y1="36" x2="228" y2="308" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="228" y="327" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="500">500</text>
+<line x1="408" y1="36" x2="408" y2="308" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="408" y="327" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="1000">1,000</text>
+<line x1="588" y1="36" x2="588" y2="308" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="588" y="327" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="1500">1,500</text>
+<line x1="768" y1="36" x2="768" y2="308" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="768" y="327" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="2000">2,000</text>
+<line x1="48" y1="308" x2="768" y2="308" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="768" y="349" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">ms</text>
+<line x1="732" y1="179.5" x2="732" y2="64" stroke="#5f6875" stroke-width="2"/>
+<circle cx="87.6" cy="186" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="110"/>
+<circle cx="88.32" cy="198.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="112"/>
+<circle cx="89.4" cy="173.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="115"/>
+<circle cx="90.48" cy="211" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="118"/>
+<circle cx="91.2" cy="161" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="120"/>
+<circle cx="91.56" cy="223.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="121"/>
+<circle cx="92.64" cy="148.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="124"/>
+<circle cx="93" cy="236" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="125"/>
+<circle cx="93.36" cy="136" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="126"/>
+<circle cx="94.8" cy="248.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="130"/>
+<circle cx="95.16" cy="123.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="131"/>
+<circle cx="95.88" cy="261" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="133"/>
+<circle cx="96.6" cy="111" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="135"/>
+<circle cx="97.68" cy="273.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="138"/>
+<circle cx="98.4" cy="98.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="140"/>
+<circle cx="99.12" cy="286" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="142"/>
+<circle cx="102" cy="186" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="150"/>
+<circle cx="103.8" cy="198.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="155"/>
+<circle cx="109.2" cy="173.5" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="170"/>
+<circle cx="123.6" cy="186" r="5.5" fill="#305a76" stroke="#ffffff" stroke-width="0.75" data-value="210"/>
+<circle cx="732" cy="186" r="5.5" fill="#0077a4" stroke="#0077a4" stroke-width="0.75" data-value="1900" data-name="Cold start"/>
+<text x="732" y="60" fill="#0077a4" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-name="Cold start" data-role="label">Cold start</text>
+<text x="768" y="36" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Ten times slower than the others</text>
+<line x1="24" y1="380" x2="792" y2="380" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="406" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<circle cx="112" cy="402" r="5" fill="#305a76" stroke="#ffffff" stroke-width="0.75"/>
+<text x="132" y="406" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">One of 21 values</text>
+</svg>

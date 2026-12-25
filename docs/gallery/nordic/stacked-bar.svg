@@ -1,0 +1,42 @@
+<svg viewBox="0 0 628 432" width="628" height="432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stacked-bar-title stacked-bar-desc">
+<title id="stacked-bar-title">Cloud cost by quarter</title>
+<desc id="stacked-bar-desc">The total increases because storage increases.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="37" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">DKK thousand</text>
+<line x1="56" y1="376" x2="528" y2="376" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="46" y="380" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="56" y1="296" x2="528" y2="296" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="300" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="100">100</text>
+<line x1="56" y1="216" x2="528" y2="216" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="220" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="200">200</text>
+<line x1="56" y1="136" x2="528" y2="136" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="140" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="300">300</text>
+<line x1="56" y1="56" x2="528" y2="56" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="46" y="60" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="400">400</text>
+<rect x="92" y="216" width="96" height="160" rx="4" fill="#ffffff"/><rect x="92" y="216" width="96" height="160" rx="4" fill="rgba(48,90,118,1)" data-part="Compute" data-value="200" data-name="Q1"/>
+<text x="140" y="300" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">200</text>
+<rect x="92" y="152" width="96" height="64" rx="4" fill="#ffffff"/><rect x="92" y="152" width="96" height="64" rx="4" fill="rgba(48,90,118,0.3)" data-part="Storage" data-value="80" data-name="Q1"/>
+<text x="140" y="188" fill="#003755" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">80</text>
+<rect x="124" y="132" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="140" y="144" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">280</text>
+<text x="140" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Q1</text>
+<rect x="244" y="208" width="96" height="168" rx="4" fill="#ffffff"/><rect x="244" y="208" width="96" height="168" rx="4" fill="rgba(48,90,118,1)" data-part="Compute" data-value="210" data-name="Q2"/>
+<text x="292" y="296" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">210</text>
+<rect x="244" y="112" width="96" height="96" rx="4" fill="#ffffff"/><rect x="244" y="112" width="96" height="96" rx="4" fill="rgba(48,90,118,0.3)" data-part="Storage" data-value="120" data-name="Q2"/>
+<text x="292" y="164" fill="#003755" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">120</text>
+<rect x="276" y="92" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="292" y="104" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">330</text>
+<text x="292" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Q2</text>
+<rect x="396" y="212" width="96" height="164" rx="4" fill="#ffffff"/><rect x="396" y="212" width="96" height="164" rx="4" fill="rgba(48,90,118,1)" data-part="Compute" data-value="205" data-name="Q3"/>
+<text x="444" y="298" fill="#ffffff" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">205</text>
+<rect x="396" y="60" width="96" height="152" rx="4" fill="#ffffff"/><rect x="396" y="60" width="96" height="152" rx="4" fill="rgba(48,90,118,0.3)" data-part="Storage" data-value="190" data-name="Q3"/>
+<text x="444" y="140" fill="#003755" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">190</text>
+<rect x="428" y="40" width="32" height="15" rx="2" fill="#ffffff"/>
+<text x="444" y="52" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">395</text>
+<text x="444" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Q3</text>
+<line x1="498" y1="294" x2="536" y2="294" stroke="#5f6875" stroke-width="2"/>
+<text x="542" y="299" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Compute</text>
+<line x1="498" y1="136" x2="536" y2="136" stroke="#5f6875" stroke-width="2"/>
+<text x="542" y="141" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Storage</text>
+</svg>

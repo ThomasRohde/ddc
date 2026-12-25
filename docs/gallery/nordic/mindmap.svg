@@ -1,0 +1,37 @@
+<svg viewBox="0 0 924 260" width="924" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mindmap-title mindmap-desc">
+<title id="mindmap-title">A summer party</title>
+<desc id="mindmap-desc">All that we must think of before the party.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 565.8 59.2 C 589.3 59.2 589.3 34.9 612.8 34.9 L 612.8 37.1 C 589.3 37.1 589.3 62.8 565.8 62.8 Z M 565.8 59.2 C 589.3 59.2 589.3 59.9 612.8 59.9 L 612.8 62.1 C 589.3 62.1 589.3 62.8 565.8 62.8 Z M 565.8 59.2 C 589.3 59.2 589.3 84.9 612.8 84.9 L 612.8 87.1 C 589.3 87.1 589.3 62.8 565.8 62.8 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 659.8 139.7 C 704.9 139.7 704.9 127.9 750 127.9 L 750 130.1 C 704.9 130.1 704.9 143.3 659.8 143.3 Z M 659.8 139.7 C 704.9 139.7 704.9 152.9 750 152.9 L 750 155.1 C 704.9 155.1 704.9 143.3 659.8 143.3 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 551.76 170.95 C 582.28 170.95 582.28 140.4 612.8 140.4 L 612.8 142.6 C 582.28 142.6 582.28 174.55 551.76 174.55 Z M 551.76 170.95 C 582.28 170.95 582.28 177.9 612.8 177.9 L 612.8 180.1 C 582.28 180.1 582.28 174.55 551.76 174.55 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 551.76 170.95 C 582.28 170.95 582.28 202.9 612.8 202.9 L 612.8 205.1 C 582.28 205.1 582.28 174.55 551.76 174.55 Z" fill="#0077a4"/>
+<path d="M 450 115.5 C 479 115.5 479 59.3 508 59.3 L 508 62.7 C 479 62.7 479 124.5 450 124.5 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 450 115.5 C 479 115.5 479 171.05 508 171.05 L 508 174.45 C 479 174.45 479 124.5 450 124.5 Z" fill="#0077a4"/>
+<path d="M 202.24 37.7 C 178.74 37.7 178.74 38.4 155.24 38.4 L 155.24 40.6 C 178.74 40.6 178.74 41.3 202.24 41.3 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 232.04 106.33 C 193.64 106.33 193.64 82.03 155.24 82.03 L 155.24 84.23 C 193.64 84.23 193.64 109.93 232.04 109.93 Z M 232.04 106.33 C 193.64 106.33 193.64 107.03 155.24 107.03 L 155.24 109.23 C 193.64 109.23 193.64 109.93 232.04 109.93 Z M 232.04 106.33 C 193.64 106.33 193.64 132.03 155.24 132.03 L 155.24 134.23 C 193.64 134.23 193.64 109.93 232.04 109.93 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 218 186.83 C 186.62 186.83 186.62 175.03 155.24 175.03 L 155.24 177.23 C 186.62 177.23 186.62 190.43 218 190.43 Z M 218 186.83 C 186.62 186.83 186.62 200.03 155.24 200.03 L 155.24 202.23 C 186.62 202.23 186.62 190.43 218 190.43 Z" fill="rgba(48,90,118,0.55)"/>
+<path d="M 326 115.5 C 297 115.5 297 37.8 268 37.8 L 268 41.2 C 297 41.2 297 124.5 326 124.5 Z M 326 115.5 C 297 115.5 297 106.43 268 106.43 L 268 109.83 C 297 109.83 297 124.5 326 124.5 Z M 326 115.5 C 297 115.5 297 186.93 268 186.93 L 268 190.33 C 297 190.33 297 124.5 326 124.5 Z" fill="rgba(48,90,118,0.55)"/>
+<text x="618.8" y="41" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Invitations</text>
+<text x="618.8" y="66" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Allergies</text>
+<text x="618.8" y="91" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Children</text>
+<text x="514" y="66" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Guests</text>
+<text x="756" y="134" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Charcoal</text>
+<text x="756" y="159" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Fish and vegetables</text>
+<text x="618.8" y="146" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Grill</text>
+<text x="618.8" y="184" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Salads</text>
+<text x="618.8" y="209" fill="#0077a4" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Cake</text>
+<text x="514" y="178" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Food</text>
+<text x="149.24" y="44" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Plan for rain</text>
+<text x="262" y="44" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Weather</text>
+<text x="149.24" y="88" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Music</text>
+<text x="149.24" y="113" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Garden games</text>
+<text x="149.24" y="138" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Bonfire</text>
+<text x="262" y="113" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Fun</text>
+<text x="149.24" y="181" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Tent</text>
+<text x="149.24" y="206" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Chairs and tables</text>
+<text x="262" y="194" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Place</text>
+<rect x="312" y="94" width="152" height="52" rx="8" fill="#003755" stroke="#003755" stroke-width="1"/><text x="388" y="125" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Summer party</text>
+<text x="633.92" y="232" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Order it two weeks before</text>
+</svg>

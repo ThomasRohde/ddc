@@ -25,7 +25,7 @@ const common: Record<string, string> = {
   early: `<script>{const s=new URLSearchParams(location.search).get('style');if(${JSON.stringify(LOOKS.map(l => l.name))}.includes(s))document.documentElement.dataset.style=s}</script>`,
   fonts: `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap">`,
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap">`,
   styles: LOOKS.map(l => `<button type="button" data-pick="${l.name}" aria-pressed="${l.name === FIRST_STYLE}"><span class="dot" style="background:${l.style.palette.accent};border-color:${l.style.palette.paper}"></span>${l.label}</button>`).join(''),
 };
 const page = (file: string, out: string, parts: Record<string, string>) => {

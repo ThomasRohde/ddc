@@ -1,0 +1,44 @@
+<svg viewBox="0 0 620 484" width="620" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bar-grouped-title bar-grouped-desc">
+<title id="bar-grouped-title">Incidents by team, two years</title>
+<desc id="bar-grouped-desc">Payments improved, but search did not.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="22" y="37" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">incidents in a year</text>
+<line x1="48" y1="376" x2="592" y2="376" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="38" y="380" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
+<line x1="48" y1="269.33" x2="592" y2="269.33" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="38" y="273.33" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="5">5</text>
+<line x1="48" y1="162.67" x2="592" y2="162.67" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="38" y="166.67" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="10">10</text>
+<line x1="48" y1="56" x2="592" y2="56" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="38" y="60" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-tick="y" data-value="15">15</text>
+<rect x="78" y="77" width="64" height="299" rx="4" fill="#ffffff"/><rect x="78" y="77" width="64" height="299" rx="4" fill="rgba(48,90,118,0.3)" data-value="14" data-name="Payments"/>
+<rect x="98.5" y="57" width="23" height="15" rx="2" fill="#ffffff"/>
+<text x="110" y="69" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">14</text>
+<rect x="146" y="205" width="64" height="171" rx="4" fill="#ffffff"/><rect x="146" y="205" width="64" height="171" rx="4" fill="rgba(48,90,118,1)" data-value="8" data-name="Payments"/>
+<rect x="170.5" y="185" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="178" y="197" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">8</text>
+<text x="144" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payments</text>
+<rect x="254" y="248" width="64" height="128" rx="4" fill="#ffffff"/><rect x="254" y="248" width="64" height="128" rx="4" fill="rgba(48,90,118,0.3)" data-value="6" data-name="Accounts"/>
+<rect x="278.5" y="228" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="286" y="240" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">6</text>
+<rect x="322" y="269" width="64" height="107" rx="4" fill="#ffffff"/><rect x="322" y="269" width="64" height="107" rx="4" fill="rgba(48,90,118,1)" data-value="5" data-name="Accounts"/>
+<rect x="346.5" y="249" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="354" y="261" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">5</text>
+<text x="320" y="401" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Accounts</text>
+<rect x="430" y="291" width="64" height="85" rx="4" fill="#ffffff"/><rect x="430" y="291" width="64" height="85" rx="4" fill="rgba(48,90,118,0.3)" data-value="4" data-name="Search"/>
+<rect x="454.5" y="271" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="462" y="283" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">4</text>
+<rect x="498" y="184" width="64" height="192" rx="4" fill="#ffffff"/><rect x="498" y="184" width="64" height="192" rx="4" fill="rgba(48,90,118,1)" data-value="9" data-name="Search"/>
+<rect x="498" y="184" width="64" height="192" rx="4" fill="none" stroke="#0077a4" stroke-width="4"/>
+<rect x="522.5" y="164" width="15" height="15" rx="2" fill="#ffffff"/>
+<text x="530" y="176" fill="#0077a4" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">9</text>
+<text x="496" y="401" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Search</text>
+<text x="562" y="150" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">The only team that got worse</text>
+<line x1="24" y1="432" x2="596" y2="432" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="458" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="448" width="20" height="12" rx="3" fill="#ffffff"/><rect x="100" y="448" width="20" height="12" rx="3" fill="rgba(48,90,118,0.3)"/>
+<text x="132" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">2025</text>
+<rect x="188" y="448" width="20" height="12" rx="3" fill="#ffffff"/><rect x="188" y="448" width="20" height="12" rx="3" fill="rgba(48,90,118,1)"/>
+<text x="220" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">2026</text>
+</svg>

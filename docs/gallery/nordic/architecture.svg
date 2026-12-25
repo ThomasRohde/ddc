@@ -1,0 +1,60 @@
+<svg viewBox="0 0 1140 612" width="1140" height="612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">Payments platform</title>
+<desc id="architecture-desc">A web client calls a gateway. The gateway sends payments to the core services.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="architecture-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="architecture-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker><marker id="architecture-arrow2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polyline points="1,1 10,4.75 1,8.5" fill="none" stroke="#305a76" stroke-width="1.8"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="464" y="24" width="416" height="272" rx="16" fill="#f6f4f2"/>
+<text x="476" y="44" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Core services</text>
+<rect x="948" y="172" width="168" height="252" rx="16" fill="#f6f4f2"/>
+<text x="960" y="192" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data</text>
+<line x1="160" y1="244" x2="236" y2="244" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<line x1="372" y1="244" x2="480" y2="244" stroke="#0077a4" stroke-width="3" marker-end="url(#architecture-arrow1)"/>
+<path d="M 372,220 L 408,220 Q 416,220 416,212 L 416,192 Q 416,184 424,184 L 542,184 A 6,6 0 0 1 554,184 L 660,184 Q 668,184 668,192 L 668,212 Q 668,220 676,220 L 720,220" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<path d="M 548,208 L 548,104 Q 548,96 556,96 L 720,96" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<line x1="616" y1="244" x2="720" y2="244" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<path d="M 548,280 L 548,492 Q 548,500 556,500 L 720,500" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<path d="M 572,280 L 572,364 Q 572,372 580,372 L 964,372" fill="none" stroke="#305a76" stroke-width="1.8" stroke-dasharray="2,5" marker-end="url(#architecture-arrow2)"/>
+<line x1="864" y1="244" x2="964" y2="244" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<rect x="170" y="221" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="194" y="233" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">HTTPS</text>
+<rect x="386" y="251" width="72" height="16" rx="2" fill="#ffffff"/>
+<text x="422" y="263" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">POST /pay</text>
+<rect x="472" y="161" width="64" height="16" rx="2" fill="#ffffff"/>
+<rect x="472" y="161" width="64" height="16" rx="2" fill="#f6f4f2"/>
+<text x="504" y="173" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">GET /bal</text>
+<rect x="606" y="73" width="48" height="16" rx="2" fill="#ffffff"/>
+<rect x="606" y="73" width="48" height="16" rx="2" fill="#f6f4f2"/>
+<text x="630" y="85" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">SCORE</text>
+<rect x="644" y="251" width="40" height="16" rx="2" fill="#ffffff"/>
+<rect x="644" y="251" width="40" height="16" rx="2" fill="#f6f4f2"/>
+<text x="664" y="263" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">BOOK</text>
+<rect x="592" y="477" width="76" height="16" rx="2" fill="#ffffff"/>
+<text x="630" y="489" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">AUTHORISE</text>
+<rect x="740" y="349" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="764" y="361" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">EVENT</text>
+<rect x="886" y="221" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="910" y="233" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">WRITE</text>
+<rect x="24" y="208" width="136" height="72" rx="36" fill="#e2eff4" stroke="#e2eff4" stroke-width="1"/><text x="92" y="240" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Web client</text><text x="92" y="260" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">browser</text>
+<rect x="236" y="208" width="136" height="72" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="304" y="240" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">API gateway</text><text x="304" y="260" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">https:443</text>
+<rect x="480" y="208" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="548" y="240" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payments</text><text x="548" y="260" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">java:8080</text>
+<rect x="720" y="208" width="144" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="792" y="240" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Ledger</text><text x="792" y="260" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">java:8081</text>
+<rect x="720" y="60" width="144" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="792" y="92" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Fraud check</text><text x="792" y="112" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">python:9000</text>
+<rect x="964" y="208" width="136" height="72" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/><text x="1032" y="240" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Ledger DB</text><text x="1032" y="260" fill="#374151" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">postgres:5432</text>
+<rect x="964" y="336" width="136" height="72" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/><text x="1032" y="368" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Event bus</text><text x="1032" y="388" fill="#374151" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">kafka:9092</text>
+<rect x="720" y="464" width="144" height="72" rx="8" fill="#f6f4f2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/><text x="792" y="496" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Card network</text><text x="792" y="516" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">iso 20022</text>
+<text x="304" y="301" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">The only way in</text>
+<line x1="24" y1="560" x2="1116" y2="560" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="586" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="576" width="20" height="12" rx="6" fill="#e2eff4" stroke="#e2eff4" stroke-width="1"/>
+<text x="132" y="586" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">User or client</text>
+<rect x="244" y="576" width="20" height="12" rx="3" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<text x="276" y="586" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Service</text>
+<rect x="352" y="576" width="20" height="12" rx="3" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="384" y="586" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data</text>
+<rect x="440" y="576" width="20" height="12" rx="3" fill="#f6f4f2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="472" y="586" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">External system</text>
+<line x1="596" y1="582" x2="624" y2="582" stroke="#305a76" stroke-width="1.8" marker-end="url(#architecture-arrow)"/>
+<text x="632" y="586" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Call</text>
+<line x1="680" y1="582" x2="708" y2="582" stroke="#305a76" stroke-width="1.8" stroke-dasharray="2,5" marker-end="url(#architecture-arrow2)"/>
+<text x="716" y="586" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Event</text>
+</svg>

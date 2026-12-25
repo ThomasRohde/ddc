@@ -1,0 +1,26 @@
+<svg viewBox="0 0 800 348" width="800" height="348" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="funnel-title funnel-desc">
+<title id="funnel-title">Sign-up funnel</title>
+<desc id="funnel-desc">Most visitors leave before they verify their email address.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 168 72 L 648 72 L 508.8 108 L 307.2 108 Z" fill="rgba(48,90,118,0.10)"/>
+<text x="672" y="94" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">42% continue</text>
+<path d="M 307.2 156 L 508.8 156 L 439.2 192 L 376.8 192 Z" fill="rgba(0,119,164,0.08)"/>
+<text x="672" y="178" fill="#0077a4" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">31% continue</text>
+<path d="M 376.8 240 L 439.2 240 L 429.6 276 L 386.4 276 Z" fill="rgba(48,90,118,0.10)"/>
+<text x="672" y="262" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">69% continue</text>
+<path d="M 168 24 L 648 24 L 648 72 L 168 72 Z" fill="rgba(48,90,118,0.20)" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="54" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Visit</text>
+<text x="672" y="53" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">10,000 users</text>
+<path d="M 307.2 108 L 508.8 108 L 508.8 156 L 307.2 156 Z" fill="rgba(48,90,118,0.20)" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="138" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Start form</text>
+<text x="672" y="137" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">4,200 users</text>
+<path d="M 376.8 192 L 439.2 192 L 439.2 240 L 376.8 240 Z" fill="rgba(0,119,164,0.16)" stroke="#0077a4" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="222" fill="#0077a4" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Verify email</text>
+<text x="672" y="221" fill="#0077a4" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1,300 users</text>
+<path d="M 386.4 276 L 429.6 276 L 429.6 324 L 386.4 324 Z" fill="rgba(48,90,118,0.20)" stroke="#305a76" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="306" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">First payment</text>
+<text x="672" y="305" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">900 users</text>
+<text x="451.2" y="212" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Two of three stop</text>
+<text x="451.2" y="228" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">before this</text>
+</svg>

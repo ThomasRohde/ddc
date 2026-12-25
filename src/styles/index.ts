@@ -132,4 +132,28 @@ export const signal = extend(editorial, {
   shape: { radius: 12, bend: 12, head: 11 }, node: { width: 136, height: 72, pad: 16, maxText: 200, icon: 24, align: 'middle', tags: false },
 });
 
-export const STYLES: Record<string, Style> = Object.fromEntries([editorial, editorialDark, blueprint, signal].map(s => [s.name, s]));
+export const nordic = extend(signal, {
+  name: 'nordic', description: 'A calm look: white cards, warm grey areas, deep blue and one bright blue focus.',
+  palette: { paper: '#ffffff', surface: '#f6f4f2', ink: '#003755', muted: '#4b5563', soft: '#5f6875', accent: '#0077a4', link: '#305a76' },
+  fonts: { title: "'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif", sans: "'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif", mono: "'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" },
+  officeFonts: { title: 'Arial', sans: 'Arial', mono: 'Arial' }, em: { title: 0.6, sans: 0.6, mono: 0.6 },
+  webFonts: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+  text: { title: { size: 32, weight: 500, tracking: -0.01 }, eyebrow: { weight: 500, color: 'accent' }, body: { color: '#222222' }, figure: { weight: 700, tracking: -0.02 } },
+  boxes: {
+    input: { fill: '#e2eff4', stroke: '#e2eff4' }, service: { fill: 'paper', stroke: '#5c7f96', width: 1.5, name: 'ink', sub: 'muted' }, store: { fill: '#c3e0eb', stroke: '#c3e0eb', name: 'ink', sub: '#374151' },
+    managed: { fill: '#c3e0eb', stroke: '#5c7f96', width: 1.5, name: 'ink', sub: '#374151' }, external: { fill: 'surface', stroke: '#6b7280', width: 1.5, dash: '6,4' }, security: { fill: 'paper', stroke: 'ink', width: 2.5 },
+    endpoint: { fill: 'paper', stroke: '#5c7f96', width: 1.5, dash: '3,3' }, step: { fill: 'paper', stroke: '#5c7f96', width: 1.5 }, zone: { fill: 'surface', radius: 16 },
+    phase: { fill: 'surface', radius: 8 }, network: { fill: 'surface', stroke: '#d1d5db' }, compartment: { fill: 'surface', stroke: '#d1d5db' },
+    backdrop: { fill: 'surface', radius: 8 }, increase: { fill: '#8fa8b9', stroke: '#8fa8b9', name: 'ink', sub: 'ink', focal: { name: '#ffffff', sub: '#ffffff' } }, decrease: { fill: 'paper', stroke: '#5c7f96', width: 2 },
+    task: { fill: '#8fa8b9', stroke: '#8fa8b9', radius: 4 }, table: { fill: 'paper', stroke: '#5c7f96', width: 1.5 }, header: { fill: '#e2eff4' },
+    molecule: { fill: '#c3e0eb', stroke: '#c3e0eb', name: 'ink', sub: '#374151' }, protein: { radius: 8 }, process: { radius: 4 },
+    bead: { fill: '#c3e0eb', stroke: '#c3e0eb', name: 'ink', sub: '#374151' }, card: { radius: 8 }, problem: { fill: '#fbe9e8', stroke: '#b3261e', width: 2 },
+  },
+  lines: { flow: { stroke: '#305a76', width: 1.8 }, return: { stroke: '#305a76', width: 1.8 }, async: { stroke: '#305a76', width: 1.8 } },
+  series: ['#003755', '#5c7f96', '#b5731e', '#2e7d4f', '#6b7280'],
+  tones: ['#003755', '#5c7f96', '#8fa8b9', '#305a76', '#c3d2db', '#c3e0eb'],
+  focal: { box: { fill: 'accent', stroke: 'accent', name: '#ffffff', sub: '#ffffff' }, line: { stroke: 'accent', width: 3 }, text: 'accent' }, optional: { fill: 'paper', stroke: '#6b7280', width: 1.5 },
+  shape: { radius: 8, bend: 8, head: 10 },
+});
+
+export const STYLES: Record<string, Style> = Object.fromEntries([editorial, editorialDark, blueprint, signal, nordic].map(s => [s.name, s]));

@@ -1,0 +1,78 @@
+<svg viewBox="0 0 780 516" width="780" height="516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="medallion-title medallion-desc">
+<title id="medallion-title">Survey data tiers</title>
+<desc id="medallion-desc">Survey data becomes cleaner in each tier and ends in an archive.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="medallion-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="medallion-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker><marker id="medallion-arrow2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polyline points="1,1 10,4.75 1,8.5" fill="none" stroke="#305a76" stroke-width="1.8"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 122,72 A 80,44 0 0 1 282,72" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#medallion-arrow)"/>
+<rect x="162" y="42" width="80" height="16" rx="2" fill="#ffffff"/>
+<text x="202" y="54" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">REMOVE PII</text>
+<path d="M 310,72 A 80,44 0 0 1 470,72" fill="none" stroke="#0077a4" stroke-width="3" marker-end="url(#medallion-arrow1)"/>
+<rect x="350" y="42" width="80" height="16" rx="2" fill="#ffffff"/>
+<text x="390" y="54" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">AGGREGATE</text>
+<path d="M 498,72 A 80,44 0 0 1 658,72" fill="none" stroke="#305a76" stroke-width="1.8" stroke-dasharray="2,5" marker-end="url(#medallion-arrow2)"/>
+<rect x="532" y="42" width="92" height="16" rx="2" fill="#ffffff"/>
+<text x="578" y="54" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">AFTER 1 YEAR</text>
+<rect x="24" y="72" width="168" height="283" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<path d="M 25,136 V 81 A 8,8 0 0 1 33,73 H 183 A 8,8 0 0 1 191,81 V 136 Z" fill="#e2eff4"/>
+<text x="108" y="99" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Raw</text>
+<text x="108" y="120" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">raw-bucket</text>
+<line x1="24" y1="136" x2="192" y2="136" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="38" y="156" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tool</text>
+<text x="38" y="173" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">NiFi</text>
+<line x1="24" y1="184" x2="192" y2="184" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="38" y="205" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Format</text>
+<text x="38" y="222" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">CSV</text>
+<line x1="24" y1="233" x2="192" y2="233" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="38" y="254" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Writer</text>
+<text x="38" y="271" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data engineer</text>
+<line x1="24" y1="282" x2="192" y2="282" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="38" y="303" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Examples</text>
+<text x="38" y="320" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Q1 dump</text>
+<text x="38" y="337" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">original export</text>
+<rect x="212" y="72" width="168" height="283" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<path d="M 213,136 V 81 A 8,8 0 0 1 221,73 H 371 A 8,8 0 0 1 379,81 V 136 Z" fill="#e2eff4"/>
+<text x="296" y="99" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Clean</text>
+<text x="296" y="120" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">clean-bucket</text>
+<line x1="212" y1="136" x2="380" y2="136" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="226" y="156" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tool</text>
+<text x="226" y="173" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Trino</text>
+<line x1="212" y1="184" x2="380" y2="184" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="226" y="205" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Format</text>
+<text x="226" y="222" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Iceberg</text>
+<line x1="212" y1="233" x2="380" y2="233" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="226" y="254" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Writer</text>
+<text x="226" y="271" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data engineer</text>
+<line x1="212" y1="282" x2="380" y2="282" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<rect x="400" y="72" width="168" height="283" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<path d="M 401,136 V 81 A 8,8 0 0 1 409,73 H 559 A 8,8 0 0 1 567,81 V 136 Z" fill="#0077a4"/>
+<text x="484" y="99" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Indicators</text>
+<text x="484" y="120" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">gold-bucket</text>
+<line x1="400" y1="136" x2="568" y2="136" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="414" y="156" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tool</text>
+<text x="414" y="173" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Trino</text>
+<line x1="400" y1="184" x2="568" y2="184" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="400" y1="233" x2="568" y2="233" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="414" y="254" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Writer</text>
+<text x="414" y="271" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data scientist</text>
+<line x1="400" y1="282" x2="568" y2="282" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<rect x="588" y="72" width="168" height="283" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,5"/>
+<path d="M 589,136 V 81 A 8,8 0 0 1 597,73 H 747 A 8,8 0 0 1 755,81 V 136 Z" fill="#e2eff4"/>
+<text x="672" y="99" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Archive</text>
+<text x="672" y="120" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">cold-bucket</text>
+<line x1="588" y1="136" x2="756" y2="136" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="602" y="156" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tool</text>
+<text x="602" y="173" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">MinIO lifecycle</text>
+<line x1="588" y1="184" x2="756" y2="184" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="588" y1="233" x2="756" y2="233" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<line x1="588" y1="282" x2="756" y2="282" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<rect x="24" y="395" width="732" height="44" rx="10" fill="#f6f4f2"/>
+<text x="38" y="421" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">SQL</text>
+<text x="82.84" y="422" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Trino INSERT INTO ... SELECT</text>
+<text x="484" y="376" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Open to all analysts</text>
+<line x1="24" y1="464" x2="756" y2="464" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="490" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="480" width="20" height="12" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="132" y="490" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Archive</text>
+<line x1="204" y1="486" x2="232" y2="486" stroke="#305a76" stroke-width="1.8" stroke-dasharray="2,5" marker-end="url(#medallion-arrow2)"/>
+<text x="240" y="490" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Moves later</text>
+</svg>

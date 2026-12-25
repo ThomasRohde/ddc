@@ -1,0 +1,80 @@
+<svg viewBox="0 0 912 560" width="912" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="recipe-title recipe-desc">
+<title id="recipe-title">Lasagne</title>
+<desc id="recipe-desc">Two sauces can cook at the same time. Read from the top left to the bottom right.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="24" width="861" height="36" rx="8" fill="#e2eff4"/>
+<text x="38" y="47" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Heat the oven to 200 °C</text>
+<rect x="24" y="68" width="261" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="89" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Olive oil</text>
+<text x="271" y="89" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">2 tablespoons</text>
+<rect x="24" y="104" width="261" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="125" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Onion, chopped</text>
+<text x="271" y="125" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">1</text>
+<rect x="24" y="140" width="361" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="161" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Minced beef</text>
+<text x="271" y="161" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">500 g</text>
+<rect x="24" y="176" width="461" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="197" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Chopped tomatoes</text>
+<text x="271" y="197" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">800 g</text>
+<rect x="24" y="212" width="261" height="49" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="241" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Butter</text>
+<text x="271" y="241" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">50 g</text>
+<rect x="24" y="264" width="361" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="285" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Flour</text>
+<text x="271" y="285" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">50 g</text>
+<rect x="24" y="300" width="461" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="321" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Milk</text>
+<text x="271" y="321" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">600 ml</text>
+<rect x="24" y="336" width="561" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="357" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Lasagne sheets</text>
+<text x="271" y="357" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">12</text>
+<rect x="24" y="372" width="661" height="33" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="38" y="393" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Grated cheese</text>
+<text x="271" y="393" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">100 g</text>
+<rect x="288" y="68" width="97" height="69" rx="6" fill="#ffffff"/><rect x="288" y="68" width="97" height="69" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="336.5" y="98" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Fry</text>
+<text x="336.5" y="117" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">5 min</text>
+<rect x="388" y="68" width="97" height="105" rx="6" fill="#ffffff"/><rect x="388" y="68" width="97" height="105" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="436.5" y="116" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Brown</text>
+<text x="436.5" y="135" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">8 min</text>
+<rect x="488" y="68" width="97" height="141" rx="6" fill="#0077a4"/>
+<text x="536.5" y="134" fill="#ffffff" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Simmer</text>
+<text x="536.5" y="153" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">30 min</text>
+<rect x="288" y="212" width="97" height="49" rx="6" fill="#ffffff"/><rect x="288" y="212" width="97" height="49" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="336.5" y="232" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Melt</text>
+<text x="336.5" y="251" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2 min</text>
+<rect x="388" y="212" width="97" height="85" rx="6" fill="#ffffff"/><rect x="388" y="212" width="97" height="85" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="436.5" y="250" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Stir</text>
+<text x="436.5" y="269" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">2 min</text>
+<rect x="488" y="212" width="97" height="121" rx="6" fill="#ffffff"/><rect x="488" y="212" width="97" height="121" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="536.5" y="252" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Whisk</text>
+<text x="536.5" y="268" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">until</text>
+<text x="536.5" y="284" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">thick</text>
+<text x="536.5" y="303" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">6 min</text>
+<rect x="588" y="68" width="97" height="301" rx="6" fill="#ffffff"/><rect x="588" y="68" width="97" height="301" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="636.5" y="206" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Put in</text>
+<text x="636.5" y="222" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">layers</text>
+<text x="636.5" y="241" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">10 min</text>
+<rect x="688" y="68" width="97" height="337" rx="6" fill="#ffffff"/><rect x="688" y="68" width="97" height="337" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="736.5" y="232" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Put on top</text>
+<text x="736.5" y="251" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">1 min</text>
+<rect x="788" y="68" width="97" height="337" rx="6" fill="#ffffff"/><rect x="788" y="68" width="97" height="337" rx="6" fill="rgba(48,90,118,0.08)"/>
+<text x="836.5" y="232" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Bake</text>
+<text x="836.5" y="251" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">40 min</text>
+<line x1="24" y1="429" x2="885" y2="429" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="453" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Serves</text>
+<text x="24" y="475" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">6</text>
+<text x="311" y="453" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Shortest time</text>
+<text x="311" y="475" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1 h 34 min</text>
+<text x="598" y="453" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">One step at a time</text>
+<text x="598" y="475" fill="#003755" font-size="18" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1 h 44 min</text>
+<line x1="24" y1="508" x2="888" y2="508" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="534" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="524" width="20" height="12" rx="3" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<text x="132" y="534" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">What you need</text>
+<rect x="248" y="524" width="20" height="12" rx="3" fill="#ffffff"/><rect x="248" y="524" width="20" height="12" rx="3" fill="rgba(48,90,118,0.08)"/>
+<text x="280" y="534" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Step: do this with all that is on its left</text>
+<rect x="540" y="524" width="20" height="12" rx="3" fill="#0077a4"/>
+<text x="572" y="534" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important step</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg viewBox="0 0 680 284" width="680" height="284" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="railroad-title railroad-desc">
+<title id="railroad-title">An arrow in ddc</title>
+<desc id="railroad-desc">The words of an arrow line in an architecture diagram.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="34" y1="40" x2="58" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="102" y1="40" x2="120" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="165" y1="40" x2="183" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="227" y1="40" x2="245" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="245" y1="40" x2="311" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="311" y1="40" x2="376" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 245,40 L 251,40 Q 257,40 257,46 L 257,68 Q 257,74 263,74 L 269,74" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 352,74 L 358,74 Q 364,74 364,68 L 364,46 Q 364,40 370,40 L 376,40" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<line x1="376" y1="40" x2="394" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="394" y1="40" x2="506" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<line x1="506" y1="40" x2="617" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 394,40 L 400,40 Q 406,40 406,46 L 406,68 Q 406,74 412,74 L 418,74" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 593,74 L 599,74 Q 605,74 605,68 L 605,46 Q 605,40 611,40 L 617,40" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<line x1="418" y1="74" x2="442" y2="74" stroke="#305a76" stroke-width="1.8"/>
+<line x1="569" y1="74" x2="593" y2="74" stroke="#305a76" stroke-width="1.8"/>
+<line x1="442" y1="74" x2="471" y2="74" stroke="#305a76" stroke-width="1.8"/>
+<line x1="541" y1="74" x2="569" y2="74" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 442,74 L 448,74 Q 454,74 454,80 L 454,114 Q 454,120 460,120 L 466,120" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 545,120 L 551,120 Q 557,120 557,114 L 557,80 Q 557,74 563,74 L 569,74" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 442,74 L 448,74 Q 454,74 454,80 L 454,158 Q 454,166 462,166 L 471,166" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 541,166 L 549,166 Q 557,166 557,158 L 557,80 Q 557,74 563,74 L 569,74" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<path d="M 569,74 L 575,74 Q 581,74 581,80 L 581,190 Q 581,198 573,198 L 438,198 Q 430,198 430,190 L 430,80 Q 430,74 436,74 L 442,74" fill="none" stroke="#305a76" stroke-width="1.8"/>
+<line x1="617" y1="40" x2="640" y2="40" stroke="#305a76" stroke-width="1.8"/>
+<rect x="58" y="24" width="44" height="32" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/>
+<text x="80" y="45" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">id</text>
+<rect x="120" y="24" width="45" height="32" rx="16" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="142.5" y="45" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">-&gt;</text>
+<rect x="183" y="24" width="44" height="32" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/>
+<text x="205" y="45" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">id</text>
+<rect x="269" y="58" width="83" height="32" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/>
+<text x="310.5" y="79" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">&quot;label&quot;</text>
+<rect x="471" y="58" width="70" height="32" rx="16" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="506" y="79" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">async</text>
+<rect x="466" y="104" width="79" height="32" rx="16" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="505.5" y="125" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">return</text>
+<rect x="471" y="150" width="70" height="32" rx="16" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="506" y="171" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">focal</text>
+<path d="M 500.5 198 L 509.5 194 L 509.5 202 Z" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="647" cy="40" r="7" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="647" cy="40" r="3.5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="30" cy="40" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<line x1="24" y1="232" x2="656" y2="232" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="258" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="248" width="20" height="12" rx="6" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="132" y="258" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Write this text</text>
+<rect x="248" y="248" width="20" height="12" rx="3" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/>
+<text x="280" y="258" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Put your own value here</text>
+</svg>

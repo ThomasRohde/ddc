@@ -22,6 +22,10 @@ Source: [`arc-diagram.dd`](../../examples/arc-diagram.dd)
 
 ![arc-diagram in the signal style](signal/arc-diagram.svg)
 
+**nordic**
+
+![arc-diagram in the nordic style](nordic/arc-diagram.svg)
+
 ## architecture-delta
 
 Source: [`architecture-delta.dd`](../../examples/architecture-delta.dd)
@@ -41,6 +45,10 @@ Source: [`architecture-delta.dd`](../../examples/architecture-delta.dd)
 **signal**
 
 ![architecture-delta in the signal style](signal/architecture-delta.svg)
+
+**nordic**
+
+![architecture-delta in the nordic style](nordic/architecture-delta.svg)
 
 ## architecture
 
@@ -62,6 +70,10 @@ Source: [`architecture.dd`](../../examples/architecture.dd)
 
 ![architecture in the signal style](signal/architecture.svg)
 
+**nordic**
+
+![architecture in the nordic style](nordic/architecture.svg)
+
 ## authority
 
 Source: [`authority.dd`](../../examples/authority.dd)
@@ -81,6 +93,10 @@ Source: [`authority.dd`](../../examples/authority.dd)
 **signal**
 
 ![authority in the signal style](signal/authority.svg)
+
+**nordic**
+
+![authority in the nordic style](nordic/authority.svg)
 
 ## axonometric-plan
 
@@ -102,6 +118,10 @@ Source: [`axonometric-plan.dd`](../../examples/axonometric-plan.dd)
 
 ![axonometric-plan in the signal style](signal/axonometric-plan.svg)
 
+**nordic**
+
+![axonometric-plan in the nordic style](nordic/axonometric-plan.svg)
+
 ## bar-grouped
 
 Source: [`bar-grouped.dd`](../../examples/bar-grouped.dd)
@@ -121,6 +141,10 @@ Source: [`bar-grouped.dd`](../../examples/bar-grouped.dd)
 **signal**
 
 ![bar-grouped in the signal style](signal/bar-grouped.svg)
+
+**nordic**
+
+![bar-grouped in the nordic style](nordic/bar-grouped.svg)
 
 ## bar
 
@@ -142,6 +166,10 @@ Source: [`bar.dd`](../../examples/bar.dd)
 
 ![bar in the signal style](signal/bar.svg)
 
+**nordic**
+
+![bar in the nordic style](nordic/bar.svg)
+
 ## beeswarm
 
 Source: [`beeswarm.dd`](../../examples/beeswarm.dd)
@@ -161,6 +189,10 @@ Source: [`beeswarm.dd`](../../examples/beeswarm.dd)
 **signal**
 
 ![beeswarm in the signal style](signal/beeswarm.svg)
+
+**nordic**
+
+![beeswarm in the nordic style](nordic/beeswarm.svg)
 
 ## box-plot
 
@@ -182,6 +214,10 @@ Source: [`box-plot.dd`](../../examples/box-plot.dd)
 
 ![box-plot in the signal style](signal/box-plot.svg)
 
+**nordic**
+
+![box-plot in the nordic style](nordic/box-plot.svg)
+
 ## bubble
 
 Source: [`bubble.dd`](../../examples/bubble.dd)
@@ -201,6 +237,10 @@ Source: [`bubble.dd`](../../examples/bubble.dd)
 **signal**
 
 ![bubble in the signal style](signal/bubble.svg)
+
+**nordic**
+
+![bubble in the nordic style](nordic/bubble.svg)
 
 ## bump
 
@@ -222,6 +262,10 @@ Source: [`bump.dd`](../../examples/bump.dd)
 
 ![bump in the signal style](signal/bump.svg)
 
+**nordic**
+
+![bump in the nordic style](nordic/bump.svg)
+
 ## calendar
 
 Source: [`calendar.dd`](../../examples/calendar.dd)
@@ -241,6 +285,10 @@ Source: [`calendar.dd`](../../examples/calendar.dd)
 **signal**
 
 ![calendar in the signal style](signal/calendar.svg)
+
+**nordic**
+
+![calendar in the nordic style](nordic/calendar.svg)
 
 ## capability-map
 
@@ -262,6 +310,10 @@ Source: [`capability-map.dd`](../../examples/capability-map.dd)
 
 ![capability-map in the signal style](signal/capability-map.svg)
 
+**nordic**
+
+![capability-map in the nordic style](nordic/capability-map.svg)
+
 ## causal-loop
 
 Source: [`causal-loop.dd`](../../examples/causal-loop.dd)
@@ -281,6 +333,10 @@ Source: [`causal-loop.dd`](../../examples/causal-loop.dd)
 **signal**
 
 ![causal-loop in the signal style](signal/causal-loop.svg)
+
+**nordic**
+
+![causal-loop in the nordic style](nordic/causal-loop.svg)
 
 ## comparison
 
@@ -302,6 +358,10 @@ Source: [`comparison.dd`](../../examples/comparison.dd)
 
 ![comparison in the signal style](signal/comparison.svg)
 
+**nordic**
+
+![comparison in the nordic style](nordic/comparison.svg)
+
 ## containment
 
 Source: [`containment.dd`](../../examples/containment.dd)
@@ -321,6 +381,10 @@ Source: [`containment.dd`](../../examples/containment.dd)
 **signal**
 
 ![containment in the signal style](signal/containment.svg)
+
+**nordic**
+
+![containment in the nordic style](nordic/containment.svg)
 
 ## data-flow
 
@@ -342,6 +406,10 @@ Source: [`data-flow.dd`](../../examples/data-flow.dd)
 
 ![data-flow in the signal style](signal/data-flow.svg)
 
+**nordic**
+
+![data-flow in the nordic style](nordic/data-flow.svg)
+
 ## db-schema
 
 Source: [`db-schema.dd`](../../examples/db-schema.dd)
@@ -361,6 +429,10 @@ Source: [`db-schema.dd`](../../examples/db-schema.dd)
 **signal**
 
 ![db-schema in the signal style](signal/db-schema.svg)
+
+**nordic**
+
+![db-schema in the nordic style](nordic/db-schema.svg)
 
 ## decision-table
 
@@ -382,6 +454,10 @@ Source: [`decision-table.dd`](../../examples/decision-table.dd)
 
 ![decision-table in the signal style](signal/decision-table.svg)
 
+**nordic**
+
+![decision-table in the nordic style](nordic/decision-table.svg)
+
 ## decision-tree
 
 Source: [`decision-tree.dd`](../../examples/decision-tree.dd)
@@ -401,6 +477,10 @@ Source: [`decision-tree.dd`](../../examples/decision-tree.dd)
 **signal**
 
 ![decision-tree in the signal style](signal/decision-tree.svg)
+
+**nordic**
+
+![decision-tree in the nordic style](nordic/decision-tree.svg)
 
 ## dependency
 
@@ -422,6 +502,10 @@ Source: [`dependency.dd`](../../examples/dependency.dd)
 
 ![dependency in the signal style](signal/dependency.svg)
 
+**nordic**
+
+![dependency in the nordic style](nordic/dependency.svg)
+
 ## deployment
 
 Source: [`deployment.dd`](../../examples/deployment.dd)
@@ -441,6 +525,10 @@ Source: [`deployment.dd`](../../examples/deployment.dd)
 **signal**
 
 ![deployment in the signal style](signal/deployment.svg)
+
+**nordic**
+
+![deployment in the nordic style](nordic/deployment.svg)
 
 ## dp-integration
 
@@ -462,6 +550,10 @@ Source: [`dp-integration.dd`](../../examples/dp-integration.dd)
 
 ![dp-integration in the signal style](signal/dp-integration.svg)
 
+**nordic**
+
+![dp-integration in the nordic style](nordic/dp-integration.svg)
+
 ## dp-security-matrix
 
 Source: [`dp-security-matrix.dd`](../../examples/dp-security-matrix.dd)
@@ -481,6 +573,10 @@ Source: [`dp-security-matrix.dd`](../../examples/dp-security-matrix.dd)
 **signal**
 
 ![dp-security-matrix in the signal style](signal/dp-security-matrix.svg)
+
+**nordic**
+
+![dp-security-matrix in the nordic style](nordic/dp-security-matrix.svg)
 
 ## driver-tree
 
@@ -502,6 +598,10 @@ Source: [`driver-tree.dd`](../../examples/driver-tree.dd)
 
 ![driver-tree in the signal style](signal/driver-tree.svg)
 
+**nordic**
+
+![driver-tree in the nordic style](nordic/driver-tree.svg)
+
 ## dumbbell
 
 Source: [`dumbbell.dd`](../../examples/dumbbell.dd)
@@ -521,6 +621,10 @@ Source: [`dumbbell.dd`](../../examples/dumbbell.dd)
 **signal**
 
 ![dumbbell in the signal style](signal/dumbbell.svg)
+
+**nordic**
+
+![dumbbell in the nordic style](nordic/dumbbell.svg)
 
 ## er
 
@@ -542,6 +646,10 @@ Source: [`er.dd`](../../examples/er.dd)
 
 ![er in the signal style](signal/er.svg)
 
+**nordic**
+
+![er in the nordic style](nordic/er.svg)
+
 ## event-modeling
 
 Source: [`event-modeling.dd`](../../examples/event-modeling.dd)
@@ -561,6 +669,10 @@ Source: [`event-modeling.dd`](../../examples/event-modeling.dd)
 **signal**
 
 ![event-modeling in the signal style](signal/event-modeling.svg)
+
+**nordic**
+
+![event-modeling in the nordic style](nordic/event-modeling.svg)
 
 ## exploded
 
@@ -582,6 +694,10 @@ Source: [`exploded.dd`](../../examples/exploded.dd)
 
 ![exploded in the signal style](signal/exploded.svg)
 
+**nordic**
+
+![exploded in the nordic style](nordic/exploded.svg)
+
 ## file-tree
 
 Source: [`file-tree.dd`](../../examples/file-tree.dd)
@@ -601,6 +717,10 @@ Source: [`file-tree.dd`](../../examples/file-tree.dd)
 **signal**
 
 ![file-tree in the signal style](signal/file-tree.svg)
+
+**nordic**
+
+![file-tree in the nordic style](nordic/file-tree.svg)
 
 ## fishbone
 
@@ -622,6 +742,10 @@ Source: [`fishbone.dd`](../../examples/fishbone.dd)
 
 ![fishbone in the signal style](signal/fishbone.svg)
 
+**nordic**
+
+![fishbone in the nordic style](nordic/fishbone.svg)
+
 ## flowchart
 
 Source: [`flowchart.dd`](../../examples/flowchart.dd)
@@ -641,6 +765,10 @@ Source: [`flowchart.dd`](../../examples/flowchart.dd)
 **signal**
 
 ![flowchart in the signal style](signal/flowchart.svg)
+
+**nordic**
+
+![flowchart in the nordic style](nordic/flowchart.svg)
 
 ## funnel
 
@@ -662,6 +790,10 @@ Source: [`funnel.dd`](../../examples/funnel.dd)
 
 ![funnel in the signal style](signal/funnel.svg)
 
+**nordic**
+
+![funnel in the nordic style](nordic/funnel.svg)
+
 ## gantt
 
 Source: [`gantt.dd`](../../examples/gantt.dd)
@@ -681,6 +813,10 @@ Source: [`gantt.dd`](../../examples/gantt.dd)
 **signal**
 
 ![gantt in the signal style](signal/gantt.svg)
+
+**nordic**
+
+![gantt in the nordic style](nordic/gantt.svg)
 
 ## git-graph
 
@@ -702,6 +838,10 @@ Source: [`git-graph.dd`](../../examples/git-graph.dd)
 
 ![git-graph in the signal style](signal/git-graph.svg)
 
+**nordic**
+
+![git-graph in the nordic style](nordic/git-graph.svg)
+
 ## heatmap
 
 Source: [`heatmap.dd`](../../examples/heatmap.dd)
@@ -721,6 +861,10 @@ Source: [`heatmap.dd`](../../examples/heatmap.dd)
 **signal**
 
 ![heatmap in the signal style](signal/heatmap.svg)
+
+**nordic**
+
+![heatmap in the nordic style](nordic/heatmap.svg)
 
 ## high-level
 
@@ -742,6 +886,10 @@ Source: [`high-level.dd`](../../examples/high-level.dd)
 
 ![high-level in the signal style](signal/high-level.svg)
 
+**nordic**
+
+![high-level in the nordic style](nordic/high-level.svg)
+
 ## it-state
 
 Source: [`it-state.dd`](../../examples/it-state.dd)
@@ -761,6 +909,10 @@ Source: [`it-state.dd`](../../examples/it-state.dd)
 **signal**
 
 ![it-state in the signal style](signal/it-state.svg)
+
+**nordic**
+
+![it-state in the nordic style](nordic/it-state.svg)
 
 ## journey
 
@@ -782,6 +934,10 @@ Source: [`journey.dd`](../../examples/journey.dd)
 
 ![journey in the signal style](signal/journey.svg)
 
+**nordic**
+
+![journey in the nordic style](nordic/journey.svg)
+
 ## kanban
 
 Source: [`kanban.dd`](../../examples/kanban.dd)
@@ -801,6 +957,10 @@ Source: [`kanban.dd`](../../examples/kanban.dd)
 **signal**
 
 ![kanban in the signal style](signal/kanban.svg)
+
+**nordic**
+
+![kanban in the nordic style](nordic/kanban.svg)
 
 ## layers
 
@@ -822,6 +982,10 @@ Source: [`layers.dd`](../../examples/layers.dd)
 
 ![layers in the signal style](signal/layers.svg)
 
+**nordic**
+
+![layers in the nordic style](nordic/layers.svg)
+
 ## line
 
 Source: [`line.dd`](../../examples/line.dd)
@@ -841,6 +1005,10 @@ Source: [`line.dd`](../../examples/line.dd)
 **signal**
 
 ![line in the signal style](signal/line.svg)
+
+**nordic**
+
+![line in the nordic style](nordic/line.svg)
 
 ## loop
 
@@ -862,6 +1030,10 @@ Source: [`loop.dd`](../../examples/loop.dd)
 
 ![loop in the signal style](signal/loop.svg)
 
+**nordic**
+
+![loop in the nordic style](nordic/loop.svg)
+
 ## marimekko
 
 Source: [`marimekko.dd`](../../examples/marimekko.dd)
@@ -881,6 +1053,10 @@ Source: [`marimekko.dd`](../../examples/marimekko.dd)
 **signal**
 
 ![marimekko in the signal style](signal/marimekko.svg)
+
+**nordic**
+
+![marimekko in the nordic style](nordic/marimekko.svg)
 
 ## medallion
 
@@ -902,6 +1078,10 @@ Source: [`medallion.dd`](../../examples/medallion.dd)
 
 ![medallion in the signal style](signal/medallion.svg)
 
+**nordic**
+
+![medallion in the nordic style](nordic/medallion.svg)
+
 ## mindmap
 
 Source: [`mindmap.dd`](../../examples/mindmap.dd)
@@ -921,6 +1101,10 @@ Source: [`mindmap.dd`](../../examples/mindmap.dd)
 **signal**
 
 ![mindmap in the signal style](signal/mindmap.svg)
+
+**nordic**
+
+![mindmap in the nordic style](nordic/mindmap.svg)
 
 ## nested
 
@@ -942,6 +1126,10 @@ Source: [`nested.dd`](../../examples/nested.dd)
 
 ![nested in the signal style](signal/nested.svg)
 
+**nordic**
+
+![nested in the nordic style](nordic/nested.svg)
+
 ## network
 
 Source: [`network.dd`](../../examples/network.dd)
@@ -961,6 +1149,10 @@ Source: [`network.dd`](../../examples/network.dd)
 **signal**
 
 ![network in the signal style](signal/network.svg)
+
+**nordic**
+
+![network in the nordic style](nordic/network.svg)
 
 ## org-chart
 
@@ -982,6 +1174,10 @@ Source: [`org-chart.dd`](../../examples/org-chart.dd)
 
 ![org-chart in the signal style](signal/org-chart.svg)
 
+**nordic**
+
+![org-chart in the nordic style](nordic/org-chart.svg)
+
 ## packet-structure
 
 Source: [`packet-structure.dd`](../../examples/packet-structure.dd)
@@ -1001,6 +1197,10 @@ Source: [`packet-structure.dd`](../../examples/packet-structure.dd)
 **signal**
 
 ![packet-structure in the signal style](signal/packet-structure.svg)
+
+**nordic**
+
+![packet-structure in the nordic style](nordic/packet-structure.svg)
 
 ## polar
 
@@ -1022,6 +1222,10 @@ Source: [`polar.dd`](../../examples/polar.dd)
 
 ![polar in the signal style](signal/polar.svg)
 
+**nordic**
+
+![polar in the nordic style](nordic/polar.svg)
+
 ## procedure-chart
 
 Source: [`procedure-chart.dd`](../../examples/procedure-chart.dd)
@@ -1041,6 +1245,10 @@ Source: [`procedure-chart.dd`](../../examples/procedure-chart.dd)
 **signal**
 
 ![procedure-chart in the signal style](signal/procedure-chart.svg)
+
+**nordic**
+
+![procedure-chart in the nordic style](nordic/procedure-chart.svg)
 
 ## process
 
@@ -1062,6 +1270,10 @@ Source: [`process.dd`](../../examples/process.dd)
 
 ![process in the signal style](signal/process.svg)
 
+**nordic**
+
+![process in the nordic style](nordic/process.svg)
+
 ## pyramid
 
 Source: [`pyramid.dd`](../../examples/pyramid.dd)
@@ -1081,6 +1293,10 @@ Source: [`pyramid.dd`](../../examples/pyramid.dd)
 **signal**
 
 ![pyramid in the signal style](signal/pyramid.svg)
+
+**nordic**
+
+![pyramid in the nordic style](nordic/pyramid.svg)
 
 ## quadrant
 
@@ -1102,6 +1318,10 @@ Source: [`quadrant.dd`](../../examples/quadrant.dd)
 
 ![quadrant in the signal style](signal/quadrant.svg)
 
+**nordic**
+
+![quadrant in the nordic style](nordic/quadrant.svg)
+
 ## raci
 
 Source: [`raci.dd`](../../examples/raci.dd)
@@ -1121,6 +1341,10 @@ Source: [`raci.dd`](../../examples/raci.dd)
 **signal**
 
 ![raci in the signal style](signal/raci.svg)
+
+**nordic**
+
+![raci in the nordic style](nordic/raci.svg)
 
 ## radar
 
@@ -1142,6 +1366,10 @@ Source: [`radar.dd`](../../examples/radar.dd)
 
 ![radar in the signal style](signal/radar.svg)
 
+**nordic**
+
+![radar in the nordic style](nordic/radar.svg)
+
 ## railroad
 
 Source: [`railroad.dd`](../../examples/railroad.dd)
@@ -1161,6 +1389,10 @@ Source: [`railroad.dd`](../../examples/railroad.dd)
 **signal**
 
 ![railroad in the signal style](signal/railroad.svg)
+
+**nordic**
+
+![railroad in the nordic style](nordic/railroad.svg)
 
 ## recipe
 
@@ -1182,6 +1414,10 @@ Source: [`recipe.dd`](../../examples/recipe.dd)
 
 ![recipe in the signal style](signal/recipe.svg)
 
+**nordic**
+
+![recipe in the nordic style](nordic/recipe.svg)
+
 ## requirement-traceability
 
 Source: [`requirement-traceability.dd`](../../examples/requirement-traceability.dd)
@@ -1201,6 +1437,10 @@ Source: [`requirement-traceability.dd`](../../examples/requirement-traceability.
 **signal**
 
 ![requirement-traceability in the signal style](signal/requirement-traceability.svg)
+
+**nordic**
+
+![requirement-traceability in the nordic style](nordic/requirement-traceability.svg)
 
 ## ridgeline
 
@@ -1222,6 +1462,10 @@ Source: [`ridgeline.dd`](../../examples/ridgeline.dd)
 
 ![ridgeline in the signal style](signal/ridgeline.svg)
 
+**nordic**
+
+![ridgeline in the nordic style](nordic/ridgeline.svg)
+
 ## route-strip
 
 Source: [`route-strip.dd`](../../examples/route-strip.dd)
@@ -1241,6 +1485,10 @@ Source: [`route-strip.dd`](../../examples/route-strip.dd)
 **signal**
 
 ![route-strip in the signal style](signal/route-strip.svg)
+
+**nordic**
+
+![route-strip in the nordic style](nordic/route-strip.svg)
 
 ## sankey
 
@@ -1262,6 +1510,10 @@ Source: [`sankey.dd`](../../examples/sankey.dd)
 
 ![sankey in the signal style](signal/sankey.svg)
 
+**nordic**
+
+![sankey in the nordic style](nordic/sankey.svg)
+
 ## sbgn
 
 Source: [`sbgn.dd`](../../examples/sbgn.dd)
@@ -1281,6 +1533,10 @@ Source: [`sbgn.dd`](../../examples/sbgn.dd)
 **signal**
 
 ![sbgn in the signal style](signal/sbgn.svg)
+
+**nordic**
+
+![sbgn in the nordic style](nordic/sbgn.svg)
 
 ## scatter
 
@@ -1302,6 +1558,10 @@ Source: [`scatter.dd`](../../examples/scatter.dd)
 
 ![scatter in the signal style](signal/scatter.svg)
 
+**nordic**
+
+![scatter in the nordic style](nordic/scatter.svg)
+
 ## scenarios
 
 Source: [`scenarios.dd`](../../examples/scenarios.dd)
@@ -1321,6 +1581,10 @@ Source: [`scenarios.dd`](../../examples/scenarios.dd)
 **signal**
 
 ![scenarios in the signal style](signal/scenarios.svg)
+
+**nordic**
+
+![scenarios in the nordic style](nordic/scenarios.svg)
 
 ## schedule-network
 
@@ -1342,6 +1606,10 @@ Source: [`schedule-network.dd`](../../examples/schedule-network.dd)
 
 ![schedule-network in the signal style](signal/schedule-network.svg)
 
+**nordic**
+
+![schedule-network in the nordic style](nordic/schedule-network.svg)
+
 ## sequence
 
 Source: [`sequence.dd`](../../examples/sequence.dd)
@@ -1361,6 +1629,10 @@ Source: [`sequence.dd`](../../examples/sequence.dd)
 **signal**
 
 ![sequence in the signal style](signal/sequence.svg)
+
+**nordic**
+
+![sequence in the nordic style](nordic/sequence.svg)
 
 ## service-blueprint
 
@@ -1382,6 +1654,10 @@ Source: [`service-blueprint.dd`](../../examples/service-blueprint.dd)
 
 ![service-blueprint in the signal style](signal/service-blueprint.svg)
 
+**nordic**
+
+![service-blueprint in the nordic style](nordic/service-blueprint.svg)
+
 ## slopegraph
 
 Source: [`slopegraph.dd`](../../examples/slopegraph.dd)
@@ -1401,6 +1677,10 @@ Source: [`slopegraph.dd`](../../examples/slopegraph.dd)
 **signal**
 
 ![slopegraph in the signal style](signal/slopegraph.svg)
+
+**nordic**
+
+![slopegraph in the nordic style](nordic/slopegraph.svg)
 
 ## stacked-bar
 
@@ -1422,6 +1702,10 @@ Source: [`stacked-bar.dd`](../../examples/stacked-bar.dd)
 
 ![stacked-bar in the signal style](signal/stacked-bar.svg)
 
+**nordic**
+
+![stacked-bar in the nordic style](nordic/stacked-bar.svg)
+
 ## state
 
 Source: [`state.dd`](../../examples/state.dd)
@@ -1441,6 +1725,10 @@ Source: [`state.dd`](../../examples/state.dd)
 **signal**
 
 ![state in the signal style](signal/state.svg)
+
+**nordic**
+
+![state in the nordic style](nordic/state.svg)
 
 ## steps
 
@@ -1462,6 +1750,10 @@ Source: [`steps.dd`](../../examples/steps.dd)
 
 ![steps in the signal style](signal/steps.svg)
 
+**nordic**
+
+![steps in the nordic style](nordic/steps.svg)
+
 ## story-map
 
 Source: [`story-map.dd`](../../examples/story-map.dd)
@@ -1481,6 +1773,10 @@ Source: [`story-map.dd`](../../examples/story-map.dd)
 **signal**
 
 ![story-map in the signal style](signal/story-map.svg)
+
+**nordic**
+
+![story-map in the nordic style](nordic/story-map.svg)
 
 ## streamgraph
 
@@ -1502,6 +1798,10 @@ Source: [`streamgraph.dd`](../../examples/streamgraph.dd)
 
 ![streamgraph in the signal style](signal/streamgraph.svg)
 
+**nordic**
+
+![streamgraph in the nordic style](nordic/streamgraph.svg)
+
 ## swimlane
 
 Source: [`swimlane.dd`](../../examples/swimlane.dd)
@@ -1521,6 +1821,10 @@ Source: [`swimlane.dd`](../../examples/swimlane.dd)
 **signal**
 
 ![swimlane in the signal style](signal/swimlane.svg)
+
+**nordic**
+
+![swimlane in the nordic style](nordic/swimlane.svg)
 
 ## timeline
 
@@ -1542,6 +1846,10 @@ Source: [`timeline.dd`](../../examples/timeline.dd)
 
 ![timeline in the signal style](signal/timeline.svg)
 
+**nordic**
+
+![timeline in the nordic style](nordic/timeline.svg)
+
 ## tornado
 
 Source: [`tornado.dd`](../../examples/tornado.dd)
@@ -1561,6 +1869,10 @@ Source: [`tornado.dd`](../../examples/tornado.dd)
 **signal**
 
 ![tornado in the signal style](signal/tornado.svg)
+
+**nordic**
+
+![tornado in the nordic style](nordic/tornado.svg)
 
 ## trace
 
@@ -1582,6 +1894,10 @@ Source: [`trace.dd`](../../examples/trace.dd)
 
 ![trace in the signal style](signal/trace.svg)
 
+**nordic**
+
+![trace in the nordic style](nordic/trace.svg)
+
 ## train-graph
 
 Source: [`train-graph.dd`](../../examples/train-graph.dd)
@@ -1601,6 +1917,10 @@ Source: [`train-graph.dd`](../../examples/train-graph.dd)
 **signal**
 
 ![train-graph in the signal style](signal/train-graph.svg)
+
+**nordic**
+
+![train-graph in the nordic style](nordic/train-graph.svg)
 
 ## transit-map
 
@@ -1622,6 +1942,10 @@ Source: [`transit-map.dd`](../../examples/transit-map.dd)
 
 ![transit-map in the signal style](signal/transit-map.svg)
 
+**nordic**
+
+![transit-map in the nordic style](nordic/transit-map.svg)
+
 ## tree
 
 Source: [`tree.dd`](../../examples/tree.dd)
@@ -1641,6 +1965,10 @@ Source: [`tree.dd`](../../examples/tree.dd)
 **signal**
 
 ![tree in the signal style](signal/tree.svg)
+
+**nordic**
+
+![tree in the nordic style](nordic/tree.svg)
 
 ## treemap
 
@@ -1662,6 +1990,10 @@ Source: [`treemap.dd`](../../examples/treemap.dd)
 
 ![treemap in the signal style](signal/treemap.svg)
 
+**nordic**
+
+![treemap in the nordic style](nordic/treemap.svg)
+
 ## two-networks
 
 Source: [`two-networks.dd`](../../examples/two-networks.dd)
@@ -1681,6 +2013,10 @@ Source: [`two-networks.dd`](../../examples/two-networks.dd)
 **signal**
 
 ![two-networks in the signal style](signal/two-networks.svg)
+
+**nordic**
+
+![two-networks in the nordic style](nordic/two-networks.svg)
 
 ## uml-class
 
@@ -1702,6 +2038,10 @@ Source: [`uml-class.dd`](../../examples/uml-class.dd)
 
 ![uml-class in the signal style](signal/uml-class.svg)
 
+**nordic**
+
+![uml-class in the nordic style](nordic/uml-class.svg)
+
 ## unit-grid
 
 Source: [`unit-grid.dd`](../../examples/unit-grid.dd)
@@ -1721,6 +2061,10 @@ Source: [`unit-grid.dd`](../../examples/unit-grid.dd)
 **signal**
 
 ![unit-grid in the signal style](signal/unit-grid.svg)
+
+**nordic**
+
+![unit-grid in the nordic style](nordic/unit-grid.svg)
 
 ## use-case
 
@@ -1742,6 +2086,10 @@ Source: [`use-case.dd`](../../examples/use-case.dd)
 
 ![use-case in the signal style](signal/use-case.svg)
 
+**nordic**
+
+![use-case in the nordic style](nordic/use-case.svg)
+
 ## value-stream
 
 Source: [`value-stream.dd`](../../examples/value-stream.dd)
@@ -1761,6 +2109,10 @@ Source: [`value-stream.dd`](../../examples/value-stream.dd)
 **signal**
 
 ![value-stream in the signal style](signal/value-stream.svg)
+
+**nordic**
+
+![value-stream in the nordic style](nordic/value-stream.svg)
 
 ## venn
 
@@ -1782,6 +2134,10 @@ Source: [`venn.dd`](../../examples/venn.dd)
 
 ![venn in the signal style](signal/venn.svg)
 
+**nordic**
+
+![venn in the nordic style](nordic/venn.svg)
+
 ## wardley
 
 Source: [`wardley.dd`](../../examples/wardley.dd)
@@ -1802,6 +2158,10 @@ Source: [`wardley.dd`](../../examples/wardley.dd)
 
 ![wardley in the signal style](signal/wardley.svg)
 
+**nordic**
+
+![wardley in the nordic style](nordic/wardley.svg)
+
 ## waterfall
 
 Source: [`waterfall.dd`](../../examples/waterfall.dd)
@@ -1821,3 +2181,7 @@ Source: [`waterfall.dd`](../../examples/waterfall.dd)
 **signal**
 
 ![waterfall in the signal style](signal/waterfall.svg)
+
+**nordic**
+
+![waterfall in the nordic style](nordic/waterfall.svg)

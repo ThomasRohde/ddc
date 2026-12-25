@@ -1,0 +1,53 @@
+<svg viewBox="0 0 452 468" width="452" height="468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="polar-title polar-desc" data-polar-chart="true" data-polar-cx="224" data-polar-cy="264" data-polar-radius="170" data-polar-min="0" data-polar-max="100" data-polar-start-angle="-90" data-polar-clockwise="true" data-polar-radius-encoding="linear" data-polar-inner-radius="0">
+<title id="polar-title">Support cases by weekday</title>
+<desc id="polar-desc">Monday has twice as many cases as Friday.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect data-polar-background="true" width="100%" height="100%" fill="#ffffff"/>
+<circle cx="224" cy="264" r="34" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="224" cy="264" r="68" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="224" cy="264" r="102" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="224" cy="264" r="136" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8" data-polar-ring="true"/>
+<circle cx="224" cy="264" r="170" fill="none" stroke="rgba(0,55,85,0.14)" stroke-width="0.8" data-polar-ring="true"/>
+<line x1="224" y1="264" x2="224" y2="94" stroke="rgba(0,55,85,0.16)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="0"/>
+<line x1="224" y1="264" x2="385.68" y2="211.47" stroke="rgba(0,55,85,0.16)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="1"/>
+<line x1="224" y1="264" x2="323.92" y2="401.53" stroke="rgba(0,55,85,0.16)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="2"/>
+<line x1="224" y1="264" x2="124.08" y2="401.53" stroke="rgba(0,55,85,0.16)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="3"/>
+<line x1="224" y1="264" x2="62.32" y2="211.47" stroke="rgba(0,55,85,0.16)" stroke-width="0.8" data-polar-spoke="true" data-polar-index="4"/>
+<text x="217" y="243" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">20</text>
+<text x="217" y="209" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">40</text>
+<text x="217" y="175" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">60</text>
+<text x="217" y="141" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">80</text>
+<text x="217" y="107" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">100</text>
+<g data-polar-category="Mon" data-polar-index="0" data-polar-value="88" data-polar-focal="true">
+<line x1="224" y1="264" x2="224" y2="114.4" stroke="#0077a4" stroke-width="8" data-polar-ray="true"/>
+<circle cx="224" cy="114.4" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="2" data-polar-marker="true"/>
+<text x="224" y="62.93" fill="#0077a4" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Mon</text>
+<text x="224" y="80.5" fill="#0077a4" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-polar-value-label="true">88</text>
+</g>
+<g data-polar-category="Tue" data-polar-index="1" data-polar-value="61">
+<line x1="224" y1="264" x2="322.62" y2="231.95" stroke="#305a76" stroke-width="6" data-polar-ray="true"/>
+<circle cx="322.62" cy="231.95" r="4" fill="#305a76" stroke="#305a76" stroke-width="2" data-polar-marker="true"/>
+<text x="400.9" y="193.88" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Tue</text>
+<text x="400.9" y="211.46" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-polar-value-label="true">61</text>
+</g>
+<g data-polar-category="Wed" data-polar-index="2" data-polar-value="55">
+<line x1="224" y1="264" x2="278.96" y2="339.64" stroke="#305a76" stroke-width="6" data-polar-ray="true"/>
+<circle cx="278.96" cy="339.64" r="4" fill="#305a76" stroke="#305a76" stroke-width="2" data-polar-marker="true"/>
+<text x="333.33" y="418.72" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Wed</text>
+<text x="333.33" y="436.29" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" data-polar-value-label="true">55</text>
+</g>
+<g data-polar-category="Thu" data-polar-index="3" data-polar-value="52">
+<line x1="224" y1="264" x2="172.04" y2="335.52" stroke="#305a76" stroke-width="6" data-polar-ray="true"/>
+<circle cx="172.04" cy="335.52" r="4" fill="#305a76" stroke="#305a76" stroke-width="2" data-polar-marker="true"/>
+<text x="114.67" y="418.72" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Thu</text>
+<text x="114.67" y="436.29" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-polar-value-label="true">52</text>
+</g>
+<g data-polar-category="Fri" data-polar-index="4" data-polar-value="44">
+<line x1="224" y1="264" x2="152.86" y2="240.89" stroke="#305a76" stroke-width="6" data-polar-ray="true"/>
+<circle cx="152.86" cy="240.89" r="4" fill="#305a76" stroke="#305a76" stroke-width="2" data-polar-marker="true"/>
+<text x="47.1" y="193.88" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Fri</text>
+<text x="47.1" y="211.46" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end" data-polar-value-label="true">44</text>
+</g>
+<text x="224" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">cases</text>
+<text x="249.65" y="71" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Two times Friday</text>
+</svg>

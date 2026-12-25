@@ -1,0 +1,46 @@
+<svg viewBox="0 0 984 604" width="984" height="604" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wardley-title wardley-desc">
+<title id="wardley-title">AI assistant</title>
+<desc id="wardley-desc">Agent orchestration moves from custom work to a product.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="wardley-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="336" y1="24" x2="336" y2="504" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="536" y1="24" x2="536" y2="504" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="736" y1="24" x2="736" y2="504" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="112" y1="24" x2="112" y2="504" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<line x1="112" y1="504" x2="960" y2="504" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
+<text x="236" y="524" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Genesis</text>
+<text x="436" y="524" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Custom-built</text>
+<text x="636" y="524" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Product</text>
+<text x="836" y="524" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Commodity</text>
+<text x="100" y="35.5" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Visible</text>
+<text x="100" y="51.31" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">to the user</text>
+<text x="100" y="504" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">Invisible</text>
+<line x1="461.71" y1="71.83" x2="650.29" y2="132.17" stroke="#305a76" stroke-width="1.8"/>
+<line x1="650.4" y1="136.16" x2="381.6" y2="239.84" stroke="#305a76" stroke-width="1.8"/>
+<line x1="381.79" y1="243.57" x2="690.21" y2="327.43" stroke="#305a76" stroke-width="1.8"/>
+<line x1="700.97" y1="332.36" x2="851.03" y2="433.64" stroke="#305a76" stroke-width="1.8"/>
+<line x1="382" y1="242" x2="576" y2="242" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#wardley-arrow)"/>
+<rect x="407" y="28" width="99" height="16.25" rx="2" fill="#ffffff"/>
+<text x="456.5" y="41" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Answer in the</text>
+<rect x="407" y="44.25" width="99" height="16.25" rx="2" fill="#ffffff"/>
+<text x="456.5" y="57" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">flow of work</text>
+<rect x="666" y="126" width="55" height="16.25" rx="2" fill="#ffffff"/>
+<text x="669" y="139" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Chat UI</text>
+<rect x="306" y="268" width="140" height="16.25" rx="2" fill="#ffffff"/>
+<text x="376" y="281" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Agent orchestration</text>
+<rect x="701" y="303" width="64" height="16.25" rx="2" fill="#ffffff"/>
+<text x="704" y="316" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">LLM API</text>
+<rect x="809" y="446" width="95" height="16.25" rx="2" fill="#ffffff"/>
+<text x="856.5" y="459" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">GPU compute</text>
+<circle cx="456" cy="70" r="6" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="656" cy="134" r="6" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="376" cy="242" r="6" fill="#ffffff" stroke="#0077a4" stroke-width="2.5"/>
+<circle cx="696" cy="329" r="6" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<circle cx="856" cy="437" r="6" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<line x1="24" y1="552" x2="960" y2="552" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="578" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="574" x2="124" y2="574" stroke="#305a76" stroke-width="1.8"/>
+<text x="132" y="578" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Needs</text>
+<line x1="192" y1="574" x2="220" y2="574" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#wardley-arrow)"/>
+<text x="228" y="578" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Moves to</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1012 560" width="1012" height="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-blueprint-title service-blueprint-desc">
+<title id="service-blueprint-title">Failed card payment</title>
+<desc id="service-blueprint-desc">The customer sees two messages. The retry work stays hidden.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="152" y="24" width="200" height="38" rx="8" fill="none" data-stage="s1"/>
+<rect x="364" y="24" width="200" height="38" rx="8" fill="none" data-stage="s2"/>
+<rect x="576" y="24" width="200" height="38" rx="8" fill="none" data-stage="s3"/>
+<rect x="788" y="24" width="200" height="38" rx="8" fill="none" data-stage="s4"/>
+<text x="252" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">01</text>
+<text x="252" y="57" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payment fails</text>
+<text x="464" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">02</text>
+<text x="464" y="57" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Retry</text>
+<text x="676" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">03</text>
+<text x="676" y="57" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Tell customer</text>
+<text x="888" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">04</text>
+<text x="888" y="57" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Update card</text>
+<g data-layer="evidence">
+<text x="24" y="110" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Evidence</text>
+<rect x="152" y="80" width="200" height="52" rx="8" fill="#ffffff"/><rect x="152" y="80" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s1" data-name="—"/><text x="252" y="111" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+<rect x="364" y="80" width="200" height="52" rx="8" fill="#ffffff"/><rect x="364" y="80" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s2" data-name="—"/><text x="464" y="111" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+<rect x="576" y="80" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s3" data-name="Email"/><text x="676" y="111" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Email</text>
+<rect x="788" y="80" width="200" height="52" rx="8" fill="#ffffff"/><rect x="788" y="80" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s4" data-name="—"/><text x="888" y="111" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+</g>
+<g data-layer="customer">
+<text x="24" y="174" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Customer</text>
+<rect x="152" y="144" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s1" data-name="Sees an error"/><text x="252" y="175" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Sees an error</text>
+<rect x="364" y="144" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s2" data-name="Waits"/><text x="464" y="175" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Waits</text>
+<rect x="576" y="144" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s3" data-name="Reads email"/><text x="676" y="175" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Reads email</text>
+<rect x="788" y="144" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s4" data-name="Adds a new card"/><text x="888" y="175" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Adds a new card</text>
+</g>
+<line x1="148" y1="210" x2="988" y2="210" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3" data-role="interaction"/>
+<text x="24" y="207" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Line of</text>
+<text x="24" y="222" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">interaction</text>
+<g data-layer="frontstage">
+<text x="24" y="254" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Front stage</text>
+<rect x="152" y="224" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s1" data-name="Error message"/><text x="252" y="255" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Error message</text>
+<rect x="364" y="224" width="200" height="52" rx="8" fill="#ffffff"/><rect x="364" y="224" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s2" data-name="—"/><text x="464" y="255" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+<rect x="576" y="224" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s3" data-name="Email with a link"/><text x="676" y="255" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Email with a link</text>
+<rect x="788" y="224" width="200" height="52" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-stage="s4" data-name="Card form"/><text x="888" y="255" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Card form</text>
+</g>
+<line x1="148" y1="290" x2="988" y2="290" stroke="rgba(0,55,85,0.75)" stroke-width="3" data-role="visibility"/>
+<text x="24" y="287" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Line of</text>
+<text x="24" y="302" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">visibility</text>
+<g data-layer="backstage">
+<text x="24" y="358" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Backstage</text>
+<rect x="152" y="304" width="200" height="100" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5" data-stage="s1" data-name="Log failure"/><text x="252" y="359" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Log failure</text>
+<rect x="364" y="304" width="200" height="100" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8" data-stage="s2" data-name="Retry job" data-focal="true"/><text x="464" y="331" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Retry job</text><text x="464" y="352" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">every 4 hours</text>
+<text x="464" y="376" fill="#ffffff" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">The customer waits</text>
+<text x="464" y="392" fill="#ffffff" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">for this job</text>
+<rect x="576" y="304" width="200" height="100" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5" data-stage="s3" data-name="Send notice"/><text x="676" y="359" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Send notice</text>
+<rect x="788" y="304" width="200" height="100" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5" data-stage="s4" data-name="Charge again"/><text x="888" y="359" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Charge again</text>
+</g>
+<line x1="148" y1="418" x2="988" y2="418" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3" data-role="internal-interaction"/>
+<text x="24" y="415" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Line of internal</text>
+<text x="24" y="430" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">interaction</text>
+<g data-layer="support">
+<text x="24" y="462" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Support</text>
+<rect x="152" y="432" width="200" height="52" rx="8" fill="#ffffff"/><rect x="152" y="432" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s1" data-name="—"/><text x="252" y="463" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+<rect x="364" y="432" width="200" height="52" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5" data-stage="s2" data-name="Card network"/><text x="464" y="463" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Card network</text>
+<rect x="576" y="432" width="200" height="52" rx="8" fill="#ffffff"/><rect x="576" y="432" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s3" data-name="—"/><text x="676" y="463" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+<rect x="788" y="432" width="200" height="52" rx="8" fill="#ffffff"/><rect x="788" y="432" width="200" height="52" rx="8" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2" data-stage="s4" data-name="—"/><text x="888" y="463" fill="#5f6875" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">—</text>
+</g>
+<line x1="24" y1="508" x2="988" y2="508" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="534" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<line x1="96" y1="530" x2="124" y2="530" stroke="rgba(0,55,85,0.75)" stroke-width="3"/>
+<text x="132" y="534" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Line of visibility</text>
+<rect x="260" y="524" width="20" height="12" rx="3" fill="#ffffff" stroke="rgba(95,104,117,0.60)" stroke-width="1.5"/>
+<text x="292" y="534" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Hidden from the customer</text>
+<rect x="476" y="524" width="20" height="12" rx="3" fill="none" stroke="rgba(95,104,117,0.25)" stroke-width="1.2"/>
+<text x="508" y="534" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">No action in this stage</text>
+</svg>

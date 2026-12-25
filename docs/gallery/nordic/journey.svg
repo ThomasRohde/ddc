@@ -1,0 +1,49 @@
+<svg viewBox="0 0 976 496" width="976" height="496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="journey-title journey-desc">
+<title id="journey-title">Open a bank account</title>
+<desc id="journey-desc">The customer is happy until the identity check.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="36" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Person</text>
+<text x="104" y="36" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">New customer, 24 years</text>
+<text x="204" y="72" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">01</text>
+<text x="204" y="93" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Find</text>
+<text x="420" y="72" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">02</text>
+<text x="420" y="93" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Apply</text>
+<text x="636" y="72" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">03</text>
+<text x="636" y="93" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Prove identity</text>
+<text x="852" y="72" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">04</text>
+<text x="852" y="93" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Use</text>
+<line x1="104" y1="140" x2="952" y2="140" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="144" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Happy</text>
+<line x1="104" y1="212" x2="952" y2="212" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="216" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Neutral</text>
+<line x1="104" y1="284" x2="952" y2="284" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
+<text x="24" y="288" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Unhappy</text>
+<path d="M 204 212 C 312 212 312 176 420 176" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 636 284 C 744 284 744 140 852 140" fill="none" stroke="#003755" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 420 176 C 528 176 528 284 636 284" fill="none" stroke="#0077a4" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="204" cy="212" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="420" cy="176" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<circle cx="636" cy="284" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<circle cx="852" cy="140" r="5" fill="#305a76" stroke="#305a76" stroke-width="1"/>
+<text x="204" y="238" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Not sure</text>
+<text x="420" y="163" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Surprised</text>
+<text x="636" y="310" fill="#0077a4" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Annoyed</text>
+<text x="852" y="127" fill="#003755" font-size="12" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Relieved</text>
+<line x1="24" y1="320" x2="952" y2="320" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="346" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Does</text>
+<text x="204" y="345" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Compares banks</text>
+<text x="420" y="345" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Fills in a short form</text>
+<text x="636" y="345" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Takes a photo of a</text>
+<text x="636" y="361" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">passport</text>
+<text x="852" y="345" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Makes a first payment</text>
+<line x1="24" y1="380" x2="952" y2="380" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="406" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Uses</text>
+<text x="204" y="404" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Search engine</text>
+<text x="420" y="404" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">App</text>
+<text x="636" y="404" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">App</text>
+<line x1="24" y1="420" x2="952" y2="420" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="446" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Problem</text>
+<rect x="536" y="432" width="200" height="36" rx="8" fill="#fbe9e8" stroke="#b3261e" stroke-width="2" stroke-dasharray="7,5"/>
+<text x="636" y="455" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Photo rejected 3 times</text>
+</svg>
