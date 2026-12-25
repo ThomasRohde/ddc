@@ -10,6 +10,8 @@ npm run site        # makes site-dist: the landing page, from the files in site
 npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
 ```
 
+`npm test` also tries 1,200 random changes of the examples (`test/changes.ts`). Before a release, try more: `DDC_CHANGES=10000 node --test test/changes.test.ts`.
+
 ## Structure
 
 The text goes through four steps. Each step knows nothing about the next one.
@@ -37,7 +39,7 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
 
-`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`. `.github/workflows/pages.yml` publishes each change on main. The page repeats some numbers of the benchmark: if the README changes, change them there too.
+`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`. `.github/workflows/pages.yml` publishes each change on main. The page repeats some numbers of the benchmark: if the README changes, change them there too.
 
 ## Rules
 

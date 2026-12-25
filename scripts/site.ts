@@ -46,6 +46,6 @@ for (const l of LOOKS) fs.cpSync(path.join(root, 'docs/gallery', l.name), to(`ga
 fs.writeFileSync(to('style.css'), `${looksCss()}\n${fs.readFileSync(from('style.css'), 'utf8')}`);
 for (const f of ['icon.svg', 'preview.png']) fs.copyFileSync(from(f), to(f));
 await build({
-  entryPoints: [from('main.ts'), from('gallery.ts')], outdir: to(''), bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'warning',
+  entryPoints: [from('main.ts'), from('worker.ts'), from('gallery.ts')], outdir: to(''), bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'warning',
   define: { SITE_EXAMPLES: JSON.stringify(EXAMPLES) },
 });

@@ -12,14 +12,14 @@
 <line x1="344" y1="368" x2="344" y2="424" stroke="#f2f7fd" stroke-width="1" marker-end="url(#flowchart-arrow)"/>
 <path d="M 264,456 L 228,456 L 228,544 L 117,544" fill="none" stroke="#f2f7fd" stroke-width="1"/>
 <line x1="112" y1="549" x2="112" y2="600" stroke="#f2f7fd" stroke-width="1" marker-end="url(#flowchart-arrow)"/>
-<rect x="260" y="165" width="28" height="12" rx="2" fill="#173a63"/>
-<text x="274" y="174" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="210" y="165" width="28" height="12" rx="2" fill="#173a63"/>
+<text x="224" y="174" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
 <rect x="119" y="256" width="24" height="12" rx="2" fill="#173a63"/>
 <text x="131" y="265" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
 <rect x="210" y="317" width="28" height="12" rx="2" fill="#173a63"/>
 <text x="224" y="326" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
-<rect x="119" y="448" width="24" height="12" rx="2" fill="#173a63"/>
-<text x="131" y="457" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="119" y="386" width="24" height="12" rx="2" fill="#173a63"/>
+<text x="131" y="395" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
 <rect x="32" y="24" width="160" height="64" rx="32" fill="#173a63"/><rect x="32" y="24" width="160" height="64" rx="32" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="112" y="60" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CHANGE REQUEST</text>
 <path d="M 112,132 L 200,184 L 112,236 L 24,184 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="112" y="181" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NEW PERSONAL</text><text x="112" y="196" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">DATA?</text>
 <path d="M 112,296 L 192,336 L 112,376 L 32,336 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="112" y="340" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NEW VENDOR?</text>

@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
-import { DRAWN } from '../src/index.ts';
+import { check, DRAWN } from '../src/index.ts';
+import { EXAMPLES } from '../src/package.ts';
 import { page } from '../src/help.ts';
 import { TYPES } from '../src/language/grammar.ts';
 
@@ -49,7 +50,9 @@ test('each help page stays short', () => {
   for (const t of Object.keys(TYPES)) assert.ok(page(t)!.length < 3500, `${t}: ${page(t)!.length}`);
 });
 test('an example is a correct file to start from', () => {
-  for (const t of DRAWN) { const text = ddc(['example', t]).stdout, r = ddc(['-'], text); assert.equal(r.status, 0, t); assert.match(r.stdout, /<\/svg>\s*$/); }
+  // compile.test.ts draws all examples. Here it is sufficient that the command gives the same text, and that a pipe between two commands works.
+  for (const t of DRAWN) assert.equal(check(EXAMPLES[t]).model.type, t);
+  for (const t of ['architecture', 'gantt', 'sankey']) { const text = ddc(['example', t]).stdout, r = ddc(['-'], text); assert.equal(text.trimEnd(), EXAMPLES[t].trimEnd()); assert.equal(r.status, 0, t); assert.match(r.stdout, /<\/svg>\s*$/); }
 });
 test('JSON tells an agent what to correct, and where to read more', () => {
   fs.writeFileSync(at('loop.dd'), 'architecture "x"\nabout "y"\nservice a "A"\nservice b "B"\nservice c "C"\na -> b "a label that is much too long for an arrow"\nb -> c\nc -> a\n');
@@ -57,6 +60,12 @@ test('JSON tells an agent what to correct, and where to read more', () => {
   assert.deepEqual(j.problems.map((p: { line: number }) => p.line), [6, 8], 'one run finds the label and the loop'); assert.equal(j.problems[1].source, 'c -> a'); assert.equal(j.problems[1].help, 'ddc help architecture');
   assert.deepEqual(JSON.parse(ddc(['examples/gantt.dd', '--json', '-o', at('j.svg')]).stdout), { ok: true, output: at('j.svg'), problems: [] });
   const wrong = ddc(['--json', '--stlye', 'x']); assert.equal(wrong.status, 2); assert.match(JSON.parse(wrong.stdout).error, /Did you mean "--style"/);
+});
+test('a fault in the program is not reported as an error in the text', () => {
+  // The first line breaks a part of JavaScript that the layouts need, so the program stops while it draws.
+  const broken = (args: string[]) => spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', '--import', `data:text/javascript,const sqrt=Math.sqrt;Math.sqrt=x=>{if(new Error().stack.includes('tree'+'map'))throw new TypeError("broken");return sqrt(x)}`, path.join(root, 'src/cli.ts'), ...args], { cwd: root, encoding: 'utf8' });
+  const text = broken(['examples/treemap.dd', '-o', at('f.svg')]); assert.equal(text.status, 4); assert.match(text.stderr, /not an error in your text[^]*ddc\/issues[^]*TypeError: broken/); assert.equal(fs.existsSync(at('f.svg')), false);
+  const json = broken(['examples/treemap.dd', '--json', '-o', at('f.svg')]), j = JSON.parse(json.stdout); assert.equal(json.status, 4); assert.equal(j.ok, false); assert.equal(j.fault, true); assert.match(j.detail, /TypeError: broken/);
 });
 test('check tells you if a correct diagram cannot be drawn', () => {
   const type = Object.keys(TYPES).find(t => !DRAWN.includes(t)); if (!type) return;

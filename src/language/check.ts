@@ -85,6 +85,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
     if (opt && named(toks[i])) { out.args.push(null); continue; }
     const v = one(a); if (v === null) return null;
     if (v === undefined) { if (opt) { if (a !== 'id') out.args.push(null); continue; } return wrong(a); }
+    if (a === 'text' && !opt && !v.trim()) return bad('the text is empty.');
     if (a === 'id') out.id = v; else out.args.push(v);
   }
   while (i < toks.length) { const t = toks[i];
@@ -211,6 +212,13 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
       err(Math.max(...loop.map(x => x.line)), `these arrows make a loop: ${[...loop.map(x => x.from), e.from].join(' -> ')} (lines ${loop.map(x => x.line).sort((a, b) => a - b).join(', ')}). ${canReturn ? 'Add "return" to the arrow that goes back, such as an answer, a retry or a second visit.' : 'This diagram type cannot have a loop. Remove one arrow.'}`); }
     if (!told.size) for (const e of m.links) if (e.flags.has('return') && e.from !== e.to && !path(e.to, e.from)) err(e.line, `"${e.from} -> ${e.to}" is marked "return", but there is no path from ${e.to} to ${e.from}. Remove "return".`);
   }
+  // A network or a stage is a place for nodes. Only a peering line connects two networks.
+  const place = (id: string) => { const x = ids.get(id); return x && x.kind !== 'tier' && !isNode(x) ? x : undefined; }, inside = (x: Item, y: Item): boolean => !!x.parent && (x.parent === y || inside(x.parent, y));
+  for (const e of m.links) { const a = place(e.from), b = place(e.to);
+    if (e.flags.has('peering')) { if (!a || !b) err(e.line, `a peering line connects two networks, but "${a ? e.to : e.from}" is not a network. Remove "peering", or write the ids of two networks.`); else if (inside(a, b) || inside(b, a)) err(e.line, `one of these networks is in the other. A peering line connects two separate networks. Remove this line.`); }
+    else if (a?.kind === 'network' && b?.kind === 'network') err(e.line, `"${e.from}" and "${e.to}" are networks. Add "peering" to connect them, or connect the nodes in them.`);
+    else if (a || b) { const x = (a ?? b)!; err(e.line, `"${x.id}" is a ${x.kind}. An arrow connects ${x.kind === 'stage' ? 'tasks' : 'nodes'}. Write the id of ${x.kind === 'stage' ? 'a task' : `a node in this ${x.kind}`}.`); } }
+  for (const h of m.hints) for (const id of h.ids) { const x = place(id); if (x) { err(h.line, `"${id}" is a ${x.kind}. "${h.kind}" needs the ids of ${x.kind === 'stage' ? 'tasks' : 'nodes'}.`); return; } }
   const mains = m.hints.filter(h => h.kind === 'main'); if (mains.length > 1) err(mains[1].line, 'there can be only one "main" line.');
   for (const h of mains) h.ids.slice(1).forEach((b, i) => { if (!fwd.some(e => e.from === h.ids[i] && e.to === b)) err(h.line, `the main path uses "${h.ids[i]} -> ${b}", but there is no such forward arrow. Add the arrow or change the path.`); });
   if (!T.loop || told.size) return;
@@ -289,7 +297,7 @@ const RULES: Record<string, Rule> = {
   'git-graph': (_m, err, of) => { const c = of('commit', 'merge', 'branch'), branch = new Map<string, string>(); for (const x of c) { if (x.kind === 'branch') { branch.set(x.id!, x.id!); const f = c.find(y => y.id === x.props.from); if (f && (f.kind === 'branch' || f.line > x.line)) err(x.line, 'a branch must start from an earlier commit.'); }
       else { if (c.find(y => y.id === x.props.on)!.line > x.line) err(x.line, 'declare the branch before its commits.'); if (x.kind === 'merge') { const f = c.find(y => y.id === x.props.from)!; if (f.kind === 'branch' || f.line > x.line) err(x.line, 'a merge must come from an earlier commit.'); else if (f.props.on === x.props.on) err(x.line, 'a merge must come from a different branch.'); } } } },
   'procedure-chart': (_m, err, of) => { const where = new Map<string, string>(); for (const x of of('create', 'move', 'handle', 'inspect', 'delay', 'file', 'destroy', 'copy')) { const d = x.args[0]; if (x.kind === 'create') { if (where.has(d)) err(x.line, `"${d}" already exists.`); where.set(d, x.props.at); }
-      else if (!where.has(d)) { err(x.line, `"${d}" does not exist yet. Add: create ${d} at an office.`); where.set(d, ''); } else if (x.kind === 'move') { if (where.get(d) === x.props.to) err(x.line, `"${d}" is already at "${x.props.to}".`); where.set(d, x.props.to); } } },
+      else if (!where.has(d)) { err(x.line, `"${d}" does not exist yet. Add: create ${d} at an office.`); where.set(d, ''); } else if (x.kind === 'copy') { const to = x.props.to; if (to === d) err(x.line, `"${d}" cannot be copied to itself. Write the document that gets the data.`); else if (!where.has(to)) { err(x.line, `"${to}" does not exist yet. Add before this line: create ${to} at an office.`); where.set(to, ''); } } else if (x.kind === 'move') { if (where.get(d) === x.props.to) err(x.line, `"${d}" is already at "${x.props.to}".`); where.set(d, x.props.to); } } },
   'event-modeling': (_m, err, of) => { for (const s of of('stage')) for (const k of ['command', 'event', 'view']) { const n = s.children.filter(c => c.kind === k).length; if (n > 1) err(s.line, `${n} "${k}" lines in one stage. The limit is 1. Make another stage.`); } },
 
   kanban: all(kids('column', 'card', [4, 7]), (_m, err, of) => {  for (const c of of('card')) if (c.flags.size > 1) err(c.line, 'a card can have only one state.'); }),
@@ -331,7 +339,7 @@ const RULES: Record<string, Rule> = {
   bubble: (_m, err, of) => { for (const p of of('point')) if (!(p.props.size > 0)) err(p.line, 'the size must be more than 0.'); },
   beeswarm: (_m, err, of) => { const v = of('values').flatMap(x => x.args[0]), n = v.length + of('point').length; if (n < 20 || n > 300) err(1, `${n} values. Write 20 to 300.`); },
   'box-plot': (_m, err, of) => { for (const b of of('box')) { const { low, q1, median, q3, high } = b.props; if (!(low <= q1 && q1 <= median && median <= q3 && q3 <= high)) err(b.line, 'the values must increase: low, q1, median, q3, high.'); for (const o of b.children) if (o.args[0].some((v: number) => v >= low && v <= high)) err(o.line, 'an outlier must be less than "low" or more than "high".'); } },
-  treemap: (_m, err, of) => { for (const p of of('part')) if (!(p.args[1] > 0)) err(p.line, 'a part must be more than 0.'); },
+  treemap: (_m, err, of) => { const total = of('part').reduce((a, p) => a + p.args[1], 0); for (const p of of('part')) if (!(p.args[1] > 0)) err(p.line, 'a part must be more than 0.'); else if (p.args[1] < total / 10000) err(p.line, `"${p.args[0]}" is less than 0.01% of the total, so its tile is too small to see. Add it to a different part, such as "Other".`); },
   radar: tableRule('series', [3, 8], (_m, err, of, warn) => { const c = of('columns')[0]; if (c?.args[0].length > 6) warn(c.line, `${c.args[0].length} criteria. 6 or fewer are easier to read.`); const s = of('scale')[0].args[0]; for (const x of of('series')) if (x.args[1].some((v: number) => v < 0 || v > s)) err(x.line, `a value is not between 0 and ${s}.`); }),
   polar: (_m, err, of) => { const s = of('scale')[0].args[0]; for (const x of of('ray')) if (x.args[1] < 0 || x.args[1] > s) err(x.line, `${x.args[1]} is not between 0 and ${s}.`); },
   'unit-grid': (_m, err, of) => { const f = of('filled')[0], n = f.args[0]; if (!Number.isInteger(n) || n < 0 || n > 100) err(f.line, 'write a whole number from 0 to 100.'); else if ('focal' in f.props && !(f.props.focal >= 1 && f.props.focal <= n)) err(f.line, `the focal unit must be from 1 to ${n}.`);

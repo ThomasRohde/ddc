@@ -55,7 +55,7 @@ function facts(p: Problem) {
   p.groups.forEach((g, i) => { for (let h = 0; h < i; h++) if (p.groups[h].parent === g.parent) siblings.push([i, h, g.kind !== 'network' || p.groups[h].kind !== 'network' ? 0 : deep[i] % 2 ? 2 : 1]); });
   const pairs: number[] = []; p.edges.forEach((e, i) => { for (const o of p.edges.slice(0, i)) if (e.from !== o.from && e.from !== o.to && e.to !== o.from && e.to !== o.to) pairs.push(e.from, e.to, o.from, o.to); });
   const wide = p.nodes.some(x => x.to !== undefined);
-  return { n, above, inside: Uint8Array.from(p.nodes.flatMap((_, i) => p.groups.map((_, g) => above[i].includes(g) ? 1 : 0))), siblings, pairs: Int32Array.from(pairs), wide, admin: p.groups.map(g => g.kind === 'admin'), tall: p.nodes.map(x => !!x.tall), last: Int32Array.from(p.nodes, x => x.to ?? 0),
+  return { n, within: Int32Array.from(above.flatMap((list, i) => list.flatMap(g => [i, g * 4]))), inside: Uint8Array.from(p.nodes.flatMap((_, i) => p.groups.map((_, g) => above[i].includes(g) ? 1 : 0))), siblings, pairs: Int32Array.from(pairs), wide, admin: p.groups.map(g => g.kind === 'admin'), tall: p.nodes.map(x => !!x.tall), last: Int32Array.from(p.nodes, x => x.to ?? 0),
     arrows: p.edges.map((e, i) => ({ from: e.from, to: e.to, forward: e.kind === 'forward', back: e.kind === 'back', next: !!e.next, after: !!e.after, detour: !!e.detour, side: !!e.side, loose: !!e.loose, free: !!(e.side || e.detour || e.loose),
       // An arrow in one column costs little if its nodes can be above each other.
       same: !!(p.lanes ? p.nodes[e.from].lane !== p.nodes[e.to].lane : e.detour || e.side || stacked(p, e.from, e.to)) })), top: p.nodes.flatMap((x, i) => x.top ? [i] : []), main: p.nodes.map((_, i) => p.main.includes(i)),
@@ -65,7 +65,7 @@ function facts(p: Problem) {
 
 /** Gives the function that calculates the cost of an arrangement. Each part adds to it, so the calculation stops when it is more than `limit`. */
 export function costOf(p: Problem): (col: number[], rows: number[], limit?: number) => number {
-  const { n, above, inside, siblings, pairs, wide, admin, tall, last, arrows, top, main, first, end, box } = facts(p), G = p.groups.length, long = p.main.length > 1;
+  const { n, within, inside, siblings, pairs, wide, admin, tall, last, arrows, top, main, first, end, box } = facts(p), G = p.groups.length, long = p.main.length > 1;
   return (col, rows, limit = Infinity) => {
     let c = 0, row = rows;
     if (p.lanes) {                                                               // number the rows without the empty ones
@@ -90,7 +90,7 @@ export function costOf(p: Problem): (col: number[], rows: number[], limit?: numb
 
     // Groups are rectangles. Other nodes and other groups must stay outside.
     for (let g = 0; g < G; g++) { box[g * 4] = box[g * 4 + 2] = 99; box[g * 4 + 1] = box[g * 4 + 3] = -1; }
-    for (let i = 0; i < n; i++) for (const g of above[i]) { const b = g * 4; if (col[i] < box[b]) box[b] = col[i]; if (end[i] > box[b + 1]) box[b + 1] = end[i]; if (row[i] < box[b + 2]) box[b + 2] = row[i]; if (row[i] > box[b + 3]) box[b + 3] = row[i]; }
+    for (let q = 0; q < within.length; q += 2) { const i = within[q], b = within[q + 1]; if (col[i] < box[b]) box[b] = col[i]; if (end[i] > box[b + 1]) box[b + 1] = end[i]; if (row[i] < box[b + 2]) box[b + 2] = row[i]; if (row[i] > box[b + 3]) box[b + 3] = row[i]; }
     for (let g = 0; g < G; g++) { const x0 = box[g * 4], x1 = box[g * 4 + 1], y0 = box[g * 4 + 2], y1 = box[g * 4 + 3]; let count = 0;
       for (let i = 0; i < n; i++) if (inside[i * G + g]) count += end[i] - col[i] + 1; else if (end[i] >= x0 && col[i] <= x1 && row[i] >= y0 && row[i] <= y1) c += HARD;
       c += ((x1 - x0 + 1) * (y1 - y0 + 1) - count) * 8;                                  // empty space in a group
@@ -156,8 +156,10 @@ export function place(p: Problem, keep: number): Cells[] {
   const n = p.nodes.length, start = p.cols ?? columns(p), low = p.cols ? 0 : Math.min(...start), base = start.map(c => c - low), span = Math.max(...base) + 1;
   const found = new Map<string, Cells>(), rowsPerLane = 3, exact = costOf(p), cost = remember(p.nodes.length, exact);
   const laneRow = (i: number, sub: number) => p.lanes ? p.nodes[i].lane! * rowsPerLane + sub : sub;
-  const save = (col: number[], row: number[]) => { const q = normal(p, col, row), key = q.col.join() + '/' + q.row.join(); if (!found.has(key)) found.set(key, { ...q, cost: exact(q.col, q.row) }); };
-  for (let run = 0; run < 10; run++) {
+  const seen = new Set<number>(), save = (col: number[], row: number[]) => { let a = 0, b = 0; for (let i = 0; i < n; i++) { const v = col[i] * 64 + row[i]; a = (a * 8191 + v) % 67108859; b = (b * 131071 + v) % 67108837; } const id = a * 67108864 + b; if (seen.has(id)) return; seen.add(id); const q = normal(p, col, row), key = q.col.join() + '/' + q.row.join(); if (!found.has(key)) found.set(key, { ...q, cost: exact(q.col, q.row) }); };
+  // Most searches find the best arrangement early. After three runs with nothing better, the program stops. A drawing that turns is more difficult, so it gets all runs.
+  let least = Infinity, dull = 0;
+  for (let run = 0; run < 10 && (p.turns || dull < 3); run++) {
     const rnd = random(101 + run * 7919), col = [...base], row = p.nodes.map((_, i) => laneRow(i, p.lanes ? 0 : 0));
     const taken = new Set<string>(); for (let i = 0; i < n; i++) { let r = p.main.includes(i) ? (run % 3) : 0; if (p.lanes) r = 0; while (taken.has(col[i] + ' ' + laneRow(i, r)) && r < (p.lanes ? rowsPerLane - 1 : 9)) r++; row[i] = laneRow(i, r); taken.add(col[i] + ' ' + row[i]); }
     // A drawing that turns starts as a snake: each second row goes back to the left.
@@ -177,6 +179,7 @@ export function place(p: Problem, keep: number): Cells[] {
       const slack = 60 * (1 - s / steps), next = cost(col, row, now + slack);
       if (next <= now + slack) { now = next; if (now < best + 40) save(col, row); best = Math.min(best, now); for (let k = 0; k < n; k++) { oc[k] = col[k]; or[k] = row[k]; } } else { for (let k = 0; k < n; k++) { col[k] = oc[k]; row[k] = or[k]; } }
     }
+    if (best < least) { least = best; dull = 0; } else dull++;
   }
   const all = [...found.values()].sort((a, b) => a.cost - b.cost || (a.col.join() + a.row.join() < b.col.join() + b.row.join() ? -1 : 1));
   return all.filter(c => c.cost < all[0].cost + 45).slice(0, keep);

@@ -31,7 +31,7 @@ export function flowchart(m: Model, style: Style): Drawing {
   const w = Math.max(...own.filter((_, i) => box(nodes[i])).map(q => q.w)), sizes = own.map((q, i) => box(nodes[i]) ? { ...q, w: snap(w, 16) } : q), port = (k: string) => { const x = nodes[index.get(k)!]; return x.kind === 'decision' || x.kind === 'merge' ? points : undefined; };
   const g: Graph = {
     down: true, groups: [], peerings: [], nodes: nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1, fit: 'middle' })),
-    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, side: i >= 0 && !main.includes(l.to) && nodes[index.get(l.from)!].kind === 'decision', kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return'), out: port(l.from), in: port(l.to) }; }),
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, side: i >= 0 && !main.includes(l.to) && nodes[index.get(l.from)!].kind === 'decision', kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return'), answer: nodes[index.get(l.from)!].kind === 'decision', out: port(l.from), in: port(l.to) }; }),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const p = layoutGraph(g, style), marks: Mark[] = [];

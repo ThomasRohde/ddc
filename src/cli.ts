@@ -104,7 +104,12 @@ process.stdout.on('error', e => { if ((e as NodeJS.ErrnoException).code !== 'EPI
 const argv = process.argv.slice(2);
 // The exit code is set, and the program is not stopped, so that all of a long output gets to a pipe.
 try { process.exitCode = main(argv); } catch (e) {
-  if (!(e instanceof Misuse)) throw e;
-  if (argv.includes('--json')) say(JSON.stringify({ ok: false, error: e.message, help: e.help }, null, 2)); else console.error(`ddc: ${e.message}\nMore help: ${e.help}`);
-  process.exitCode = 2;
+  const json = argv.includes('--json');
+  if (e instanceof Misuse) { if (json) say(JSON.stringify({ ok: false, error: e.message, help: e.help }, null, 2)); else console.error(`ddc: ${e.message}\nMore help: ${e.help}`); process.exitCode = 2; }
+  else { // A fault in this program. An author must not look for it in the text.
+    const lines = (e instanceof Error && e.stack || String(e)).split('\n'), detail = [lines[0], ...lines.filter(l => /^\s+at /.test(l)).slice(0, 3).map(l => l.trim().replace(/\(?file:.*\//, '('))].join(' ');
+    const error = 'the program has a fault. It is not an error in your text. To continue now, try a different order of the lines, or a smaller diagram.', help = 'https://github.com/ThomasRohde/ddc/issues';
+    if (json) say(JSON.stringify({ ok: false, fault: true, error, detail, help }, null, 2)); else console.error(`ddc: ${error}\nReport it, with your text and these words: ${help}\n  ddc ${VERSION}, ${detail}`);
+    process.exitCode = 4;
+  }
 }
