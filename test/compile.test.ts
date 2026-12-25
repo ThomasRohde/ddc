@@ -242,3 +242,12 @@ test('a journey with one place of use has no row for it, and shows the need', ()
   assert.match(svg, />Phone</); assert.doesNotMatch(svg, />Uses</i); assert.match(svg, />Need</i); assert.match(svg, />Show the full price</);
 });
 test('one cause of a fishbone can have the focus', () => { assert.match(draw('fishbone "Bread"\nabout "Bread."\neffect "Flat"\ncategory "Dough"\n  cause "Old yeast" focal "In 6 of 10 cases"\ncategory "Oven"\n  cause "Too cold"\n').svg, />In 6 of/); });
+
+test('a new item takes the place of the removed item', () => {
+  const { svg } = draw('architecture-delta "A"\nabout "B."\nbefore "1"\nafter "2"\nservice a "Api"\nstore old "Old store" removed\nstore new "New store" added\na -> old "write" removed\na -> new "write" added\n'), at = (id: string) => svg.match(new RegExp(`data-object-id="${id}"[^>]*>\\s*<rect[^>]* x="([\\d.]+)" y="([\\d.]+)"`))?.slice(1);
+  assert.ok(at('old')); assert.deepEqual(at('old'), at('new'));
+});
+test('the events of a full timeline are above and below the axis', () => {
+  const near = draw('timeline "A"\nabout "B."\nevent "The first long name" 2000\nevent "The second long name" 2001\nevent "The third long name" 2002 focal\nevent "The last name" 2020\n').scene.marks, y = (t: string) => near.flatMap(m => m.t === 'text' && t.startsWith(m.text) && m.role === 'name' ? [m.at.y] : [])[0], axis = near.flatMap(m => m.t === 'circle' ? [m.at.y] : [])[0];
+  assert.ok(y('The third long name') < axis && y('The second long name') > axis && y('The first long name') < axis);
+});

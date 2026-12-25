@@ -28,6 +28,8 @@ In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so t
 
 `note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
 
+A style can write a text in capitals. Use `upper` for this, because a unit such as kWh or m² keeps its form.
+
 `src/icons.ts` has the icons. `scripts/icons.ts` makes them from the files of the icon projects. Add only an icon with a clear license, and write it in `NOTICE.md`.
 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
