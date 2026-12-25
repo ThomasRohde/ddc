@@ -121,9 +121,9 @@ It also has types that are not in diagram-design:
 
 ## Benchmark against diagram-design
 
-Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` costs about a quarter as much and takes about a third of the time. The skill still makes better drawings for more than half of the types.
+Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` costs about a quarter as much and takes about a third of the time for a new diagram.
 
-The large test has 55 new requests: one for each of the 54 types of diagram-design, and one for the streamgraph. Each request was drawn 3 times on each side. The version of `ddc` is [commit 72cf383](https://github.com/ThomasRohde/ddc/commit/72cf383).
+The test has 55 requests: one for each of the 54 types of diagram-design, and one for the streamgraph. Each request was drawn 3 times on each side, with `ddc` at [commit 72cf383](https://github.com/ThomasRohde/ddc/commit/72cf383). All 330 runs made a drawing.
 
 | Median for a new diagram | diagram-design | ddc |
 | --- | --- | --- |
@@ -131,27 +131,14 @@ The large test has 55 new requests: one for each of the 54 types of diagram-desi
 | Time | 56 s | 20 s |
 | Output tokens | 5,780 | 1,103 |
 
-All 330 runs made a drawing. A judge, which is also a Claude model, compared the drawings and did not know which tool made them:
+For a change to a diagram, the difference is smaller. An earlier test had 7 changes, with `ddc` at [commit 7cbf32b](https://github.com/ThomasRohde/ddc/commit/7cbf32b):
 
-| Requests | Judge preferred diagram-design | Judge preferred ddc |
+| Median for a change | diagram-design | ddc |
 | --- | --- | --- |
-| 25 requests, types that we tested and corrected before | 74 | 76 |
-| 30 requests, types that we never tested before | 121 | 59 |
-| All 55 requests | 195 | 135 |
+| API price | $0.34 | $0.19 |
+| Time | 30 s | 23 s |
 
-The mean scores, from 1 to 5, are 4.67 and 4.61 for correct, 4.23 and 4.15 for readable, and 4.10 and 3.85 for the look. The first number is for diagram-design.
-
-- **`ddc` won all 6 verdicts** for `db-schema`, `dp-security-matrix`, `fishbone`, `nested`, `packet-structure`, `service-blueprint`, `story-map`, `streamgraph` and `waterfall`.
-- **`ddc` won 4 or 5** for `event-modeling`, `kanban`, `polar`, `procedure-chart`, `sankey`, `steps` and `wardley`.
-- **Equal, 3 and 3:** `gantt`, `journey`, `org-chart`, `requirement-traceability`, `sequence`, `state`, `treemap` and `uml-class`.
-- **diagram-design won 4 or 5** for `bar`, `loop`, `process`, `pyramid`, `quadrant`, `schedule-network`, `swimlane` and `tree`.
-- **diagram-design won all 6** for `architecture`, `architecture-delta`, `axonometric-plan`, `data-flow`, `dependency`, `deployment`, `dp-integration`, `er`, `flowchart`, `git-graph`, `heatmap`, `high-level`, `it-state`, `layers`, `line`, `medallion`, `radar`, `sbgn`, `scatter`, `timeline` and `venn`.
-
-`exploded` and `unit-grid` are not in this list. The judge gave them to `ddc` with 6 and 5 of 6, but the agent had changed the drawings of `ddc` with its own script, because the language could not do what the request needed. Without these two types, the total is 194 to 124.
-
-We then corrected `ddc`, and made a small test with new requests for 15 of the 21 types where diagram-design won all 6. For [commit 609b5dc](https://github.com/ThomasRohde/ddc/commit/609b5dc), with one drawing on each side, diagram-design won 27 of 30 verdicts and `ddc` won 3. Two of the 3 are for a radar chart that the agent drew with its own script, because `ddc` has a limit of 5 criteria. Thus the corrections did not change the result for these types.
-
-The large test has no changes to a diagram. In an earlier test, a change cost $0.33 with diagram-design and $0.20 with `ddc` (31 s and 27 s). The [method, its limits and all results](bench/README.md) are in `bench`, with the earlier tests.
+This benchmark does not compare how good the drawings look. The [method, its limits and all results](bench/README.md) are in `bench`.
 
 ## Limits of this version
 

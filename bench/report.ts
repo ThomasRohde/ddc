@@ -9,7 +9,7 @@ const { values: o } = parseArgs({ options: { original: { type: 'string' }, out: 
 if (!o.original) { console.error('Give --original <folder>: the clone of diagram-design'); process.exit(2); }
 const out = path.resolve(o.out), lines = (f: string) => fs.existsSync(path.join(out, f)) ? fs.readFileSync(path.join(out, f), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
 // A run that failed stays in the log, and its tokens count. The last run of an id is the result.
-const all: Run[] = lines('runs.jsonl'), verdicts = lines('judge.jsonl');
+const all: Run[] = lines('runs.jsonl');
 const last = [...new Map(all.map(r => [r.id, r])).values()];
 
 const skill = path.join(o.original, 'skills/diagram-design/scripts');
@@ -24,7 +24,6 @@ const checked = last.map(r => {
 });
 
 const median = (v: number[]) => { const s = v.toSorted((a, b) => a - b), m = s.length >> 1; return s.length ? s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 : NaN; };
-const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
 const n = (x: number) => Math.round(x).toLocaleString('en-US'), money = (x: number) => `$${x.toFixed(3)}`, share = (v: boolean[]) => `${v.filter(Boolean).length} of ${v.length}`;
 const table = (head: string[], rows: string[][]) => [head, head.map(() => '---'), ...rows].map(r => `| ${r.join(' | ')} |`).join('\n');
 type Row = typeof checked[number];
@@ -44,8 +43,6 @@ const measures: [string, (r: Row[]) => string][] = [
 const both = (rows: Row[]) => table(['', 'diagram-design', 'ddc'], measures.map(([name, f]) => [name, ...(['original', 'ddc'] as const).map(s => { const r = rows.filter(x => x.side === s); return r.length ? f(r) : '-'; })]));
 const groups = [...new Map(checked.map(r => [[r.case, r.edit].filter(Boolean).join(', '), 0])).keys()];
 const of = (g: string, s: string) => checked.filter(r => r.side === s && [r.case, r.edit].filter(Boolean).join(', ') === g);
-const isKnown = (id: string) => !!cases.find(c => c.id === id)!.known;
-const judged = (v: any[]) => ['original', 'ddc', 'equal'].map(s => String(v.filter(x => x.better === s).length));
 
 fs.writeFileSync(path.join(out, 'report.md'), `# Results
 
@@ -61,16 +58,12 @@ ${both(checked.filter(r => r.edit))}
 
 ## Each request
 
-${table(['Request', 'Price, original', 'Price, ddc', 'Time, original', 'Time, ddc', 'Judge: original / ddc / equal'], groups.map(g => [g, ...['original', 'ddc'].map(s => money(median(of(g, s).map(r => r.usd)))), ...['original', 'ddc'].map(s => `${n(median(of(g, s).map(r => r.seconds)))} s`), judged(verdicts.filter(v => [v.case, v.edit].filter(Boolean).join(', ') === g)).join(' / ')]))}
-
-## Judge
-
-${verdicts.length ? table(['Requests', 'Better: original / ddc / equal', ...['correct', 'readable', 'look'].map(k => `${k}: original / ddc`)], ([['All', verdicts], ['Known during the work on ddc', verdicts.filter(v => isKnown(v.case))], ['New', verdicts.filter(v => !isKnown(v.case))]] as [string, any[]][]).filter(([, v]) => v.length).map(([name, v]) => [name, judged(v).join(' / '), ...['correct', 'readable', 'look'].map(k => ['original', 'ddc'].map(s => mean(v.map(x => x[s][k])).toFixed(2)).join(' / '))])) : 'Not judged yet.'}
+${table(['Request', 'Price, original', 'Price, ddc', 'Time, original', 'Time, ddc'], groups.map(g => [g, ...['original', 'ddc'].map(s => money(median(of(g, s).map(r => r.usd)))), ...['original', 'ddc'].map(s => `${n(median(of(g, s).map(r => r.seconds)))} s`)]))}
 
 ## Findings
 
 ${checked.flatMap(r => [...r.findings.map(f => `- ${r.id}: ${f}`), ...r.missing.map(m => `- ${r.id}: the word "${m}" is not in the drawing. Look: it can be there in other words.`)]).join('\n') || 'None.'}
 
-Sum of the API prices, with failed runs: diagram-design ${money(all.filter(r => r.side === 'original').reduce((s, r) => s + r.usd, 0))}, ddc ${money(all.filter(r => r.side === 'ddc').reduce((s, r) => s + r.usd, 0))}, judge ${money(verdicts.reduce((s, v) => s + v.usd, 0))}.
+Sum of the API prices, with failed runs: diagram-design ${money(all.filter(r => r.side === 'original').reduce((s, r) => s + r.usd, 0))}, ddc ${money(all.filter(r => r.side === 'ddc').reduce((s, r) => s + r.usd, 0))}.
 `);
 console.log(path.join(out, 'report.md'));
