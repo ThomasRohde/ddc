@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import { overlaps, snap, type Box, type Mark, type Pt } from '../scene.ts';
 import { nodeSize, type Style } from '../style.ts';
 import { detail, isFocal, items, labelMark, labelSize, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const WIDE = 1.25;                                                            // the ring is wider than it is high, because the boxes are too
 const has = (b: Box, p: Pt) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
@@ -36,8 +37,8 @@ export function loop(m: Model, style: Style): Drawing {
   list.forEach((x, k) => marks.push({ t: 'box', role: 'step', box: b[k], name: sizes[k].name, sub: sizes[k].sub, focal: isFocal(x) }));
   marks.push({ t: 'box', role: 'hub', box: H, name: core.name, sub: core.sub });
   const legend: LegendEntry[] = [];
-  if (list.some(x => isFocal(x) && !x.props.why)) legend.push({ box: 'step', focal: true, text: 'Most important' });
-  legend.push({ line: 'flow', text: 'Next station' }, { line: 'return', text: 'Writes to the centre' });
+  if (list.some(x => isFocal(x) && !x.props.why)) legend.push({ box: 'step', focal: true, text: word(style, 'Most important') });
+  legend.push({ line: 'flow', text: word(style, 'Next station') }, { line: 'return', text: word(style, 'Writes to the centre') });
   const x0 = Math.min(-r * WIDE, ...b.map(q => q.x)), y0 = Math.min(-r, ...b.map(q => q.y)), x1 = Math.max(r * WIDE, ...b.map(q => q.x + q.w)), y1 = Math.max(...b.map(q => q.y + q.h));
   return { marks, area: { x: Math.floor(x0), y: Math.floor(y0), w: Math.ceil(x1 - x0), h: Math.ceil(y1 - y0) }, legend, notes: list.map(x => ({ line: x.line })) };
 }

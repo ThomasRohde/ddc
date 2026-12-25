@@ -4,6 +4,7 @@ import { lineHeight, nodeSize, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, lineEnd, textMark, type Drawing } from './common.ts';
 import { layoutGraph, type Graph, type Placed } from './graph.ts';
 import { clear, placed } from './note.ts';
+import { word } from '../words.ts';
 
 /** One process: what it uses is on the left, what it makes is on the right, and what controls it is above or below. */
 function single(g: Graph, sizes: { w: number; h: number }[], kinds: string[], s: Style, text: number): Placed | null {
@@ -49,13 +50,13 @@ export function sbgn(m: Model, style: Style): Drawing {
   nodes.forEach((x, i) => { if (x.kind !== 'process' || short(x)) return; const at = p.nodes[i], q = clear(x.args[0], at, d, style, 'category') ?? { lines: [x.args[0]], anchor: 'middle' as const, box: { x: at.x - 40, y: at.y + at.h + 6, w: at.w + 80, h: 16 } };
     marks.push(...placed(q, style, 'category', isFocal(x))); const note = d.notes!.find(o => o.line === x.line)!, y = Math.min(at.y, q.box.y), left = Math.min(at.x, q.box.x); note.at = { x: left, y, w: Math.max(at.x + at.w, q.box.x + q.box.w) - left, h: Math.max(at.y + at.h, q.box.y + q.box.h) - y }; });
   const legend = d.legend, has = (k: string) => m.links.some(l => kind(l) === k), molecules = nodes.filter(x => x.kind === 'molecule');
-  if (molecules.some(x => !protein(x))) legend.push({ box: 'molecule', text: 'Small molecule' });
-  if (molecules.some(protein)) legend.push({ box: 'protein', text: 'Protein' });
-  const steps = nodes.filter(x => x.kind === 'process'); legend.push({ box: 'process', square: true, focal: steps.every(isFocal), keep: true, text: 'Process' });
-  if (has('consumption') || has('production')) legend.push({ line: 'flow', text: 'Uses or makes' });
-  if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: m.links.every(l => !l.flags.has('modulates') || protein(nodes[index.get(l.from)!])) ? 'Catalysis' : 'Catalysis or control' });
-  if (has('inhibition')) legend.push({ line: 'flow', end: 'bar', text: 'Inhibition' });
-  if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: 'Reversible' });
-  if (nodes.some(x => isFocal(x) && !(x.kind === 'process' && steps.every(isFocal)))) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: 'Most important' });
+  if (molecules.some(x => !protein(x))) legend.push({ box: 'molecule', text: word(style, 'Small molecule') });
+  if (molecules.some(protein)) legend.push({ box: 'protein', text: word(style, 'Protein') });
+  const steps = nodes.filter(x => x.kind === 'process'); legend.push({ box: 'process', square: true, focal: steps.every(isFocal), keep: true, text: word(style, 'Process') });
+  if (has('consumption') || has('production')) legend.push({ line: 'flow', text: word(style, 'Uses or makes') });
+  if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: m.links.every(l => !l.flags.has('modulates') || protein(nodes[index.get(l.from)!])) ? word(style, 'Catalysis') : word(style, 'Catalysis or control') });
+  if (has('inhibition')) legend.push({ line: 'flow', end: 'bar', text: word(style, 'Inhibition') });
+  if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: word(style, 'Reversible') });
+  if (nodes.some(x => isFocal(x) && !(x.kind === 'process' && steps.every(isFocal)))) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: word(style, 'Most important') });
   return d;
 }

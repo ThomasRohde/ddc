@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "noEmit": false, "allowImportingTsExtensions": false, "rewriteRelativeImportExtensions": true, "outDir": "dist", "rootDir": "src", "declaration": true },
-  "files": ["src/index.ts"],
+  "files": ["src/index.ts", "src/fonts.ts", "src/png.ts"],
   "include": []
 }

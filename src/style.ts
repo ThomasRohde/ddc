@@ -3,6 +3,8 @@
 // Colours are the name of a palette colour ("ink"), a palette colour with an opacity ("ink@0.05"),
 // a hex value ("#1b4f9c") or "none".
 import { AREA_ROLES, BOX_ROLES, LINE_ROLES, TEXT_ROLES, snap, type AreaRole, type BoxRole, type LineRole, type TextMark, type TextRole } from './scene.ts';
+import { near } from './language/check.ts';
+import { places, WORDS, type Word } from './words.ts';
 
 export const PALETTE = ['paper', 'surface', 'ink', 'muted', 'soft', 'accent', 'link'] as const;
 export type Palette = Record<typeof PALETTE[number], string>;
@@ -37,6 +39,8 @@ export type Style = {
   shape: { radius: number; bend: number; head: number };
   /** Smallest node, and the space between its border and its text. */
   node: { width: number; height: number; pad: number; maxText: number; /** Size of an icon. */ icon: number; align: 'middle' | 'start'; /** Write the kind of a node, such as STORE, in its corner. Then the legend does not have the kinds. */ tags: boolean };
+  /** Your own words in place of the English words that the program writes, such as those of the legend. */
+  words: Partial<Record<Word, string>>;
 };
 
 type Deep<T> = { [K in keyof T]?: T[K] extends object ? Deep<T[K]> : T[K] };
@@ -101,7 +105,7 @@ export function checkStyle(style: Style): string[] {
   const seen = (path: string, ref: unknown) => { try { color(style, String(ref)); return true; } catch (e) { out.push(`${path}: ${(e as Error).message}`); return false; } };
   const walk = (o: unknown, path: string): void => { if (isObject(o)) for (const [k, v] of Object.entries(o)) { const p = path ? `${path}.${k}` : k;
     if (typeof v === 'number' && !(Number.isFinite(v) && (v >= 0 || k === 'tracking'))) out.push(`${p} is not a correct number.`);
-    if (typeof v === 'string' && k !== 'description' && k !== 'webFonts' && TEXT.test(v)) out.push(`${p} has a character that is not permitted.`);
+    if (typeof v === 'string' && k !== 'description' && k !== 'webFonts' && path !== 'words' && TEXT.test(v)) out.push(`${p} has a character that is not permitted.`);
     if (['fill', 'stroke', 'color', 'focalStroke', 'deep'].includes(k) || path.startsWith('areas') && k === 'focal' || (path.startsWith('boxes') || path === 'focal.box' || path === 'optional') && ['name', 'sub'].includes(k) || p === 'focal.text') seen(p, v);
     walk(v, p); } };
   walk(style, '');
@@ -109,6 +113,9 @@ export function checkStyle(style: Style): string[] {
   if (!Array.isArray(style.series) || style.series.length < 5) out.push('series must have 5 colours or more.'); else for (const [i, c] of style.series.entries()) if (!HEX.test(c) && !Object.hasOwn(style.palette, c)) out.push(`series[${i}] is "${c}". Write a palette colour or a hex value with 6 digits.`);
   for (const [k, b] of Object.entries(style.boxes)) if (b.deep && b.deep.split('@')[0] !== b.fill.split('@')[0]) out.push(`boxes.${k}.deep must have the same colour as its fill, with a different opacity.`);
   if (style.webFonts && !/^https:\/\/[^\s"'<>]+$/.test(style.webFonts)) out.push('webFonts must be an https address.');
+  for (const [k, v] of Object.entries(style.words)) { const same = (a: string, b: string) => places(a).sort().join() === places(b).sort().join();
+    if (!(WORDS as readonly string[]).includes(k)) out.push(`words: the program does not write "${k}".${near(k, WORDS)} "ddc styles words" shows all words.`);
+    else if (typeof v !== 'string' || !v.trim()) out.push(`words: "${k}" has no text.`); else if (!same(k, v)) out.push(`words: "${k}" and "${v}" must have the same names in braces.`); }
   if (out.length) return out;
 
   const paper = style.palette.paper, weak = (path: string, fg: string, bg: string, min: number) => { const c = contrast(fg, bg); if (c < min) out.push(`${path} is too weak: contrast ${c.toFixed(1)}, and the minimum is ${min}. Make it darker or lighter.`); };

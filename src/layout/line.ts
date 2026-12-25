@@ -3,6 +3,7 @@ import { overlaps, type Box, type Data, type Mark, type Path, type Pt } from '..
 import { lineHeight, textWidth, type Style } from '../style.ts';
 import { isFocal, items, textMark, type Drawing } from './common.ts';
 import { alike, leftAxis, names, place, r2, scale, show, spread, textLines } from './chart.ts';
+import { word } from '../words.ts';
 
 const through = (p: Pt[]): Path => p.map((q, i) => [i ? 'L' : 'M', q.x, q.y]);
 const nums = (s: Item) => s.args[1] as number[];
@@ -75,7 +76,7 @@ export function ridgeline(m: Model, style: Style): Drawing {
   const every = Math.ceil(Math.max(...columns.map(c => textWidth(style, 'tick', c) + 12)) / step), shown = columns.map((_, i) => i).filter(i => i % every === 0), H = base(series.length - 1), top = Math.min(...series.map((s, i) => base(i) - Math.max(...nums(s)) / max * A));
   /** The columns where a series is more than zero. */
   const ranges = series.map(s => { const some = nums(s).flatMap((v, i) => v > 0 ? [columns[i]] : []); return !some.length ? 'none' : some.length === 1 ? some[0] : `${some[0]}\u2013${some.at(-1)}`; });
-  const peaks = series.map(s => `highest ${show(Math.max(...nums(s)))}`), rangeW = Math.ceil(Math.max(...ranges.map(c => textWidth(style, 'sub', c))));
+  const peaks = series.map(s => word(style, 'highest {number}', show(Math.max(...nums(s))))), rangeW = Math.ceil(Math.max(...ranges.map(c => textWidth(style, 'sub', c))));
   for (const i of shown) marks.push({ t: 'line', role: 'grid', points: [{ x: x(i), y: top }, { x: x(i), y: H + 8 }] });
   series.forEach((s, i) => { const focal = isFocal(s), y = base(i), v = nums(s), data: Data = { ridge: s.args[0] }, p = v.map((q, j) => ({ x: x(j), y: r2(y - q / max * A) })), closed = [...v[0] ? [{ x: 0, y }] : [], ...p, ...v.at(-1) ? [{ x: W, y }] : []];
     marks.push({ t: 'line', role: 'axis', points: [{ x: 0, y }, { x: W, y }], data: { ...data, role: 'baseline' } }, { t: 'area', role: 'ridge', focal, path: [...through(closed), ['Z']], base: y, data: { ...data, bins: v.join(',') } });

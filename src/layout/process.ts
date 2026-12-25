@@ -4,11 +4,12 @@ import { lineHeight, nodeSize, textWidth, type Style } from '../style.ts';
 import { detail, isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { arrowLegend, arrowMarks, layoutGraph, type Graph } from './graph.ts';
 import { laneMarks } from './swimlane.ts';
+import { word } from '../words.ts';
 
 /** Lanes are rows and stages are columns. The author gives the cell of each task. This is also the layout of `data-flow`. */
 export function process(m: Model, style: Style): Drawing {
   const stages = items(m, 'stage'), lanes = items(m, 'lane'), tasks = items(m, 'task'), index = new Map(tasks.map((x, i) => [x.id!, i])), cols = tasks.map(x => stages.findIndex(s => s.id === x.props.at));
-  const ROW = snap(lineHeight(style, 'category') + 4), KEYS = [['in', 'In'], ['tool', 'Tool'], ['out', 'Out']] as const, KEY = snap(Math.max(...KEYS.map(([, t]) => textWidth(style, 'zone', t))) + 14), PAD = style.node.pad;
+  const ROW = snap(lineHeight(style, 'category') + 4), KEYS = [['in', word(style, 'In')], ['tool', word(style, 'Tool')], ['out', word(style, 'Out')]] as const, KEY = snap(Math.max(...KEYS.map(([, t]) => textWidth(style, 'zone', t))) + 14), PAD = style.node.pad;
   // The facts of a task are in rows, each one with its name.
   const facts = tasks.map(x => KEYS.flatMap(([k, t]) => x.props[k] ? [[t, x.props[k] as string]] : [])), most = Math.max(...facts.map(f => f.length)), extra = { foot: most ? most * ROW + 10 : undefined };
   const own = tasks.map((x, i) => { const s = nodeSize(style, x.args[0], isFocal(x) ? detail(x) : x.args[1], extra), text = s.name.length * lineHeight(style, 'name') + (s.sub.length ? 5 + s.sub.length * lineHeight(style, 'sub') : 0); return { ...s, h: extra.foot ? snap(text + 20 + extra.foot) : s.h, w: snap(Math.max(s.w, ...facts[i].map(([, v]) => KEY + textWidth(style, 'category', v) + 2 * PAD)), 8) }; });
@@ -27,6 +28,6 @@ export function process(m: Model, style: Style): Drawing {
   tasks.forEach((x, i) => { const b = p.nodes[i], focal = isFocal(x), y = b.y + b.h - (extra.foot ?? 0), into = { role: 'step' as const, focal };
     marks.push({ t: 'box', role: 'step', box: b, name: sizes[i].name, sub: sizes[i].sub, focal, ...extra }); if (!facts[i].length) return;
     marks.push({ t: 'line', role: 'rule', points: [{ x: b.x + 1, y }, { x: b.x + b.w - 1, y }] }, ...facts[i].flatMap(([k, v], j) => [textMark('zone', k, b.x + PAD, middle(style, 'zone', y + 5 + j * ROW, ROW), { in: into }), textMark('category', v, b.x + PAD + KEY, middle(style, 'category', y + 5 + j * ROW, ROW), { in: into })])); });
-  const focal = tasks.some(isFocal), legend: LegendEntry[] = tasks.some(x => isFocal(x) && !x.props.why) ? [{ box: 'step', focal: true, text: 'Most important' }] : [];
-  return { marks, area: { x: p.area.x, y: top, w: p.area.w, h: p.area.y + p.area.h - top }, legend: [...legend, ...arrowLegend(m.links, focal)], crowded: p.crowded, notes: tasks.filter(isFocal).map(x => ({ line: x.line })) };
+  const focal = tasks.some(isFocal), legend: LegendEntry[] = tasks.some(x => isFocal(x) && !x.props.why) ? [{ box: 'step', focal: true, text: word(style, 'Most important') }] : [];
+  return { marks, area: { x: p.area.x, y: top, w: p.area.w, h: p.area.y + p.area.h - top }, legend: [...legend, ...arrowLegend(style, m.links, focal)], crowded: p.crowded, notes: tasks.filter(isFocal).map(x => ({ line: x.line })) };
 }

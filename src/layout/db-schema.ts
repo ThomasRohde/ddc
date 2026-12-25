@@ -4,6 +4,7 @@ import { lineHeight, textWidth, type Style } from '../style.ts';
 import { chip, chipWidth, items, labelMark, middle, textMark, within, type Drawing, type LegendEntry } from './common.ts';
 import { layoutGraph, type Graph, type GraphEdge } from './graph.ts';
 import type { Port } from './route.ts';
+import { word } from '../words.ts';
 
 const PAD = 12, CASCADE = 'ON DELETE CASCADE', CODES = { PK: 'Primary key', FK: 'Foreign key', UQ: 'Unique', NN: 'Not null' } as const;
 
@@ -43,9 +44,9 @@ export function dbSchema(m: Model, style: Style): Drawing {
     marks.push({ t: 'box', role: 'table', box: b }, { t: 'box', role: 'header', box: { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: HEAD - 1 }, focal }, line(b.y + HEAD), textMark('name', t.args[0], b.x + PAD, middle(style, 'name', b.y, HEAD), { in: { role: 'header', focal } }));
     let y = b.y + HEAD; const at = right - Math.ceil(q.types) - 8;
     for (const [r, c] of columns[i].entries()) { const h = rowH[i][r]; marks.push(textMark('category', c.args[0], b.x + PAD, middle(style, 'category', y, h)), textMark('sub', c.args[1], right, middle(style, 'sub', y, h), { anchor: 'end' })); let x = at; for (const code of [...codes(c)].reverse()) { marks.push(...chip(style, code, x, y + h / 2)); x -= chipWidth(style, code) + 4; } y += h; }
-    if (q.more) { marks.push(textMark('sub', `+ ${q.more} more ${q.more === 1 ? 'column' : 'columns'}`, b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; }
-    if (q.indexes.length) { y += 4; marks.push(line(y), textMark('zone', q.indexes.length === 1 ? 'Index' : 'Indexes', b.x + PAD, middle(style, 'zone', y, SMALL))); y += SMALL; for (const x of q.indexes) { marks.push(textMark('sub', x, b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; } } });
-  const used = new Set(columns.flat().flatMap(codes)), legend: LegendEntry[] = (Object.keys(CODES) as (keyof typeof CODES)[]).filter(c => used.has(c)).map(c => ({ chip: c, text: CODES[c] }));
-  if (keys.some((k, i) => deletes(k) && !named[i])) legend.push({ line: 'flow', focal: true, text: 'Deleted with the row that it refers to' });
+    if (q.more) { marks.push(textMark('sub', q.more === 1 ? word(style, '+ 1 more column') : word(style, '+ {number} more columns', q.more), b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; }
+    if (q.indexes.length) { y += 4; marks.push(line(y), textMark('zone', q.indexes.length === 1 ? word(style, 'Index') : word(style, 'Indexes'), b.x + PAD, middle(style, 'zone', y, SMALL))); y += SMALL; for (const x of q.indexes) { marks.push(textMark('sub', x, b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; } } });
+  const used = new Set(columns.flat().flatMap(codes)), legend: LegendEntry[] = (Object.keys(CODES) as (keyof typeof CODES)[]).filter(c => used.has(c)).map(c => ({ chip: c, text: word(style, CODES[c]) }));
+  if (keys.some((k, i) => deletes(k) && !named[i])) legend.push({ line: 'flow', focal: true, text: word(style, 'Deleted with the row that it refers to') });
   return { marks, area: p.area, legend };
 }

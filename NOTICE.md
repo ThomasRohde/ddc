@@ -50,6 +50,16 @@ The layout of `capability-map` is CapViz Flush, from [CapViz](https://github.com
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
+## Fonts
+
+`src/fonts-data.ts` has parts of these fonts, so that a drawing can have them in it. `scripts/fonts.py` made them from the files in [Google Fonts](https://github.com/google/fonts): one file for each weight, with the Latin and Cyrillic letters. Their license is the SIL Open Font License 1.1, in [LICENSE-OFL.txt](LICENSE-OFL.txt).
+
+| Font | Copyright |
+|---|---|
+| Geist | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
+| Geist Mono | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
+| Instrument Serif | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) |
+
 ## Icons
 
 `src/icons.ts` has the shapes of 239 icons. `scripts/icons.ts` made them from the files of these projects. The colours are removed, and each shape has the same size.

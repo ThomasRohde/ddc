@@ -4,6 +4,7 @@ import { lineHeight, nodeSize, tagSize, textWidth, type Style } from '../style.t
 import { isFocal, items, labelBox, labelLines, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { ports, type Port } from './route.ts';
 import { acyclic, arrowLegend, arrowMarks, layoutGraph, type Graph } from './graph.ts';
+import { word } from '../words.ts';
 
 const EDGE = 10, GAP = 6;
 export function deployment(m: Model, style: Style): Drawing {
@@ -43,6 +44,6 @@ export function deployment(m: Model, style: Style): Drawing {
       const l = link(x, k); if (!l) return; const down = l.from === a.id, y1 = box.y + ROW, y2 = y1 + LINK, lx = box.x + 20, text = l.args[0] ? labelLines(style, l.args[0]) : [], lh = style.text.label.size * 1.15;
       marks.push(...arrowMarks(style, [{ ...l, args: [null] }], { ...p, paths: [[{ x: lx, y: down ? y1 : y2 }, { x: lx, y: down ? y2 : y1 }]], hops: [[]], labels: [null] }), ...text.map((t, j) => textMark('label', t, lx + 10, middle(style, 'label', y1 + LINK / 2 + (j - text.length / 2) * lh, lh), { focal: isFocal(l), in: { role: 'table', focal } }))); }); });
   marks.push(...arrowMarks(style, far, p));
-  const soft = items(m, 'artifact').some(isFocal), focal = soft || hosts.some(isFocal), legend: LegendEntry[] = focal ? [{ box: soft ? 'artifact' : 'service', focal: true, text: 'Most important' }] : [];
-  return { marks, area: p.area, legend: [...legend, ...arrowLegend(m.links, focal, { async: 'Asynchronous' })], crowded: p.crowded, notes };
+  const soft = items(m, 'artifact').some(isFocal), focal = soft || hosts.some(isFocal), legend: LegendEntry[] = focal ? [{ box: soft ? 'artifact' : 'service', focal: true, text: word(style, 'Most important') }] : [];
+  return { marks, area: p.area, legend: [...legend, ...arrowLegend(style, m.links, focal, { async: word(style, 'Asynchronous') })], crowded: p.crowded, notes };
 }

@@ -3,6 +3,7 @@ import { overlaps, type Box, type Mark, type Pt } from '../scene.ts';
 import { nodeSize, type Style } from '../style.ts';
 import { isFocal, items, labelMark, type Drawing, type LegendEntry } from './common.ts';
 import { layoutGraph, type Graph } from './graph.ts';
+import { word } from '../words.ts';
 
 const DOT = 12, RING = 16, PAGE = 1060;
 /** The end ring of a side state can be on any clear side of it. Then it does not use the place of a different state. */
@@ -51,7 +52,7 @@ function draw(m: Model, style: Style, free: boolean, main: string[]): Drawing | 
     marks.push({ t: 'line', role: 'flow', points: [spot.from, spot.to], arrow: true }, { t: 'circle', role: 'ring', at: spot.at, r: RING / 2 }, { t: 'circle', role: 'dot', at: spot.at, r: RING / 2 - 3 });
     const q = spot.box, x2 = Math.max(area.x + area.w, q.x + q.w), y2 = Math.max(area.y + area.h, q.y + q.h); area.x = Math.min(area.x, q.x); area.y = Math.min(area.y, q.y); area.w = x2 - area.x; area.h = y2 - area.y; }
   const legend: LegendEntry[] = [];
-  if (states.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important state' });
-  if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important event' });
+  if (states.some(isFocal)) legend.push({ box: 'step', focal: true, text: word(style, 'Most important state') });
+  if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: word(style, 'Most important event') });
   return { marks, area, legend, crowded: p.crowded };
 }

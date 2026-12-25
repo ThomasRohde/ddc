@@ -5,6 +5,7 @@ import { boxLook, lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, middle, textMark, upAxis, type Drawing } from './common.ts';
 import { number } from './waterfall.ts';
 import { show } from './chart.ts';
+import { word } from '../words.ts';
 
 export function pyramid(m: Model, style: Style): Drawing {
   const layers = items(m, 'layer'), axis = items(m, 'axis')[0], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), GAP = 6, TOP = 120, H = 68, n = layers.length;
@@ -27,7 +28,7 @@ export function funnel(m: Model, style: Style): Drawing {
   const names = stages.map(s => wrap(style, 'name', s.args[0], 200)), nh = lineHeight(style, 'name'), left = snap(Math.max(...names.flat().map(t => textWidth(style, 'name', t)))) + 24, w = (i: number) => Math.max(2, stages[i].args[1] / max * W), c = left + W / 2;
   const marks: Mark[] = [], X = left + W + 24, percent = (v: number) => `${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%`, bottom = y(stages.length - 1) + H; let right = X;
   stages.forEach((s, i) => { if (!i) return; const a = w(i - 1) / 2, b = w(i) / 2, from = stages[i - 1].args[1]; marks.push({ t: 'area', role: 'bridge', focal: isFocal(s), path: [['M', c - a, y(i) - GAP], ['L', c + a, y(i) - GAP], ['L', c + b, y(i)], ['L', c - b, y(i)], ['Z']] });
-    const lost = from ? `${percent(s.args[1] / from)} continue` : ''; if (lost) { marks.push(...block(style, 'sub', [lost], X, y(i) - GAP / 2 - lineHeight(style, 'sub') / 2, { focal: isFocal(s) })); right = Math.max(right, X + textWidth(style, 'sub', lost)); } });
+    const lost = from ? word(style, '{percent} continue', percent(s.args[1] / from)) : ''; if (lost) { marks.push(...block(style, 'sub', [lost], X, y(i) - GAP / 2 - lineHeight(style, 'sub') / 2, { focal: isFocal(s) })); right = Math.max(right, X + textWidth(style, 'sub', lost)); } });
   stages.forEach((s, i) => { const value = `${number(s.args[1])} ${unit}`, focal = isFocal(s); right = Math.max(right, X + textWidth(style, 'value', value));
     marks.push({ t: 'area', role: 'slab', focal, path: [['M', c - w(i) / 2, y(i)], ['L', c + w(i) / 2, y(i)], ['L', c + w(i) / 2, y(i) + H], ['L', c - w(i) / 2, y(i) + H], ['Z']] },
       ...block(style, 'name', names[i], 0, y(i) + (H - names[i].length * nh) / 2, { focal }), textMark('value', value, X, middle(style, 'value', y(i), H), { focal })); });
@@ -49,7 +50,7 @@ function thickness(m: Model, style: Style): Drawing {
       ...block(style, 'sub', text[i], W + RUN + vw + G, at[i] - (text[i].length * sh + why[i].length * nl) / 2), ...block(style, 'note', why[i], W + RUN + vw + G, at[i] - (text[i].length * sh + why[i].length * nl) / 2 + text[i].length * sh, { focal: true })] }); });
   const top = Math.min(0, ...at.map((v, i) => v - high[i] / 2)), end = Math.max(bottom, ...at.map((v, i) => v + high[i] / 2)); let left = -RUN - wide, head = top; if (axis) { const w = textWidth(style, 'zone', axis.args[0]), x = left - Math.max(28, w / 2 + 12); marks.push(...upAxis(style, axis.args[0], x, 0, bottom)); left = x - w / 2; head = Math.min(top, -10 - Math.ceil(style.text.zone.size)); }
   const loose = list.filter(l => !('size' in l.props)).map(l => l.args[0]);
-  return { marks, area: { x: left, y: head, w: W + RUN + vw + (tw ? G + tw : 0) - left, h: end - head }, legend: [{ plain: true, text: `The heights are to scale${loose.length ? `, but not ${loose.join(' and ')}` : ''}.` }], legendTitle: 'Scale', notes: list.map(l => ({ line: l.line })) };
+  return { marks, area: { x: left, y: head, w: W + RUN + vw + (tw ? G + tw : 0) - left, h: end - head }, legend: [{ plain: true, text: loose.length ? word(style, 'The heights are to scale, but not {names}.', loose.join(', ')) : word(style, 'The heights are to scale.') }], legendTitle: word(style, 'Scale'), notes: list.map(l => ({ line: l.line })) };
 }
 
 export function layers(m: Model, style: Style): Drawing {

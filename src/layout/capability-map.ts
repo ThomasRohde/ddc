@@ -5,6 +5,7 @@ import type { Item, Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, longest, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const PAD = 12, GAP = 8, DOT = 3, STEP = 10;
 export function capabilityMap(m: Model, style: Style): Drawing {
@@ -26,10 +27,10 @@ export function capabilityMap(m: Model, style: Style): Drawing {
     if (x.kind === 'group') { const r = role(x); marks.push({ t: 'box', role: focal ? 'focus' : x.parent ? 'phase' : 'zone', box }, ...block(style, r, title(x, n.width), n.x + PAD, n.y + 10, { focal })); continue; }
     const t = names.get(x)!, level = x.props.level as number | undefined, y = n.y + n.height - 12;
     marks.push({ t: 'box', role: focal ? 'focus' : 'tag', box }, ...block(style, 'pointName', t, n.x + 10, scale ? n.y + 7 : n.y + (n.height - t.length * nh) / 2, { focal }));
-    if (scale && level === undefined) marks.push(textMark('sub', 'not known', n.x + 10, middle(style, 'sub', y - 5, 10)));
+    if (scale && level === undefined) marks.push(textMark('sub', word(style, 'not known'), n.x + 10, middle(style, 'sub', y - 5, 10)));
     else for (let i = 0; i < max; i++) marks.push({ t: 'circle', role: i < level! ? 'dot' : 'ring', at: { x: n.x + 10 + DOT + i * STEP, y }, r: DOT, focal });
   }
-  const legend: LegendEntry[] = []; if (scale) legend.push({ chip: '\u25cf\u25cf' + '\u25cb'.repeat(max - 2), text: `${scale.args[0]}: 2 of ${max}` });
-  if (leaves.some(isFocal) || groups.some(isFocal)) legend.push({ box: 'focus', focal: true, text: 'Most important' });
+  const legend: LegendEntry[] = []; if (scale) legend.push({ chip: '\u25cf\u25cf' + '\u25cb'.repeat(max - 2), text: `${scale.args[0]}: ${word(style, '{part} of {whole}', 2, max)}` });
+  if (leaves.some(isFocal) || groups.some(isFocal)) legend.push({ box: 'focus', focal: true, text: word(style, 'Most important') });
   return { marks, area: { x: 0, y: 0, w: map.width, h: map.height }, legend, notes };
 }

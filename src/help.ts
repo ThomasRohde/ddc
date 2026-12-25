@@ -78,16 +78,20 @@ To make a diagram:
   5. Look at the drawing. A correct text can still make a drawing that is not clear.
 
 Commands:
-  ddc <file>                draws a diagram
+  ddc <file> ...            draws the diagrams of .dd files, Markdown files and folders
   ddc check <file> ...      finds errors, and writes no file
   ddc example <name>        shows an example to start from. With no name, shows all names
   ddc styles [name]         shows the styles, or one style as JSON
   ddc help [page]           shows a page of help
 
 Options to draw:
-  -o, --out <file>          .svg, or .html for a page that also shows the title, or .pptx for
-                            PowerPoint shapes that a person can edit. Use - to write SVG to the terminal
+  -o, --out <file>          .svg, .html (a page that also shows the title), .pptx (PowerPoint shapes
+                            that a person can edit) or .png. Use - to write SVG to the terminal.
+                            For more than one file, give a folder
+  -f, --format <name>       svg, html, pptx or png, if you do not give an output file
   -s, --style <name>        a style name, or a JSON file with a style
+  -w, --watch               draws again each time that a file changes
+      --embed-fonts         puts the fonts in the SVG or HTML, so that it looks the same everywhere
       --no-legend           leaves out the legend
       --no-web-fonts        uses only the fonts on the computer of the reader
 
@@ -100,7 +104,7 @@ Use - as the file name to read from the terminal input.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
 4 a fault in the program, not in the text.
 
-Pages of help: types, <type>, language, icons, styles, json, all
+Pages of help: types, <type>, language, icons, styles, markdown, json, all
 `;
 
 const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
@@ -176,7 +180,38 @@ Texts: ${TEXT_ROLES.join(', ')}
 
 ddc finds unknown names, wrong colours and text that is too weak to read.
 
+The drawing also has words from ddc, such as "Most important" in the legend. "words" changes them, for example to Danish:
+
+  { "extends": "signal", "words": { "Legend": "Forklaring", "Most important": "Vigtigst" } }
+
+ddc styles words shows all of them. docs/danish.json in the package has the Danish words.
+
 Next: ddc styles editorial (shows all parts of a style as JSON)
+`;
+
+const markdown = `ddc README.md draws the diagrams in a Markdown file, and puts each drawing below its text.
+
+The text of a diagram is in a comment, if the reader must see only the drawing:
+
+  <!-- ddc
+  sequence "Login"
+  about "A user signs in."
+  ...
+  -->
+
+It is in a fence, if the reader must see the text too:
+
+  \`\`\`ddc
+  sequence "Login"
+  ...
+  \`\`\`
+
+Run ddc README.md again after a change. It writes the SVG again, and the image keeps its place and its name.
+- The drawing is an SVG file with the fonts in it, in the same folder. -o drawings puts the files in a folder.
+- --format png makes pictures.
+- You can write <img src="..." width="600"> in place of the image line. ddc keeps your line.
+- ddc check README.md finds errors. The line numbers are those of the Markdown file.
+- ddc . draws all .dd files and Markdown files in this folder and its folders.
 `;
 
 const json = `With --json, ddc <file> and ddc check write one JSON object to the terminal output:
@@ -195,6 +230,10 @@ const json = `With --json, ddc <file> and ddc check write one JSON object to the
       }
     ]
   }
+
+For a folder, a Markdown file or more than one file, "output" is not there. "outputs" has each drawing:
+  [{ "file": "README.md", "line": 5, "output": "readme-login.svg" }]
+A file with an error is not drawn, but the others are.
 
 Wrong use, such as an unknown option, gives { "ok": false, "error": "...", "help": "ddc help" }.
 A fault in the program also has "fault": true. Then the text is not the cause. "help" is the address for a report.
@@ -217,10 +256,10 @@ The help for a type shows \`[icon name]\` on the lines that can have an icon. A 
 Next: ddc help types
 `;
 
-const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
 
-const PAGES: Record<string, () => string> = { types, language, icons: list, styles, json: () => json, all };
-const ALIAS: Record<string, string> = { icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+const PAGES: Record<string, () => string> = { types, language, icons: list, styles, markdown: () => markdown, json: () => json, all };
+const ALIAS: Record<string, string> = { md: 'markdown', readme: 'markdown', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
 /** A page of help, or null if there is no such page. */
 export function page(name?: string): string | null {
   if (!name || name === 'help') return MAIN;

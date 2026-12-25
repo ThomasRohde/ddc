@@ -3,6 +3,7 @@ import type { Mark, Path } from '../scene.ts';
 import { lineHeight, textWidth, type Style } from '../style.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { number } from './waterfall.ts';
+import { word } from '../words.ts';
 
 const H = 300;
 /** The largest layers are in the middle, and the small ones are at the edges, where the curves are strong. */
@@ -36,7 +37,7 @@ export function streamgraph(m: Model, style: Style): Drawing {
   columns.forEach((c, i) => { marks.push(textMark('tick', c, x(i), Math.round(foot + (i % rows) * th), { anchor: 'middle', data: { period: c, index: String(i) } })); });
   // The total at the first period, at the last one, and at the highest one.
   const high = totals.indexOf(Math.max(...totals)), show = new Set([0, n - 1]); if (high > 1 && high < n - 2) show.add(high);
-  for (const i of show) marks.push(textMark('value', `Total ${number(totals[i])}`, x(i), Math.round(edges[0][i] - 10), { anchor: 'middle' }));
+  for (const i of show) marks.push(textMark('value', word(style, 'Total {number}', number(totals[i])), x(i), Math.round(edges[0][i] - 10), { anchor: 'middle' }));
 
   // The name of each layer is at its right end. Names that are too near move apart.
   const lh = lineHeight(style, 'row') + 3, names = series.map((s, i) => ({ s, y: (edges[i][n - 1] + edges[i + 1][n - 1]) / 2 })), ys = names.map(q => q.y);
@@ -49,8 +50,8 @@ export function streamgraph(m: Model, style: Style): Drawing {
   const starts = series.map((_, i) => (edges[i][0] + edges[i + 1][0]) / 2); for (let i = 1; i < starts.length; i++) starts[i] = Math.max(starts[i], starts[i - 1] + lh);
   series.forEach((s, i) => { value(values[i][0], -10, starts[i], s, 'end'); value(values[i][n - 1], W + 28 + wide, ys[i], s, 'start'); });
   names.forEach((q, i) => { const a = W + 6, b = W + 22; marks.push({ t: 'line', role: 'rule', points: Math.abs(ys[i] - q.y) < 1 ? [{ x: a, y: q.y }, { x: b, y: q.y }] : [{ x: a, y: q.y }, { x: a + 8, y: q.y }, { x: a + 8, y: ys[i] }, { x: b, y: ys[i] }] }, textMark('row', q.s.args[0], b + 6, middle(style, 'row', ys[i] - 8, 16), { focal: isFocal(q.s) })); });
-  const right = 28 + Math.ceil(wide + Math.max(...values.map(v => textWidth(style, 'value', number(v[n - 1]))))) + 8, half = Math.ceil(Math.max(captions / 2, textWidth(style, 'value', `Total ${number(totals[0])}`) / 2, ...values.map(v => textWidth(style, 'value', number(v[0])) + 14)));
+  const right = 28 + Math.ceil(wide + Math.max(...values.map(v => textWidth(style, 'value', number(v[n - 1]))))) + 8, half = Math.ceil(Math.max(captions / 2, textWidth(style, 'value', word(style, 'Total {number}', number(totals[0]))) / 2, ...values.map(v => textWidth(style, 'value', number(v[0])) + 14)));
   const warnings: string[] = []; if (captions > rows * W / (n - 1)) warnings.push('The names of the periods are too long, and some are on top of others. Use shorter names.');
   const legend: LegendEntry[] = series.map((s, i) => ({ area: 'layer', focal: isFocal(s), tone: tone(i), text: `${s.args[0]} · ${number(sums[i])}`, data: { layer: s.args[0], total: String(sums[i]) } }));
-  return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, legendTitle: `Total of ${n} periods`, warnings, notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 28, y: ys[i] - 8, w: right - 28, h: 16 }, side: 'start' }] : []) };
+  return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, legendTitle: word(style, 'Total of {number} periods', n), warnings, notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 28, y: ys[i] - 8, w: right - 28, h: 16 }, side: 'start' }] : []) };
 }

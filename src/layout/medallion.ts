@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { fit, isFocal, items, labelMark, labelSize, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const PAD = 14, GAP = 20, ROWS = [['tool', 'Tool'], ['format', 'Format'], ['writer', 'Writer'], ['example', 'Examples']] as const;
 export function medallion(m: Model, style: Style): Drawing {
@@ -18,18 +19,18 @@ export function medallion(m: Model, style: Style): Drawing {
   tiers.forEach((t, i) => { const X = x(i), focal = isFocal(t), cx = X + w / 2, rule = (y: number): Mark => ({ t: 'line', role: 'rule', points: [{ x: X, y }, { x: X + w, y }] }), text = heads[i], into = { role: 'header' as const, focal };
     marks.push({ t: 'box', role: 'table', box: { x: X, y: 0, w, h: height }, optional: dashed(t) }, { t: 'box', role: 'header', box: { x: X + 1, y: 1, w: w - 2, h: HEAD - 1 }, focal });
     let y = (HEAD - text.name.length * nh - text.sub.length * sh - (text.sub.length ? 4 : 0)) / 2; for (const l of text.name) { marks.push(textMark('name', l, cx, Math.round(y + nh * 0.78), { anchor: 'middle', in: into })); y += nh; } y += 4; for (const l of text.sub) { marks.push(textMark('sub', l, cx, Math.round(y + sh * 0.78), { anchor: 'middle', in: into })); y += sh; }
-    y = HEAD; rows.forEach((r, k) => { marks.push(rule(y)); if (k) y += 1; if (r.cells[i].length) { marks.push(textMark('zone', r.title, X + PAD, Math.round(y + 6 + zh * 0.75))); r.cells[i].forEach((l, j) => marks.push(textMark('sub', l, X + PAD, Math.round(y + 6 + zh + (j + 0.78) * sh)))); } y += r.h; }); });
+    y = HEAD; rows.forEach((r, k) => { marks.push(rule(y)); if (k) y += 1; if (r.cells[i].length) { marks.push(textMark('zone', word(style, r.title), X + PAD, Math.round(y + 6 + zh * 0.75))); r.cells[i].forEach((l, j) => marks.push(textMark('sub', l, X + PAD, Math.round(y + 6 + zh + (j + 0.78) * sh)))); } y += r.h; }); });
   // The reason for the focus is below its tier.
   const gap = GAP + (tiers.some(t => t.props.why) ? 20 : 0); let bottom = Math.max(height, from?.h ?? 0); const right = x(tiers.length - 1) + w, paths = items(m, 'path');
   if (paths.length) { const each = (right - GAP * (paths.length - 1)) / paths.length, tag = Math.max(...paths.map(p => textWidth(style, 'zone', p.args[0]))) + 20, lines = paths.map(p => wrap(style, 'category', p.args[1], each - tag - 2 * PAD)), lh = lineHeight(style, 'category'), h = snap(Math.max(...lines.map(l => l.length)) * lh + 24);
     paths.forEach((p, i) => { const b = { x: Math.round(i * (each + GAP)), y: height + gap, w: Math.round(each), h }; marks.push({ t: 'box', role: 'band', box: b }, textMark('zone', p.args[0], b.x + PAD, middle(style, 'zone', b.y, h))); lines[i].forEach((l, k) => marks.push(textMark('category', l, b.x + PAD + tag, middle(style, 'category', b.y + (h - lines[i].length * lh) / 2 + k * lh, lh)))); }); bottom += gap + h; }
   // A bar for each group of people, below the tiers that they can read.
-  const readers = items(m, 'reader'); if (readers.length) { bottom += gap; const h = 36, title = 'Who can read', tw = textWidth(style, 'zone', title); if (left && tw <= 144) marks.push(textMark('zone', title, left, middle(style, 'zone', bottom, h))); else { marks.push(textMark('zone', title, 0, Math.round(bottom + zh * 0.75))); bottom += zh + 4; }
-    for (const r of readers) { const i = index.get(r.props.reads)!, k = index.get(r.props.to)!, b = { x: x(i), y: bottom, w: x(k) + w - x(i), h }, note = r.args[1] ?? (i === k ? null : k - i === tiers.length - 1 ? 'all levels' : null), full = PAD + textWidth(style, 'category', r.args[0]) + 12 + (note ? textWidth(style, 'sub', note) : 0) + PAD <= b.w;
+  const readers = items(m, 'reader'); if (readers.length) { bottom += gap; const h = 36, title = word(style, 'Who can read'), tw = textWidth(style, 'zone', title); if (left && tw <= 144) marks.push(textMark('zone', title, left, middle(style, 'zone', bottom, h))); else { marks.push(textMark('zone', title, 0, Math.round(bottom + zh * 0.75))); bottom += zh + 4; }
+    for (const r of readers) { const i = index.get(r.props.reads)!, k = index.get(r.props.to)!, b = { x: x(i), y: bottom, w: x(k) + w - x(i), h }, note = r.args[1] ?? (i === k ? null : k - i === tiers.length - 1 ? word(style, 'all levels') : null), full = PAD + textWidth(style, 'category', r.args[0]) + 12 + (note ? textWidth(style, 'sub', note) : 0) + PAD <= b.w;
       marks.push({ t: 'box', role: 'band', box: b }, textMark('category', r.args[0], b.x + PAD, middle(style, 'category', b.y, h))); if (note && full) marks.push(textMark('sub', note, b.x + b.w - PAD, middle(style, 'sub', b.y, h), { anchor: 'end' })); bottom += h + 8; } bottom -= 8; }
   const legend: LegendEntry[] = [];
-  if (tiers.some(isFocal)) legend.push({ box: 'header', focal: true, text: 'Most important' }); else if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important' });
-  if (tiers.some(dashed)) legend.push({ box: 'table', optional: true, text: 'Archive' });
-  if (m.links.some(l => l.flags.has('async'))) legend.push({ line: 'async', text: 'Moves later' });
+  if (tiers.some(isFocal)) legend.push({ box: 'header', focal: true, text: word(style, 'Most important') }); else if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: word(style, 'Most important') });
+  if (tiers.some(dashed)) legend.push({ box: 'table', optional: true, text: word(style, 'Archive') });
+  if (m.links.some(l => l.flags.has('async'))) legend.push({ line: 'async', text: word(style, 'Moves later') });
   return { marks, area: { x: left, y: m.links.length ? -RY - 4 : 0, w: right - left, h: bottom + (m.links.length ? RY + 4 : 0) }, legend, notes: tiers.map((t, i) => ({ line: t.line, at: { x: x(i), y: 0, w, h: height } })) };
 }

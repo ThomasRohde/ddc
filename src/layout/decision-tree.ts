@@ -4,13 +4,14 @@ import { snap, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { exact, show, sum } from './chart.ts';
 import { block, items, middle, textMark, type Drawing } from './common.ts';
+import { word } from '../words.ts';
 
 export const expected = (o: Item) => exact(sum(o.children.map(c => c.props.p * c.props.value)) - (o.props.cost ?? 0));
 const R = 13, TURN = 32, PAD = 14;
 export function decisionTree(m: Model, style: Style): Drawing {
   const unit = items(m, 'unit')[0].args[0], root = items(m, 'decision')[0], options = root.children, values = options.map(expected), max = Math.max(...values), best = (i: number) => values[i] === max;
   const nh = lineHeight(style, 'row'), sh = lineHeight(style, 'sub'), ph = lineHeight(style, 'pointName'), chance = (p: number) => `${exact(p * 100)}%`;
-  const names = options.map(o => wrap(style, 'row', o.args[0], 180)), costs = options.map(o => o.props.cost ? `Cost ${show(o.props.cost)}` : null), outs = options.map(o => o.children.map(c => wrap(style, 'pointName', c.args[0], 180)));
+  const names = options.map(o => wrap(style, 'row', o.args[0], 180)), costs = options.map(o => o.props.cost ? word(style, 'Cost {amount}', show(o.props.cost)) : null), outs = options.map(o => o.children.map(c => wrap(style, 'pointName', c.args[0], 180)));
   const wide = (list: number[]) => snap(Math.max(...list)), X1 = R + TURN + PAD + wide([...names.flat().map(t => textWidth(style, 'row', t)), ...costs.map(t => t ? textWidth(style, 'sub', t) : 0)]) + PAD + R;
   const pills = values.map(v => snap(textWidth(style, 'value', show(v)) + 16)), start = Math.max(R, ...pills.map(w => w / 2)), X2 = X1 + start + TURN + PAD + wide([...outs.flat(2).map(t => textWidth(style, 'pointName', t)), ...options.flatMap(o => o.children.map(c => textWidth(style, 'sub', chance(c.props.p))))]) + PAD;
 
@@ -32,5 +33,5 @@ export function decisionTree(m: Model, style: Style): Drawing {
   late.push({ t: 'box', role: 'service', box: { x: -R, y: c - R, w: 2 * R, h: 2 * R } }, ...block(style, 'name', q, -R - 12, c - q.length * qh / 2, { anchor: 'end' }));
   const top = Math.min(0, mid[0] - 8 - names[0].length * nh, c - q.length * qh / 2), foot = Math.max(bottom, mid.at(-1)! + R + 28), head = top - 8; late.push(textMark('zone', unit, X2 + 24, head));
   const right = X2 + 24 + Math.max(textWidth(style, 'zone', unit), ...options.flatMap(o => o.children.map(c => textWidth(style, 'value', show(c.props.value)))));
-  return { marks: [...marks, ...late], area: { x: -left, y: head - 10, w: left + right, h: foot - head + 10 }, legend: [{ box: 'service', text: 'Decision' }, { dot: 'ring', text: `Chance, with the expected value${costs.some(Boolean) ? ' after the cost' : ''}` }, { box: 'tag', focal: true, text: values.filter(v => v === max).length > 1 ? 'Best values' : 'Best value' }] };
+  return { marks: [...marks, ...late], area: { x: -left, y: head - 10, w: left + right, h: foot - head + 10 }, legend: [{ box: 'service', text: word(style, 'Decision') }, { dot: 'ring', text: word(style, costs.some(Boolean) ? 'Chance, with the expected value after the cost' : 'Chance, with the expected value') }, { box: 'tag', focal: true, text: values.filter(v => v === max).length > 1 ? word(style, 'Best values') : word(style, 'Best value') }] };
 }

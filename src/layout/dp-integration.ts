@@ -4,6 +4,7 @@ import { lineHeight, nodeSize, textWidth, type Style } from '../style.ts';
 import { bands, isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { acyclic, arrowLegend, arrowMarks, layoutGraph, type Graph } from './graph.ts';
 import type { Port } from './route.ts';
+import { word } from '../words.ts';
 
 /** The places where an arrow can touch a wide bar: above or below the other box. Another box has its usual places. */
 export const side = (bar: boolean) => !bar ? undefined : (b: Box, o: Box): Port[] => { const cx = o.x + o.w / 2, dir = o.y > b.y ? 1 : 3, y = dir === 1 ? b.y + b.h : b.y, out: Port[] = [];
@@ -25,6 +26,6 @@ export function dpIntegration(m: Model, style: Style): Drawing {
   const p = layoutGraph(g, style), b = p.groups[0], marks: Mark[] = [{ t: 'box', role: 'zone', box: b }, textMark('zone', platform.args[0], b.x + 12, b.y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))];
   marks.push(...arrowMarks(style, m.links, p)); nodes.forEach((x, i) => marks.push({ t: 'box', role: x.kind === 'source' ? 'external' : x.kind === 'consumer' ? 'input' : x.kind === 'bar' ? 'band' : 'service', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, icon: x.props.icon, focal: isFocal(x) }));
   const foot = bands(style, items(m, 'footer'), p.area.x, p.area.y + p.area.h, p.area.w), focal = nodes.some(isFocal); marks.push(...foot.marks);
-  const legend: LegendEntry[] = focal ? [{ box: 'service', focal: true, text: 'Most important' }] : [];
-  return { marks, area: { ...p.area, h: p.area.h + foot.h }, legend: [...legend, ...arrowLegend(m.links, focal, { async: 'Starts or controls' })], crowded: p.crowded };
+  const legend: LegendEntry[] = focal ? [{ box: 'service', focal: true, text: word(style, 'Most important') }] : [];
+  return { marks, area: { ...p.area, h: p.area.h + foot.h }, legend: [...legend, ...arrowLegend(style, m.links, focal, { async: word(style, 'Starts or controls') })], crowded: p.crowded };
 }
