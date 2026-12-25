@@ -1,8 +1,16 @@
 # Changes
 
+## 1.0.0
+
+This is the first stable version. The program and the drawings are the same as in the test version 1.0.0-rc.1.
+
+- **A correct text stays correct** in all versions 1.x. The options, the exit codes, the JSON fields, the functions and the style files stay too: see [What stays the same](https://github.com/ThomasRohde/ddc/blob/main/docs/PROMISE.md).
+- **It draws 74 types of diagrams**, in four styles, as SVG, HTML, PowerPoint or PNG.
+- **If you come from 0.5.0**: your texts are still correct, but some drawings are different. The list is below, at 1.0.0-rc.1.
+
 ## 1.0.0-rc.1
 
-This is a test version of 1.0.0. To try it, write `npm install -g diagram-design-compiler@next`.
+This was a test version of 1.0.0.
 
 Two inspections of all example drawings found faults, and this version corrects them. The language is the same, with three new optional parts. A correct text from version 0.5.0 is still correct, but these drawings are different:
 
@@ -24,7 +32,7 @@ Two inspections of all example drawings found faults, and this version corrects 
 - **New**: `hollow` for a part in `exploded`, `x "minutes"` in `ridgeline`, and a third text for the name of an axis in `quadrant`.
 - **Examples**: some texts said something that the drawing did not show. They are correct now.
 
-If nobody finds a fault, this becomes version 1.0.0. Then a correct text stays correct in all versions 1.x: see [What stays the same](https://github.com/ThomasRohde/ddc/blob/main/docs/PROMISE.md). Please [report a fault](https://github.com/ThomasRohde/ddc/issues/new/choose), also a small one.
+Please [report a fault](https://github.com/ThomasRohde/ddc/issues/new/choose), also a small one.
 
 ## 0.5.0
 
