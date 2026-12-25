@@ -14,7 +14,7 @@ web -> pay "HTTPS"
 pay -> db "WRITE"
 ```
 
-The text says what the diagram means. It has no colours, sizes or positions. A separate [style](docs/STYLES.md) controls the look. See the [gallery](docs/gallery/README.md) for the drawings in each style.
+The text says what the diagram means. It has no colours, sizes or positions. A separate [style](docs/STYLES.md) controls the look. See the [gallery](docs/gallery/README.md) for the drawings in each style, or [try it in your browser](https://thomasrohde.github.io/ddc/).
 
 ![The architecture example in the editorial style](docs/gallery/editorial/architecture.svg)
 

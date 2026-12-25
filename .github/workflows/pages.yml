@@ -1,0 +1,30 @@
+name: Pages
+on:
+  push: { branches: [main] }
+  pull_request:
+    paths: [site/**, scripts/site.ts, src/**, examples/**, package.json, package-lock.json, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run site
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with: { path: site-dist }
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    concurrency: { group: pages, cancel-in-progress: false }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

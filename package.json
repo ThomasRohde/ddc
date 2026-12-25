@@ -4,7 +4,7 @@
   "description": "Makes diagrams from short text files, as SVG, HTML or editable PowerPoint. For people and AI agents. The same text always gives the same drawing.",
   "license": "MIT",
   "author": "Thomas Rohde",
-  "homepage": "https://github.com/ThomasRohde/ddc#readme",
+  "homepage": "https://thomasrohde.github.io/ddc/",
   "bugs": "https://github.com/ThomasRohde/ddc/issues",
   "type": "module",
   "repository": {
@@ -51,11 +51,12 @@
   },
   "scripts": {
     "build": "node scripts/build.ts",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p site/tsconfig.json",
     "test": "node --test \"test/*.test.ts\"",
     "try-package": "node scripts/try-package.mjs",
     "reference": "node scripts/reference.ts > docs/REFERENCE.md",
     "gallery": "node scripts/gallery.ts",
+    "site": "node scripts/site.ts",
     "prepack": "npm run build"
   },
   "devDependencies": {
