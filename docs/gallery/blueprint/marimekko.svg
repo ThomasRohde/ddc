@@ -5,12 +5,15 @@
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#marimekko-bg)"/>
 <rect x="24" y="65.25" width="227.02" height="318.75" fill="#173a63"/><rect x="24" y="65.25" width="227.02" height="318.75" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-column="Web" data-segment="Linux" data-amount="3000"/>
-<text x="137.51" y="222.54" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">3,000</text>
-<text x="137.51" y="234.83" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">94%</text>
+<text x="137.51" y="216.56" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Linux</text>
+<text x="137.51" y="228.48" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">3,000</text>
+<text x="137.51" y="240.76" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="Linux" data-role="label">94%</text>
 <rect x="24" y="44" width="227.02" height="21.25" fill="#173a63"/><rect x="24" y="44" width="227.02" height="21.25" fill="rgba(242,247,253,0.1)" stroke="#f2f7fd" stroke-width="1" data-column="Web" data-segment="macOS" data-amount="200"/>
-<text x="137.51" y="58" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="macOS" data-role="label">200</text>
+<text x="139.01" y="58" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">macOS</text>
+<text x="155.24" y="58" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Web" data-segment="macOS" data-role="label">200</text>
 <rect x="255.02" y="44" width="170.26" height="340" fill="#173a63"/><rect x="255.02" y="44" width="170.26" height="340" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-column="API" data-segment="Linux" data-amount="2400"/>
-<text x="340.15" y="218" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="API" data-segment="Linux" data-role="label">2,400</text>
+<text x="334.83" y="218" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Linux</text>
+<text x="357.88" y="218" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="API" data-segment="Linux" data-role="label">2,400</text>
 <rect x="429.28" y="322.8" width="354.72" height="61.2" fill="#173a63"/><rect x="429.28" y="322.8" width="354.72" height="61.2" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-column="Mobile" data-segment="Linux" data-amount="900"/>
 <text x="606.64" y="351.31" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-segment="Linux" data-role="label">900</text>
 <text x="606.64" y="363.6" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-segment="Linux" data-role="label">18%</text>
@@ -25,8 +28,8 @@
 <text x="606.64" y="406.73" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-column="Mobile" data-role="caption">Mobile</text>
 <text x="606.64" y="419.01" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">5,000 · 47%</text>
 <text x="24" y="34" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">MINUTES</text>
-<line x1="790" y1="353.4" x2="804" y2="353.4" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<line x1="790" y1="353.4" x2="804" y2="353.4" stroke="rgba(242,247,253,0.60)" stroke-width="1.2"/>
 <text x="810" y="357" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-segment="Linux" data-role="key">Linux</text>
-<line x1="790" y1="183.4" x2="804" y2="183.4" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<line x1="790" y1="183.4" x2="804" y2="183.4" stroke="rgba(242,247,253,0.60)" stroke-width="1.2"/>
 <text x="810" y="187" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-segment="macOS" data-role="key">macOS</text>
 </svg>

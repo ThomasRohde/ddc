@@ -1,6 +1,6 @@
 bar "Incidents by team"
 about "Payments had more incidents than the other teams."
-unit "incidents"
+unit "incidents in 2026"
 
 bar "Payments" 14 focal "More than all the others together"
 bar "Accounts" 6

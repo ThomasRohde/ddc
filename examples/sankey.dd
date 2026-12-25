@@ -15,4 +15,4 @@ ci -> unit 7000
 ci -> e2e 5000
 unit -> pass 7000
 e2e -> pass 4000
-e2e -> flaky 1000 focal "1 minute in 12 is lost"
+e2e -> flaky 1000 focal "1 of 12 CI minutes is lost"

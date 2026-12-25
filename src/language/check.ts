@@ -345,7 +345,8 @@ const RULES: Record<string, Rule> = {
 
   quadrant: inRange('item', ['x', 'y']),
   scenarios: (_m, err, of) => { const seen = new Set(); for (const s of of('scenario')) { if (seen.has(s.args[0])) err(s.line, `"${s.args[0]}" is used two times.`); seen.add(s.args[0]); } },
-  exploded: (_m, err, of) => { for (const p of of('part', 'detail')) if (!p.props.size.every((v: number) => v > 0)) err(p.line, 'each size must be more than 0.'); },
+  exploded: (_m, err, of) => { for (const p of of('part', 'detail')) if (!p.props.size.every((v: number) => v > 0)) err(p.line, 'each size must be more than 0.');
+    for (const p of of('part')) if (p.flags.has('hollow') && p.children.length) err(p.children[0].line, `"${p.args[0]}" is hollow, so nothing can be on top of it. Remove "hollow", or put the detail on a different part.`); },
   'axonometric-plan': (_m, err, of) => { const [w, d] = of('plate')[0].args; const out = (x: number, y: number) => x < 0 || y < 0 || x > w || y > d;
     for (const b of of('room', 'building', 'box', 'rack', 'wall', 'road', 'tree')) { const [x, y] = b.props.at, [a, c] = b.props.size ? [x + b.props.size[0], y + b.props.size[1]] : b.props.to ?? [x, y]; if (out(x, y) || out(a, c)) err(b.line, `this is not fully on the plate (${w} x ${d}).`); }
     for (const w of of('wall', 'road')) { const [x, y] = w.props.at, [a, c] = w.props.to, u = Math.abs(a - x), v = Math.abs(c - y); if (Math.min(u, v) * 2 > Math.max(u, v) || !Math.max(u, v)) err(w.line, `a ${w.kind} must be long and straight. "at" and "to" are two opposite corners of it. For an L shape, write two ${w.kind}s.`); }

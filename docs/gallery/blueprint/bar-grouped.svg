@@ -4,7 +4,7 @@
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="bar-grouped-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#bar-grouped-bg)"/>
-<text x="24" y="35" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">INCIDENTS</text>
+<text x="24" y="35" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">INCIDENTS IN A YEAR</text>
 <line x1="48" y1="372" x2="592" y2="372" stroke="rgba(242,247,253,0.60)" stroke-width="1"/>
 <text x="38" y="375" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" data-tick="y" data-value="0">0</text>
 <line x1="48" y1="265.33" x2="592" y2="265.33" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
@@ -30,7 +30,8 @@
 <rect x="430" y="287" width="64" height="85" fill="#173a63"/><rect x="430" y="287" width="64" height="85" fill="rgba(242,247,253,0.1)" stroke="#f2f7fd" stroke-width="1" data-value="4" data-name="Search"/>
 <rect x="455.5" y="269" width="13" height="13" rx="2" fill="#173a63"/>
 <text x="462" y="279" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4</text>
-<rect x="498" y="180" width="64" height="192" fill="#173a63"/><rect x="498" y="180" width="64" height="192" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-value="9" data-name="Search"/>
+<rect x="498" y="180" width="64" height="192" fill="#173a63"/><rect x="498" y="180" width="64" height="192" fill="rgba(242,247,253,0.32)" stroke="#f2f7fd" stroke-width="1" data-value="9" data-name="Search"/>
+<rect x="498" y="180" width="64" height="192" fill="none" stroke="#ffd166" stroke-width="2.5"/>
 <rect x="523.5" y="162" width="13" height="13" rx="2" fill="#173a63"/>
 <text x="530" y="172" fill="#ffd166" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">9</text>
 <text x="496" y="395" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Search</text>

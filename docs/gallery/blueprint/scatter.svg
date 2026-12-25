@@ -47,5 +47,5 @@
 <text x="585.46" y="208.05" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Search" data-role="label">Search</text>
 <rect x="711" y="69.83" width="47" height="15" rx="2" fill="#173a63"/>
 <text x="734.46" y="81.38" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-name="Mobile" data-role="label">Mobile</text>
-<text x="249" y="106" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">A small team, but slow</text>
+<text x="211" y="129" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">A small team, but slow</text>
 </svg>

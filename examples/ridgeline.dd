@@ -1,6 +1,7 @@
 ridgeline "Build time by pipeline"
 about "The mobile pipeline has two peaks."
 unit "builds"
+x "minutes"
 columns "0" "5" "10" "15" "20" "25" "30" "35"
 
 series "Web" 2 14 30 12 3 1 0 0

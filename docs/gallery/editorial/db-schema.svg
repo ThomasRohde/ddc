@@ -8,7 +8,7 @@
 <rect x="596" y="49" width="116" height="12" rx="2" fill="#f5f5f5"/>
 <text x="654" y="58" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON DELETE CASCADE</text>
 <rect x="24" y="48" width="160" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-<rect x="25" y="49" width="158" height="31" rx="6" fill="rgba(45,49,66,0.05)"/>
+<path d="M 25,80 V 55 A 6,6 0 0 1 31,49 H 177 A 6,6 0 0 1 183,55 V 80 Z" fill="rgba(45,49,66,0.05)"/>
 <line x1="24" y1="80" x2="184" y2="80" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
 <text x="36" y="69" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.customers</text>
 <text x="36" y="96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
@@ -22,7 +22,7 @@
 <rect x="95" y="108" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
 <text x="105" y="119" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
 <rect x="324" y="24" width="256" height="172" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-<rect x="325" y="25" width="254" height="31" rx="6" fill="rgba(45,49,66,0.05)"/>
+<path d="M 325,56 V 31 A 6,6 0 0 1 331,25 H 573 A 6,6 0 0 1 579,31 V 56 Z" fill="rgba(45,49,66,0.05)"/>
 <line x1="324" y1="56" x2="580" y2="56" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
 <text x="336" y="45" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.orders</text>
 <text x="336" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">id</text>
@@ -42,7 +42,7 @@
 <text x="336" y="165" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">INDEX</text>
 <text x="336" y="186" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">idx_orders_customer_id</text>
 <rect x="720" y="24" width="168" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-<rect x="721" y="25" width="166" height="31" rx="6" fill="rgba(191,69,32,0.18)"/>
+<path d="M 721,56 V 31 A 6,6 0 0 1 727,25 H 881 A 6,6 0 0 1 887,31 V 56 Z" fill="rgba(191,69,32,0.18)"/>
 <line x1="720" y1="56" x2="888" y2="56" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
 <text x="732" y="45" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">public.order_lines</text>
 <text x="732" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">order_id</text>

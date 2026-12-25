@@ -35,11 +35,11 @@
 <path d="M 276 133.6 L 276 133.6 L 312 115.6 L 312 115.6 L 312 130 L 312 130 L 276 148 L 276 148 Z" fill="rgba(23,58,99,0.65)"/>
 <path d="M 204 97.6 L 204 97.6 L 276 133.6 L 276 133.6 L 312 115.6 L 312 115.6 M 276 133.6 L 276 148" fill="none" stroke="rgba(242,247,253,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
 </g>
-<g data-box="" data-rect="306 54 396 97.2 0" data-z="6" data-h="14.4" data-kind="furniture">
-<path d="M 520.8 209.2 L 520.8 209.2 L 564 187.6 L 564 187.6 L 654 232.6 L 654 232.6 L 654 247 L 654 247 L 610.8 268.6 L 610.8 268.6 L 520.8 223.6 L 520.8 223.6 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round" data-role="silhouette"/>
-<path d="M 520.8 209.2 L 520.8 209.2 L 610.8 254.2 L 610.8 254.2 L 610.8 268.6 L 610.8 268.6 L 520.8 223.6 L 520.8 223.6 Z" fill="rgba(23,58,99,0.35)"/>
-<path d="M 610.8 254.2 L 610.8 254.2 L 654 232.6 L 654 232.6 L 654 247 L 654 247 L 610.8 268.6 L 610.8 268.6 Z" fill="rgba(23,58,99,0.65)"/>
-<path d="M 520.8 209.2 L 520.8 209.2 L 610.8 254.2 L 610.8 254.2 L 654 232.6 L 654 232.6 M 610.8 254.2 L 610.8 268.6" fill="none" stroke="rgba(242,247,253,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-box="" data-rect="297 21.6 387 64.8 0" data-z="6" data-h="14.4" data-kind="furniture">
+<path d="M 544.2 188.5 L 544.2 188.5 L 587.4 166.9 L 587.4 166.9 L 677.4 211.9 L 677.4 211.9 L 677.4 226.3 L 677.4 226.3 L 634.2 247.9 L 634.2 247.9 L 544.2 202.9 L 544.2 202.9 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round" data-role="silhouette"/>
+<path d="M 544.2 188.5 L 544.2 188.5 L 634.2 233.5 L 634.2 233.5 L 634.2 247.9 L 634.2 247.9 L 544.2 202.9 L 544.2 202.9 Z" fill="rgba(23,58,99,0.35)"/>
+<path d="M 634.2 233.5 L 634.2 233.5 L 677.4 211.9 L 677.4 211.9 L 677.4 226.3 L 677.4 226.3 L 634.2 247.9 L 634.2 247.9 Z" fill="rgba(23,58,99,0.65)"/>
+<path d="M 544.2 188.5 L 544.2 188.5 L 634.2 233.5 L 634.2 233.5 L 677.4 211.9 L 677.4 211.9 M 634.2 233.5 L 634.2 247.9" fill="none" stroke="rgba(242,247,253,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
 </g>
 <g data-box="" data-rect="395 251 415 271 10" data-z="14" data-h="14" data-kind="tree">
 <line x1="456" y1="355" x2="456" y2="347" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
@@ -53,14 +53,14 @@
 <text x="330" y="175" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">OPEN OFFICE</text>
 <text x="330" y="188" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24 desks</text>
 </g>
-<g data-role="tag" data-name="Meeting room" data-at="353.7 153 6">
-<rect x="456.7" y="259.35" width="112" height="36" fill="#173a63"/><rect x="456.7" y="259.35" width="112" height="36" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
-<text x="512.7" y="275" fill="#ffd166" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">MEETING ROOM</text>
-<text x="512.7" y="288" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12 seats</text>
+<g data-role="tag" data-name="Meeting room" data-at="353.7 126 6">
+<rect x="483.7" y="245.85" width="112" height="36" fill="#173a63"/><rect x="483.7" y="245.85" width="112" height="36" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
+<text x="539.7" y="262" fill="#ffd166" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em" data-role="name">MEETING ROOM</text>
+<text x="539.7" y="275" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12 seats</text>
 </g>
 </g>
 <line x1="24" y1="416" x2="744" y2="416" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="441" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="104" y="434" width="16" height="8" fill="rgba(255,209,102,0.12)"/>
-<text x="132" y="441" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Meeting room: The only closed room</text>
+<text x="132" y="441" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Meeting room: Beside the open office</text>
 </svg>

@@ -48,14 +48,15 @@ export function architectureDelta(m: Model, style: Style): Drawing {
 
   // A removed arrow has dashes. If there are also returns, it has a different line.
   const gone = m.links.some(l => l.flags.has('return') && !l.flags.has('removed')) ? 'private' as const : 'return' as const;
+  const role = (l: Link) => l.flags.has('return') ? 'return' as const : l.flags.has('async') ? 'async' as const : l.flags.has('removed') ? gone : l.flags.has('added') ? 'strong' as const : 'flow' as const;
   for (const side of ['before', 'after'] as Side[]) { const out: Mark[] = [], shift = side === 'before' ? 0 : x2, here = (i: number) => ways[i].sides.includes(side);
-    const role = (l: Link) => l.flags.has('return') ? 'return' as const : l.flags.has('async') ? 'async' as const : l.flags.has('removed') ? gone : 'flow' as const;
     ways.forEach((q, i) => { if (!here(i)) return; const l = q.link; out.push({ t: 'line', role: role(l), points: p.paths[road[i]].map(v => ({ x: v.x - a.x, y: v.y - a.y })), arrow: true, focal: isFocal(l), data: { kind: 'relationship', 'object-id': `r${m.links.indexOf(l) + 1}`, ...state(l), signature: label(l, side) ?? 'arrow', from: l.from, to: l.to } }); });
     ways.forEach((q, i) => { const b = p.labels[road[i]], t = label(q.link, side); if (here(i) && b && t) out.push(labelMark(style, 'label', t, local(b), isFocal(q.link))); });
     nodes.forEach((x, i) => { if (!there(x, side)) return; const box = local(p.nodes[at(i, side)]), s = both[i][side === 'before' ? 0 : 1];
       out.push({ t: 'box', role: x.kind as BoxRole, box, name: s.name, sub: s.sub, ...extra[i], focal: isFocal(x), optional: x.flags.has('removed'), data: { role: 'bounds' }, group: { kind: 'component', 'object-id': x.id!, ...state(x), signature: text(x, side) ?? 'component' } }); });
     marks.push({ t: 'group', at: { x: shift, y: 0 }, data: { snapshot: side, grid: `${W} ${H} 4` }, marks: out }); }
   const legend: LegendEntry[] = nodes.some(isFocal) ? [{ box: 'service', focal: true, text: word(style, 'Most important') }] : m.links.some(isFocal) ? [{ line: 'flow', focal: true, text: word(style, 'Most important') }] : [];
+  if (m.links.some(l => role(l) === 'strong')) legend.push({ line: 'strong', text: word(style, 'Added arrow') });
   if (m.links.some(l => l.flags.has('removed'))) legend.push({ line: gone, text: word(style, 'Removed arrow') }); if (m.links.some(l => l.flags.has('async'))) legend.push({ line: 'async', text: word(style, 'Event') }); if (m.links.some(l => l.flags.has('return'))) legend.push({ line: 'return', text: word(style, 'Return') });
   return { marks, area: { x: 0, y: -HEAD, w: x2 + W, h: total + HEAD }, legend, notes, crowded: p.crowded, data: { diagram: 'architecture-delta' } };
 }

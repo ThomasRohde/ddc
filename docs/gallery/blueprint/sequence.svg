@@ -8,8 +8,10 @@
 <line x1="180" y1="88" x2="180" y2="544" stroke="rgba(242,247,253,0.45)" stroke-width="1" stroke-dasharray="3,3"/>
 <line x1="340" y1="88" x2="340" y2="544" stroke="rgba(242,247,253,0.45)" stroke-width="1" stroke-dasharray="3,3"/>
 <line x1="500" y1="88" x2="500" y2="544" stroke="rgba(242,247,253,0.45)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="336" y="128" width="8" height="392" fill="#1f4877" stroke="#f2f7fd" stroke-width="0.8"/>
-<rect x="496" y="168" width="8" height="224" fill="#1f4877" stroke="#f2f7fd" stroke-width="0.8"/>
+<rect x="336" y="128" width="8" height="176" fill="#1f4877" stroke="#f2f7fd" stroke-width="0.8"/>
+<rect x="496" y="168" width="8" height="96" fill="#1f4877" stroke="#f2f7fd" stroke-width="0.8"/>
+<rect x="336" y="344" width="8" height="176" fill="#1f4877" stroke="#f2f7fd" stroke-width="0.8"/>
+<rect x="496" y="344" width="8" height="48" fill="#1f4877" stroke="#f2f7fd" stroke-width="0.8"/>
 <rect x="24" y="196" width="36" height="20" fill="#173a63" stroke="#a9c4e2" stroke-width="1"/>
 <text x="42" y="209" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ALT</text>
 <line x1="24" y1="324" x2="572" y2="324" stroke="#a9c4e2" stroke-width="1" stroke-dasharray="4,3"/>

@@ -1,6 +1,6 @@
 bar "Incidents by team, two years"
 about "Payments improved, but search did not."
-unit "incidents"
+unit "incidents in a year"
 columns "2025" "2026"
 
 bar "Payments" 14 8

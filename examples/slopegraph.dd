@@ -1,6 +1,6 @@
 slopegraph "Response time, 2025 and 2026"
 about "Checkout became much slower. The others changed little."
-unit "ms"
+unit "milliseconds"
 columns "2025" "2026"
 
 series "Checkout" 210 480 focal "More than two times slower"

@@ -27,5 +27,7 @@
 <rect x="264" y="424" width="160" height="64" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="344" y="460" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RECORD DECISION</text>
 <circle cx="112" cy="544" r="5" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="32" y="600" width="160" height="64" rx="32" fill="#173a63"/><rect x="32" y="600" width="160" height="64" rx="32" fill="none" stroke="#f2f7fd" stroke-width="1"/><text x="112" y="636" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">BUILD</text>
-<text x="334" y="387" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Only for a new risk</text>
+<text x="424" y="263" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Only for</text>
+<text x="424" y="278" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">a new</text>
+<text x="424" y="292" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">risk</text>
 </svg>

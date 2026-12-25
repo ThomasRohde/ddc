@@ -72,3 +72,6 @@ test('each shape has its own number, and all texts are on the slide', () => {
 test('the same text gives the same file', () => { const { text } = examples[0]; assert.deepEqual(draw(text).pptx(), draw(text).pptx()); });
 test('a table moves with its rows', () => assert.match(slides[all.find(d => d.name === 'db-schema-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="public\.orders"/));
 test('a node moves with its badge', () => assert.match(slides[all.find(d => d.name === 'dependency-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="core"/));
+test('the title of a table is round only at the top, in PowerPoint and in SVG', () => { const name = (style: string) => slides[all.find(d => d.name === `db-schema-${style}`)!.file];
+  assert.match(name('signal'), /round2SameRect"><a:avLst><a:gd name="adj1" fmla="val \d+"\/><a:gd name="adj2" fmla="val 0"/); assert.equal(name('blueprint').includes('round2SameRect'), false);
+  assert.match(draw(examples.find(e => e.name === 'db-schema')!.text, 'signal').svg, /<path d="M [\d.]+,[\d.]+ V [\d.]+ A [\d.]+,[\d.]+ 0 0 1 [\d.]+,[\d.]+ H [\d.]+ A [\d.]+,[\d.]+ 0 0 1 [\d.]+,[\d.]+ V [\d.]+ Z"/); });

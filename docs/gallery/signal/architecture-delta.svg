@@ -1,7 +1,7 @@
-<svg viewBox="0 0 944 596" width="944" height="596" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-delta-title architecture-delta-desc" data-diagram="architecture-delta">
+<svg viewBox="0 0 944 648" width="944" height="648" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-delta-title architecture-delta-desc" data-diagram="architecture-delta">
 <title id="architecture-delta-title">Move orders to its own service</title>
 <desc id="architecture-delta-desc">Orders leaves the monolith and gets its own database.</desc>
-<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="architecture-delta-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker></defs>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="architecture-delta-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="architecture-delta-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#14213d"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <line x1="352" y1="24" x2="352" y2="572" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
 <line x1="592" y1="24" x2="592" y2="572" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
@@ -40,9 +40,9 @@
 </g>
 <g data-snapshot="after" data-grid="312 484 4" transform="translate(608 88)">
 <path d="M 68,88 L 68,132" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="HTTPS" data-from="web" data-to="mono"/>
-<path d="M 68,220 L 68,264" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r2" data-status="added" data-signature="PLACE" data-from="mono" data-to="orders"/>
+<path d="M 68,220 L 68,264" fill="none" stroke="#14213d" stroke-width="3" marker-end="url(#architecture-delta-arrow1)" data-kind="relationship" data-object-id="r2" data-status="added" data-signature="PLACE" data-from="mono" data-to="orders"/>
 <path d="M 136,176 L 232,176 Q 244,176 244,188 L 244,264" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r3" data-status="unchanged" data-signature="SQL" data-from="mono" data-to="db"/>
-<path d="M 68,352 L 68,396" fill="none" stroke="#3f4d6b" stroke-width="2" marker-end="url(#architecture-delta-arrow)" data-kind="relationship" data-object-id="r4" data-status="added" data-signature="SQL" data-from="orders" data-to="odb"/>
+<path d="M 68,352 L 68,396" fill="none" stroke="#14213d" stroke-width="3" marker-end="url(#architecture-delta-arrow1)" data-kind="relationship" data-object-id="r4" data-status="added" data-signature="SQL" data-from="orders" data-to="odb"/>
 <rect x="75" y="98" width="48" height="16" rx="2" fill="#ffffff"/>
 <text x="99" y="110" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HTTPS</text>
 <rect x="75" y="230" width="48" height="16" rx="2" fill="#ffffff"/>
@@ -57,4 +57,8 @@
 <g data-kind="component" data-object-id="db" data-status="unchanged" data-signature="component"><rect x="176" y="264" width="136" height="88" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="244" y="313" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Main DB</text></g>
 <g data-kind="component" data-object-id="odb" data-status="added" data-signature="component"><rect x="0" y="396" width="136" height="88" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-role="bounds"/><text x="68" y="455" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Orders DB</text><rect x="84" y="404" width="44" height="16" rx="4" fill="#e9edf6"/><text x="106" y="415.5" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ADDED</text></g>
 </g>
+<line x1="24" y1="596" x2="920" y2="596" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="622" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<line x1="92" y1="618" x2="120" y2="618" stroke="#14213d" stroke-width="3" marker-end="url(#architecture-delta-arrow1)"/>
+<text x="128" y="622" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Added arrow</text>
 </svg>

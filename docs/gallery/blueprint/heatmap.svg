@@ -46,5 +46,5 @@
 <rect x="189.89" y="296" width="19" height="12" fill="#173a63"/><rect x="189.89" y="296" width="19" height="12" fill="rgba(242,247,253,0.32)" stroke="rgba(242,247,253,0.30)" stroke-width="1"/>
 <text x="217.89" y="305" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">4</text>
 <rect x="252" y="296" width="20" height="12" fill="#ffd166" stroke="#ffd166" stroke-width="2"/>
-<text x="284" y="305" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Checkout, Sprint 3: More than all other sprints together</text>
+<text x="284" y="305" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Checkout, Sprint 3: More than its other sprints together</text>
 </svg>

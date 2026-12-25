@@ -86,5 +86,6 @@ export function ridgeline(m: Model, style: Style): Drawing {
     marks.push(textMark('sub', ranges[i], W + 16, y - 6 + Math.round(style.text.sub.size * 0.35), { data: { ...data, role: 'range' } })); });
   const foot = H + 14 + style.text.tick.size; marks.push(...shown.map(i => textMark('tick', columns[i], x(i), foot, { anchor: 'middle', data: { tick: String(i), bin: columns[i] } })));
   const right = 28 + rangeW + Math.ceil(Math.max(...peaks.map(c => textWidth(style, 'sub', c)))), left = 16 + text.width, head = Math.ceil(lineHeight(style, 'zone')) + 10; marks.push(textMark('zone', unit, 0, top - 10));
-  return { marks, area: { x: -left, y: top - head, w: left + W + right, h: head - top + foot + 6 }, legend: [], notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 16, y: base(i) - 6 - text.height / 2, w: right - 16, h: text.height } }] : []) };
+  const across = items(m, 'x')[0]?.args[0] as string | undefined, low = across ? Math.round(lineHeight(style, 'zone')) + 8 : 0; if (across) marks.push(textMark('zone', across, W, foot + low, { anchor: 'end' }));
+  return { marks, area: { x: -left, y: top - head, w: left + W + right, h: head - top + foot + low + 6 }, legend: [], notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 16, y: base(i) - 6 - text.height / 2, w: right - 16, h: text.height } }] : []) };
 }

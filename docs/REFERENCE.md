@@ -1178,15 +1178,16 @@ One distribution for each series.
 ```
 ridgeline "Title"
 unit "text"
+x "text"
 columns "text" "text" ...
 series "text" 10 20 ... [focal ["why"]]
 ```
 
 Necessary: 1 `unit`; 1 `columns`; at least 3 `series`.
 
-`columns` are the classes of the distribution, from low to high, such as "0" "10" "20" for the start of each class. The numbers are how many are in each class.
+`columns` are the classes of the distribution, from low to high, such as "0" "10" "20" for the start of each class. The numbers are how many are in each class. `x` is what the classes measure, with the unit, and `unit` is what the numbers count.
 
-Limits: series: 3 to 12; names in `columns`: 8 to 40; focal: up to 1. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0.
+Limits: x: up to 1; names in `columns`: 8 to 40; series: 3 to 12; focal: up to 1. Each line has one number for each name in `columns`, in the same order. A value cannot be less than 0.
 
 Examples: [ridgeline.dd](../examples/ridgeline.dd)
 
@@ -1422,14 +1423,14 @@ Items on two axes. Values are from 0 to 1.
 
 ```
 quadrant "Title"
-x "text" "text"
-y "text" "text"
+x "text" "text" ["text"]
+y "text" "text" ["text"]
 item "text" x 0.2 y 0.8 [focal ["why"]]
 ```
 
 Necessary: 1 `x`; 1 `y`; at least 2 `item`.
 
-The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. 0 is left or bottom, and 1 is right or top.
+The first text of `x` is the left end, and the second is the right end. The first text of `y` is the bottom, and the second is the top. A third text is the name of the axis, such as "Effort". 0 is left or bottom, and 1 is right or top.
 
 Limits: item: 2 to 18 (more than 12 gives a warning); focal: up to 1.
 
@@ -1460,13 +1461,13 @@ The parts of one object, from bottom to top. Sizes are width, depth and height.
 
 ```
 exploded "Title"
-part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [focal ["why"]]
+part "text" ["text"] size 10 10 10 [level 10] [corner 10] [round] [hollow] [focal ["why"]]
   detail "text" size 10 10 10 at 10 10 [round]
 ```
 
 Necessary: at least 2 `part`.
 
-The first `part` line is the bottom one. Parts with the same `level` are next to each other. Without `level`, each part has its own. `corner` is the radius of the corners, and `round` makes a cylinder. `detail` is a small thing on top of a part: `at` is the position of its corner on the part.
+The first `part` line is the bottom one. Parts with the same `level` are next to each other. Without `level`, each part has its own. `corner` is the radius of the corners, `round` makes a cylinder, and `hollow` makes an open box or a pipe. `detail` is a small thing on top of a part: `at` is the position of its corner on the part.
 
 Limits: part: 2 to 7 (more than 5 gives a warning); focal: up to 1.
 

@@ -36,7 +36,7 @@
 <text x="567" y="299" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-series="Profile" data-end="to" data-role="name">Profile</text>
 <text x="132" y="416" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="from" data-state="2025">2025</text>
 <text x="512" y="416" fill="#f2f7fd" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-axis="to" data-state="2026">2026</text>
-<text x="322" y="38" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">ms</text>
+<text x="322" y="38" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">MILLISECONDS</text>
 <text x="579" y="90" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">More than two</text>
 <text x="579" y="104" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">times slower</text>
 </svg>

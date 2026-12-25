@@ -34,7 +34,8 @@ export function broken(old: Language, next: Language): string[] {
     for (const k of ['links', 'label', 'focal', 'depth', 'children'] as const) if ((b[k] ?? INF) < (a[k] ?? INF)) bad(`the limit for ${k} is smaller`);
     if (b.columns && (!a.columns || b.columns[0] > a.columns[0] || b.columns[1] < a.columns[1])) bad('the limit for the names in "columns" is smaller');
     for (const [k, v] of Object.entries(b.each ?? {})) if (v < (a.each?.[k] ?? INF)) bad(`the limit for "${k}" is smaller`);
-    for (const l of b.limits ?? []) { const o = a.limits?.find(o => o.of.some(k => l.of.includes(k)) && o.of.length <= l.of.length && l.of.slice(0, o.of.length).join() === o.of.join()); if ((l.min ?? 0) > (o?.min ?? 0)) bad(`it needs more ${l.of.join(', ')}`); if ((l.max ?? INF) < (o?.max ?? INF)) bad(`the limit for ${l.of.join(', ')} is smaller`); }
+    for (const l of b.limits ?? []) { const o = a.limits?.find(o => o.of.some(k => l.of.includes(k)) && o.of.length <= l.of.length && l.of.slice(0, o.of.length).join() === o.of.join()); if ((l.min ?? 0) > (o?.min ?? 0)) bad(`it needs more ${l.of.join(', ')}`); // A limit for a line that is new cannot break an old text.
+      if ((l.max ?? INF) < (o?.max ?? INF) && l.of.some(k => a.stmts.some(s => s.p.split(' ')[0].split('|').includes(k)))) bad(`the limit for ${l.of.join(', ')} is smaller`); }
   }
   return out;
 }

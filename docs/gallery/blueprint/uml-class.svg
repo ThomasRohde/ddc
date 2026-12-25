@@ -38,7 +38,8 @@
 <text x="392" y="50" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CHECKOUT</text>
 <line x1="320" y1="62" x2="464" y2="62" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="332" y="80" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ total: Money</text>
-<text x="138" y="144" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">New in version 2</text>
+<text x="24" y="130" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">New in</text>
+<text x="24" y="145" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">version 2</text>
 <line x1="24" y1="268" x2="496" y2="268" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="24" y="293" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <line x1="96" y1="290" x2="124" y2="290" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4"/>

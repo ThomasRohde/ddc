@@ -7,8 +7,10 @@
 <line x1="180" y1="88" x2="180" y2="544" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
 <line x1="332" y1="88" x2="332" y2="544" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
 <line x1="484" y1="88" x2="484" y2="544" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="328" y="128" width="8" height="392" fill="#2d3142"/><rect x="328" y="128" width="8" height="392" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
-<rect x="480" y="168" width="8" height="224" fill="#2d3142"/><rect x="480" y="168" width="8" height="224" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+<rect x="328" y="128" width="8" height="176" fill="#2d3142"/><rect x="328" y="128" width="8" height="176" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+<rect x="480" y="168" width="8" height="96" fill="#2d3142"/><rect x="480" y="168" width="8" height="96" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+<rect x="328" y="344" width="8" height="176" fill="#2d3142"/><rect x="328" y="344" width="8" height="176" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
+<rect x="480" y="344" width="8" height="48" fill="#2d3142"/><rect x="480" y="344" width="8" height="48" fill="rgba(245,245,245,0.06)" stroke="#bfc0c0" stroke-width="0.8"/>
 <rect x="24" y="196" width="36" height="20" rx="2" fill="#2d3142" stroke="rgba(245,245,245,0.22)" stroke-width="1"/>
 <text x="42" y="209" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ALT</text>
 <line x1="24" y1="324" x2="552" y2="324" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="4,3"/>

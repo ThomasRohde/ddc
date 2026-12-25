@@ -32,7 +32,7 @@ export function umlClass(m: Model, style: Style): Drawing {
   m.links.forEach((l, i) => { const r = RELATIONS[l.args[0]], q = p.paths[i], focal = isFocal(l); marks.push({ t: 'line', role: r.line, points: q, hops: p.hops[i], arrow: !r.start && !r.end, focal }); if (r.start) marks.push(lineEnd(r.start, q[0], q[1], focal)); if (r.end) marks.push(lineEnd(r.end, q.at(-1)!, q.at(-2)!, focal)); });
   m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[1], b, isFocal(l))); p.ends[i].forEach((e, k) => { if (e) marks.push(labelMark(style, 'label', k ? l.props.to : l.props.from, e, isFocal(l))); }); });
   list.forEach((x, i) => { const b = p.nodes[i], q = parts[i], focal = isFocal(x), rule = (y: number): Mark => ({ t: 'line', role: 'rule', points: [{ x: b.x, y }, { x: b.x + b.w, y }] }), k = kind(i), cx = b.x + b.w / 2, into = { role: 'header' as const, focal };
-    marks.push({ t: 'box', role: 'table', box: b }, { t: 'box', role: 'header', box: { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: q.head - 1 }, focal });
+    marks.push({ t: 'box', role: 'table', box: b }, { t: 'box', role: 'header', box: { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: q.head - 1 }, focal, upper: true });
     if (k) marks.push(textMark('chip', k, cx, middle(style, 'chip', b.y + 5, th), { anchor: 'middle', in: into }));
     marks.push(textMark('name', x.args[0], cx, middle(style, 'name', b.y + (k ? th : 0), q.head - (k ? th : 0)), { anchor: 'middle', in: into }));
     let y = b.y + q.head; for (const lines of q.groups) { marks.push(rule(y)); y += 4; for (const t of lines) { marks.push(textMark('sub', t, b.x + PAD, middle(style, 'sub', y, ROW))); y += ROW; } y += 4; } });

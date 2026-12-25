@@ -1,9 +1,9 @@
 scenarios "AI in our company, 2030"
 about "The four futures depend on regulation and on model cost."
 x "Cheap" "Expensive"
-y "Free" "Regulated"
+y "Unregulated" "Regulated"
 
 scenario top-left "Safe utility" "AI is common and audited."
 scenario top-right "Expert tool" "Few teams can use it."
-scenario bottom-left "Wild growth" "All teams build agents." focal "No rules and no cost"
+scenario bottom-left "Wild growth" "All teams build agents." focal "No rules, and cheap models"
 scenario bottom-right "Big players" "Large vendors decide."

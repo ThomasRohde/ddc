@@ -41,7 +41,7 @@ export function dbSchema(m: Model, style: Style): Drawing {
   const named = keys.map((_, i) => !!p.labels[i] && clear(p.labels[i]!, i));
   keys.forEach((_, i) => { const b = p.labels[i]; if (b && named[i]) marks.push(labelMark(style, 'label', CASCADE, b, true, on(b))); });
   tables.forEach((t, i) => { const b = p.nodes[i], q = parts[i], focal = keys.some(k => k.from === i && deletes(k)), right = b.x + b.w - PAD, line = (y: number): Mark => ({ t: 'line', role: 'rule', points: [{ x: b.x, y }, { x: b.x + b.w, y }] });
-    marks.push({ t: 'box', role: 'table', box: b }, { t: 'box', role: 'header', box: { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: HEAD - 1 }, focal }, line(b.y + HEAD), textMark('name', t.args[0], b.x + PAD, middle(style, 'name', b.y, HEAD), { in: { role: 'header', focal } }));
+    marks.push({ t: 'box', role: 'table', box: b }, { t: 'box', role: 'header', box: { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: HEAD - 1 }, focal, upper: true }, line(b.y + HEAD), textMark('name', t.args[0], b.x + PAD, middle(style, 'name', b.y, HEAD), { in: { role: 'header', focal } }));
     let y = b.y + HEAD; const at = right - Math.ceil(q.types) - 8;
     for (const [r, c] of columns[i].entries()) { const h = rowH[i][r]; marks.push(textMark('category', c.args[0], b.x + PAD, middle(style, 'category', y, h)), textMark('sub', c.args[1], right, middle(style, 'sub', y, h), { anchor: 'end' })); let x = at; for (const code of [...codes(c)].reverse()) { marks.push(...chip(style, code, x, y + h / 2)); x -= chipWidth(style, code) + 4; } y += h; }
     if (q.more) { marks.push(textMark('sub', q.more === 1 ? word(style, '+ 1 more column') : word(style, '+ {number} more columns', q.more), b.x + PAD, middle(style, 'sub', y, SMALL))); y += SMALL; }
