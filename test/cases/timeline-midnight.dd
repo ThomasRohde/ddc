@@ -1,0 +1,7 @@
+timeline "Ferry delay over midnight"
+about "A test drawing."
+event "Fog closes the harbour" 2027-03-04T21:40
+event "Ferry waits outside" 2027-03-04T23:05 focal
+event "Fog lifts" 2027-03-05T01:30
+event "Ferry docks" 2027-03-05T02:10
+span "No traffic in the harbour" 2027-03-04T21:40 to 2027-03-05T01:30

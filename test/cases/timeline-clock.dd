@@ -1,0 +1,9 @@
+timeline "Night power cut at the dairy"
+about "A test drawing."
+event "Grid voltage drops" 02:14
+event "Generator starts" 02:16
+event "Cooling pump fails" 02:41 focal "No spare pump on site"
+event "Technician arrives" 03:35
+event "Milk moved to tank B" 03:50
+event "Pump replaced" 04:55
+event "Grid power is back" 05:20

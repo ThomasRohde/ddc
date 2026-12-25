@@ -9,8 +9,8 @@ This file is made from `src/language/grammar.ts`. The command shows the same inf
 - Write one statement on each line. All texts have double quotes. Use `\"` for a quote in a text.
 - An id has no quotes. It has letters, digits, `_` and `-`, and starts with a letter. Each id is unique in the file.
 - A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
-- There is one arrow: `a -> b`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks. Arrow labels are short: 14 characters in most types.
-- `async` (a dotted line) marks an event or a job: the sender does not wait. `return` (a dashed line) marks an arrow that goes back, such as an answer or a retry. `focal` (the accent colour) marks the most important item. Write the reason after it, in 40 characters or fewer: `focal "Decides the date"`. The reader sees this text. Write a fact, not "most important".
+- There is one arrow: `a -> b`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in `alt`, `else`, `opt` and `loop` blocks. Arrow labels are short, but complete: 1 to 4 words, such as "sends the invoice".
+- `async` (a dotted line) marks an event or a job: the sender does not wait. `return` (a dashed line) marks an arrow that goes back, such as an answer or a retry. `focal` (the accent colour) marks the most important item. If you know why, write the reason after it, in 40 characters or fewer: `focal "Decides the date"`. The reader sees this text. Write a fact that the drawing does not show, such as a cause, a number or a risk. If you have no such fact, write only `focal`: do not invent a reason, and do not repeat what an arrow or a name shows.
 - A loop of arrows must have `return` on the arrow that goes back.
 - `#` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.
@@ -61,7 +61,7 @@ A queue or a cache is a `store`. A `managed` item is a cloud service in an `admi
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: nodes: 2 to 16 (more than 9 gives a warning); zone: up to 5 (more than 3 gives a warning); admin: up to 2; network: up to 4; arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 16 (more than 9 gives a warning); zone: up to 5 (more than 3 gives a warning); admin: up to 2; network: up to 4; arrows: up to 24 (more than 12 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [architecture.dd](../examples/architecture.dd), [authority.dd](../examples/authority.dd), [containment.dd](../examples/containment.dd), [two-networks.dd](../examples/two-networks.dd)
 
@@ -83,7 +83,7 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`; 1 
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: nodes: 2 to 10 (more than 8 gives a warning); arrows: up to 14 (more than 10 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 10 (more than 8 gives a warning); arrows: up to 14 (more than 10 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [architecture-delta.dd](../examples/architecture-delta.dd)
 
@@ -96,16 +96,16 @@ it-state "Title"
 zone "text"
   input|service|store|external|security id "text" ["text"] [icon name] [focal "why"]
 footer "text" ["text"] [icon name]
-from -> to ["text"] [async] [focal "why"] [return]
+from -> to ["text"] [manual] [async] [focal "why"] [return]
 ```
 
 Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `external`, `security`.
 
-A system with no known connection needs no arrow. Put it in its zone. `footer` is only for something that all zones use.
+A system with no known connection needs no arrow. Put it in its zone. `manual` is an arrow that a person does by hand. Its label can say who does it and how often: `sheet -> erp "Anna types it, daily" manual`. `footer` is only for something that all zones use.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: zone: 2 to 5 (more than 4 gives a warning); nodes: 2 to 20; footer: up to 3; arrows: up to 24 (more than 12 gives a warning); arrow label: 16 characters (more than 8 gives a warning); focal: up to 2.
+Limits: zone: 2 to 5 (more than 4 gives a warning); nodes: 2 to 20; footer: up to 3; arrows: up to 24 (more than 12 gives a warning); arrow label: 36 characters (more than 28 gives a warning); focal: up to 2.
 
 Examples: [it-state.dd](../examples/it-state.dd)
 
@@ -130,7 +130,7 @@ A `consumer` is a user or a team, on the right of the platform. A tool that read
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); consumer: up to 6 (more than 4 gives a warning); platform: up to 1; bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
+Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); consumer: up to 6 (more than 4 gives a warning); platform: up to 1; bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2.
 
 Examples: [high-level.dd](../examples/high-level.dd)
 
@@ -152,7 +152,7 @@ Necessary: 1 `platform`; at least 1 of `bar`, `component`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: source: up to 6; consumer: up to 6; platform items: 1 to 9 (more than 6 gives a warning); footer: up to 3; arrows: up to 24; arrow label: 22 characters (more than 14 gives a warning); focal: up to 2.
+Limits: source: up to 6; consumer: up to 6; platform items: 1 to 9 (more than 6 gives a warning); footer: up to 3; arrows: up to 24; arrow label: 32 characters (more than 24 gives a warning); focal: up to 2.
 
 Examples: [dp-integration.dd](../examples/dp-integration.dd)
 
@@ -194,11 +194,11 @@ from -> to ["text"] [async] [focal "why"] [return]
 
 Necessary: at least 1 `zone`; at least 1 `host`.
 
-A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts. An `artifact` is a program on the host. Give it an id if it has its own arrows, such as `artifact api "Orders API"`. Put `focal` on the program if the program is important, not its host. An arrow starts at the host or program that acts, and its text says what it does: `worker -> queue "reads jobs"`, not `queue -> worker "jobs"`.
+A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts. An `artifact` is a program on the host. Give it an id if it has its own arrows, such as `artifact api "Orders API"`. Two programs on the same host can have an arrow, if their lines are one after the other. Put `focal` on the program if the program is important, not its host. An arrow starts at the host or program that acts, and its text says what it does: `worker -> queue "reads jobs"`, not `queue -> worker "jobs"`.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: zone: 1 to 5 (more than 3 gives a warning); host: 1 to 10 (more than 6 gives a warning); artifact: up to 18 (more than 9 gives a warning); arrows: up to 16 (more than 8 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
+Limits: zone: 1 to 5 (more than 3 gives a warning); host: 1 to 10 (more than 6 gives a warning); artifact: up to 18 (more than 9 gives a warning); arrows: up to 16 (more than 8 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [deployment.dd](../examples/deployment.dd)
 
@@ -215,7 +215,7 @@ from -> to ["text"] [return] [focal "why"]
 
 Necessary: at least 2 of `package`, `external`.
 
-Limits: nodes: 2 to 16 (more than 9 gives a warning); arrows: up to 28 (more than 14 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 16 (more than 9 gives a warning); arrows: up to 28 (more than 14 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [dependency.dd](../examples/dependency.dd)
 
@@ -251,7 +251,7 @@ from -> to ["text"] [focal "why"] [return]
 
 Necessary: at least 2 of `start`, `step`, `decision`, `end`; 1 `start`; at least 1 `end`.
 
-Limits: nodes: 2 to 16 (more than 9 gives a warning); end: 1 or more; arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
+Limits: nodes: 2 to 16 (more than 9 gives a warning); end: 1 or more; arrows: up to 24 (more than 12 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [flowchart.dd](../examples/flowchart.dd)
 
@@ -269,7 +269,7 @@ Necessary: at least 2 `state`.
 
 `main` is the usual path. An end that is not usual, such as "Lost" or "Cancelled", does not go in it: the drawing puts it below its source.
 
-Limits: state: 2 to 14 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 28 characters; focal: up to 2. This type has **hints**.
+Limits: state: 2 to 14 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 36 characters (more than 28 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [state.dd](../examples/state.dd)
 
@@ -289,7 +289,7 @@ Necessary: at least 2 `lane`; at least 2 of `step`, `decision`.
 
 A `decision` is a question with 2 or 3 exits, and each exit has a label, such as `check -> send "YES"`.
 
-Limits: lane: 2 to 6 (more than 5 gives a warning); step: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 22 characters (more than 14 gives a warning); focal: up to 2. This type has **hints**.
+Limits: lane: 2 to 6 (more than 5 gives a warning); step: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. This type has **hints**.
 
 Examples: [swimlane.dd](../examples/swimlane.dd)
 
@@ -309,7 +309,7 @@ Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
 `stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. A task that uses what the task before it made needs an `in`. `code` is a short name for the lane, if it has one.
 
-Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 18 (more than 12 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
+Limits: lane: 1 to 6; stage: 2 to 12; task: 2 to 18 (more than 12 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 3.
 
 Examples: [process.dd](../examples/process.dd)
 
@@ -329,7 +329,7 @@ Necessary: at least 1 `lane`; at least 2 `stage`; at least 2 `task`.
 
 `stage` lines are the columns, from left to right. `tool`, `in` and `out` show in the task with their names: the tool, and the data that the task receives and makes. A task that uses what the task before it made needs an `in`. `code` is a short name for the lane, if it has one.
 
-Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 3.
+Limits: lane: 1 to 4; stage: 2 to 6; task: 2 to 16 (more than 9 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 3.
 
 Examples: [data-flow.dd](../examples/data-flow.dd)
 
@@ -384,7 +384,7 @@ Necessary: at least 2 `entity`.
 
 A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.
 
-Limits: entity: 2 to 12 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); arrow label: 14 characters; focal: up to 1. This type has **hints**.
+Limits: entity: 2 to 12 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); arrow label: 28 characters (more than 18 gives a warning); focal: up to 1. This type has **hints**.
 
 Examples: [er.dd](../examples/er.dd)
 
@@ -567,7 +567,7 @@ break 2027-01-15 to 2027-01-15
 
 Necessary: at least 2 `event`.
 
-Write each date as exactly as you know it: a day `2027-01-15`, a month `2027-01` or a year `2027`. Do not invent a day. `unit` is only for numbers that are not years, such as `unit "km"`.
+Write each date as exactly as you know it: a day `2027-01-15`, a month `2027-01` or a year `2027`. Do not invent a day. For hours, write `06:10`, or `2027-01-15T06:10` if the times are on more than one day. `unit` is only for numbers that are not years, such as `unit "km"`.
 
 Limits: event: 2 to 14 (more than 9 gives a warning); span: up to 12 (more than 8 gives a warning); break: up to 2; focal: up to 1.
 
@@ -786,13 +786,15 @@ Layers from top to bottom.
 
 ```
 layers "Title"
-axis "text"
-layer "text" ["text"] [tag "text"] [focal "why"]
+axis|unit "text"
+layer "text" ["text"] [tag "text"] [size 10] [focal "why"]
 ```
 
 Necessary: at least 3 `layer`.
 
-Limits: layer: 3 to 9 (more than 6 gives a warning); axis: up to 1; focal: up to 1.
+`size` is the thickness or the quantity of a layer, and `unit` is its unit: `unit "cm"`, `layer "Concrete" size 20`. Then the heights are to scale. Leave out `size` if the layers have no thickness, such as layers of software.
+
+Limits: layer: 3 to 9 (more than 6 gives a warning); axis: up to 1; unit: up to 1; focal: up to 1.
 
 Examples: [layers.dd](../examples/layers.dd)
 
@@ -1220,12 +1222,15 @@ Two values for each item.
 scatter "Title"
 x "text"
 y "text"
+trend
 point "text" x 10 y 10 [focal "why"]
 ```
 
 Necessary: 1 `x`; 1 `y`; at least 3 `point`.
 
-Limits: point: 3 to 45 (more than 30 gives a warning); focal: up to 1.
+`trend` draws the straight line that fits the points, without the focal point. The program calculates how far the focal point is above or below it. Use it if the question is which item is not usual.
+
+Limits: trend: up to 1; point: 3 to 45 (more than 30 gives a warning); focal: up to 1.
 
 Examples: [scatter.dd](../examples/scatter.dd)
 
@@ -1328,6 +1333,8 @@ series "text" 10 20 ... [focal "why"]
 ```
 
 Necessary: 1 `scale`; 1 `columns`; at least 1 `series`.
+
+Write 3 to 6 criteria in `columns`. `scale` is the highest score.
 
 Limits: series: 1 to 5; focal: up to 1.
 

@@ -10,13 +10,13 @@ export type Model = { type: string; title: string; about: string; items: Item[];
 export type Problem = { line: number; msg: string };
 
 // ---------------------------------------------------------------- words
-const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\])*")|(<?[-=.]+>+)|(\d{4}-\d\d(?:-\d\d)?)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
+const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\])*")|(<?[-=.]+>+)|((?:\d{4}-\d\d-\d\dT)?\d\d?:\d\d|\d{4}-\d\d(?:-\d\d)?)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
 function tokens(text: string, fail: (m: string) => void): Tok[] | null {
   const out: Tok[] = []; let m: RegExpExecArray | null; TOKEN.lastIndex = 0;
   while (TOKEN.lastIndex < text.length && (m = TOKEN.exec(text))) {
     if (m[1]) out.push({ k: 'text', v: m[1].slice(1, -1).replace(/\\(.)/g, '$1') });
     else if (m[2]) out.push({ k: 'arrow', v: m[2] });
-    else if (m[3]) out.push({ k: 'date', v: m[3] });
+    else if (m[3]) out.push({ k: 'date', v: m[3].replace(/^(\d):|T(\d):/, (_, a, b) => a ? `0${a}:` : `T0${b}:`) });
     else if (m[4]) out.push({ k: 'num', v: m[4] });
     else if (m[5]) out.push({ k: 'word', v: m[5] });
     else if (m[6]) { fail(m[6] === '"' ? 'a text has no closing quote. Add ".' : `unexpected "${m[6]}". Put texts in double quotes.`); return null; }
@@ -29,7 +29,7 @@ export const near = (w: string, list: Iterable<string>) => {
   const [best] = [...list].map(x => [w.length > 2 && x.length > 2 && (x.startsWith(w) || w.startsWith(x)) ? 1 : distance(w, x), x] as const).sort((a, b) => a[0] - b[0]);
   return best && best[0] <= Math.min(3, Math.ceil(w.length / 2)) ? ` Did you mean "${best[1]}"?` : '';
 };
-const isDate = (x: string) => { const full = x.length === 7 ? x + '-01' : x, d = new Date(full + 'T00:00:00Z'); return !isNaN(+d) && d.toISOString().slice(0, 10) === full; };
+const isDate = (x: string): boolean => { if (x.includes(':')) { const [d, t] = x.includes('T') ? x.split('T') : [null, x], [h, m] = t.split(':').map(Number); return h < 24 && m < 60 && (!d || isDate(d)); } const full = x.length === 7 ? x + '-01' : x, d = new Date(full + 'T00:00:00Z'); return !isNaN(+d) && d.toISOString().slice(0, 10) === full; };
 
 // ---------------------------------------------------------------- patterns
 type Pattern = { word: string; first: string[]; need: Map<string, string[]>; may: Map<string, string[]>; flags: string[] };
@@ -67,7 +67,8 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
     if (a.includes('|')) { if (t.k !== 'word' || !a.split('|').includes(t.v)) return undefined; i++; return t.v; }
     const ok = a === 'when' ? t.k === 'date' || t.k === 'num' : a === 'signed' ? t.k === 'num' : a === 'ref' || a === 'id' ? t.k === 'word' : t.k === a;
     if (!ok) return undefined;
-    if (t.k === 'date' && !isDate(t.v)) { bad(`${t.v} is not a real date.`); return null; }
+    if (t.k === 'date' && !isDate(t.v)) { bad(`${t.v} is not a real ${t.v.includes(':') ? 'time' : 'date'}.`); return null; }
+    if (a === 'date' && t.v.includes(':')) { bad(`"${t.v}" has a time. Write only the day, such as 2027-01-15.`); return null; }
     if (a === 'date' && t.v.length === 7) { bad(`${t.v} has no day. Write a full date, such as ${t.v}-01.`); return null; }
     if (a === 'signed' && !/^[+-]/.test(t.v)) { bad(`"${t.v}" has no sign. Write +${t.v} or -${t.v}.`); return null; }
     i++; if (a === 'ref') out.refs.push([t.v, kind]);
@@ -241,7 +242,7 @@ const many = (list: { line: number }[], limit: number | Soft, noun: string, fix:
 const kids = (parent: string, kind: string, limit: number | Soft): Rule => (_m, err, of, warn) => { for (const p of of(parent)) many(p.children.filter(c => c.kind === kind), limit, `"${kind}" lines in one ${parent}`, '', err, warn); };
 const depthMax = (max: number, breadth?: number): Rule => (m, err) => { for (const x of m.items) { if (x.depth >= max) err(x.line, `this is level ${x.depth + 1}. The limit is ${max} levels.`); if (breadth && x.children.length > breadth) err(x.children[breadth].line, `${x.children.length} children. The limit is ${breadth}. Put them in groups.`); } };
 const roots = (kind: string[]): Rule => (_m, err, of) => { const r = of(...kind).filter(x => !x.parent); if (r.length > 1) err(r[1].line, 'there can be only one item at the top. Indent this line below another item.'); };
-const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(kind)) { const a = kind === 'task' || (kind === 'span' && typeof x.args[1] !== 'undefined') ? x.args[1] : x.args[0]; if (x.props.to <= a && !(kind === 'task' && x.props.to === a)) err(x.line, 'the end is before the start, or equal to it.'); } };
+const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(kind)) { const a = kind === 'task' || (kind === 'span' && typeof x.args[1] !== 'undefined') ? x.args[1] : x.args[0]; if (x.props.to <= a && !(kind === 'task' && x.props.to === a)) err(x.line, `the end is before the start, or equal to it.${String(a).length === 5 && String(a).includes(':') ? ' If it is after midnight, write the day in each time: 2027-01-15T23:50.' : ''}`); } };
 
 const exits: Rule = (m, err, of) => { for (const d of of('decision')) { const o = m.links.filter(l => l.from === d.id); if (o.length < 2 || o.length > 3) err(d.line, `a decision must have 2 or 3 exits. This one has ${o.length}.`); for (const l of o) if (!l.args[0]) err(l.line, 'an arrow from a decision must have a label, such as "YES".'); } };
 
@@ -258,7 +259,9 @@ const RULES: Record<string, Rule> = {
   flowchart: (m, err, of, warn) => { exits(m, err, of, warn);
     for (const x of of('end')) if (m.links.some(l => l.from === x.id)) err(x.line, 'an "end" cannot have an outgoing arrow.'); },
   state: (m, err, of) => { const i = of('state').filter(x => x.flags.has('initial')); if (i.length !== 1) err(i[1]?.line ?? 1, `${i.length} states are marked "initial". Mark exactly one.`); for (const x of of('state')) if (x.flags.has('final') && m.links.some(l => l.from === x.id)) err(x.line, 'a "final" state cannot have an outgoing arrow.'); },
-  deployment: (m, err) => { const host = (id: string) => { const x = m.items.find(x => x.id === id); return x?.kind === 'artifact' ? x.parent!.id : id; }; for (const l of m.links) if (l.from !== l.to && host(l.from) === host(l.to)) err(l.line, `"${l.from}" and "${l.to}" are on the same host. An arrow goes from one host to a different one. Remove this arrow.`); },
+  deployment: (m, err) => { const host = (id: string) => { const x = m.items.find(x => x.id === id); return x?.kind === 'artifact' ? x.parent!.id! : id; }; for (const l of m.links) if (l.from !== l.to && host(l.from) === host(l.to) && [l.from, l.to].includes(host(l.from))) err(l.line, `"${l.from}" and "${l.to}" are on the same host, or one of them is this host. An arrow can connect two programs of a host, but not a host and its own program. Remove this arrow.`);
+    // An arrow in a host is a short line between two programs, one below the other.
+    for (const h of m.items) { const own = h.children.filter(c => c.kind === 'artifact'), q = own.map(c => c.id); if (h.kind === 'host') for (const l of m.links) { const a = q.indexOf(l.from), b = q.indexOf(l.to); if (a >= 0 && b >= 0 && Math.abs(a - b) > 1) err(l.line, `"${l.from}" and "${l.to}" are not next to each other on their host. Write their "artifact" lines one after the other, or remove this arrow.`); else if (a >= 0 && b >= 0 && m.links.some(o => o.from === l.to && o.to === l.from && o.line < l.line)) err(l.line, `there is already an arrow between "${l.to}" and "${l.from}" on this host. Put the two actions in one label.`); } } },
   process: cells, 'data-flow': cells,
   sankey: (m, err, of) => { const st = of('stage'), at = (id: string) => st.findIndex(s => s.children.some(c => c.id === id)); const sum = (f: (l: Link) => boolean) => m.links.filter(f).reduce((a, l) => a + E6(l.args[0]), 0);
     for (const l of m.links) { if (!(l.args[0] > 0)) err(l.line, 'a quantity must be more than 0.'); if (at(l.to) <= at(l.from)) err(l.line, 'a flow must go to a later stage.'); }
@@ -278,6 +281,7 @@ const RULES: Record<string, Rule> = {
   timeline: all((_m, _err, of) => { if (of('unit').length) return;                             // a number with no unit is a year
     const year = (v: any) => Number.isInteger(v) && v >= 1000 && v < 3000 ? String(v) : v; for (const x of of('event', 'span')) x.args[1] = year(x.args[1]); for (const x of of('break')) x.args[0] = year(x.args[0]); for (const x of of('span', 'break')) x.props.to = year(x.props.to); },
     ordered('span'), ordered('break'), (_m, err, of) => { const w = [...of('event').map(x => [x.args[1], x.line]), ...of('span').map(x => [x.args[1], x.line]), ...of('break').map(x => [x.args[0], x.line])] as [any, number][]; const t = typeof w[0]?.[0]; for (const [v, l] of w) if (typeof v !== t) { err(l, 'use dates only, or numbers only.'); return; }
+    const clock = (v: any) => typeof v === 'string' && v.length === 5 && v.includes(':'); for (const [v, l] of [...w, ...of('span', 'break').map(x => [x.props.to, x.line] as [any, number])]) if (clock(v) !== clock(w[0]?.[0])) { err(l, 'some times have a day, and some have no day. Write all as 06:10, or all as 2027-01-15T06:10.'); return; }
     if (t === 'number' && !of('unit').length) err(1, 'numbers that are not years must have a unit. Add: unit "km"'); inBreak(err, of, of('event').map(x => [x.args[1], x.line]), of('span').flatMap(x => [x.args[1], x.props.to])); }),
   'route-strip': all((_m, err, of) => { for (const x of of('span', 'break')) if (x.props.to <= x.args[0]) err(x.line, 'the end is before the start, or equal to it.'); const at = of('site').map(x => x.props.at); for (const x of of('span')) for (const v of [x.args[0], x.props.to]) if (!at.includes(v)) err(x.line, `there is no site at ${v}. A span must start and end at a site.`); { const list = of('span').sort((a, b) => a.args[0] - b.args[0]); list.slice(1).forEach((x, i) => { if (x.args[0] < list[i].props.to) err(x.line, `this span and the span of line ${list[i].line} are at the same place. Each part of the route has one span.`); }); }
     inBreak(err, of, of('site', 'drop').map(x => [x.props.at, x.line])); }),
@@ -314,6 +318,7 @@ const RULES: Record<string, Rule> = {
     for (const c of of('capability')) if ('level' in c.props) { if (!s) err(c.line, 'a level needs a scale. Add: scale "Maturity" 5'); else if (!Number.isInteger(c.props.level) || c.props.level < 0 || c.props.level > max) err(c.line, `the level is ${c.props.level}. Write a whole number from 0 to ${max}.`); }
     if (s && !of('capability').some(c => 'level' in c.props)) err(s.line, 'no capability has a level. Add levels, or remove the scale.'); for (const g of of('group')) if (g.depth > 2) err(g.line, 'this is group level 4. The limit is 3. Make a second map for the details.'); },
   tree: all(roots(['node']), depthMax(5, 8)), nested: all(roots(['level']), depthMax(6)), 'org-chart': all(roots(['team', 'person', 'gap', 'gate']), depthMax(5, 8)),
+  layers: (_m, err, of) => { for (const l of of('layer')) if ('size' in l.props && !(l.props.size > 0)) err(l.line, 'the size must be more than 0.'); if (of('unit').length && !of('layer').some(l => 'size' in l.props)) err(of('unit')[0].line, 'no layer has a size. Add "size 12" to the layers, or remove the unit.'); },
   venn: (_m, err, of) => { for (const x of of('overlap')) if (new Set(x.args[0]).size < 2) err(x.line, 'an overlap must have 2 or 3 different sets.'); },
   funnel: (_m, err, of) => { const s = of('stage'); s.slice(1).forEach((x, i) => { if (x.args[1] > s[i].args[1]) err(x.line, `${x.args[1]} is more than the stage before it (${s[i].args[1]}).`); }); },
 
@@ -327,7 +332,7 @@ const RULES: Record<string, Rule> = {
   beeswarm: (_m, err, of) => { const v = of('values').flatMap(x => x.args[0]), n = v.length + of('point').length; if (n < 20 || n > 300) err(1, `${n} values. Write 20 to 300.`); },
   'box-plot': (_m, err, of) => { for (const b of of('box')) { const { low, q1, median, q3, high } = b.props; if (!(low <= q1 && q1 <= median && median <= q3 && q3 <= high)) err(b.line, 'the values must increase: low, q1, median, q3, high.'); for (const o of b.children) if (o.args[0].some((v: number) => v >= low && v <= high)) err(o.line, 'an outlier must be less than "low" or more than "high".'); } },
   treemap: (_m, err, of) => { for (const p of of('part')) if (!(p.args[1] > 0)) err(p.line, 'a part must be more than 0.'); },
-  radar: tableRule('series', [3, 5], (_m, err, of) => { const s = of('scale')[0].args[0]; for (const x of of('series')) if (x.args[1].some((v: number) => v < 0 || v > s)) err(x.line, `a value is not between 0 and ${s}.`); }),
+  radar: tableRule('series', [3, 8], (_m, err, of, warn) => { const c = of('columns')[0]; if (c?.args[0].length > 6) warn(c.line, `${c.args[0].length} criteria. 6 or fewer are easier to read.`); const s = of('scale')[0].args[0]; for (const x of of('series')) if (x.args[1].some((v: number) => v < 0 || v > s)) err(x.line, `a value is not between 0 and ${s}.`); }),
   polar: (_m, err, of) => { const s = of('scale')[0].args[0]; for (const x of of('ray')) if (x.args[1] < 0 || x.args[1] > s) err(x.line, `${x.args[1]} is not between 0 and ${s}.`); },
   'unit-grid': (_m, err, of) => { const f = of('filled')[0], n = f.args[0]; if (!Number.isInteger(n) || n < 0 || n > 100) err(f.line, 'write a whole number from 0 to 100.'); else if ('focal' in f.props && !(f.props.focal >= 1 && f.props.focal <= n)) err(f.line, `the focal unit must be from 1 to ${n}.`);
     for (const p of of('part')) { if (!Number.isInteger(p.args[0]) || p.args[0] < 1 || p.args[0] >= n) err(p.line, `write a whole number from 1 to ${n - 1}. The part is less than the filled squares.`); if ('focal' in f.props) err(f.line, 'use "part" or a focal square, not the two.'); } },

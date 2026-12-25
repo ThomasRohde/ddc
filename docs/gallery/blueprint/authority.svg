@@ -40,11 +40,11 @@
 <rect x="388" y="188" width="20" height="12" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <text x="420" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Service</text>
 <path d="M 492,190.4 A 10,2.4 0 0 1 512,190.4 V 197.6 A 10,2.4 0 0 1 492,197.6 Z" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><path d="M 492,190.4 A 10,2.4 0 0 0 512,190.4" fill="none" stroke="#f2f7fd" stroke-width="1"/>
-<text x="524" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Store or queue</text>
-<rect x="636" y="188" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/>
-<text x="668" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External system</text>
-<line x1="784" y1="194" x2="812" y2="194" stroke="#f2f7fd" stroke-width="1" marker-end="url(#authority-arrow)"/>
-<text x="820" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
-<line x1="868" y1="194" x2="896" y2="194" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#authority-arrow)"/>
-<text x="904" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
+<text x="524" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Data</text>
+<rect x="576" y="188" width="20" height="12" fill="none" stroke="#a9c4e2" stroke-width="1.2" stroke-dasharray="6,3"/>
+<text x="608" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">External system</text>
+<line x1="724" y1="194" x2="752" y2="194" stroke="#f2f7fd" stroke-width="1" marker-end="url(#authority-arrow)"/>
+<text x="760" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
+<line x1="808" y1="194" x2="836" y2="194" stroke="#f2f7fd" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#authority-arrow)"/>
+<text x="844" y="197" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Return</text>
 </svg>

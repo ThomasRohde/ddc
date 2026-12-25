@@ -31,7 +31,7 @@ export function flowchart(m: Model, style: Style): Drawing {
   const w = Math.max(...own.filter((_, i) => box(nodes[i])).map(q => q.w)), sizes = own.map((q, i) => box(nodes[i]) ? { ...q, w: snap(w, 16) } : q), port = (k: string) => { const x = nodes[index.get(k)!]; return x.kind === 'decision' || x.kind === 'merge' ? points : undefined; };
   const g: Graph = {
     down: true, groups: [], peerings: [], nodes: nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: -1, fit: 'middle' })),
-    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return'), out: port(l.from), in: port(l.to) }; }),
+    edges: m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, side: i >= 0 && !main.includes(l.to) && nodes[index.get(l.from)!].kind === 'decision', kind: l.flags.has('return') ? 'back' as const : 'forward' as const, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('return'), out: port(l.from), in: port(l.to) }; }),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const p = layoutGraph(g, style), marks: Mark[] = [];
@@ -40,7 +40,7 @@ export function flowchart(m: Model, style: Style): Drawing {
   nodes.forEach((x, i) => { const b = p.nodes[i]; marks.push(x.kind === 'merge' ? { t: 'circle', role: 'dot', at: { x: b.x + b.w / 2, y: b.y + b.h / 2 }, r: DOT / 2 } : { t: 'box', role: ROLE[x.kind], box: b, name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x) }); });
   // The form of a node shows its kind, so the legend has only what the form does not show.
   const legend: LegendEntry[] = [];
-  if (nodes.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important' }); else if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important path' });
+  if (nodes.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important' }); else if (m.links.some(isFocal)) legend.push({ line: m.links.filter(isFocal).every(l => l.flags.has('return')) ? 'return' : 'flow', focal: true, text: 'Most important path' });
   if (m.links.some(l => l.flags.has('return') && !isFocal(l))) legend.push({ line: 'return', text: 'Back to an earlier step' });
   return { marks, area: p.area, legend, crowded: p.crowded };
 }

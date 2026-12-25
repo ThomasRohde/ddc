@@ -2,7 +2,7 @@
 import { near, overlaps, snap, type Box, type LineRole, type Mark, type Pt } from '../scene.ts';
 import type { Model } from '../language/check.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, labelMark, labelSize, type LegendEntry } from './common.ts';
+import { isFocal, labelBox, labelMark, labelSize, type LegendEntry } from './common.ts';
 import { placeLabels } from './labels.ts';
 import { place, type Cells, type Problem } from './place.ts';
 import { crossings, ports, route, type Port } from './route.ts';
@@ -24,12 +24,12 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   // Rows. With lanes, each lane has one row or more.
   const laneOf = (r: number) => g.lanes ? Math.floor(r / 3) : 0;
   const rows = [...new Set(g.lanes ? [...row, ...g.lanes.map((_, l) => l * 3)].filter(r => row.includes(r) || !row.some(q => laneOf(q) === laneOf(r))) : row)].sort((a, b) => a - b), R = rows.length, ri = row.map(r => rows.indexOf(r));
-  const colW = Array.from({ length: C }, (_, c) => snap(Math.max(g.widths?.[c] ?? 0, ...g.nodes.filter((x, i) => col[i] === c && x.to === undefined).map(x => x.w)), grid)), size = (text: string) => labelSize(style, 'label', text)[g.down ? 'h' : 'w'];
+  const colW = Array.from({ length: C }, (_, c) => snap(Math.max(g.widths?.[c] ?? 0, ...g.nodes.filter((x, i) => col[i] === c && x.to === undefined).map(x => x.w)), grid)), size = (text: string) => labelBox(style, text)[g.down ? 'h' : 'w'];
 
   // Tables in one row move down a little, so that the arrow between two neighbours is straight.
   const down = g.nodes.map(() => 0), tops = g.nodes.some(x => x.fit === 'top');
-  if (tops) { const seen = new Set<number>(), zero: Box = { x: 0, y: 0, w: 0, h: 0 }, end = (e: GraphEdge, out: boolean) => (out ? e.out : e.in)!(zero, zero).reduce((a, b) => b.off < a.off ? b : a).p.y;
-    const visit = (i: number) => { seen.add(i); for (const e of g.edges) for (const [a, b, d] of [[e.from, e.to, 1], [e.to, e.from, -1]]) if (a === i && !seen.has(b) && ri[a] === ri[b] && Math.abs(col[a] - col[b]) === 1 && e.out && e.in) { const move = down[a] + d * (end(e, true) - end(e, false)); down[b] = Math.abs(move) <= 100 ? move : 0; visit(b); } };
+  if (tops) { const seen = new Set<number>(), own = (i: number): Box => ({ x: 0, y: 0, w: g.nodes[i].w, h: g.nodes[i].h }), end = (e: GraphEdge, out: boolean) => (out ? e.out : e.in)!(own(out ? e.from : e.to), own(out ? e.to : e.from)).reduce((a, b) => b.off < a.off ? b : a).p.y;
+    const visit = (i: number) => { seen.add(i); for (const e of g.edges) for (const [a, b, d] of [[e.from, e.to, 1], [e.to, e.from, -1]]) if (a === i && !seen.has(b) && ri[a] === ri[b] && Math.abs(col[a] - col[b]) === 1 && e.out && e.in) { const move = down[a] + d * (end(e, true) - end(e, false)); down[b] = Math.abs(move) <= 140 ? move : 0; visit(b); } };
     const links = g.nodes.map((_, i) => g.edges.filter(e => e.from === i || e.to === i).length), order = g.nodes.map((_, i) => i).sort((a, b) => links[b] - links[a] || a - b);
     for (const i of order) if (!seen.has(i)) visit(i);
     rows.forEach((_, r) => { const mine = order.filter(i => ri[i] === r), least = Math.min(...mine.map(i => down[i])); for (const i of mine) down[i] -= least; }); }
@@ -46,7 +46,7 @@ function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
   const gapX = Array.from({ length: C - 1 }, (_, c) => { let w = 44;
     const pads = need('c1', c) + need('c0', c + 1);           // if there are borders of groups, the label must fit between them
     for (const e of g.edges) { const a = Math.min(col[e.from], col[e.to]), b = Math.max(col[e.from], col[e.to]); if (!e.label && !e.ends || a > c || b <= c) continue; const own = (e.heads ?? [0, 0]).reduce((s, v) => s + v, 0) + (e.ends ?? []).reduce((s, t) => s + (t ? size(t) + 4 : 0), 0), size0 = (e.label ? size(e.label) : 0) + own + style.shape.head + 16; if (b === a + 1 || c === a && ri[e.from] !== ri[e.to]) w = Math.max(w, pads ? size0 - 8 : size0); }
-    for (const p of g.peerings) if (Math.max(box[p.a].c1, box[p.b].c1) > c && Math.min(box[p.a].c1, box[p.b].c1) === c) w = Math.max(w, p.label ? labelSize(style, 'label', p.label).w + 16 : 40);
+    for (const p of g.peerings) if (Math.max(box[p.a].c1, box[p.b].c1) > c && Math.min(box[p.a].c1, box[p.b].c1) === c) w = Math.max(w, p.label ? labelBox(style, p.label).w + 16 : 40);
     const own = g.edges.filter(e => e.out && (e.from === e.to ? col[e.from] === c || col[e.from] === c + 1 : Math.min(col[e.from], col[e.to]) <= c && Math.max(col[e.from], col[e.to]) > c)).length;       // arrows between rows of tables
     const bends = g.edges.filter(e => !e.out && ri[e.from] !== ri[e.to] && Math.min(col[e.from], col[e.to]) === c && Math.max(col[e.from], col[e.to]) > c).length;
     return snap(Math.max(w, 24 + bends * 12, own ? 36 + own * 12 : 0) + extra); });
@@ -136,20 +136,20 @@ function endLabel(at: Pt, next: Pt, size: { w: number; h: number }, room: number
 const strips = (p: Pt[]): Box[] => p.slice(1).map((q, i) => ({ x: Math.min(p[i].x, q.x), y: Math.min(p[i].y, q.y), w: Math.abs(p[i].x - q.x), h: Math.abs(p[i].y - q.y) }));
 
 /** A high node also has places for arrows beside each neighbour. */
-const tallPorts = (q: GraphNode, b: Box, o: Box): Port[] | undefined => !q.tall || b.h <= q.h * 1.6 ? undefined : [...ports(b).map(p => ({ ...p, off: p.off + 20 })), ...[0, 16, -16].map(d => ({ y: o.y + o.h / 2 + d, off: Math.abs(d) })).filter(p => p.y >= b.y + 12 && p.y <= b.y + b.h - 12).flatMap(({ y, off }): Port[] => [{ p: { x: b.x + b.w, y }, dir: 0, off }, { p: { x: b.x, y }, dir: 2, off }])];
+const tallPorts = (q: GraphNode, b: Box, o: Box): Port[] | undefined => !q.tall || b.h <= q.h * 1.6 ? undefined : [...ports(b).map(p => ({ ...p, off: p.off + 20 })), ...[0, Math.min(24, o.h / 2 - 12), -Math.min(24, o.h / 2 - 12)].map(d => ({ y: o.y + o.h / 2 + d, off: Math.abs(d) })).filter(p => p.y >= b.y + 12 && p.y <= b.y + b.h - 12).flatMap(({ y, off }): Port[] => [{ p: { x: b.x + b.w, y }, dir: 0, off }, { p: { x: b.x, y }, dir: 2, off }])];
 
 export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed), page = PAGE): Placed {
   // The ports of a drawing that goes down are given for the real box.
   const g: Graph = !real.down ? real : { ...real, nodes: real.nodes.map(q => ({ ...q, w: q.h, h: q.w })), edges: real.edges.map(e => { const port = (f?: (b: Box, o: Box) => Port[]) => f && ((b: Box, o: Box) => f(turn(b), turn(o)).map(turnPort)); return { ...e, out: port(e.out), in: port(e.in) }; }) };
-  const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, cols: g.cols };
-  const sizes = [...g.edges.map(e => e.label ? labelSize(style, 'label', e.label) : null), ...g.peerings.map(p => p.label ? labelSize(style, 'label', p.label) : null)];
+  const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, cols: g.cols, both: g.down && g.main.length > 0 };
+  const sizes = [...g.edges.map(e => e.label ? labelBox(style, e.label) : null), ...g.peerings.map(p => p.label ? labelBox(style, p.label) : null)];
   const inGroup = (i: number, k: number) => { for (let q = g.nodes[i].group; q >= 0; q = g.groups[q].parent) if (q === k) return true; return false; };
   const arrows = g.edges.filter(e => !isLoop(e)); let best: { score: number; placed: Placed } | null = null;
   // Arrows go to the right. If that is too wide (a little more is permitted with a main path) for a page, the program also tries drawings that turn into a new row.
   const straight = place(problem, 6), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
   const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * page && turning;
   const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => place({ ...problem, turns: k }, 7))] : straight;
-  for (const extra of [0, 24, 56, 96]) {
+  for (const extra of [0, 12, 24, 56, 96]) {
     for (const cells of all) {
       const f = geometry(g, cells, style, extra); let frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
       const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
@@ -167,7 +167,7 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
       const labels = placeLabels({ paths: [...paths, ...peerings], sizes, boxes: [...f.nodes, ...ends.flat().filter(b => !!b)], walls: f.walls, frames });
       const points = [...paths.flat(), ...frames.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...f.nodes.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...labels.at.flatMap(b => b ? [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }] : [])];
       const x = Math.floor(Math.min(...points.map(p => p.x)) / 4) * 4, y = Math.floor(Math.min(...points.map(p => p.y)) / 4) * 4, area = { x, y, w: Math.max(...points.map(p => p.x)) - x, h: Math.max(...points.map(p => p.y)) - y };
-      const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + cells.cost + area.w * 0.2 + Math.max(0, area.w - PAGE) * (turns ? 8 : 0.6) + area.h * 0.35;
+      const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + cells.cost + area.w * 0.2 + Math.max(0, area.w - PAGE) * 0.6 + (turns ? Math.max(0, area.w - 1.2 * PAGE) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + area.h * 0.35;
       if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing, crossed: 0 } };
       (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000;
     }
@@ -186,7 +186,7 @@ export function layoutPage(g: Graph, style: Style): Placed & { down: boolean } {
   return all.reduce((a, b) => size(b) < size(a) ? b : a);
 }
 
-const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : 'flow';
+const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : f.has('manual') ? 'manual' : 'flow';
 /** The arrows of a type with the usual words `async`, `return` and `focal`, and their labels. */
 export function arrowMarks(style: Style, links: Model['links'], p: Placed): Mark[] {
   return [...links.map((l, i): Mark => ({ t: 'line', role: role(l.flags), points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) })), ...links.flatMap((l, i) => { const b = p.labels[i]; return b ? [labelMark(style, 'label', l.args[0], b, isFocal(l))] : []; })];
@@ -195,6 +195,6 @@ export function arrowMarks(style: Style, links: Model['links'], p: Placed): Mark
 export function arrowLegend(links: Model['links'], box: boolean, text: { return?: string; async?: string } = {}): LegendEntry[] {
   const used = (k: string) => links.some(l => !isFocal(l) && role(l.flags) === k), out: LegendEntry[] = [];
   if (!box && links.some(isFocal)) out.push({ line: 'flow', focal: true, text: 'Most important' });
-  if (used('return')) out.push({ line: 'return', text: text.return ?? 'Return' }); if (used('async')) out.push({ line: 'async', text: text.async ?? 'Event' });
+  if (used('return')) out.push({ line: 'return', text: text.return ?? 'Return' }); if (used('async')) out.push({ line: 'async', text: text.async ?? 'Event' }); if (used('manual')) out.push({ line: 'manual', text: 'By hand' });
   return out;
 }

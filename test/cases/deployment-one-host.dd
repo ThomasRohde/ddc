@@ -1,0 +1,16 @@
+deployment "Museum ticket system"
+about "A test drawing."
+zone "Museum building"
+  host kiosk "Ticket kiosk" "Android" copies 4
+    artifact app "Kiosk app"
+  host server "Local server" "Ubuntu"
+    artifact api "Ticket API" "Node" focal
+    artifact db "Ticket database" "SQLite"
+    artifact sync "Nightly export" "cron"
+zone "Cloud"
+  host report "Report service" "AWS Lambda"
+    artifact rep "Sales report"
+app -> api "sells ticket"
+api -> db "writes sale"
+sync -> db "reads the sales of the day"
+sync -> rep "sends CSV at 02:00"

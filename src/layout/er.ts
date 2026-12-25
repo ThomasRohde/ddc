@@ -10,9 +10,11 @@ export function er(m: Model, style: Style): Drawing {
   const list = items(m, 'entity'), index = new Map(list.map((x, i) => [x.id!, i])), id = (l: string[]) => l.map(x => index.get(x)!), main = m.hints.find(h => h.kind === 'main')?.ids ?? [];
   const HEAD = snap(lineHeight(style, 'name') + 14), ROW = Math.max(24, snap(lineHeight(style, 'category') + 8)), codes = (f: Item): Code[] => [...(f.flags.has('key') ? ['PK' as const] : []), ...(f.flags.has('ref') ? ['FK' as const] : [])];
   const sizes = list.map(e => ({ w: snap(Math.max(144, textWidth(style, 'name', e.args[0]) + 2 * PAD, ...e.children.map(f => textWidth(style, 'category', f.args[0]) + codes(f).reduce((s, c) => s + chipWidth(style, c) + 4, 0) + 2 * PAD + 12)), 8), h: HEAD + e.children.length * ROW + (e.children.length ? 8 : 0) }));
+  // The lines have no direction. If an entity has many neighbours, it goes in the middle of them.
+  const hub = list.some(x => new Set(m.links.flatMap(l => l.from === x.id ? [l.to] : l.to === x.id ? [l.from] : [])).size > 2);
   const g: Graph = {
     groups: [], peerings: [], nodes: list.map((x, i) => ({ id: x.id!, ...sizes[i], group: -1, fit: 'middle' })),
-    edges: acyclic(m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: false, ends: [l.props.from, l.props.to] as [string, string] }; })),
+    edges: acyclic(m.links.map(l => { const i = main.indexOf(l.from); return { from: index.get(l.from)!, to: index.get(l.to)!, label: l.args[0] ?? null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: false, loose: hub && !main.length, ends: [l.props.from, l.props.to] as [string, string] }; })),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
   const p = layoutGraph(g, style), marks: Mark[] = [];

@@ -23,6 +23,8 @@ export function placeLabels(inp: LabelInput): Labels {
           for (const [x, k] of [[o.x + 7, 6], [o.x - 7 - size.w, 8]]) out.push({ box: { x, y, ...size }, cost: k + Math.abs(shift) * 24 + (1 - len / total) * 16 }); } } });
     return out.map(c => { let cost = c.cost;
       if (inp.boxes.some(b => overlaps(c.box, b, 3)) || inp.walls.some(b => overlaps(c.box, b, 3)) || lines.some(l => overlaps(c.box, l.box, l.e === e ? 5 : 1.5))) cost += 1000;
+      // A label that is near a different line can look like its label.
+      else if (lines.some(l => l.e !== e && overlaps(c.box, l.box, 11))) cost += 9;
       for (const f of inp.frames) { const near = (v: number, a: number, s: number) => v > a - 2 && v < a + s + 2;
         if ((near(f.y, c.box.y, c.box.h) || near(f.y + f.h, c.box.y, c.box.h)) && c.box.x < f.x + f.w && c.box.x + c.box.w > f.x || (near(f.x, c.box.x, c.box.w) || near(f.x + f.w, c.box.x, c.box.w)) && c.box.y < f.y + f.h && c.box.y + c.box.h > f.y) cost += 40; }
       return { box: c.box, cost }; }).sort((a, b) => a.cost - b.cost); });

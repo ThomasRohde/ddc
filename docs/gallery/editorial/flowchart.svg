@@ -1,30 +1,30 @@
-<svg viewBox="0 0 432 832" width="432" height="832" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowchart-title flowchart-desc">
+<svg viewBox="0 0 448 696" width="448" height="696" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowchart-title flowchart-desc">
 <title id="flowchart-title">Do we need a design review?</title>
 <desc id="flowchart-desc">A change with new data or a new vendor goes to a design review.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="flowchart-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
 <rect width="100%" height="100%" fill="#f5f5f5"/>
 <line x1="112" y1="88" x2="112" y2="132" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-<path d="M 200,188 L 320,188 Q 328,188 328,196 L 328,456" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
+<path d="M 200,188 L 336,188 Q 344,188 344,196 L 344,312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
 <line x1="112" y1="244" x2="112" y2="304" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-<path d="M 192,344 L 212,344 Q 220,344 220,352 L 220,480 Q 220,488 228,488 L 248,488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-<line x1="112" y1="384" x2="112" y2="683" stroke="#4f5d75" stroke-width="1.2"/>
-<line x1="328" y1="520" x2="328" y2="568" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-<path d="M 248,600 L 228,600 Q 220,600 220,608 L 220,680 Q 220,688 212,688 L 117,688" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
-<line x1="112" y1="693" x2="112" y2="744" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-<rect x="252" y="169" width="28" height="12" rx="2" fill="#f5f5f5"/>
-<text x="266" y="178" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<line x1="192" y1="344" x2="264" y2="344" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
+<line x1="112" y1="384" x2="112" y2="547" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="344" y1="376" x2="344" y2="432" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
+<path d="M 264,464 L 236,464 Q 228,464 228,472 L 228,544 Q 228,552 220,552 L 117,552" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="112" y1="557" x2="112" y2="608" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
+<rect x="260" y="169" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="274" y="178" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
 <rect x="119" y="264" width="24" height="12" rx="2" fill="#f5f5f5"/>
 <text x="131" y="273" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
-<rect x="227" y="410" width="28" height="12" rx="2" fill="#f5f5f5"/>
-<text x="241" y="419" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
-<rect x="119" y="524" width="24" height="12" rx="2" fill="#f5f5f5"/>
-<text x="131" y="533" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="210" y="325" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="224" y="334" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="119" y="456" width="24" height="12" rx="2" fill="#f5f5f5"/>
+<text x="131" y="465" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
 <rect x="32" y="24" width="160" height="64" rx="32" fill="#f5f5f5"/><rect x="32" y="24" width="160" height="64" rx="32" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="112" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Change request</text>
 <path d="M 112,132 L 200,188 L 112,244 L 24,188 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="112" y="184" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">New personal</text><text x="112" y="201" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">data?</text>
 <path d="M 112,304 L 192,344 L 112,384 L 32,344 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="112" y="349" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">New vendor?</text>
-<rect x="248" y="456" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="248" y="456" width="160" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="328" y="484" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Design review</text><text x="328" y="502" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">weekly forum</text>
-<rect x="248" y="568" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="328" y="605" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Record decision</text>
-<circle cx="112" cy="688" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
-<rect x="32" y="744" width="160" height="64" rx="32" fill="#f5f5f5"/><rect x="32" y="744" width="160" height="64" rx="32" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="112" y="781" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build</text>
-<text x="318" y="539" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Only for a new risk</text>
+<rect x="264" y="312" width="160" height="64" rx="6" fill="#f5f5f5"/><rect x="264" y="312" width="160" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="344" y="340" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Design review</text><text x="344" y="358" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">weekly forum</text>
+<rect x="264" y="432" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="344" y="469" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Record decision</text>
+<circle cx="112" cy="552" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<rect x="32" y="608" width="160" height="64" rx="32" fill="#f5f5f5"/><rect x="32" y="608" width="160" height="64" rx="32" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="112" y="645" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build</text>
+<text x="334" y="395" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Only for a new risk</text>
 </svg>

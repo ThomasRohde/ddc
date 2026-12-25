@@ -13,7 +13,7 @@ export function itState(m: Model, style: Style): Drawing {
     [...own].sort((a, b) => rank.get(a)! - rank.get(b)! || a - b).forEach((i, at) => { cols[i] = first + Math.floor(at * n / own.length); });
     for (let c = 0; c < n; c++) widths.push(Math.ceil((textWidth(style, 'zone', z.args[0]) - 8) / n)); first += n; });
   const g: Graph = { nodes: nodes.map((x, i) => ({ id: x.id!, w: sizes[i].w, h: sizes[i].h, group: zone[i] })), groups: zones.map(z => ({ parent: -1, kind: 'zone', title: z.args[0] })), cols, widths, even: true, main: [], ranks: [], peerings: [],
-    edges: m.links.map(l => { const from = index.get(l.from)!, to = index.get(l.to)!; return { from, to, kind: cols[to] > cols[from] ? 'forward' : 'free', label: l.args[0] ?? null, weight: isFocal(l) ? 2 : 1, dashed: l.flags.size > (isFocal(l) ? 1 : 0) }; }) };
+    edges: m.links.map(l => { const from = index.get(l.from)!, to = index.get(l.to)!; return { from, to, kind: cols[to] > cols[from] ? 'forward' : 'free', label: l.args[0] ?? null, weight: isFocal(l) ? 2 : 1, dashed: ['async', 'return', 'manual'].some(f => l.flags.has(f)) }; }) };
   const p = layoutGraph(g, style), marks: Mark[] = zones.flatMap((z, i): Mark[] => [{ t: 'box', role: 'zone', box: p.groups[i] }, textMark('zone', z.args[0], p.groups[i].x + 12, p.groups[i].y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))]);
   marks.push(...arrowMarks(style, m.links, p)); nodes.forEach((x, i) => marks.push({ t: 'box', role: x.kind as BoxRole, box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, x.kind), icon: x.props.icon, focal: isFocal(x) }));
   const foot = bands(style, items(m, 'footer'), p.area.x, p.area.y + p.area.h, p.area.w); marks.push(...foot.marks);
