@@ -364,3 +364,8 @@ test('the types for plans and decisions calculate their answers', () => {
   const p = largest(check(examples.find(e => e.name === 'pareto')!.text).model); assert.equal(p.few, 4); assert.equal(p.total, 580); assert.equal(p.bars.at(-1)!.kind, 'other');
   assert.equal(balance([28, 34, 18, 14, 6]).net, -42);
 });
+
+test('a long graph turns, so that it fits in a README', () => {
+  const names = Array.from({ length: 9 }, (_, i) => `box n${i} "Step number ${i}"`), arrows = names.slice(1).map((_, i) => `n${i} -> n${i + 1} "NEXT"`), r = compile(['graph "Long"', 'about "A long chain."', ...names, ...arrows].join('\n'));
+  assert.ok(r.ok, JSON.stringify(r.errors)); assert.ok(r.scene.width <= 880, `${r.scene.width} px`);
+});

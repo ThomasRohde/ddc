@@ -7,6 +7,8 @@ import { acyclic, layoutPage, type Graph } from './graph.ts';
 import { diamond, points } from './flowchart.ts';
 import { word } from '../words.ts';
 
+/** The width of a README on GitHub without the margins, so that the text there keeps its size. */
+const PAGE = { w: 750, h: 1000 };
 const NODES = ['box', 'input', 'service', 'store', 'external', 'security', 'decision', 'terminal'], ROLE: Record<string, BoxRole> = { box: 'step' };
 
 export function boxes(m: Model, style: Style): Drawing {
@@ -28,10 +30,10 @@ export function boxes(m: Model, style: Style): Drawing {
     edges: acyclic(m.links.map(l => { const i = main.indexOf(l.from), a = rim(l.from), b = rim(l.to); return { from: agent(l.from, true, l.to), to: agent(l.to, false, l.from), label: l.args[0] || null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('weak'), answer: nodes[index.get(l.from)!]?.kind === 'decision', ...(l.from === l.to ? {} : { out: port(l.from), in: port(l.to) }), ...(a !== undefined || b !== undefined ? { rim: [a, b] as [number | undefined, number | undefined] } : {}) }; })),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
-  let p = layoutPage(g, style);
+  let p = layoutPage(g, style, PAGE);
   // A title that is wider than its group gets more lines. The group is at least as wide as its widest item.
   const long = groups.map((a, i) => textWidth(style, 'zone', a.args[0]) > p.groups[i].w - 20);
-  if (long.some(Boolean)) { g.groups.forEach((q, i) => { if (long[i]) q.lines = wrap(style, 'zone', q.title, Math.max(100, ...nodes.map((x, k) => inside(x, groups[i]) ? own[k].w + 8 : 0))); }); p = layoutPage(g, style); }
+  if (long.some(Boolean)) { g.groups.forEach((q, i) => { if (long[i]) q.lines = wrap(style, 'zone', q.title, Math.max(100, ...nodes.map((x, k) => inside(x, groups[i]) ? own[k].w + 8 : 0))); }); p = layoutPage(g, style, PAGE); }
   // An arrow from a question to itself must touch the diamond, which is lower than its box there.
   m.links.forEach((l, i) => { const at = index.get(l.from); if (l.from !== l.to || at === undefined || nodes[at].kind !== 'decision') return; const b = p.nodes[at], down = (q: Pt): Pt => ({ x: q.x, y: Math.round(b.y + b.h / 2 * Math.abs(q.x - b.x - b.w / 2) / (b.w / 2)) }); p.paths[i] = [down(p.paths[i][0]), ...p.paths[i].slice(1, -1), down(p.paths[i].at(-1)!)]; });
   const marks: Mark[] = [], legend: LegendEntry[] = [];
