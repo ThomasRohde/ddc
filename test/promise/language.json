@@ -3766,6 +3766,626 @@
      "max": 40
     }
    ]
+  },
+  "use-case": {
+   "stmts": [
+    {
+     "p": "actor id text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "system text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "case id text {focal}",
+     "in": [
+      "system"
+     ]
+    }
+   ],
+   "link": "{includes extends}",
+   "loop": true,
+   "full": [
+    "system"
+   ],
+   "focal": 2,
+   "links": 26,
+   "limits": [
+    {
+     "of": [
+      "actor"
+     ],
+     "min": 1,
+     "max": 8
+    },
+    {
+     "of": [
+      "system"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "case"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "network": {
+   "stmts": [
+    {
+     "p": "net id text text? [icon:word]",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "host id text text? [icon:word] {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "on ref@net text?",
+     "in": [
+      "host"
+     ]
+    }
+   ],
+   "full": [
+    "host"
+   ],
+   "focal": 1,
+   "each": {
+    "host on": 4
+   },
+   "limits": [
+    {
+     "of": [
+      "net"
+     ],
+     "min": 1,
+     "max": 6
+    },
+    {
+     "of": [
+      "host"
+     ],
+     "min": 1,
+     "max": 16
+    }
+   ]
+  },
+  "file-tree": {
+   "stmts": [
+    {
+     "p": "folder text text? {new changed removed focal}",
+     "in": [
+      "",
+      "folder"
+     ]
+    },
+    {
+     "p": "file text text? {new changed removed focal}",
+     "in": [
+      "",
+      "folder"
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 7,
+   "limits": [
+    {
+     "of": [
+      "folder",
+      "file"
+     ],
+     "min": 2,
+     "max": 60
+    }
+   ]
+  },
+  "decision-table": {
+   "stmts": [
+    {
+     "p": "input text texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "range text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "output text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "rule texts gives:text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "otherwise text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "input",
+      "range"
+     ],
+     "min": 1,
+     "max": 6
+    },
+    {
+     "of": [
+      "output"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "rule"
+     ],
+     "min": 2,
+     "max": 24
+    },
+    {
+     "of": [
+      "otherwise"
+     ],
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "driver-tree": {
+   "stmts": [
+    {
+     "p": "driver text text? [now:num] [before:num] {sum product minus focal}",
+     "in": [
+      "",
+      "driver"
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 5,
+   "children": 6,
+   "limits": [
+    {
+     "of": [
+      "driver"
+     ],
+     "min": 2,
+     "max": 20
+    }
+   ]
+  },
+  "value-stream": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "step text text? work:num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "wait num text?",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "step"
+     ],
+     "min": 2,
+     "max": 14
+    }
+   ]
+  },
+  "trace": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "span text text? from:num to:num {async}",
+     "in": [
+      "",
+      "span"
+     ]
+    }
+   ],
+   "focal": 0,
+   "depth": 7,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "span"
+     ],
+     "min": 2,
+     "max": 30
+    }
+   ]
+  },
+  "tornado": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "base num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "factor text low:num high:num [from:text] [to:text] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "base"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "factor"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "calendar": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "week date nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "marker text date",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "week"
+     ],
+     "min": 2,
+     "max": 54
+    },
+    {
+     "of": [
+      "marker"
+     ],
+     "min": 0,
+     "max": 8
+    }
+   ]
+  },
+  "railroad": {
+   "stmts": [
+    {
+     "p": "token text {focal}",
+     "in": [
+      "",
+      "choice",
+      "optional",
+      "repeat",
+      "sequence"
+     ]
+    },
+    {
+     "p": "name text {focal}",
+     "in": [
+      "",
+      "choice",
+      "optional",
+      "repeat",
+      "sequence"
+     ]
+    },
+    {
+     "p": "choice",
+     "in": [
+      "",
+      "choice",
+      "optional",
+      "repeat",
+      "sequence"
+     ]
+    },
+    {
+     "p": "optional",
+     "in": [
+      "",
+      "choice",
+      "optional",
+      "repeat",
+      "sequence"
+     ]
+    },
+    {
+     "p": "repeat text?",
+     "in": [
+      "",
+      "choice",
+      "optional",
+      "repeat",
+      "sequence"
+     ]
+    },
+    {
+     "p": "sequence",
+     "in": [
+      "",
+      "choice",
+      "optional",
+      "repeat",
+      "sequence"
+     ]
+    }
+   ],
+   "full": [
+    "choice",
+    "optional",
+    "repeat",
+    "sequence"
+   ],
+   "focal": 1,
+   "depth": 7,
+   "limits": [
+    {
+     "of": [
+      "token",
+      "name"
+     ],
+     "min": 1,
+     "max": 40
+    }
+   ]
+  },
+  "transit-map": {
+   "stmts": [
+    {
+     "p": "line text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "stop id text {focal}",
+     "in": [
+      "line"
+     ]
+    },
+    {
+     "p": "via ref@stop",
+     "in": [
+      "line"
+     ]
+    }
+   ],
+   "full": [
+    "line"
+   ],
+   "focal": 2,
+   "limits": [
+    {
+     "of": [
+      "line"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "stop"
+     ],
+     "min": 3,
+     "max": 28
+    }
+   ]
+  },
+  "train-graph": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "station id text at:num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "train text {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "stop ref@station time time?",
+     "in": [
+      "train"
+     ]
+    }
+   ],
+   "full": [
+    "train"
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "station"
+     ],
+     "min": 2,
+     "max": 16
+    },
+    {
+     "of": [
+      "train"
+     ],
+     "min": 1,
+     "max": 20
+    }
+   ]
+  },
+  "recipe": {
+   "stmts": [
+    {
+     "p": "serves num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "before text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "item id text text?",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "step id text refs [minutes:num] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "serves"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "before"
+     ],
+     "min": 0,
+     "max": 4
+    },
+    {
+     "of": [
+      "item"
+     ],
+     "min": 2,
+     "max": 24
+    },
+    {
+     "of": [
+      "step"
+     ],
+     "min": 1,
+     "max": 14
+    }
+   ]
   }
  }
 }
