@@ -3,36 +3,59 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
 import { draw } from '../site/draw.ts';
-import { FIRST_EXAMPLE, FIRST_STYLE, LOOKS, looksCss, TILES } from '../site/looks.ts';
+import { FIRST_EXAMPLE, FIRST_STYLE, LOOKS, looksCss, TASTES, TILES } from '../site/looks.ts';
 import { examplesOf } from '../src/help.ts';
-import { DRAWN } from '../src/index.ts';
+import { DRAWN, fromMermaid, makeStyle, TASTE } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
 import { EXAMPLES } from '../src/package.ts';
 import { examples } from './drawable.ts';
+import { MERMAID, readReal, type Real } from './real.ts';
 
 const root = path.join(import.meta.dirname, '..'), from = (f: string) => path.join(root, 'site', f), to = (f: string) => path.join(root, 'site-dist', f);
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const svg = (name: string, slug: string) => { const r = draw(EXAMPLES[name], FIRST_STYLE, slug); if (r.error) throw new Error(`${name}:${r.error.line}: ${r.error.msg}`); return r.svg; };
+const svg = (name: string, slug: string, style = FIRST_STYLE) => { const r = draw(EXAMPLES[name], style, slug); if (r.error) throw new Error(`${name}:${r.error.line}: ${r.error.msg}`); return r.svg; };
 
 const questions: Record<string, string> = { 'Boxes and arrows': 'How it connects', 'Time and order': 'What happens when', 'Blocks and boards': 'Who does what', 'Hierarchy and sets': 'What is part of what', Charts: 'How much', 'Positions and shapes': 'Where it is' };
 const groups = [...new Set(Object.values(TYPES).map(t => t.family))].map(name => ({ name, question: questions[name], items: Object.keys(TYPES).filter(t => TYPES[t].family === name).flatMap(t => examplesOf(t)).map(n => examples.find(e => e.name === n)!) }));
 for (const g of groups) if (!g.question) throw new Error(`scripts/site.ts: write a question for "${g.name}"`);
 
-fs.rmSync(to(''), { recursive: true, force: true }); fs.mkdirSync(to('gallery'), { recursive: true });
+fs.rmSync(to(''), { recursive: true, force: true }); for (const f of ['gallery', 'real']) fs.mkdirSync(to(f), { recursive: true });
 const common: Record<string, string> = {
   address: 'https://thomasrohde.github.io/ddc/', firstStyle: FIRST_STYLE, typeCount: String(DRAWN.length), footer: fs.readFileSync(from('footer.html'), 'utf8').trim(),
   // Selects the style before the page shows.
   early: `<script>{const s=new URLSearchParams(location.search).get('style');if(${JSON.stringify(LOOKS.map(l => l.name))}.includes(s))document.documentElement.dataset.style=s}</script>`,
   fonts: `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap">`,
-  styles: LOOKS.map(l => `<button type="button" data-pick="${l.name}" aria-pressed="${l.name === FIRST_STYLE}"><span class="dot" style="background:${l.style.palette.accent};border-color:${l.style.palette.paper}"></span>${l.label}</button>`).join(''),
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif&amp;family=Literata:wght@400;600&amp;family=Nunito:wght@400;600;700&amp;family=Patrick+Hand&amp;display=swap">`,
+  styles: LOOKS.map(l => `<button type="button" data-pick="${l.name}" aria-pressed="${l.name === FIRST_STYLE}"><span class="dot" style="background:${l.style.palette.accent};border-color:${l.style.palette.paper}"></span>${l.label}</button>`).join('') + '<button type="button" data-own aria-pressed="false"><span class="dot many"></span>your own</button>',
+  taste: `<div class="taste" data-taste hidden role="group" aria-label="Your own style"><div class="choices"><label>colour<input type="color" value="#0a7d5a"></label>${(Object.keys(TASTE) as (keyof typeof TASTE)[]).map(k => `<label>${k === 'light' ? 'light or dark' : k}<select autocomplete="off"><option value="">any</option>${Object.keys(TASTE[k]).map(w => `<option>${w}</option>`).join('')}</select></label>`).join('')}<button type="button" data-random>Surprise me</button></div><p><code></code> <output></output></p></div>`,
 };
 const page = (file: string, out: string, parts: Record<string, string>) => {
   const all = { ...common, ...parts };
   fs.writeFileSync(to(out), fs.readFileSync(from(file), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, name: string) => { if (!Object.hasOwn(all, name)) throw new Error(`site/${file}: "${name}" is not known`); return all[name]; }));
 };
+// The real diagrams. A diagram whose license does not permit a copy is only a line in the list.
+const real = readReal(), shown = real.flatMap((x, at) => x.src ? [{ ...x, src: x.src, at }] : []), hidden = real.filter(x => !x.src), count = (who: 'ddc' | 'mermaid', f: (r: Real['ddc']) => boolean = () => true) => real.filter(x => x[who].drawn && f(x[who])).length;
+const clean = (r: Real['ddc']) => r.drawn && !r.faults.length, fresh = real.filter(x => x.set === 2), middle = (who: 'ddc' | 'mermaid') => { const s = real.flatMap(x => { const r = x[who]; return r.drawn ? [r.size] : []; }).sort((a, b) => a - b); return s[s.length >> 1]; };
+const packages = new Set(real.map(x => x.name)).size, row = (name: string, ddc: string | number, mermaid: string | number) => `<tr><th scope="row">${name}</th><td>${ddc}</td><td>${mermaid}</td></tr>`;
+const results = `<table class="results"><thead><tr><td></td><th scope="col">ddc</th><th scope="col">Mermaid ${MERMAID}</th></tr></thead><tbody>${row('Diagrams drawn', count('ddc'), count('mermaid'))}${row('Drawings with no measured fault', count('ddc', clean), count('mermaid', clean))}${row('Smallest text in a README, median', `${middle('ddc')} px`, `${middle('mermaid')} px`)}</tbody></table>`;
+const said = (who: string, r: Real['ddc']) => !r.drawn ? `${who} does not draw it: ${r.error}` : r.faults.length ? `${who}: ${r.faults[0]}${r.faults.length > 1 ? `, and ${r.faults.length - 1} more` : ''}` : '';
+const KIND: Record<string, string> = { flowchart: 'Flowchart', graph: 'Flowchart', sequencediagram: 'Sequence', statediagram: 'State', classdiagram: 'Class', erdiagram: 'Data' }, kindOf = (x: Real) => KIND[x.kind.toLowerCase().replace('-v2', '')] ?? 'Other', bad = (r: Real['ddc']) => !clean(r);
+const realFilters: [string, (x: Real) => boolean][] = [...['Flowchart', 'Sequence', 'State', 'Class', 'Data', 'Other'].map((k): [string, (x: Real) => boolean] => [k, x => kindOf(x) === k]), ['ddc has a problem', x => bad(x.ddc)], ['Mermaid has a problem', x => bad(x.mermaid)]];
+const paperOf = (taste: string) => makeStyle(taste).style.palette.paper, npm = (x: Real) => `<a href="https://www.npmjs.com/package/${x.name}/v/${x.version}">${x.name}</a>`;
+page('real.html', 'real/index.html', {
+  realCount: String(real.length), realPackages: String(packages), results,
+  filters: `<button type="button" data-group="" aria-pressed="true">All <span>${shown.length}</span></button>` + realFilters.map(([name, f]) => `<button type="button" data-group="${name}" aria-pressed="false">${name} <span>${shown.filter(f).length}</span></button>`).join(''),
+  cards: shown.map((x, i) => { const notes = [said('ddc', x.ddc), said('Mermaid', x.mermaid)].filter(Boolean); return `<article data-real="${i}" data-in="${realFilters.filter(([, f]) => f(x)).map(([n]) => n).join('|')}"${x.mermaid.drawn && x.mermaid.faults.length ? ` data-mermaid="${x.at}.svg"` : ''}><button type="button" aria-label="Open the diagram of ${x.name}"><span class="drawing"></span></button><div class="about"><strong>${npm(x)}</strong>${x.license}${notes.map(n => `<p class="problem">${escape(n)}</p>`).join('')}</div></article>`; }).join('\n'),
+  hidden: hidden.map(x => `<li>${npm(x)}, ${kindOf(x).toLowerCase()}: ${escape([said('ddc', x.ddc), said('Mermaid', x.mermaid)].filter(Boolean).join('. ') || 'both programs draw it')}</li>`).join('\n'), hiddenCount: String(hidden.length),
+  setCount: String(real.length - fresh.length), freshCount: String(fresh.length), freshFirst: String(fresh.filter(x => x.first).length), mermaid: MERMAID,
+});
+fs.writeFileSync(to('real/real.json'), JSON.stringify(shown.map(x => { const r = fromMermaid(x.src); return { source: x.src, text: r.ok ? r.text : undefined }; })));
+fs.cpSync(path.join(root, 'test/real/mermaid'), to('real/mermaid'), { recursive: true });
+
 page('index.html', 'index.html', {
+  results, realCount: String(real.length), realPackages: String(packages),
+  tastes: TASTES.map(([taste, name], i) => `<button type="button" data-wear="${escape(taste)}" style="background:${paperOf(taste)}"><span class="drawing" aria-hidden="true">${svg(name, `taste-${i}`, taste)}</span><code>${escape(taste)}</code></button>`).join('\n'),
   options: groups.map(g => `<optgroup label="${g.name}">${g.items.map(e => `<option${e.name === FIRST_EXAMPLE ? ' selected' : ''}>${e.name}</option>`).join('')}</optgroup>`).join(''),
   source: escape(EXAMPLES[FIRST_EXAMPLE]), drawing: svg(FIRST_EXAMPLE, 'live'),
   tiles: TILES.map(n => `<button type="button" data-open="${n}"><span class="drawing" aria-hidden="true">${svg(n, `tile-${n}`)}</span>${n}</button>`).join('\n'),
@@ -46,6 +69,6 @@ for (const l of LOOKS) fs.cpSync(path.join(root, 'docs/gallery', l.name), to(`ga
 fs.writeFileSync(to('style.css'), `${looksCss()}\n${fs.readFileSync(from('style.css'), 'utf8')}`);
 for (const f of ['icon.svg', 'preview.png']) fs.copyFileSync(from(f), to(f));
 await build({
-  entryPoints: [from('main.ts'), from('worker.ts'), from('gallery.ts')], outdir: to(''), bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'warning',
+  entryPoints: [from('main.ts'), from('worker.ts'), from('gallery.ts'), from('real.ts')], outdir: to(''), bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'warning',
   define: { SITE_EXAMPLES: JSON.stringify(EXAMPLES) },
 });

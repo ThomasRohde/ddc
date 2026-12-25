@@ -44,7 +44,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     const key = `${stroke} ${kind} ${width}`; let name = heads.get(key); if (name) return name;
     heads.set(key, name = `${id}-arrow${heads.size || ''}`); return name;
   };
-  const start = (name: string) => { starts.add(name); return name; };
+  const start = (name: string) => { starts.add(name); return `${name}-start`; };
   const shape = (b: Box, look: BoxLook, radius: number, extra: string, covers: boolean, upper = false): string => {
     const paint = attrs({ fill: c(look.fill), stroke: look.stroke === 'none' ? undefined : c(look.stroke), 'stroke-width': look.stroke === 'none' ? undefined : look.width ?? 1, 'stroke-dasharray': look.dash });
     const mask = covers && (look.fill.includes('@') || look.fill === 'none');
@@ -100,9 +100,11 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   scene.marks.forEach(draw);
 
   const L = style.shape.head, H = L * 0.75;
-  const markers = [...heads].map(([key, name]) => { const [stroke, kind, width] = key.split(' '), open = kind === 'open';
+  const markers = [...heads].flatMap(([key, name]) => { const [stroke, kind, width] = key.split(' '), open = kind === 'open';
     if (kind === 'circle') return `<marker id="${name}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(L + 2)}" refX="${n(L + 1)}" refY="${n(L / 2 + 1)}" orient="auto"><circle cx="${n(L / 2 + 1)}" cy="${n(L / 2 + 1)}" r="${n(L / 2)}" fill="${c('paper')}" stroke="${stroke}" stroke-width="${width}"/></marker>`;
-    return `<marker id="${name}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(H + 2)}" refX="${n(L)}" refY="${n(H / 2 + 1)}" orient="${starts.has(name) ? 'auto-start-reverse' : 'auto'}">${open ? `<polyline points="1,1 ${n(L)},${n(H / 2 + 1)} 1,${n(H + 1)}" fill="none" stroke="${stroke}" stroke-width="${width}"/>` : `<polygon points="0,1 ${n(L)},${n(H / 2 + 1)} 0,${n(H + 1)}" fill="${stroke}"/>`}</marker>`; });
+    // The head at the start is a mirrored marker: the PNG library does not know "auto-start-reverse".
+    const marker = (id: string, tip: number, back: number) => `<marker id="${id}" markerUnits="userSpaceOnUse" markerWidth="${n(L + 2)}" markerHeight="${n(H + 2)}" refX="${n(tip)}" refY="${n(H / 2 + 1)}" orient="auto">${open ? `<polyline points="${n(back)},1 ${n(tip)},${n(H / 2 + 1)} ${n(back)},${n(H + 1)}" fill="none" stroke="${stroke}" stroke-width="${width}"/>` : `<polygon points="${n(back)},1 ${n(tip)},${n(H / 2 + 1)} ${n(back)},${n(H + 1)}" fill="${stroke}"/>`}</marker>`, tail = open ? 1 : 0;
+    return [marker(name, L, tail), ...(starts.has(name) ? [marker(`${name}-start`, 2, L + 2 - tail)] : [])]; });
   const paper = c('paper'), ink = style.palette.ink;
   const pattern = style.background === 'grid' ? `<pattern id="${id}-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="${ink}" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="${ink}" stroke-opacity="0.12" stroke-width="1"/></pattern>`
     : style.background === 'dots' ? `<pattern id="${id}-bg" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="${ink}" fill-opacity="0.10"/></pattern>` : '';

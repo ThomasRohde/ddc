@@ -60,6 +60,9 @@ The layout of `capability-map` is CapViz Flush, from [CapViz](https://github.com
 | Geist Mono | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
 | Inter | Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter) |
 | Instrument Serif | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) |
+| Literata | Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata) |
+| Nunito | Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito) |
+| Patrick Hand | Copyright (c) 2012 Patrick Wagesreiter (mail@patrickwagesreiter.at) |
 
 ## Icons
 

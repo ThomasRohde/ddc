@@ -17,6 +17,7 @@ import { dependency } from './dependency.ts';
 import { eventModeling } from './event-modeling.ts';
 import { exploded } from './exploded.ts';
 import { fishbone } from './fishbone.ts';
+import { boxes } from './boxes.ts';
 import { flowchart } from './flowchart.ts';
 import { gantt } from './gantt.ts';
 import { gitGraph } from './git-graph.ts';
@@ -84,7 +85,7 @@ import { survey } from './survey.ts';
 import { pareto } from './pareto.ts';
 import { expectationCurve } from './expectation-curve.ts';
 
-export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
+export const LAYOUTS: Record<string, Layout> = { graph: boxes, architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers,
   kanban, journey, 'service-blueprint': serviceBlueprint, 'story-map': storyMap, 'requirement-traceability': requirementTraceability, 'dp-security-matrix': securityMatrix, fishbone, 'packet-structure': packetStructure,
   bar, 'stacked-bar': stackedBar, dumbbell, line, slopegraph, ridgeline, bump,

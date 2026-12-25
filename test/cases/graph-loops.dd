@@ -1,0 +1,19 @@
+graph "Loops and double arrows"
+about "Arrows to the same item, two arrows between two items, and arrows from a group to its own item."
+
+group all "A group with a title that is much longer than the only box in it"
+  box a "A"
+group two "Two"
+  box b "B" "one\ntwo\nthree"
+  box c "C"
+decision d "Is it a long question with many words?" "with details"
+box e "Alone"
+
+a -> a "again"
+a -> b "one"
+b -> a "two"
+a -> b "three" weak
+two -> c "starts"
+d -> two
+c -> d line
+d -> d "waits"

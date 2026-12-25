@@ -1,0 +1,96 @@
+<svg viewBox="0 0 912 960" width="912" height="960" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-parallel-title sequence-parallel-desc">
+<title id="sequence-parallel-title">Close an account</title>
+<desc id="sequence-parallel-desc">The API closes an account, tells two services at the same time, and waits for the last payment.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="sequence-parallel-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="sequence-parallel-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#0077a4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="68" y="240" width="632" height="224" rx="12" fill="rgba(246,244,242,0.45)" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<rect x="48" y="492" width="840" height="248" rx="12" fill="rgba(246,244,242,0.45)" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<rect x="68" y="628" width="808" height="88" rx="12" fill="rgba(246,244,242,0.45)" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="92" y1="96" x2="92" y2="860" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="268" y1="96" x2="268" y2="860" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="444" y1="96" x2="444" y2="860" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="620" y1="96" x2="620" y2="860" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<line x1="796" y1="96" x2="796" y2="860" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
+<rect x="264" y="140" width="8" height="20" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="264" y="216" width="8" height="544" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="264" y="788" width="8" height="48" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="440" y="304" width="8" height="52" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="616" y="440" width="8" height="28" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="792" y="556" width="8" height="52" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="792" y="692" width="8" height="28" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="68" y="240" width="44" height="20" rx="5" fill="#f6f4f2"/>
+<text x="90" y="254" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">PAR</text>
+<line x1="68" y1="376" x2="700" y2="376" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="48" y="492" width="52" height="20" rx="5" fill="#f6f4f2"/>
+<text x="74" y="506" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">LOOP</text>
+<rect x="68" y="628" width="44" height="20" rx="5" fill="#f6f4f2"/>
+<text x="90" y="642" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">OPT</text>
+<rect x="192" y="160" width="152" height="56" rx="2" fill="#f6f4f2" stroke="#5f6875" stroke-width="0.8"/><text x="268" y="180" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">The account can be</text><text x="268" y="195" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">opened again for 30</text><text x="268" y="209" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">days</text>
+<rect x="244" y="760" width="576" height="28" rx="2" fill="#f6f4f2" stroke="#5f6875" stroke-width="0.8"/><text x="532" y="781" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">The balance is now zero</text>
+<line x1="92" y1="144" x2="264" y2="144" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="308" x2="440" y2="308" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="440" y1="352" x2="272" y2="352" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="444" x2="616" y2="444" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="560" x2="792" y2="560" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="792" y1="604" x2="272" y2="604" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="696" x2="792" y2="696" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="264" y1="832" x2="92" y2="832" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow1)"/>
+<rect x="116" y="242" width="127" height="16" rx="2" fill="#ffffff"/>
+<rect x="116" y="242" width="127" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="120" y="254" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">[stop the cards]</text>
+<rect x="116" y="380" width="148" height="16" rx="2" fill="#ffffff"/>
+<rect x="116" y="380" width="148" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="120" y="392" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">[tell the customer]</text>
+<rect x="104" y="494" width="148" height="16" rx="2" fill="#ffffff"/>
+<rect x="104" y="494" width="148" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="108" y="506" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">[until all is paid]</text>
+<rect x="116" y="630" width="148" height="16" rx="2" fill="#ffffff"/>
+<rect x="116" y="630" width="148" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="120" y="642" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">[a payment is late]</text>
+<rect x="120" y="121" width="112" height="16" rx="2" fill="#ffffff"/>
+<text x="176" y="133" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">DELETE /account</text>
+<rect x="302" y="285" width="104" height="16" rx="2" fill="#ffffff"/>
+<rect x="302" y="285" width="104" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="354" y="297" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">stop all cards</text>
+<rect x="330" y="329" width="56" height="16" rx="2" fill="#ffffff"/>
+<rect x="330" y="329" width="56" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="358" y="341" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">stopped</text>
+<rect x="302" y="421" width="108" height="16" rx="2" fill="#ffffff"/>
+<rect x="302" y="421" width="108" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="356" y="433" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">send the letter</text>
+<rect x="468" y="537" width="128" height="16" rx="2" fill="#ffffff"/>
+<rect x="468" y="537" width="128" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="532" y="549" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">read open payments</text>
+<rect x="514" y="581" width="36" height="16" rx="2" fill="#ffffff"/>
+<rect x="514" y="581" width="36" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="532" y="593" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">list</text>
+<rect x="468" y="673" width="128" height="16" rx="2" fill="#ffffff"/>
+<rect x="468" y="673" width="128" height="16" rx="2" fill="rgba(246,244,242,0.45)"/>
+<text x="532" y="685" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ask again tomorrow</text>
+<rect x="166" y="809" width="28" height="16" rx="2" fill="#ffffff"/>
+<text x="180" y="821" fill="#0077a4" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">204</text>
+<rect x="24" y="24" width="136" height="72" rx="36" fill="#e2eff4" stroke="#e2eff4" stroke-width="1"/><text x="92" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Customer</text>
+<rect x="200" y="24" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="268" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Account API</text>
+<rect x="376" y="24" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="444" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Cards</text>
+<rect x="552" y="24" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="620" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Mail</text>
+<rect x="728" y="24" width="136" height="72" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/><text x="796" y="65" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Ledger</text>
+<line x1="24" y1="884" x2="888" y2="884" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="910" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="900" width="20" height="12" rx="3" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="132" y="910" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data</text>
+<line x1="184" y1="906" x2="212" y2="906" stroke="#305a76" stroke-width="1.8" marker-end="url(#sequence-parallel-arrow)"/>
+<text x="220" y="910" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Request</text>
+<line x1="296" y1="906" x2="324" y2="906" stroke="#305a76" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow)"/>
+<text x="332" y="910" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Reply</text>
+<line x1="392" y1="906" x2="420" y2="906" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow1)"/>
+<text x="428" y="910" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">The account is closed</text>
+<rect x="92" y="922" width="32" height="16" rx="4" fill="#f6f4f2"/>
+<text x="108" y="933" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">OPT</text>
+<text x="132" y="934" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Happens only in this case</text>
+<rect x="300" y="922" width="36" height="16" rx="4" fill="#f6f4f2"/>
+<text x="318" y="933" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">LOOP</text>
+<text x="344" y="934" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Happens again and again</text>
+<rect x="512" y="922" width="32" height="16" rx="4" fill="#f6f4f2"/>
+<text x="528" y="933" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">PAR</text>
+<text x="552" y="934" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Happens at the same time</text>
+</svg>

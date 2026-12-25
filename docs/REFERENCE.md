@@ -242,6 +242,31 @@ Limits: package: 3 to 16 (more than 9 gives a warning); arrows: up to 28 (more t
 
 Examples: [arc-diagram.dd](../examples/arc-diagram.dd)
 
+### graph
+
+Boxes, arrows and groups of any kind. Use it if no other type fits.
+
+```
+graph "Title"
+group id "text"
+  group id "text"
+  box|input|service|store|external|security id "text" ["text"] [icon name] [focal ["why"]]
+  decision|terminal id "text" ["text"] [focal ["why"]]
+box|input|service|store|external|security id "text" ["text"] [icon name] [focal ["why"]]
+decision|terminal id "text" ["text"] [focal ["why"]]
+from -> to ["text"] [weak] [strong] [both] [line] [focal ["why"]]
+```
+
+Necessary: at least 1 of `box`, `input`, `service`, `store`, `external`, `security`, `decision`, `terminal`.
+
+Look first for a type with the right meaning, such as `architecture`, `flowchart` or `dependency`: it knows more about its subject. A `box` is any item. `store` is data, `decision` is a question, and `terminal` is a start or an end. A `group` can be in a group. Loops need no special word. `weak` is a dotted arrow for something indirect or optional, and `strong` is a thick one. `both` has an arrowhead at each end, and `line` has none. In the second text, `\n` starts a new line.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+
+Limits: nodes: 1 to 60 (more than 12 gives a warning); group: up to 14 (more than 5 gives a warning); arrows: up to 100 (more than 16 gives a warning); arrow label: 240 characters (more than 28 gives a warning); focal: up to 2. Each item with an id has an arrow. An arrow can start or end at a group, but not go from a group to itself. This type has **hints**.
+
+Examples: [graph.dd](../examples/graph.dd)
+
 ### flowchart
 
 Steps and decisions.
@@ -436,11 +461,11 @@ interface id "text" [focal ["why"]]
 from -> to extends|implements|owns|has|uses|knows ["text"] [from "text"] [to "text"]
 ```
 
-Necessary: at least 2 of `class`, `abstract`, `interface`.
+Necessary: at least 1 of `class`, `abstract`, `interface`.
 
 Read an arrow as a sentence: `circle -> shape extends`, `car -> wheel owns from "1" to "4"`. `owns`: the part is deleted with the owner. `has`: the part can exist alone. `uses`: a short need. `knows`: a plain link. `from` and `to` are the quantities at each end.
 
-Limits: classes: 2 to 12 (more than 7 gives a warning); in one `class` or `abstract`: up to 9 `field` (more than 5 gives a warning), up to 9 `method` (more than 5 gives a warning); in one `interface`: up to 9 `method` (more than 5 gives a warning); arrows: up to 18 (more than 8 gives a warning); arrow label: 14 characters; focal: up to 1. Each item with an id has an arrow. This type has **hints**.
+Limits: classes: 1 to 36 (more than 7 gives a warning); in one `class` or `abstract`: up to 20 `field` (more than 5 gives a warning), up to 24 `method` (more than 5 gives a warning); in one `interface`: up to 24 `method` (more than 5 gives a warning); arrows: up to 48 (more than 8 gives a warning); arrow label: 48 characters (more than 14 gives a warning); focal: up to 1. Each item with an id has an arrow. This type has **hints**.
 
 Examples: [uml-class.dd](../examples/uml-class.dd)
 
@@ -615,19 +640,67 @@ Messages in time order.
 ```
 sequence "Title"
 input|service|store|external|security id "text" ["text"] [icon name] [focal ["why"]]
-alt|else|opt|loop "text"
-from -> to "text" [async] [focal ["why"]] [return]
+alt "text"
+  alt "text"
+  else "text"
+    alt "text"
+    else "text"
+    opt "text"
+      alt "text"
+      else "text"
+      opt "text"
+      loop "text"
+        alt "text"
+        else "text"
+        opt "text"
+        loop "text"
+        par "text"
+          alt "text"
+          else "text"
+          opt "text"
+          loop "text"
+          par "text"
+          and "text"
+            alt "text"
+            else "text"
+            opt "text"
+            loop "text"
+            par "text"
+            and "text"
+            note id id ... "text"
+          note id id ... "text"
+        and "text"
+        note id id ... "text"
+      par "text"
+      and "text"
+      note id id ... "text"
+    loop "text"
+    par "text"
+    and "text"
+    note id id ... "text"
+  opt "text"
+  loop "text"
+  par "text"
+  and "text"
+  note id id ... "text"
+else "text"
+opt "text"
+loop "text"
+par "text"
+and "text"
+note id id ... "text"
+from -> to ["text"] [async] [focal ["why"]] [return]
 ```
 
 Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
 
-An arrow from an item to itself is a step that it does alone, such as `door -> door "open"`. Do not draw such a step as an answer to a different item. An item is active from a call until its answer, so give each call its `return`. Only an answer is a `return`: a command, such as "show red light", is a new call, also if it goes back. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines.
+An arrow from an item to itself is a step that it does alone, such as `door -> door "open"`. Do not draw such a step as an answer to a different item. An item is active from a call until its answer, so give each call its `return`. Only an answer is a `return`: a command, such as "show red light", is a new call, also if it goes back. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines, and there can be more than one. `par` with `and` is for things that happen at the same time. A block can be in a block. `note shop "Waits 30 s"` is a text on one lifeline, and `note shop bank "Uses TLS"` goes from one to the other.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
 
-Limits: participants: 2 to 8 (more than 5 gives a warning); arrows: up to 24 (more than 12 gives a warning); arrow label: 28 characters (more than 14 gives a warning); focal: up to 2. Each item with an id has an arrow.
+Limits: participants: 2 to 12 (more than 5 gives a warning); note: up to 20 (more than 4 gives a warning); arrows: up to 60 (more than 12 gives a warning); arrow label: 240 characters (more than 28 gives a warning); focal: up to 2. Each item with an id has an arrow.
 
-Examples: [sequence.dd](../examples/sequence.dd)
+Examples: [sequence.dd](../examples/sequence.dd), [sequence-parallel.dd](../examples/sequence-parallel.dd)
 
 ### gantt
 

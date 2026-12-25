@@ -92,7 +92,7 @@ export function textInk(s: Style, m: TextMark): string | undefined {
   if (m.over) { const under = solid(s, areaLook(s, m.over).fill, s.palette.paper); return contrast(s.palette.ink, under) >= contrast(s.palette.paper, under) ? 'ink' : 'paper'; }
   return (m.in && boxLook(s, m.in.role, m.in.focal, false, m.in.level)[m.role === 'sub' ? 'sub' : 'name']) ?? (m.focal ? s.focal.text : undefined);
 }
-const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'protein', 'process', 'tag', 'terminal', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none', 'bead', 'problem', 'gone'];
+const NODE_ROLES: BoxRole[] = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step', 'table', 'header', 'molecule', 'protein', 'process', 'tag', 'terminal', 'note', 'decision', 'hub', 'stage', 'band', 'artifact', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none', 'bead', 'problem', 'gone'];
 
 /** Finds errors in a style: unknown names, bad colours, and text or arrows that are too weak to read. */
 export function checkStyle(style: Style): string[] {
@@ -137,7 +137,11 @@ const MONO = /mono|consol|courier|menlo|monaco/i;
 const letter = (c: string) => /[ijlI.,:;'|!\u00b7 ]/.test(c) ? 0.55 : /[frt()[\]\-1/"]/.test(c) ? 0.76 : /[mwMW@%\u00e6\u00c6]/.test(c) ? 1.5 : /\p{Lu}/u.test(c) ? 1.2 : 1;
 /** Capitals, but a unit keeps its form: kWh, dB or km does not become KWH, DB or KM. */
 const UNIT = /^\W*(?:[a-z]{1,2}[A-Z][a-z]{0,2}|[MGT](?:Wh|Hz)|k[mg]|[cm]m|m[gls]|[kc]?m[\u00b2\u00b3]|(?:km|m)\/[hs])\W*$/;
-export const upper = (text: string): string => text.split(/(\s+)/).map(w => UNIT.test(w) ? w : w.toUpperCase()).join('');
+/** A name from a program, such as getUser(), user_id, /login or config.json. Its small letters have a meaning. */
+const CODE = /[a-z][A-Z]|[(){}=<>$]|\w_\w|\w\.[a-z]|^\W*[/.@]\w|\w\/\w*[/{:]/;
+const isCode = (w: string) => CODE.test(w) && !/^\([a-z]+\)?[,.:]?$|^[a-z]+\)[,.:]?$/i.test(w);
+/** A text with a name from a program stays as it is, because half a text in capitals reads badly. */
+export const upper = (text: string): string => { const words = text.split(/(\s+)/); return words.some(w => !UNIT.test(w) && isCode(w)) ? text : words.map(w => UNIT.test(w) ? w : w.toUpperCase()).join(''); };
 function width(style: Style, role: TextRole, text: string, scale: (c: string) => number): number {
   const t = style.text[role], em = style.em[t.font], bold = (t.weight ?? 400) >= 700 ? 1.04 : 1, mono = MONO.test(style.fonts[t.font]); let w = 0;
   for (const c of t.upper ? upper(text) : text) w += ZERO.test(c) ? 0 : (WIDE.test(c) ? 1 : em * bold * (mono ? 1 : scale(c))) + (t.tracking ?? 0);

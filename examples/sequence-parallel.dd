@@ -1,0 +1,26 @@
+sequence "Close an account"
+about "The API closes an account, tells two services at the same time, and waits for the last payment."
+
+input user "Customer"
+service api "Account API"
+service cards "Cards"
+service mail "Mail"
+store ledger "Ledger"
+
+user -> api "DELETE /account"
+note api "The account can be opened again for 30 days"
+
+par "stop the cards"
+  api -> cards "stop all cards"
+  cards -> api "stopped" return
+and "tell the customer"
+  api -> mail "send the letter"
+
+loop "until all is paid"
+  api -> ledger "read open payments"
+  ledger -> api "list" return
+  opt "a payment is late"
+    api -> ledger "ask again tomorrow"
+
+note api ledger "The balance is now zero"
+api -> user "204" return focal "The account is closed"

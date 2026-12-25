@@ -1,4 +1,8 @@
+import { start } from './ask.ts';
 import { onStyle, styleNow } from './pick.ts';
+
+declare const SITE_EXAMPLES: Record<string, string>;
+let ask: ReturnType<typeof start> | undefined; // only for a style that the reader made
 
 const cards = [...document.querySelectorAll<HTMLElement>('[data-example]')], filters = [...document.querySelectorAll<HTMLButtonElement>('[data-group]')];
 const files = new Map<string, Promise<string>>();
@@ -6,7 +10,8 @@ const files = new Map<string, Promise<string>>();
 /** The SVG goes into the page, because an image cannot use the fonts of the page. */
 async function fill(card: HTMLElement) {
   const at = `${styleNow()}/${card.dataset.example}.svg`; if (card.dataset.shown === at) return;
-  card.dataset.shown = at;
+  card.dataset.shown = at; const own = styleNow(), name = card.dataset.example!;
+  if (document.documentElement.dataset.style === 'taste') { ask ??= start(Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1))); const { drawing: r } = await ask({ kind: 'draw', text: SITE_EXAMPLES[name], style: own, slug: `card-${name}` }); if (card.dataset.shown === at && r?.svg) card.querySelector('.drawing')!.innerHTML = r.svg; return; }
   if (!files.has(at)) files.set(at, fetch(at).then(r => { if (!r.ok) throw new Error(at); return r.text(); }));
   try {
     const svg = await files.get(at)!; if (card.dataset.shown !== at) return;

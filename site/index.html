@@ -25,7 +25,7 @@
 <header class="field top" id="top">
 <nav class="wrap" aria-label="Main">
 <a class="name" href="#top">ddc</a>
-<div><a href="gallery/" data-keep-style>Gallery</a><a class="extra" href="#agents">For agents</a><a class="extra" href="#cost">Benchmark</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
+<div><a href="gallery/" data-keep-style>Gallery</a><a href="real/" data-keep-style>Real diagrams</a><a class="extra" href="#agents">For agents</a><a class="extra" href="#cost">Benchmark</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
 </nav>
 <div class="wrap hero">
 <h1>Write what it means.<br>Get the diagram.</h1>
@@ -43,12 +43,27 @@
 <label for="example">Example <select id="example" autocomplete="off">{{options}}</select></label>
 <div class="styles" role="group" aria-label="Style">{{styles}}</div>
 </div>
+{{taste}}
 <div class="panes">
-<div class="pane text"><label for="source">The text. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
+<div class="pane text"><label for="source">The text, in ddc or in Mermaid. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
 {{source}}</textarea></div>
-<div class="pane picture"><div class="caption"><p>The drawing, in the <span id="style-name">{{firstStyle}}</span> style</p><div class="save" role="group" aria-label="Save the drawing" data-needs-script hidden><span>Save as</span><button type="button" data-save="svg">SVG</button><button type="button" data-save="pptx">PowerPoint</button></div></div><div class="scroll" tabindex="0" role="group" aria-label="The drawing"><div class="drawing" id="stage">{{drawing}}</div></div></div>
+<div class="pane picture"><div class="caption"><p>The drawing, <span id="style-name">in the {{firstStyle}} style</span></p><div class="save" role="group" aria-label="Save the drawing" data-needs-script hidden><span>Save as</span><button type="button" data-save="svg">SVG</button><button type="button" data-save="pptx">PowerPoint</button></div></div><div class="scroll" tabindex="0" role="group" aria-label="The drawing"><div class="drawing" id="stage">{{drawing}}</div></div></div>
 </div>
-<div class="bar status" data-needs-script hidden><output id="status" for="source">The text is correct.</output><button id="break" type="button">Make an error</button></div>
+<div class="bar status" data-needs-script hidden><output id="status" for="source">The text is correct.</output><button id="convert" type="button" hidden>Show the ddc text</button><button id="break" type="button">Make an error</button></div>
+</div>
+</section>
+
+<section class="band tastes" id="taste">
+<div class="wrap">
+<div class="head"><h2>One text, your taste</h2><p class="muted">Write a colour and a few words. ddc makes a complete style from them for all {{typeCount}} types, and corrects a colour that is not clear. Select one, and this page wears it too.</p></div>
+<div class="tiles wide">{{tastes}}</div>
+</div>
+</section>
+
+<section class="band two" id="real">
+<div class="wrap">
+<div><h2>Tried with {{realCount}} real diagrams</h2><p class="muted lead">People wrote these in Mermaid for the README files of {{realPackages}} npm packages. ddc reads Mermaid, so you can also try your own: put it in the editor above. Each problem is on the page, for both programs. <a href="real/" data-keep-style>See them all, drawn in your browser</a></p></div>
+{{results}}
 </div>
 </section>
 

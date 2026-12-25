@@ -1,5 +1,16 @@
 # Changes
 
+## 1.3.0
+
+- **ddc reads Mermaid.** `ddc orders.mmd` draws it, and `ddc import` changes it into a ddc text. It reads flowcharts, sequence, state, class and entity diagrams, mindmaps, pies, Gantt charts, quadrants and git graphs. We tried it with 584 real diagrams from npm packages: ddc draws 579. See `test/real/README.md`.
+- **A style from your taste.** Write a colour and a few words, such as `--style "#005f73 round dark"`. `ddc` makes a complete style for all types, and corrects a colour that is not clear. The word `large` gives larger texts. See `docs/STYLES.md`.
+- **A new type, `graph`**, for boxes, arrows and groups of any kind. `ddc` now draws 101 types.
+- **sequence**: a `note` on one or two lifelines, `par` with `and` for things that happen at the same time, blocks in blocks, and more messages. The text of a message is optional.
+- **uml-class** and **er**: two items can have more than one arrow, if the arrows have different texts. A class diagram can have 36 classes.
+- **The website** has your own style, the real diagrams, and an editor that also reads Mermaid.
+
+An arrow with two heads is now also correct in a PNG file. A text in capitals now keeps a name from a program, such as `getUser()`, as it is. Other drawings of older texts are the same as in 1.2.0.
+
 ## 1.2.0
 
 - **Thirteen new types** for plans and decisions: `roadmap`, `scorecard`, `combo`, `forecast`, `cost-curve`, `range`, `issue-tree`, `risk-matrix`, `maturity`, `tech-radar`, `survey`, `pareto` and `expectation-curve`. `ddc` now draws 100 types.

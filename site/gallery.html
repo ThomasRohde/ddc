@@ -5,7 +5,7 @@
 {{early}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery of ddc: {{typeCount}} types of diagram</title>
-<meta name="description" content="All {{typeCount}} types of diagram that ddc draws from a short text file, in five styles. Open each one in the editor.">
+<meta name="description" content="All {{typeCount}} types of diagram that ddc draws from a short text file, in five styles or your own. Open each one in the editor.">
 <link rel="canonical" href="{{address}}gallery/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{address}}gallery/">
@@ -20,7 +20,7 @@
 <header class="field" id="top">
 <nav class="wrap" aria-label="Main">
 <a class="name" href="../" data-keep-style>ddc</a>
-<div><a href="../" data-keep-style>Editor</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
+<div><a href="../" data-keep-style>Editor</a><a href="../real/" data-keep-style>Real diagrams</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
 </nav>
 <div class="wrap hero"><h1>What do you want to show?</h1><div><p>ddc draws {{typeCount}} types of diagram. Here is each example of the program. Select one to open its text in the editor.</p></div></div>
 </header>
@@ -30,6 +30,7 @@
 <div class="filters" role="group" aria-label="What to show">{{filters}}</div>
 <div class="styles" role="group" aria-label="Style">{{styles}}</div>
 </div>
+{{taste}}
 <div class="cards">
 {{cards}}
 </div>

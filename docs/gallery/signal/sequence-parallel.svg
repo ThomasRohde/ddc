@@ -1,0 +1,96 @@
+<svg viewBox="0 0 912 948" width="912" height="948" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-parallel-title sequence-parallel-desc">
+<title id="sequence-parallel-title">Close an account</title>
+<desc id="sequence-parallel-desc">The API closes an account, tells two services at the same time, and waits for the last payment.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="sequence-parallel-arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#3f4d6b"/></marker><marker id="sequence-parallel-arrow1" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10.25" refX="11" refY="5.13" orient="auto"><polygon points="0,1 11,5.13 0,9.25" fill="#c81d4e"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="72" y="228" width="628" height="224" rx="12" fill="rgba(233,237,246,0.45)" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<rect x="52" y="480" width="836" height="248" rx="12" fill="rgba(233,237,246,0.45)" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<rect x="72" y="616" width="804" height="88" rx="12" fill="rgba(233,237,246,0.45)" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<line x1="92" y1="96" x2="92" y2="848" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<line x1="268" y1="96" x2="268" y2="848" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<line x1="444" y1="96" x2="444" y2="848" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<line x1="620" y1="96" x2="620" y2="848" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<line x1="796" y1="96" x2="796" y2="848" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<rect x="264" y="140" width="8" height="20" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="264" y="204" width="8" height="544" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="264" y="776" width="8" height="48" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="440" y="292" width="8" height="52" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="616" y="428" width="8" height="28" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="792" y="544" width="8" height="52" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="792" y="680" width="8" height="28" rx="4" fill="#14213d" stroke="#14213d" stroke-width="0.8"/>
+<rect x="72" y="228" width="44" height="20" rx="5" fill="#e9edf6"/>
+<text x="94" y="242" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PAR</text>
+<line x1="72" y1="364" x2="700" y2="364" stroke="rgba(20,33,61,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="52" y="480" width="52" height="20" rx="5" fill="#e9edf6"/>
+<text x="78" y="494" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LOOP</text>
+<rect x="72" y="616" width="44" height="20" rx="5" fill="#e9edf6"/>
+<text x="94" y="630" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OPT</text>
+<rect x="176" y="160" width="184" height="44" rx="2" fill="#e9edf6" stroke="#55617d" stroke-width="0.8"/><text x="268" y="181" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The account can be</text><text x="268" y="196" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">opened again for 30 days</text>
+<rect x="244" y="748" width="576" height="28" rx="2" fill="#e9edf6" stroke="#55617d" stroke-width="0.8"/><text x="532" y="769" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The balance is now zero</text>
+<line x1="92" y1="144" x2="264" y2="144" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="296" x2="440" y2="296" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="440" y1="340" x2="272" y2="340" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="432" x2="616" y2="432" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="548" x2="792" y2="548" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="792" y1="592" x2="272" y2="592" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="272" y1="684" x2="792" y2="684" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-parallel-arrow)"/>
+<line x1="264" y1="820" x2="92" y2="820" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow1)"/>
+<rect x="120" y="230" width="123" height="16" rx="2" fill="#ffffff"/>
+<rect x="120" y="230" width="123" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="124" y="242" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">[stop the cards]</text>
+<rect x="120" y="368" width="143" height="16" rx="2" fill="#ffffff"/>
+<rect x="120" y="368" width="143" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="124" y="380" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">[tell the customer]</text>
+<rect x="108" y="482" width="143" height="16" rx="2" fill="#ffffff"/>
+<rect x="108" y="482" width="143" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="112" y="494" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">[until all is paid]</text>
+<rect x="120" y="618" width="143" height="16" rx="2" fill="#ffffff"/>
+<rect x="120" y="618" width="143" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="124" y="630" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">[a payment is late]</text>
+<rect x="122" y="121" width="108" height="16" rx="2" fill="#ffffff"/>
+<text x="176" y="133" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">DELETE /account</text>
+<rect x="304" y="273" width="100" height="16" rx="2" fill="#ffffff"/>
+<rect x="304" y="273" width="100" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="354" y="285" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stop all cards</text>
+<rect x="330" y="317" width="56" height="16" rx="2" fill="#ffffff"/>
+<rect x="330" y="317" width="56" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="358" y="329" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stopped</text>
+<rect x="304" y="409" width="104" height="16" rx="2" fill="#ffffff"/>
+<rect x="304" y="409" width="104" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="356" y="421" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">send the letter</text>
+<rect x="470" y="525" width="124" height="16" rx="2" fill="#ffffff"/>
+<rect x="470" y="525" width="124" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="532" y="537" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">read open payments</text>
+<rect x="514" y="569" width="36" height="16" rx="2" fill="#ffffff"/>
+<rect x="514" y="569" width="36" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="532" y="581" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">list</text>
+<rect x="470" y="661" width="124" height="16" rx="2" fill="#ffffff"/>
+<rect x="470" y="661" width="124" height="16" rx="2" fill="rgba(233,237,246,0.45)"/>
+<text x="532" y="673" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ask again tomorrow</text>
+<rect x="166" y="797" width="28" height="16" rx="2" fill="#ffffff"/>
+<text x="180" y="809" fill="#c81d4e" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">204</text>
+<rect x="24" y="24" width="136" height="72" rx="36" fill="#e9edf6" stroke="#e9edf6" stroke-width="1"/><text x="92" y="65" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer</text>
+<rect x="200" y="24" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="268" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Account API</text>
+<rect x="376" y="24" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="444" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cards</text>
+<rect x="552" y="24" width="136" height="72" rx="12" fill="#14213d" stroke="#14213d" stroke-width="1"/><text x="620" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Mail</text>
+<rect x="728" y="24" width="136" height="72" rx="12" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/><text x="796" y="65" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ledger</text>
+<line x1="24" y1="872" x2="888" y2="872" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="898" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="96" y="888" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<text x="128" y="898" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Data</text>
+<line x1="180" y1="894" x2="208" y2="894" stroke="#3f4d6b" stroke-width="2" marker-end="url(#sequence-parallel-arrow)"/>
+<text x="216" y="898" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Request</text>
+<line x1="292" y1="894" x2="320" y2="894" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow)"/>
+<text x="328" y="898" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Reply</text>
+<line x1="388" y1="894" x2="416" y2="894" stroke="#c81d4e" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#sequence-parallel-arrow1)"/>
+<text x="424" y="898" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The account is closed</text>
+<rect x="92" y="910" width="28" height="16" rx="4" fill="#e9edf6"/>
+<text x="106" y="921" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OPT</text>
+<text x="128" y="922" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Happens only in this case</text>
+<rect x="296" y="910" width="36" height="16" rx="4" fill="#e9edf6"/>
+<text x="314" y="921" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LOOP</text>
+<text x="340" y="922" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Happens again and again</text>
+<rect x="512" y="910" width="28" height="16" rx="4" fill="#e9edf6"/>
+<text x="526" y="921" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PAR</text>
+<text x="548" y="922" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Happens at the same time</text>
+</svg>

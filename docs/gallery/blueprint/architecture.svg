@@ -19,9 +19,9 @@
 <rect x="152" y="205" width="40" height="12" rx="2" fill="#173a63"/>
 <text x="172" y="214" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
 <rect x="340" y="205" width="64" height="12" rx="2" fill="#173a63"/>
-<text x="372" y="214" fill="#ffd166" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POST /PAY</text>
+<text x="372" y="214" fill="#ffd166" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POST /pay</text>
 <rect x="346" y="149" width="60" height="12" rx="2" fill="#173a63"/>
-<text x="376" y="158" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GET /BAL</text>
+<text x="376" y="158" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GET /bal</text>
 <rect x="534" y="69" width="40" height="12" rx="2" fill="#173a63"/>
 <text x="554" y="78" fill="#a9c4e2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCORE</text>
 <rect x="566" y="231" width="36" height="12" rx="2" fill="#173a63"/>

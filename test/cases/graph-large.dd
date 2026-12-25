@@ -1,0 +1,65 @@
+graph "A large system"
+about "Twenty-six items in five nested groups."
+
+group edge "Edge"
+  input web "Web"
+  input app "App"
+  service gate "Gateway"
+group core "Core"
+  group sales "Sales"
+    service cart "Cart"
+    service order "Order"
+    service price "Price"
+    store orders "Orders"
+  group money "Money"
+    service pay "Pay"
+    service bill "Billing"
+    store ledger "Ledger"
+  group goods "Goods"
+    service stock "Stock"
+    service ship "Shipping"
+    store items "Items"
+external bank "Bank"
+external post "Post"
+external tax "Tax office"
+service bus "Event bus"
+service mail "Mail"
+service search "Search"
+store index "Index"
+service stats "Statistics"
+store lake "Data lake"
+decision fraud "Fraud?"
+box review "Manual review"
+terminal end "Closed"
+security keys "Keys"
+
+web -> gate
+app -> gate
+gate -> cart
+gate -> search
+gate -> keys "checks"
+search -> index
+cart -> price
+cart -> order "check out"
+order -> orders
+order -> fraud
+fraud -> review "maybe"
+fraud -> pay "no"
+review -> pay "correct"
+review -> end "stop"
+pay -> bank
+pay -> ledger
+bill -> ledger
+bill -> tax
+order -> stock
+stock -> items
+stock -> ship
+ship -> post
+order -> bus weak
+pay -> bus weak
+ship -> bus weak
+bus -> mail
+bus -> stats
+stats -> lake
+bus -> bill weak
+post -> end

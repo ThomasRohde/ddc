@@ -1,24 +1,17 @@
+import { start } from './ask.ts';
 import { FIRST_EXAMPLE, TILES } from './looks.ts';
 import { onStyle, styleNow } from './pick.ts';
-import type { Answer, Ask } from './worker.ts';
-
-/** A question without its number. */
-type Question = Ask extends infer Q ? Q extends Ask ? Omit<Q, 'id'> : never : never;
 
 declare const SITE_EXAMPLES: Record<string, string>;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const source = get<HTMLTextAreaElement>('source'), example = get<HTMLSelectElement>('example'), stage = get('stage'), status = get('status'), breaker = get<HTMLButtonElement>('break');
+const source = get<HTMLTextAreaElement>('source'), example = get<HTMLSelectElement>('example'), stage = get('stage'), status = get('status'), breaker = get<HTMLButtonElement>('break'), convert = get<HTMLButtonElement>('convert');
+let written = ''; // the ddc text of a Mermaid diagram
 const savers = [...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
 let before: string | undefined; // the correct text, while the text has the error of the button
 let turn = 0;
 
-// The program runs in a worker. It answers one question after the other.
-const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }), waiting = new Map<number, (a: Answer) => void>();
-let asked = 0, latest = 0;
-const ask = (q: Question) => new Promise<Answer>(done => { const id = ++asked; waiting.set(id, done); worker.postMessage({ ...q, id }); });
-worker.onmessage = (e: MessageEvent<Answer>) => { const done = waiting.get(e.data.id); waiting.delete(e.data.id); done?.(e.data); };
-worker.onerror = () => { status.classList.add('error'); status.textContent = 'The program did not load. Load the page again.'; };
+let latest = 0; const ask = start(1, () => { status.classList.add('error'); status.textContent = 'The program did not load. Load the page again.'; });
 
 const FAULT = 'The program has a fault. It is not an error in your text. Try a different order of the lines.';
 async function show() {
@@ -32,6 +25,7 @@ async function show() {
   stage.classList.toggle('old', bad);
   status.classList.toggle('error', bad);
   status.textContent = !r ? FAULT : r.error ? `Line ${r.error.line}: ${r.error.msg}` : r.warning ? `Warning, line ${r.warning.line}: ${r.warning.msg}` : 'The text is correct.';
+  written = r?.svg !== undefined && r.text || ''; convert.hidden = !written; breaker.hidden = !!written; if (written) status.textContent = 'This is Mermaid, and ddc can draw it.';
   for (const b of savers) b.disabled = bad;
 }
 
@@ -52,7 +46,7 @@ let wait: ReturnType<typeof setTimeout> | undefined;
 source.addEventListener('input', () => { before = undefined; clearTimeout(wait); wait = setTimeout(show, 120); });
 example.addEventListener('change', () => open(example.value));
 
-onStyle(label => { get('style-name').textContent = label; show(); showTiles(); });
+onStyle(label => { get('style-name').textContent = label === 'your own' ? 'in your own style' : `in the ${label} style`; show(); showTiles(); });
 
 for (const b of savers) b.addEventListener('click', async () => {
   const { file: f } = await ask({ kind: b.dataset.save as 'svg' | 'pptx', text: source.value, style: styleNow() }); if (!f) return show();
@@ -69,6 +63,8 @@ breaker.addEventListener('click', () => {
   show();
 });
 
+convert.addEventListener('click', () => { source.value = written; source.scrollTop = 0; show(); });
+
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-open]')) b.addEventListener('click', () => {
   open(b.dataset.open!);
   get('bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -82,6 +78,7 @@ get('copy').addEventListener('click', async e => {
 });
 
 // The gallery opens the page with the name of an example. A browser can also keep the text of an earlier visit.
-const wanted = new URLSearchParams(location.search).get('example') ?? '', first = Object.hasOwn(SITE_EXAMPLES, wanted) ? wanted : FIRST_EXAMPLE;
-if (source.value !== SITE_EXAMPLES[first] || example.value !== first) open(first);
+const asked = new URLSearchParams(location.search), wanted = asked.get('example') ?? '', number = asked.get('real'), first = Object.hasOwn(SITE_EXAMPLES, wanted) ? wanted : FIRST_EXAMPLE;
+if (number) fetch('real/real.json').then(r => r.json()).then((list: { source: string }[]) => { source.value = list[Number(number)]?.source ?? SITE_EXAMPLES[first]; show(); }).catch(() => open(first));
+else if (source.value !== SITE_EXAMPLES[first] || example.value !== first) open(first);
 for (const el of document.querySelectorAll<HTMLElement>('[data-needs-script]')) el.hidden = false;
