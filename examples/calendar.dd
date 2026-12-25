@@ -1,0 +1,19 @@
+calendar "Releases from February to April 2027"
+about "How many times we released on each day. The numbers are invented."
+
+unit "releases"
+week 2027-02-01 1 1 3 3 1 0 0
+week 2027-02-08 2 1 2 1 1 0 0
+week 2027-02-15 3 2 4 2 0 0 0
+week 2027-02-22 2 2 4 2 0 0 0
+week 2027-03-01 2 3 2 1 1 0 0
+week 2027-03-08 0 0 0 0 0 0 0
+week 2027-03-15 0 1 1 0 0 0 0
+week 2027-03-22 0 0 0 0 0 0 0
+week 2027-03-29 5 5 5 4 1 0 0
+week 2027-04-05 3 6 3 6 1 0 0
+week 2027-04-12 5 4 4 4 1 0 1
+week 2027-04-19 4 3 9 3 1 0 0
+week 2027-04-26 5 8 4 3 1 0 0
+marker "Release freeze starts" 2027-03-08
+marker "New pipeline" 2027-03-29

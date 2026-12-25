@@ -1,0 +1,8 @@
+tornado "What moves the loss of the new factory"
+about "The result of the first year. A factor can also have an effect in one direction only."
+unit "million DKK"
+base -12.5
+factor "Start date" low -31 high -12.5 from "4 months late" to "On time" focal "Each month costs 4.6"
+factor "Orders" low -22 high -3.5 from "-20%" to "+20%"
+factor "Price of steel" low -16.4 high -9 from "+15%" to "-15%"
+factor "Rate of the loan" low -13 high -12.1

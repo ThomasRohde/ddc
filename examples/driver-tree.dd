@@ -1,0 +1,10 @@
+driver-tree "Why did the revenue of the shop go up?"
+about "More visitors came, but fewer of them bought. So only the larger orders made the growth."
+
+driver "Revenue" "euro a month" product
+  driver "Orders" "a month" product
+    driver "Visitors" "a month" sum
+      driver "From search" now 42000 before 30000
+      driver "From email" now 18000 before 20000
+    driver "Share that buys" "%" now 2.5 before 3
+  driver "Value of an order" "euro" now 64 before 60 focal

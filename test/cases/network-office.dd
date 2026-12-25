@@ -1,0 +1,25 @@
+network "The office and the servers"
+about "Two ways lead to the servers: the proxy for users, and the jump host for operators."
+net wan "Internet" icon internet
+net office "Office" "192.168.10.0/24" icon network
+net servers "Servers" "2001:db8:20::/64" icon cloud
+net admin "Administration" "10.9.0.0/28" icon lock
+host router "Office router" "NAT" icon nat
+  on wan "198.51.100.7"
+  on office "192.168.10.1"
+host proxy "Web proxy" icon proxy
+  on wan "198.51.100.20"
+  on servers "2001:db8:20::4"
+host pc "Work computers" "40 computers" icon desktop
+  on office
+host printer "Printer" icon printer
+  on office "192.168.10.9"
+host jump "Jump host" icon jump-host focal "The only way to the consoles"
+  on office "192.168.10.5"
+  on admin "10.9.0.2"
+host app "Application" "3 servers" icon server
+  on servers
+  on admin "10.9.0.5"
+host db "Database" icon database
+  on servers "2001:db8:20::30"
+  on admin "10.9.0.6"

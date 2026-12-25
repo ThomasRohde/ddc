@@ -1,0 +1,68 @@
+<svg viewBox="0 0 912 484" width="912" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="driver-tree-title driver-tree-desc">
+<title id="driver-tree-title">Why did the revenue of the shop go up?</title>
+<desc id="driver-tree-desc">More visitors came, but fewer of them bought. So only the larger orders made the growth.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 192,278 L 212,278 Q 224,278 224,266 L 224,200 Q 224,188 236,188 L 256,188" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 192,278 L 212,278 Q 224,278 224,290 L 224,356 Q 224,368 236,368 L 256,368" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 424,188 L 444,188 Q 456,188 456,176 L 456,124 Q 456,112 468,112 L 488,112" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 424,188 L 444,188 Q 456,188 456,200 L 456,252 Q 456,264 468,264 L 488,264" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 656,112 L 676,112 Q 688,112 688,100 L 688,76 Q 688,64 700,64 L 720,64" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 656,112 L 676,112 Q 688,112 688,124 L 688,148 Q 688,160 700,160 L 720,160" fill="none" stroke="#3f4d6b" stroke-width="2"/>
+<rect x="24" y="238" width="168" height="80" rx="12" fill="#e9edf6" stroke="#e9edf6" stroke-width="1" data-driver="Revenue"/>
+<text x="36" y="261" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Revenue</text>
+<text x="36" y="283" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">96,000</text>
+<text x="91.72" y="283" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">euro a month</text>
+<text x="36" y="307" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">▲ 6.7%</text>
+<text x="180" y="307" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 90,000</text>
+<circle cx="224" cy="278" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<text x="224" y="282" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">×</text>
+<rect x="256" y="148" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="268" y="171" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Orders</text>
+<text x="268" y="193" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">1,500</text>
+<text x="315.6" y="193" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">a month</text>
+<text x="268" y="217" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">no change</text>
+<text x="412" y="217" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 1,500</text>
+<circle cx="456" cy="188" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<text x="456" y="192" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">×</text>
+<rect x="488" y="72" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="500" y="95" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Visitors</text>
+<text x="500" y="117" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">60,000</text>
+<text x="555.72" y="117" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">a month</text>
+<text x="500" y="141" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">▲ 20%</text>
+<text x="644" y="141" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 50,000</text>
+<circle cx="688" cy="112" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
+<text x="688" y="116" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">+</text>
+<rect x="720" y="24" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="732" y="47" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">From search</text>
+<text x="732" y="69" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">42,000</text>
+<text x="732" y="93" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">▲ 40%</text>
+<text x="876" y="93" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 30,000</text>
+<rect x="720" y="120" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="732" y="143" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">From email</text>
+<text x="732" y="165" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">18,000</text>
+<text x="732" y="189" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">▼ 10%</text>
+<text x="876" y="189" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 20,000</text>
+<rect x="488" y="224" width="168" height="80" rx="8" fill="#ffffff" stroke="rgba(85,97,125,0.50)" stroke-width="1.5"/>
+<text x="500" y="247" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Share that buys</text>
+<text x="500" y="269" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">2.5</text>
+<text x="531.36" y="269" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">%</text>
+<text x="500" y="293" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">▼ 0.5 points</text>
+<text x="644" y="293" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 3</text>
+<rect x="256" y="328" width="168" height="80" rx="8" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8" data-driver="Value of an order"/>
+<text x="268" y="351" fill="#ffffff" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Value of an order</text>
+<text x="268" y="373" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">64</text>
+<text x="291.24" y="373" fill="#ffe3eb" font-size="11.5" font-family="'Geist', system-ui, sans-serif">euro</text>
+<text x="268" y="397" fill="#ffffff" font-size="11.5" font-family="'Geist', system-ui, sans-serif">▲ 6.7%</text>
+<text x="412" y="397" fill="#ffffff" font-size="11.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">was 60</text>
+<line x1="24" y1="432" x2="888" y2="432" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="458" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="104" y="446" width="16" height="16" rx="4" fill="#e9edf6"/>
+<text x="112" y="457" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">×</text>
+<text x="128" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Multiply the parts</text>
+<rect x="272" y="446" width="16" height="16" rx="4" fill="#e9edf6"/>
+<text x="280" y="457" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">+</text>
+<text x="296" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Add the parts</text>
+<rect x="404" y="448" width="20" height="12" rx="3" fill="#c81d4e" stroke="#c81d4e" stroke-width="1.8"/>
+<text x="436" y="458" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important driver</text>
+</svg>

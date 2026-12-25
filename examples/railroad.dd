@@ -1,0 +1,14 @@
+railroad "An arrow in ddc"
+about "The words of an arrow line in an architecture diagram."
+
+name "id"
+token "->"
+name "id"
+optional
+  name "\"label\"" 
+optional
+  repeat
+    choice
+      token "async"
+      token "return"
+      token "focal"

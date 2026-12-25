@@ -1,25 +1,30 @@
+# The site shows the version that npm has. So a change on main does not publish it: the end of a release does.
+# To publish main without a release, for example after a correction of a text, start this workflow by hand.
 name: Pages
 on:
-  push: { branches: [main] }
+  workflow_run: { workflows: [Release], types: [completed] }
   pull_request:
     paths: [site/**, scripts/site.ts, src/**, examples/**, docs/gallery/**, scripts/drawable.ts, package.json, package-lock.json, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
   build:
+    # A test version, such as 1.1.0-rc.1, does not change the site.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' && !contains(github.event.workflow_run.head_branch, '-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.ref }}" }
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck
       - run: npm run site
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with: { path: site-dist }
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }

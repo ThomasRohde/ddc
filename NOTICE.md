@@ -62,7 +62,7 @@ The layout of `capability-map` is CapViz Flush, from [CapViz](https://github.com
 
 ## Icons
 
-`src/icons.ts` has the shapes of 239 icons. `scripts/icons.ts` made them from the files of these projects. The colours are removed, and each shape has the same size.
+`src/icons.ts` has the shapes of 243 icons. `scripts/icons.ts` made them from the files of these projects. The colours are removed, and each shape has the same size.
 
 | Source | License | Icons |
 |---|---|---|

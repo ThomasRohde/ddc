@@ -16,7 +16,7 @@ const GROUPS: Record<string, string> = {
   'People': 't: user users admin=user-shield robot support=headset',
   'Devices': 't: laptop=device-laptop phone=device-mobile desktop=device-desktop browser printer camera sensor=broadcast chip=cpu',
   'Compute': 't: server container=package vm=cube function terminal code app=apps settings tool worker=settings-automation',
-  'Network': 't: cloud internet=world cdn=world-www firewall=wall vpn=shield-lock load-balancer=arrows-split gateway=door-enter dns=tag router wifi network',
+  'Network': 't: cloud internet=world cdn=world-www firewall=wall vpn=shield-lock load-balancer=arrows-split gateway=door-enter dns=tag router switch=arrows-right-left nat=replace proxy=route-square jump-host=stairs-up wifi network',
   'Data': 't: database file files folder document=file-text log=logs queue=stack-2 cache=bolt bucket backup=device-floppy archive search table filter schema transform stream=wave-sine',
   'Kubernetes': 't: pod=hexagon node=topology-star service=world-cog deployment=rocket ingress=arrow-right-rhombus volume=device-sd-card',
   'Actions': 't: api=braces webhook request=arrow-right response=arrow-left sync=refresh upload download send share play=player-play pause=player-pause edit=pencil',

@@ -158,6 +158,19 @@ It also has types that are not in diagram-design:
 - `mindmap`: ideas around one subject
 - `decision-tree`: the program calculates the expected value of each option
 - `causal-loop`: the program finds which loops grow and which loops limit
+- `use-case`: who uses a system, and what they can do with it
+- `network`: networks, the machines in them, and their addresses. The program checks each address.
+- `file-tree`: folders and files, with a comment for each one
+- `decision-table`: rules that give one result for each case. The program finds rules that overlap, and cases with no rule.
+- `driver-tree`: a number, and the numbers that it comes from
+- `value-stream`: the time for work and for waiting, from an order to a delivery
+- `trace`: one request, and the operations that it waits for. The program finds the critical path.
+- `tornado`: which uncertain factor changes the result the most
+- `calendar`: one number for each day
+- `railroad`: the syntax of a command or a language
+- `transit-map`: teams as lines of a metro map, with the stops where they meet
+- `train-graph`: trains on one route: where each one is at each time
+- `recipe`: what you need, and what you do with it, in one table. The program finds the shortest time.
 
 ## Benchmark against diagram-design
 

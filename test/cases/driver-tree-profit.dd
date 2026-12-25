@@ -1,0 +1,10 @@
+driver-tree "Where did the profit go?"
+about "The costs of energy increased more than the sales."
+driver "Profit" "thousand euro" sum
+  driver "Sales" "thousand euro" product
+    driver "Units" "thousand" now 120 before 110
+    driver "Price" "euro" now 14.5 before 14.5
+  driver "Costs" "thousand euro" sum minus
+    driver "Materials" now 610 before 600
+    driver "Energy" now 455 before 210 focal "The old contract ended in March"
+    driver "Salaries" now 520 before 500

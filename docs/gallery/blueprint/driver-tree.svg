@@ -1,0 +1,69 @@
+<svg viewBox="0 0 880 452" width="880" height="452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="driver-tree-title driver-tree-desc">
+<title id="driver-tree-title">Why did the revenue of the shop go up?</title>
+<desc id="driver-tree-desc">More visitors came, but fewer of them bought. So only the larger orders made the growth.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="driver-tree-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#173a63"/>
+<rect width="100%" height="100%" fill="url(#driver-tree-bg)"/>
+<path d="M 184,257 L 216,257 L 216,174 L 248,174" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 184,257 L 216,257 L 216,340 L 248,340" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 408,174 L 440,174 L 440,104 L 472,104" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 408,174 L 440,174 L 440,244 L 472,244" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 632,104 L 664,104 L 664,60 L 696,60" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<path d="M 632,104 L 664,104 L 664,148 L 696,148" fill="none" stroke="#f2f7fd" stroke-width="1"/>
+<rect x="24" y="221" width="160" height="72" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-driver="Revenue"/>
+<text x="36" y="242" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Revenue</text>
+<text x="36" y="261" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">96,000</text>
+<text x="83.92" y="261" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">euro a month</text>
+<text x="36" y="282" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">▲ 6.7%</text>
+<text x="172" y="282" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 90,000</text>
+<circle cx="216" cy="257" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="216" y="261" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">×</text>
+<rect x="248" y="138" width="160" height="72" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
+<text x="260" y="159" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Orders</text>
+<text x="260" y="178" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">1,500</text>
+<text x="301.1" y="178" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">a month</text>
+<text x="260" y="199" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">no change</text>
+<text x="396" y="199" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 1,500</text>
+<circle cx="440" cy="174" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="440" y="178" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">×</text>
+<rect x="472" y="68" width="160" height="72" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
+<text x="484" y="89" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Visitors</text>
+<text x="484" y="108" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">60,000</text>
+<text x="531.92" y="108" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">a month</text>
+<text x="484" y="129" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">▲ 20%</text>
+<text x="620" y="129" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 50,000</text>
+<circle cx="664" cy="104" r="10" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<text x="664" y="108" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+</text>
+<rect x="696" y="24" width="160" height="72" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
+<text x="708" y="45" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">From search</text>
+<text x="708" y="64" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">42,000</text>
+<text x="708" y="85" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">▲ 40%</text>
+<text x="844" y="85" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 30,000</text>
+<rect x="696" y="112" width="160" height="72" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
+<text x="708" y="133" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">From email</text>
+<text x="708" y="152" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">18,000</text>
+<text x="708" y="173" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">▼ 10%</text>
+<text x="844" y="173" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 20,000</text>
+<rect x="472" y="208" width="160" height="72" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
+<text x="484" y="229" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Share that buys</text>
+<text x="484" y="248" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">2.5</text>
+<text x="511.46" y="248" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">%</text>
+<text x="484" y="269" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">▼ 0.5 points</text>
+<text x="620" y="269" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 3</text>
+<rect x="248" y="304" width="160" height="72" fill="#173a63"/><rect x="248" y="304" width="160" height="72" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2" data-driver="Value of an order"/>
+<text x="260" y="325" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Value of an order</text>
+<text x="260" y="344" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">64</text>
+<text x="280.64" y="344" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">euro</text>
+<text x="260" y="365" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">▲ 6.7%</text>
+<text x="396" y="365" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">was 60</text>
+<line x1="24" y1="400" x2="856" y2="400" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
+<text x="24" y="425" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="108" y="414" width="16" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="116" y="425" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">×</text>
+<text x="132" y="425" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Multiply the parts</text>
+<rect x="276" y="414" width="16" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
+<text x="284" y="425" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">+</text>
+<text x="300" y="425" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Add the parts</text>
+<rect x="408" y="416" width="20" height="12" fill="#173a63"/><rect x="408" y="416" width="20" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
+<text x="440" y="425" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Most important driver</text>
+</svg>

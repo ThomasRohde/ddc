@@ -99,6 +99,12 @@ export function fit(s: Style, name: string, sub: string | null | undefined, w: n
 export const longest = (s: Style, role: TextRole, texts: (string | null | undefined)[]) => Math.max(0, ...texts.flatMap(t => (t ?? '').split(/\s+/)).map(w => textWidth(s, role, w)));
 /** Lines of text below each other. `y` is the top of the first line. */
 export const block = (s: Style, role: TextRole, lines: string[], x: number, y: number, more: Partial<Extract<Mark, { t: 'text' }>> = {}): Mark[] => lines.map((t, i) => textMark(role, t, x, Math.round(y + (i + 0.8) * lineHeight(s, role)), more));
+/** Lines of text with their middle at `y`. */
+export const centred = (s: Style, role: TextRole, lines: string[], x: number, y: number, more: Partial<Extract<Mark, { t: 'text' }>> = {}): Mark[] => block(s, role, lines, x, y - lines.length * lineHeight(s, role) / 2, more);
+/** A line from its x and y values. */
+export const path = (role: LineRole, points: [number, number][], more: Partial<Extract<Mark, { t: 'line' }>> = {}): Mark => ({ t: 'line', role, points: points.map(([x, y]) => ({ x, y })), ...more });
+/** The width of the longest line. */
+export const widest = (s: Style, role: TextRole, lines: string[]) => Math.ceil(Math.max(0, ...lines.map(t => textWidth(s, role, t))));
 /** An axis on the left of a drawing: an arrow that goes up, with its name above it. */
 export const upAxis = (s: Style, name: string, x: number, top: number, bottom: number): Mark[] => [{ t: 'line', role: 'flow', points: [{ x, y: bottom }, { x, y: top }], arrow: true }, textMark('zone', name, x, top - 10, { anchor: 'middle' })];
 /** The largest height that a list of nodes with a fixed width needs. */

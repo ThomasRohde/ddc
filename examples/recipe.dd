@@ -1,0 +1,25 @@
+recipe "Lasagne"
+about "Two sauces can cook at the same time. Read from the top left to the bottom right."
+
+serves 6
+before "Heat the oven to 200 °C"
+
+item oil "Olive oil" "2 tablespoons"
+item onion "Onion, chopped" "1"
+item beef "Minced beef" "500 g"
+item tomato "Chopped tomatoes" "800 g"
+item butter "Butter" "50 g"
+item flour "Flour" "50 g"
+item milk "Milk" "600 ml"
+item pasta "Lasagne sheets" "12"
+item cheese "Grated cheese" "100 g"
+
+step fry "Fry" oil onion minutes 5
+step brown "Brown" fry beef minutes 8
+step simmer "Simmer" brown tomato minutes 30 focal
+step melt "Melt" butter minutes 2
+step stir "Stir" melt flour minutes 2
+step whisk "Whisk until thick" stir milk minutes 6
+step layer "Put in layers" simmer whisk pasta minutes 10
+step top "Put on top" layer cheese minutes 1
+step bake "Bake" top minutes 40

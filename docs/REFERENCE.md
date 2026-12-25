@@ -1497,3 +1497,295 @@ Limits: rooms or buildings: 1 to 8; boxes: up to 40; focal: up to 1. All items a
 
 Examples: [axonometric-plan.dd](../examples/axonometric-plan.dd)
 
+## Boxes and arrows
+
+### use-case
+
+Who uses a system, and what they can do with it.
+
+```
+use-case "Title"
+actor id "text"
+system "text"
+  case id "text" [focal ["why"]]
+from -> to [includes] [extends]
+```
+
+Necessary: at least 1 `actor`; 1 `system`; at least 2 `case`.
+
+An arrow from an actor to a case shows that the actor uses it. `pay -> check includes` means that "pay" always does "check" too. `gift -> pay extends` means that "gift" adds something to "pay", but only in some cases. An actor can also be a different system.
+
+Limits: actor: 1 to 8 (more than 5 gives a warning); case: 2 to 16 (more than 9 gives a warning); arrows: up to 26 (more than 16 gives a warning); focal: up to 2. Each item with an id has an arrow. Each actor and each case has an arrow. An arrow of an actor goes to a case and has no word. An arrow between two cases has `includes` or `extends`. The arrows cannot make a loop.
+
+Examples: [use-case.dd](../examples/use-case.dd)
+
+### network
+
+Networks, the machines in them, and their addresses.
+
+```
+network "Title"
+net id "text" ["text"] [icon name]
+host id "text" ["text"] [icon name] [focal ["why"]]
+  on net-id ["text"]
+```
+
+Necessary: at least 1 `net`; at least 1 `host`.
+
+The second text of a `net` is its range, such as "10.0.1.0/24". Leave it out if you do not know it, or if the network is the internet. A host that is `on` two or more networks connects them. Write the networks in the order from the outside to the inside.
+
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+
+Limits: net: 1 to 6 (more than 4 gives a warning); host: 1 to 16 (more than 10 gives a warning); in one `host`: up to 4 `on` (more than 3 gives a warning); focal: up to 1. An address is in the range of its network, and no two hosts have the same address in a network. A host is on a network one time only.
+
+Examples: [network.dd](../examples/network.dd)
+
+## Hierarchy and sets
+
+### file-tree
+
+Folders and files, with a comment for each one.
+
+```
+file-tree "Title"
+folder "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+  folder "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+  file "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+file "text" ["text"] [new] [changed] [removed] [focal ["why"]]
+```
+
+Necessary: at least 2 of `folder`, `file`.
+
+Write the names without a "/" at the end. `new`, `changed` and `removed` show the plan for a change.
+
+Limits: items: 2 to 60 (more than 30 gives a warning); levels: up to 7; focal: up to 1. An item has only one of `new`, `changed` and `removed`.
+
+Examples: [file-tree.dd](../examples/file-tree.dd)
+
+## Blocks and boards
+
+### decision-table
+
+Rules that give one result for each case. The program finds overlaps and gaps.
+
+```
+decision-table "Title"
+input "text" "text" "text" ...
+range "text"
+output "text"
+rule "text" "text" ... gives "text" [focal ["why"]]
+otherwise "text"
+```
+
+Necessary: at least 1 of `input`, `range`; 1 `output`; at least 2 `rule`.
+
+`input` has a list of values, and `range` is a number. A rule has one text for each of them, in the same order. Use "-" if the value is not important. For a number, write "< 500", "<= 500", "> 500", ">= 500", "500" or "500 to 1000". In "500 to 1000", 500 is included and 1000 is not. `otherwise` is the result of all cases that have no rule.
+
+Limits: inputs: 1 to 6 (more than 4 gives a warning); rule: 2 to 24 (more than 12 gives a warning); otherwise: up to 1; focal: up to 1. Only one rule is true in each case. Each case has a rule, or there is an `otherwise` line.
+
+Examples: [decision-table.dd](../examples/decision-table.dd)
+
+## Hierarchy and sets
+
+### driver-tree
+
+A number, and the numbers that it comes from. The program calculates the parents.
+
+```
+driver-tree "Title"
+driver "text" ["text"] [now 10] [before 10] [sum] [product] [minus] [focal ["why"]]
+  driver "text" ["text"] [now 10] [before 10] [sum] [product] [minus] [focal ["why"]]
+```
+
+Necessary: at least 2 `driver`.
+
+The second text is the unit. Give values only to the drivers that have no parts. In a `sum`, a part with `minus` is subtracted. In a `product`, a part with the unit "%" is a percentage. Leave out all values to show only the structure. The values are facts: do not invent them.
+
+Limits: driver: 2 to 20 (more than 12 gives a warning); levels: up to 5; items below one item: up to 6; focal: up to 1. A driver with parts has `sum` or `product`, and no value of its own. All drivers with no parts have `now`, or none has. The same rule is true for `before`. `minus` is only for a part of a `sum`.
+
+Examples: [driver-tree.dd](../examples/driver-tree.dd)
+
+## Time and order
+
+### value-stream
+
+The steps from an order to a delivery, and the waiting between them. The program adds the times.
+
+```
+value-stream "Title"
+unit "text"
+step "text" ["text"] work 10
+wait 10 ["text"]
+```
+
+Necessary: 1 `unit`; at least 2 `step`.
+
+Write a `wait` between two steps. The text says what waits, or why. All times have the same unit. A step with no `wait` after it starts immediately.
+
+Limits: step: 2 to 14 (more than 8 gives a warning). The first and the last line of the flow is a step. There are no two `wait` lines one after the other. A time is not less than 0.
+
+Examples: [value-stream.dd](../examples/value-stream.dd)
+
+### trace
+
+One request, and the operations that it waits for. The program finds the critical path.
+
+```
+trace "Title"
+unit "text"
+span "text" ["text"] from 10 to 10 [async]
+  span "text" ["text"] from 10 to 10 [async]
+```
+
+Necessary: 1 `unit`; at least 2 `span`.
+
+The second text is the service that does the operation. `async` is for an operation that nobody waits for. All times start from the same moment.
+
+Limits: span: 2 to 30 (more than 16 gives a warning); levels: up to 7. There is one span at the top. A span is in the time of its parent, but an `async` span can end later.
+
+Examples: [trace.dd](../examples/trace.dd)
+
+## Charts
+
+### tornado
+
+Which uncertain factor changes the result the most. The program sorts the factors.
+
+```
+tornado "Title"
+unit "text"
+base 10
+factor "text" low 10 high 10 [from "text"] [to "text"] [focal ["why"]]
+```
+
+Necessary: 1 `unit`; 1 `base`; at least 2 `factor`.
+
+`low` and `high` are the lowest and the highest result if only this factor changes. `from` is the value of the factor that gives `low`, and `to` is the one that gives `high`.
+
+Limits: factor: 2 to 16 (more than 10 gives a warning); focal: up to 1. `low` is less than `high`, and the base is between them.
+
+Examples: [tornado.dd](../examples/tornado.dd)
+
+### calendar
+
+One number for each day, in weeks.
+
+```
+calendar "Title"
+unit "text"
+week 2027-01-15 10 20 ...
+marker "text" 2027-01-15
+```
+
+Necessary: 1 `unit`; at least 2 `week`.
+
+A `week` line has the date of its Monday, and the numbers from Monday to Sunday. Only the last week can have fewer numbers. A week that you leave out is empty.
+
+Limits: week: 2 to 54; marker: up to 8 (more than 4 gives a warning). The weeks are in the order of time. A number is not less than 0. A marker is on a day that has a number.
+
+Examples: [calendar.dd](../examples/calendar.dd)
+
+## Boxes and arrows
+
+### railroad
+
+The syntax of a command or a language, as a track.
+
+```
+railroad "Title"
+token|name "text" [focal ["why"]]
+choice
+  token|name "text" [focal ["why"]]
+  choice
+  optional
+    token|name "text" [focal ["why"]]
+    choice
+    optional
+    repeat ["text"]
+      token|name "text" [focal ["why"]]
+      choice
+      optional
+      repeat ["text"]
+      sequence
+        token|name "text" [focal ["why"]]
+        choice
+        optional
+        repeat ["text"]
+        sequence
+    sequence
+  repeat ["text"]
+  sequence
+optional
+repeat ["text"]
+sequence
+```
+
+Necessary: at least 1 of `token`, `name`.
+
+A `token` is a text that you write as it is. A `name` is a place for your own value. The items of a `choice` are the possible ways: use `sequence` if one way has two or more items. The text after `repeat` is the separator, such as ",".
+
+Limits: tokens and names: 1 to 40 (more than 20 gives a warning); levels: up to 7; focal: up to 1.
+
+Examples: [railroad.dd](../examples/railroad.dd)
+
+## Time and order
+
+### transit-map
+
+Teams or subjects as lines of a metro map, with the stops where they meet.
+
+```
+transit-map "Title"
+line "text" [focal ["why"]]
+  stop id "text" [focal ["why"]]
+  via stop-id
+```
+
+Necessary: at least 2 `line`; at least 3 `stop`.
+
+The stops of a line are in the order of time or of the steps. `via` is a stop of a different line: the two lines meet there.
+
+Limits: line: 2 to 6 (more than 5 gives a warning); stop: 3 to 28 (more than 18 gives a warning); focal: up to 2. All lines go in the same direction, so the stops cannot make a loop. A line stops at a place one time only, and has 2 stops or more.
+
+Examples: [transit-map.dd](../examples/transit-map.dd)
+
+### train-graph
+
+Trains, buses or ships on one route, and where they meet.
+
+```
+train-graph "Title"
+unit "text"
+station id "text" at 10
+train "text" [focal ["why"]]
+  stop station-id 08:15 [08:15]
+```
+
+Necessary: 1 `unit`; at least 2 `station`; at least 1 `train`.
+
+`at` is the distance from the start of the route. A `stop` has the time of arrival and of departure, or one time if the train does not wait. If a train goes over midnight, write the day in all times: 2027-01-15T23:50.
+
+Limits: station: 2 to 16 (more than 10 gives a warning); train: 1 to 20 (more than 10 gives a warning); focal: up to 1. Two stations are not at the same distance. The times of a train go forward, and a train has 2 stops or more. All times have a day, or none has.
+
+Examples: [train-graph.dd](../examples/train-graph.dd)
+
+### recipe
+
+What you need, and what you do with it, in one table. The program finds the shortest time.
+
+```
+recipe "Title"
+serves 10
+before "text"
+item id "text" ["text"]
+step id "text" id id ... [minutes 10] [focal ["why"]]
+```
+
+Necessary: at least 2 `item`; at least 1 `step`.
+
+A step uses items and the results of earlier steps. It is also good for other work that puts parts together. If you use an item two times, write two items, each with its quantity.
+
+Limits: serves: up to 1; "before" lines: up to 4; item: 2 to 24 (more than 14 gives a warning); step: 1 to 14 (more than 10 gives a warning); focal: up to 1. Each item and each result goes into one step, which is after it. Only the last step has a result that no step uses. All steps have `minutes`, or none has.
+
+Examples: [recipe.dd](../examples/recipe.dd)
+

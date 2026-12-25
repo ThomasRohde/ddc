@@ -1,0 +1,32 @@
+transit-map "From idea to launch in five teams"
+about "Each line is a team. The lines meet where the teams must agree."
+line "Research"
+  stop talk "Interviews"
+  stop report "Report"
+  via scope
+  stop test1 "First user test"
+  stop test2 "Second user test"
+line "Design"
+  stop sketch "Sketches"
+  via scope
+  stop proto "Prototype"
+  via test1
+  stop final "Final design"
+line "Product" focal
+  stop idea "Idea"
+  stop scope "Agree the scope"
+  stop plan "Plan"
+  via build
+  stop go "Decision to launch" focal
+  stop launch "Launch"
+line "Engineering"
+  stop spike "Technical test"
+  via plan
+  stop build "First build"
+  via final
+  stop stable "Stable build"
+  via launch
+line "Legal"
+  stop terms "Terms"
+  stop privacy "Privacy review"
+  via go

@@ -1,4 +1,6 @@
 // Reads a diagram file and checks it against grammar.ts. It does not draw.
+import { address, range, type Range } from './address.ts';
+import { conflicts, isRange } from './cases.ts';
 import { ALIASES, iconGroups, iconName } from '../icons.ts';
 import { soft, TYPES, type Soft, type Type } from './grammar.ts';
 
@@ -46,7 +48,7 @@ export function pattern(p: string, isLink = false): Pattern {
   }
   cache.set(key, out); return out;
 }
-const NAMES: Record<string, string> = { id: 'id', word: 'name', text: '"text"', texts: '"text" "text" ...', num: '10', nums: '10 20 ...', signed: '+10', date: '2027-01-15', when: '2027-01-15', ref: 'id', refs: 'id id ...' };
+const NAMES: Record<string, string> = { id: 'id', word: 'name', text: '"text"', texts: '"text" "text" ...', num: '10', nums: '10 20 ...', signed: '+10', date: '2027-01-15', when: '2027-01-15', time: '08:15', ref: 'id', refs: 'id id ...' };
 const show = (a: string) => a.includes('=') ? a.split('=')[1] : a.includes('|') ? a : a.includes('@') && !a.startsWith('id') ? a.split('@')[1].split('+')[0] + '-id' : NAMES[a.replace('?', '').split('@')[0]];
 export function usage(p: string, isLink = false) {
   const x = pattern(p, isLink);
@@ -65,7 +67,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
     const [a, kind] = atom.split('=')[0].split('@'), t = toks[i];
     if (!t) return undefined;
     if (a.includes('|')) { if (t.k !== 'word' || !a.split('|').includes(t.v)) return undefined; i++; return t.v; }
-    const ok = a === 'when' ? t.k === 'date' || t.k === 'num' : a === 'signed' ? t.k === 'num' : a === 'ref' || a === 'id' ? t.k === 'word' : t.k === a;
+    const ok = a === 'time' ? t.k === 'date' && t.v.includes(':') : a === 'when' ? t.k === 'date' || t.k === 'num' : a === 'signed' ? t.k === 'num' : a === 'ref' || a === 'id' ? t.k === 'word' : t.k === a;
     if (!ok) return undefined;
     if (t.k === 'date' && !isDate(t.v)) { bad(`${t.v} is not a real ${t.v.includes(':') ? 'time' : 'date'}.`); return null; }
     if (a === 'date' && t.v.includes(':')) { bad(`"${t.v}" has a time. Write only the day, such as 2027-01-15.`); return null; }
@@ -353,6 +355,59 @@ const RULES: Record<string, Rule> = {
     // Two walls can meet. All other things need their own space.
     const s = of('building', 'box', 'rack', 'wall', 'tree'), area = (x: Item) => { const [x0, y0] = x.props.at, [x1, y1] = x.props.size ? [x0 + x.props.size[0], y0 + x.props.size[1]] : x.props.to ?? [x0, y0]; return [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)]; };
     s.forEach((a, i) => s.slice(0, i).forEach(b => { const p = area(a), q = area(b); if (a.kind !== b.kind || !['wall', 'tree'].includes(a.kind)) if (p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3]) err(a.line, `this overlaps the ${b.kind} on line ${b.line}.`); })); },
+  'use-case': (m, err, of) => { const actor = new Set(of('actor').map(a => a.id!)); for (const l of m.links) { const word = l.flags.has('includes') || l.flags.has('extends');
+    if (actor.has(l.to)) err(l.line, `"${l.to}" is an actor. An arrow goes from an actor to a case. Write: ${actor.has(l.from) ? 'the id of a case after the arrow' : `${l.to} -> ${l.from}`}.`);
+    else if (actor.has(l.from)) { if (word) err(l.line, `"${l.from}" is an actor, so this arrow has no word. Remove "${[...l.flags].join(' ')}".`); }
+    else if (l.flags.size !== 1) err(l.line, l.flags.size ? 'write "includes" or "extends", not the two.' : `this arrow connects two cases. Add "includes" if "${l.from}" always does "${l.to}" too, or "extends" if "${l.from}" adds something to "${l.to}" in some cases.`); } },
+  network: (_m, err, of) => { const ranges = new Map<string, Range>(), used = new Map<string, Item>();
+    for (const n of of('net')) if (n.args[1] !== null && /\d.*[./:]/.test(n.args[1])) { const r = range(n.args[1]); if (typeof r === 'string') err(n.line, `"${n.args[1]}" is not a correct range. ${r}`); else ranges.set(n.id!, r); }
+    for (const h of of('host')) { const on = new Map<string, number>(); for (const c of h.children) { const [id, text] = c.args, net = of('net').find(n => n.id === id)!, r = ranges.get(id);
+      if (on.has(id)) err(c.line, `"${h.args[0]}" is on "${net.args[0]}" already, on line ${on.get(id)}. Remove one.`); on.set(id, c.line); if (text === null) continue;
+      const a = address(text); if (!a) { err(c.line, `"${text}" is not an address. Write it as "10.0.1.4", or leave it out.`); continue; }
+      if (r && (a.bits !== r.bits || a.value < r.first || a.value > r.last)) err(c.line, `the address ${text} is not in "${net.args[0]}" (${net.args[1]}). Correct the address or the network.`);
+      const key = `${id} ${a.value}`, old = used.get(key); if (old && old !== h) err(c.line, `the address ${text} is used two times in "${net.args[0]}". "${old.args[0]}" has it already.`); used.set(key, h); } } },
+  'file-tree': (_m, err, of) => { for (const x of of('folder', 'file')) { const f = ['new', 'changed', 'removed'].filter(k => x.flags.has(k)); if (f.length > 1) err(x.line, `"${x.args[0]}" is "${f[0]}" and also "${f[1]}". Write only one of them.`); } },
+  'decision-table': (_m, err, of) => { const inputs = of('input', 'range'), rules = of('rule'), other = of('otherwise')[0]; let good = true; const no = (line: number, msg: string) => { good = false; err(line, msg); };
+    for (const i of of('input')) { const v: string[] = i.args[1]; v.forEach((t, k) => { if (v.indexOf(t) !== k) no(i.line, `the value "${t}" is written two times.`); else if (t === '-') no(i.line, '"-" means all values, so it cannot be a value.'); }); }
+    for (const r of rules) { const c: string[] = r.args[0]; if (c.length !== inputs.length) { no(r.line, `the rule has ${c.length} ${c.length === 1 ? 'condition' : 'conditions'}, but there ${inputs.length === 1 ? 'is 1 input' : `are ${inputs.length} inputs`}. Write one text for each input, and "-" if it is not important.`); continue; }
+      c.forEach((t, k) => { const i = inputs[k]; if (i.kind === 'input') { if (t !== '-' && !i.args[1].includes(t)) no(r.line, `"${t}" is not a value of "${i.args[0]}".${near(t, i.args[1])} Use: ${i.args[1].join(', ')}, or "-" for all.`); } else if (!isRange(t)) no(r.line, `"${t}" is not a range for "${i.args[0]}". Write "< 500", "<= 500", "> 500", ">= 500", "500", "500 to 1000" or "-".`); }); }
+    if (!good) return; const c = conflicts(inputs, rules);
+    for (const [a, b, say] of c.both) err(b.line, `this rule and the rule on line ${a.line} are both true for ${say}. Change one of them.`); if (c.both.length) return;
+    if (c.none && !other) err(rules.at(-1)!.line, `no rule for ${c.none}. Add a rule, or add a line for all other cases: otherwise "Result"`); if (!c.none && other) err(other.line, 'the rules have all cases already. Remove this line.'); },
+  'driver-tree': all((_m, err, of) => { const all = of('driver'), ends = all.filter(x => !x.children.length);
+    for (const x of all) { const sum = x.flags.has('sum'), product = x.flags.has('product'); if (sum && product) err(x.line, 'write "sum" or "product", not the two.');
+      if (x.children.length) { if (!sum && !product) err(x.line, `"${x.args[0]}" has parts. Add "sum" if you add the parts, or "product" if you multiply them.`); if ('now' in x.props || 'before' in x.props) err(x.line, `the program calculates "${x.args[0]}" from its parts. Remove "${'now' in x.props ? 'now' : 'before'}".`); }
+      else if (sum || product) err(x.line, `"${x.args[0]}" has no parts. Add parts below it, or remove "${sum ? 'sum' : 'product'}".`);
+      if (x.flags.has('minus') && !x.parent?.flags.has('sum')) err(x.line, '"minus" is only for a part of a "sum".'); }
+    for (const k of ['now', 'before']) { const no = ends.filter(x => !(k in x.props)); if (no.length && no.length < ends.length) err(no[0].line, `"${no[0].args[0]}" has no "${k}", but other drivers have one. Add it, or remove "${k}" from all drivers.`); }
+    if (ends.some(x => 'before' in x.props) && !ends.some(x => 'now' in x.props)) err(ends[0].line, '"before" needs "now". Add the values of now.'); }, roots(['driver'])),
+  'value-stream': (m, err) => { const flow = m.items.filter(x => x.kind !== 'unit'); for (const x of [flow[0], flow.at(-1)!]) if (x.kind === 'wait') err(x.line, `the flow must ${x === flow[0] ? 'start' : 'end'} with a step. Add a step, or remove this line.`);
+    flow.forEach((x, i) => { if (x.kind === 'wait' && flow[i - 1]?.kind === 'wait') err(x.line, `line ${flow[i - 1].line} is also a wait. Write one wait with the total time.`); const v = x.kind === 'wait' ? x.args[0] : x.props.work; if (v < 0) err(x.line, 'a time cannot be less than 0.'); });
+    if (!flow.some(x => (x.kind === 'wait' ? x.args[0] : x.props.work) > 0)) err(flow[0].line, 'all times are 0. Write the time of each step.'); },
+  trace: all(roots(['span']), (_m, err, of) => { for (const x of of('span')) { const { from, to } = x.props; if (!(to > from)) { err(x.line, `"${x.args[0]}" ends at ${to}, but it starts at ${from}. The end must be after the start.`); continue; } const p = x.parent; if (!p) { if (x.flags.has('async')) err(x.line, 'the span at the top cannot be "async".'); continue; }
+    if (from < p.props.from || from > p.props.to) err(x.line, `"${x.args[0]}" starts at ${from}, but its parent is from ${p.props.from} to ${p.props.to}. Correct a time, or change the indent.`); else if (to > p.props.to && !x.flags.has('async')) err(x.line, `"${x.args[0]}" ends at ${to}, after its parent (${p.props.to}). Correct a time, or add "async" if the parent does not wait for it.`); } }),
+  tornado: (_m, err, of) => { const base = of('base')[0].args[0]; for (const f of of('factor')) { const { low, high } = f.props; if (!(low < high)) err(f.line, `low is ${low} and high is ${high}. "low" is the lowest result, so it must be less than "high".`); else if (base < low || base > high) err(f.line, `the base is ${base}, but this factor gives results from ${low} to ${high}. The base must be between them.`); } },
+  calendar: (_m, err, of) => { const day = (t: string) => Date.parse(t + 'T00:00:00Z') / 864e5, weeks = of('week'), days = new Set<number>(); let last = -Infinity;
+    weeks.forEach((w, i) => { const d = day(w.args[0]), v: number[] = w.args[1], off = (d + 3) % 7; if (off) err(w.line, `${w.args[0]} is not a Monday. The Monday of this week is ${new Date((d - off) * 864e5).toISOString().slice(0, 10)}.`); else if (d <= last) err(w.line, `${w.args[0]} is not after the week before it. Write the weeks in the order of time.`); last = Math.max(last, d);
+      if (v.length > 7 || v.length < 7 && i < weeks.length - 1) err(w.line, `${v.length} numbers. Write 7 numbers, from Monday to Sunday.`); if (v.some(n => n < 0)) err(w.line, 'a number cannot be less than 0 in this diagram type.'); v.forEach((_, k) => days.add(d + k)); });
+    if (last - day(weeks[0].args[0]) > 53 * 7) err(weeks.at(-1)!.line, 'the weeks are more than one year. Make one diagram for each year.');
+    for (const k of of('marker')) if (!days.has(day(k.args[1]))) err(k.line, `there is no number for ${k.args[1]}. Write a day of the weeks above.`); },
+  'transit-map': (_m, err, of) => { const next = new Map<string, Set<string>>(); let good = true;
+    for (const l of of('line')) { const list = l.children.map(c => ({ id: (c.id ?? c.args[0]) as string, line: c.line })); if (list.length < 2) { good = false; err(l.line, `"${l.args[0]}" has 1 stop. A line has 2 stops or more.`); }
+      list.forEach((c, i) => { if (list.findIndex(q => q.id === c.id) !== i) { good = false; err(c.line, `"${l.args[0]}" stops at "${c.id}" two times. Remove one.`); } if (i) next.set(list[i - 1].id, (next.get(list[i - 1].id) ?? new Set()).add(c.id)); }); }
+    if (!good) return; const to = (a: string, b: string, seen = new Set<string>()): string[] | null => { if (a === b) return [a]; seen.add(a); for (const n of next.get(a) ?? []) if (!seen.has(n)) { const r = to(n, b, seen); if (r) return [a, ...r]; } return null; };
+    for (const v of of('via')) { const list = v.parent!.children, i = list.indexOf(v), id = v.args[0], after = list[i + 1], before = list[i - 1]; const bad = after && to((after.id ?? after.args[0]) as string, id) || before && to(id, (before.id ?? before.args[0]) as string); if (bad) { err(v.line, `these stops make a loop: ${[...bad, bad[0]].join(' -> ')}. All lines go in the same direction. Change the order of the stops, or remove this line.`); return; } } },
+  'train-graph': (_m, err, of) => { const at = new Map<number, Item>(); for (const s of of('station')) { const o = at.get(s.props.at); if (o) err(s.line, `"${s.args[0]}" and "${o.args[0]}" are at the same distance (${s.props.at}). Correct one of them.`); at.set(s.props.at, s); }
+    let form = 0; for (const t of of('train')) { let last = ''; if (t.children.length < 2) err(t.line, `"${t.args[0]}" has 1 stop. A train has 2 stops or more.`);
+      for (const c of t.children) for (const v of c.args.slice(1)) { if (v === null) continue; form ||= v.length; if (v.length !== form) { err(c.line, 'some times have a day, and some have no day. Write all as 08:15, or all as 2027-01-15T08:15.'); return; }
+        if (v < last) err(c.line, `${v} is before ${last}. The times of a train go forward.${form === 5 ? ' If it is after midnight, write the day in each time: 2027-01-15T23:50.' : ''}`); last = v; }
+      const stop = t.children.map(c => c.args[0]); t.children.forEach((c, i) => { if (i && stop[i] === stop[i - 1]) err(c.line, `the line before this one is also at "${stop[i]}". Write one line with two times.`); else if (i && c.args[1] === (t.children[i - 1].args[2] ?? t.children[i - 1].args[1])) err(c.line, `the train leaves "${stop[i - 1]}" and arrives at "${stop[i]}" at the same time (${c.args[1]}). Correct one of the times.`); }); } },
+  recipe: (_m, err, of) => { const items = of('item', 'step'), by = new Map(items.map(x => [x.id!, x])), user = new Map<string, Item>(), steps = of('step');
+    for (const s of steps) for (const id of s.args[1] as string[]) { const x = by.get(id)!, u = user.get(id); if (u) err(s.line, `"${x.args[0]}" goes into "${u.args[0]}" already, on line ${u.line}. If you use it two times, write two items, each with its quantity.`); else if (x.line >= s.line) err(s.line, `this step uses "${x.args[0]}" before it is ready. Put the step of line ${x.line} first.`); user.set(id, s); }
+    for (const x of of('item')) if (!user.has(x.id!)) err(x.line, `no step uses "${x.args[0]}". Add "${x.id}" to a step, or remove it.`);
+    const ends = steps.filter(s => !user.has(s.id!)); if (ends.length > 1) err(ends[0].line, `no step uses the result of "${ends[0].args[0]}". Add "${ends[0].id}" to a later step.`);
+    const timed = steps.filter(s => 'minutes' in s.props); for (const s of timed) if (!(s.props.minutes >= 0)) err(s.line, 'a time cannot be less than 0.'); if (timed.length && timed.length < steps.length) err(steps.find(s => !('minutes' in s.props))!.line, 'this step has no "minutes", but other steps have them. Add them, or remove "minutes" from all steps.');
+    for (const s of of('serves')) if (!(s.args[0] > 0)) err(s.line, 'write a number that is more than 0.'); },
 };
 /** A lane can have three rows, so one role can have three tasks in a stage. */
 function cells(_m: Model, err: (l: number, s: string) => void, of: (...k: string[]) => Item[]) { const seen = new Map<string, number>(); for (const t of of('task')) { const k = t.parent!.line + ' ' + t.props.at, n = (seen.get(k) ?? 0) + 1; seen.set(k, n); if (n > 3) err(t.line, `this lane has ${n} tasks at "${t.props.at}". The limit is 3. Use another stage.`); } }

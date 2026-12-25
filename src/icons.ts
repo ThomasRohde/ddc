@@ -6,7 +6,7 @@ import type { Path } from './scene.ts';
 export type Icon = { group: string; solid: boolean; path: Path };
 /** Other names that people use for the same icon. */
 export const ALIASES: Record<string, string> = {
-  postgresql: 'postgres', mongo: 'mongodb', k8s: 'kubernetes', db: 'database', s3: 'bucket', storage: 'bucket', email: 'mail', person: 'user', customer: 'user', team: 'users', mobile: 'phone', web: 'internet', globe: 'internet', world: 'internet',
+  bastion: 'jump-host', 'jump-server': 'jump-host', subnet: 'network', lan: 'network', 'reverse-proxy': 'proxy', postgresql: 'postgres', mongo: 'mongodb', k8s: 'kubernetes', db: 'database', s3: 'bucket', storage: 'bucket', email: 'mail', person: 'user', customer: 'user', team: 'users', mobile: 'phone', web: 'internet', globe: 'internet', world: 'internet',
   js: 'javascript', ts: 'typescript', golang: 'go', 'google-cloud': 'gcp', 'apache-kafka': 'kafka', 'message-queue': 'queue', stack: 'queue', bot: 'robot', llm: 'ai', warning: 'alert', notification: 'bell', payment: 'card', 'credit-card': 'card', 'shopping-cart': 'cart',
   building: 'office', company: 'office', delivery: 'truck', shipping: 'truck', spreadsheet: 'excel', xlsx: 'excel', docx: 'word', graph: 'chart', analytics: 'chart', metrics: 'monitoring', logs: 'log', auth: 'lock', password: 'key', secret: 'key', time: 'clock', schedule: 'calendar', date: 'calendar', gear: 'settings', config: 'settings', package: 'container', 'sql-server': 'sqlserver', mssql: 'sqlserver', ad: 'active-directory', ldap: 'active-directory', cube: 'vm', rocket: 'deployment', lightning: 'cache', bolt: 'cache', id: 'identity', headset: 'support', photo: 'image', tests: 'test',
 };
@@ -55,6 +55,10 @@ const DATA: Record<string, [group: string, solid: 0 | 1, d: string]> = {
   gateway: ['Network', 0, 'M13 12L13 12.01M3 21L21 21M5 21L5 5A2 2 0 0 1 7 3L13 3M17 13.5L17 21M21 7L14 7M17 4L14 7L17 10'],
   dns: ['Network', 0, 'M6.5 7.5A1 1 0 1 0 8.5 7.5A1 1 0 1 0 6.5 7.5M3 6L3 11.17A2 2 0 0 0 3.59 12.59L11.3 20.3A2.41 2.41 0 0 0 14.7 20.3L20.3 14.7A2.41 2.41 0 0 0 20.3 11.3L12.59 3.59A2 2 0 0 0 11.17 3L6 3A3 3 0 0 0 3 6'],
   router: ['Network', 0, 'M3 15A2 2 0 0 1 5 13L19 13A2 2 0 0 1 21 15L21 19A2 2 0 0 1 19 21L5 21A2 2 0 0 1 3 19L3 15M17 17L17 17.01M13 17L13 17.01M15 13L15 11M11.75 8.75A4 4 0 0 1 18.25 8.75M8.5 6.5A8 8 0 0 1 21.5 6.5'],
+  switch: ['Network', 0, 'M21 7L3 7M18 10L21 7L18 4M6 20L3 17L6 14M3 17L21 17'],
+  nat: ['Network', 0, 'M3 4A1 1 0 0 1 4 3L8 3A1 1 0 0 1 9 4L9 8A1 1 0 0 1 8 9L4 9A1 1 0 0 1 3 8L3 4M15 16A1 1 0 0 1 16 15L20 15A1 1 0 0 1 21 16L21 20A1 1 0 0 1 20 21L16 21A1 1 0 0 1 15 20L15 16M21 11L21 8A2 2 0 0 0 19 6L13 6L16 9M16 3L13 6M3 13L3 16A2 2 0 0 0 5 18L11 18L8 15M8 21L11 18'],
+  proxy: ['Network', 0, 'M3 17L7 17L7 21L3 21L3 17M17 3L21 3L21 7L17 7L17 3M11 19L16.5 19A3.5 3.5 0 0 0 16.5 12L8.5 12A3.5 3.5 0 0 1 8.5 5L13 5'],
+  'jump-host': ['Network', 0, 'M22 6L17 6L17 11L12 11L12 16L7 16L7 21L2 21M6 10L6 3M3 6L6 3L9 6'],
   wifi: ['Network', 0, 'M12 18L12.01 18M9.17 15.17A4 4 0 0 1 14.83 15.17M6.34 12.34A8 8 0 0 1 17.66 12.34M3.52 9.52C8.2 4.83 15.8 4.83 20.52 9.52'],
   network: ['Network', 0, 'M6 9A6 6 0 1 0 18 9A6 6 0 0 0 6 9M12 3C13.33 3.33 14 5.33 14 9C14 12.67 13.33 14.67 12 15M12 3C10.67 3.33 10 5.33 10 9C10 12.67 10.67 14.67 12 15M6 9L18 9M3 20L10 20M14 20L21 20M10 20A2 2 0 1 0 14 20A2 2 0 0 0 10 20M12 15L12 18'],
   database: ['Data', 0, 'M4 6A8 3 0 1 0 20 6A8 3 0 1 0 4 6M4 6L4 12A8 3 0 0 0 20 12L20 6M4 12L4 18A8 3 0 0 0 20 18L20 12'],

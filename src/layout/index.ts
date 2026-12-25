@@ -57,6 +57,19 @@ import { dpIntegration } from './dp-integration.ts';
 import { highLevel } from './high-level.ts';
 import { itState } from './it-state.ts';
 import { process } from './process.ts';
+import { useCase } from './use-case.ts';
+import { network } from './network.ts';
+import { fileTree } from './file-tree.ts';
+import { decisionTable } from './decision-table.ts';
+import { driverTree } from './driver-tree.ts';
+import { valueStream } from './value-stream.ts';
+import { trace } from './trace.ts';
+import { tornado } from './tornado.ts';
+import { calendar } from './calendar.ts';
+import { railroad } from './railroad.ts';
+import { transitMap } from './transit-map.ts';
+import { trainGraph } from './train-graph.ts';
+import { recipe } from './recipe.ts';
 
 export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlane, waterfall, gantt, state, sbgn, sankey, streamgraph, 'db-schema': dbSchema, 'axonometric-plan': axonometricPlan, flowchart, dependency,
   tree, 'org-chart': orgChart, nested, venn, pyramid, funnel, layers,
@@ -68,4 +81,5 @@ export const LAYOUTS: Record<string, Layout> = { architecture, sequence, swimlan
   timeline, 'route-strip': routeStrip, steps, 'git-graph': gitGraph, 'procedure-chart': procedureChart, 'event-modeling': eventModeling,
   heatmap, treemap, marimekko, 'unit-grid': unitGrid, radar, polar,
   quadrant, scenarios, exploded,
-  'capability-map': capabilityMap, raci, comparison, mindmap, 'decision-tree': decisionTree, 'causal-loop': causalLoop };
+  'capability-map': capabilityMap, raci, comparison, mindmap, 'decision-tree': decisionTree, 'causal-loop': causalLoop,
+  'use-case': useCase, network, 'file-tree': fileTree, 'decision-table': decisionTable, 'driver-tree': driverTree, 'value-stream': valueStream, trace, tornado, calendar, railroad, 'transit-map': transitMap, 'train-graph': trainGraph, recipe };

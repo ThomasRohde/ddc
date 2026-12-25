@@ -1,0 +1,72 @@
+<svg viewBox="0 0 524 464" width="524" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="file-tree-title file-tree-desc">
+<title id="file-tree-title">Where to add a diagram type</title>
+<desc id="file-tree-desc">Four files change, and two are new.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="39" y1="46" x2="39" y2="346" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="39" y1="66" x2="53" y2="66" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="39" y1="290" x2="53" y2="290" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="39" y1="346" x2="53" y2="346" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="63" y1="74" x2="63" y2="178" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="63" y1="94" x2="77" y2="94" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="63" y1="178" x2="77" y2="178" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="102" x2="87" y2="150" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="122" x2="103" y2="122" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="150" x2="103" y2="150" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="186" x2="87" y2="262" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="206" x2="103" y2="206" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="234" x2="103" y2="234" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="87" y1="262" x2="103" y2="262" stroke="#3f4d6b" stroke-width="2"/>
+<rect x="24" y="221" width="474" height="26" rx="6.5" fill="rgba(200,29,78,0.06)" stroke="#c81d4e" stroke-width="2.5"/>
+<line x1="63" y1="298" x2="63" y2="318" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="63" y1="318" x2="79" y2="318" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="63" y1="354" x2="63" y2="374" stroke="#3f4d6b" stroke-width="2"/>
+<line x1="63" y1="374" x2="79" y2="374" stroke="#3f4d6b" stroke-width="2"/>
+<path d="M 32 32 L 37 32 L 39 34 L 46 34 L 46 43 L 32 43 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="54" y="43" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">ddc/</text>
+<path d="M 56 60 L 61 60 L 63 62 L 70 62 L 70 71 L 56 71 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="78" y="71" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">src/</text>
+<path d="M 80 88 L 85 88 L 87 90 L 94 90 L 94 99 L 80 99 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="102" y="99" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">language/</text>
+<path d="M 106 115 L 112 115 L 116 119 L 116 128 L 106 128 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="126" y="127" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">grammar.ts</text>
+<text x="248" y="127" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">~</text>
+<text x="272" y="126" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The words of the language</text>
+<path d="M 106 143 L 112 143 L 116 147 L 116 156 L 106 156 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="126" y="155" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">check.ts</text>
+<text x="248" y="155" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">~</text>
+<text x="272" y="154" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The rules</text>
+<path d="M 80 172 L 85 172 L 87 174 L 94 174 L 94 183 L 80 183 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="102" y="183" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">layout/</text>
+<path d="M 106 199 L 112 199 L 116 203 L 116 212 L 106 212 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="126" y="211" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">index.ts</text>
+<text x="248" y="211" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">~</text>
+<text x="272" y="210" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The list of layouts</text>
+<path d="M 106 227 L 112 227 L 116 231 L 116 240 L 106 240 Z" fill="#ffffff" stroke="#c81d4e" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="126" y="239" fill="#c81d4e" font-size="13" font-family="'Geist', system-ui, sans-serif">your-type.ts</text>
+<text x="248" y="239" fill="#c81d4e" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">+</text>
+<text x="272" y="238" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The drawing</text>
+<path d="M 106 255 L 112 255 L 116 259 L 116 268 L 106 268 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="126" y="267" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">graph.ts</text>
+<text x="272" y="266" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Boxes and arrows, for all types</text>
+<path d="M 56 284 L 61 284 L 63 286 L 70 286 L 70 295 L 56 295 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="78" y="295" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">examples/</text>
+<path d="M 82 311 L 88 311 L 92 315 L 92 324 L 82 324 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="102" y="323" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">your-type.dd</text>
+<text x="248" y="323" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">+</text>
+<text x="272" y="322" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The example for the help</text>
+<path d="M 56 340 L 61 340 L 63 342 L 70 342 L 70 351 L 56 351 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<text x="78" y="351" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">docs/</text>
+<path d="M 82 367 L 88 367 L 92 371 L 92 380 L 82 380 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="102" y="379" fill="#14213d" font-size="13" font-family="'Geist', system-ui, sans-serif">REFERENCE.md</text>
+<text x="248" y="379" fill="#14213d" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">~</text>
+<text x="272" y="378" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Made by a script</text>
+<line x1="24" y1="412" x2="500" y2="412" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
+<text x="24" y="438" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
+<rect x="104" y="426" width="16" height="16" rx="4" fill="#e9edf6"/>
+<text x="112" y="437" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">+</text>
+<text x="128" y="438" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">New</text>
+<rect x="192" y="426" width="16" height="16" rx="4" fill="#e9edf6"/>
+<text x="200" y="437" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">~</text>
+<text x="216" y="438" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Changed</text>
+</svg>

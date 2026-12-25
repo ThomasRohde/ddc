@@ -1,0 +1,22 @@
+use-case "What the library system does"
+about "Members borrow books. The card check is part of two uses."
+
+actor member "Member"
+actor staff "Librarian"
+actor bank "Payment service"
+system "Library system"
+  case find "Find a book"
+  case borrow "Borrow a book" focal
+  case back "Return a book"
+  case stock "Add a new book"
+  case card "Check the card"
+  case fine "Pay a fine"
+
+member -> find
+member -> borrow
+member -> back
+staff -> back
+staff -> stock
+bank -> fine
+borrow -> card includes
+fine -> back extends

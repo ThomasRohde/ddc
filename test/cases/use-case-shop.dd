@@ -1,0 +1,29 @@
+use-case "The web shop"
+about "Guests and customers buy, and the staff handle the orders."
+actor guest "Guest"
+actor customer "Customer"
+actor agent "Support agent"
+actor bank "Bank"
+actor post "Delivery company"
+system "Web shop"
+  case search "Search for a product"
+  case basket "Fill the basket"
+  case pay "Pay for the order" focal "Most visits stop here"
+  case sign "Sign in"
+  case code "Use a discount code"
+  case follow "Follow the order"
+  case return "Send a product back"
+  case refund "Pay the money back"
+guest -> search
+guest -> basket
+customer -> basket
+customer -> pay
+customer -> follow
+customer -> return
+agent -> return
+agent -> refund
+bank -> pay
+bank -> refund
+post -> follow
+pay -> sign includes
+code -> pay extends

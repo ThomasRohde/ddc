@@ -1,0 +1,10 @@
+driver-tree "What makes a customer stay?"
+about "The structure only. We have no numbers yet."
+driver "Customers that stay" product
+  driver "They get a good result" sum
+    driver "They find the function"
+    driver "The function works"
+  driver "They trust us" sum
+    driver "Few faults"
+    driver "Fast answers"
+    driver "Clear prices"

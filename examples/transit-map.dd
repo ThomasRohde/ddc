@@ -1,0 +1,20 @@
+transit-map "The road to one shop"
+about "Three teams, their milestones, and the places where they must meet."
+
+line "Data"
+  stop events "Event stream"
+  stop catalogue "One catalogue"
+  stop search "New search"
+  stop advice "Personal advice"
+line "Shop" focal
+  stop design "New design"
+  stop basket "Shared basket"
+  via catalogue
+  stop beta "Beta in Denmark"
+  stop launch "Launch in all countries" focal
+line "Payments"
+  stop wallet "Wallets"
+  via basket
+  stop refund "Fast refunds"
+  stop invoice "Invoices"
+  via launch

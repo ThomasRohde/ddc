@@ -1,0 +1,85 @@
+<svg viewBox="0 0 956 464" width="956" height="464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="trace-title trace-desc">
+<title id="trace-title">Why the checkout is slow</title>
+<desc id="trace-desc">One request to the shop, with the operations that it waits for.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<line x1="248" y1="24" x2="248" y2="344" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="248" y="362" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="0">0</text>
+<line x1="400.38" y1="24" x2="400.38" y2="344" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="400.38" y="362" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="200">200</text>
+<line x1="552.76" y1="24" x2="552.76" y2="344" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="552.76" y="362" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="400">400</text>
+<line x1="705.14" y1="24" x2="705.14" y2="344" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="705.14" y="362" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="600">600</text>
+<line x1="857.52" y1="24" x2="857.52" y2="344" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+<text x="857.52" y="362" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" data-tick="x" data-value="800">800</text>
+<text x="888" y="381" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">ms</text>
+<line x1="248" y1="344" x2="888" y2="344" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="29" y1="72" x2="37" y2="72" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="29" y1="104" x2="37" y2="104" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<path d="M 45,114 L 45,132 Q 45,136 49,136 L 53,136" fill="none" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="29" y1="168" x2="37" y2="168" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="29" y1="200" x2="37" y2="200" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="29" y1="232" x2="37" y2="232" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<line x1="45" y1="264" x2="53" y2="264" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<path d="M 45,242 L 45,292 Q 45,296 49,296 L 53,296" fill="none" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<path d="M 29,50 L 29,324 Q 29,328 33,328 L 37,328" fill="none" stroke="rgba(245,245,245,0.25)" stroke-width="1"/>
+<text x="24" y="45" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">POST /checkout</text>
+<text x="132.8" y="45" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">web</text>
+<rect x="248" y="31" width="640" height="18" fill="#2d3142"/><rect x="248" y="31" width="640" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="876.57" y="44" width="11.43" height="5" fill="#f08a59"/>
+<rect x="248" y="44" width="7.62" height="5" fill="#f08a59"/>
+<text x="896" y="43" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">840 ms</text>
+<text x="40" y="77" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Check session</text>
+<text x="141.6" y="77" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">auth</text>
+<rect x="255.62" y="63" width="38.1" height="18" fill="#2d3142"/><rect x="255.62" y="63" width="38.1" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="255.62" y="76" width="38.1" height="5" fill="#f08a59"/>
+<text x="301.71" y="75" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">50 ms</text>
+<text x="40" y="109" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Read cart</text>
+<text x="112.8" y="109" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">cart</text>
+<rect x="293.71" y="95" width="91.43" height="18" fill="#2d3142"/><rect x="293.71" y="95" width="91.43" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="377.52" y="108" width="7.62" height="5" fill="#f08a59"/>
+<rect x="293.71" y="108" width="11.43" height="5" fill="#f08a59"/>
+<text x="393.14" y="107" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">120 ms</text>
+<text x="56" y="141" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">SELECT items</text>
+<text x="154.43" y="141" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">postgres</text>
+<rect x="305.14" y="127" width="72.38" height="18" fill="#2d3142"/><rect x="305.14" y="127" width="72.38" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="305.14" y="140" width="72.38" height="5" fill="#f08a59"/>
+<text x="385.52" y="139" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">95 ms</text>
+<text x="40" y="173" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Get prices</text>
+<text x="120" y="173" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">pricing</text>
+<rect x="385.14" y="159" width="91.43" height="18" fill="#2d3142"/><rect x="385.14" y="159" width="91.43" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="385.14" y="172" width="91.43" height="5" fill="#f08a59"/>
+<text x="484.57" y="171" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">120 ms</text>
+<text x="40" y="205" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Get stock</text>
+<text x="112.8" y="205" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">stock</text>
+<rect x="385.14" y="191" width="60.95" height="18" fill="#2d3142"/><rect x="385.14" y="191" width="60.95" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="454.1" y="203" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">80 ms</text>
+<text x="40" y="237" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Take payment</text>
+<text x="134.47" y="237" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">payments</text>
+<rect x="476.57" y="223" width="373.33" height="18" fill="#2d3142"/><rect x="476.57" y="223" width="373.33" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="842.29" y="236" width="7.62" height="5" fill="#f08a59"/>
+<rect x="476.57" y="236" width="7.62" height="5" fill="#f08a59"/>
+<text x="857.9" y="235" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">490 ms</text>
+<text x="56" y="269" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Fraud check</text>
+<text x="143.2" y="269" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">risk</text>
+<rect x="484.19" y="255" width="129.52" height="18" fill="#2d3142"/><rect x="484.19" y="255" width="129.52" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="484.19" y="268" width="129.52" height="5" fill="#f08a59"/>
+<text x="621.71" y="267" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">170 ms</text>
+<text x="56" y="301" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Charge card</text>
+<text x="143.2" y="301" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">card network</text>
+<rect x="613.71" y="287" width="228.57" height="18" fill="#2d3142"/><rect x="613.71" y="287" width="228.57" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="613.71" y="300" width="228.57" height="5" fill="#f08a59"/>
+<text x="850.29" y="299" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">300 ms</text>
+<text x="40" y="333" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Send receipt</text>
+<text x="134.4" y="333" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">mail</text>
+<rect x="849.9" y="319" width="26.67" height="18" fill="#2d3142"/><rect x="849.9" y="319" width="26.67" height="18" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="849.9" y="332" width="26.67" height="5" fill="#f08a59"/>
+<text x="884.57" y="331" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">35 ms</text>
+<line x1="24" y1="412" x2="932" y2="412" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="437" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="428" width="20" height="12" fill="#2d3142"/><rect x="100" y="428" width="20" height="12" fill="rgba(191,192,192,0.45)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="132" y="438" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Time of an operation</text>
+<rect x="276" y="430" width="16" height="8" fill="#f08a59"/>
+<text x="304" y="438" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Critical path: a faster operation here makes the request faster</text>
+</svg>

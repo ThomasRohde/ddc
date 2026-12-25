@@ -1,0 +1,53 @@
+<svg viewBox="0 0 660 284" width="660" height="284" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="railroad-title railroad-desc">
+<title id="railroad-title">An arrow in ddc</title>
+<desc id="railroad-desc">The words of an arrow line in an architecture diagram.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<line x1="34" y1="40" x2="58" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="101" y1="40" x2="119" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="161" y1="40" x2="179" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="222" y1="40" x2="240" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="240" y1="40" x2="304" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="304" y1="40" x2="367" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 240,40 L 246,40 Q 252,40 252,46 L 252,68 Q 252,74 258,74 L 264,74" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 343,74 L 349,74 Q 355,74 355,68 L 355,46 Q 355,40 361,40 L 367,40" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="367" y1="40" x2="385" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="385" y1="40" x2="492" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="492" y1="40" x2="598" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 385,40 L 391,40 Q 397,40 397,46 L 397,68 Q 397,74 403,74 L 409,74" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 574,74 L 580,74 Q 586,74 586,68 L 586,46 Q 586,40 592,40 L 598,40" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="409" y1="74" x2="433" y2="74" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="550" y1="74" x2="574" y2="74" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="433" y1="74" x2="460" y2="74" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="523" y1="74" x2="550" y2="74" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 433,74 L 439,74 Q 445,74 445,80 L 445,114 Q 445,120 451,120 L 457,120" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 526,120 L 532,120 Q 538,120 538,114 L 538,80 Q 538,74 544,74 L 550,74" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 433,74 L 439,74 Q 445,74 445,80 L 445,158.5 Q 445,166 452.5,166 L 460,166" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 523,166 L 530.5,166 Q 538,166 538,158.5 L 538,80 Q 538,74 544,74 L 550,74" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<path d="M 550,74 L 556,74 Q 562,74 562,80 L 562,190 Q 562,198 554,198 L 429,198 Q 421,198 421,190 L 421,80 Q 421,74 427,74 L 433,74" fill="none" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="598" y1="40" x2="621" y2="40" stroke="#bfc0c0" stroke-width="1.2"/>
+<rect x="58" y="24" width="43" height="32" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="79.5" y="44" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">id</text>
+<rect x="119" y="24" width="42" height="32" rx="16" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="140" y="44" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">-&gt;</text>
+<rect x="179" y="24" width="43" height="32" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="200.5" y="44" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">id</text>
+<rect x="264" y="58" width="79" height="32" rx="6" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="303.5" y="78" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">&quot;label&quot;</text>
+<rect x="460" y="58" width="63" height="32" rx="16" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="491.5" y="78" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">async</text>
+<rect x="457" y="104" width="69" height="32" rx="16" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="491.5" y="124" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">return</text>
+<rect x="460" y="150" width="63" height="32" rx="16" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="491.5" y="170" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">focal</text>
+<path d="M 486.5 198 L 495.5 194 L 495.5 202 Z" fill="#bfc0c0" stroke="#bfc0c0" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="628" cy="40" r="7" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="628" cy="40" r="3.5" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<circle cx="30" cy="40" r="5" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<line x1="24" y1="232" x2="636" y2="232" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="257" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="248" width="20" height="12" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="132" y="258" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Write this text</text>
+<rect x="240" y="248" width="20" height="12" rx="3" fill="rgba(245,245,245,0.05)" stroke="#bfc0c0" stroke-width="1"/>
+<text x="272" y="258" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Put your own value here</text>
+</svg>

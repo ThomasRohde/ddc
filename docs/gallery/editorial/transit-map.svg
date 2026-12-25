@@ -1,0 +1,50 @@
+<svg viewBox="0 0 892 300" width="892" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="transit-map-title transit-map-desc">
+<title id="transit-map-title">The road to one shop</title>
+<desc id="transit-map-desc">Three teams, their milestones, and the places where they must meet.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<path d="M 104 40 L 488 40 L 632 40 L 776 40 L 776 32 L 632 32 L 488 32 L 104 32 Z" fill="rgba(94,122,155,0.6)" stroke="#5e7a9b" stroke-width="1" stroke-linejoin="round"/>
+<text x="84" y="41" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Data</text>
+<path d="M 104 120 L 296 120 L 386.66 120 L 455.66 51 L 488 51 L 520.34 51 L 589.34 120 L 680 120 L 824 120 L 824 112 L 680 112 L 592.66 112 L 523.66 43 L 488 43 L 452.34 43 L 383.34 112 L 296 112 L 104 112 Z" fill="#bf4520" stroke="#f5f5f5" stroke-width="1" stroke-linejoin="round"/>
+<text x="84" y="121" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Shop</text>
+<path d="M 104 200 L 194.66 200 L 263.66 131 L 296 131 L 328.34 131 L 397.34 200 L 488 200 L 632 200 L 722.66 200 L 791.66 131 L 824 131 L 824 123 L 788.34 123 L 719.34 192 L 632 192 L 488 192 L 400.66 192 L 331.66 123 L 296 123 L 260.34 123 L 191.34 192 L 104 192 Z" fill="rgba(124,143,111,0.6)" stroke="#7c8f6f" stroke-width="1" stroke-linejoin="round"/>
+<text x="84" y="201" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Payments</text>
+<circle cx="104" cy="36" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="104" y="59" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Event stream</text>
+<path d="M 478 36 A 10 10 0 0 1 498 36 L 498 47 A 10 10 0 0 1 478 47 Z" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="488" cy="36" r="3" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<circle cx="488" cy="47" r="3" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="488" y="73" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">One catalogue</text>
+<circle cx="632" cy="36" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="632" y="59" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">New search</text>
+<circle cx="776" cy="36" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="776" y="59" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Personal advice</text>
+<circle cx="104" cy="116" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="104" y="139" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">New design</text>
+<path d="M 286 116 A 10 10 0 0 1 306 116 L 306 127 A 10 10 0 0 1 286 127 Z" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="296" cy="116" r="3" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<circle cx="296" cy="127" r="3" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="296" y="153" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shared basket</text>
+<circle cx="680" cy="116" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="680" y="139" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Beta in Denmark</text>
+<path d="M 814 116 A 10 10 0 0 1 834 116 L 834 127 A 10 10 0 0 1 814 127 Z" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="824" cy="116" r="3" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<circle cx="824" cy="127" r="3" fill="#bf4520" stroke="#bf4520" stroke-width="1"/>
+<text x="824" y="153" fill="#bf4520" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Launch in all</text>
+<text x="824" y="167" fill="#bf4520" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">countries</text>
+<circle cx="104" cy="196" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="104" y="219" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Wallets</text>
+<circle cx="488" cy="196" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="488" y="219" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fast refunds</text>
+<circle cx="632" cy="196" r="7" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+<text x="632" y="219" fill="#2d3142" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Invoices</text>
+<line x1="24" y1="248" x2="868" y2="248" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="273" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="112" cy="270" r="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="132" y="274" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Stop</text>
+<rect x="192" y="262" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="202" y="273" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">••</text>
+<text x="220" y="274" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">The lines meet here</text>
+<rect x="360" y="266" width="16" height="8" fill="#bf4520"/>
+<text x="388" y="274" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important line</text>
+</svg>
