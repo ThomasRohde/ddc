@@ -12,6 +12,7 @@ This compares two ways for an agent to make a diagram: the [diagram-design](http
 - The tokens are those that Claude Code reports. The price is these tokens at the [Claude API prices](prices.json), with the cache prices.
 - Each drawing goes through the scripts of diagram-design. They are the rules of the original, and the tests of ddc use some of them too. Thus they find errors, but they do not show which side is better.
 - The large test has 55 other new requests, whose names begin with `large-`: one for each of the 54 types of diagram-design, and one for the streamgraph, which is a variant of `line`. Each one runs 3 times on each side: 330 runs and 330 verdicts. 30 of the types were in no earlier test. The authors of the drawings did not see the requests until the test ended.
+- The fourth test (`fourth-`) has 15 of the 21 types that lost all 6 verdicts in the large test. A hash of the names selected them.
 - The requests whose names begin with `second-` and `third-` are for the second and the third test. Use `--only` to select requests.
 - A judge compares the two drawings of each request, and does not know which tool made them. It does not see the title. It sees all the drawings of a page. It sees each pair two times, with the sides changed over. The two sides look almost the same, because ddc uses its `editorial` style.
 - A correction is a check that found an error: an error from `ddc`, or a finding by a script of diagram-design. An agent can also correct a drawing after it looks at it. The number does not include that.
@@ -30,10 +31,13 @@ This compares two ways for an agent to make a diagram: the [diagram-design](http
 | [Third test](results/third/report.md), one repeat, 15 other new requests | aef764c | 17 / 13 |
 | [Large test](results/large/report.md), 25 new requests, types that were tested before | 72cf383 | 74 / 76 |
 | [Large test](results/large/report.md), 30 new requests, types that were never tested | 72cf383 | 121 / 59 |
+| [Fourth test](results/fourth/report.md), one repeat, 15 other new requests, types that lost all 6 verdicts in the large test | 609b5dc | 27 / 3 |
 
 In all rounds, the known requests use the diagram-design drawings of the baseline, because diagram-design did not change. The folder of each round has only the drawings that were made in that round.
 
 In the large test, the agent changed 6 drawings of ddc with its own script: all drawings of `exploded` and `unit-grid`. ddc put very large distances between the parts of an exploded view, and it could mark only one square of a unit grid. ddc won 11 of these 12 verdicts, so they are not results of ddc alone. The other 159 drawings are exactly what ddc makes from the text in the run folder. The same thing happened to one drawing of the final run (`requirement-traceability`, repeat 3), and ddc lost its two verdicts.
+
+In the fourth test, the agent changed one drawing of ddc: `radar`, because ddc permits 5 criteria and the request has 6. ddc won the two verdicts for it.
 
 The sum of the API prices of the large test is $94.98 for diagram-design, $26.63 for ddc and $17.32 for the judge.
 
