@@ -1,6 +1,6 @@
 {
   "name": "diagram-design-compiler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Makes diagrams from short text files, as SVG, HTML or editable PowerPoint. For people and AI agents. The same text always gives the same drawing.",
   "license": "MIT",
   "author": "Thomas Rohde",
