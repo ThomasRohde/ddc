@@ -8,8 +8,7 @@ export type Run = {
   ok: boolean; problem?: string; seconds: number; requests: number; toolCalls: number; corrections: number;
   usage: Usage; usd: number; claudeCodeUsd: number; reply: string;
 };
-/** `known`: the authors of ddc saw how these drawings lost, and corrected the causes. */
-type Case = { id: string; type: string; known?: boolean; brief: string; facts: string[]; edits?: { id: string; brief: string; facts: string[]; without?: string[] }[] };
+type Case = { id: string; type: string; brief: string; facts: string[]; edits?: { id: string; brief: string; facts: string[]; without?: string[] }[] };
 
 export const here = import.meta.dirname;
 const json = (f: string) => JSON.parse(fs.readFileSync(path.join(here, f), 'utf8'));

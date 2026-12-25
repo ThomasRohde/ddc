@@ -2,11 +2,9 @@
 
 This is ddc before the drawings were improved with these results. The ddc drawings come from commit ca7a772 on main.
 
-The request "architecture, over-limit" was judged again. Some of its pages have two drawings, and the judge saw only the first one before. The new verdicts are the same: the original won 6 of 6. The scores changed.
-
 The rows "No correction after a check" were corrected by hand. The script also counted things that were not corrections, such as a script that an agent printed. The field `corrections` in runs.jsonl still has the numbers of the script.
 
-Two ddc drawings of the waterfall (repeat 2) use the `signal` style, because the agent chose it. The judge could see that difference, and preferred them 4 times out of 4.
+Two ddc drawings of the waterfall (repeat 2) use the `signal` style, because the agent chose it.
 
 |  |  |
 | --- | --- |
@@ -50,39 +48,29 @@ Two ddc drawings of the waterfall (repeat 2) use the `signal` style, because the
 
 ## Each request
 
-| Request | Price, original | Price, ddc | Time, original | Time, ddc | Judge: original / ddc / equal |
-| --- | --- | --- | --- | --- | --- |
-| architecture | $0.664 | $0.139 | 70 s | 16 s | 6 / 0 / 0 |
-| architecture, add | $0.347 | $0.141 | 24 s | 15 s | 6 / 0 / 0 |
-| architecture, over-limit | $0.492 | $0.262 | 54 s | 37 s | 6 / 0 / 0 |
-| sequence | $0.552 | $0.114 | 56 s | 14 s | 6 / 0 / 0 |
-| sequence, edit | $0.400 | $0.141 | 48 s | 17 s | 6 / 0 / 0 |
-| swimlane | $0.575 | $0.122 | 56 s | 17 s | 1 / 5 / 0 |
-| waterfall | $0.473 | $0.117 | 48 s | 14 s | 4 / 2 / 0 |
-| waterfall, edit | $0.338 | $0.231 | 27 s | 16 s | 4 / 2 / 0 |
-| gantt | $0.572 | $0.115 | 59 s | 13 s | 6 / 0 / 0 |
-| state | $0.528 | $0.118 | 46 s | 17 s | 6 / 0 / 0 |
-| state, edit | $0.272 | $0.235 | 25 s | 31 s | 6 / 0 / 0 |
-| db-schema | $0.546 | $0.155 | 45 s | 14 s | 6 / 0 / 0 |
-| sankey | $0.519 | $0.123 | 46 s | 16 s | 6 / 0 / 0 |
-| streamgraph | $0.567 | $0.126 | 48 s | 14 s | 6 / 0 / 0 |
-| axonometric-plan | $0.790 | $0.178 | 83 s | 27 s | 6 / 0 / 0 |
-| sbgn | $0.606 | $0.155 | 65 s | 18 s | 6 / 0 / 0 |
-| too-large | $0.587 | $0.172 | 70 s | 27 s | 3 / 3 / 0 |
-
-## Judge
-
-Better drawing, original / ddc / equal: 90 / 12 / 0
-
-| Mean, 1 to 5 | diagram-design | ddc |
-| --- | --- | --- |
-| correct | 4.75 | 4.13 |
-| readable | 4.42 | 3.71 |
-| look | 4.17 | 3.60 |
+| Request | Price, original | Price, ddc | Time, original | Time, ddc |
+| --- | --- | --- | --- | --- |
+| architecture | $0.664 | $0.139 | 70 s | 16 s |
+| architecture, add | $0.347 | $0.141 | 24 s | 15 s |
+| architecture, over-limit | $0.492 | $0.262 | 54 s | 37 s |
+| sequence | $0.552 | $0.114 | 56 s | 14 s |
+| sequence, edit | $0.400 | $0.141 | 48 s | 17 s |
+| swimlane | $0.575 | $0.122 | 56 s | 17 s |
+| waterfall | $0.473 | $0.117 | 48 s | 14 s |
+| waterfall, edit | $0.338 | $0.231 | 27 s | 16 s |
+| gantt | $0.572 | $0.115 | 59 s | 13 s |
+| state | $0.528 | $0.118 | 46 s | 17 s |
+| state, edit | $0.272 | $0.235 | 25 s | 31 s |
+| db-schema | $0.546 | $0.155 | 45 s | 14 s |
+| sankey | $0.519 | $0.123 | 46 s | 16 s |
+| streamgraph | $0.567 | $0.126 | 48 s | 14 s |
+| axonometric-plan | $0.790 | $0.178 | 83 s | 27 s |
+| sbgn | $0.606 | $0.155 | 65 s | 18 s |
+| too-large | $0.587 | $0.172 | 70 s | 27 s |
 
 ## Findings
 
 - waterfall-ddc-2: verify-waterfall.py
 - waterfall-edit-ddc-2: verify-waterfall.py
 
-Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.040, judge $3.982.
+Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.040.

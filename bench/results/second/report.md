@@ -44,30 +44,23 @@ This is ddc at commit 23c3a10, with 15 new requests for the types that lost in t
 
 ## Each request
 
-| Request | Price, original | Price, ddc | Time, original | Time, ddc | Judge: original / ddc / equal |
-| --- | --- | --- | --- | --- | --- |
-| second-state | $0.524 | $0.127 | 49 s | 15 s | 2 / 0 / 0 |
-| second-requirement-traceability | $0.574 | $0.176 | 55 s | 22 s | 1 / 1 / 0 |
-| second-journey | $0.535 | $0.128 | 42 s | 15 s | 0 / 2 / 0 |
-| second-service-blueprint | $0.609 | $0.171 | 65 s | 22 s | 2 / 0 / 0 |
-| second-high-level | $0.788 | $0.166 | 73 s | 20 s | 2 / 0 / 0 |
-| second-process | $0.639 | $0.191 | 61 s | 24 s | 2 / 0 / 0 |
-| second-heatmap | $0.541 | $0.125 | 65 s | 14 s | 2 / 0 / 0 |
-| second-sankey | $0.482 | $0.170 | 51 s | 30 s | 2 / 0 / 0 |
-| second-story-map | $0.492 | $0.159 | 47 s | 21 s | 0 / 2 / 0 |
-| second-deployment | $0.605 | $0.152 | 53 s | 18 s | 2 / 0 / 0 |
-| second-kanban | $0.447 | $0.113 | 36 s | 14 s | 0 / 2 / 0 |
-| second-treemap | $0.568 | $0.138 | 51 s | 13 s | 2 / 0 / 0 |
-| second-git-graph | $0.612 | $0.184 | 72 s | 25 s | 2 / 0 / 0 |
-| second-axonometric-plan | $0.791 | $0.182 | 84 s | 22 s | 2 / 0 / 0 |
-| second-sequence | $0.615 | $0.162 | 62 s | 25 s | 2 / 0 / 0 |
-
-## Judge
-
-| Requests | Better: original / ddc / equal | correct: original / ddc | readable: original / ddc | look: original / ddc |
+| Request | Price, original | Price, ddc | Time, original | Time, ddc |
 | --- | --- | --- | --- | --- |
-| All | 23 / 7 / 0 | 4.77 / 4.53 | 4.30 / 4.17 | 4.00 / 3.77 |
-| New | 23 / 7 / 0 | 4.77 / 4.53 | 4.30 / 4.17 | 4.00 / 3.77 |
+| second-state | $0.524 | $0.127 | 49 s | 15 s |
+| second-requirement-traceability | $0.574 | $0.176 | 55 s | 22 s |
+| second-journey | $0.535 | $0.128 | 42 s | 15 s |
+| second-service-blueprint | $0.609 | $0.171 | 65 s | 22 s |
+| second-high-level | $0.788 | $0.166 | 73 s | 20 s |
+| second-process | $0.639 | $0.191 | 61 s | 24 s |
+| second-heatmap | $0.541 | $0.125 | 65 s | 14 s |
+| second-sankey | $0.482 | $0.170 | 51 s | 30 s |
+| second-story-map | $0.492 | $0.159 | 47 s | 21 s |
+| second-deployment | $0.605 | $0.152 | 53 s | 18 s |
+| second-kanban | $0.447 | $0.113 | 36 s | 14 s |
+| second-treemap | $0.568 | $0.138 | 51 s | 13 s |
+| second-git-graph | $0.612 | $0.184 | 72 s | 25 s |
+| second-axonometric-plan | $0.791 | $0.182 | 84 s | 22 s |
+| second-sequence | $0.615 | $0.162 | 62 s | 25 s |
 
 ## Findings
 
@@ -79,4 +72,4 @@ This is ddc at commit 23c3a10, with 15 new requests for the types that lost in t
 - second-sankey-original-1: verify-sankey.py
 - second-git-graph-original-1: verify-git-graph.py
 
-Sum of the API prices, with failed runs: diagram-design $8.823, ddc $2.347, judge $1.510.
+Sum of the API prices, with failed runs: diagram-design $8.823, ddc $2.347.

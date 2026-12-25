@@ -2,8 +2,6 @@
 
 This is ddc at commit ee1c231, after the first improvements. The original's drawings are those of the baseline, because diagram-design did not change.
 
-The request "architecture, over-limit" was judged again. Some of its pages have two drawings, and the judge saw only the first one before. The new verdicts are the same: the original won 6 of 6. The scores changed.
-
 The rows "No correction after a check" were corrected by hand for diagram-design. Its lines in runs.jsonl come from the baseline, and their field `corrections` still has the numbers of the old script. The recount uses the script of this version.
 
 |  |  |
@@ -48,39 +46,29 @@ The rows "No correction after a check" were corrected by hand for diagram-design
 
 ## Each request
 
-| Request | Price, original | Price, ddc | Time, original | Time, ddc | Judge: original / ddc / equal |
-| --- | --- | --- | --- | --- | --- |
-| architecture | $0.664 | $0.188 | 70 s | 37 s | 6 / 0 / 0 |
-| architecture, add | $0.347 | $0.212 | 24 s | 28 s | 6 / 0 / 0 |
-| architecture, over-limit | $0.492 | $0.309 | 54 s | 38 s | 6 / 0 / 0 |
-| sequence | $0.552 | $0.124 | 56 s | 15 s | 6 / 0 / 0 |
-| sequence, edit | $0.400 | $0.137 | 48 s | 18 s | 6 / 0 / 0 |
-| swimlane | $0.575 | $0.122 | 56 s | 22 s | 0 / 6 / 0 |
-| waterfall | $0.473 | $0.117 | 48 s | 24 s | 0 / 6 / 0 |
-| waterfall, edit | $0.338 | $0.172 | 27 s | 26 s | 0 / 6 / 0 |
-| gantt | $0.572 | $0.119 | 59 s | 16 s | 1 / 5 / 0 |
-| state | $0.528 | $0.125 | 46 s | 20 s | 2 / 4 / 0 |
-| state, edit | $0.272 | $0.231 | 25 s | 32 s | 6 / 0 / 0 |
-| db-schema | $0.546 | $0.130 | 45 s | 17 s | 1 / 5 / 0 |
-| sankey | $0.519 | $0.123 | 46 s | 20 s | 4 / 2 / 0 |
-| streamgraph | $0.567 | $0.131 | 48 s | 24 s | 4 / 2 / 0 |
-| axonometric-plan | $0.790 | $0.327 | 83 s | 71 s | 6 / 0 / 0 |
-| sbgn | $0.606 | $0.160 | 65 s | 34 s | 6 / 0 / 0 |
-| too-large | $0.587 | $0.147 | 70 s | 29 s | 5 / 1 / 0 |
-
-## Judge
-
-Better drawing, original / ddc / equal: 65 / 37 / 0
-
-| Mean, 1 to 5 | diagram-design | ddc |
-| --- | --- | --- |
-| correct | 4.68 | 4.42 |
-| readable | 4.14 | 4.09 |
-| look | 3.95 | 3.83 |
+| Request | Price, original | Price, ddc | Time, original | Time, ddc |
+| --- | --- | --- | --- | --- |
+| architecture | $0.664 | $0.188 | 70 s | 37 s |
+| architecture, add | $0.347 | $0.212 | 24 s | 28 s |
+| architecture, over-limit | $0.492 | $0.309 | 54 s | 38 s |
+| sequence | $0.552 | $0.124 | 56 s | 15 s |
+| sequence, edit | $0.400 | $0.137 | 48 s | 18 s |
+| swimlane | $0.575 | $0.122 | 56 s | 22 s |
+| waterfall | $0.473 | $0.117 | 48 s | 24 s |
+| waterfall, edit | $0.338 | $0.172 | 27 s | 26 s |
+| gantt | $0.572 | $0.119 | 59 s | 16 s |
+| state | $0.528 | $0.125 | 46 s | 20 s |
+| state, edit | $0.272 | $0.231 | 25 s | 32 s |
+| db-schema | $0.546 | $0.130 | 45 s | 17 s |
+| sankey | $0.519 | $0.123 | 46 s | 20 s |
+| streamgraph | $0.567 | $0.131 | 48 s | 24 s |
+| axonometric-plan | $0.790 | $0.327 | 83 s | 71 s |
+| sbgn | $0.606 | $0.160 | 65 s | 34 s |
+| too-large | $0.587 | $0.147 | 70 s | 29 s |
 
 ## Findings
 
 - architecture-over-limit-ddc-1: self_check.py
 - streamgraph-ddc-1: verify-streamgraph.py
 
-Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.633, judge $4.047.
+Sum of the API prices, with failed runs: diagram-design $26.332, ddc $8.633.

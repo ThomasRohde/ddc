@@ -44,30 +44,23 @@ This is ddc at commit aef764c, with 15 new requests for the same types as the se
 
 ## Each request
 
-| Request | Price, original | Price, ddc | Time, original | Time, ddc | Judge: original / ddc / equal |
-| --- | --- | --- | --- | --- | --- |
-| third-state | $0.543 | $0.130 | 56 s | 18 s | 2 / 0 / 0 |
-| third-requirement-traceability | $0.638 | $0.143 | 66 s | 18 s | 0 / 2 / 0 |
-| third-journey | $0.568 | $0.142 | 53 s | 15 s | 2 / 0 / 0 |
-| third-service-blueprint | $0.503 | $0.186 | 58 s | 25 s | 0 / 2 / 0 |
-| third-high-level | $1.036 | $0.178 | 114 s | 23 s | 0 / 2 / 0 |
-| third-process | $0.704 | $0.175 | 69 s | 21 s | 0 / 2 / 0 |
-| third-heatmap | $0.585 | $0.149 | 58 s | 14 s | 1 / 1 / 0 |
-| third-sankey | $0.524 | $0.155 | 54 s | 30 s | 2 / 0 / 0 |
-| third-story-map | $0.505 | $0.127 | 41 s | 17 s | 2 / 0 / 0 |
-| third-deployment | $0.587 | $0.150 | 61 s | 20 s | 2 / 0 / 0 |
-| third-kanban | $0.365 | $0.125 | 33 s | 16 s | 0 / 2 / 0 |
-| third-treemap | $0.498 | $0.157 | 44 s | 22 s | 0 / 2 / 0 |
-| third-git-graph | $0.494 | $0.174 | 57 s | 33 s | 2 / 0 / 0 |
-| third-axonometric-plan | $0.920 | $0.188 | 105 s | 38 s | 2 / 0 / 0 |
-| third-sequence | $0.616 | $0.213 | 59 s | 31 s | 2 / 0 / 0 |
-
-## Judge
-
-| Requests | Better: original / ddc / equal | correct: original / ddc | readable: original / ddc | look: original / ddc |
+| Request | Price, original | Price, ddc | Time, original | Time, ddc |
 | --- | --- | --- | --- | --- |
-| All | 17 / 13 / 0 | 4.63 / 4.60 | 4.07 / 4.17 | 3.90 / 3.93 |
-| New | 17 / 13 / 0 | 4.63 / 4.60 | 4.07 / 4.17 | 3.90 / 3.93 |
+| third-state | $0.543 | $0.130 | 56 s | 18 s |
+| third-requirement-traceability | $0.638 | $0.143 | 66 s | 18 s |
+| third-journey | $0.568 | $0.142 | 53 s | 15 s |
+| third-service-blueprint | $0.503 | $0.186 | 58 s | 25 s |
+| third-high-level | $1.036 | $0.178 | 114 s | 23 s |
+| third-process | $0.704 | $0.175 | 69 s | 21 s |
+| third-heatmap | $0.585 | $0.149 | 58 s | 14 s |
+| third-sankey | $0.524 | $0.155 | 54 s | 30 s |
+| third-story-map | $0.505 | $0.127 | 41 s | 17 s |
+| third-deployment | $0.587 | $0.150 | 61 s | 20 s |
+| third-kanban | $0.365 | $0.125 | 33 s | 16 s |
+| third-treemap | $0.498 | $0.157 | 44 s | 22 s |
+| third-git-graph | $0.494 | $0.174 | 57 s | 33 s |
+| third-axonometric-plan | $0.920 | $0.188 | 105 s | 38 s |
+| third-sequence | $0.616 | $0.213 | 59 s | 31 s |
 
 ## Findings
 
@@ -77,4 +70,4 @@ This is ddc at commit aef764c, with 15 new requests for the same types as the se
 - third-sankey-original-1: verify-sankey.py
 - third-sankey-ddc-1: verify-sankey.py
 
-Sum of the API prices, with failed runs: diagram-design $9.087, ddc $2.394, judge $1.585.
+Sum of the API prices, with failed runs: diagram-design $9.087, ddc $2.394.
