@@ -51,7 +51,8 @@ page('real.html', 'real/index.html', {
   setCount: String(real.length - fresh.length), freshCount: String(fresh.length), freshFirst: String(fresh.filter(x => x.first).length), mermaid: MERMAID,
 });
 fs.writeFileSync(to('real/real.json'), JSON.stringify(shown.map(x => { const r = fromMermaid(x.src); return { source: x.src, text: r.ok ? r.text : undefined }; })));
-fs.cpSync(path.join(root, 'test/real/mermaid'), to('real/mermaid'), { recursive: true });
+// The folder is there only if Mermaid has a drawing with a fault that we can show.
+const faulty = path.join(root, 'test/real/mermaid'); if (fs.existsSync(faulty)) fs.cpSync(faulty, to('real/mermaid'), { recursive: true });
 
 page('index.html', 'index.html', {
   results, realCount: String(real.length), realPackages: String(packages),
