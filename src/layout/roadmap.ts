@@ -50,7 +50,9 @@ export function roadmap(m: Model, style: Style): Drawing {
     // Two arrows from one item share their first part, and it has only one line.
     points.push({ x: pos.get(i)!.x, y: level(end) }); const old = drawn.get(from) ?? []; drawn.set(from, [...old, points]);
     under.push({ t: 'line', role: 'flow', arrow: true, points: old.map(o => apart(o, points)).reduce((s, p) => away(p) < away(s) ? p : s, points) }); }
-  for (const i of all) { const p = pos.get(i)!, focal = isFocal(i), box = { ...p, h: BH }; marks.push({ t: 'box', role: 'cell', level: 0.3, focal, box, data: { item: i.args[0] } }, ...centred(style, 'category', text.get(i)!, p.x + PAD, p.y + BH / 2, { in: { role: 'cell', focal, level: 0.3 } })); if (focal) notes.push({ line: i.line, at: box }); }
+  for (const i of all) { const p = pos.get(i)!, focal = isFocal(i), box = { ...p, h: BH }; marks.push({ t: 'box', role: 'cell', level: 0.3, focal, box, data: { item: i.args[0] } }, ...centred(style, 'category', text.get(i)!, p.x + PAD, p.y + BH / 2, { in: { role: 'cell', focal, level: 0.3 } })); 
+    // A reason beside the item would be after the line of a goal at the same date, so it would look like a later time.
+    if (focal) notes.push({ line: i.line, at: box, side: goals.some(g => columns.indexOf(g.props.in) === b(i)) ? 'start' : undefined }); }
   const legend: LegendEntry[] = []; if (all.some(i => i.props.after)) legend.push({ line: 'flow', text: word(style, 'Must be complete first') }); if (goals.length) legend.push({ symbol: 'diamond', text: word(style, 'Goal') }); if (all.some(isFocal)) legend.push({ box: 'cell', focal: true, text: word(style, 'Most important') });
   return { marks: [...under, ...marks], area: { x: 0, y: 0, w: W + 10, h: goals.length ? bottom + 28 + (ends.length - 1) * th : bottom }, legend, notes };
 }

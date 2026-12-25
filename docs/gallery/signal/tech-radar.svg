@@ -72,7 +72,7 @@
 <text x="539.94" y="250" fill="#ffffff" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
 <circle cx="572.21" cy="193.69" r="10" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" data-item="Event modelling" data-ring="Try"/>
 <text x="572.21" y="198" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
-<path d="M 662.82 106.52 L 661 116.36 L 652.87 107.53 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 662.82 106.52 L 661 116.36 L 652.87 107.53 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="648.85" cy="119.4" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-item="Long release branches" data-ring="Stop"/>
 <text x="648.85" y="123" fill="#ffffff" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4</text>
 <circle cx="528.06" cy="300.06" r="10" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-item="PostgreSQL" data-ring="Use"/>
@@ -103,11 +103,15 @@
 <text x="128" y="558" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">No change</text>
 <circle cx="232" cy="554" r="5" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5"/>
 <text x="252" y="558" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">New</text>
-<circle cx="320" cy="554" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<path d="M 308 554 L 314 550 L 314 558 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="310" cy="554" r="4" fill="rgba(20,33,61,0.06)"/>
+<circle cx="310" cy="554" r="4" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8"/>
+<circle cx="329" cy="554" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<path d="M 317 554 L 323 550 L 323 558 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
 <text x="340" y="558" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Moved to the centre</text>
-<circle cx="500" cy="554" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<path d="M 512 554 L 506 550 L 506 558 Z" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="490" cy="554" r="4" fill="rgba(20,33,61,0.06)"/>
+<circle cx="490" cy="554" r="4" fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="0.8"/>
+<circle cx="501" cy="554" r="5" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<path d="M 513 554 L 507 550 L 507 558 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="520" y="558" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Moved away from the centre</text>
 <circle cx="732" cy="554" r="5" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
 <text x="752" y="558" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important</text>

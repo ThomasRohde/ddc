@@ -15,11 +15,8 @@
 <line x1="728" y1="162" x2="960" y2="162" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <line x1="728" y1="222" x2="960" y2="222" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <line x1="728" y1="282" x2="960" y2="282" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<rect x="24" y="153" width="196" height="48" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-issue="Why does profit fall?" data-answer="yes"/>
-<text x="36" y="174" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Why does profit</text>
-<text x="36" y="188" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">fall?</text>
-<rect x="176" y="169" width="36" height="16" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/>
-<text x="194" y="180" fill="#173a63" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Yes</text>
+<rect x="24" y="153" width="196" height="48" fill="#1f4877" stroke="#f2f7fd" stroke-width="1" data-issue="Why does profit fall?"/>
+<text x="36" y="181" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Why does profit fall?</text>
 <rect x="264" y="78" width="196" height="48" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8" data-issue="Do we earn less?" data-answer="no"/>
 <text x="276" y="106" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Do we earn less?</text>
 <rect x="416" y="94" width="36" height="16" fill="rgba(242,247,253,0.10)" stroke="rgba(242,247,253,0.07)" stroke-width="1"/>

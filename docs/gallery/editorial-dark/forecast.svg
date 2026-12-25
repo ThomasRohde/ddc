@@ -1,4 +1,4 @@
-<svg viewBox="0 0 972 456" width="972" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="forecast-title forecast-desc">
+<svg viewBox="0 0 980 456" width="980" height="456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="forecast-title forecast-desc">
 <title id="forecast-title">Active customers</title>
 <desc id="forecast-desc">In the base forecast we reach the target in 2029.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
@@ -44,11 +44,11 @@
 <path d="M 762 115 L 772 115 L 777 115" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="803" y="119" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">158</text>
 <text x="813" y="120" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">New market in 2027</text>
-<text x="813" y="133" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target: 2028</text>
+<text x="813" y="133" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target reached in 2028</text>
 <path d="M 762 172 L 772 172.01 L 777 172.01" fill="none" stroke="rgba(240,138,89,0.70)" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="803" y="176" fill="#f08a59" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">120</text>
 <text x="813" y="177" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Base forecast</text>
-<text x="813" y="190" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target: 2029</text>
+<text x="813" y="190" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Target reached in 2029</text>
 <path d="M 762 221.5 L 772 221.52 L 777 221.52" fill="none" stroke="rgba(245,245,245,0.55)" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="803" y="225" fill="#f5f5f5" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">87</text>
 <text x="813" y="226" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">No new market</text>
@@ -64,7 +64,7 @@
 <text x="615.2" y="372" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2029</text>
 <text x="685.6" y="372" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2030</text>
 <text x="756" y="372" fill="#bfc0c0" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2031</text>
-<line x1="24" y1="404" x2="948" y2="404" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<line x1="24" y1="404" x2="956" y2="404" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
 <text x="24" y="429" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <line x1="96" y1="426" x2="124" y2="426" stroke="#f08a59" stroke-width="1.6" stroke-dasharray="5,4"/>
 <text x="132" y="430" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Base forecast</text>

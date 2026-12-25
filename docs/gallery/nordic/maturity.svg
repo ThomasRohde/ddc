@@ -103,8 +103,10 @@
 <text x="132" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Now</text>
 <circle cx="200" cy="438" r="5" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
 <text x="220" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Target</text>
-<path d="M 300 444.3 L 306.6 432.9 L 293.4 432.9 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
-<text x="320" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Other organisations</text>
-<circle cx="480" cy="438" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
-<text x="500" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important</text>
+<rect x="288" y="432" width="20" height="12" rx="3" fill="#ffffff"/><rect x="288" y="432" width="20" height="12" rx="3" fill="rgba(48,90,118,0.269)"/>
+<text x="320" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Level reached</text>
+<path d="M 444 444.3 L 450.6 432.9 L 437.4 432.9 Z" fill="#305a76" stroke="#305a76" stroke-width="1" stroke-linejoin="round"/>
+<text x="464" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Other organisations</text>
+<circle cx="624" cy="438" r="5" fill="#0077a4" stroke="#0077a4" stroke-width="1"/>
+<text x="644" y="442" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important</text>
 </svg>

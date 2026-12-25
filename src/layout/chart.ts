@@ -69,9 +69,13 @@ export const through = (points: [number, number][], close = false): Path => [...
 export const slope = (role: LineRole, points: [number, number][], focal = false): Mark[] => points.slice(1).map((q, i) => ({ t: 'line', role, focal, spoke: true, points: [points[i], q].map(([x, y]) => ({ x: r2(x), y: r2(y) })) }));
 /** A number with its sign, and with one decimal at most. */
 export const sign1 = (v: number) => { const r = Math.round(v * 10) / 10; return (r > 0 ? '+' : '') + show(r); };
+/** The values are percentages. */
+export const isPercent = (unit: string) => /%|\bper ?cent\b|\bprocent\b/i.test(unit);
 const YEAR = /^(?:\D*\s)?((?:19|20|21)\d\d)$/;
 /** The growth from one value to a different one. It is for each year if the names end in years. Without a value above zero there is no growth. */
-export function growthText(style: Style, a: number, b: number, from: string, to: string): string {
+export function growthText(style: Style, a: number, b: number, from: string, to: string, unit = ''): string {
+  // From 88% to 97% is 9 percentage points. "+10.2%" would be easy to read incorrectly.
+  if (isPercent(unit)) return word(style, '{number} percentage points', sign1(exact(b - a)));
   if (!(a > 0 && b > 0)) return '\u2013'; const [p, q] = [from, to].map(t => +(t.match(YEAR)?.[1] ?? 0)), years = p && q > p ? q - p : 0;
   return years > 1 ? word(style, '{percent} a year', `${sign1(((b / a) ** (1 / years) - 1) * 100)}%`) : `${sign1((b / a - 1) * 100)}%`;
 }
@@ -80,8 +84,8 @@ export function growthArrow(style: Style, text: string, x1: number, y1: number, 
   const w = Math.ceil(textWidth(style, 'value', text)) + 20, h = Math.ceil(lineHeight(style, 'value')) + 8, x = (x1 + x2) / 2;
   return [{ t: 'line', role: 'flow', arrow: true, points: [{ x: x1, y: y1 }, { x: x1, y }, { x: x2, y }, { x: x2, y: y2 }] }, { t: 'box', role: 'tag', box: { x: r2(x - w / 2), y: r2(y - h / 2), w, h } }, textMark('value', text, x, Math.round(y + style.text.value.size * 0.35), { anchor: 'middle', in: { role: 'tag' } })];
 }
-/** The difference between two bars: a thin line from the top of each one, and an arrow between the lines, with the change beside it. */
-export function bracket(style: Style, a: number, b: number, x1: number, y1: number, x2: number, y2: number, x: number, H: number): { lines: Mark[]; marks: Mark[]; w: number } {
-  const d = exact(b - a), text = [d ? (d > 0 ? '+' : '') + show(d) : '0', ...(d && a > 0 ? [`${sign1(d / a * 100)}%`] : [])], roles = ['value', 'tick'] as const, lh = roles.map(r => lineHeight(style, r)), tall = text.reduce((h, _, i) => h + lh[i], 0), y = Math.min(Math.max((y1 + y2) / 2, tall / 2), H - tall / 2); let at = y - tall / 2;
+/** The difference between two bars: a thin line from the top of each one, and an arrow between the lines, with the change beside it, and the two names. */
+export function bracket(style: Style, a: number, b: number, x1: number, y1: number, x2: number, y2: number, x: number, H: number, names: [string, string], unit: string): { lines: Mark[]; marks: Mark[]; w: number } {
+  const d = exact(b - a), text = [d ? (d > 0 ? '+' : '') + show(d) : '0', ...(isPercent(unit) ? wrap(style, 'tick', word(style, 'percentage points'), 104) : d && a > 0 ? [`${sign1(d / a * 100)}%`] : []), ...wrap(style, 'tick', word(style, '{name} to {other}', ...names), 104)], roles = text.map((_, i) => i ? 'tick' as const : 'value' as const), lh = roles.map(r => lineHeight(style, r)), tall = text.reduce((h, _, i) => h + lh[i], 0), y = Math.min(Math.max((y1 + y2) / 2, tall / 2), H - tall / 2); let at = y - tall / 2;
   return { lines: [[x1, y1], [x2, y2]].map(([p, q]): Mark => ({ t: 'line', role: 'trace', points: [{ x: p, y: q }, { x: x + 6, y: q }] })), marks: [...(Math.abs(y1 - y2) > 14 ? [{ t: 'line', role: 'flow', arrow: true, points: [{ x, y: y1 }, { x, y: y2 }] } as Mark] : []), ...text.map((t, i) => { const m = textMark(roles[i], t, x + 14, Math.round(at + lh[i] * 0.8)); at += lh[i]; return m; })], w: 14 + Math.ceil(Math.max(...text.map((t, i) => textWidth(style, roles[i], t)))) };
 }

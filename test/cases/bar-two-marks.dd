@@ -8,4 +8,4 @@ bar "West" 540 610
 bar "North" 430 410 focal "One shop closed"
 difference "South" to "North"
 limit 600 "Target"
-limit 675 "Average of all shops in 2026"
+limit 675 "Average of the four areas in 2026"

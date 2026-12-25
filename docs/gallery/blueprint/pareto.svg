@@ -1,6 +1,6 @@
 <svg viewBox="0 0 948 492" width="948" height="492" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pareto-title pareto-desc">
 <title id="pareto-title">Why orders are late</title>
-<desc id="pareto-desc">Four of eight causes make most of the late orders.</desc>
+<desc id="pareto-desc">Four of seven causes make most of the late orders.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="pareto-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#pareto-bg)"/>
@@ -36,6 +36,9 @@
 <line x1="52" y1="112" x2="892" y2="112" stroke="#c4d8ee" stroke-width="1" stroke-dasharray="4,3"/>
 <text x="898" y="115" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">80%</text>
 <path d="M 146 242.34 L 250 165.79 L 354 118.72 L 458 99.07 L 562 83.03 L 666 70.62 L 770 60.79 L 874 52" fill="none" stroke="rgba(242,247,253,0.80)" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="146" cy="242.34" r="3.5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
+<rect x="132.22" y="223.5" width="27.56" height="12.5" rx="2" fill="#173a63"/>
+<text x="146" y="233" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">37%</text>
 <rect x="94.5" y="225" width="27" height="13" rx="2" fill="#173a63"/>
 <text x="108" y="235" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">212</text>
 <circle cx="250" cy="165.79" r="3.5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
@@ -44,8 +47,7 @@
 <rect x="198.5" y="258" width="27" height="13" rx="2" fill="#173a63"/>
 <text x="212" y="268" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">148</text>
 <circle cx="354" cy="118.72" r="3.5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>
-<rect x="340.22" y="100.5" width="27.56" height="12.5" rx="2" fill="#173a63"/>
-<text x="354" y="110" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">78%</text>
+<text x="361" y="132.5" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">78%</text>
 <rect x="306" y="288" width="20" height="13" rx="2" fill="#173a63"/>
 <text x="316" y="298" fill="#f2f7fd" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">91</text>
 <circle cx="458" cy="99.07" r="3.5" fill="#173a63" stroke="#f2f7fd" stroke-width="1.5"/>

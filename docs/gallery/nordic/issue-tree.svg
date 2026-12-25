@@ -14,11 +14,8 @@
 <line x1="728" y1="182" x2="955" y2="182" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
 <line x1="728" y1="250" x2="955" y2="250" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
 <line x1="728" y1="318" x2="955" y2="318" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
-<rect x="24" y="171" width="196" height="56" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-issue="Why does profit fall?" data-answer="yes"/>
-<text x="36" y="196" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Why does profit</text>
-<text x="36" y="212" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">fall?</text>
-<rect x="171" y="189.5" width="41" height="19" rx="4.75" fill="#003755" stroke="#003755" stroke-width="1"/>
-<text x="191.5" y="203" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Yes</text>
+<rect x="24" y="171" width="196" height="56" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5" data-issue="Why does profit fall?"/>
+<text x="36" y="204" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Why does profit fall?</text>
 <rect x="264" y="86" width="196" height="56" rx="8" fill="#ffffff" stroke="rgba(95,104,117,0.50)" stroke-width="1.5" data-issue="Do we earn less?" data-answer="no"/>
 <text x="276" y="119" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Do we earn less?</text>
 <rect x="411" y="104.5" width="41" height="19" rx="4.75" fill="rgba(48,90,118,0.18)" stroke="rgba(48,90,118,0.18)" stroke-width="1"/>

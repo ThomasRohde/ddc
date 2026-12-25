@@ -16,6 +16,7 @@ stream "Goods"
 stream "People"
   item hire "Hire 20 people" from "Apr" to "Jul"
   item train "Train the teams" from "Aug" to "Sep" after hire
+stream "Old building"
   item close "Close the old building" from "Dec"
 goal "Lease signed" in "Jan"
 goal "Building approved" in "Jul"

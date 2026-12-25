@@ -347,7 +347,7 @@ test('a calendar shows all numbers or none', () => {
 });
 
 test('growth is for each year if the names are years, and in total if they are not', () => {
-  const style = STYLES.editorial; assert.equal(growthText(style, 100, 121, '2024', '2026'), '+10% a year'); assert.equal(growthText(style, 100, 121, 'Mar', 'Sep'), '+21%'); assert.equal(growthText(style, 100, 90, '2025', '2026'), '\u221210%');
+  const style = STYLES.editorial; assert.equal(growthText(style, 100, 121, '2024', '2026'), '+10% a year'); assert.equal(growthText(style, 100, 121, 'Mar', 'Sep'), '+21%'); assert.equal(growthText(style, 100, 90, '2025', '2026'), '\u221210%'); assert.equal(growthText(style, 88, 97, '2020', '2026', '% of orders'), '+9 percentage points');
 });
 test('the types for plans and decisions calculate their answers', () => {
   const items = (name: string, kind: string) => { const { model } = check(examples.find(e => e.name === name)!.text), all = (l: Item[]): Item[] => l.flatMap(x => [x, ...all(x.children)]); return all(model.items).filter(x => x.kind === kind); };

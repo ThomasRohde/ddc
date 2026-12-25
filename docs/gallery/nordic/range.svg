@@ -4,6 +4,8 @@
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <rect x="482.29" y="56" width="85.71" height="208" fill="rgba(0,119,164,0.06)" data-common="460 510"/>
+<line x1="482.29" y1="56" x2="482.29" y2="264" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
+<line x1="568" y1="56" x2="568" y2="264" stroke="#0077a4" stroke-width="3" stroke-dasharray="7,5"/>
 <line x1="208" y1="56" x2="208" y2="264" stroke="rgba(0,55,85,0.50)" stroke-width="1.5"/>
 <text x="208" y="283" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" data-tick="x" data-value="300">300</text>
 <line x1="293.71" y1="56" x2="293.71" y2="264" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
@@ -31,7 +33,7 @@
 <rect x="623.43" y="75" width="32" height="15" rx="2" fill="#ffffff"/>
 <text x="626.43" y="87" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">540</text>
 <line x1="516.57" y1="70" x2="516.57" y2="94" stroke="#003755" stroke-width="3"/>
-<text x="521.57" y="86" fill="#003755" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">480</text>
+<text x="511.57" y="86" fill="#003755" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">480</text>
 <text x="24" y="132" fill="#003755" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Earlier sales</text>
 <text x="24" y="146" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">6 sales since 2023</text>
 <rect x="465.14" y="122" width="240" height="24" rx="6" fill="#ffffff"/><rect x="465.14" y="122" width="240" height="24" rx="6" fill="rgba(48,90,118,0.374)" data-range="Earlier sales"/>
@@ -65,7 +67,7 @@
 <line x1="24" y1="360" x2="828" y2="360" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
 <text x="24" y="386" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
 <line x1="112" y1="375" x2="112" y2="389" stroke="#003755" stroke-width="3"/>
-<text x="132" y="386" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Middle value</text>
-<rect x="236" y="376" width="20" height="12" fill="rgba(0,119,164,0.06)"/>
-<text x="268" y="386" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">The part that all ranges have</text>
+<text x="132" y="386" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Usual value</text>
+<rect x="228" y="376" width="20" height="12" fill="rgba(0,119,164,0.06)"/>
+<text x="260" y="386" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">The part that all ranges have</text>
 </svg>

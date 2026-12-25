@@ -162,7 +162,8 @@ test('the marks on a chart have rules', () => {
   assert.match(chart('bar', ...bars, 'growth "2025" to "2027"'), /^6: "2027" is not the name of a "bar"/);
   assert.match(chart('bar', ...bars, 'difference "2026" to "2025"'), /Write: difference "2025" to "2026"/);
   assert.match(chart('stacked-bar', ...parts, 'share', 'growth "2025" to "2026"'), /"growth" shows nothing/); assert.equal(chart('stacked-bar', ...parts, 'share'), '');
-  assert.match(chart('quadrant', 'x "a" "b"', 'y "c" "d"', 'item "E" x 0.5 y 0.5 size 4', 'item "F" x 0.2 y 0.5'), /"F" has no "size"/);
+  assert.match(chart('quadrant', 'x "a" "b"', 'y "c" "d"', 'size "DKK"', 'item "E" x 0.5 y 0.5 size 4', 'item "F" x 0.2 y 0.5'), /"F" has no "size"/);
+  assert.match(chart('quadrant', 'x "a" "b"', 'y "c" "d"', 'item "E" x 0.5 y 0.5 size 4', 'item "F" x 0.2 y 0.5 size 3'), /say what the sizes are/);
   assert.match(chart('quadrant', 'x "a" "b"', 'y "c" "d"', 'grid 4', 'item "E" x 0.5 y 0.5', 'item "F" x 0.2 y 0.5'), /write "grid 3"/);
   assert.match(chart('comparison', 'option "A"', 'option "B"', 'criterion "C" 1 2 weight 2', 'criterion "D" 1 2'), /"D" has no "weight"/);
 });

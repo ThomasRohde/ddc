@@ -2,6 +2,7 @@ quadrant "Projects"
 about "Two small projects are easy and give much."
 x "Easy" "Difficult"
 y "Small effect" "Large effect"
+size "Cost in DKK million"
 item "New website" x 0.15 y 0.75 size 3
 item "New ERP" x 0.95 y 0.9 size 40 focal
 item "Shorter forms" x 0.1 y 0.55 size 1
