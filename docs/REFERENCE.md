@@ -1334,7 +1334,7 @@ series "text" 10 20 ... [focal "why"]
 
 Necessary: 1 `scale`; 1 `columns`; at least 1 `series`.
 
-Write 3 to 6 criteria in `columns`. `scale` is the highest score.
+Write 3 to 8 criteria in `columns`. 6 or fewer are easier to read. `scale` is the highest score.
 
 Limits: series: 1 to 5; focal: up to 1.
 

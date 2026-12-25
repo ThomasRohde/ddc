@@ -57,11 +57,12 @@ If diagram-design has a `verify-*` script for the type, copy it to `test/vendor`
 
 ## Make a release
 
-1. Change the version with `npm version <version> --no-git-tag-version`, and merge that to main.
-2. Push a tag with the same version, such as `v0.1.0`. `.github/workflows/release.yml` tests the package on Linux, macOS and Windows, and makes a GitHub release with the `.tgz` file.
-3. An owner of the npm package publishes that file: `npx npm@latest login`, then `npx npm@latest publish --allow-remote=all <address of the .tgz file>`. npm asks for the second factor. The workflow has no npm token.
+1. Change the version with `npm version <version> --no-git-tag-version`, write the changes in `CHANGELOG.md`, and merge that to main. npm shows the README of the published version, so correct the README too.
+2. The owner of the repository makes the tag, such as `v0.2.0`, on main. The easiest way is a new release on GitHub.
 
-npm shows the README of the published version, so correct the README before the tag.
+The tag starts `.github/workflows/release.yml`. It tests the package on Linux, macOS and Windows, publishes it on npm, and puts the notes and the file in the GitHub release.
+
+There is no npm token. npm trusts `release.yml` in this repository, so do not rename that file. If a step fails, run its failed jobs again. npm does not permit a second file for the same version.
 
 ## Why there is no layout library
 
