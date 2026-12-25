@@ -1,15 +1,14 @@
-import { draw } from './draw.ts';
-import { FIRST_EXAMPLE, LOOKS, TILES } from './looks.ts';
+import { draw, file } from './draw.ts';
+import { FIRST_EXAMPLE, TILES } from './looks.ts';
+import { onStyle, styleNow } from './pick.ts';
 
 declare const SITE_EXAMPLES: Record<string, string>;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const source = get<HTMLTextAreaElement>('source'), example = get<HTMLSelectElement>('example'), stage = get('stage'), status = get('status'), breaker = get<HTMLButtonElement>('break');
-const styleButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+const savers = [...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
 let before: string | undefined; // the correct text, while the text has the error of the button
 let turn = 0;
-
-const styleNow = () => document.documentElement.dataset.style!;
 
 function show() {
   const r = draw(source.value, styleNow(), 'live');
@@ -17,6 +16,7 @@ function show() {
   stage.classList.toggle('old', !!r.error);
   status.classList.toggle('error', !!r.error);
   status.textContent = r.error ? `Line ${r.error.line}: ${r.error.msg}` : r.warning ? `Warning, line ${r.warning.line}: ${r.warning.msg}` : 'The text is correct.';
+  for (const b of savers) b.disabled = !!r.error;
   breaker.textContent = before === undefined ? 'Make an error' : 'Correct it';
 }
 
@@ -40,11 +40,12 @@ let wait: ReturnType<typeof setTimeout> | undefined;
 source.addEventListener('input', () => { before = undefined; clearTimeout(wait); wait = setTimeout(show, 120); });
 example.addEventListener('change', () => open(example.value));
 
-for (const b of styleButtons) b.addEventListener('click', () => {
-  document.documentElement.dataset.style = b.dataset.pick!;
-  for (const other of styleButtons) other.setAttribute('aria-pressed', String(other === b));
-  get('style-name').textContent = LOOKS.find(l => l.name === b.dataset.pick)!.label;
-  show(); showTiles();
+onStyle(label => { get('style-name').textContent = label; show(); showTiles(); });
+
+for (const b of savers) b.addEventListener('click', () => {
+  const f = file(source.value, styleNow(), b.dataset.save as 'svg' | 'pptx'); if (!f) return show();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f.data); a.download = f.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
 });
 
 breaker.addEventListener('click', () => {
@@ -68,6 +69,7 @@ get('copy').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'Copy'; }, 2000);
 });
 
-// A browser can keep the text of an earlier visit.
-if (source.value !== SITE_EXAMPLES[FIRST_EXAMPLE] || example.value !== FIRST_EXAMPLE) open(FIRST_EXAMPLE);
+// The gallery opens the page with the name of an example. A browser can also keep the text of an earlier visit.
+const asked = new URLSearchParams(location.search).get('example') ?? '', first = Object.hasOwn(SITE_EXAMPLES, asked) ? asked : FIRST_EXAMPLE;
+if (source.value !== SITE_EXAMPLES[first] || example.value !== first) open(first);
 for (const el of document.querySelectorAll<HTMLElement>('[data-needs-script]')) el.hidden = false;
