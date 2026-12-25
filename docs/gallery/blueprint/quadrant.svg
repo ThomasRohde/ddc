@@ -1,32 +1,34 @@
-<svg viewBox="0 0 812 496" width="812" height="496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="quadrant-title quadrant-desc">
+<svg viewBox="0 0 824 508" width="824" height="508" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="quadrant-title quadrant-desc">
 <title id="quadrant-title">What to do first</title>
 <desc id="quadrant-desc">The cache gives a large effect for little work.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="quadrant-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern><marker id="quadrant-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="rgba(242,247,253,0.60)"/></marker></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#quadrant-bg)"/>
-<rect x="64" y="48" width="340" height="200" fill="rgba(255,209,102,0.06)"/>
-<line x1="64" y1="48" x2="744" y2="48" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="744" y1="48" x2="744" y2="448" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="744" y1="448" x2="64" y2="448" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="64" y1="448" x2="64" y2="48" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
-<line x1="64" y1="248" x2="744" y2="248" stroke="rgba(242,247,253,0.60)" stroke-width="1" marker-end="url(#quadrant-arrow)"/>
-<line x1="404" y1="448" x2="404" y2="48" stroke="rgba(242,247,253,0.60)" stroke-width="1" marker-end="url(#quadrant-arrow)"/>
-<text x="50" y="252" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Easy</text>
-<text x="758" y="252" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Hard</text>
-<text x="404" y="38" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Large</text>
-<text x="404" y="470" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Small</text>
-<circle cx="207.2" cy="97.6" r="7" fill="#173a63"/>
-<circle cx="666.4" cy="135.2" r="6" fill="#173a63"/>
-<circle cx="272.8" cy="398.4" r="6" fill="#173a63"/>
-<circle cx="404" cy="323.2" r="6" fill="#173a63"/>
-<circle cx="207.2" cy="97.6" r="7" fill="#ffd166" stroke="#ffd166" stroke-width="1" data-name="Cache"/>
-<circle cx="666.4" cy="135.2" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Rewrite"/>
-<circle cx="272.8" cy="398.4" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="New logo"/>
-<circle cx="404" cy="323.2" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Dark mode"/>
-<text x="220.2" y="101.65" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Cache" data-role="label">Cache</text>
-<text x="678.4" y="139.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Rewrite" data-role="label">Rewrite</text>
-<text x="284.8" y="402.45" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="New logo" data-role="label">New logo</text>
-<text x="416" y="327.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Dark mode" data-role="label">Dark mode</text>
-<text x="220.2" y="122" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Large effect,</text>
-<text x="220.2" y="137" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">little work</text>
+<rect x="76" y="60" width="340" height="200" fill="rgba(255,209,102,0.06)"/>
+<line x1="76" y1="60" x2="756" y2="60" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="756" y1="60" x2="756" y2="460" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="756" y1="460" x2="76" y2="460" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="76" y1="460" x2="76" y2="60" stroke="rgba(242,247,253,0.20)" stroke-width="0.8"/>
+<line x1="76" y1="260" x2="756" y2="260" stroke="rgba(242,247,253,0.60)" stroke-width="1" marker-end="url(#quadrant-arrow)"/>
+<line x1="416" y1="460" x2="416" y2="60" stroke="rgba(242,247,253,0.60)" stroke-width="1" marker-end="url(#quadrant-arrow)"/>
+<text x="62" y="264" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Easy</text>
+<text x="62" y="247" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">EFFORT</text>
+<text x="770" y="264" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Hard</text>
+<text x="416" y="50" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Large</text>
+<text x="416" y="482" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Small</text>
+<text x="416" y="36" fill="#a9c4e2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">EFFECT</text>
+<circle cx="219.2" cy="109.6" r="7" fill="#173a63"/>
+<circle cx="678.4" cy="147.2" r="6" fill="#173a63"/>
+<circle cx="284.8" cy="410.4" r="6" fill="#173a63"/>
+<circle cx="416" cy="335.2" r="6" fill="#173a63"/>
+<circle cx="219.2" cy="109.6" r="7" fill="#ffd166" stroke="#ffd166" stroke-width="1" data-name="Cache"/>
+<circle cx="678.4" cy="147.2" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Rewrite"/>
+<circle cx="284.8" cy="410.4" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="New logo"/>
+<circle cx="416" cy="335.2" r="6" fill="rgba(242,247,253,0.25)" stroke="#f2f7fd" stroke-width="1" data-name="Dark mode"/>
+<text x="232.2" y="113.65" fill="#ffd166" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Cache" data-role="label">Cache</text>
+<text x="690.4" y="151.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Rewrite" data-role="label">Rewrite</text>
+<text x="296.8" y="414.45" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="New logo" data-role="label">New logo</text>
+<text x="428" y="339.25" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" data-name="Dark mode" data-role="label">Dark mode</text>
+<text x="232.2" y="134" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Large effect,</text>
+<text x="232.2" y="149" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">little work</text>
 </svg>

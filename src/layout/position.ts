@@ -7,12 +7,15 @@ import { dotNames, missing, spot, type Dot } from './scatter.ts';
 
 /** Two axes that cross in the middle, with a word at each end. The space is `W` by `H`, and `gap` is the space between an axis and its word. */
 function cross(m: Model, style: Style, W: number, H: number, both: boolean): { marks: Mark[]; area: Box } {
-  const [left, right] = items(m, 'x')[0].args as string[], [low, high] = items(m, 'y')[0].args as string[], role = 'category', lh = lineHeight(style, role), out = 14, marks: Mark[] = [];
+  const [left, right, across] = items(m, 'x')[0].args as string[], [low, high, up] = items(m, 'y')[0].args as string[], role = 'category', lh = lineHeight(style, role), out = 14, zh = lineHeight(style, 'zone'), marks: Mark[] = [];
   const line = (a: [number, number], b: [number, number]): Mark => ({ t: 'line', role: 'axis', points: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }], arrow: true, ...(both ? { head: 'both' as const } : {}) });
   marks.push(line([0, H / 2], [W, H / 2]), line([W / 2, H], [W / 2, 0]));
-  const side = (t: string, x: number, anchor: 'start' | 'end') => { const lines = wrap(style, role, t, 120); lines.forEach((l, j) => marks.push(textMark(role, l, x, middle(style, role, H / 2 + (j - lines.length / 2) * lh, lh), { anchor }))); return Math.ceil(Math.max(...lines.map(l => textWidth(style, role, l)))) + out; };
+  const side = (t: string, x: number, anchor: 'start' | 'end') => { const lines = wrap(style, role, t, 120); lines.forEach((l, j) => marks.push(textMark(role, l, x, middle(style, role, H / 2 + (j - lines.length / 2) * lh, lh), { anchor }))); const name = anchor === 'end' && across ? wrap(style, 'zone', across, 120) : [];
+    // The name of an axis is above the word at its start, or above the word at its top.
+    name.forEach((l, j) => marks.push(textMark('zone', l, x, Math.round(H / 2 - lines.length / 2 * lh - 6 - (name.length - 1 - j) * zh), { anchor }))); return Math.ceil(Math.max(...lines.map(l => textWidth(style, role, l)), ...name.map(l => textWidth(style, 'zone', l)))) + out; };
   const a = side(left, -out, 'end'), b = side(right, W + out, 'start'); marks.push(textMark(role, high, W / 2, -out + 4, { anchor: 'middle' }), textMark(role, low, W / 2, H + out + Math.round(style.text[role].size * 0.7), { anchor: 'middle' }));
-  const h = Math.ceil(lh) + out - 4; return { marks, area: { x: -a, y: -h, w: a + W + b, h: H + 2 * h } };
+  if (up) marks.push(textMark('zone', up, W / 2, Math.round(-out + 4 - lh), { anchor: 'middle' }));
+  const h = Math.ceil(lh) + out - 4, top = h + (up ? Math.ceil(zh) : 0); return { marks, area: { x: -a, y: -top, w: a + W + b, h: H + h + top } };
 }
 
 /** Items with a value from 0 to 1 on two axes. The quarter of the focal item has a light colour. */

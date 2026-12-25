@@ -73,7 +73,7 @@
 <line x1="316" y1="307" x2="316" y2="321" stroke="#14213d" stroke-width="3"/>
 <text x="336" y="318" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Median</text>
 <line x1="406" y1="314" x2="432" y2="314" stroke="#55617d" stroke-width="2"/>
-<text x="440" y="318" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Lowest to highest</text>
-<circle cx="588" cy="314" r="5" fill="#0b6e8f" stroke="#ffffff" stroke-width="1"/>
-<text x="608" y="318" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Outlier</text>
+<text x="440" y="318" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Lowest to highest, without outliers</text>
+<circle cx="692" cy="314" r="5" fill="#0b6e8f" stroke="#ffffff" stroke-width="1"/>
+<text x="712" y="318" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Outlier</text>
 </svg>

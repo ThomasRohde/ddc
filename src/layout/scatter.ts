@@ -40,7 +40,7 @@ export function dotNames(style: Style, dots: Dot[], area: Box, value: (x: Item) 
 export const missing = (left: string[]) => left.length ? [`There is no clear space for ${left.length === 1 ? 'the name' : 'the names'} ${left.map(t => `"${t}"`).join(', ')}. The drawing has the ${left.length === 1 ? 'dot' : 'dots'}, but not the ${left.length === 1 ? 'name' : 'names'}. Use shorter names or fewer points.`] : [];
 
 /** The dot and its name together, for the reason of the focus. */
-export const spot = (dots: Dot[], text: Mark[]) => dots.map(d => { const b = text.flatMap(t => t.t === 'text' && t.focal && t.mask ? [t.mask] : [])[0], x = Math.min(d.at.x - d.r, b?.x ?? Infinity), y = Math.min(d.at.y - d.r, b?.y ?? Infinity); return { line: d.x.line, at: { x, y, w: Math.max(d.at.x + d.r, b ? b.x + b.w : -Infinity) - x, h: Math.max(d.at.y + d.r, b ? b.y + b.h : -Infinity) - y } }; });
+export const spot = (dots: Dot[], text: Mark[]) => dots.map(d => { const b = text.flatMap(t => t.t === 'text' && t.focal && t.mask ? [t.mask] : [])[0], x = Math.min(d.at.x - d.r, b?.x ?? Infinity), y = Math.min(d.at.y - d.r, b?.y ?? Infinity); return { line: d.x.line, side: 'under' as const, at: { x, y, w: Math.max(d.at.x + d.r, b ? b.x + b.w : -Infinity) - x, h: Math.max(d.at.y + d.r, b ? b.y + b.h : -Infinity) - y } }; });
 
 const W = 720, H = 380;
 export function scatter(m: Model, style: Style): Drawing {
@@ -85,7 +85,7 @@ export function beeswarm(m: Model, style: Style): Drawing {
   const deep = (odd: number) => { const n = rows.filter((_, k) => k % 2 === odd).length; return half + (n ? 24 + n * lh : 16); }, up = deep(0), H2 = up + deep(1), axis = bottomAxis(style, s, W, H2, items(m, 'unit')[0].args[0]), shift = (y: number) => y + up;
   const down = (q: Mark): Mark => q.t === 'line' ? { ...q, points: q.points.map(p => ({ x: p.x, y: shift(p.y) })) } : q.t === 'text' ? { ...q, at: { x: q.at.x, y: shift(q.at.y) } } : q;
   const dots = all.map((d, i): Mark => ({ t: 'circle', role: 'speck', focal: !!d.item && isFocal(d.item), at: { x: at[i].x, y: r2(shift(at[i].y)) }, r, data: { value: String(d.value), ...(d.item ? { name: d.item.args[0] } : {}) } }));
-  return { marks: [...axis.marks, ...marks.map(down), ...dots, ...text.map(down)], area: { x: -24, y: -4, w: W + 48, h: H2 + axis.foot + 4 }, legend: [{ dot: 'speck', text: word(style, 'One of {number} values', all.length) }], notes: marked.flatMap(({ item }) => { if (!isFocal(item)) return []; const t = text.map(down).find(q => q.t === 'text' && q.focal), w = textWidth(style, 'pointName', item.args[0]), h = lineHeight(style, 'pointName'); return t?.t === 'text' ? [{ line: item.line, at: { x: t.at.x - w / 2, y: t.at.y - h * 0.8, w, h } }] : []; }) };
+  return { marks: [...axis.marks, ...marks.map(down), ...dots, ...text.map(down)], area: { x: -24, y: -4, w: W + 48, h: H2 + axis.foot + 4 }, legend: [{ dot: 'speck', text: word(style, 'One of {number} values', all.length) }], notes: marked.flatMap(({ item }) => { if (!isFocal(item)) return []; const t = text.map(down).find(q => q.t === 'text' && q.focal), w = textWidth(style, 'pointName', item.args[0]), h = lineHeight(style, 'pointName'); return t?.t === 'text' ? [{ line: item.line, side: 'under' as const, at: { x: t.at.x - w / 2, y: t.at.y - h * 0.8, w, h } }] : []; }) };
 }
 
 /** The box has the middle half of the values, and the thick line is the median. */
@@ -103,7 +103,7 @@ export function boxPlot(m: Model, style: Style): Drawing {
     const mid = textWidth(style, 'value', show(median)) / 2, tw = (v: number) => textWidth(style, 'tick', show(v)) / 2 + 3; let right = X(median) + mid;
     for (const v of [q3, high, ...out(b).filter(v => v > median).sort((p, q) => p - q)]) if (X(v) - tw(v) > right) { marks.push(textMark('tick', show(v), X(v), up - 5, { anchor: 'middle' })); right = X(v) + tw(v); }
     let edge = X(median) - mid; for (const v of [q1, low, ...out(b).filter(v => v < median).sort((p, q) => q - p)]) if (X(v) + tw(v) < edge) { marks.push(textMark('tick', show(v), X(v), up - 5, { anchor: 'middle' })); edge = X(v) - tw(v); } });
-  const legend: LegendEntry[] = [{ box: 'column', level: 0.1, text: word(style, 'Middle half of the values') }, { mark: 'median', text: word(style, 'Median') }, { mark: 'whisker', text: word(style, 'Lowest to highest') }]; if (boxes.some(b => out(b).length)) legend.push({ dot: 'point', text: word(style, 'Outlier') });
+  const legend: LegendEntry[] = [{ box: 'column', level: 0.1, text: word(style, 'Middle half of the values') }, { mark: 'median', text: word(style, 'Median') }, { mark: 'whisker', text: word(style, boxes.some(b => out(b).length) ? 'Lowest to highest, without outliers' : 'Lowest to highest') }]; if (boxes.some(b => out(b).length)) legend.push({ dot: 'point', text: word(style, 'Outlier') });
   const notes = boxes.flatMap((b, i) => { if (!isFocal(b)) return []; const x = Math.max(...[b.props.high, ...out(b)].map(X)); return [{ line: b.line, at: { x: X(b.props.low), y: 4 + pitch * (i + 0.5) - B / 2, w: x - X(b.props.low) + 4, h: B } }]; });
   return { marks, notes, area: { x: -16 - text.width, y: -8 - Math.max(0, size - 12), w: 16 + text.width + WIDE + 16, h: 8 + H + axis.foot }, legend };
 }

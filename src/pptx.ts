@@ -32,13 +32,14 @@ function font(style: Style, role: TextRole, scale: number, paint: string, tag: s
 
 // ---------------------------------------------------------------- geometry
 const preset = (name: string, adjust: number[] = [], names = adjust.map((_, i) => adjust.length === 1 && name !== 'bentConnector3' ? 'adj' : `adj${i + 1}`)) => `<a:prstGeom prst="${name}"><a:avLst>${adjust.map((v, i) => `<a:gd name="${names[i]}" fmla="val ${Math.round(v)}"/>`).join('')}</a:avLst></a:prstGeom>`;
-function outline(b: Box, look: BoxLook, style: Style): string {
+function outline(b: Box, look: BoxLook, style: Style, upper = false): string {
   const side = Math.min(b.w, b.h), radius = Math.min(look.radius ?? style.shape.radius, b.w / 2, b.h / 4);
   if (look.shape === 'cylinder') return preset('can', [Math.min(6, b.h / 5) / side * 200000]);
   if (look.shape === 'cut') return preset('snip2DiagRect', [Math.min(10, b.h / 4) / side * 100000, 0]);
   if (look.shape === 'diamond') return preset('diamond');
   if (look.shape === 'chevron') return preset('chevron', [chevron(b) / side * 100000]);
   if (look.shape === 'pill') return preset('roundRect', [50000]);
+  if (upper && radius) return preset('round2SameRect', [radius / side * 100000, 0]);
   return radius ? preset('roundRect', [radius / side * 100000]) : preset('rect');
 }
 /** Connection points of a shape, in the sequence that PowerPoint gives them. */
@@ -156,7 +157,7 @@ function shapes(scene: Scene, style: Style): string {
     const look = special ?? (m.area ? { ...style.boxes.bar, fill: areaLook(style, { ...m.area, role: m.area.area }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional, m.level)), covers = hides(m) && (look.fill === 'none' || look.fill.includes('@'));
     // Nothing must show through a node. Thus a light tint becomes one solid colour, and the text on it keeps its own colour in all themes.
     const tint = covers && look.fill !== 'none' ? solid(style, look.fill, paper) : null, ink = (ref: string) => tint ? hex(solid(style, ref, tint)) : fill(style, ref);
-    const { pad } = style.node, { start, room, down = 0 } = lead(style, m), side = start ? 'l' : 'ctr', paint = place(onSlide(m.box)) + outline(m.box, look, style) + (tint ? hex(tint) : fill(style, covers ? 'paper' : look.fill)) + stroke(look);
+    const { pad } = style.node, { start, room, down = 0 } = lead(style, m), side = start ? 'l' : 'ctr', paint = place(onSlide(m.box)) + outline(m.box, look, style, m.upper) + (tint ? hex(tint) : fill(style, covers ? 'paper' : look.fill)) + stroke(look);
     if (m.name) return shape(u, paint, body('square', look.shape === 'diamond' ? 0 : start ? pad + room : pad / 2, look.shape === 'diamond' || room ? 0 : pad / 2, paragraph('name', m.name.join(' '), side, ink(look.name ?? style.text.name.color)) + (m.sub?.length ? paragraph('sub', m.sub.join(' '), side, ink(look.sub ?? style.text.sub.color), 5) : ''), 2 * (textMiddle(style, m.box, m) + down - m.box.y - m.box.h / 2)));
     // Lines of the same role are one text that was too long for one line.
     const joined = texts.reduce<{ mark: TextMark; text: string }[]>((a, t) => { const last = a.at(-1); if (last?.mark.role === t.role) last.text += ' ' + t.text; else a.push({ mark: t, text: t.text }); return a; }, []);

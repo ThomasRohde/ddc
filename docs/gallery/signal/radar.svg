@@ -22,6 +22,7 @@
 <circle cx="134.85" cy="208.74" r="4" fill="#c81d4e" stroke="#c81d4e" stroke-width="1"/>
 <text x="261" y="225" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">2</text>
 <text x="261" y="185" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">4</text>
+<text x="275" y="105" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif">8</text>
 <text x="261" y="65" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">10</text>
 <text x="268" y="38.43" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Speed</text>
 <text x="473.43" y="185.74" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Cost</text>

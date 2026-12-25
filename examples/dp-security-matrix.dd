@@ -12,7 +12,7 @@ component "Keycloak" "SSO"
 component "MinIO raw" "S3"
   access adm full
   access eng rw "R/W"
-  access sci none "No PII" focal "Raw data has names"
+  access sci none focal "Raw data has names"
 component "Trino" "SQL"
   access adm full
   access eng rw

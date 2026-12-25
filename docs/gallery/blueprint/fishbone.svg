@@ -23,5 +23,5 @@
 <rect x="109" y="316" width="112" height="36" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="165" y="338" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PEOPLE</text>
 <rect x="301" y="48" width="112" height="36" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/><text x="357" y="70" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">TOOLS</text>
 <rect x="472" y="164" width="176" height="72" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1"/><text x="560" y="204" fill="#173a63" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RELEASE 4.2 FAILED</text>
-<text x="165" y="36" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Most causes are here</text>
+<text x="165" y="36" fill="#ffd166" font-size="11.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Both causes are our own rules</text>
 </svg>

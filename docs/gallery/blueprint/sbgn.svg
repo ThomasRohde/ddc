@@ -26,7 +26,7 @@
 <text x="132" y="349" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Small molecule</text>
 <rect x="244" y="340" width="20" height="12" rx="3" fill="rgba(242,247,253,0.16)" stroke="#f2f7fd" stroke-width="1"/>
 <text x="276" y="349" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Protein</text>
-<rect x="364" y="340" width="12" height="12" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2"/>
+<rect x="364" y="340" width="12" height="12" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <text x="392" y="349" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Process</text>
 <line x1="96" y1="366" x2="124" y2="366" stroke="#f2f7fd" stroke-width="1" marker-end="url(#sbgn-arrow)"/>
 <text x="132" y="369" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Uses or makes</text>

@@ -26,5 +26,7 @@
 <rect x="264" y="432" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="344" y="469" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Record decision</text>
 <circle cx="112" cy="552" r="5" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
 <rect x="32" y="608" width="160" height="64" rx="32" fill="#f5f5f5"/><rect x="32" y="608" width="160" height="64" rx="32" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="112" y="645" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build</text>
-<text x="334" y="395" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Only for a new risk</text>
+<text x="424" y="271" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Only for</text>
+<text x="424" y="286" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">a new</text>
+<text x="424" y="300" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">risk</text>
 </svg>

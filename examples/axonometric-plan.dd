@@ -5,7 +5,7 @@ plate 480 320
 room "Open office" "24 desks" at 0 0 size 300 320
   box at 40 40 size 80 40 height 16
   box at 40 120 size 80 40 height 16
-room "Meeting room" "12 seats" at 306 0 size 174 200 focal "The only closed room"
-  box at 340 60 size 100 48 height 16
+room "Meeting room" "12 seats" at 306 0 size 174 200 focal "Beside the open office"
+  box at 330 24 size 100 48 height 16
 wall at 300 0 to 306 260
 tree at 450 290

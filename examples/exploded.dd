@@ -1,7 +1,7 @@
 exploded "Inside the sensor"
 about "The battery and the logic board are side by side, in one housing."
 
-part "Housing" "aluminium" size 200 120 24 corner 12
+part "Housing" "aluminium" size 200 120 24 corner 12 hollow
 part "Battery" "1200 mAh" size 90 100 12 level 2
 part "Logic board" "nRF52" size 80 100 4 level 2 focal "It sends the measurements"
   detail "Radio" size 24 24 4 at 8 8

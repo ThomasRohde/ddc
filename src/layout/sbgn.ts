@@ -52,11 +52,11 @@ export function sbgn(m: Model, style: Style): Drawing {
   const legend = d.legend, has = (k: string) => m.links.some(l => kind(l) === k), molecules = nodes.filter(x => x.kind === 'molecule');
   if (molecules.some(x => !protein(x))) legend.push({ box: 'molecule', text: word(style, 'Small molecule') });
   if (molecules.some(protein)) legend.push({ box: 'protein', text: word(style, 'Protein') });
-  const steps = nodes.filter(x => x.kind === 'process'); legend.push({ box: 'process', square: true, focal: steps.every(isFocal), keep: true, text: word(style, 'Process') });
+  legend.push({ box: 'process', square: true, text: word(style, 'Process') });
   if (has('consumption') || has('production')) legend.push({ line: 'flow', text: word(style, 'Uses or makes') });
   if (has('modulation')) legend.push({ line: 'flow', head: 'circle', text: m.links.every(l => !l.flags.has('modulates') || protein(nodes[index.get(l.from)!])) ? word(style, 'Catalysis') : word(style, 'Catalysis or control') });
   if (has('inhibition')) legend.push({ line: 'flow', end: 'bar', text: word(style, 'Inhibition') });
   if (has('reversible')) legend.push({ line: 'flow', head: 'both', text: word(style, 'Reversible') });
-  if (nodes.some(x => isFocal(x) && !(x.kind === 'process' && steps.every(isFocal)))) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: word(style, 'Most important') });
+  if (nodes.some(isFocal)) legend.push({ box: nodes.find(isFocal)!.kind as BoxRole, square: nodes.find(isFocal)!.kind === 'process', focal: true, text: word(style, 'Most important') });
   return d;
 }

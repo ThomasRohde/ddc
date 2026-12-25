@@ -15,29 +15,30 @@
 <rect x="264" y="48" width="16" height="16" rx="2" fill="#ffffff"/>
 <text x="272" y="60" fill="#3f4d6b" font-size="11" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
 <rect x="24" y="26" width="224" height="84" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
-<rect x="25" y="27" width="222" height="51" rx="12" fill="#e9edf6"/>
+<path d="M 25,78 V 39 A 12,12 0 0 1 37,27 H 235 A 12,12 0 0 1 247,39 V 78 Z" fill="#e9edf6"/>
 <text x="136" y="42" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">«interface»</text>
 <text x="136" y="65" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PaymentMethod</text>
 <line x1="24" y1="78" x2="248" y2="78" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="36" y="98" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ pay(amount: Money): Receipt</text>
 <rect x="24" y="174" width="224" height="100" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
-<rect x="25" y="175" width="222" height="35" rx="8.75" fill="#c81d4e"/>
+<path d="M 25,210 V 183.75 A 8.75,8.75 0 0 1 33.75,175 H 238.25 A 8.75,8.75 0 0 1 247,183.75 V 210 Z" fill="#c81d4e"/>
 <text x="136" y="197" fill="#ffffff" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CardPayment</text>
 <line x1="24" y1="210" x2="248" y2="210" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="36" y="230" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">- token: string</text>
 <line x1="24" y1="242" x2="248" y2="242" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="36" y="262" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ pay(amount: Money): Receipt</text>
 <rect x="304" y="190" width="224" height="68" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
-<rect x="305" y="191" width="222" height="35" rx="8.75" fill="#e9edf6"/>
+<path d="M 305,226 V 199.75 A 8.75,8.75 0 0 1 313.75,191 H 518.25 A 8.75,8.75 0 0 1 527,199.75 V 226 Z" fill="#e9edf6"/>
 <text x="416" y="213" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">InvoicePayment</text>
 <line x1="304" y1="226" x2="528" y2="226" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="316" y="246" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ pay(amount: Money): Receipt</text>
 <rect x="344" y="34" width="144" height="68" rx="8" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
-<rect x="345" y="35" width="142" height="35" rx="8.75" fill="#e9edf6"/>
+<path d="M 345,70 V 43.75 A 8.75,8.75 0 0 1 353.75,35 H 478.25 A 8.75,8.75 0 0 1 487,43.75 V 70 Z" fill="#e9edf6"/>
 <text x="416" y="57" fill="#14213d" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Checkout</text>
 <line x1="344" y1="70" x2="488" y2="70" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="356" y="90" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">+ total: Money</text>
-<text x="146" y="162" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">New in version 2</text>
+<text x="24" y="146" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">New in</text>
+<text x="24" y="162" fill="#c81d4e" font-size="13" font-weight="500" font-family="'Geist', system-ui, sans-serif">version 2</text>
 <line x1="24" y1="300" x2="528" y2="300" stroke="rgba(20,33,61,0.12)" stroke-width="0.8"/>
 <text x="24" y="326" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <line x1="92" y1="322" x2="120" y2="322" stroke="#3f4d6b" stroke-width="2" stroke-dasharray="7,5"/>

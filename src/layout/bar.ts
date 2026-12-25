@@ -14,7 +14,9 @@ export function bar(m: Model, style: Style): Drawing {
   const axis = leftAxis(style, s, W, H, items(m, 'unit')[0].args[0]), marks: Mark[] = [...axis.marks]; const notes: Drawing['notes'] = []; let lines = 1;
   bars.forEach((b, i) => { const mid = 8 + pitch * (i + 0.5), focal = isFocal(b), all = values[i].length * each + (values[i].length - 1) * gap;
     values[i].forEach((v, k) => { const x = Math.round(mid - all / 2 + k * (each + gap)), y = Math.round(H - at(v)), hot = focal && k === values[i].length - 1;
-      if (v) marks.push({ t: 'box', role: 'column', focal: hot, level: two ? k : 0.1, box: { x, y, w: each, h: Math.max(1, H - y) }, data: { value: String(v), name: b.args[0] } });
+      if (v) marks.push({ t: 'box', role: 'column', focal: hot && !two, level: two ? k : 0.1, box: { x, y, w: each, h: Math.max(1, H - y) }, data: { value: String(v), name: b.args[0] } });
+      // With two series the colour of a bar is its year, so the focal bar keeps it and gets an outline.
+      if (v && hot && two) marks.push({ t: 'box', role: 'outline', box: { x, y, w: each, h: Math.max(1, H - y) } });
       marks.push(valueMark(style, show(v), x + each / 2, y - 8, { anchor: 'middle', focal: hot })); if (hot) notes.push({ line: b.line, at: { x, y: y - 8 - style.text.value.size, w: each, h: 8 + style.text.value.size } }); });
     lines = Math.max(lines, category(style, marks, b, mid, pitch, focal)); });
   const legend: LegendEntry[] = two ? two.map((text, k) => ({ box: 'column', level: k, text })) : [];
@@ -38,7 +40,7 @@ export function stackedBar(m: Model, style: Style): Drawing {
   // Each name is at the height of its part in the last bar.
   let run = 0; const last = values.at(-1)!, want = last.map(v => { run += v; return H - at(run - v / 2); }), text = names(style, parts, 160), ys = spread(want, text.height + 4, text.height / 2, H - text.height / 2), x0 = 8 + pitch * (bars.length - 0.5) + w / 2 + 6, x1 = W + 8;
   parts.forEach((_, k) => { const a = r2(want[k]), b = r2(ys[k]), points = Math.abs(a - b) < 1 ? [{ x: x0, y: a }, { x: x1, y: a }] : [{ x: x0, y: a }, { x: x1 - 8, y: a }, { x: x1 - 8, y: b }, { x: x1, y: b }];
-    marks.push({ t: 'line', role: 'rule', points }, ...textLines(style, text.lines[k], x1 + 6, points.at(-1)!.y)); });
+    marks.push({ t: 'line', role: 'whisker', points }, ...textLines(style, text.lines[k], x1 + 6, points.at(-1)!.y)); });
   return { marks, area: { x: -axis.left, y: -axis.head, w: axis.left + x1 + 6 + text.width, h: axis.head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend: [], warnings: tooSmall(hidden) };
 }
 

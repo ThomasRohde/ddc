@@ -26,7 +26,7 @@ export function mindmap(m: Model, style: Style): Drawing {
     const at = (d: number) => cw / 2 + COL * (d + 1) + wide.slice(0, d).reduce((a, w) => a + w + 14, 0);
     const draw = (n: Node, top: number): number => {
       let next = top + (n.tall - n.kids.reduce((a, k) => a + k.tall, 0)) / 2; const ys = n.kids.map(k => { const y = draw(k, next); next += k.tall; return y; }), y = ys.length ? (ys[0] + ys.at(-1)!) / 2 : top + n.tall / 2;
-      const x = side * at(n.d), focal = isFocal(n.x), box: Box = { x: side > 0 ? x + 6 : x - 6 - n.w, y: y - n.h / 2, w: n.w, h: n.h }; if (focal) notes.push({ line: n.x.line, at: box });
+      const x = side * at(n.d), focal = isFocal(n.x), box: Box = { x: side > 0 ? x + 6 : x - 6 - n.w, y: y - n.h / 2, w: n.w, h: n.h }; if (focal) notes.push({ line: n.x.line, at: box, side: 'under' });
       marks.push(...block(style, role(n.d), n.text, x + side * 6, box.y, { anchor: side > 0 ? 'start' : 'end', focal }));
       if (ys.length) lines.push(...stems(x + side * (n.w + 11), y, side * at(n.d + 1), 3.6, 2.2, n.kids.map((k, i) => ({ y: ys[i], hot: k.hot }))));
       area.l = Math.min(area.l, box.x - 4); area.r = Math.max(area.r, box.x + box.w + 4); area.t = Math.min(area.t, box.y - 4); area.b = Math.max(area.b, box.y + box.h + 4); return y;

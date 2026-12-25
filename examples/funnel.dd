@@ -4,5 +4,5 @@ unit "users"
 
 stage "Visit" 10000
 stage "Start form" 4200
-stage "Verify email" 1300 focal "Two of three stop here"
+stage "Verify email" 1300 focal "Two of three stop before this"
 stage "First payment" 900

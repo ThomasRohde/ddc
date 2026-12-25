@@ -45,7 +45,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
     heads.set(key, name = `${id}-arrow${heads.size || ''}`); return name;
   };
   const start = (name: string) => { starts.add(name); return name; };
-  const shape = (b: Box, look: BoxLook, radius: number, extra: string, covers: boolean): string => {
+  const shape = (b: Box, look: BoxLook, radius: number, extra: string, covers: boolean, upper = false): string => {
     const paint = attrs({ fill: c(look.fill), stroke: look.stroke === 'none' ? undefined : c(look.stroke), 'stroke-width': look.stroke === 'none' ? undefined : look.width ?? 1, 'stroke-dasharray': look.dash });
     const mask = covers && (look.fill.includes('@') || look.fill === 'none');
     const draw = (p: string) => {
@@ -54,6 +54,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
       if (kind === 'cut') { const r = Math.min(10, h / 4); return `<path d="M ${n(x + r)},${n(y)} H ${n(x + w)} V ${n(y + h - r)} L ${n(x + w - r)},${n(y + h)} H ${n(x)} V ${n(y + r)} Z"${p}/>`; }
       if (kind === 'diamond') return `<path d="M ${n(x + w / 2)},${n(y)} L ${n(x + w)},${n(y + h / 2)} L ${n(x + w / 2)},${n(y + h)} L ${n(x)},${n(y + h / 2)} Z"${p}/>`;
       if (kind === 'chevron') { const r = chevron(b); return `<path d="M ${n(x)},${n(y)} H ${n(x + w - r)} L ${n(x + w)},${n(y + h / 2)} L ${n(x + w - r)},${n(y + h)} H ${n(x)} L ${n(x + r)},${n(y + h / 2)} Z"${p}/>`; }
+      if (upper && radius) { const r = radius; return `<path d="M ${n(x)},${n(y + h)} V ${n(y + r)} A ${r},${r} 0 0 1 ${n(x + r)},${n(y)} H ${n(x + w - r)} A ${r},${r} 0 0 1 ${n(x + w)},${n(y + r)} V ${n(y + h)} Z"${p}/>`; }
       return `<rect${attrs({ x, y, width: w, height: h, rx: kind === 'pill' ? h / 2 : radius || undefined })}${p}/>`;
     };
     return (mask ? draw(` fill="${c('paper')}"`) : '') + draw(paint + extra);
@@ -62,7 +63,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
   const box = (m: BoxMark) => {
     const look = m.area ? { ...style.boxes.bar, fill: areaLook(style, { role: m.area.area, focal: m.area.focal, tone: m.area.tone, series: m.area.series }).fill, stroke: 'none' } : boxLook(style, m.role, m.focal, m.optional, m.level), b = m.box;
     const radius = Math.min(look.radius ?? style.shape.radius, b.w / 2, b.h / 4);
-    let s = shape(b, look, radius, data(m.data), hides(m));
+    let s = shape(b, look, radius, data(m.data), hides(m), m.upper);
     if (m.name) {
       const sub = m.sub ?? [], nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), total = m.name.length * nh + (sub.length ? 5 + sub.length * sh : 0);
       const { start, room, down = 0, icon: sign } = lead(style, m), x = start ? b.x + style.node.pad + room : b.x + b.w / 2, anchor = start ? 'start' : 'middle';

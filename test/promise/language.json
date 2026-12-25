@@ -2950,6 +2950,12 @@
      ]
     },
     {
+     "p": "x text",
+     "in": [
+      ""
+     ]
+    },
+    {
      "p": "columns texts",
      "in": [
       ""
@@ -2973,6 +2979,13 @@
       "unit"
      ],
      "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "x"
+     ],
+     "min": 0,
      "max": 1
     },
     {
@@ -3552,13 +3565,13 @@
   "quadrant": {
    "stmts": [
     {
-     "p": "x text text",
+     "p": "x text text text?",
      "in": [
       ""
      ]
     },
     {
-     "p": "y text text",
+     "p": "y text text text?",
      "in": [
       ""
      ]
@@ -3644,7 +3657,7 @@
   "exploded": {
    "stmts": [
     {
-     "p": "part text text? size:num,num,num [level:num] [corner:num] {round focal}",
+     "p": "part text text? size:num,num,num [level:num] [corner:num] {round hollow focal}",
      "in": [
       ""
      ]

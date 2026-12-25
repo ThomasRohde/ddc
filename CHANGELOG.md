@@ -2,7 +2,21 @@
 
 ## 1.0.0-rc.1
 
-This is a test version of 1.0.0. The program is the same as 0.5.0. To try it, write `npm install -g diagram-design-compiler@next`.
+This is a test version of 1.0.0. To try it, write `npm install -g diagram-design-compiler@next`.
+
+An inspection of all example drawings found faults, and this version corrects them. The language is the same, with three new optional parts. A correct text from version 0.5.0 is still correct, but these drawings are different:
+
+- **Tables** (`db-schema`, `er`, `uml-class`, `medallion`): the title of a table has round corners only at the top.
+- **marimekko**: each part has its name, so the reader does not need to compare colours.
+- **bar** with two series: the focal bar keeps the colour of its series, and gets an outline.
+- **sequence**: in an `alt`, an item is not active between its answer and the start of the second case.
+- **architecture**: a private endpoint looks different from a service. **architecture-delta**: a new arrow is thicker.
+- **arc-diagram**: each arc has an arrowhead. **sbgn**: the sign for a process in the legend is neutral.
+- **Legends**: `comparison` shows the five circles, `box-plot` says that its line is without the outliers, and `schedule-network` explains its numbers.
+- **The reason of `focal`** stays away from an arrow that leaves the box. In `mindmap`, `scatter` and `beeswarm` it is not on the same line as the name.
+- **axonometric-plan**: the name of a room stays in the room, if there is space. **radar**: fewer numbers of the scale are missing.
+- **New**: `hollow` for a part in `exploded`, `x "minutes"` in `ridgeline`, and a third text for the name of an axis in `quadrant`.
+- **Examples**: some texts said something that the drawing did not show. They are correct now.
 
 If nobody finds a fault, this becomes version 1.0.0. Then a correct text stays correct in all versions 1.x: see [What stays the same](https://github.com/ThomasRohde/ddc/blob/main/docs/PROMISE.md). Please [report a fault](https://github.com/ThomasRohde/ddc/issues/new/choose), also a small one.
 

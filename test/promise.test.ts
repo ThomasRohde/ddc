@@ -23,7 +23,8 @@ test('the test of the language finds a change that breaks a file', () => {
   assert.match(change(l => { l.types.architecture.link = '[text] {async focal return}'; }), /"peering" is not there/);
   assert.match(change(l => { l.types.swimlane.limits![0].max = 5; }), /limit for lane is smaller/);
   assert.match(change(l => { l.types.kanban.stmts.find(s => s.p.startsWith('card'))!.in = ['']; }), /"card" is not permitted in "column"/);
-  assert.equal(change(l => { l.types.steps.stmts[0].p += ' [owner:text]'; l.types.steps.limits![0].max = 99; l.types.steps.stmts.push({ p: 'note text', in: [''] }); }), '');
+  assert.equal(change(l => { l.types.steps.stmts[0].p += ' [owner:text]'; l.types.steps.limits![0].max = 99; l.types.steps.stmts.push({ p: 'note text', in: [''] }); l.types.steps.limits!.push({ of: ['note'], max: 1 }); }), '');
+  assert.match(change(l => { l.types.steps.stmts.push({ p: 'note text', in: [''] }); l.types.steps.limits!.push({ of: ['note'], min: 1, max: 1 }); }), /needs more note/);
 });
 test('texts from earlier versions are correct, and each one gives a drawing', () => {
   assert.equal(texts.length >= 74, true);

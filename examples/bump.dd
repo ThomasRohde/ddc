@@ -1,5 +1,5 @@
-bump "Most used packages"
-about "Zod moved from rank 4 to rank 1."
+bump "Most downloaded packages"
+about "Rank by downloads in each quarter. Zod moved from rank 4 to rank 1."
 columns "Q1" "Q2" "Q3" "Q4"
 
 series "react" 1 1 2 2

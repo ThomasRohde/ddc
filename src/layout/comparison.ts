@@ -1,15 +1,9 @@
 import type { Model } from '../language/check.ts';
-import { snap, type Mark, type Pt } from '../scene.ts';
+import { snap, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, longest, type Drawing, type LegendEntry } from './common.ts';
+import { ball } from './symbol.ts';
 import { word } from '../words.ts';
-
-/** A Harvey ball: a circle that is filled from 0 to 4 quarters, clockwise from the top. */
-export function ball(at: Pt, r: number, quarters: number, focal: boolean): Mark[] {
-  const marks: Mark[] = [{ t: 'circle', role: quarters === 4 ? 'dot' : 'ring', at, r, focal, data: { score: String(quarters) } }], a = (quarters - 1) * Math.PI / 2;
-  if (quarters % 4) marks.push({ t: 'area', role: 'dot', focal, path: [['M', at.x, at.y], ['L', at.x, at.y - r], ['A', r, r, 0, quarters > 2 ? 1 : 0, 1, at.x + Math.round(r * Math.cos(a)), at.y + Math.round(r * Math.sin(a))], ['Z']] });
-  return marks;
-}
 
 export function comparison(m: Model, style: Style): Drawing {
   const options = items(m, 'option'), rows = items(m, 'criterion'), nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), rh = lineHeight(style, 'row'), R = 10, PAD = 12;
@@ -27,6 +21,6 @@ export function comparison(m: Model, style: Style): Drawing {
     r.args[2].forEach((v: number, i: number) => marks.push(...ball({ x: i * W + W / 2, y: y + h / 2 }, R, v, isFocal(options[i])))); y += h;
   });
   line('axis');
-  const legend: LegendEntry[] = [{ chip: '\u25cf', text: word(style, 'Meets the need') }, { chip: '\u25cb', text: word(style, 'Does not meet the need') }]; if (options.some(isFocal)) legend.push({ box: 'focus', focal: true, text: word(style, 'Our choice') });
+  const legend: LegendEntry[] = [{ balls: R, low: word(style, 'Does not meet the need'), text: word(style, 'Meets the need') }]; if (options.some(isFocal)) legend.push({ box: 'focus', focal: true, text: word(style, 'Our choice') });
   return { marks, area: { x: left, y: 0, w: right - left, h: bottom + 8 }, legend, notes };
 }
