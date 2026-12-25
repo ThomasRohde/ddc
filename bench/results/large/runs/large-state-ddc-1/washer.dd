@@ -1,0 +1,19 @@
+state "Washing machine: two faults lead to Error"
+about "A washing machine goes from Idle through Filling, Washing and Spinning to Done, and a fault in Filling or Spinning leads to Error until somebody presses reset."
+
+state idle "Idle" initial
+state filling "Filling"
+state washing "Washing"
+state spinning "Spinning"
+state done "Done"
+state error "Error" focal "Only a reset leaves this state"
+
+idle -> filling "press start"
+filling -> washing "water is in"
+washing -> spinning
+spinning -> done
+done -> idle "open door" return
+filling -> error "no water"
+spinning -> error "load not balanced"
+error -> idle "press reset" return
+main idle -> filling -> washing -> spinning -> done

@@ -1,0 +1,17 @@
+wardley "Taxi company: build or buy the route planner?"
+about "A ride depends on a booking app and a driver, and the route planner moves from custom-built to product, which is the build or buy decision."
+
+component ride "Ride" "User need" visible 0.95 evolution 0.65
+component app "Booking app" visible 0.77 evolution 0.62
+component driver "Driver" visible 0.77 evolution 0.68
+component planner "Route planner" "Build or buy?" visible 0.5 evolution 0.42 to 0.65
+component pay "Payment" visible 0.55 evolution 0.87
+component map "Map service" visible 0.28 evolution 0.75
+component cloud "Cloud servers" visible 0.1 evolution 0.9
+
+ride -> app
+ride -> driver
+app -> planner
+app -> pay
+planner -> map
+planner -> cloud

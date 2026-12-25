@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxi company: build or buy the route planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Wardley map</p>
+    <h1>Taxi company: build or buy the route planner</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Taxi company: build or buy the route planner</title>
+        <desc id="out-desc">A Ride needs a Booking app and a Driver; the Booking app needs Payment and a Route planner, which is moving from custom-built to product and rests on a Map service and Cloud servers.</desc>
+        <defs>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+
+        <!-- Axes and evolution bands -->
+        <line x1="120" y1="60" x2="120" y2="480" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <line x1="120" y1="480" x2="920" y2="480" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <line x1="320" y1="60" x2="320" y2="480" stroke="rgba(45,49,66,0.10)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <line x1="520" y1="60" x2="520" y2="480" stroke="rgba(45,49,66,0.10)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <line x1="720" y1="60" x2="720" y2="480" stroke="rgba(45,49,66,0.10)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="220" y="496" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">GENESIS</text>
+        <text x="420" y="496" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CUSTOM-BUILT</text>
+        <text x="620" y="496" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PRODUCT</text>
+        <text x="820" y="496" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">COMMODITY</text>
+        <text x="108" y="64" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">VISIBLE TO</text>
+        <text x="108" y="76" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">THE USER</text>
+        <text x="108" y="480" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">INVISIBLE</text>
+
+        <!-- Dependency links: straight by design, position is the data -->
+        <line x1="620" y1="104" x2="580" y2="184" stroke="#4f5d75" stroke-width="0.8"/>
+        <line x1="620" y1="104" x2="680" y2="184" stroke="#4f5d75" stroke-width="0.8"/>
+        <line x1="580" y1="184" x2="420" y2="280" stroke="#4f5d75" stroke-width="0.8"/>
+        <line x1="580" y1="184" x2="820" y2="264" stroke="#4f5d75" stroke-width="0.8"/>
+        <line x1="420" y1="280" x2="720" y2="360" stroke="#4f5d75" stroke-width="0.8"/>
+        <line x1="420" y1="280" x2="820" y2="440" stroke="#4f5d75" stroke-width="0.8"/>
+
+        <!-- Movement: custom-built to product -->
+        <line x1="428" y1="280" x2="580" y2="280" stroke="#bf4520" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+
+        <!-- Components -->
+        <circle cx="620" cy="104" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <circle cx="580" cy="184" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <circle cx="680" cy="184" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <circle cx="420" cy="280" r="6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.5"/>
+        <circle cx="420" cy="280" r="6" fill="rgba(191,69,32,0.08)"/>
+        <circle cx="820" cy="264" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <circle cx="720" cy="360" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <circle cx="820" cy="440" r="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="636" y="100" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Ride</text>
+        <text x="568" y="180" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Booking app</text>
+        <text x="692" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Driver</text>
+        <text x="404" y="280" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Route planner</text>
+        <text x="832" y="268" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Payment</text>
+        <text x="732" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Map service</text>
+        <text x="832" y="444" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Cloud servers</text>
+        <text x="636" y="112" fill="#4f5d75" font-size="9" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">User need</text>
+        <text x="404" y="292" fill="#4f5d75" font-size="9" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Build or buy?</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="528" x2="920" y2="528" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="560" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+        <circle cx="128" cy="557" r="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="140" y="560" fill="#4f5d75" font-size="9" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Component</text>
+        <line x1="220" y1="557" x2="248" y2="557" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="256" y="560" fill="#4f5d75" font-size="9" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Depends on</text>
+        <circle cx="340" cy="557" r="4" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.5"/>
+        <circle cx="340" cy="557" r="4" fill="rgba(191,69,32,0.08)"/>
+        <line x1="348" y1="557" x2="376" y2="557" stroke="#bf4520" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+        <text x="384" y="560" fill="#4f5d75" font-size="9" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Evolving</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

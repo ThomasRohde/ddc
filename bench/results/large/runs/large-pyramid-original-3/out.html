@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to stay healthy at a desk job</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Five habits, ranked by importance</p>
+    <h1>How to stay healthy at a desk job</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">How to stay healthy at a desk job</title>
+        <desc id="out-desc">Five desk-job health habits ranked from most to least important: sleep at the base, then move each hour (what most people forget), good light, good chair, and special keyboard at the top.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Importance axis -->
+        <line x1="40" y1="40" x2="40" y2="392" stroke="#4f5d75" stroke-width="1"/>
+        <polygon points="36,390 44,390 40,400" fill="#4f5d75"/>
+        <text x="52" y="48" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', monospace" letter-spacing="0.18em">MORE IMPORTANT ↓</text>
+
+        <!-- Layers; focal layer last so its outline stays whole -->
+        <polygon points="480,40 560,112 400,112" fill="#ececec" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="480" y="103" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Special keyboard</text>
+        <polygon points="400,112 560,112 640,184 320,184" fill="#ececec" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="480" y="152" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Good chair</text>
+        <polygon points="320,184 640,184 720,256 240,256" fill="#ececec" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="480" y="224" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Good light</text>
+        <polygon points="160,328 800,328 880,400 80,400" fill="#ececec" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="480" y="368" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Sleep</text>
+        <polygon points="240,256 720,256 800,328 160,328" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="480" y="296" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Move each hour</text>
+
+        <!-- Callout -->
+        <text x="936" y="216" fill="#bf4520" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">what most people forget</text>
+        <path d="M 868 228 Q 860 292 764 292" fill="none" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="760" cy="292" r="2" fill="#bf4520"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

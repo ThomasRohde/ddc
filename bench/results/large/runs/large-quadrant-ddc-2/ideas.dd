@@ -1,0 +1,10 @@
+quadrant "Ideas for our shop"
+about "Five ideas for the shop, placed by effort and by value for the customer; longer opening hours come first."
+x "Low effort" "High effort"
+y "Low customer value" "High customer value"
+
+item "Longer opening hours" x 0.15 y 0.87 focal "We do this first"
+item "Gift cards" x 0.2 y 0.6
+item "New web shop" x 0.85 y 0.87
+item "Bigger car park" x 0.85 y 0.15
+item "New uniforms" x 0.3 y 0.15

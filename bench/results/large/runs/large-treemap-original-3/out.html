@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canteen waste · Treemap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Canteen waste · kg in one week</p>
+    <h1>Bread is 54 kg of the 200 kg our canteen wastes in a week</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Bread is 54 kg of the 200 kg our canteen wastes in a week</title>
+        <desc id="out-desc">Treemap of one week of canteen waste, 200 kg in total: vegetables 86 kg, bread 54 kg, meat 28 kg, paper 20 kg and plastic 12 kg; bread is highlighted as the easiest to save.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Vegetables -->
+        <rect x="40" y="40" width="392" height="380" rx="2" fill="#f5f5f5"/>
+        <rect x="40" y="40" width="392" height="380" rx="2" data-share="43" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="56" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Vegetables</text>
+        <text x="56" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">86 kg · 43%</text>
+
+        <!-- Bread -->
+        <rect x="436" y="40" width="244" height="380" rx="2" fill="#f5f5f5"/>
+        <rect x="436" y="40" width="244" height="380" rx="2" data-share="27" fill="rgba(191,69,32,0.16)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="452" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Bread</text>
+        <text x="452" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">54 kg · 27%</text>
+        <text x="452" y="116" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">The easiest to save</text>
+
+        <!-- Meat -->
+        <rect x="684" y="40" width="272" height="172" rx="2" fill="#f5f5f5"/>
+        <rect x="684" y="40" width="272" height="172" rx="2" data-share="14" fill="rgba(45,49,66,0.13)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="700" y="68" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Meat</text>
+        <text x="700" y="88" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">28 kg · 14%</text>
+
+        <!-- Paper -->
+        <rect x="684" y="216" width="168" height="204" rx="2" fill="#f5f5f5"/>
+        <rect x="684" y="216" width="168" height="204" rx="2" data-share="10" fill="rgba(45,49,66,0.10)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="700" y="244" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Paper</text>
+        <text x="700" y="264" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">20 kg · 10%</text>
+
+        <!-- Plastic -->
+        <rect x="856" y="216" width="100" height="204" rx="2" fill="#f5f5f5"/>
+        <rect x="856" y="216" width="100" height="204" rx="2" data-share="6" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="872" y="244" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Plastic</text>
+        <text x="872" y="264" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">12 kg · 6%</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="452" x2="956" y2="452" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="472" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <text x="956" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="end">AREA = KG OF WASTE · ONE WEEK · 200 KG TOTAL</text>
+        <rect x="40" y="484" width="16" height="12" rx="2" fill="rgba(191,69,32,0.16)" stroke="#bf4520" stroke-width="1"/>
+        <text x="64" y="494" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Bread, the focus</text>
+        <rect x="200" y="484" width="16" height="12" rx="2" fill="rgba(45,49,66,0.16)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="224" y="494" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Other waste · stronger contrast is larger</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The print branch ships in v1.2 · Git graph</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--font-sans); background:var(--color-paper); color:var(--color-ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 2rem; }
+    .frame { max-width:1160px; width:100%; min-width:0; }
+    .eyebrow { font-family:var(--font-mono); font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--color-muted); margin-bottom:.5rem; }
+    h1 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.4vw + .75rem,2rem); font-weight:400; letter-spacing:-.02em; line-height:1.15; margin-bottom:1.5rem; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:928px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Git graph</p>
+    <h1>The print branch ships in v1.2</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 928 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">The print branch ships in v1.2</title>
+        <desc id="out-desc">Main has First page and Menu; search (Search box) and print (Print view, Print button) both branch after Menu, search merges into main first, print merges second and is tagged v1.2, and New colours follows on main.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <g aria-hidden="true" stroke="#4f5d75" stroke-width="1.5" fill="none">
+          <line data-lane="search" data-y="96" x1="440" y1="96" x2="440" y2="96"/>
+          <line data-lane="main" data-y="216" x1="200" y1="216" x2="800" y2="216"/>
+          <line data-lane="print" data-y="336" x1="440" y1="336" x2="560" y2="336"/>
+        </g>
+
+        <g fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-linejoin="round">
+          <path data-from="first-page" data-to="menu" d="M 200,216 H 320"/>
+          <path data-from="menu" data-to="merge-search" d="M 320,216 H 560"/>
+          <path data-from="merge-search" data-to="merge-print" d="M 560,216 H 680"/>
+          <path data-from="merge-print" data-to="new-colours" d="M 680,216 H 800"/>
+          <path data-from="menu" data-to="search-box" d="M 320,216 V 96 H 440"/>
+          <path data-from="search-box" data-to="merge-search" d="M 440,96 H 560 V 216"/>
+        </g>
+        <g fill="none" stroke="#2d3142" stroke-width="3" stroke-linejoin="round">
+          <path data-from="menu" data-to="print-view" d="M 320,216 V 336 H 440"/>
+          <path data-from="print-view" data-to="print-button" d="M 440,336 H 560"/>
+          <path data-from="print-button" data-to="merge-print" d="M 560,336 H 680 V 216"/>
+        </g>
+
+        <g aria-hidden="true" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5">
+          <circle cx="560" cy="216" r="12"/>
+          <circle cx="680" cy="216" r="12"/>
+        </g>
+        <g fill="#2d3142">
+          <circle data-commit="first-page" data-lane="main" data-column="0" cx="200" cy="216" r="8" fill="#2d3142"/>
+          <circle data-commit="menu" data-lane="main" data-column="1" cx="320" cy="216" r="8" fill="#2d3142"/>
+          <circle data-commit="search-box" data-lane="search" data-column="2" cx="440" cy="96" r="8" fill="#2d3142"/>
+          <circle data-commit="print-view" data-lane="print" data-column="2" cx="440" cy="336" r="8" fill="#bf4520"/>
+          <circle data-commit="print-button" data-lane="print" data-column="3" cx="560" cy="336" r="8" fill="#bf4520"/>
+          <circle data-commit="merge-search" data-lane="main" data-column="3" data-kind="merge" cx="560" cy="216" r="8" fill="#2d3142"/>
+          <circle data-commit="merge-print" data-lane="main" data-column="4" data-kind="merge" cx="680" cy="216" r="8" fill="#2d3142"/>
+          <circle data-commit="new-colours" data-lane="main" data-column="5" cx="800" cy="216" r="8" fill="#2d3142"/>
+        </g>
+
+        <g font-family="'Geist Mono', monospace" font-size="11" font-weight="500" fill="#4f5d75">
+          <text data-lane="search" x="40" y="100">search</text>
+          <text data-lane="main" x="40" y="220">main</text>
+          <text data-lane="print" x="40" y="340" font-weight="600" fill="#2d3142">print</text>
+        </g>
+
+        <g font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#2d3142">
+          <text x="200" y="244" text-anchor="middle">First page</text>
+          <text x="332" y="244">Menu</text>
+          <text x="440" y="76" text-anchor="middle">Search box</text>
+          <text x="440" y="364" text-anchor="middle">Print view</text>
+          <text x="560" y="364" text-anchor="middle">Print button</text>
+          <text x="792" y="244">New colours</text>
+        </g>
+        <g font-family="'Geist', sans-serif" font-size="11" fill="#4f5d75">
+          <text x="560" y="244" text-anchor="middle">merge search</text>
+          <text x="692" y="244">merge print</text>
+        </g>
+
+        <rect x="652" y="168" width="56" height="24" rx="4" fill="#f5f5f5" stroke="#2d3142"/>
+        <text data-tag="v1.2" data-commit="merge-print" x="680" y="184" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">v1.2</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

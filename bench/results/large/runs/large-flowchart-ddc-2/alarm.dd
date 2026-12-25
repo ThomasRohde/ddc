@@ -1,0 +1,30 @@
+flowchart "What to do when a smoke alarm sounds"
+about "If you see smoke or fire, leave the house and call the fire service; if not, check the battery, clean the alarm, or replace it."
+
+start sounds "Alarm sounds"
+decision smoke "Smoke or fire?"
+step leave "Leave the house" focal "People get out before the call"
+step call "Call the fire service"
+decision battery "Battery low?"
+step change "Change the battery"
+step clean "Clean the alarm"
+decision again "Sounds again?"
+step replace "Replace the alarm"
+end out "End"
+end done "End"
+
+sounds -> smoke
+smoke -> leave "YES"
+leave -> call
+call -> out
+smoke -> battery "NO"
+battery -> change "YES"
+change -> done
+battery -> clean "NO"
+clean -> again
+again -> replace "YES"
+replace -> done
+again -> done "NO"
+
+main sounds -> smoke -> battery -> clean -> again -> done
+rank call clean change

@@ -1,0 +1,15 @@
+event-modeling "Reserve a table in a restaurant"
+about "Guests reserve a table, arrive and pay; each stage has a command, an event and a view."
+
+stage "Reserve"
+  command "Reserve table"
+  event "Table reserved" focal
+  view "Evening plan"
+stage "Arrive"
+  command "Seat guests"
+  event "Guests seated"
+  view "Table map"
+stage "Pay"
+  command "Take payment"
+  event "Bill paid"
+  view "Day total"

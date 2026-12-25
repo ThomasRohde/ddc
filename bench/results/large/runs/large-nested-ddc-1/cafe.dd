@@ -1,0 +1,7 @@
+nested "The law that applies to a cafe"
+about "Cafe rules are inside the City rules, which are inside the National law, which is inside the European law. The City rules decide the opening hours."
+
+level "European law"
+  level "National law"
+    level "City rules" focal "Decide the opening hours"
+      level "Cafe rules"

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The law that applies to a cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Nested · Cafe law</p>
+    <h1>The law that applies to a cafe</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">The law that applies to a cafe</title>
+        <desc id="out-desc">Cafe rules sit inside City rules, City rules inside National law, and National law inside European law; the City rules decide the opening hours.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Levels, outer to inner: inset 40 at the sides and bottom, 64 at the top -->
+        <rect x="40" y="36" width="880" height="392" rx="8" fill="rgba(45,49,66,0.015)" stroke="rgba(45,49,66,0.60)" stroke-width="1"/>
+        <rect x="80" y="100" width="800" height="288" rx="8" fill="rgba(45,49,66,0.025)" stroke="rgba(45,49,66,0.75)" stroke-width="1"/>
+        <rect x="120" y="164" width="720" height="184" rx="8" fill="#f5f5f5"/>
+        <rect x="120" y="164" width="720" height="184" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+        <rect x="160" y="228" width="640" height="80" rx="8" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+
+        <!-- Level labels on masks over the top borders -->
+        <g font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">
+          <rect x="56" y="28" width="92" height="16" fill="#f5f5f5"/>
+          <text x="64" y="40" fill="#4f5d75">European law</text>
+          <rect x="96" y="92" width="88" height="16" fill="#f5f5f5"/>
+          <text x="104" y="104" fill="#4f5d75">National law</text>
+          <rect x="136" y="156" width="72" height="16" fill="#f5f5f5"/>
+          <text x="144" y="168" fill="#bf4520">City rules</text>
+          <text x="480" y="272" fill="#2d3142" text-anchor="middle">Cafe rules</text>
+        </g>
+        <text x="144" y="204" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Decide the opening hours</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

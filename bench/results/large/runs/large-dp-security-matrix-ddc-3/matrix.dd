@@ -1,0 +1,28 @@
+dp-security-matrix "DP security matrix"
+about "Four roles and their access to four data sets. Only the Doctor can read patient names, which are the sensitive part."
+
+role eng "Engineer"
+role ana "Analyst"
+role doc "Doctor"
+role aud "Auditor"
+
+component "Raw data"
+  access eng rw
+  access ana none
+  access doc none
+  access aud none
+component "Clean data"
+  access eng rw
+  access ana read
+  access doc none
+  access aud read
+component "Patient names"
+  access eng none
+  access ana none
+  access doc read focal "Patient names are sensitive"
+  access aud none
+component "Access log"
+  access eng read
+  access ana none
+  access doc none
+  access aud read

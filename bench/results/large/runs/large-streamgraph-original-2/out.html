@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Older people bring most of the pool’s growth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Swimming pool visitors · 2019 to 2025</p>
+    <h1>Older people bring most of the pool’s growth</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Older people bring most of the pool’s growth</title>
+        <desc id="out-desc">Streamgraph of swimming pool visitors in thousands, 2019 to 2025: older people rise from 9 to 24, which is 15 of the 22 thousand visitors gained in total, while children, adults and clubs end close to their 2019 levels after the 2020 low.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <path data-layer="Older people" data-values="9,2,4,9,13,18,24" d="M 80 89.5 C 104.44 105.25, 177.78 172.75, 226.67 184 C 275.56 195.25, 324.44 169.75, 373.33 157 C 422.22 144.25, 471.11 119.25, 520 107.5 C 568.89 95.75, 617.78 92.75, 666.67 86.5 C 715.56 80.25, 764.44 75, 813.33 70 C 862.22 65, 935.56 58.75, 960 56.5 L 960 128.5 C 935.56 127.75, 862.22 124.5, 813.33 124 C 764.44 123.5, 715.56 123.75, 666.67 125.5 C 617.78 127.25, 568.89 127.25, 520 134.5 C 471.11 141.75, 422.22 159.75, 373.33 169 C 324.44 178.25, 275.56 198.75, 226.67 190 C 177.78 181.25, 104.44 128.75, 80 116.5 Z" fill="#bf4520" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Adults" data-values="42,15,22,35,38,40,41" d="M 80 116.5 C 104.44 128.75, 177.78 181.25, 226.67 190 C 275.56 198.75, 324.44 178.25, 373.33 169 C 422.22 159.75, 471.11 141.75, 520 134.5 C 568.89 127.25, 617.78 127.25, 666.67 125.5 C 715.56 123.75, 764.44 123.5, 813.33 124 C 862.22 124.5, 935.56 127.75, 960 128.5 L 960 251.5 C 935.56 250.25, 862.22 246, 813.33 244 C 764.44 242, 715.56 240.25, 666.67 239.5 C 617.78 238.75, 568.89 240.25, 520 239.5 C 471.11 238.75, 422.22 235.75, 373.33 235 C 324.44 234.25, 275.56 233.75, 226.67 235 C 177.78 236.25, 104.44 241.25, 80 242.5 Z" fill="rgba(45,49,66,0.78)" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Children" data-values="30,12,18,27,31,33,34" d="M 80 242.5 C 104.44 241.25, 177.78 236.25, 226.67 235 C 275.56 233.75, 324.44 234.25, 373.33 235 C 422.22 235.75, 471.11 238.75, 520 239.5 C 568.89 240.25, 617.78 238.75, 666.67 239.5 C 715.56 240.25, 764.44 242, 813.33 244 C 862.22 246, 935.56 250.25, 960 251.5 L 960 353.5 C 935.56 351.75, 862.22 346.5, 813.33 343 C 764.44 339.5, 715.56 336.25, 666.67 332.5 C 617.78 328.75, 568.89 327.75, 520 320.5 C 471.11 313.25, 422.22 297.25, 373.33 289 C 324.44 280.75, 275.56 263.75, 226.67 271 C 177.78 278.25, 104.44 322.25, 80 332.5 Z" fill="rgba(45,49,66,0.60)" stroke="#f5f5f5" stroke-width="1"/>
+        <path data-layer="Clubs" data-values="14,3,6,12,15,17,18" d="M 80 332.5 C 104.44 322.25, 177.78 278.25, 226.67 271 C 275.56 263.75, 324.44 280.75, 373.33 289 C 422.22 297.25, 471.11 313.25, 520 320.5 C 568.89 327.75, 617.78 328.75, 666.67 332.5 C 715.56 336.25, 764.44 339.5, 813.33 343 C 862.22 346.5, 935.56 351.75, 960 353.5 L 960 407.5 C 935.56 405.25, 862.22 399, 813.33 394 C 764.44 389, 715.56 383.75, 666.67 377.5 C 617.78 371.25, 568.89 368.25, 520 356.5 C 471.11 344.75, 422.22 319.75, 373.33 307 C 324.44 294.25, 275.56 268.75, 226.67 280 C 177.78 291.25, 104.44 358.75, 80 374.5 Z" fill="rgba(45,49,66,0.42)" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="80" y="28" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em" text-anchor="start">THOUSANDS OF VISITORS PER YEAR</text>
+        <line x1="960" y1="36" x2="960" y2="52" stroke="#4f5d75" stroke-width="1"/>
+        <text x="960" y="28" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em" text-anchor="end">OLDER PEOPLE: 9 IN 2019, 24 IN 2025</text>
+        <text data-period="2019" data-index="0" x="80" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2019</text>
+        <text data-period="2020" data-index="1" x="226.67" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2020</text>
+        <text data-period="2021" data-index="2" x="373.33" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2021</text>
+        <text data-period="2022" data-index="3" x="520" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2022</text>
+        <text data-period="2023" data-index="4" x="666.67" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2023</text>
+        <text data-period="2024" data-index="5" x="813.33" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2024</text>
+        <text data-period="2025" data-index="6" x="960" y="440" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="middle">2025</text>
+        <line x1="40" y1="464" x2="960" y2="464" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="40" y="484" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em" text-anchor="start">LEGEND · SEVEN-YEAR TOTALS</text>
+        <text x="960" y="484" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em" text-anchor="end">YEARLY BUCKETS · SYMMETRIC BASELINE · FULL HEIGHT = YEARLY TOTAL: 95 IN 2019, 117 IN 2025</text>
+        <rect x="40" y="504" width="16" height="8" fill="#bf4520"/>
+        <text data-layer="Older people" data-total="79" x="64" y="512" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Older people · 79 thousand</text>
+        <rect x="320" y="504" width="16" height="8" fill="rgba(45,49,66,0.78)"/>
+        <text data-layer="Adults" data-total="233" x="344" y="512" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Adults · 233 thousand</text>
+        <rect x="536" y="504" width="16" height="8" fill="rgba(45,49,66,0.60)"/>
+        <text data-layer="Children" data-total="185" x="560" y="512" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Children · 185 thousand</text>
+        <rect x="760" y="504" width="16" height="8" fill="rgba(45,49,66,0.42)"/>
+        <text data-layer="Clubs" data-total="85" x="784" y="512" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Clubs · 85 thousand</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

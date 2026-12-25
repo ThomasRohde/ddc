@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports club app · Story map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1032px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Story map</p>
+    <h1>Sports club app</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1032 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Sports club app</title>
+        <desc id="out-desc">Story map of a sports club app with three activities, Join the club, Train and Compete, and one story for each in the first release, which is built now, and in the second release.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- First release band -->
+        <rect x="32" y="120" width="968" height="96" fill="rgba(45,49,66,0.02)"/>
+        <text x="48" y="164" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600">First release</text>
+        <text x="48" y="184" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace">Build now</text>
+        <text x="48" y="300" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Second release</text>
+        <!-- Join the club -->
+        <rect x="160" y="32" width="256" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="288" y="60" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Join the club</text>
+        <text x="288" y="80" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">Activity 1</text>
+        <rect x="160" y="136" width="256" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="176" y="173" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Fill in a form</text>
+        <rect x="160" y="264" width="256" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="176" y="301" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Pay the fee</text>
+        <!-- Train -->
+        <rect x="440" y="32" width="256" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="568" y="60" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Train</text>
+        <text x="568" y="80" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">Activity 2</text>
+        <rect x="440" y="136" width="256" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="456" y="173" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">See the training times</text>
+        <rect x="440" y="264" width="256" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="456" y="301" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Say that you cannot come</text>
+        <!-- Compete -->
+        <rect x="720" y="32" width="256" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="848" y="60" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Compete</text>
+        <text x="848" y="80" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">Activity 3</text>
+        <rect x="720" y="136" width="256" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="736" y="173" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Read the results</text>
+        <rect x="720" y="264" width="256" height="64" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="736" y="301" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Sign up for a match</text>
+        <!-- Release cut: the single accent -->
+        <line x1="32" y1="232" x2="892" y2="232" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="1000" y="236" fill="#bf4520" font-size="12" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.06em">RELEASE CUT</text>
+        <!-- Legend -->
+        <line x1="32" y1="376" x2="1000" y2="376" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="32" y="396" width="20" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="60" y="406" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Activity</text>
+        <rect x="160" y="396" width="20" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="188" y="406" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Story</text>
+        <line x1="288" y1="402" x2="320" y2="402" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="328" y="406" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Release cut: we build the stories above this line now</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

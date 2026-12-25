@@ -1,0 +1,21 @@
+process "How the museum lends a painting"
+about "The Registrar checks the request, the Conservator reports the condition of the painting, the Lawyer makes the contract, and the Carrier takes the painting."
+
+stage request "Request"
+stage condition "Condition"
+stage contract "Contract"
+stage transport "Transport"
+
+lane "Registrar"
+  task check "Check request" at request tool "Loan database" in "Request" out "Loan form"
+lane "Conservator"
+  task examine "Examine painting" at condition tool "Camera" out "Condition report" focal "The condition report protects us"
+lane "Lawyer"
+  task write "Make contract" at contract tool "Word" in "Loan form, condition report" out "Contract"
+lane "Carrier"
+  task take "Take painting" at transport in "Signed contract"
+
+check -> examine
+check -> write "Loan form"
+examine -> write "Report" focal
+write -> take "Contract"

@@ -1,0 +1,11 @@
+org-chart "Museum: nobody is responsible for School visits"
+about "Ida Holm directs the museum with three leads. School visits, under Mia Berg, has no responsible person."
+
+person "Ida Holm" "Director"
+  person "Per Lund" "Collections"
+    person "Sara Vik" "Conservator"
+  person "Mia Berg" "Exhibitions"
+    person "Tom Dahl" "Guide"
+    person "Eva Moe" "Designer"
+    gap "School visits" "Nobody responsible" focal "The gap that we must fill"
+  person "Jan Falk" "Building and safety"

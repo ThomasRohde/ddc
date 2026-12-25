@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferry data platform: one gateway in</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#5a6580;--accent:#bf4520;--accent-tint:rgba(191,69,32,.08);--link:#2e5aa8;--rule:rgba(45,49,66,.12);--side-fill:rgba(79,93,117,.06);--zone-fill:rgba(45,49,66,.025);--zone-stroke:rgba(45,49,66,.32);--sans:'Geist',system-ui,sans-serif;--serif:'Instrument Serif',serif;--mono:'Geist Mono',ui-monospace,monospace}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem}
+.frame{width:100%;max-width:1200px;min-width:0}
+.eyebrow{font:500 .66rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+h1{font:400 1.75rem/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:1.5rem}
+.diagram-container{width:100%;overflow-x:auto}
+svg{width:100%;min-width:1200px;display:block}
+.c{fill:none;stroke:var(--muted);stroke-width:1.2}
+.c.p{stroke:var(--accent);stroke-width:1.4}
+.mask{fill:var(--paper)}
+.lb{fill:var(--soft);font:400 8px var(--mono);letter-spacing:.06em;text-anchor:middle}
+.lb.p{fill:var(--accent)}
+.zone{fill:var(--zone-fill);stroke:var(--zone-stroke)}
+.zl{fill:var(--soft);font:500 8px var(--mono);letter-spacing:.18em;text-anchor:middle}
+.side{fill:var(--side-fill);stroke:var(--soft)}
+.store{fill:#fff;stroke:var(--ink)}
+.focal{fill:var(--accent-tint);stroke:var(--accent);stroke-width:1.2}
+.n{fill:var(--ink);font:600 12px var(--sans);text-anchor:middle}
+.n.big{font-size:14px}
+.call{fill:var(--muted);font:italic 400 14px var(--serif);text-anchor:middle}
+.i{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.lk{fill:var(--muted);font:500 8px var(--mono);letter-spacing:.14em}
+.lt{fill:var(--muted);font:400 9px var(--sans)}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Data platform integration</p>
+<h1>Everything enters the ferry data platform through one gateway</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Ferry data platform: one gateway in</title>
+<desc id="out-desc">The ticket system, ship sensors and weather files reach the platform only through the Ingest gateway, which fills the data lake and then the data warehouse; these serve harbour screens, finance reports and the research group.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--muted)"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--accent)"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--link)"/></marker>
+</defs>
+<rect width="1200" height="420" fill="var(--paper)"/>
+<!-- Layout deviations from the DP formulas: three rows per side at a 112px stride, no footer, zone 600 wide so labels clear its border. -->
+<rect class="zone" x="300" y="24" width="600" height="328" rx="8"/>
+<rect class="mask" x="540" y="16" width="120" height="16" rx="2"/><text class="zl" x="600" y="27">DATA PLATFORM</text>
+
+<line class="c p" x1="200" y1="76" x2="316" y2="76" marker-end="url(#arrow-accent)"/>
+<line class="c p" x1="200" y1="188" x2="316" y2="188" marker-end="url(#arrow-accent)"/>
+<line class="c p" x1="200" y1="300" x2="316" y2="300" marker-end="url(#arrow-accent)"/>
+<line class="c p" x1="556" y1="300" x2="724" y2="300" marker-end="url(#arrow-accent)"/>
+<line class="c" x1="804" y1="268" x2="804" y2="220" marker-end="url(#arrow)"/>
+<line class="c" x1="884" y1="76" x2="1000" y2="76" marker-end="url(#arrow)"/>
+<line class="c" x1="884" y1="188" x2="1000" y2="188" marker-end="url(#arrow)"/>
+<line class="c" x1="884" y1="300" x2="1000" y2="300" marker-end="url(#arrow)"/>
+
+<rect class="mask" x="242" y="56" width="32" height="12" rx="2"/><text class="lb p" x="258" y="65">REST</text>
+<rect class="mask" x="242" y="168" width="32" height="12" rx="2"/><text class="lb p" x="258" y="177">MQTT</text>
+<rect class="mask" x="242" y="280" width="32" height="12" rx="2"/><text class="lb p" x="258" y="289">SFTP</text>
+<rect class="mask" x="620" y="280" width="40" height="12" rx="2"/><text class="lb p" x="640" y="289">WRITE</text>
+<rect class="mask" x="812" y="238" width="32" height="12" rx="2"/><text class="lb" x="828" y="247">LOAD</text>
+<rect class="mask" x="914" y="56" width="56" height="12" rx="2"/><text class="lb" x="942" y="65">WEBSOCKET</text>
+<rect class="mask" x="926" y="168" width="32" height="12" rx="2"/><text class="lb" x="942" y="177">ODBC</text>
+<rect class="mask" x="930" y="280" width="24" height="12" rx="2"/><text class="lb" x="942" y="289">S3</text>
+
+<!-- Sources -->
+<rect class="mask" x="40" y="44" width="160" height="64" rx="6"/><rect class="side" x="40" y="44" width="160" height="64" rx="6"/>
+<path class="i" transform="translate(64 76)" d="M-9-6H9V-2a2 2 0 0 0 0 4V6H-9V2a2 2 0 0 0 0-4ZM3-6V-3M3-1V1M3 3V6"/><text class="n" x="132" y="80">Ticket system</text>
+<rect class="mask" x="40" y="156" width="160" height="64" rx="6"/><rect class="side" x="40" y="156" width="160" height="64" rx="6"/>
+<path class="i" transform="translate(64 188)" d="M-9 2H9L6 8H-6ZM-5 2V-3H4V2M0-3V-8"/><text class="n" x="132" y="192">Ship sensors</text>
+<rect class="mask" x="40" y="268" width="160" height="64" rx="6"/><rect class="side" x="40" y="268" width="160" height="64" rx="6"/>
+<path class="i" transform="translate(64 300)" d="M-6-8H2L6-4V8H-6ZM2-8V-4H6M-3 1H3M-3 4H3"/><text class="n" x="132" y="304">Weather files</text>
+
+<!-- Platform -->
+<rect class="mask" x="316" y="44" width="240" height="288" rx="6"/><rect class="focal" x="316" y="44" width="240" height="288" rx="6"/>
+<text class="n big" x="436" y="186">Ingest gateway</text><text class="call" x="436" y="206">the only way in</text>
+<rect class="mask" x="724" y="44" width="160" height="176" rx="6"/><rect class="store" x="724" y="44" width="160" height="176" rx="6"/>
+<text class="n" x="804" y="136">Data warehouse</text>
+<rect class="mask" x="724" y="268" width="160" height="64" rx="6"/><rect class="store" x="724" y="268" width="160" height="64" rx="6"/>
+<text class="n" x="804" y="304">Data lake</text>
+
+<!-- Consumers -->
+<rect class="mask" x="1000" y="44" width="160" height="64" rx="6"/><rect class="side" x="1000" y="44" width="160" height="64" rx="6"/>
+<path class="i" transform="translate(1024 76)" d="M-9-7H9V4H-9ZM0 4V8M-4 8H4"/><text class="n" x="1092" y="80">Harbour screens</text>
+<rect class="mask" x="1000" y="156" width="160" height="64" rx="6"/><rect class="side" x="1000" y="156" width="160" height="64" rx="6"/>
+<path class="i" transform="translate(1024 188)" d="M-8 7H8M-5 7V1M0 7V-7M5 7V-3"/><text class="n" x="1092" y="192">Finance reports</text>
+<rect class="mask" x="1000" y="268" width="160" height="64" rx="6"/><rect class="side" x="1000" y="268" width="160" height="64" rx="6"/>
+<path class="i" transform="translate(1024 300)" d="M-3-8H3M-2-8V-2L-7 7H7L2-2V-8M-4 3H4"/><text class="n" x="1092" y="304">Research group</text>
+
+<!-- Legend -->
+<line x1="40" y1="380" x2="1160" y2="380" stroke="var(--rule)" stroke-width=".8"/>
+<text class="lk" x="40" y="403">LEGEND</text>
+<rect class="side" x="128" y="394" width="16" height="12" rx="2"/><text class="lt" x="152" y="403">Source or consumer</text>
+<rect class="focal" x="288" y="394" width="16" height="12" rx="2"/><text class="lt" x="312" y="403">Single entry point</text>
+<rect class="store" x="440" y="394" width="16" height="12" rx="2"/><text class="lt" x="464" y="403">Platform store</text>
+<line class="c p" x1="576" y1="400" x2="608" y2="400" marker-end="url(#arrow-accent)"/><text class="lt" x="620" y="403">Path in, through the gateway</text>
+<line class="c" x1="784" y1="400" x2="816" y2="400" marker-end="url(#arrow)"/><text class="lt" x="828" y="403">Between stores and out to consumers</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

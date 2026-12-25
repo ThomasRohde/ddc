@@ -1,0 +1,23 @@
+architecture "School timetable system"
+about "Two apps call a Timetable service. A Planner job reads the database at night and writes the new plan back to it. Changes go out through a Notification service and an external Mail provider."
+
+input teacher "Teacher app"
+input student "Student app"
+
+zone "Timetable system"
+  service timetable "Timetable service"
+  service planner "Planner job" "runs at night" focal "Makes the new plan each night"
+  service notify "Notification service"
+  store db "Timetable database" "PostgreSQL"
+
+external mail "Mail provider" "another company"
+
+teacher -> timetable "HTTPS"
+student -> timetable "HTTPS"
+timetable -> db "READ, WRITE"
+planner -> db "READ, WRITE" focal
+timetable -> notify "CHANGES"
+notify -> mail "CALL"
+
+main timetable -> notify -> mail
+rank teacher student

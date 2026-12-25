@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A building permit waits about 3 weeks at the Engineer · Procedure chart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    .note { font-size: 0.8rem; line-height: 1.55; color: var(--color-muted); max-width: 76ch; margin-top: 1.25rem; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Procedure chart · Building permit on paper</p>
+    <h1>A building permit waits about 3 weeks at the Engineer</h1>
+    <div class="diagram-container">
+        <svg viewBox="0 0 1280 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc" data-diagram="procedure-chart">
+<title id="out-title">A building permit waits about 3 weeks at the Engineer</title><desc id="out-desc">The Applicant fills in the application and adds drawings; Reception stamps and copies it; it waits about 3 weeks at the Engineer, who examines the drawings; the Head of office signs the permit; Reception sends the permit to the Applicant and files the copy.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/><g data-role="columns">
+<rect data-proc-column="personnel" data-proc-column-id="personnel" data-proc-column-label="Personnel" x="64" y="64" width="248" height="752" fill="rgba(45,49,66,0.03)"/>
+<text x="76" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">PERSONNEL</text>
+<rect data-proc-column="element" data-proc-column-id="applicant" data-proc-column-label="Applicant" x="312" y="64" width="240" height="752" fill="none"/>
+<text x="324" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">APPLICANT</text>
+<line x1="312" y1="64" x2="312" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect data-proc-column="element" data-proc-column-id="reception" data-proc-column-label="Reception" x="552" y="64" width="240" height="752" fill="none"/>
+<text x="564" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">RECEPTION</text>
+<line x1="552" y1="64" x2="552" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect data-proc-column="element" data-proc-column-id="engineer" data-proc-column-label="Engineer" x="792" y="64" width="260" height="752" fill="none"/>
+<text x="804" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENGINEER</text>
+<line x1="792" y1="64" x2="792" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<rect data-proc-column="element" data-proc-column-id="head" data-proc-column-label="Head of office" x="1052" y="64" width="204" height="752" fill="none"/>
+<text x="1064" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">HEAD OF OFFICE</text>
+<line x1="1052" y1="64" x2="1052" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="24" y1="96" x2="1256" y2="96" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="24" y1="816" x2="1256" y2="816" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="44" y="129" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">01</text>
+<text x="44" y="189" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">02</text>
+<text x="44" y="249" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">03</text>
+<text x="44" y="309" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">04</text>
+<text x="44" y="369" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">05</text>
+<text x="44" y="429" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">06</text>
+<text x="44" y="489" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">07</text>
+<text x="44" y="549" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">08</text>
+<text x="44" y="609" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">09</text>
+<text x="44" y="669" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">10</text>
+<text x="44" y="729" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">11</text>
+<text x="44" y="789" fill="#5a6580" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">12</text>
+</g><g data-proc-kind="procedure" data-block-id="BP" data-block-name="Building permit on paper" data-proc-date="2026-12-25" data-proc-analyst="not named">
+<text x="24" y="40" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Building permit on paper</text>
+<text x="1256" y="40" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end" data-proc-label="header">BP · charted 2026-12-25 · analyst not named</text></g>
+<g data-role="flow">
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-01:BP-03" data-from="BP-01" data-to="BP-03" x1="92" y1="138" x2="92" y2="174" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-03:BP-05" data-from="BP-03" data-to="BP-05" x1="92" y1="198" x2="92" y2="234" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-05:BP-07" data-from="BP-05" data-to="BP-07" x1="92" y1="258" x2="92" y2="294" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-07:BP-10" data-from="BP-07" data-to="BP-10" x1="92" y1="318" x2="92" y2="354" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-10:BP-13" data-from="BP-10" data-to="BP-13" x1="92" y1="378" x2="92" y2="474" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-13:BP-15" data-from="BP-13" data-to="BP-15" x1="92" y1="498" x2="92" y2="534" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-15:BP-17" data-from="BP-15" data-to="BP-17" x1="92" y1="558" x2="92" y2="594" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-17:BP-19" data-from="BP-17" data-to="BP-19" x1="92" y1="618" x2="92" y2="654" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-19:BP-21" data-from="BP-19" data-to="BP-21" x1="92" y1="678" x2="92" y2="714" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-21:BP-23" data-from="BP-21" data-to="BP-23" x1="92" y1="738" x2="92" y2="774" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-02:BP-04" data-from="BP-02" data-to="BP-04" x1="420" y1="136" x2="420" y2="176" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-04:BP-06" data-from="BP-04" data-to="BP-06" x1="420" y1="196" x2="420" y2="236" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-08:BP-11" data-from="BP-08" data-to="BP-11" x1="660" y1="316" x2="660" y2="356" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-12:BP-14" data-from="BP-12" data-to="BP-14" x1="900" y1="436" x2="900" y2="476" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-14:BP-16" data-from="BP-14" data-to="BP-16" x1="900" y1="496" x2="900" y2="536" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-18:BP-20" data-from="BP-18" data-to="BP-20" x1="1160" y1="616" x2="1160" y2="656" stroke="#4f5d75" stroke-width="1.2"/>
+<line data-proc-connector="flow" data-proc-connector-id="flow:BP-09:BP-24" data-from="BP-09" data-to="BP-24" x1="568" y1="316" x2="568" y2="776" stroke="#4f5d75" stroke-width="1.2"/>
+</g><g data-role="handoffs">
+<path data-proc-connector="handoff" data-proc-connector-id="BP-H1" data-from="BP-06" data-to="BP-08" data-proc-artifact="BP-A1" d="M 420,256 V 268 Q 420,276 428,276 H 652 Q 660,276 660,284 V 296" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<g data-proc-label-for="BP-H1"><rect x="505" y="258" width="143" height="12" rx="2" fill="#f5f5f5"/><text x="644" y="267" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">BP-H1 Applicant → Reception</text></g>
+<path data-proc-connector="handoff" data-proc-connector-id="BP-H2" data-from="BP-11" data-to="BP-12" data-proc-artifact="BP-A1" d="M 660,376 V 388 Q 660,396 668,396 H 892 Q 900,396 900,404 V 416" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<g data-proc-label-for="BP-H2"><rect x="750" y="378" width="138" height="12" rx="2" fill="#f5f5f5"/><text x="884" y="387" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">BP-H2 Reception → Engineer</text></g>
+<path data-proc-connector="handoff" data-proc-connector-id="BP-H3" data-from="BP-16" data-to="BP-18" data-proc-artifact="BP-A1" d="M 900,556 V 568 Q 900,576 908,576 H 1152 Q 1160,576 1160,584 V 596" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<g data-proc-label-for="BP-H3"><rect x="985" y="558" width="163" height="12" rx="2" fill="#f5f5f5"/><text x="1144" y="567" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">BP-H3 Engineer → Head of office</text></g>
+<path data-proc-connector="handoff" data-proc-connector-id="BP-H4" data-from="BP-20" data-to="BP-22" data-proc-artifact="BP-A1" d="M 1160,676 V 688 Q 1160,696 1152,696 H 668 Q 660,696 660,704 V 716" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<g data-proc-label-for="BP-H4"><rect x="980" y="678" width="168" height="12" rx="2" fill="#f5f5f5"/><text x="1144" y="687" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">BP-H4 Head of office → Reception</text></g>
+</g><g data-role="activities">
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="BP-01" data-block-parent="BP" data-block-name="Fills in the application" data-proc-step="1" data-proc-at="92 126" data-proc-role="applicant">
+<circle data-role="mark" cx="92" cy="126" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="127" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Fills in the application</text>
+<text x="114" y="140" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">applicant</tspan> · <tspan data-proc-label="meta">BP-01</tspan></text></g>
+<g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="BP-02" data-block-parent="BP" data-block-name="Application filled in" data-proc-step="1" data-proc-at="420 126" data-proc-column="applicant" data-proc-artifact="BP-A1">
+<rect data-role="mark" x="412" y="118" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="436" y="127" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Application filled in</text>
+<text x="436" y="140" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-02</tspan></text></g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="BP-03" data-block-parent="BP" data-block-name="Adds the drawings" data-proc-step="2" data-proc-at="92 186" data-proc-role="applicant">
+<circle data-role="mark" cx="92" cy="186" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="187" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Adds the drawings</text>
+<text x="114" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">applicant</tspan> · <tspan data-proc-label="meta">BP-03</tspan></text></g>
+<g data-proc-symbol="operation" data-proc-track="paperwork" data-block-id="BP-04" data-block-parent="BP" data-block-name="Drawings added" data-proc-step="2" data-proc-at="420 186" data-proc-column="applicant" data-proc-artifact="BP-A1">
+<circle data-role="mark" cx="420" cy="186" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="436" y="187" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Drawings added</text>
+<text x="436" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-04</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="BP-05" data-block-parent="BP" data-block-name="Hands in application" data-proc-step="3" data-proc-at="92 246" data-proc-role="applicant">
+<polygon data-role="mark" points="87,235 97,235 97,245 103,245 92,257 81,245 87,245" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="247" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Hands in application</text>
+<text x="114" y="260" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">applicant</tspan> · <tspan data-proc-label="meta">BP-05</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="BP-06" data-block-parent="BP" data-block-name="Application moved" data-proc-step="3" data-proc-at="420 246" data-proc-column="applicant" data-proc-artifact="BP-A1">
+<polygon data-role="mark" points="415,236 425,236 425,245 430,245 420,256 410,245 415,245" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="436" y="247" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Application moved</text>
+<text x="436" y="260" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-06</tspan></text></g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="BP-07" data-block-parent="BP" data-block-name="Stamps and copies it" data-proc-step="4" data-proc-at="92 306" data-proc-role="reception">
+<circle data-role="mark" cx="92" cy="306" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="307" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Stamps and copies it</text>
+<text x="114" y="320" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">reception</tspan> · <tspan data-proc-label="meta">BP-07</tspan></text></g>
+<g data-proc-symbol="operation" data-proc-track="paperwork" data-block-id="BP-08" data-block-parent="BP" data-block-name="Application stamped" data-proc-step="4" data-proc-at="660 306" data-proc-column="reception" data-proc-artifact="BP-A1">
+<circle data-role="mark" cx="660" cy="306" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="676" y="307" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Application stamped</text>
+<text x="676" y="320" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-08</tspan></text></g>
+<g data-proc-symbol="origination" data-proc-track="paperwork" data-block-id="BP-09" data-block-parent="BP" data-block-name="Copy made" data-proc-step="4" data-proc-at="568 306" data-proc-column="reception" data-proc-artifact="BP-A2">
+<rect data-role="mark" x="560" y="298" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="584" y="307" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Copy made</text>
+<text x="584" y="320" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-09</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="BP-10" data-block-parent="BP" data-block-name="Passes it to Engineer" data-proc-step="5" data-proc-at="92 366" data-proc-role="reception">
+<polygon data-role="mark" points="87,355 97,355 97,365 103,365 92,377 81,365 87,365" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="367" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Passes it to Engineer</text>
+<text x="114" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">reception</tspan> · <tspan data-proc-label="meta">BP-10</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="BP-11" data-block-parent="BP" data-block-name="Application moved" data-proc-step="5" data-proc-at="660 366" data-proc-column="reception" data-proc-artifact="BP-A1">
+<polygon data-role="mark" points="655,356 665,356 665,365 670,365 660,376 650,365 655,365" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="676" y="367" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Application moved</text>
+<text x="676" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-11</tspan></text></g>
+<g data-proc-symbol="delay" data-proc-track="paperwork" data-block-id="BP-12" data-block-parent="BP" data-block-name="Waited about 3 weeks" data-proc-step="6" data-proc-at="900 426" data-proc-column="engineer" data-proc-artifact="BP-A1">
+<path data-role="mark" d="M 892,417 H 900 A 9,9 0 0,1 900,435 H 892 Z" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<text x="916" y="427" fill="#bf4520" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment" font-weight="600">Waited about 3 weeks</text>
+<text x="916" y="440" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-12</tspan></text></g>
+<g data-proc-symbol="inspection" data-proc-track="personnel" data-block-id="BP-13" data-block-parent="BP" data-block-name="Examines the drawings" data-proc-step="7" data-proc-at="92 486" data-proc-role="engineer">
+<polygon data-role="mark" points="92,475 103,486 92,497 81,486" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="487" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Examines the drawings</text>
+<text x="114" y="500" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">engineer</tspan> · <tspan data-proc-label="meta">BP-13</tspan></text></g>
+<g data-proc-symbol="inspection" data-proc-track="paperwork" data-block-id="BP-14" data-block-parent="BP" data-block-name="Drawings examined" data-proc-step="7" data-proc-at="900 486" data-proc-column="engineer" data-proc-artifact="BP-A1">
+<polygon data-role="mark" points="900,476 910,486 900,496 890,486" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="916" y="487" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Drawings examined</text>
+<text x="916" y="500" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-14</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="BP-15" data-block-parent="BP" data-block-name="Passes it to Head of office" data-proc-step="8" data-proc-at="92 546" data-proc-role="engineer">
+<polygon data-role="mark" points="87,535 97,535 97,545 103,545 92,557 81,545 87,545" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="547" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Passes it to Head of office</text>
+<text x="114" y="560" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">engineer</tspan> · <tspan data-proc-label="meta">BP-15</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="BP-16" data-block-parent="BP" data-block-name="Application moved" data-proc-step="8" data-proc-at="900 546" data-proc-column="engineer" data-proc-artifact="BP-A1">
+<polygon data-role="mark" points="895,536 905,536 905,545 910,545 900,556 890,545 895,545" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="916" y="547" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Application moved</text>
+<text x="916" y="560" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-16</tspan></text></g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="BP-17" data-block-parent="BP" data-block-name="Signs the permit" data-proc-step="9" data-proc-at="92 606" data-proc-role="head">
+<circle data-role="mark" cx="92" cy="606" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="607" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Signs the permit</text>
+<text x="114" y="620" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">head of office</tspan> · <tspan data-proc-label="meta">BP-17</tspan></text></g>
+<g data-proc-symbol="item-change" data-proc-track="paperwork" data-block-id="BP-18" data-block-parent="BP" data-block-name="Permit signed" data-proc-step="9" data-proc-at="1160 606" data-proc-column="head" data-proc-artifact="BP-A1">
+<line x1="1160" y1="596" x2="1160" y2="616" stroke="#4f5d75" stroke-width="1.2"/>
+<path data-role="mark" d="M 1151,603 H 1169 M 1151,609 H 1169" fill="none" stroke="#4f5d75" stroke-width="1.4"/>
+<text x="1176" y="607" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Permit signed</text>
+<text x="1176" y="620" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-18</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="BP-19" data-block-parent="BP" data-block-name="Passes permit to Reception" data-proc-step="10" data-proc-at="92 666" data-proc-role="head">
+<polygon data-role="mark" points="87,655 97,655 97,665 103,665 92,677 81,665 87,665" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="667" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Passes permit to Reception</text>
+<text x="114" y="680" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">head of office</tspan> · <tspan data-proc-label="meta">BP-19</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="BP-20" data-block-parent="BP" data-block-name="Permit moved" data-proc-step="10" data-proc-at="1160 666" data-proc-column="head" data-proc-artifact="BP-A1">
+<polygon data-role="mark" points="1155,656 1165,656 1165,665 1170,665 1160,676 1150,665 1155,665" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="1176" y="667" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Permit moved</text>
+<text x="1176" y="680" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-20</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="personnel" data-block-id="BP-21" data-block-parent="BP" data-block-name="Sends permit to Applicant" data-proc-step="11" data-proc-at="92 726" data-proc-role="reception">
+<polygon data-role="mark" points="87,715 97,715 97,725 103,725 92,737 81,725 87,725" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="727" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Sends permit to Applicant</text>
+<text x="114" y="740" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">reception</tspan> · <tspan data-proc-label="meta">BP-21</tspan></text></g>
+<g data-proc-symbol="move" data-proc-track="paperwork" data-block-id="BP-22" data-block-parent="BP" data-block-name="Sent to Applicant" data-proc-step="11" data-proc-at="660 726" data-proc-column="reception" data-proc-artifact="BP-A1">
+<polygon data-role="mark" points="655,716 665,716 665,725 670,725 660,736 650,725 655,725" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="676" y="727" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Sent to Applicant</text>
+<text x="676" y="740" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-22</tspan></text></g>
+<g data-proc-symbol="operation" data-proc-track="personnel" data-block-id="BP-23" data-block-parent="BP" data-block-name="Files the copy" data-proc-step="12" data-proc-at="92 786" data-proc-role="reception">
+<circle data-role="mark" cx="92" cy="786" r="11" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+<text x="114" y="787" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Files the copy</text>
+<text x="114" y="800" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="role">reception</tspan> · <tspan data-proc-label="meta">BP-23</tspan></text></g>
+<g data-proc-symbol="file" data-proc-track="paperwork" data-block-id="BP-24" data-block-parent="BP" data-block-name="Copy filed" data-proc-step="12" data-proc-at="568 786" data-proc-column="reception" data-proc-artifact="BP-A2">
+<polygon data-role="mark" points="558,777 578,777 568,795" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="584" y="787" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" data-proc-label="comment">Copy filed</text>
+<text x="584" y="800" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace"><tspan data-proc-label="meta">BP-24</tspan></text></g>
+</g><g data-role="artifacts"><text x="24" y="840" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">DOCUMENTS</text>
+<g data-proc-kind="artifact" data-block-id="BP-A1" data-block-parent="BP" data-block-name="Application with drawings, then permit" data-proc-copies="1" data-proc-source="applicant" data-proc-disposition="move"><text x="24" y="858" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" data-proc-label="artifact">BP-A1 Application with drawings, then permit · 1 copy · source applicant · moved out</text></g>
+<g data-proc-kind="artifact" data-block-id="BP-A2" data-block-parent="BP" data-block-name="Copy of the application" data-proc-copies="1" data-proc-source="reception" data-proc-disposition="file"><text x="24" y="874" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" data-proc-label="artifact">BP-A2 Copy of the application · 1 copy · source reception · filed</text></g>
+</g><g data-role="legend"><line x1="24" y1="888" x2="1256" y2="888" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="904" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+<g data-proc-legend="origination" data-proc-at="36 922"><rect data-role="mark" x="28" y="914" width="16" height="16" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="54" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Origination</text></g>
+<g data-proc-legend="operation" data-proc-at="208 922"><circle data-role="mark" cx="208" cy="922" r="9" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="226" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Operation</text></g>
+<g data-proc-legend="move" data-proc-at="380 922"><polygon data-role="mark" points="375,912 385,912 385,921 390,921 380,932 370,921 375,921" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="398" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Move</text></g>
+<g data-proc-legend="delay" data-proc-at="552 922"><path data-role="mark" d="M 544,913 H 552 A 9,9 0 0,1 552,931 H 544 Z" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="570" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Delay</text></g>
+<g data-proc-legend="inspection" data-proc-at="724 922"><polygon data-role="mark" points="724,912 734,922 724,932 714,922" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="742" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Inspection</text></g>
+<g data-proc-legend="item-change" data-proc-at="896 922"><path data-role="mark" d="M 887,919 H 905 M 887,925 H 905" fill="none" stroke="#4f5d75" stroke-width="1.4"/><text x="914" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Item change</text></g>
+<g data-proc-legend="file" data-proc-at="1068 922"><polygon data-role="mark" points="1058,913 1078,913 1068,931" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/><text x="1086" y="925" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">File</text></g>
+</g></svg>
+    </div>
+    <p class="note">Assumptions: the application waits before the Engineer examines the drawings. The paper moves by hand from office to office, and the signed permit continues the line of the application (item change). What happens to the application itself after the signature was not stated. Default Diagram Design colours and fonts; these can be changed.</p>
+  </div>
+</body>
+</html>

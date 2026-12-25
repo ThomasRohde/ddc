@@ -1,0 +1,19 @@
+schedule-network "New kitchen: the cupboard order sets the 17 days"
+about "Plan, order the cupboards, install and clean are the critical path of 17 days. Removal, pipes and cables, and paint have 2 days of free time."
+unit "days"
+
+task a "A Plan" 3
+task b "B Order the cupboards" 10
+task c "C Remove the old kitchen" 2
+task d "D Pipes and cables" 4
+task e "E Paint" 2
+task f "F Install the cupboards" 3
+task g "G Clean" 1
+
+a -> b
+a -> c
+c -> d
+d -> e
+b -> f
+e -> f
+f -> g

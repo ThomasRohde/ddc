@@ -1,0 +1,7 @@
+line "The lake's North gauge fell 1.2 m from 2017 to 2026, three times the fall at South"
+about "From 2017 to 2026 the North gauge fell from 4.1 to 2.9 metres, while the South gauge fell from 4.4 to 4.0 metres."
+unit "water level, metres"
+columns "2017" "2018" "2019" "2020" "2021" "2022" "2023" "2024" "2025" "2026"
+
+series "North gauge" 4.1 4.0 3.8 3.9 3.7 3.4 3.5 3.2 3.0 2.9 focal "Down 1.2 m; South down 0.4 m"
+series "South gauge" 4.4 4.4 4.3 4.3 4.2 4.2 4.1 4.1 4.0 4.0

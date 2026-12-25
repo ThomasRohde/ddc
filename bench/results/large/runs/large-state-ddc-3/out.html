@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Washing machine: two faults lead to Error</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 1245px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 996px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">State</p>
+<h1>Washing machine: two faults lead to Error</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 996 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="washer-title washer-desc">
+<title id="washer-title">Washing machine: two faults lead to Error</title>
+<desc id="washer-desc">A washing machine goes from Idle through Filling, Washing and Spinning to Done, and a fault in Filling or Spinning leads to Error until somebody presses reset.</desc>
+<defs><marker id="washer-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="196" y1="96" x2="296" y2="96" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<line x1="408" y1="96" x2="548" y2="96" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<line x1="660" y1="96" x2="704" y2="96" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<line x1="816" y1="96" x2="860" y2="96" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<path d="M 916,64 L 916,52 Q 916,44 908,44 L 148,44 Q 140,44 140,52 L 140,64" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<line x1="352" y1="128" x2="352" y2="184" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<path d="M 760,128 L 760,208 Q 760,216 752,216 L 408,216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<path d="M 296,216 L 148,216 Q 140,216 140,208 L 140,128" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<line x1="44" y1="96" x2="84" y2="96" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#washer-arrow)"/>
+<rect x="204" y="77" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="242" y="86" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PRESS START</text>
+<rect x="436" y="77" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="474" y="86" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WATER IS IN</text>
+<rect x="496" y="25" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="528" y="34" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OPEN DOOR</text>
+<rect x="359" y="146" width="60" height="12" rx="2" fill="#f5f5f5"/>
+<text x="389" y="155" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO WATER</text>
+<rect x="530" y="197" width="116" height="12" rx="2" fill="#f5f5f5"/>
+<text x="588" y="206" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOAD NOT BALANCED</text>
+<rect x="178" y="197" width="76" height="12" rx="2" fill="#f5f5f5"/>
+<text x="216" y="206" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PRESS RESET</text>
+<rect x="84" y="64" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="140" y="101" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Idle</text>
+<rect x="296" y="64" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="101" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Filling</text>
+<rect x="548" y="64" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="604" y="101" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Washing</text>
+<rect x="704" y="64" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="760" y="101" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Spinning</text>
+<rect x="860" y="64" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="916" y="101" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Done</text>
+<rect x="296" y="184" width="112" height="64" rx="6" fill="#f5f5f5"/><rect x="296" y="184" width="112" height="64" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="352" y="221" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Error</text>
+<circle cx="38" cy="96" r="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+<text x="342" y="158" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Only a reset</text>
+<text x="342" y="173" fill="#bf4520" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="end">leaves this state</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

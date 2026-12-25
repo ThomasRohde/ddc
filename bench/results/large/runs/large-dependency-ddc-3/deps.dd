@@ -1,0 +1,25 @@
+dependency "App package dependencies: utils and login form a cycle"
+about "App depends on ui, login and reports, which lead down to utils. Utils depends on login, and this makes a cycle, directly and through api."
+
+package app "app"
+package ui "ui"
+package login "login"
+package reports "reports"
+package charts "charts"
+package api "api"
+package theme "theme"
+package utils "utils"
+
+app -> ui
+app -> login
+app -> reports
+ui -> theme
+ui -> utils
+login -> api
+login -> utils
+reports -> api
+reports -> charts
+charts -> theme
+charts -> utils
+api -> utils
+utils -> login "CYCLE" return focal "utils uses login: closes the cycle"

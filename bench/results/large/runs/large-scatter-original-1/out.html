@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent rises with size, except for flat K</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geist',system-ui,sans-serif;background:#f5f5f5;color:#2d3142;padding:3rem 2rem}
+.frame{max-width:1200px;width:100%;min-width:0;margin:0 auto}
+h1{font-family:'Instrument Serif',serif;font-size:1.75rem;font-weight:400;line-height:1.15;margin-bottom:1.5rem}
+.diagram-container{width:100%;overflow-x:auto}
+svg{width:100%;min-width:1000px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="frame">
+<h1>Rent rises with size, except for flat K</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Rent rises with size, except for flat K</title>
+<desc id="out-desc">Monthly rent climbs steadily from EUR 710 for 32 m² (A) to EUR 1330 for 85 m² (H), while flat K, above a night club, costs only EUR 760 for 70 m².</desc>
+<rect width="1000" height="520" fill="#f5f5f5"/>
+<line x1="80" y1="325.0" x2="960" y2="325.0" stroke="rgba(45,49,66,0.08)"/>
+<line x1="80" y1="230.0" x2="960" y2="230.0" stroke="rgba(45,49,66,0.08)"/>
+<line x1="80" y1="135.0" x2="960" y2="135.0" stroke="rgba(45,49,66,0.08)"/>
+<line x1="80" y1="40.0" x2="960" y2="40.0" stroke="rgba(45,49,66,0.08)"/>
+<line x1="226.7" y1="40" x2="226.7" y2="420" stroke="rgba(45,49,66,0.08)"/>
+<line x1="373.3" y1="40" x2="373.3" y2="420" stroke="rgba(45,49,66,0.08)"/>
+<line x1="520.0" y1="40" x2="520.0" y2="420" stroke="rgba(45,49,66,0.08)"/>
+<line x1="666.7" y1="40" x2="666.7" y2="420" stroke="rgba(45,49,66,0.08)"/>
+<line x1="813.3" y1="40" x2="813.3" y2="420" stroke="rgba(45,49,66,0.08)"/>
+<line x1="960.0" y1="40" x2="960.0" y2="420" stroke="rgba(45,49,66,0.08)"/>
+<path d="M 80 40 V 420 H 960" fill="none" stroke="#4f5d75"/>
+<text x="70" y="424.0" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">600</text>
+<text x="70" y="329.0" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">800</text>
+<text x="70" y="234.0" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1000</text>
+<text x="70" y="139.0" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1200</text>
+<text x="70" y="44.0" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">1400</text>
+<text x="80.0" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30</text>
+<text x="226.7" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">40</text>
+<text x="373.3" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">50</text>
+<text x="520.0" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">60</text>
+<text x="666.7" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">70</text>
+<text x="813.3" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">80</text>
+<text x="960.0" y="438" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">90</text>
+<text x="80" y="24" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Rent per month (EUR)</text>
+<text x="960" y="460" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Size (m²)</text>
+<line x1="80.0" y1="388.8" x2="930.7" y2="62.0" stroke="#4f5d75" stroke-dasharray="4,3"/>
+<circle cx="109.3" cy="367.8" r="5" fill="#f5f5f5"/><circle cx="109.3" cy="367.8" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="100.3" y="359.8" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">A</text>
+<circle cx="241.3" cy="329.8" r="5" fill="#f5f5f5"/><circle cx="241.3" cy="329.8" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="232.3" y="321.8" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">B</text>
+<circle cx="344.0" cy="287.0" r="5" fill="#f5f5f5"/><circle cx="344.0" cy="287.0" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="335.0" y="279.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">C</text>
+<circle cx="446.7" cy="258.5" r="5" fill="#f5f5f5"/><circle cx="446.7" cy="258.5" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="455.7" y="274.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">D</text>
+<circle cx="520.0" cy="225.2" r="5" fill="#f5f5f5"/><circle cx="520.0" cy="225.2" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="529" y="241.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">E</text>
+<circle cx="637.3" cy="173.0" r="5" fill="#f5f5f5"/><circle cx="637.3" cy="173.0" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="628.3" y="165.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">F</text>
+<circle cx="725.3" cy="139.8" r="5" fill="#f5f5f5"/><circle cx="725.3" cy="139.8" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="716.3" y="131.8" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">G</text>
+<circle cx="886.7" cy="73.2" r="5" fill="#f5f5f5"/><circle cx="886.7" cy="73.2" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/>
+<text x="877.7" y="65.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">H</text>
+<circle cx="666.7" cy="344.0" r="6" fill="#f5f5f5"/><circle cx="666.7" cy="344.0" r="6" fill="rgba(191,69,32,0.15)" stroke="#bf4520" stroke-width="1.2"/>
+<rect x="680" y="332" width="204" height="36" fill="#f5f5f5"/>
+<text x="684" y="348.0" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">K, above a night club</text>
+<text x="684" y="364.0" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">About EUR 380 below the trend</text>
+<line x1="40" y1="476" x2="960" y2="476" stroke="rgba(45,49,66,0.12)"/>
+<circle cx="85" cy="496" r="5" fill="rgba(79,93,117,0.20)" stroke="#4f5d75"/><text x="98" y="500" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">One flat</text>
+<line x1="176" y1="496" x2="204" y2="496" stroke="#4f5d75" stroke-dasharray="4,3"/><text x="212" y="500" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Trend of flats A to H, without K</text>
+<text x="960" y="500" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Axes start at 30 m² and EUR 600</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

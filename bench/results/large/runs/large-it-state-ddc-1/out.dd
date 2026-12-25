@@ -1,0 +1,15 @@
+it-state "Housing company: IT current state"
+about "The rent goes to the Ledger every night, but a person types repairs and costs by hand between three departments."
+
+zone "Rental"
+  service tenant "Tenant system" "from 1998" icon server
+  store repairs "Repairs list" "Excel" icon excel
+zone "Service"
+  store order "Work order" "paper" icon clipboard
+zone "Finance"
+  store ledger "Ledger" icon database
+
+tenant -> ledger "RENT, NIGHTLY"
+repairs -> order "BY HAND" focal "Problem: repairs are typed by hand"
+order -> ledger "BY HAND" focal "Problem: costs are copied by hand"
+footer "Payment file" "Finance department, no known link" icon file

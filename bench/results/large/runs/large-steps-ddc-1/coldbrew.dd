@@ -1,0 +1,8 @@
+steps "How to make cold brew coffee"
+about "Five steps, from coarse grounds to filtered coffee, with a 16-hour wait in the refrigerator."
+
+step "Grind the beans" "coarse"
+step "Add cold water"
+step "Stir" "one time"
+step "Wait 16 hours" "in the refrigerator" focal "The wait makes the taste"
+step "Pour it through a filter"

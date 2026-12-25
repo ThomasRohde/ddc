@@ -1,0 +1,15 @@
+architecture-delta "Resizing moves to its own worker"
+about "The Photo API stops making small pictures. Object storage replaces the File server and tells a new Resize worker to make them."
+before "The Photo API resizes"
+after "A Resize worker resizes"
+
+input app "App"
+service api "Photo API" "only writes photos" was "writes and resizes photos"
+store file "File server" removed
+store obj "Object storage" added
+service resize "Resize worker" "makes small pictures" added focal "Takes over resizing"
+
+app -> api "CALLS"
+api -> file "WRITES" removed
+api -> obj "WRITES" added
+obj -> resize "TELLS" added

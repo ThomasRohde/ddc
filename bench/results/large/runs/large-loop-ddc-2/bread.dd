@@ -1,0 +1,8 @@
+loop "How a bakery improves its bread"
+about "Four stations repeat in a cycle, and each one writes to the recipe book in the centre."
+
+hub "Recipe book"
+station "Bake a batch"
+station "Ask the customers" focal "The station that we often forget"
+station "Choose one change"
+station "Change the recipe"

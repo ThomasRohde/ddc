@@ -1,0 +1,18 @@
+medallion "Hospital data tiers"
+about "Raw ward messages become cleaned visits in Silver, where errors are corrected, and then waiting times for each ward in Gold."
+
+tier bronze "Bronze" "Raw messages"
+  writer "Import job"
+  example "Raw messages" "from the ward systems"
+tier silver "Silver" "Cleaned visits" focal "Errors are corrected here"
+  writer "Quality job"
+  example "Cleaned visits" "one row for each visit"
+tier gold "Gold" "Waiting times"
+  writer "Report job"
+  example "Waiting times" "for each ward"
+
+bronze -> silver
+silver -> gold
+
+path "Analysts" "Read Gold"
+path "Data engineers" "Read Bronze, Silver and Gold"

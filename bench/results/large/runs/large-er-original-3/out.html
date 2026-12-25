@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music school data model</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1008px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Entity relationship</p>
+    <h1>Music school data model</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1008 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Music school data model</title>
+        <desc id="out-desc">A teacher gives many lessons, a student takes many lessons, each lesson has one teacher and one student, and a student can rent zero or one instrument.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- GIVES -->
+        <line x1="200" y1="108" x2="296" y2="108" stroke="#4f5d75" stroke-width="1.2"/>
+        <rect x="224" y="84" width="48" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="248" y="96" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GIVES</text>
+        <rect x="208" y="116" width="12" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="214" y="128" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="276" y="116" width="12" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="282" y="128" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+        <!-- TAKEN BY -->
+        <line x1="456" y1="108" x2="552" y2="108" stroke="#4f5d75" stroke-width="1.2"/>
+        <rect x="468" y="84" width="72" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="504" y="96" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TAKEN BY</text>
+        <rect x="464" y="116" width="12" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="470" y="128" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">N</text>
+        <rect x="532" y="116" width="12" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="538" y="128" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+        <!-- RENTS -->
+        <line x1="712" y1="108" x2="808" y2="108" stroke="#4f5d75" stroke-width="1.2"/>
+        <rect x="736" y="84" width="48" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="760" y="96" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RENTS</text>
+        <rect x="720" y="116" width="32" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="736" y="128" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <rect x="768" y="116" width="32" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="784" y="128" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">0..1</text>
+        <!-- Entity: Teacher -->
+        <rect x="40" y="52" width="160" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="40" y1="100" x2="200" y2="100" stroke="rgba(45,49,66,0.40)" stroke-width="1"/>
+        <text x="56" y="70" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">ENTITY</text>
+        <text x="56" y="90" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Teacher</text>
+        <text x="56" y="124" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >name</text>
+        <text x="56" y="148" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >instrument</text>
+        <!-- Entity: Lesson -->
+        <rect x="296" y="40" width="160" height="136" rx="6" fill="#f5f5f5"/>
+        <rect x="296" y="40" width="160" height="136" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <line x1="296" y1="88" x2="456" y2="88" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="312" y="58" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">ENTITY</text>
+        <text x="312" y="78" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Lesson</text>
+        <text x="312" y="112" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >date</text>
+        <text x="312" y="136" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >start time</text>
+        <text x="312" y="160" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >room</text>
+        <!-- Entity: Student -->
+        <rect x="552" y="52" width="160" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="552" y1="100" x2="712" y2="100" stroke="rgba(45,49,66,0.40)" stroke-width="1"/>
+        <text x="568" y="70" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">ENTITY</text>
+        <text x="568" y="90" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Student</text>
+        <text x="568" y="124" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >name</text>
+        <text x="568" y="148" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >birth date</text>
+        <!-- Entity: Instrument -->
+        <rect x="808" y="52" width="160" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="808" y1="100" x2="968" y2="100" stroke="rgba(45,49,66,0.40)" stroke-width="1"/>
+        <text x="824" y="70" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">ENTITY</text>
+        <text x="824" y="90" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Instrument</text>
+        <text x="824" y="124" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >serial number</text>
+        <text x="824" y="148" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" >price per month</text>
+        <!-- Legend -->
+        <line x1="40" y1="216" x2="968" y2="216" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <rect x="40" y="234" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/>
+        <text x="64" y="244" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" >Subject</text>
+        <text x="152" y="244" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">1</text>
+        <text x="168" y="244" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" >Exactly one</text>
+        <text x="272" y="244" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">N</text>
+        <text x="288" y="244" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" >Many</text>
+        <text x="352" y="244" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">0..1</text>
+        <text x="392" y="244" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif" >Zero or one</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

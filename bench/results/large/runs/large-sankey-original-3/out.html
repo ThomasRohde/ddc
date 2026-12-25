@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where one year of forest wood goes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+            color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Forest wood · one year · 1,200 m³</p>
+    <h1>Where one year of forest wood goes</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Where one year of forest wood goes</title>
+        <desc id="out-desc">Of 800 m³ of spruce and 400 m³ of oak, 200 goes directly to paper, 100 directly to firewood, and 900 to the sawmill, which makes 550 of boards, 150 of furniture and 200 of waste.</desc>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text x="158" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">SOURCE</text>
+        <text x="478" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">PROCESSING</text>
+        <text x="798" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="middle">OUTCOME</text>
+        <path d="M164,104 C478,104 478,72 792,72 L792,120 C478,120 478,152 164,152 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M164,152 C318,152 318,184 472,184 L472,328 C318,328 318,296 164,296 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M164,344 C318,344 318,328 472,328 L472,400 C318,400 318,416 164,416 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M164,416 C478,416 478,464 792,464 L792,488 C478,488 478,440 164,440 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M484,184 C638,184 638,152 792,152 L792,284 C638,284 638,316 484,316 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M484,316 C638,316 638,316 792,316 L792,352 C638,352 638,352 484,352 Z" fill="rgba(79,93,117,0.18)"/>
+        <path d="M484,352 C638,352 638,384 792,384 L792,432 C638,432 638,400 484,400 Z" fill="rgba(191,69,32,0.28)"/>
+        <rect x="152" y="104" width="12" height="192" fill="#2d3142"/>
+        <rect x="152" y="344" width="12" height="96" fill="#2d3142"/>
+        <rect x="472" y="184" width="12" height="216" fill="#2d3142"/>
+        <rect x="792" y="72" width="12" height="48" fill="#2d3142"/>
+        <rect x="792" y="152" width="12" height="132" fill="#2d3142"/>
+        <rect x="792" y="316" width="12" height="36" fill="#2d3142"/>
+        <rect x="792" y="384" width="12" height="48" fill="#2d3142"/>
+        <rect x="792" y="464" width="12" height="24" fill="#2d3142"/>
+        <text x="140" y="197" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Spruce</text>
+        <text x="140" y="211" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">800 m³</text>
+        <text x="140" y="389" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Oak</text>
+        <text x="140" y="403" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">400 m³</text>
+        <text x="478" y="157" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Sawmill</text>
+        <text x="478" y="171" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">900 m³</text>
+        <text x="816" y="93" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Paper</text>
+        <text x="816" y="107" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">200 m³</text>
+        <text x="816" y="215" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Boards</text>
+        <text x="816" y="229" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">550 m³</text>
+        <text x="816" y="331" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Furniture</text>
+        <text x="816" y="345" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">150 m³</text>
+        <text x="816" y="405" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Waste</text>
+        <text x="816" y="419" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">200 m³</text>
+        <text x="816" y="473" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Firewood</text>
+        <text x="816" y="487" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="start">100 m³</text>
+        <text x="318" y="243" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">600 m³</text>
+        <text x="318" y="375" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">300 m³</text>
+        <line x1="40" y1="528" x2="920" y2="528" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="544" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em" text-anchor="start">LEGEND</text>
+        <rect x="40" y="556" width="16" height="8" fill="rgba(79,93,117,0.18)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="64" y="564" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Wood flow</text>
+        <rect x="148" y="556" width="16" height="8" fill="rgba(191,69,32,0.28)" stroke="#bf4520" stroke-width="1"/>
+        <text x="172" y="564" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Sawmill waste</text>
+        <rect x="276" y="556" width="16" height="8" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <text x="300" y="564" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" text-anchor="start">Bar · total volume</text>
+        <text x="920" y="564" fill="#2d3142" font-size="14" font-family="'Instrument Serif', serif" font-style="italic" text-anchor="end">22% of the sawmill’s wood becomes waste, more than furniture.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

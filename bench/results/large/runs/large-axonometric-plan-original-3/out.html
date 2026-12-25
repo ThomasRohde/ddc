@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small library · Reading room and store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Axonometric plan</p>
+    <h1>Small library · Reading room and store</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Small library · Reading room and store</title>
+        <desc id="out-desc">Axonometric plan of a 1000 by 600 cm library: a reading room with two tables and a desk, the focal room, beside a store room with three shelves, separated by a 15 cm wall.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <g data-axo-plan data-origin="400 56">
+        <g data-plate data-rect="0 0 500 300 0" data-z="0" data-t="6"><path data-role="silhouette" d="M 100 200 L 100 200 L 400 50 L 400 50 L 900 300 L 900 300 L 900 306 L 900 306 L 600 456 L 600 456 L 100 206 L 100 206 Z" fill="#ffffff"/><path d="M 100 200 L 100 200 L 600 450 L 600 450 L 600 456 L 600 456 L 100 206 L 100 206 Z" fill="rgba(45,49,66,0.07)"/><path d="M 600 450 L 600 450 L 900 300 L 900 300 L 900 306 L 900 306 L 600 456 L 600 456 Z" fill="rgba(45,49,66,0.15)"/><path d="M 100 200 L 100 200 L 600 450 L 600 450 L 900 300 L 900 300 M 600 450 L 600 456" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 100 200 L 100 200 L 400 50 L 400 50 L 900 300 L 900 300 L 900 306 L 900 306 L 600 456 L 600 456 L 100 206 L 100 206 Z" fill="none" stroke="#2d3142" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g data-room data-name="Reading room" data-rect="0 0 320 300 0" data-focal><path d="M 420 360 L 420 360 L 100 200 L 100 200 L 400 50 L 400 50 L 720 210 L 720 210 Z" fill="rgba(191,69,32,0.12)"/></g>
+        <g data-room data-name="Store room" data-rect="327.5 0 500 300 0"></g>
+        <g data-box data-rect="40 70 130 115 0" data-z="6" data-h="18" data-kind="furniture"><path data-role="silhouette" d="M 325 109.5 L 325 109.5 L 370 87 L 370 87 L 460 132 L 460 132 L 460 150 L 460 150 L 415 172.5 L 415 172.5 L 325 127.5 L 325 127.5 Z" fill="#ffffff"/><path d="M 325 109.5 L 325 109.5 L 415 154.5 L 415 154.5 L 415 172.5 L 415 172.5 L 325 127.5 L 325 127.5 Z" fill="rgba(45,49,66,0.07)"/><path d="M 415 154.5 L 415 154.5 L 460 132 L 460 132 L 460 150 L 460 150 L 415 172.5 L 415 172.5 Z" fill="rgba(45,49,66,0.15)"/><path d="M 325 109.5 L 325 109.5 L 415 154.5 L 415 154.5 L 460 132 L 460 132 M 415 154.5 L 415 172.5" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 325 109.5 L 325 109.5 L 370 87 L 370 87 L 460 132 L 460 132 L 460 150 L 460 150 L 415 172.5 L 415 172.5 L 325 127.5 L 325 127.5 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="40 220 120 255 0" data-z="6" data-h="18" data-kind="furniture"><path data-role="silhouette" d="M 185 179.5 L 185 179.5 L 220 162 L 220 162 L 300 202 L 300 202 L 300 220 L 300 220 L 265 237.5 L 265 237.5 L 185 197.5 L 185 197.5 Z" fill="#ffffff"/><path d="M 185 179.5 L 185 179.5 L 265 219.5 L 265 219.5 L 265 237.5 L 265 237.5 L 185 197.5 L 185 197.5 Z" fill="rgba(45,49,66,0.07)"/><path d="M 265 219.5 L 265 219.5 L 300 202 L 300 202 L 300 220 L 300 220 L 265 237.5 L 265 237.5 Z" fill="rgba(45,49,66,0.15)"/><path d="M 185 179.5 L 185 179.5 L 265 219.5 L 265 219.5 L 300 202 L 300 202 M 265 219.5 L 265 237.5" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 185 179.5 L 185 179.5 L 220 162 L 220 162 L 300 202 L 300 202 L 300 220 L 300 220 L 265 237.5 L 265 237.5 L 185 197.5 L 185 197.5 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="190 70 280 115 0" data-z="6" data-h="18" data-kind="furniture"><path data-role="silhouette" d="M 475 184.5 L 475 184.5 L 520 162 L 520 162 L 610 207 L 610 207 L 610 225 L 610 225 L 565 247.5 L 565 247.5 L 475 202.5 L 475 202.5 Z" fill="#ffffff"/><path d="M 475 184.5 L 475 184.5 L 565 229.5 L 565 229.5 L 565 247.5 L 565 247.5 L 475 202.5 L 475 202.5 Z" fill="rgba(45,49,66,0.07)"/><path d="M 565 229.5 L 565 229.5 L 610 207 L 610 207 L 610 225 L 610 225 L 565 247.5 L 565 247.5 Z" fill="rgba(45,49,66,0.15)"/><path d="M 475 184.5 L 475 184.5 L 565 229.5 L 565 229.5 L 610 207 L 610 207 M 565 229.5 L 565 247.5" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 475 184.5 L 475 184.5 L 520 162 L 520 162 L 610 207 L 610 207 L 610 225 L 610 225 L 565 247.5 L 565 247.5 L 475 202.5 L 475 202.5 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="320 0 327.5 300 0" data-z="6" data-h="22" data-kind="wall"><path data-role="silhouette" d="M 420 338 L 420 338 L 720 188 L 720 188 L 727.5 191.75 L 727.5 191.75 L 727.5 213.75 L 727.5 213.75 L 427.5 363.75 L 427.5 363.75 L 420 360 L 420 360 Z" fill="#ffffff"/><path d="M 420 338 L 420 338 L 427.5 341.75 L 427.5 341.75 L 427.5 363.75 L 427.5 363.75 L 420 360 L 420 360 Z" fill="rgba(45,49,66,0.07)"/><path d="M 427.5 341.75 L 427.5 341.75 L 727.5 191.75 L 727.5 191.75 L 727.5 213.75 L 727.5 213.75 L 427.5 363.75 L 427.5 363.75 Z" fill="rgba(45,49,66,0.15)"/><path d="M 420 338 L 420 338 L 427.5 341.75 L 427.5 341.75 L 727.5 191.75 L 727.5 191.75 M 427.5 341.75 L 427.5 363.75" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 420 338 L 420 338 L 720 188 L 720 188 L 727.5 191.75 L 727.5 191.75 L 727.5 213.75 L 727.5 213.75 L 427.5 363.75 L 427.5 363.75 L 420 360 L 420 360 Z" fill="none" stroke="#2d3142" stroke-width="1.0" stroke-linejoin="round"/></g>
+        <g data-box data-rect="351 12 476 34.5 0" data-z="6" data-h="44" data-kind="rack"><path data-role="silhouette" d="M 716.5 198.75 L 716.5 198.75 L 739 187.5 L 739 187.5 L 864 250 L 864 250 L 864 294 L 864 294 L 841.5 305.25 L 841.5 305.25 L 716.5 242.75 L 716.5 242.75 Z" fill="#ffffff"/><path d="M 716.5 198.75 L 716.5 198.75 L 841.5 261.25 L 841.5 261.25 L 841.5 305.25 L 841.5 305.25 L 716.5 242.75 L 716.5 242.75 Z" fill="rgba(45,49,66,0.07)"/><path d="M 841.5 261.25 L 841.5 261.25 L 864 250 L 864 250 L 864 294 L 864 294 L 841.5 305.25 L 841.5 305.25 Z" fill="rgba(45,49,66,0.15)"/><path d="M 716.5 228.75 L 841.5 291.25 L 864 280" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 716.5 214.75 L 841.5 277.25 L 864 266" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 716.5 200.75 L 841.5 263.25 L 864 252" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="747.75" y1="258.38" x2="747.75" y2="214.38" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="779" y1="274" x2="779" y2="230" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="810.25" y1="289.62" x2="810.25" y2="245.62" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 716.5 198.75 L 716.5 198.75 L 841.5 261.25 L 841.5 261.25 L 864 250 L 864 250 M 841.5 261.25 L 841.5 305.25" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 716.5 198.75 L 716.5 198.75 L 739 187.5 L 739 187.5 L 864 250 L 864 250 L 864 294 L 864 294 L 841.5 305.25 L 841.5 305.25 L 716.5 242.75 L 716.5 242.75 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="351 86 476 108.5 0" data-z="6" data-h="44" data-kind="rack"><path data-role="silhouette" d="M 642.5 235.75 L 642.5 235.75 L 665 224.5 L 665 224.5 L 790 287 L 790 287 L 790 331 L 790 331 L 767.5 342.25 L 767.5 342.25 L 642.5 279.75 L 642.5 279.75 Z" fill="#ffffff"/><path d="M 642.5 235.75 L 642.5 235.75 L 767.5 298.25 L 767.5 298.25 L 767.5 342.25 L 767.5 342.25 L 642.5 279.75 L 642.5 279.75 Z" fill="rgba(45,49,66,0.07)"/><path d="M 767.5 298.25 L 767.5 298.25 L 790 287 L 790 287 L 790 331 L 790 331 L 767.5 342.25 L 767.5 342.25 Z" fill="rgba(45,49,66,0.15)"/><path d="M 642.5 265.75 L 767.5 328.25 L 790 317" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 642.5 251.75 L 767.5 314.25 L 790 303" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 642.5 237.75 L 767.5 300.25 L 790 289" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="673.75" y1="295.38" x2="673.75" y2="251.38" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="705" y1="311" x2="705" y2="267" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="736.25" y1="326.62" x2="736.25" y2="282.62" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 642.5 235.75 L 642.5 235.75 L 767.5 298.25 L 767.5 298.25 L 790 287 L 790 287 M 767.5 298.25 L 767.5 342.25" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 642.5 235.75 L 642.5 235.75 L 665 224.5 L 665 224.5 L 790 287 L 790 287 L 790 331 L 790 331 L 767.5 342.25 L 767.5 342.25 L 642.5 279.75 L 642.5 279.75 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <g data-box data-rect="351 160 476 182.5 0" data-z="6" data-h="44" data-kind="rack"><path data-role="silhouette" d="M 568.5 272.75 L 568.5 272.75 L 591 261.5 L 591 261.5 L 716 324 L 716 324 L 716 368 L 716 368 L 693.5 379.25 L 693.5 379.25 L 568.5 316.75 L 568.5 316.75 Z" fill="#ffffff"/><path d="M 568.5 272.75 L 568.5 272.75 L 693.5 335.25 L 693.5 335.25 L 693.5 379.25 L 693.5 379.25 L 568.5 316.75 L 568.5 316.75 Z" fill="rgba(45,49,66,0.07)"/><path d="M 693.5 335.25 L 693.5 335.25 L 716 324 L 716 324 L 716 368 L 716 368 L 693.5 379.25 L 693.5 379.25 Z" fill="rgba(45,49,66,0.15)"/><path d="M 568.5 302.75 L 693.5 365.25 L 716 354" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 568.5 288.75 L 693.5 351.25 L 716 340" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 568.5 274.75 L 693.5 337.25 L 716 326" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="599.75" y1="332.38" x2="599.75" y2="288.38" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="631" y1="348" x2="631" y2="304" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><line x1="662.25" y1="363.62" x2="662.25" y2="319.62" stroke="rgba(45,49,66,0.55)" stroke-width="0.6"/><path d="M 568.5 272.75 L 568.5 272.75 L 693.5 335.25 L 693.5 335.25 L 716 324 L 716 324 M 693.5 335.25 L 693.5 379.25" fill="none" stroke="rgba(45,49,66,0.55)" stroke-width="0.8"/><path d="M 568.5 272.75 L 568.5 272.75 L 591 261.5 L 591 261.5 L 716 324 L 716 324 L 716 368 L 716 368 L 693.5 379.25 L 693.5 379.25 L 568.5 316.75 L 568.5 316.75 Z" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-linejoin="round"/></g>
+        <text x="393.5" y="118.75" text-anchor="middle" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Table</text><text x="401.5" y="129.75" text-anchor="middle" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">180 × 90</text>
+        <text x="543.5" y="193.75" text-anchor="middle" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Table</text><text x="551.5" y="204.75" text-anchor="middle" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">180 × 90</text>
+        <text x="243.5" y="188.75" text-anchor="middle" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Desk</text><text x="251.5" y="199.75" text-anchor="middle" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">160 × 70</text>
+        <g data-role="tag" data-name="Reading room" data-at="220 200 6"><rect x="368" y="244" width="104" height="32" rx="2" fill="#ffffff" stroke="#bf4520" stroke-width="0.8"/><text data-role="name" x="420" y="260" text-anchor="middle" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Reading room</text><text x="420" y="271" text-anchor="middle" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">640 × 600 cm</text></g>
+        <g data-role="tag" data-name="Store room" data-at="414 246 6"><rect x="524" y="364" width="88" height="32" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/><text data-role="name" x="568" y="380" text-anchor="middle" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Store room</text><text x="568" y="391" text-anchor="middle" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">345 × 600 cm</text></g>
+        </g>
+        <path d="M 80 216 L 580 466" fill="none" stroke="#4f5d75" stroke-width="0.8"/><path d="M 85 213.5 L 75 218.5" fill="none" stroke="#4f5d75" stroke-width="0.8"/><path d="M 585 463.5 L 575 468.5" fill="none" stroke="#4f5d75" stroke-width="0.8"/><text x="318" y="357" text-anchor="end" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">1000 cm</text>
+        <path d="M 920 316 L 620 466" fill="none" stroke="#4f5d75" stroke-width="0.8"/><path d="M 915 313.5 L 925 318.5" fill="none" stroke="#4f5d75" stroke-width="0.8"/><path d="M 615 463.5 L 625 468.5" fill="none" stroke="#4f5d75" stroke-width="0.8"/><text x="782" y="407" text-anchor="start" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">600 cm</text>
+        <text x="727.75" y="179.88" text-anchor="middle" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">Wall, 15 cm thick</text>
+        <text x="820" y="204" text-anchor="start" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">3 shelves,</text><text x="820" y="218" text-anchor="start" fill="#4f5d75" font-size="11" font-family="'Geist Mono', monospace">250 × 45 cm each</text>
+        <text x="100" y="524" text-anchor="start" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Floor sizes are to scale. Heights are illustrative. Outer walls and doors were not specified, so none are drawn.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

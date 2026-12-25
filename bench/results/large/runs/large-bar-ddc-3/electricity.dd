@@ -1,0 +1,10 @@
+bar "Electricity used in our house in one year"
+about "The heat pump used the most electricity, 2900 kWh, and the new electric car was second with 2100 kWh."
+unit "kWh"
+
+bar "Heat pump" 2900
+bar "Electric car" 2100 focal "New this year"
+bar "Kitchen" 900
+bar "Washing and drying" 520
+bar "Computers" 340
+bar "Lights" 260

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table reservation in a restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Event modeling</p>
+    <h1>Table reservation in a restaurant</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" data-diagram-type="event-modeling" aria-labelledby="out-title out-desc">
+<title id="out-title">Table reservation in a restaurant</title>
+<desc id="out-desc">Event model in three stages, Reserve, Arrive and Pay, where each command produces one event that feeds one view; Table reserved is the key event.</desc>
+<rect width="1280" height="720" fill="#f5f5f5"/>
+<rect x="32" y="112" width="1216" height="120" rx="6" fill="#ececec"/>
+<text x="52" y="168" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.2">COMMAND</text>
+<text x="52" y="188" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >what is asked</text>
+<rect x="32" y="296" width="1216" height="120" rx="6" fill="#ececec"/>
+<text x="52" y="352" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.2">EVENT</text>
+<text x="52" y="372" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >what happened</text>
+<rect x="32" y="480" width="1216" height="120" rx="6" fill="#ececec"/>
+<text x="52" y="536" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.2">READ MODEL</text>
+<text x="52" y="556" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >the view</text>
+<g data-event-stage="STAGE-01" data-stage-order="1" data-diagram-role="timeframe">
+<text x="208" y="68" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" letter-spacing="1">01  RESERVE</text>
+<line x1="208" y1="84" x2="520" y2="84" stroke="#4f5d75" stroke-width="1"/>
+<g data-diagram-role="event-link" data-event-rel="emits" data-from="CMD-01" data-to="EVT-01"><path d="M 364 216 V 308" fill="none" stroke="#4f5d75" stroke-width="1.5"/><path d="M 359 302 L 364 310 L 369 302" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+<rect x="372" y="256" width="49" height="16" fill="#f5f5f5"/>
+<text x="374" y="268" fill="#5a6580" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.7">EMITS</text>
+</g>
+<g data-diagram-role="event-link" data-event-rel="projects" data-from="EVT-01" data-to="VIEW-01"><path d="M 364 400 V 492" fill="none" stroke="#4f5d75" stroke-width="1.5"/><path d="M 359 486 L 364 494 L 369 486" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+<rect x="372" y="440" width="76" height="16" fill="#f5f5f5"/>
+<text x="374" y="452" fill="#5a6580" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.7">PROJECTS</text>
+</g>
+<g data-diagram-role="command" data-event-kind="command" data-event-id="CMD-01"><rect x="208" y="128" width="312" height="88" rx="6" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/>
+<text x="228" y="160" fill="#2e5aa8" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >CMD-01</text>
+<text x="228" y="190" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Reserve table</text>
+</g>
+<g data-diagram-role="event" data-event-kind="event" data-event-id="EVT-01"><rect x="208" y="312" width="312" height="88" rx="6" fill="#faf0ed" stroke="#bf4520" stroke-width="2"/>
+<text x="228" y="344" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >EVT-01</text>
+<text x="500" y="344" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.7">KEY EVENT</text>
+<text x="228" y="374" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Table reserved</text>
+</g>
+<g data-diagram-role="read-model" data-event-kind="read-model" data-event-id="VIEW-01"><rect x="208" y="496" width="312" height="88" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="228" y="528" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >VIEW-01</text>
+<text x="228" y="558" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Evening plan</text>
+</g>
+</g>
+<g data-event-stage="STAGE-02" data-stage-order="2" data-diagram-role="timeframe">
+<text x="564" y="68" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" letter-spacing="1">02  ARRIVE</text>
+<line x1="564" y1="84" x2="876" y2="84" stroke="#4f5d75" stroke-width="1"/>
+<g data-diagram-role="event-link" data-event-rel="emits" data-from="CMD-02" data-to="EVT-02"><path d="M 720 216 V 308" fill="none" stroke="#4f5d75" stroke-width="1.5"/><path d="M 715 302 L 720 310 L 725 302" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+<rect x="728" y="256" width="49" height="16" fill="#f5f5f5"/>
+<text x="730" y="268" fill="#5a6580" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.7">EMITS</text>
+</g>
+<g data-diagram-role="event-link" data-event-rel="projects" data-from="EVT-02" data-to="VIEW-02"><path d="M 720 400 V 492" fill="none" stroke="#4f5d75" stroke-width="1.5"/><path d="M 715 486 L 720 494 L 725 486" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+<rect x="728" y="440" width="76" height="16" fill="#f5f5f5"/>
+<text x="730" y="452" fill="#5a6580" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.7">PROJECTS</text>
+</g>
+<g data-diagram-role="command" data-event-kind="command" data-event-id="CMD-02"><rect x="564" y="128" width="312" height="88" rx="6" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/>
+<text x="584" y="160" fill="#2e5aa8" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >CMD-02</text>
+<text x="584" y="190" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Seat guests</text>
+</g>
+<g data-diagram-role="event" data-event-kind="event" data-event-id="EVT-02"><rect x="564" y="312" width="312" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="584" y="344" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >EVT-02</text>
+<text x="584" y="374" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Guests seated</text>
+</g>
+<g data-diagram-role="read-model" data-event-kind="read-model" data-event-id="VIEW-02"><rect x="564" y="496" width="312" height="88" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="584" y="528" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >VIEW-02</text>
+<text x="584" y="558" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Table map</text>
+</g>
+</g>
+<g data-event-stage="STAGE-03" data-stage-order="3" data-diagram-role="timeframe">
+<text x="920" y="68" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" letter-spacing="1">03  PAY</text>
+<line x1="920" y1="84" x2="1232" y2="84" stroke="#4f5d75" stroke-width="1"/>
+<g data-diagram-role="event-link" data-event-rel="emits" data-from="CMD-03" data-to="EVT-03"><path d="M 1076 216 V 308" fill="none" stroke="#4f5d75" stroke-width="1.5"/><path d="M 1071 302 L 1076 310 L 1081 302" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+<rect x="1084" y="256" width="49" height="16" fill="#f5f5f5"/>
+<text x="1086" y="268" fill="#5a6580" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.7">EMITS</text>
+</g>
+<g data-diagram-role="event-link" data-event-rel="projects" data-from="EVT-03" data-to="VIEW-03"><path d="M 1076 400 V 492" fill="none" stroke="#4f5d75" stroke-width="1.5"/><path d="M 1071 486 L 1076 494 L 1081 486" fill="none" stroke="#4f5d75" stroke-width="1.5"/>
+<rect x="1084" y="440" width="76" height="16" fill="#f5f5f5"/>
+<text x="1086" y="452" fill="#5a6580" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.7">PROJECTS</text>
+</g>
+<g data-diagram-role="command" data-event-kind="command" data-event-id="CMD-03"><rect x="920" y="128" width="312" height="88" rx="6" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/>
+<text x="940" y="160" fill="#2e5aa8" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >CMD-03</text>
+<text x="940" y="190" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Take payment</text>
+</g>
+<g data-diagram-role="event" data-event-kind="event" data-event-id="EVT-03"><rect x="920" y="312" width="312" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="940" y="344" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >EVT-03</text>
+<text x="940" y="374" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Bill paid</text>
+</g>
+<g data-diagram-role="read-model" data-event-kind="read-model" data-event-id="VIEW-03"><rect x="920" y="496" width="312" height="88" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="940" y="528" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" >VIEW-03</text>
+<text x="940" y="558" fill="#2d3142" font-size="16" font-weight="600" font-family="Geist, system-ui, sans-serif" >Day total</text>
+</g>
+</g>
+<line x1="32" y1="640" x2="1248" y2="640" stroke="#bfc0c0" stroke-width="1"/>
+<text x="32" y="672" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="1.2">TIME MOVES LEFT TO RIGHT</text>
+<text x="1248" y="672" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">Order only, not elapsed time</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

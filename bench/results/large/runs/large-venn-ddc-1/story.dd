@@ -1,0 +1,10 @@
+venn "Skills for a good data story"
+about "Statistics, design and writing overlap in pairs, and all three together give a data story."
+
+set stats "Statistics"
+set design "Design"
+set writing "Writing"
+overlap stats design "Clear chart"
+overlap stats writing "Research paper"
+overlap design writing "Advertisement"
+overlap stats design writing "Data story" focal "Needs all three skills"

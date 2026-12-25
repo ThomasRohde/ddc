@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Housing company: repairs and costs move by hand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    svg text { font-family: var(--font-mono); }
+    svg .name { font-family: var(--font-sans); font-size: 12px; font-weight: 600; fill: #2d3142; }
+    svg .sub { font-size: 9px; fill: #4f5d75; }
+    svg .eye { font-size: 8px; font-weight: 500; letter-spacing: 0.14em; fill: #5a6580; }
+    svg .lab { font-size: 8px; font-weight: 600; letter-spacing: 0.06em; text-anchor: middle; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">IT current state · Housing company</p>
+    <h1>Repairs and costs still move by hand</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Housing company: repairs and costs move by hand</title>
+        <desc id="out-desc">The Tenant system sends rent to the Ledger every night, while a person types repairs from an Excel list into a paper Work order and copies its costs into the Ledger.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          <symbol id="icon-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></symbol>
+          <symbol id="icon-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14.5h18M9 4v16"/></symbol>
+          <symbol id="icon-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 2.5h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol>
+          <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11.5 8h4M11.5 12h4"/></symbol>
+          <symbol id="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2"/></symbol>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Departments -->
+        <rect x="16" y="52" width="232" height="260" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.16)" stroke-width="0.8"/>
+        <rect x="32" y="44" width="52" height="16" fill="#f5f5f5"/>
+        <text x="36" y="55" class="eye">RENTAL</text>
+        <rect x="368" y="204" width="224" height="108" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.16)" stroke-width="0.8"/>
+        <rect x="384" y="196" width="56" height="16" fill="#f5f5f5"/>
+        <text x="388" y="207" class="eye">SERVICE</text>
+        <rect x="712" y="52" width="232" height="260" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.16)" stroke-width="0.8"/>
+        <rect x="728" y="44" width="56" height="16" fill="#f5f5f5"/>
+        <text x="732" y="55" class="eye">FINANCE</text>
+
+        <!-- Connectors -->
+        <line x1="228" y1="112" x2="732" y2="112" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="228" y1="260" x2="388" y2="260" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+        <path d="M 572,260 H 692 Q 700,260 700,252 V 148 Q 700,140 708,140 H 732" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+        <rect x="440" y="76" width="80" height="28" rx="2" fill="#f5f5f5"/>
+        <text x="480" y="86" class="lab" fill="#4f5d75">RENT</text>
+        <text x="480" y="99" class="lab" fill="#4f5d75">EVERY NIGHT</text>
+        <rect x="260" y="224" width="96" height="28" rx="2" fill="#f5f5f5"/>
+        <text x="308" y="234" class="lab" fill="#bf4520">REPAIRS</text>
+        <text x="308" y="247" class="lab" fill="#bf4520">TYPED BY HAND</text>
+        <rect x="596" y="224" width="96" height="28" rx="2" fill="#f5f5f5"/>
+        <text x="644" y="234" class="lab" fill="#bf4520">COSTS</text>
+        <text x="644" y="247" class="lab" fill="#bf4520">COPIED BY HAND</text>
+
+        <!-- Systems -->
+        <rect x="36" y="84" width="192" height="56" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <use href="#icon-screen" x="48" y="100" width="24" height="24" color="#2d3142"/>
+        <text x="80" y="110" class="name">Tenant system</text>
+        <text x="80" y="126" class="sub">from 1998</text>
+        <rect x="36" y="232" width="192" height="56" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <use href="#icon-table" x="48" y="248" width="24" height="24" color="#2d3142"/>
+        <text x="80" y="258" class="name">List of repairs</text>
+        <text x="80" y="274" class="sub">Excel</text>
+        <rect x="388" y="232" width="184" height="56" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <use href="#icon-paper" x="400" y="248" width="24" height="24" color="#2d3142"/>
+        <text x="432" y="258" class="name">Work order</text>
+        <text x="432" y="274" class="sub">on paper</text>
+        <rect x="732" y="84" width="192" height="84" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <use href="#icon-book" x="744" y="114" width="24" height="24" color="#2d3142"/>
+        <text x="776" y="124" class="name">Ledger</text>
+        <text x="776" y="140" class="sub">takes rent + costs</text>
+        <rect x="732" y="232" width="192" height="56" rx="6" fill="#ffffff" stroke="#2d3142"/>
+        <use href="#icon-file" x="744" y="248" width="24" height="24" color="#2d3142"/>
+        <text x="776" y="258" class="name">Payment file</text>
+        <text x="776" y="274" class="sub">no link stated</text>
+
+        <!-- Legend -->
+        <line x1="16" y1="336" x2="944" y2="336" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <text x="16" y="360" class="eye">LEGEND</text>
+        <line x1="96" y1="357" x2="124" y2="357" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+        <text x="132" y="360" class="sub">a person does it by hand (the problem)</text>
+        <line x1="368" y1="357" x2="396" y2="357" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="404" y="360" class="sub">system sends it</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

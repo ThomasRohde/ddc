@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo service · Architecture delta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); min-height: 100vh; padding: 3rem 2rem; display: flex; align-items: center; justify-content: center; }
+    .frame { width: 100%; max-width: 1280px; min-width: 0; margin: 0 auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 1.75rem; }
+    .subtitle { max-width: 64ch; font-size: 0.9375rem; line-height: 1.6; color: var(--color-muted); margin-bottom: 2rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .diagram-container:focus-visible { outline: 2px solid var(--color-muted); outline-offset: 4px; }
+    svg { display: block; width: 100%; min-width: 1280px; }
+    .scroll-hint { display: none; margin: 1rem 0 0; font-size: 0.8125rem; color: var(--color-muted); }
+    @media (max-width: 700px) { body { padding: 2rem 1rem; } .scroll-hint { display: block; } }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } .scroll-hint { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Architecture delta · Photo service</p>
+    <h1>A Resize worker takes over the small pictures</h1>
+    <div class="diagram-container" role="region" aria-label="Before, changes, and after architecture comparison; scroll horizontally on narrow screens" tabindex="0">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-diagram="architecture-delta" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Photo service, before and after the Resize worker</title>
+<desc id="out-desc">Before, the App calls the Photo API, which writes to a File server and makes the small pictures itself; after, the Photo API writes to Object storage, which tells a new Resize worker to make the small pictures, and the File server is removed.</desc>
+<defs><marker id="out-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="out-arrow-accent" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker></defs>
+<rect width="1280" height="720" fill="#f5f5f5"/>
+<text x="40" y="60" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Before</text>
+<text x="40" y="84" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" >The Photo API makes the small pictures</text>
+<text x="424" y="60" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Changes</text>
+<text x="424" y="84" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" >Four components · two relationships</text>
+<text x="920" y="60" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">After</text>
+<text x="920" y="84" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" >Storage hands resizing to a worker</text>
+<path d="M 392 40 V 596 M 888 40 V 596" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<g data-snapshot="before" transform="translate(40 132)" data-grid="320 464 4">
+<path data-kind="relationship" data-object-id="calls" data-status="unchanged" data-signature="call" data-from="app" data-to="photo-api" d="M 160 80 V 128" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#out-arrow)"/>
+<rect x="168" y="96" width="52" height="16" rx="2" fill="#f5f5f5"/>
+<text x="172" y="108" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CALLS</text>
+<path data-kind="relationship" data-object-id="writes" data-status="rewired" data-signature="write-photo" data-from="photo-api" data-to="file-server" d="M 160 208 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#out-arrow)"/>
+<rect x="168" y="224" width="60" height="16" rx="2" fill="#f5f5f5"/>
+<text x="172" y="236" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">WRITES</text>
+<g data-kind="component" data-object-id="app" data-status="unchanged" data-signature="app">
+<rect data-role="bounds" x="40" y="0" width="240" height="80" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="56" y="22" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >= app · UNCHANGED</text>
+<text x="56" y="50" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">App</text>
+</g>
+<g data-kind="component" data-object-id="photo-api" data-status="changed" data-signature="photo-api;makes-small-pictures=yes">
+<rect data-role="bounds" x="40" y="128" width="240" height="80" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 41.5 140 V 196" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="56" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >Δ photo-api · CHANGED</text>
+<text x="56" y="174" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Photo API</text>
+<text x="56" y="194" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" >Makes the small pictures</text>
+</g>
+<g data-kind="component" data-object-id="file-server" data-status="removed" data-signature="file-server">
+<rect data-role="bounds" x="40" y="256" width="240" height="80" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="56" y="278" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >− file-server · REMOVED</text>
+<text x="56" y="306" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">File server</text>
+</g>
+<text x="160" y="428" fill="#4f5d75" font-size="14" font-family="'Instrument Serif', serif" font-style="italic" text-anchor="middle">No separate worker yet</text>
+</g>
+<text x="424" y="144" data-change="ADDED" data-target="resize-worker" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · resize-worker<tspan x="424" y="166" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" letter-spacing="0">Resize worker takes over making the small pictures</tspan></text>
+<path d="M 424 182 H 856" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="208" data-change="ADDED" data-target="notifies" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · notifies<tspan x="424" y="230" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" letter-spacing="0">Object storage tells the Resize worker to start</tspan></text>
+<path d="M 424 246 H 856" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="272" data-change="CHANGED" data-target="photo-api" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CHANGED · photo-api<tspan x="424" y="294" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" letter-spacing="0">Photo API: makes small pictures → no longer does</tspan></text>
+<path d="M 424 310 H 856" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="336" data-change="ADDED" data-target="object-storage" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · object-storage<tspan x="424" y="358" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" letter-spacing="0">Object storage now receives the photos</tspan></text>
+<path d="M 424 374 H 856" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="400" data-change="REWIRED" data-target="writes" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">REWIRED · writes<tspan x="424" y="422" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" letter-spacing="0">Photo API writes: File server → Object storage</tspan></text>
+<path d="M 424 438 H 856" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="464" data-change="REMOVED" data-target="file-server" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">REMOVED · file-server<tspan x="424" y="486" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" letter-spacing="0">File server is retired</tspan></text>
+<path d="M 424 502 H 856" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="548" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PRESERVED</text>
+<text x="424" y="570" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >App · its calls to the Photo API</text>
+<g data-snapshot="after" transform="translate(920 132)" data-grid="320 464 4">
+<path data-kind="relationship" data-object-id="calls" data-status="unchanged" data-signature="call" data-from="app" data-to="photo-api" d="M 160 80 V 128" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#out-arrow)"/>
+<rect x="168" y="96" width="52" height="16" rx="2" fill="#f5f5f5"/>
+<text x="172" y="108" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CALLS</text>
+<path data-kind="relationship" data-object-id="writes" data-status="rewired" data-signature="write-photo" data-from="photo-api" data-to="object-storage" d="M 160 208 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#out-arrow)"/>
+<rect x="168" y="224" width="60" height="16" rx="2" fill="#f5f5f5"/>
+<text x="172" y="236" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">WRITES</text>
+<path data-kind="relationship" data-object-id="notifies" data-status="added" data-signature="notify" data-from="object-storage" data-to="resize-worker" d="M 160 336 V 384" fill="none" stroke="#bf4520" stroke-width="2" marker-end="url(#out-arrow-accent)"/>
+<rect x="168" y="352" width="76" height="16" rx="2" fill="#f5f5f5"/>
+<text x="172" y="364" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" letter-spacing="0.06em">NOTIFIES</text>
+<g data-kind="component" data-object-id="app" data-status="unchanged" data-signature="app">
+<rect data-role="bounds" x="40" y="0" width="240" height="80" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="56" y="22" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >= app · UNCHANGED</text>
+<text x="56" y="50" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">App</text>
+</g>
+<g data-kind="component" data-object-id="photo-api" data-status="changed" data-signature="photo-api;makes-small-pictures=no">
+<rect data-role="bounds" x="40" y="128" width="240" height="80" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 41.5 140 V 196" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="56" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >Δ photo-api · CHANGED</text>
+<text x="56" y="174" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Photo API</text>
+<text x="56" y="194" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" >No longer makes small pictures</text>
+</g>
+<g data-kind="component" data-object-id="object-storage" data-status="added" data-signature="object-storage">
+<rect data-role="bounds" x="40" y="256" width="240" height="80" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<rect x="44" y="260" width="232" height="72" rx="4" fill="none" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="56" y="278" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >+ object-storage · ADDED</text>
+<text x="56" y="306" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Object storage</text>
+</g>
+<g data-kind="component" data-object-id="resize-worker" data-status="added" data-signature="resize-worker;makes-small-pictures=yes">
+<rect data-role="bounds" x="40" y="384" width="240" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<rect x="44" y="388" width="232" height="72" rx="4" fill="none" stroke="#bf4520" stroke-width="0.8"/>
+<text x="56" y="406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" >+ resize-worker · ADDED</text>
+<text x="56" y="430" fill="#2d3142" font-size="16" font-family="'Geist', sans-serif" font-weight="600">Resize worker</text>
+<text x="56" y="450" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" >Makes the small pictures</text>
+</g>
+</g>
+<path d="M 40 632 H 1240" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<rect x="40" y="652" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1.2" />
+<text x="68" y="664" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" >= Unchanged</text>
+<rect x="232" y="652" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1.2" />
+<rect x="235" y="655" width="14" height="10" rx="1" fill="none" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="260" y="664" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" >+ Added</text>
+<rect x="400" y="652" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="428" y="664" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" >− Removed</text>
+<rect x="584" y="652" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1.2" />
+<path d="M 585.5 655 V 665" stroke="#4f5d75" stroke-width="3"/>
+<text x="612" y="664" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" >Δ Changed</text>
+<path d="M 768 660 H 800" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#out-arrow)"/>
+<text x="808" y="664" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" >Rewired: same link, new target</text>
+<rect x="1040" y="652" width="20" height="16" rx="3" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<text x="1068" y="664" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif" >Subject and its trigger</text>
+</svg>
+    </div>
+    <p class="scroll-hint">Scroll the diagram horizontally to compare both snapshots and the change list.</p>
+  </main>
+</body>
+</html>

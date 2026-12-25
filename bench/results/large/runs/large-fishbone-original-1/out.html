@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why the parcels arrive late</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1040px; width: 100%; min-width: 0; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Fishbone · Late parcels</p>
+    <h1>Why the parcels arrive late</h1>
+
+    <div class="diagram-container">
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+<title id="out-title">Why the parcels arrive late</title>
+<desc id="out-desc">Fishbone diagram of eight causes of late parcels, grouped as People, Vehicles, Method and Places, with Method marked as the category that can change this month.</desc>
+<defs><marker id="out-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2d3142"/></marker></defs>
+<rect width="960" height="600" fill="#f5f5f5"/>
+<!-- Spine -->
+<line x1="120" y1="300" x2="744" y2="300" stroke="#2d3142" stroke-width="1.2" marker-end="url(#out-arrow)"/>
+<!-- Bones -->
+<line x1="216" y1="300" x2="120" y2="132" stroke="#2d3142" stroke-width="1.2"/>
+<line x1="368" y1="300" x2="272" y2="468" stroke="#2d3142" stroke-width="1.2"/>
+<line x1="520" y1="300" x2="424" y2="132" stroke="#bf4520" stroke-width="2"/>
+<line x1="672" y1="300" x2="576" y2="468" stroke="#2d3142" stroke-width="1.2"/>
+<!-- Causes -->
+<line x1="184" y1="244" x2="152" y2="244" stroke="#4f5d75" stroke-width="1"/>
+<text x="148" y="248" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">Two people are ill</text>
+<line x1="152" y1="188" x2="120" y2="188" stroke="#4f5d75" stroke-width="1"/>
+<text x="116" y="192" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">New drivers</text>
+<line x1="336" y1="356" x2="304" y2="356" stroke="#4f5d75" stroke-width="1"/>
+<text x="300" y="360" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">One van is in repair</text>
+<line x1="304" y1="412" x2="272" y2="412" stroke="#4f5d75" stroke-width="1"/>
+<text x="268" y="416" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">Small cargo space</text>
+<line x1="488" y1="244" x2="456" y2="244" stroke="#4f5d75" stroke-width="1"/>
+<text x="452" y="248" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">Route is made by hand</text>
+<line x1="456" y1="188" x2="424" y2="188" stroke="#4f5d75" stroke-width="1"/>
+<text x="420" y="192" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">All parcels start at 9</text>
+<line x1="640" y1="356" x2="608" y2="356" stroke="#4f5d75" stroke-width="1"/>
+<text x="604" y="360" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">Wrong house numbers</text>
+<line x1="608" y1="412" x2="576" y2="412" stroke="#4f5d75" stroke-width="1"/>
+<text x="572" y="416" fill="#4f5d75" font-size="12" font-family="'Geist', sans-serif" text-anchor="end">No lift</text>
+<!-- Categories -->
+<rect x="60" y="104" width="120" height="28" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+<text x="120" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">People</text>
+<rect x="212" y="468" width="120" height="28" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+<text x="272" y="486" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Vehicles</text>
+<rect x="364" y="104" width="120" height="28" rx="4" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="424" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Method</text>
+<text x="424" y="92" fill="#bf4520" font-size="16" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="middle">We can change this month</text>
+<rect x="516" y="468" width="120" height="28" rx="4" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+<text x="576" y="486" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Places</text>
+<!-- Effect -->
+<rect x="744" y="260" width="180" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="744" y="260" width="180" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="834" y="284" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.18em">EFFECT</text>
+<text x="834" y="312" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Parcels arrive late</text>
+</svg>
+</div>
+  </div>
+</body>
+</html>

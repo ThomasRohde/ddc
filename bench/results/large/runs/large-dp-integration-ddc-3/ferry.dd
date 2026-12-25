@@ -1,0 +1,24 @@
+dp-integration "What connects to the ferry data platform"
+about "Three sources enter the ferry data platform through one ingest gateway, and three consumers read from its data lake and data warehouse."
+
+source tickets "Ticket system" icon receipt
+source sensors "Ship sensors" icon sensor
+source weather "Weather files" icon files
+
+platform "Data platform"
+  component ingest "Ingest gateway" icon gateway focal "The only way in"
+  component lake "Data lake" icon bucket
+  component dwh "Data warehouse" icon database
+
+consumer screens "Harbour screens" icon desktop
+consumer finance "Finance reports" icon report
+consumer research "Research group" icon users
+
+tickets -> ingest "REST"
+sensors -> ingest "MQTT"
+weather -> ingest "SFTP"
+ingest -> lake
+lake -> dwh
+dwh -> screens "WebSocket"
+dwh -> finance "ODBC"
+lake -> research "S3"

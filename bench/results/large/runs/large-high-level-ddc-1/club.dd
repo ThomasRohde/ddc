@@ -1,0 +1,28 @@
+high-level "Football club data platform"
+about "Data from the ticket shop, player trackers and fan app goes through Kafka to Databricks, and Tableau shows it to trainers and marketing. Everything runs on Kubernetes."
+
+source tickets "Ticket shop" icon cart
+source trackers "Player trackers" icon sensor
+source app "Fan app" icon phone
+
+platform "Club data platform"
+
+phase "Ingestion"
+  component kafka "Kafka" "brings data in" icon kafka
+phase "Storage and processing"
+  component databricks "Databricks" "stores, processes" icon databricks focal "The centre of the platform"
+phase "Visualization"
+  component tableau "Tableau" "dashboards" icon tableau
+
+consumer trainers "Trainers" icon users
+consumer marketing "Marketing team" icon users
+
+crosscut "Kubernetes" "runs everything" icon kubernetes
+
+tickets -> kafka
+trackers -> kafka
+app -> kafka
+kafka -> databricks
+databricks -> tableau
+tableau -> trainers
+tableau -> marketing

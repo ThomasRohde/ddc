@@ -1,0 +1,24 @@
+dp-integration "All ferry data enters through one gateway"
+about "Three sources enter the ferry data platform through the Ingest gateway, and three consumers read from the lake and the warehouse."
+
+source tickets "Ticket system" icon receipt
+source sensors "Ship sensors" icon sensor
+source weather "Weather files" icon files
+
+platform "Data platform"
+  component gateway "Ingest gateway" icon gateway focal "The only way in"
+  component lake "Data lake" icon bucket
+  component warehouse "Data warehouse" icon warehouse
+
+consumer screens "Harbour screens" icon desktop
+consumer finance "Finance reports" icon report
+consumer research "Research group" icon users
+
+tickets -> gateway "REST"
+sensors -> gateway "MQTT"
+weather -> gateway "SFTP"
+gateway -> lake
+lake -> warehouse
+warehouse -> screens "WebSocket"
+warehouse -> finance "ODBC"
+lake -> research "S3"

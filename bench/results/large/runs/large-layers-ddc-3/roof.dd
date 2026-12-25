@@ -1,0 +1,10 @@
+layers "Green roof, from top to bottom"
+about "Seven layers of a green roof from the plants down to the wood deck; the drain mat stores the rain."
+
+layer "Plants"
+layer "Soil" "10 cm"
+layer "Filter cloth"
+layer "Drain mat" focal "Stores the rain"
+layer "Root barrier"
+layer "Waterproof sheet"
+layer "Wood deck"
