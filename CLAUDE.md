@@ -25,6 +25,8 @@ Architecture and swimlane use the same three parts: `place.ts` tries positions f
 
 Most types with boxes and arrows use the same parts too. If the text gives the column of a node (a zone, a phase or a stage), give `cols` to `graph.ts`. With `even`, an arrow goes around a zone that it does not stop in. `arrowMarks` and `arrowLegend` draw the arrows, `bands` in `common.ts` draws the wide bars below a drawing, `lineEnd` draws the ends of an ER or UML line, and `laneMarks` in `swimlane.ts` draws lanes.
 
+A long label of an arrow has two lines: get its size from `labelBox`, not from `labelSize`, and draw it with `labelMark`.
+
 In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so that the arrows are straight. A node with `side` on its only arrow can be above or below its neighbour.
 
 `note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.

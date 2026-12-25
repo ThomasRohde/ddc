@@ -14,6 +14,8 @@ export type Problem = {
   turns?: number;
   /** The column of each node, if the type gives it. Then the program tries only the rows. */
   cols?: number[];
+  /** Side nodes can be on the two sides of the main path. */
+  both?: boolean;
 };
 export type Cells = { col: number[]; row: number[]; cost: number };
 
@@ -61,6 +63,8 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
 
   if (p.main.length > 1) for (let i = 1; i < p.main.length; i++) { const a = p.main[i - 1], b = p.main[i];
     if (!p.lanes) c += p.turns ? (row[a] === row[b] ? 0 : 20) : HARD * Math.abs(row[a] - row[b]); else if (p.nodes[a].lane === p.nodes[b].lane && row[a] !== row[b]) c += 60; }
+  // An item that is not on the main path must not look like a part of it.
+  if (p.main.length > 1 && !p.lanes && !p.turns) { const y = row[p.main[0]], ends = p.main.map(i => col[i]), lo = Math.min(...ends), hi = Math.max(...ends); for (let i = 0; i < n; i++) if (row[i] === y && col[i] > lo && col[i] < hi && !p.main.includes(i)) c += 90; }
   for (const r of p.ranks) for (const i of r) c += HARD * Math.abs(col[i] - col[r[0]]);
   // A reader starts at the top left. If the drawing turns, its start must stay there, and its arrows go down, not up.
   if (p.turns) { const first = p.edges.find(e => e.next)?.from ?? p.main[0] ?? p.nodes.findIndex((_, i) => !p.edges.some(e => e.kind === 'forward' && e.to === i));
@@ -88,7 +92,7 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
     const a = e.from, b = e.to, xa = beside(a, b), xb = beside(b, a), dc = xb - xa, reach = p.nodes[a].tall ? [a, b] : p.nodes[b].tall ? [b, a] : null;
     let dr = Math.abs(row[b] - row[a]); if (reach && dc && dr && dr < 3) { const [t, o] = reach, up = Math.sign(row[o] - row[t]); let clear = true; for (let y = row[t] + up; y !== row[o] + up; y += up) if (free(col[t], y)) clear = false; if (clear) dr = 0; }
     const sameLane = p.lanes && p.nodes[a].lane === p.nodes[b].lane;
-    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : e.loose ? 4 - dc * 14 : dc === 0 && (p.lanes ? !sameLane : e.detour || e.side || stacked(p, a, b)) ? (e.side ? 0 : 14) : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; if (e.detour && (dc || dr !== 1)) c += 24; }
+    if (e.kind === 'forward') { if (dc < 1) c += p.turns ? 30 - dc * 25 : e.loose ? 4 - dc * 14 : dc === 0 && (p.lanes ? !sameLane : e.detour || e.side || stacked(p, a, b)) ? (e.side ? 0 : 14) : HARD * (1 - dc); c += Math.max(0, dc - 1) * 12 + dr * 9; if (dr) c += 5; if (e.next && (dc !== 1 || dr)) c += 70; if (p.both && e.side && dc) c += 20; if (e.detour && (dc || dr !== 1)) c += 24; }
     else if (e.kind === 'back') c += dr * 5 + Math.abs(dc) * 3 + (dc >= 0 ? 10 : 0); else c += dr * (p.turns ? 40 : 9) + Math.abs(dc) * 11;
     if (e.after && (dc !== 1 || dr)) c += 40;
     // Count the nodes that are in the way, on the best simple path.
@@ -103,7 +107,7 @@ export function cost(p: Problem, col: number[], rows: number[], limit = Infinity
   }
   // Side nodes are all below the main path, or all above it, so the drawing has no empty row.
   let above = 0, below = 0; for (const e of p.edges) if (e.kind === 'forward' && (e.side || e.detour || e.loose) && col[e.from] === col[e.to]) { if (row[e.to] < row[e.from]) above++; else below++; }
-  c += Math.min(above, below) * 30 + (above ? 14 : 0);
+  if (!p.both) c += Math.min(above, below) * 30 + (above ? 14 : 0);
   if (c > limit) return c;
   // Crossings, with straight lines between the cells.
   const side = (a: number, b: number, q: number) => Math.sign((col[b] - col[a]) * (row[q] - row[a]) - (row[b] - row[a]) * (col[q] - col[a]));

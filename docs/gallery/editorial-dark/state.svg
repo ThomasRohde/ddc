@@ -1,31 +1,35 @@
-<svg viewBox="0 0 1076 180" width="1076" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="state-title state-desc">
+<svg viewBox="0 0 1088 180" width="1088" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="state-title state-desc">
 <title id="state-title">Life of an article</title>
 <desc id="state-desc">An article is a draft, goes to review, and is then published or sent back.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="state-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker></defs>
 <rect width="100%" height="100%" fill="#2d3142"/>
-<line x1="280" y1="90" x2="424" y2="90" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<line x1="424" y1="70" x2="280" y2="70" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<line x1="536" y1="80" x2="700" y2="80" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<path d="M 766,48 L 766,34 Q 766,26 774,26 L 786,26 Q 794,26 794,34 L 794,48" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<line x1="812" y1="80" x2="940" y2="80" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<line x1="128" y1="80" x2="168" y2="80" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<rect x="324" y="97" width="48" height="12" rx="2" fill="#2d3142"/>
-<text x="348" y="106" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SUBMIT</text>
-<rect x="296" y="51" width="120" height="12" rx="2" fill="#2d3142"/>
-<text x="356" y="60" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REJECT / ADD NOTES</text>
-<rect x="544" y="61" width="140" height="12" rx="2" fill="#2d3142"/>
-<text x="614" y="70" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APPROVE [2 REVIEWERS]</text>
-<rect x="801" y="27" width="36" height="12" rx="2" fill="#2d3142"/>
-<text x="819" y="36" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EDIT</text>
-<rect x="848" y="61" width="48" height="12" rx="2" fill="#2d3142"/>
-<text x="872" y="70" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EXPIRE</text>
-<rect x="168" y="48" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="224" y="76" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Draft</text><text x="224" y="94" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">not public</text>
-<rect x="424" y="48" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="480" y="85" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">In review</text>
-<rect x="700" y="48" width="112" height="64" rx="6" fill="#2d3142"/><rect x="700" y="48" width="112" height="64" rx="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8"/><text x="756" y="85" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Published</text>
-<rect x="940" y="48" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="996" y="85" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Archived</text>
-<circle cx="122" cy="80" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
-<line x1="996" y1="112" x2="996" y2="140" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
-<circle cx="996" cy="148" r="8" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
-<circle cx="996" cy="148" r="5" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
-<text x="756" y="131" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customers can see it</text>
+<line x1="296" y1="90" x2="440" y2="90" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<line x1="440" y1="70" x2="296" y2="70" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<line x1="552" y1="80" x2="696" y2="80" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<path d="M 762,48 L 762,34 Q 762,26 770,26 L 782,26 Q 790,26 790,34 L 790,48" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<line x1="808" y1="80" x2="952" y2="80" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<line x1="144" y1="80" x2="184" y2="80" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<rect x="340" y="97" width="48" height="12" rx="2" fill="#2d3142"/>
+<text x="364" y="106" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SUBMIT</text>
+<rect x="312" y="51" width="120" height="12" rx="2" fill="#2d3142"/>
+<text x="372" y="60" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REJECT / ADD NOTES</text>
+<g>
+<rect x="576" y="49" width="88" height="12" rx="2" fill="#2d3142"/>
+<text x="620" y="59" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APPROVE</text>
+<rect x="576" y="61" width="88" height="12" rx="2" fill="#2d3142"/>
+<text x="620" y="69" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">[2 REVIEWERS]</text>
+</g>
+<rect x="797" y="27" width="36" height="12" rx="2" fill="#2d3142"/>
+<text x="815" y="36" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EDIT</text>
+<rect x="852" y="61" width="48" height="12" rx="2" fill="#2d3142"/>
+<text x="876" y="70" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EXPIRE</text>
+<rect x="184" y="48" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="240" y="76" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Draft</text><text x="240" y="94" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">not public</text>
+<rect x="440" y="48" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="496" y="85" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">In review</text>
+<rect x="696" y="48" width="112" height="64" rx="6" fill="#2d3142"/><rect x="696" y="48" width="112" height="64" rx="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8"/><text x="752" y="85" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Published</text>
+<rect x="952" y="48" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="1008" y="85" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Archived</text>
+<circle cx="138" cy="80" r="6" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<line x1="1008" y1="112" x2="1008" y2="140" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#state-arrow)"/>
+<circle cx="1008" cy="148" r="8" fill="#2d3142" stroke="#f5f5f5" stroke-width="1.5"/>
+<circle cx="1008" cy="148" r="5" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="1"/>
+<text x="752" y="131" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customers can see it</text>
 </svg>

@@ -39,7 +39,7 @@
 <rect x="96" y="416" width="20" height="12" rx="3" fill="#14213d" stroke="#14213d" stroke-width="1"/>
 <text x="128" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Service</text>
 <rect x="204" y="416" width="20" height="12" rx="3" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
-<text x="236" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Store or queue</text>
+<text x="236" y="426" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Data</text>
 <rect x="96" y="440" width="20" height="12" rx="3" fill="#ffffff" stroke="#55617d" stroke-width="2" stroke-dasharray="6,4"/>
 <text x="128" y="450" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">External system</text>
 <line x1="252" y1="446" x2="280" y2="446" stroke="#3f4d6b" stroke-width="2" marker-end="url(#authority-arrow)"/>

@@ -216,7 +216,9 @@ test('an arrow and the focus can be on the software of a host', () => {
   const text = 'deployment "Sensors"\nabout "Sensors."\nzone "House"\n  host g "Gateway"\n    artifact c "Collector" focal "Loses data"\n    artifact b "Buffer" "SQLite"\nzone "Cloud"\n  host d "Database"\nc -> d "writes"\n';
   const { scene, svg } = draw(text), row = scene.marks.flatMap(m => m.t === 'box' && m.role === 'artifact' && m.focal ? [m.box] : []), line = scene.marks.flatMap(m => m.t === 'line' && m.role === 'flow' ? [m.points] : [])[0];
   assert.equal(row.length, 1); assert.ok(line[0].y >= row[0].y && line[0].y <= row[0].y + row[0].h); assert.equal(line[0].x, row[0].x + row[0].w); assert.match(svg, />Loses data</);
-  assert.match(check(text + 'c -> b "keeps"\n').errors[0].msg, /same host/); assert.deepEqual(check(text.replace('artifact b ', 'artifact ')).errors, []);
+  // Two programs of one host can have an arrow, if they are next to each other. A host and its own program cannot.
+  assert.deepEqual(check(text + 'c -> b "keeps"\n').errors, []); assert.match(draw(text + 'c -> b "keeps"\n').svg, />KEEPS</i);
+  assert.match(check(text + 'g -> b "keeps"\n').errors[0].msg, /same host/); assert.match(check(text.replace('zone "Cloud"', '    artifact e "Exporter"\nzone "Cloud"') + 'c -> e "sends"\n').errors[0].msg, /one after the other/); assert.deepEqual(check(text.replace('artifact b ', 'artifact ')).errors, []);
 });
 test('the last state of a loop is below the state before it', () => {
   const { scene } = draw('state "Lift"\nabout "A lift."\nstate a "Closed" initial\nstate b "Moves"\nstate c "Open"\nstate d "Shuts"\nmain a -> b -> c -> d\na -> b "button"\nb -> c "at the floor"\nc -> d "10 seconds"\nd -> a "shut" return\nd -> c "somebody enters" return\n');
@@ -250,4 +252,17 @@ test('a new item takes the place of the removed item', () => {
 test('the events of a full timeline are above and below the axis', () => {
   const near = draw('timeline "A"\nabout "B."\nevent "The first long name" 2000\nevent "The second long name" 2001\nevent "The third long name" 2002 focal\nevent "The last name" 2020\n').scene.marks, y = (t: string) => near.flatMap(m => m.t === 'text' && t.startsWith(m.text) && m.role === 'name' ? [m.at.y] : [])[0], axis = near.flatMap(m => m.t === 'circle' ? [m.at.y] : [])[0];
   assert.ok(y('The third long name') < axis && y('The second long name') > axis && y('The first long name') < axis);
+});
+test('a timeline can have hours, also over midnight', () => {
+  const clock = 'timeline "Alarm"\nabout "Alarm."\nevent "Call" 6:10\nevent "Boat leaves" 06:25 focal\nevent "Home" 07:40\n', { svg } = draw(clock);
+  for (const t of ['06:10', '06:25', '07:40', '06:30']) assert.match(svg, new RegExp(`>${t}<`));
+  assert.match(check(clock + 'event "Sleep" 25:10\n').errors[0].msg, /not a real time/); assert.match(check(clock + 'event "Sleep" 2027-01-15\n').errors[0].msg, /Write all as/); assert.match(check(clock + 'span "Night" 23:00 to 02:00\n').errors[0].msg, /after midnight/);
+  assert.match(check('gantt "G"\nabout "G."\nphase "P"\n  task "T" 06:10 to 07:10\n').errors[0].msg, /Write only the day/);
+});
+test('layers with a size are to scale', () => {
+  const { scene } = draw('layers "Road"\nabout "Road."\nunit "cm"\nlayer "Asphalt" size 4\nlayer "Gravel" size 30\nlayer "Soil"\n'), box = scene.marks.flatMap(m => m.t === 'group' ? m.marks.flatMap(q => q.t === 'box' ? [q.box] : []) : []);
+  assert.ok(Math.abs(box[1].h / box[0].h - 7.5) < 0.3); assert.ok(scene.marks.some(m => m.t === 'text' && /but not Soil/.test(m.text)));
+});
+test('a trend line has the distance of the focal point', () => {
+  const { svg } = draw('scatter "S"\nabout "S."\nx "A"\ny "B"\ntrend\npoint "a" x 1 y 2\npoint "b" x 2 y 4\npoint "c" x 3 y 6\npoint "d" x 2 y 9 focal\n'); assert.match(svg, />5 above the trend</);
 });

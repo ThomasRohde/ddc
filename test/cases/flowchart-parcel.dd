@@ -1,0 +1,19 @@
+flowchart "Return a parcel"
+about "How a shop handles a parcel that comes back."
+start s "Parcel arrives"
+step scan "Scan the label"
+decision known "Order found?"
+step ask "Ask the customer"
+decision ok "Item undamaged?"
+step refund "Refund the full price"
+step part "Refund a part"
+end e "Close the case"
+s -> scan
+scan -> known
+known -> ask "NO"
+ask -> scan "with the order number" return
+known -> ok "YES"
+ok -> refund "YES"
+ok -> part "NO"
+refund -> e
+part -> e

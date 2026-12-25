@@ -1,0 +1,16 @@
+it-state "Vet clinic today"
+about "A test drawing."
+zone "Front desk"
+  input phone "Phone calls"
+  store book "Appointment book" "Paper"
+zone "Clinic"
+  service journal "Journal system" "Since 2012" focal "No link to the lab"
+  service xray "X-ray viewer"
+zone "Outside"
+  external lab "Laboratory portal"
+  external bank "Accounting system"
+phone -> book "Mia writes the name and time" manual
+book -> journal "typed every evening" manual
+xray -> journal "copies images"
+lab -> journal "nurse types results" manual
+journal -> bank "monthly file"

@@ -14,8 +14,8 @@ export const RULES = `- The first line is the diagram type and the title: \`arch
 - Write one statement on each line. All texts have double quotes. Use \`\\"\` for a quote in a text.
 - An id has no quotes. It has letters, digits, \`_\` and \`-\`, and starts with a letter. Each id is unique in the file.
 - A line in a block has an indent of 2 spaces more than the block. Do not use tabs. Nothing closes a block.
-- There is one arrow: \`a -> b\`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks. Arrow labels are short: 14 characters in most types.
-- \`async\` (a dotted line) marks an event or a job: the sender does not wait. \`return\` (a dashed line) marks an arrow that goes back, such as an answer or a retry. \`focal\` (the accent colour) marks the most important item. Write the reason after it, in 40 characters or fewer: \`focal "Decides the date"\`. The reader sees this text. Write a fact, not "most important".
+- There is one arrow: \`a -> b\`. It points where the data or the work goes: a queue points to its reader. Arrows have no indent, except in \`alt\`, \`else\`, \`opt\` and \`loop\` blocks. Arrow labels are short, but complete: 1 to 4 words, such as "sends the invoice".
+- \`async\` (a dotted line) marks an event or a job: the sender does not wait. \`return\` (a dashed line) marks an arrow that goes back, such as an answer or a retry. \`focal\` (the accent colour) marks the most important item. If you know why, write the reason after it, in 40 characters or fewer: \`focal "Decides the date"\`. The reader sees this text. Write a fact that the drawing does not show, such as a cause, a number or a risk. If you have no such fact, write only \`focal\`: do not invent a reason, and do not repeat what an arrow or a name shows.
 - A loop of arrows must have \`return\` on the arrow that goes back.
 - \`#\` starts a comment.
 - There are no colours, fonts or page positions. A separate style sets them.`;

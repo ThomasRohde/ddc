@@ -1,0 +1,12 @@
+scatter "Reading time and book length"
+about "A test drawing."
+x "Pages"
+y "Hours to read"
+trend
+point "Book A" x 120 y 3.1
+point "Book B" x 210 y 5.6
+point "Book C" x 260 y 6.2
+point "Book D" x 330 y 8.9
+point "Book E" x 410 y 10.1
+point "Book F" x 480 y 12.6
+point "Philosophy reader" x 300 y 14.2 focal

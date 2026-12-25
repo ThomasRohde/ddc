@@ -47,13 +47,25 @@ export function scatter(m: Model, style: Style): Drawing {
   // The area of a bubble shows its value. The largest one has a radius of 44, and a very small one is still visible.
   const max = Math.max(...points.map(p => p.props.size ?? 1)), K = 44 / Math.sqrt(max), X = place(xs, W), Y = place(ys, H), radius = (p: Item) => size ? r2(K * Math.sqrt(p.props.size)) : isFocal(p) ? 7 : 6;
   const dots = points.map(p => ({ x: p, at: { x: r2(X(p.props.x)), y: r2(H - Y(p.props.y)) }, r: radius(p) })), left = leftAxis(style, ys, W, H, items(m, 'y')[0].args[0]), foot = bottomAxis(style, xs, W, H, items(m, 'x')[0].args[0]);
-  const marks: Mark[] = [...foot.marks, ...left.marks];
+  const marks: Mark[] = [...foot.marks, ...left.marks], legend: LegendEntry[] = size ? [{ dot: 'bubble', text: `Area and number: ${size}` }] : [];
+  // The straight line with the smallest sum of squares. The focal point is not in it, because the question is how far it is from the others.
+  const rest = points.filter(p => !isFocal(p)), hot = points.find(isFocal), mean = (k: 'x' | 'y') => rest.reduce((a, p) => a + p.props[k], 0) / rest.length, mx = mean('x'), my = mean('y'), across = rest.reduce((a, p) => a + (p.props.x - mx) ** 2, 0), blocked: Box[] = [];
+  if (items(m, 'trend').length && across > 0) { const slope = rest.reduce((a, p) => a + (p.props.x - mx) * (p.props.y - my), 0) / across, on = (x: number) => my + slope * (x - mx), at = (x: number): Pt => ({ x: r2(X(x)), y: r2(H - Y(on(x))) });
+    let [a, b] = [xs.lo, xs.hi]; if (slope) { const [p, q] = [ys.lo, ys.hi].map(y => mx + (y - my) / slope).sort((p, q) => p - q); a = Math.max(a, p); b = Math.min(b, q); }
+    const A = at(a), B = at(b); marks.push({ t: 'line', role: 'peering', points: [A, B], spoke: true });
+    for (let i = 0; i < 60; i++) blocked.push({ x: A.x + (B.x - A.x) * i / 60, y: Math.min(A.y + (B.y - A.y) * i / 60, A.y + (B.y - A.y) * (i + 1) / 60), w: (B.x - A.x) / 60, h: Math.abs(B.y - A.y) / 60 });
+    legend.push({ line: 'peering', bare: true, text: hot ? 'Trend of the other points' : 'Trend' });
+    if (hot) { const d = hot.props.y - on(hot.props.x), y = at(hot.props.x).y, x = r2(X(hot.props.x)), e = r2(H - Y(hot.props.y)), digits = Math.max(0, 1 - Math.floor(Math.log10(Math.max(Math.abs(d), 1e-9)))), t = Number(Math.abs(d).toFixed(Math.min(4, digits)));
+      if (Math.abs(y - e) > 12) { marks.push({ t: 'line', role: 'flow', focal: true, points: [{ x, y }, { x, y: e }] }); blocked.push({ x: x - 1, y: Math.min(y, e), w: 2, h: Math.abs(y - e) }); }
+      // The distance is beside its line, if there is space.
+      const said = `${show(t)} ${d < 0 ? 'below' : 'above'} the trend`, w = Math.ceil(textWidth(style, 'note', said)), h = lineHeight(style, 'note'), spot = [x + 8, x - 8 - w].flatMap(bx => [0.5, 0.35, 0.65].map(u => ({ x: bx, y: y + (e - y) * u - h / 2, w, h }))).find(b => Math.abs(y - e) > h + 8 && b.x > 0 && b.x + w < W && !points.some(p => overlaps(b, { x: X(p.props.x) - 7, y: H - Y(p.props.y) - 7, w: 14, h: 14 }, 4)) && !blocked.slice(0, 60).some(o => overlaps(b, o, 3)));
+      if (spot) { marks.push(textMark('note', said, spot.x, r2(spot.y + h * 0.78), { focal: true })); blocked.push(spot); } else legend.push({ dot: 'point', focal: true, keep: true, text: `${hot.args[0]}: ${said}` }); } }
   // The grid is not visible through a dot. The large bubbles are behind the small ones.
   marks.push(...dots.map((d): Mark => ({ t: 'circle', role: 'clear', at: d.at, r: d.r })));
   for (const d of [...dots].sort((a, b) => size ? b.r - a.r : +isFocal(a.x) - +isFocal(b.x))) marks.push({ t: 'circle', role: size ? 'bubble' : 'point', focal: isFocal(d.x), at: d.at, r: d.r, data: size ? { name: d.x.args[0], x: String(d.x.props.x), y: String(d.x.props.y), size: String(d.x.props.size) } : { name: d.x.args[0] } });
   // A bubble near the edge can go out of the plot. The drawing gets more space, and the bubble stays at its position.
-  const over = (f: (d: Dot) => number) => Math.max(0, Math.ceil(Math.max(...dots.map(f)))), up = over(d => d.r - d.at.y), side = over(d => d.at.x + d.r - W), named = dotNames(style, dots, { x: 0, y: -up, w: W + side, h: H + up - 2 }, p => size ? show(p.props.size) : ''); marks.push(...named.marks);
-  const legend: LegendEntry[] = size ? [{ dot: 'bubble', text: `Area and number: ${size}` }] : [], head = Math.max(left.head, up + left.head - 8);
+  const over = (f: (d: Dot) => number) => Math.max(0, Math.ceil(Math.max(...dots.map(f)))), up = over(d => d.r - d.at.y), side = over(d => d.at.x + d.r - W), named = dotNames(style, dots, { x: 0, y: -up, w: W + side, h: H + up - 2 }, p => size ? show(p.props.size) : '', blocked); marks.push(...named.marks);
+  const head = Math.max(left.head, up + left.head - 8);
   return { marks, area: { x: -left.left, y: -head, w: left.left + W + Math.max(side, 12), h: head + H + foot.foot }, legend, notes: spot(dots.filter(d => isFocal(d.x)), named.marks), warnings: missing(named.left) };
 }
 

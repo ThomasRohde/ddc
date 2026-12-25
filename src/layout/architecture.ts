@@ -15,7 +15,7 @@ export function architecture(m: Model, style: Style): Drawing {
   const arrows = m.links.filter(l => !l.flags.has('peering')), endpoints = nodes.filter(x => x.kind === 'endpoint');
   const weight = (l: { from: string; to: string; flags: Set<string> }) => { const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], i = main.indexOf(l.from); return i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1; };
   // A node with only one neighbour can be directly above or below it. A client stays on the left.
-  const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], alone = (x: string) => new Set(arrows.flatMap(q => q.from === x ? [q.to] : q.to === x ? [q.from] : [])).size === 1 && !main.includes(x) && nodes[index.get(x)!].kind !== 'input';
+  const main = m.hints.find(h => h.kind === 'main')?.ids ?? [], alone = (x: string) => new Set(arrows.flatMap(q => q.from === x ? [q.to] : q.to === x ? [q.from] : [])).size === 1 && !main.includes(x) && (nodes[index.get(x)!].kind !== 'input' || arrows.some(q => q.to === x));
   const side = (l: { from: string; to: string }) => ![l.from, l.to].some(x => isFocal(nodes[index.get(x)!])) && (alone(l.to) || alone(l.from));
   const id = (list: string[]) => list.map(x => index.get(x)!);
   const g: Graph = {

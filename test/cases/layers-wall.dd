@@ -1,0 +1,10 @@
+layers "Wall of the new library"
+about "A test drawing."
+unit "mm"
+axis "Outside"
+layer "Brick" "Outer skin, against rain" size 108
+layer "Air gap" "Lets the brick dry" size 25
+layer "Wind barrier" "Stops wind in the insulation" size 1
+layer "Mineral wool" "Keeps the heat in" size 250 focal "Most of the thickness"
+layer "Vapour barrier" "Stops moist indoor air" size 0.2
+layer "Gypsum board" "Two boards, painted" size 26

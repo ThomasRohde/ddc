@@ -1,0 +1,6 @@
+radar "Two electric bikes"
+about "A test drawing."
+scale 10
+columns "Range" "Weight" "Price" "Comfort" "Brakes" "Service"
+series "City model" 6 8 7 9 6 8
+series "Cargo model" 8 3 4 7 9 7 focal "Best brakes and range"

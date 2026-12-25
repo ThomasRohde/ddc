@@ -89,10 +89,14 @@ export function route(inp: RInput): Routed {
 
   const len = (e: REdge) => Math.abs(e.from.x + e.from.w / 2 - e.to.x - e.to.w / 2) + Math.abs(e.from.y - e.to.y);
   const order = inp.edges.map((_, i) => i).sort((a, b) => inp.edges[b].weight - inp.edges[a].weight || len(inp.edges[a]) - len(inp.edges[b]) || a - b);
-  for (const e of order) one(e);
-  let total = costs.reduce((a, b) => a + b, 0), kept = [...paths];
-  for (let round = 0; round < 3; round++) { for (const e of order) one(e); const now = costs.reduce((a, b) => a + b, 0); if (now >= total - 0.01) break; total = now; kept = [...paths]; }
-  return { paths: kept, cost: total };
+  const attempt = (list: number[]) => { paths.fill([]); costs.fill(0); for (const e of list) one(e);
+    let total = costs.reduce((a, b) => a + b, 0), kept = [...paths], each = [...costs];
+    for (let round = 0; round < 3; round++) { for (const e of list) one(e); const now = costs.reduce((a, b) => a + b, 0); if (now >= total - 0.01) break; total = now; kept = [...paths]; each = [...costs]; }
+    return { paths: kept, cost: total, each }; };
+  const first = attempt(order);
+  // An arrow can take the place that a different one needs more. So the arrow with the longest way round is the first one in a second attempt.
+  const round = first.each.map((c, e) => c - len(inp.edges[e])), worst = order.reduce((a, e) => round[e] > round[a] ? e : a, order[0]); if (worst === undefined || worst === order[0] || round[worst] < 120) return first;
+  const second = attempt([worst, ...order.filter(e => e !== worst)]); return second.cost < first.cost - 0.01 ? second : first;
 }
 
 function simple(p: Pt[]): Pt[] {

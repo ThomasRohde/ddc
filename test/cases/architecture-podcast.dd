@@ -1,0 +1,18 @@
+architecture "Podcast platform"
+about "A host uploads an episode and listeners hear it an hour later."
+input host "Host"
+service up "Upload API" "Go"
+store raw "Raw audio" "S3"
+service enc "Encoder" "ffmpeg" focal "The slowest step"
+store out "Finished audio" "S3"
+service feed "Feed service" "RSS"
+external cdn "CDN" "Fastly"
+input ear "Listener app" "iOS, Android"
+host -> up "uploads episode"
+up -> raw "stores file"
+raw -> enc "new file event" async
+enc -> out "writes 3 sizes"
+out -> cdn "serves audio"
+feed -> cdn "publishes feed"
+enc -> feed "episode is ready" async
+cdn -> ear "streams"
