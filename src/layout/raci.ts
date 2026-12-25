@@ -27,7 +27,7 @@ export function raci(m: Model, style: Style): Drawing {
     y += h;
   });
   line(y, 'axis');
-  const legend: LegendEntry[] = (Object.keys(KINDS) as Kind[]).filter(k => tasks.some(t => t.children.some(c => c.kind === k))).map(k => ({ chip: KINDS[k][0], text: word(style, KINDS[k][2]) }));
+  const legend: LegendEntry[] = (Object.keys(KINDS) as Kind[]).filter(k => tasks.some(t => t.children.some(c => c.kind === k))).map(k => ({ chip: KINDS[k][0], as: KINDS[k][1], text: word(style, KINDS[k][2]) }));
   if (tasks.some(isFocal)) legend.push({ box: 'full', focal: true, text: word(style, 'Most important task') });
   return { marks, area: { x: left, y: 0, w: right - left, h: y }, legend, notes };
 }

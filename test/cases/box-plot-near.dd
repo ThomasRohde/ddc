@@ -1,0 +1,8 @@
+box-plot "Response time by endpoint"
+about "The numbers of a small box are near each other, but all of them are there."
+unit "ms"
+
+box "Search" low 1000 q1 1001 median 1002 q3 1003 high 1004
+  outliers 990 995 1007 1300
+box "Health" low 5 q1 5 median 5 q3 6 high 6
+box "Export" low 90 q1 160 median 240 q3 420 high 810 focal "It reads the full table"

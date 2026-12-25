@@ -273,3 +273,19 @@ test('the answer to a question is near its question, also on a long line back', 
   const text = 'flowchart "Ticket"\nabout "A ticket."\nstart new "New ticket"\nstep read "Read the ticket"\nstep look "Examine the logs"\nstep fix "Correct the code"\ndecision ok "Satisfied?"\nend closed "Closed"\nnew -> read\nread -> look\nlook -> fix\nfix -> ok\nok -> closed "Yes"\nok -> read "Again" return\n';
   for (const style of Object.keys(STYLES)) { const { scene } = draw(text, { style }), box = scene.marks.flatMap(m => m.t === 'box' && m.role === 'decision' ? [m.box] : [])[0], label = scene.marks.flatMap(m => m.t === 'text' && /^again$/i.test(m.text) ? [m.at] : [])[0]; assert.ok(box.y - label.y < 60, `${style}: ${box.y - label.y}`); }
 });
+test('no number of a chart disappears silently: it is in the drawing or in a warning', () => {
+  // The other charts show a value as a position on an axis, or have too many values for numbers.
+  const types = ['bar', 'dumbbell', 'waterfall', 'box-plot', 'polar', 'radar', 'treemap', 'marimekko', 'stacked-bar', 'streamgraph', 'heatmap', 'sankey', 'slopegraph', 'funnel', 'unit-grid'], read = (t: string) => new Set((t.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(\.\d+)?/g) ?? []).map(Number));
+  for (const d of [...examples, ...cases].filter(d => types.includes(d.type))) for (const style of ['editorial', 'signal']) { const { svg, warnings } = draw(d.text, { style }), seen = read([...svg.matchAll(/<text[^>]*>([^<]*)/g)].map(q => q[1]).join(' '));
+    const lost = d.text.split('\n').slice(1).flatMap(l => /^\s*(#|about|scale)/.test(l) ? [] : [...l.replace(/"[^"]*"/g, '').matchAll(/(?<![\w.])\d+(\.\d+)?(?!\w)/g)].map(q => Number(q[0])).filter(v => v && !seen.has(v)));
+    if (lost.length) assert.ok(warnings.some(w => /too small for a number/.test(w.msg)), `${d.name}, ${style}: ${lost.join(', ')}`); }
+});
+test('only a station that writes has a line to the centre', () => {
+  const { scene } = draw(cases.find(c => c.name === 'loop-three')!.text), arcs = scene.marks.flatMap(m => m.t === 'line' && m.arc ? [m] : []), rule = scene.marks.flatMap(m => m.t === 'line' && m.role === 'rule' ? [m.points[0].y] : [])[0], hub = scene.marks.flatMap(m => m.t === 'box' && m.role === 'hub' ? [m.box] : [])[0];
+  assert.equal(scene.marks.filter(m => m.t === 'line' && m.spoke).length, 1); assert.ok(hub.y + hub.h / 2 + arcs[0].arc!.ry < rule);
+});
+test('the reason of a focus starts on a new line, also in PowerPoint', () => {
+  const r = draw('tree "T"\nabout "T."\nnode "A"\n  node "B" "books all money" focal "The only part"\n  node "C"\n'), box = r.scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === 'B' ? [m] : [])[0];
+  assert.deepEqual(box.sub, ['books all money', 'The only part']); assert.deepEqual(box.parts, [1]);
+  assert.deepEqual(draw(examples.find(e => e.name === 'org-chart')!.text).scene.marks.flatMap(m => m.t === 'box' && m.name?.[0] === 'Front desk' ? [m.sub] : [])[0], ['#support \u00b7 All new cases', 'Each case starts here']);
+});

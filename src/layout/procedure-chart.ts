@@ -33,10 +33,13 @@ export function procedureChart(m: Model, style: Style): Drawing {
   list.forEach((s, i) => { const t = left[i], focal = isFocal(s), top = y[i] + 24 - nh / 2; marks.push({ t: 'line', role: 'rule', points: [{ x: 0, y: y[i] }, { x: right, y: y[i] }] }, ...block(style, 'zone', [String(i + 1).padStart(2, '0')], 0, top + (nh - lineHeight(style, 'zone')) * 0.8), ...block(style, 'name', t.name, NUM, top, { focal }), ...block(style, 'sub', t.sub, NUM, top + t.name.length * nh + 1), ...block(style, 'note', t.why, NUM, top + t.name.length * nh + t.sub.length * sh + 3, { focal: true })); });
 
   const over: Mark[] = [];
-  docs.forEach((_, d) => { const line = stops.filter(s => s.doc === d); line.forEach((s, i) => { const n = line[i + 1], a: Pt = { x: X(s), y: Y(s) + (s.kind === 'mark' ? 0 : R) }; if (!n) return; const b: Pt = { x: X(n), y: Y(n) - (n.kind === 'mark' ? 0 : n.kind === 'end' ? 4 : R + 1) };
+  /** The document that gets the data is new in this step, and nothing happens to it later. The arrow goes to its symbol. */
+  const direct = (s: Stop) => { const line = stops.filter(q => q.doc === s.doc), i = line.indexOf(s), p = line[i - 1]; return i === line.length - 1 && !!p && p.step === s.step && p.level === s.level && !!KINDS[p.kind][0]; };
+  docs.forEach((_, d) => { const line = stops.filter(s => s.doc === d); line.forEach((s, i) => { const n = line[i + 1], a: Pt = { x: X(s), y: Y(s) + (s.kind === 'mark' ? 0 : R) }; if (!n || n.kind === 'mark' && direct(n)) return; const b: Pt = { x: X(n), y: Y(n) - (n.kind === 'mark' ? 0 : n.kind === 'end' ? 4 : R + 1) };
     if (s.kind === 'move' && a.x !== b.x) { const c = Y(s) + DOWN; marks.push({ t: 'line', role: 'flow', arrow: n.kind !== 'mark', focal: s.focal, points: [a, { x: a.x, y: c }, { x: b.x, y: c }, b] }); } else if (b.y > a.y) marks.push({ t: 'line', role: 'branch', points: [a, b] }); }); });
   for (const s of stops) { const x = X(s), yy = Y(s), shape = KINDS[s.kind][0], text = does(s.kind);
-    if (s.to !== undefined) { const other = stops[stops.indexOf(s) + 1], c = yy + DOWN; marks.push({ t: 'line', role: 'async', arrow: true, points: [{ x, y: yy + R }, { x, y: c }, { x: X(other) + (X(other) > x ? -4 : 4), y: c }] }); }
+    if (s.to !== undefined) { const other = stops[stops.indexOf(s) + 1], c = yy + DOWN; marks.push({ t: 'line', role: 'async', arrow: true, points: [{ x, y: yy + R }, { x, y: c }, ...direct(other) ? [{ x: X(other), y: c }, { x: X(other), y: yy + R + 1 }] : [{ x: X(other) + (X(other) > x ? -4 : 4), y: c }]] }); }
+    if (s.kind === 'mark' && direct(s)) continue;
     over.push(shape ? symbol(shape, x, yy, R, { role: 'symbol', focal: s.focal }) : { t: 'circle', role: 'dot', at: { x, y: yy }, r: 4 });
     if (text) over.push(...block(style, 'name', [text], x + 18, yy - nh / 2), ...block(style, 'sub', s.sub, x + 18, yy + nh / 2)); }
 

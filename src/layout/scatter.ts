@@ -91,19 +91,22 @@ export function beeswarm(m: Model, style: Style): Drawing {
 /** The box has the middle half of the values, and the thick line is the median. */
 export function boxPlot(m: Model, style: Style): Drawing {
   const boxes = items(m, 'box'), out = (b: Item) => b.children.flatMap(o => o.args[0] as number[]), s = scale(boxes.flatMap(b => [b.props.low, b.props.high, ...out(b)]), true), WIDE = 640, X = (v: number) => r2(place(s, WIDE)(v)), text = names(style, boxes.map(b => b.args[0]), 180);
-  const B = 28, pitch = Math.max(60, Math.ceil(text.height + 24)), H = pitch * boxes.length + 8, axis = bottomAxis(style, s, WIDE, H, items(m, 'unit')[0].args[0]), marks: Mark[] = [...axis.marks], size = style.text.value.size;
+  const B = 28, two = boxes.some(b => { const { low, q1, median, q3, high } = b.props as Record<string, number>, list = [[low, 0], [q1, 0], [median, 1], [q3, 0], [high, 0], ...out(b).map(v => [v, 0])].sort((p, q) => p[0] - q[0]).map(([v, m]) => ({ x: X(v), w: textWidth(style, m ? 'value' : 'tick', show(v)) / 2 + 3 })); return list.some((q, j) => j > 0 && q.x - q.w < list[j - 1].x + list[j - 1].w); });
+  const pitch = Math.max(two ? 76 : 60, Math.ceil(text.height + 24)), H = pitch * boxes.length + 8, axis = bottomAxis(style, s, WIDE, H, items(m, 'unit')[0].args[0]), marks: Mark[] = [...axis.marks], size = style.text.value.size;
   boxes.forEach((b, i) => { const y = 4 + pitch * (i + 0.5), focal = isFocal(b), { low, q1, median, q3, high } = b.props as Record<string, number>, name: string = b.args[0], role = (r: string) => ({ role: r }), up = y - B / 2, end = (x: number): Mark => ({ t: 'line', role: 'whisker', points: [{ x, y: y - 7 }, { x, y: y + 7 }] });
     const label = textLines(style, text.lines[i], -16, y, { anchor: 'end', focal }); label[0].data = { name };
     marks.push({ t: 'group', data: { name, q1: String(q1), q2: String(median), q3: String(q3), wlo: String(low), whi: String(high) }, marks: [...label,
       { t: 'line', role: 'whisker', points: [{ x: X(low), y }, { x: X(q1), y }], data: role('whisker-lo') }, { t: 'line', role: 'whisker', points: [{ x: X(q3), y }, { x: X(high), y }], data: role('whisker-hi') }, end(X(low)), end(X(high)),
       { t: 'box', role: 'column', level: 0.1, focal, box: { x: X(q1), y: up, w: Math.max(0.5, r2(X(q3) - X(q1))), h: B }, data: role('box') }, { t: 'line', role: 'median', points: [{ x: X(median), y: up }, { x: X(median), y: up + B }], data: role('median') },
       ...out(b).map((v): Mark => ({ t: 'circle', role: 'clear', at: { x: X(v), y }, r: 4 })), ...out(b).map((v): Mark => ({ t: 'circle', role: 'point', focal, at: { x: X(v), y }, r: 4, data: { outlier: name, x: String(v) } }))] });
-    marks.push(valueMark(style, show(median), X(median), up - 5, { anchor: 'middle', focal }));
-    // The ends and the outliers have their values too, if there is space next to the number before.
-    const mid = textWidth(style, 'value', show(median)) / 2, tw = (v: number) => textWidth(style, 'tick', show(v)) / 2 + 3; let right = X(median) + mid;
-    for (const v of [q3, high, ...out(b).filter(v => v > median).sort((p, q) => p - q)]) if (X(v) - tw(v) > right) { marks.push(textMark('tick', show(v), X(v), up - 5, { anchor: 'middle' })); right = X(v) + tw(v); }
-    let edge = X(median) - mid; for (const v of [q1, low, ...out(b).filter(v => v < median).sort((p, q) => q - p)]) if (X(v) + tw(v) < edge) { marks.push(textMark('tick', show(v), X(v), up - 5, { anchor: 'middle' })); edge = X(v) - tw(v); } });
+    // Each number is above its line. If they do not all fit there, the numbers of the whisker and the outliers go below the box, and near numbers move apart.
+    const above = [[q1, 'tick'], [median, 'value'], [q3, 'tick']] as const, ends = [low, high, ...out(b)].map(v => [v, 'tick'] as const);
+    const row = (list: readonly (readonly [number, 'tick' | 'value'])[], y: number) => { const sorted = [...list].sort((p, q) => p[0] - q[0]), at = sorted.map(([v]) => X(v)), half = sorted.map(([v, role]) => textWidth(style, role, show(v)) / 2 + 3);
+      for (let round = 0; round < 40; round++) for (let j = 1; j < at.length; j++) { const over = at[j - 1] + half[j - 1] + half[j] - at[j]; if (over > 0) { at[j - 1] -= over / 2; at[j] += over / 2; } }
+      for (let j = at.length - 1, x = WIDE + 14; j >= 0; j--) { at[j] = Math.min(at[j], x - half[j]); x = at[j] - half[j]; } for (let j = 0, x = -10; j < at.length; j++) { at[j] = Math.max(at[j], x + half[j]); x = at[j] + half[j]; }
+      sorted.forEach(([v, role], j) => marks.push(role === 'value' ? valueMark(style, show(v), r2(at[j]), y, { anchor: 'middle', focal }) : textMark('tick', show(v), r2(at[j]), y, { anchor: 'middle' }))); };
+    if (two) { row(above, up - 5); row(ends, y + B / 2 + 4 + style.text.tick.size); } else row([...above, ...ends], up - 5); });
   const legend: LegendEntry[] = [{ box: 'column', level: 0.1, text: word(style, 'Middle half of the values') }, { mark: 'median', text: word(style, 'Median') }, { mark: 'whisker', text: word(style, boxes.some(b => out(b).length) ? 'Lowest to highest, without outliers' : 'Lowest to highest') }]; if (boxes.some(b => out(b).length)) legend.push({ dot: 'point', text: word(style, 'Outlier') });
-  const notes = boxes.flatMap((b, i) => { if (!isFocal(b)) return []; const x = Math.max(...[b.props.high, ...out(b)].map(X)); return [{ line: b.line, at: { x: X(b.props.low), y: 4 + pitch * (i + 0.5) - B / 2, w: x - X(b.props.low) + 4, h: B } }]; });
+  const notes = boxes.flatMap((b, i) => { if (!isFocal(b)) return []; const x = Math.max(...[b.props.high, ...out(b)].map(X)); return [{ line: b.line, at: { x: X(b.props.low), y: 4 + pitch * (i + 0.5) - B / 2, w: x - X(b.props.low) + 4, h: B + (two ? 6 + style.text.tick.size : 0) } }]; });
   return { marks, notes, area: { x: -16 - text.width, y: -8 - Math.max(0, size - 12), w: 16 + text.width + WIDE + 16, h: 8 + H + axis.foot }, legend };
 }

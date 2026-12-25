@@ -1,0 +1,7 @@
+loop "Three steps"
+about "The arrow at the bottom is lower than the boxes."
+
+hub "Team" "one backlog"
+station "Plan"
+station "Build" focal "It takes the most time"
+station "Learn" writes "IDEAS"

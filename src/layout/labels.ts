@@ -2,12 +2,18 @@
 import { overlaps, type Box, type Pt } from '../scene.ts';
 
 export type LabelInput = { paths: Pt[][]; sizes: ({ w: number; h: number } | null)[]; boxes: Box[]; walls: Box[]; frames: Box[]; /** The label is the answer to a question, so it must be near the start of its arrow. */ early?: boolean[] };
-export type Labels = { at: (Box | null)[]; cost: number; /** Labels that touch a different thing. */ missing: number };
+export type Labels = { at: (Box | null)[]; cost: number; /** Labels that touch a different thing. */ missing: number; /** Labels between their own arrow and a different one that are near each other. */ squeezed: number };
 
+const SQUEEZED = 45;
 const strip = (a: Pt, b: Pt): Box => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });
+
+const onBorder = (b: Box, f: Box): boolean => { const near = (v: number, a: number, s: number) => v > a - 2 && v < a + s + 2;
+  return (near(f.y, b.y, b.h) || near(f.y + f.h, b.y, b.h)) && b.x < f.x + f.w && b.x + b.w > f.x || (near(f.x, b.x, b.w) || near(f.x + f.w, b.x, b.w)) && b.y < f.y + f.h && b.y + b.h > f.y; };
 
 export function placeLabels(inp: LabelInput): Labels {
   const lines = inp.paths.flatMap((p, e) => p.slice(1).map((q, i) => ({ e, box: strip(p[i], q) })));
+  // One line is directly above the label and another one is directly below it, and one of them is its own.
+  const between = (b: Box, e: number) => { const near = (up: boolean) => lines.filter(l => l.box.h === 0 && l.box.x < b.x + b.w && l.box.x + l.box.w > b.x && Math.abs(l.box.y - (up ? b.y : b.y + b.h)) < 11), a = near(true), z = near(false); return a.length > 0 && z.length > 0 && [...a, ...z].some(l => l.e === e) && [...a, ...z].some(l => l.e !== e); };
   const options = inp.paths.map((p, e) => { const size = inp.sizes[e]; if (!size || p.length < 2) return [];
     const out: { box: Box; cost: number }[] = [], total = p.slice(1).reduce((s, q, i) => s + Math.abs(q.x - p[i].x) + Math.abs(q.y - p[i].y), 0);
     p.slice(1).forEach((q, i) => { const o = p[i], first = i === 0, last = i === p.length - 2;
@@ -30,14 +36,13 @@ export function placeLabels(inp: LabelInput): Labels {
     return out.map(c => { let cost = c.cost;
       if (inp.boxes.some(b => overlaps(c.box, b, 3)) || inp.walls.some(b => overlaps(c.box, b, 3)) || lines.some(l => overlaps(c.box, l.box, l.e === e ? 5 : 1.5))) cost += 1000;
       // A label that is near a different line can look like its label.
-      else if (lines.some(l => l.e !== e && overlaps(c.box, l.box, 11))) cost += 9;
-      for (const f of inp.frames) { const near = (v: number, a: number, s: number) => v > a - 2 && v < a + s + 2;
-        if ((near(f.y, c.box.y, c.box.h) || near(f.y + f.h, c.box.y, c.box.h)) && c.box.x < f.x + f.w && c.box.x + c.box.w > f.x || (near(f.x, c.box.x, c.box.w) || near(f.x + f.w, c.box.x, c.box.w)) && c.box.y < f.y + f.h && c.box.y + c.box.h > f.y) cost += 40; }
+      else if (lines.some(l => l.e !== e && overlaps(c.box, l.box, 11))) cost += between(c.box, e) ? SQUEEZED : 9;
+      cost += 40 * inp.frames.filter(f => onBorder(c.box, f)).length;
       return { box: c.box, cost }; }).sort((a, b) => a.cost - b.cost); });
 
   const at: (Box | null)[] = inp.paths.map(() => null); let cost = 0, missing = 0;
   const good = (e: number) => options[e].filter(o => o.cost < 900).length;
   const order = options.map((_, i) => i).filter(i => inp.sizes[i]).sort((a, b) => good(a) - good(b) || a - b);
   for (const e of order) { const c = options[e].find(o => o.cost < 900 && !at.some(b => b && overlaps(o.box, b, 4))); if (c) { at[e] = c.box; cost += c.cost; } else { missing++; at[e] = options[e][0]?.box ?? null; } }   // no good position: use the least bad one, because a text must not disappear
-  return { at, cost, missing };
+  return { at, cost, missing, squeezed: at.filter((b, e) => b && between(b, e)).length };
 }

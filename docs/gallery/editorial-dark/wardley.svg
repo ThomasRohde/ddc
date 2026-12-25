@@ -26,8 +26,8 @@
 <text x="452" y="58" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">flow of work</text>
 <rect x="662" y="127" width="52" height="15" rx="2" fill="#2d3142"/>
 <text x="665" y="139" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Chat UI</text>
-<rect x="232" y="235" width="130" height="15" rx="2" fill="#2d3142"/>
-<text x="359" y="247" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Agent orchestration</text>
+<rect x="307" y="268" width="130" height="15" rx="2" fill="#2d3142"/>
+<text x="372" y="280" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Agent orchestration</text>
 <rect x="697" y="305" width="60" height="15" rx="2" fill="#2d3142"/>
 <text x="700" y="317" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">LLM API</text>
 <rect x="862" y="430" width="89" height="15" rx="2" fill="#2d3142"/>

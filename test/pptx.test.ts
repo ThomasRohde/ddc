@@ -64,7 +64,7 @@ test('each shape has its own number, and all texts are on the slide', () => {
   for (const d of all) {
     const xml = slides[d.file], ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, d.name);
     const shown = [...xml.matchAll(/<a:t>(.*?)<\/a:t>/g)].map(m => m[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')).join('\n');
-    for (const m of flat(d.scene.marks)) for (const t of m.t === 'text' ? [m.text] : m.t === 'box' && m.name ? [m.name.join(' '), ...(m.sub?.length ? [m.sub.join(' ')] : [])] : []) assert.ok(shown.includes(t) || shown.includes(upper(t)), `${d.name}: ${t}`);
+    for (const m of flat(d.scene.marks)) for (const t of m.t === 'text' ? [m.text] : m.t === 'box' && m.name ? [m.name.join(' '), ...(m.sub?.length ? [0, ...m.parts ?? []].map((from, k, all) => m.sub!.slice(from, all[k + 1]).join(' ')) : [])] : []) assert.ok(shown.includes(t) || shown.includes(upper(t)), `${d.name}: ${t}`);
     assert.doesNotMatch(xml, /NaN|undefined|Infinity|<p:pic>/, d.name);
   }
 });

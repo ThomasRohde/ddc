@@ -21,6 +21,6 @@
 <text x="674.83" y="289.91" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Other</text>
 <text x="674.83" y="304.26" fill="#f2f7fd" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">60 kB · 7%</text>
 <line x1="24" y1="448" x2="784" y2="448" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="24" y="473" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-<text x="96" y="473" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">Total: 920 kB</text>
+<text x="24" y="473" fill="#c4d8ee" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">TOTAL</text>
+<text x="88" y="473" fill="#c4d8ee" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace">920 kB</text>
 </svg>

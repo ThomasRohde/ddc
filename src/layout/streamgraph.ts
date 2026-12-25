@@ -1,6 +1,7 @@
 import type { Item, Model } from '../language/check.ts';
 import type { Mark, Path } from '../scene.ts';
 import { lineHeight, textWidth, type Style } from '../style.ts';
+import { tooSmall } from './chart.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { number } from './waterfall.ts';
 import { word } from '../words.ts';
@@ -44,14 +45,14 @@ export function streamgraph(m: Model, style: Style): Drawing {
   for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + lh);
   const over = ys.at(-1)! - (top + H - lh / 2); if (over > 0) { ys[ys.length - 1] -= over; for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - lh); }
   // The values between the two ends are on the layers, if there is space.
-  const vh = style.text.value.size; series.forEach((s, j) => { for (let i = 1; i < n - 1; i++) { const h = edges[j + 1][i] - edges[j][i], t = number(values[j][i]); if (h >= vh + 6 && textWidth(style, 'value', t) + 12 <= W / (n - 1)) marks.push(textMark('value', t, x(i), middle(style, 'value', edges[j][i], h), { anchor: 'middle', over: { role: 'layer', focal: isFocal(s), tone: tone(j) } })); } });
+  const vh = style.text.value.size, hidden: string[] = []; series.forEach((s, j) => { for (let i = 1; i < n - 1; i++) { const h = edges[j + 1][i] - edges[j][i], t = number(values[j][i]); if (h >= vh + 6 && textWidth(style, 'value', t) + 12 <= W / (n - 1)) marks.push(textMark('value', t, x(i), middle(style, 'value', edges[j][i], h), { anchor: 'middle', over: { role: 'layer', focal: isFocal(s), tone: tone(j) } })); else if (values[j][i]) hidden.push(`${t} (${s.args[0]}, ${columns[i]})`); } });
   // The values at the two ends. The names are at the right end too.
   const wide = Math.max(...series.map(s => textWidth(style, 'row', s.args[0]))) + 10, value = (v: number, x: number, y: number, s: Item, anchor: 'start' | 'end') => marks.push(textMark('value', number(v), x, middle(style, 'value', y - 8, 16), { anchor, focal: isFocal(s) }));
   const starts = series.map((_, i) => (edges[i][0] + edges[i + 1][0]) / 2); for (let i = 1; i < starts.length; i++) starts[i] = Math.max(starts[i], starts[i - 1] + lh);
   series.forEach((s, i) => { value(values[i][0], -10, starts[i], s, 'end'); value(values[i][n - 1], W + 28 + wide, ys[i], s, 'start'); });
   names.forEach((q, i) => { const a = W + 6, b = W + 22; marks.push({ t: 'line', role: 'rule', points: Math.abs(ys[i] - q.y) < 1 ? [{ x: a, y: q.y }, { x: b, y: q.y }] : [{ x: a, y: q.y }, { x: a + 8, y: q.y }, { x: a + 8, y: ys[i] }, { x: b, y: ys[i] }] }, textMark('row', q.s.args[0], b + 6, middle(style, 'row', ys[i] - 8, 16), { focal: isFocal(q.s) })); });
   const right = 28 + Math.ceil(wide + Math.max(...values.map(v => textWidth(style, 'value', number(v[n - 1]))))) + 8, half = Math.ceil(Math.max(captions / 2, textWidth(style, 'value', word(style, 'Total {number}', number(totals[0]))) / 2, ...values.map(v => textWidth(style, 'value', number(v[0])) + 14)));
-  const warnings: string[] = []; if (captions > rows * W / (n - 1)) warnings.push('The names of the periods are too long, and some are on top of others. Use shorter names.');
+  const warnings: string[] = tooSmall(hidden); if (captions > rows * W / (n - 1)) warnings.push('The names of the periods are too long, and some are on top of others. Use shorter names.');
   const legend: LegendEntry[] = series.map((s, i) => ({ area: 'layer', focal: isFocal(s), tone: tone(i), text: `${s.args[0]} · ${number(sums[i])}`, data: { layer: s.args[0], total: String(sums[i]) } }));
   return { marks, area: { x: -half, y: 0, w: half + W + right, h: foot + 8 + (rows - 1) * th }, legend, legendTitle: word(style, 'Total of {number} periods', n), warnings, notes: series.flatMap((s, i) => isFocal(s) ? [{ line: s.line, at: { x: W + 28, y: ys[i] - 8, w: right - 28, h: 16 }, side: 'start' }] : []) };
 }
