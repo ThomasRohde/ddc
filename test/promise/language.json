@@ -2282,7 +2282,7 @@
      ]
     },
     {
-     "p": "criterion text text? nums",
+     "p": "criterion text text? nums [weight:num=3]",
      "in": [
       ""
      ]
@@ -2663,6 +2663,24 @@
      "in": [
       ""
      ]
+    },
+    {
+     "p": "growth text to:text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "difference text to:text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "limit num text",
+     "in": [
+      ""
+     ]
     }
    ],
    "focal": 1,
@@ -2684,6 +2702,27 @@
      ],
      "min": 2,
      "max": 12
+    },
+    {
+     "of": [
+      "growth"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "difference"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "limit"
+     ],
+     "min": 0,
+     "max": 2
     }
    ]
   },
@@ -2703,6 +2742,24 @@
     },
     {
      "p": "bar text nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "share",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "growth text to:text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "difference text to:text",
      "in": [
       ""
      ]
@@ -2734,6 +2791,27 @@
      ],
      "min": 2,
      "max": 14
+    },
+    {
+     "of": [
+      "share"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "growth"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "difference"
+     ],
+     "min": 0,
+     "max": 1
     }
    ]
   },
@@ -2812,6 +2890,12 @@
      "in": [
       ""
      ]
+    },
+    {
+     "p": "difference text to:text",
+     "in": [
+      ""
+     ]
     }
    ],
    "focal": 1,
@@ -2838,6 +2922,13 @@
      ],
      "min": 0,
      "max": 3
+    },
+    {
+     "of": [
+      "difference"
+     ],
+     "min": 0,
+     "max": 1
     }
    ]
   },
@@ -2857,6 +2948,18 @@
     },
     {
      "p": "series text nums {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "growth text to:text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "limit num text",
      "in": [
       ""
      ]
@@ -2888,6 +2991,20 @@
      ],
      "min": 1,
      "max": 5
+    },
+    {
+     "of": [
+      "growth"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "limit"
+     ],
+     "min": 0,
+     "max": 2
     }
    ]
   },
@@ -3577,7 +3694,19 @@
      ]
     },
     {
-     "p": "item text x:num=0.2 y:num=0.8 {focal}",
+     "p": "size text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "grid num=3",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "item text x:num=0.2 y:num=0.8 [size:num=40] {focal}",
      "in": [
       ""
      ]
@@ -3605,6 +3734,20 @@
      ],
      "min": 2,
      "max": 18
+    },
+    {
+     "of": [
+      "size"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "grid"
+     ],
+     "min": 0,
+     "max": 1
     }
    ]
   },
@@ -4384,6 +4527,655 @@
      ],
      "min": 1,
      "max": 14
+    }
+   ]
+  },
+  "roadmap": {
+   "stmts": [
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "stream text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "item id text from:text [to:text] [after:ref@item] {focal}",
+     "in": [
+      "stream"
+     ]
+    },
+    {
+     "p": "goal text in:text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "full": [
+    "stream"
+   ],
+   "focal": 1,
+   "columns": [
+    3,
+    12
+   ],
+   "limits": [
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "stream"
+     ],
+     "min": 1,
+     "max": 7
+    },
+    {
+     "of": [
+      "item"
+     ],
+     "min": 2,
+     "max": 24
+    },
+    {
+     "of": [
+      "goal"
+     ],
+     "min": 0,
+     "max": 5
+    }
+   ]
+  },
+  "scorecard": {
+   "stmts": [
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "group text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "measure text text nums target:num {less focal}",
+     "in": [
+      "group"
+     ]
+    }
+   ],
+   "full": [
+    "group"
+   ],
+   "focal": 1,
+   "columns": [
+    2,
+    12
+   ],
+   "limits": [
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "group"
+     ],
+     "min": 1,
+     "max": 6
+    },
+    {
+     "of": [
+      "measure"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "combo": {
+   "stmts": [
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "bars text text nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "line text text nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "growth text to:text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "columns": [
+    3,
+    14
+   ],
+   "limits": [
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "bars"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "line"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "growth"
+     ],
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "forecast": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "actual nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "base nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "low text nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "high text nums",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "target num text",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "columns": [
+    4,
+    20
+   ],
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "actual"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "base"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "low"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "high"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "target"
+     ],
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "cost-curve": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "size text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "target num text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "option text cost:num size:num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "size"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "target"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "option"
+     ],
+     "min": 3,
+     "max": 18
+    }
+   ]
+  },
+  "range": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "at num text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "range text text? num to:num [mid:num] {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "at"
+     ],
+     "min": 0,
+     "max": 1
+    },
+    {
+     "of": [
+      "range"
+     ],
+     "min": 2,
+     "max": 12
+    }
+   ]
+  },
+  "issue-tree": {
+   "stmts": [
+    {
+     "p": "issue text text? [owner:text] {yes no focal}",
+     "in": [
+      "",
+      "issue"
+     ]
+    }
+   ],
+   "focal": 1,
+   "depth": 4,
+   "children": 6,
+   "limits": [
+    {
+     "of": [
+      "issue"
+     ],
+     "min": 3,
+     "max": 26
+    }
+   ]
+  },
+  "risk-matrix": {
+   "stmts": [
+    {
+     "p": "risk text likelihood:num=4 impact:num=5 {focal}",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "after likelihood:num=2 impact:num=3",
+     "in": [
+      "risk"
+     ]
+    }
+   ],
+   "focal": 1,
+   "each": {
+    "risk after": 1
+   },
+   "limits": [
+    {
+     "of": [
+      "risk"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "maturity": {
+   "stmts": [
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "group text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "area text now:num=2 target:num=4 [peers:num=3] {focal}",
+     "in": [
+      "group"
+     ]
+    }
+   ],
+   "full": [
+    "group"
+   ],
+   "focal": 1,
+   "columns": [
+    3,
+    6
+   ],
+   "limits": [
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "group"
+     ],
+     "min": 1,
+     "max": 8
+    },
+    {
+     "of": [
+      "area"
+     ],
+     "min": 2,
+     "max": 20
+    }
+   ]
+  },
+  "tech-radar": {
+   "stmts": [
+    {
+     "p": "rings texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "sector text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "item text ring:text {in out new focal}",
+     "in": [
+      "sector"
+     ]
+    }
+   ],
+   "full": [
+    "sector"
+   ],
+   "focal": 1,
+   "each": {
+    "sector item": 12
+   },
+   "limits": [
+    {
+     "of": [
+      "rings"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "sector"
+     ],
+     "min": 2,
+     "max": 6
+    },
+    {
+     "of": [
+      "item"
+     ],
+     "min": 3,
+     "max": 40
+    }
+   ]
+  },
+  "survey": {
+   "stmts": [
+    {
+     "p": "columns texts",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "question text nums {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "columns": [
+    5,
+    5
+   ],
+   "limits": [
+    {
+     "of": [
+      "columns"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "question"
+     ],
+     "min": 2,
+     "max": 16
+    }
+   ]
+  },
+  "pareto": {
+   "stmts": [
+    {
+     "p": "unit text",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "cause text num",
+     "in": [
+      ""
+     ]
+    },
+    {
+     "p": "other text num",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 0,
+   "limits": [
+    {
+     "of": [
+      "unit"
+     ],
+     "min": 1,
+     "max": 1
+    },
+    {
+     "of": [
+      "cause"
+     ],
+     "min": 3,
+     "max": 15
+    },
+    {
+     "of": [
+      "other"
+     ],
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "expectation-curve": {
+   "stmts": [
+    {
+     "p": "item text phase:trigger|peak|trough|slope|plateau years:num {focal}",
+     "in": [
+      ""
+     ]
+    }
+   ],
+   "focal": 1,
+   "limits": [
+    {
+     "of": [
+      "item"
+     ],
+     "min": 3,
+     "max": 20
     }
    ]
   }
