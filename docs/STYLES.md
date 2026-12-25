@@ -3,8 +3,8 @@
 A style controls the look of a diagram. The text of the diagram does not name a style. You select it when you run the program:
 
 ```sh
-ddc diagram.dd --style blueprint
-ddc diagram.dd --style our-brand.json
+saydraw diagram.dd --style blueprint
+saydraw diagram.dd --style our-brand.json
 ```
 
 | Style | Look |
@@ -17,12 +17,12 @@ ddc diagram.dd --style our-brand.json
 
 ## Write your taste
 
-A style can also be a colour and a few words. `ddc` makes a complete style from them, for all types of diagram:
+A style can also be a colour and a few words. `saydraw` makes a complete style from them, for all types of diagram:
 
 ```sh
-ddc diagram.dd --style "#005f73 round dark"
-ddc diagram.dd --style "nordic #c2185b large"
-ddc styles "#005f73 round dark" > our-style.json
+saydraw diagram.dd --style "#005f73 round dark"
+saydraw diagram.dd --style "nordic #c2185b large"
+saydraw styles "#005f73 round dark" > our-style.json
 ```
 
 | Choice | Words |
@@ -39,9 +39,9 @@ ddc styles "#005f73 round dark" > our-style.json
 | Background | `blank`, `grid`, `dots` |
 | Space | `compact`, `roomy` |
 
-You can start from a built-in style: write its name with the words. If a colour is not clear for text, `ddc` changes it a little and tells you. `ddc styles "..."` writes the full style as JSON. Save it and change each part.
+You can start from a built-in style: write its name with the words. If a colour is not clear for text, `saydraw` changes it a little and tells you. `saydraw styles "..."` writes the full style as JSON. Save it and change each part.
 
-You can try all this on [the website](https://thomasrohde.github.io/ddc/).
+You can try all this on [the website](https://thomasrohde.github.io/saydraw/).
 
 ## Make a style
 
@@ -58,7 +58,7 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 }
 ```
 
-`ddc` examines the style first. An unknown name, a wrong colour and text that is too weak to read are errors.
+`saydraw` examines the style first. An unknown name, a wrong colour and text that is too weak to read are errors.
 
 ## Your own words
 
@@ -68,7 +68,7 @@ The program writes some words in a drawing, such as "Most important" in the lege
 { "extends": "signal", "words": { "Legend": "Forklaring", "Most important": "Vigtigst", "{day} {month}": "{day}. {month}" } }
 ```
 
-A name in braces is a place for a number or a name. Keep it, but you can move it. `ddc styles words` shows all the words. [danish.json](danish.json) has all of them in Danish: use it with `--style docs/danish.json`, or copy its `words` to your own style.
+A name in braces is a place for a number or a name. Keep it, but you can move it. `saydraw styles words` shows all the words. [danish.json](danish.json) has all of them in Danish: use it with `--style docs/danish.json`, or copy its `words` to your own style.
 
 ## Parts
 

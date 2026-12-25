@@ -9,7 +9,7 @@ import { compile, STYLES } from '../src/index.ts';
 
 const vendor = path.join(import.meta.dirname, 'vendor/diagram-design');
 export const styles = Object.keys(STYLES);
-export const skill = 'skills/diagram-design/scripts', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-'));
+export const skill = 'skills/diagram-design/scripts', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'saydraw-'));
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
 for (const style of styles) fs.mkdirSync(path.join(dir, style));
 export const run = (script: string, files: string[]) => {

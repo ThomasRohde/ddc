@@ -1,10 +1,10 @@
-# Help with ddc
+# Help with Saydraw
 
 Thank you for your help. You do not need to write code: a text that gives a bad drawing is very useful.
 
 ## Report a fault
 
-Use the [form](https://github.com/ThomasRohde/ddc/issues/new/choose). Put the text of the diagram in it. The same text gives the same drawing for us, so we can see what you see. Remove secret names first.
+Use the [form](https://github.com/ThomasRohde/saydraw/issues/new/choose). Put the text of the diagram in it. The same text gives the same drawing for us, so we can see what you see. Remove secret names first.
 
 ## Propose a diagram type
 

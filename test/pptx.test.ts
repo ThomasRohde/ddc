@@ -11,7 +11,7 @@ import { upper } from '../src/style.ts';
 import { unshift, type LineMark, type Mark, type Pt } from '../src/scene.ts';
 import { BOARDS, LATEST, NEW, NEWER, ORDERS, OTHERS, randomDiagrams, SETS } from './random.ts';
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-pptx-')); after(() => fs.rmSync(dir, { recursive: true, force: true }));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'saydraw-pptx-')); after(() => fs.rmSync(dir, { recursive: true, force: true }));
 const draw = (text: string, style = 'editorial') => { const r = compile(text, { style }); assert.ok(r.ok, JSON.stringify(r.errors)); return r; };
 // Python reads each file: it examines the checksums and the XML, and gives back the slide.
 const READ = `

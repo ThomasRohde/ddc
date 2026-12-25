@@ -42,5 +42,5 @@ test('says which fonts and letters it does not have', () => {
 });
 test('makes a PNG that has two pixels for each unit, and knows it again', async () => {
   const { svg, scene } = draw(EXAMPLES.gantt), png = Buffer.from(await toPng(svg)); assert.equal(png.toString('latin1', 1, 4), 'PNG'); assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [scene.width * 2, scene.height * 2]);
-  assert.ok(isOwnPng(png)); assert.ok(!isOwnPng(Buffer.concat([png.subarray(0, 33), png.subarray(57)]))); assert.deepEqual(Buffer.from(await toPng(svg)), png);
+  assert.ok(isOwnPng(png)); assert.equal(png.toString('latin1', 37, 53), 'tEXtSoftware\0ddc' /* as in version 1.2, so that both know the pictures of the other */); assert.ok(!isOwnPng(Buffer.concat([png.subarray(0, 33), png.subarray(57)]))); assert.deepEqual(Buffer.from(await toPng(svg)), png);
 });

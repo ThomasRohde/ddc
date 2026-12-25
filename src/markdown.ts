@@ -1,8 +1,8 @@
 // Finds the diagrams in a Markdown file, and puts the drawings below them.
 //
-// The text of a diagram is in a block with the word `ddc`. A reader sees the text if it is in a fence, and does not see it if it is in a comment:
+// The text of a diagram is in a block with the word `saydraw`, or `ddc`, the name of the program before version 1.3. A reader sees the text if it is in a fence, and does not see it if it is in a comment:
 //
-//   ```ddc                  <!-- ddc
+//   ```saydraw              <!-- saydraw
 //   sequence "Login"        sequence "Login"
 //   ...                     ...
 //   ```                     -->
@@ -12,6 +12,8 @@
 export type Block = { /** The line of the fence or the comment, from 1. */ line: number; /** The last line of the block. */ end: number; /** The text of the diagram. Its lines have the same numbers as in the Markdown file. */ source: string; /** The spaces before it, if it is in a list. */ indent: string; /** The image that is below the block now. */ image?: { line: number; file: string } };
 export type Blocks = { blocks: Block[]; errors: { line: number; msg: string }[] };
 
+/** True for the text after the sign of a fence, if the fence has a diagram. */
+export const isOurs = (info: string) => /^\s*(?:saydraw|ddc)(?:\s|$)/.test(info);
 const IMAGE = [/^ *!\[(?:\\.|[^\]\\])*\]\(<?([^()<>\s]+)>?\)\s*$/, /^ *<img\s[^>]*?src="([^"]+)"[^>]*>\s*$/i];
 /** The diagrams of a Markdown file. */
 export function findBlocks(text: string): Blocks {
@@ -23,10 +25,10 @@ export function findBlocks(text: string): Blocks {
     blocks.push({ line: start + 1, end: stop + 1, source, indent: ' '.repeat(indent), ...(file && !/^[a-z][a-z+.-]*:|^[/#]/i.test(file) ? { image: { line: next + 1, file } } : {}) });
   };
   for (let i = 0; i < lines.length; i++) {
-    const fence = lines[i].match(/^( *)(`{3,}|~{3,})\s*([^`]*)$/), comment = /^ {0,3}<!--\s*ddc\s*$/.test(lines[i]), start = i;
+    const fence = lines[i].match(/^( *)(`{3,}|~{3,})\s*([^`]*)$/), comment = /^ {0,3}<!--\s*(?:saydraw|ddc)\s*$/.test(lines[i]), start = i;
     if (fence) {
       // A fence ends with the same sign, as many times or more. All between is only text, also a different fence.
-      const [, indent, sign, info] = fence, own = info.trim().split(/\s+/)[0] === 'ddc', end = new RegExp(`^ *\\${sign[0]}{${sign.length},}\\s*$`); do i++; while (i < lines.length && !end.test(lines[i]));
+      const [, indent, sign, info] = fence, own = isOurs(info), end = new RegExp(`^ *\\${sign[0]}{${sign.length},}\\s*$`); do i++; while (i < lines.length && !end.test(lines[i]));
       if (own) { if (i >= lines.length) errors.push({ line: start + 1, msg: `this block has no end. Write a line with ${sign} after the diagram.` }); else add(start, i, indent.length); }
     } else if (comment) {
       do i++; while (i < lines.length && !lines[i].includes('-->'));

@@ -15,5 +15,5 @@ test('an icon is in the drawing, on the left of the text, in all styles', () => 
     assert.match(Buffer.from(r.pptx()).toString('latin1'), /PK/); }
 });
 test('an unknown icon is an error that gives a name', () => {
-  const r = compile(text('icon databse')); assert.equal(r.ok, false); assert.equal(r.errors[0].line, 3); assert.match(r.errors[0].msg, /Did you mean "database"\?.*ddc help icons/);
+  const r = compile(text('icon databse')); assert.equal(r.ok, false); assert.equal(r.errors[0].line, 3); assert.match(r.errors[0].msg, /Did you mean "database"\?.*saydraw help icons/);
 });

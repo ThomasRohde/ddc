@@ -1,4 +1,4 @@
-// The real diagrams, and the results of ddc and Mermaid. `scripts/real.mjs` makes the file.
+// The real diagrams, and the results of Saydraw and Mermaid. `scripts/real.mjs` makes the file.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Model } from '../src/index.ts';
@@ -6,7 +6,7 @@ import type { Model } from '../src/index.ts';
 export const MERMAID = '13.0.0';
 /** `faults` are measured. `size` is the smallest text, in px, if the drawing is at most as wide as a README. */
 export type Result = { drawn: true; faults: string[]; size: number } | { drawn: false; error: string };
-export type Real = { name: string; version: string; license: string; /** 1: used to build the import. 2: ddc had never seen it. */ set: 1 | 2; kind: string; /** Set 2: drawn by ddc at the first try, before any correction. */ first?: boolean; /** The boxes and the arrows that Mermaid drew. */ parts?: [number, number]; mermaid: Result; ddc: Result; /** Only if the license permits a copy. */ src?: string };
+export type Real = { name: string; version: string; license: string; /** 1: used to build the import. 2: Saydraw had never seen it. */ set: 1 | 2; kind: string; /** Set 2: drawn by Saydraw at the first try, before any correction. */ first?: boolean; /** The boxes and the arrows that Mermaid drew. */ parts?: [number, number]; mermaid: Result; saydraw: Result; /** Only if the license permits a copy. */ src?: string };
 export const DIAGRAMS = path.join(import.meta.dirname, '../test/real/diagrams.json');
 export const readReal = (): Real[] => JSON.parse(fs.readFileSync(DIAGRAMS, 'utf8'));
 

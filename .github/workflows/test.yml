@@ -17,9 +17,9 @@ jobs:
       - run: npm run build
       - name: The command is one file that works alone
         run: |
-          cp dist/ddc.mjs "$RUNNER_TEMP" && cd "$RUNNER_TEMP"
-          node ddc.mjs help sequence
-          node ddc.mjs example sequence > sequence.dd
-          node ddc.mjs sequence.dd
+          cp dist/saydraw.mjs "$RUNNER_TEMP" && cd "$RUNNER_TEMP"
+          node saydraw.mjs help sequence
+          node saydraw.mjs example sequence > sequence.dd
+          node saydraw.mjs sequence.dd
       - name: The reference agrees with the grammar
         run: npm run --silent reference && git diff --exit-code

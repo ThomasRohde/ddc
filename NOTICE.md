@@ -82,4 +82,4 @@ diagram-design collected many of these icons first, and gave the idea for the li
 
 The MIT license above also applies to the files from Tabler Icons, Devicon and log-z/logos, with the copyright of each project. The Apache license is at https://www.apache.org/licenses/LICENSE-2.0, and its text is in [LICENSE-APACHE.txt](LICENSE-APACHE.txt).
 
-The logos are trademarks of their owners. They are here only to name a product in a diagram. This does not mean that the owner supports ddc.
+The logos are trademarks of their owners. They are here only to name a product in a diagram. This does not mean that the owner supports Saydraw.

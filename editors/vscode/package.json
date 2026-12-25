@@ -1,15 +1,15 @@
 {
-  "name": "ddc-diagrams",
-  "displayName": "ddc: diagrams from text",
+  "name": "saydraw-diagrams",
+  "displayName": "Saydraw: diagrams from text",
   "description": "Write what a diagram means and see the drawing next to it. 100 types of diagrams and charts, five styles, SVG and editable PowerPoint.",
   "version": "0.1.0",
   "publisher": "ThomasRohde",
   "type": "module",
   "license": "MIT",
   "icon": "icon.png",
-  "homepage": "https://thomasrohde.github.io/ddc/",
-  "repository": { "type": "git", "url": "https://github.com/ThomasRohde/ddc.git", "directory": "editors/vscode" },
-  "bugs": "https://github.com/ThomasRohde/ddc/issues",
+  "homepage": "https://thomasrohde.github.io/saydraw/",
+  "repository": { "type": "git", "url": "https://github.com/ThomasRohde/saydraw.git", "directory": "editors/vscode" },
+  "bugs": "https://github.com/ThomasRohde/saydraw/issues",
   "categories": ["Visualization", "Programming Languages"],
   "keywords": ["diagram", "diagram-as-code", "chart", "architecture", "powerpoint", "markdown"],
   "engines": { "vscode": "^1.90.0" },
@@ -17,25 +17,25 @@
   "activationEvents": [],
   "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
   "contributes": {
-    "languages": [{ "id": "ddc", "aliases": ["ddc diagram"], "extensions": [".dd"], "configuration": "./language-configuration.json" }],
-    "grammars": [{ "language": "ddc", "scopeName": "source.ddc", "path": "./syntaxes/ddc.tmLanguage.json" }],
+    "languages": [{ "id": "saydraw", "aliases": ["Saydraw diagram"], "extensions": [".dd"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "saydraw", "scopeName": "source.saydraw", "path": "./syntaxes/saydraw.tmLanguage.json" }],
     "markdown.markdownItPlugins": true,
     "commands": [
-      { "command": "ddc.preview", "title": "Show the drawing", "category": "ddc", "icon": "$(open-preview)" },
-      { "command": "ddc.style", "title": "Select a style", "category": "ddc" },
-      { "command": "ddc.save", "title": "Save the drawing as SVG, HTML or PowerPoint", "category": "ddc" }
+      { "command": "saydraw.preview", "title": "Show the drawing", "category": "Saydraw", "icon": "$(open-preview)" },
+      { "command": "saydraw.style", "title": "Select a style", "category": "Saydraw" },
+      { "command": "saydraw.save", "title": "Save the drawing as SVG, HTML or PowerPoint", "category": "Saydraw" }
     ],
     "menus": {
-      "editor/title": [{ "command": "ddc.preview", "when": "editorLangId == ddc", "group": "navigation" }],
+      "editor/title": [{ "command": "saydraw.preview", "when": "editorLangId == saydraw", "group": "navigation" }],
       "commandPalette": [
-        { "command": "ddc.preview", "when": "editorLangId == ddc" },
-        { "command": "ddc.save", "when": "editorLangId == ddc" }
+        { "command": "saydraw.preview", "when": "editorLangId == saydraw" },
+        { "command": "saydraw.save", "when": "editorLangId == saydraw" }
       ]
     },
     "configuration": {
-      "title": "ddc",
+      "title": "Saydraw",
       "properties": {
-        "ddc.style": { "type": "string", "default": "editorial", "markdownDescription": "The style of the drawings: `editorial`, `editorial-dark`, `blueprint`, `signal`, `nordic`, or the path of a JSON file with a style, from the first folder of the workspace." }
+        "saydraw.style": { "type": "string", "default": "editorial", "markdownDescription": "The style of the drawings: `editorial`, `editorial-dark`, `blueprint`, `signal`, `nordic`, a taste such as `#005f73 round dark`, or the path of a JSON file with a style, from the first folder of the workspace." }
       }
     }
   }

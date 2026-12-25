@@ -19,13 +19,13 @@ body:
     id: version
     attributes:
       label: Version
-      description: The result of `ddc --version`
+      description: The result of `saydraw --version`
     validations: { required: true }
   - type: input
     id: command
     attributes:
       label: The command
-      placeholder: ddc orders.dd --style signal -o orders.pptx
+      placeholder: saydraw orders.dd --style signal -o orders.pptx
   - type: textarea
     id: message
     attributes:

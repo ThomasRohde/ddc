@@ -26,7 +26,7 @@ export type Options = {
 export type Result = { ok: true; errors: []; warnings: Problem[]; svg: string; html: string; /** Makes a PowerPoint file, with shapes that a person can edit. */ pptx: () => Uint8Array<ArrayBuffer>; scene: Scene } | { ok: false; errors: Problem[]; warnings: Problem[] };
 
 /** The message for a correct text of a type that has no layout. */
-export const cannotDraw = (type: string) => `the text is correct, but this version cannot draw "${type}". It can draw: ${DRAWN.join(', ')}. Use one of these only if it has the same meaning. If not, tell the person that ddc cannot draw this diagram.`;
+export const cannotDraw = (type: string) => `the text is correct, but this version cannot draw "${type}". It can draw: ${DRAWN.join(', ')}. Use one of these only if it has the same meaning. If not, tell the person that saydraw cannot draw this diagram.`;
 
 /** Finds a style: a built-in one, one from a few choices of taste, or a change of these. */
 export function resolveStyle(style: string | StyleFile = 'editorial'): Style {

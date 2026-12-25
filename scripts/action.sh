@@ -17,8 +17,8 @@ before="$(git status --porcelain --untracked-files=all)"
 
 # In its own folder, so that a package of the repository with the same name does not take its place.
 program="$(mktemp -d)"
-npm install --prefix "$program" --no-save --no-audit --no-fund --ignore-scripts --loglevel=error "diagram-design-compiler@$VERSION"
-"$program/node_modules/.bin/ddc" "${files[@]}" ${style[@]+"${style[@]}"}
+npm install --prefix "$program" --no-save --no-audit --no-fund --ignore-scripts --loglevel=error "saydraw@$VERSION"
+"$program/node_modules/.bin/saydraw" "${files[@]}" ${style[@]+"${style[@]}"}
 
 different="$(git status --porcelain --untracked-files=all)"
 if [ -z "$different" ]; then
@@ -28,4 +28,4 @@ if [ -z "$different" ]; then
 fi
 echo "changed=true" >> "$GITHUB_OUTPUT"
 echo "$different"
-[ "$MODE" = draw ] || { echo "::error::These drawings are not up to date. Run ddc on your computer and commit the result, or use mode: draw."; exit 1; }
+[ "$MODE" = draw ] || { echo "::error::These drawings are not up to date. Run saydraw on your computer and commit the result, or use mode: draw."; exit 1; }

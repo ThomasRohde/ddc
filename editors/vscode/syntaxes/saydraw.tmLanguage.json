@@ -1,0 +1,11 @@
+{
+  "scopeName": "source.saydraw",
+  "patterns": [
+    { "match": "#.*$", "name": "comment.line.number-sign.saydraw" },
+    { "begin": "\"", "end": "\"|$", "name": "string.quoted.double.saydraw", "patterns": [{ "match": "\\\\[\"\\\\]", "name": "constant.character.escape.saydraw" }] },
+    { "match": "<?[-=.]+>+", "name": "keyword.operator.arrow.saydraw" },
+    { "match": "\\b(focal|return|async)\\b", "name": "keyword.control.saydraw" },
+    { "match": "^\\s*([a-z][a-z-]*)(?=\\s+[^\\s<=.-]|\\s*$)", "name": "storage.type.saydraw" },
+    { "match": "(?<=\\s)[+-]?\\d[\\d.:-]*(?=\\s|$)", "name": "constant.numeric.saydraw" }
+  ]
+}

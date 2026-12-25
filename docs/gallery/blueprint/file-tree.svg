@@ -24,7 +24,7 @@
 <line x1="67" y1="331" x2="67" y2="349" stroke="#f2f7fd" stroke-width="1"/>
 <line x1="67" y1="349" x2="83" y2="349" stroke="#f2f7fd" stroke-width="1"/>
 <path d="M 36 31 L 41 31 L 43 33 L 50 33 L 50 42 L 36 42 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
-<text x="58" y="41" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">ddc/</text>
+<text x="58" y="41" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">saydraw/</text>
 <path d="M 60 57 L 65 57 L 67 59 L 74 59 L 74 68 L 60 68 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
 <text x="82" y="67" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">src/</text>
 <path d="M 84 83 L 89 83 L 91 85 L 98 85 L 98 94 L 84 94 Z" fill="#f2f7fd" stroke="#f2f7fd" stroke-width="1" stroke-linejoin="round"/>
