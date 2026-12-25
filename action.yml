@@ -1,0 +1,33 @@
+name: ddc diagrams from text
+description: Draws the ddc diagrams of a repository again, or checks that they are correct and up to date.
+author: Thomas Rohde
+branding: { icon: share-2, color: orange }
+inputs:
+  files:
+    description: Files and folders with diagrams (.dd files and Markdown files), one on each line.
+    default: .
+  style:
+    description: The name of a style, or a JSON file with a style.
+    default: ''
+  mode:
+    description: '"check" fails if a text has an error or a drawing is not up to date. "draw" only writes the drawings, and a later step can commit them.'
+    default: check
+  version:
+    description: The version of diagram-design-compiler on npm.
+    default: '1'
+outputs:
+  changed:
+    description: '"true" if a drawing is new or different.'
+    value: ${{ steps.ddc.outputs.changed }}
+runs:
+  using: composite
+  steps:
+    - id: ddc
+      shell: bash
+      # The inputs come as variables, not as text in the script, so that they cannot run as commands.
+      env:
+        FILES: ${{ inputs.files }}
+        STYLE: ${{ inputs.style }}
+        MODE: ${{ inputs.mode }}
+        VERSION: ${{ inputs.version }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action.sh"
