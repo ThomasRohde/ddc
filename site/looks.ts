@@ -11,9 +11,8 @@ const PAGE: Record<string, { label: string; field: string; on: string; code: str
 
 export const FIRST_STYLE = 'signal', FIRST_EXAMPLE = 'architecture';
 export const LOOKS = Object.entries(PAGE).map(([name, page]) => ({ name, ...page, style: STYLES[name] }));
-/** The examples in the list of the editor. The first eight also have a small drawing below it. */
+/** The examples with a small drawing below the editor. */
 export const TILES = ['sequence', 'gantt', 'sankey', 'exploded', 'journey', 'fishbone', 'treemap', 'venn'];
-export const SHOWN = [FIRST_EXAMPLE, ...TILES, 'decision-tree', 'unit-grid', 'waterfall'];
 
 /** The CSS variables of each look. */
 export const looksCss = () => LOOKS.map(l => {

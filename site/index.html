@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en" data-style="{{firstStyle}}">
+<html lang="en" data-style="{{firstStyle}}" data-first="{{firstStyle}}">
 <head>
 <meta charset="utf-8">
+{{early}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ddc: diagrams from a short text file</title>
 <meta name="description" content="ddc makes a diagram from a short text file, as SVG, HTML or editable PowerPoint. The same text always gives the same drawing. Try it on this page.">
@@ -16,9 +17,7 @@
 <meta property="og:image:alt" content="ddc: a short text on the left, and its diagram on the right">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap">
+{{fonts}}
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
@@ -26,7 +25,7 @@
 <header class="field top" id="top">
 <nav class="wrap" aria-label="Main">
 <a class="name" href="#top">ddc</a>
-<div><a class="extra" href="#types">Types</a><a class="extra" href="#agents">For agents</a><a class="extra" href="#cost">Benchmark</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
+<div><a href="gallery/" data-keep-style>Gallery</a><a class="extra" href="#agents">For agents</a><a class="extra" href="#cost">Benchmark</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
 </nav>
 <div class="wrap hero">
 <h1>Write what it means.<br>Get the diagram.</h1>
@@ -47,7 +46,7 @@
 <div class="panes">
 <div class="pane text"><label for="source">The text. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
 {{source}}</textarea></div>
-<div class="pane picture"><p>The drawing, in the <span id="style-name">{{firstStyle}}</span> style</p><div class="scroll" tabindex="0" role="group" aria-label="The drawing"><div class="drawing" id="stage">{{drawing}}</div></div></div>
+<div class="pane picture"><div class="caption"><p>The drawing, in the <span id="style-name">{{firstStyle}}</span> style</p><div class="save" role="group" aria-label="Save the drawing" data-needs-script hidden><span>Save as</span><button type="button" data-save="svg">SVG</button><button type="button" data-save="pptx">PowerPoint</button></div></div><div class="scroll" tabindex="0" role="group" aria-label="The drawing"><div class="drawing" id="stage">{{drawing}}</div></div></div>
 </div>
 <div class="bar status" data-needs-script hidden><output id="status" for="source">The text is correct.</output><button id="break" type="button">Make an error</button></div>
 </div>
@@ -63,7 +62,7 @@
 
 <section class="band types" id="types">
 <div class="wrap">
-<div class="head"><h2>{{typeCount}} types of diagram</h2><p class="muted">Systems, time, numbers, plans and ideas. Select one to open it in the editor. <a href="https://github.com/ThomasRohde/ddc/blob/main/docs/gallery/README.md">See the full gallery</a></p></div>
+<div class="head"><h2>{{typeCount}} types of diagram</h2><p class="muted">Systems, time, numbers, plans and ideas. Select one to open it in the editor, or see them all in the gallery. <a href="gallery/" data-keep-style>See all the drawings</a></p></div>
 <div class="tiles">{{tiles}}</div>
 </div>
 </section>
@@ -90,11 +89,6 @@ $ ddc login.dd -o login.pptx --style signal</pre>
 </section>
 </main>
 
-<footer class="field">
-<div class="wrap">
-<p class="thanks">Thank you to Cathryn Lavery for <a href="https://github.com/cathrynlavery/diagram-design">diagram-design</a>. This project started from it.</p>
-<div><a href="https://github.com/ThomasRohde/ddc">GitHub</a><a href="https://www.npmjs.com/package/diagram-design-compiler">npm</a><a href="https://github.com/ThomasRohde/ddc/blob/main/docs/REFERENCE.md">Language reference</a><a href="https://github.com/ThomasRohde/ddc/blob/main/docs/STYLES.md">Make a style</a><a href="https://github.com/ThomasRohde/ddc/blob/main/LICENSE">MIT license</a></div>
-</div>
-</footer>
+{{footer}}
 </body>
 </html>

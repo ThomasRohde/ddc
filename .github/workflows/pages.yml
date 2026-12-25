@@ -2,7 +2,7 @@ name: Pages
 on:
   push: { branches: [main] }
   pull_request:
-    paths: [site/**, scripts/site.ts, src/**, examples/**, package.json, package-lock.json, .github/workflows/pages.yml]
+    paths: [site/**, scripts/site.ts, src/**, examples/**, docs/gallery/**, scripts/drawable.ts, package.json, package-lock.json, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
