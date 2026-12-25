@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1192 616" width="1192" height="616" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">How an order gets to a customer</title>
+<desc id="graph-desc">The web shop sends each order to a group of services, which pack it and send it, or give the money back.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</style><marker id="graph-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polygon points="0,1 10,4.75 0,8.5" fill="#003755"/></marker><marker id="graph-arrow1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto-start-reverse"><polygon points="0,1 10,4.75 0,8.5" fill="#305a76"/></marker><marker id="graph-arrow2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="10" refY="4.75" orient="auto"><polyline points="1,1 10,4.75 1,8.5" fill="none" stroke="#305a76" stroke-width="1.8"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="432" y="24" width="524" height="320" rx="16" fill="#f6f4f2"/>
+<rect x="448" y="188" width="492" height="140" rx="16" fill="#f6f4f2"/>
+<rect x="24" y="400" width="616" height="140" rx="16" fill="#f6f4f2"/>
+<text x="444" y="44" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Order services</text>
+<text x="460" y="208" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Money</text>
+<text x="36" y="420" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Warehouse</text>
+<line x1="256" y1="104" x2="464" y2="104" stroke="#003755" stroke-width="3" marker-end="url(#graph-arrow)"/>
+<line x1="624" y1="104" x2="788" y2="104" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)" marker-start="url(#graph-arrow1)"/>
+<path d="M 624,128 L 712,128 Q 720,128 720,136 L 720,260 Q 720,268 728,268 L 788,268" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
+<path d="M 856,304 L 856,344 Q 856,352 848,352 L 220,352 Q 212,352 212,344 L 212,301.51" fill="none" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
+<line x1="188" y1="308" x2="188" y2="400" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
+<line x1="336" y1="268" x2="476" y2="268" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
+<path d="M 476,244 L 396,244 Q 388,244 388,236 L 388,136 Q 388,128 380,128 L 256,128" fill="none" stroke="#305a76" stroke-width="1.8" stroke-dasharray="2,5" marker-end="url(#graph-arrow2)"/>
+<line x1="256" y1="480" x2="476" y2="480" stroke="#305a76" stroke-width="1.8" marker-end="url(#graph-arrow1)"/>
+<line x1="612" y1="480" x2="788" y2="480" stroke="#003755" stroke-width="3" marker-end="url(#graph-arrow)"/>
+<line x1="924" y1="480" x2="1000" y2="480" stroke="#003755" stroke-width="3" marker-end="url(#graph-arrow)"/>
+<rect x="322" y="81" width="68" height="16" rx="2" fill="#ffffff"/>
+<text x="356" y="93" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">new order</text>
+<rect x="727" y="190" width="128" height="16" rx="2" fill="#ffffff"/>
+<text x="791" y="202" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">asks for the money</text>
+<rect x="153" y="342" width="28" height="16" rx="2" fill="#ffffff"/>
+<text x="167" y="354" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">yes</text>
+<rect x="346" y="245" width="24" height="16" rx="2" fill="#ffffff"/>
+<text x="358" y="257" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">no</text>
+<rect x="288" y="135" width="76" height="16" rx="2" fill="#ffffff"/>
+<text x="326" y="147" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">says sorry</text>
+<rect x="672" y="457" width="48" height="16" rx="2" fill="#ffffff"/>
+<text x="696" y="469" fill="#4b5563" font-size="11" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">parcel</text>
+<rect x="120" y="68" width="136" height="72" rx="36" fill="#e2eff4" stroke="#e2eff4" stroke-width="1"/><text x="188" y="109" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Web shop</text>
+<rect x="464" y="60" width="160" height="88" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/><text x="544" y="92" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Orders</text><text x="544" y="113" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Checks the stock</text><text x="544" y="127" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Reserves the goods</text>
+<rect x="788" y="68" width="136" height="72" rx="8" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/><text x="856" y="109" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Stock</text>
+<rect x="788" y="232" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="856" y="273" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Payments</text>
+<rect x="476" y="232" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="544" y="273" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Refunds</text>
+<path d="M 188,228 L 336,268 L 188,308 L 40,268 Z" fill="#ffffff" stroke="#305a76" stroke-width="2"/><text x="188" y="273" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">All goods in stock?</text>
+<rect x="120" y="444" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="188" y="485" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Pick</text>
+<rect x="476" y="444" width="136" height="72" rx="8" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/><text x="544" y="485" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Pack</text>
+<rect x="788" y="444" width="136" height="72" rx="8" fill="#f6f4f2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/><text x="856" y="485" fill="#003755" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Post</text>
+<rect x="1000" y="444" width="168" height="72" rx="36" fill="#003755" stroke="#003755" stroke-width="1"/><text x="1084" y="485" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">At the customer</text>
+<text x="544" y="169" fill="#0077a4" font-size="13" font-weight="500" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Knows each order</text>
+<line x1="24" y1="564" x2="1168" y2="564" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
+<text x="24" y="590" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
+<rect x="100" y="580" width="20" height="12" rx="6" fill="#e2eff4" stroke="#e2eff4" stroke-width="1"/>
+<text x="132" y="590" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">User or client</text>
+<rect x="244" y="580" width="20" height="12" rx="3" fill="#ffffff" stroke="#5c7f96" stroke-width="1.5"/>
+<text x="276" y="590" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Service</text>
+<rect x="352" y="580" width="20" height="12" rx="3" fill="#c3e0eb" stroke="#c3e0eb" stroke-width="1"/>
+<text x="384" y="590" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Data</text>
+<rect x="440" y="580" width="20" height="12" rx="3" fill="#f6f4f2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="472" y="590" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">External system</text>
+<line x1="596" y1="586" x2="624" y2="586" stroke="#003755" stroke-width="3" marker-end="url(#graph-arrow)"/>
+<text x="632" y="590" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Strong link</text>
+<line x1="724" y1="586" x2="752" y2="586" stroke="#305a76" stroke-width="1.8" stroke-dasharray="2,5" marker-end="url(#graph-arrow2)"/>
+<text x="760" y="590" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Weak link</text>
+</svg>

@@ -1,0 +1,31 @@
+graph "How an order gets to a customer"
+about "The web shop sends each order to a group of services, which pack it and send it, or give the money back."
+
+input web "Web shop"
+
+group shop "Order services"
+  service orders "Orders" "Checks the stock\nReserves the goods" focal "Knows each order"
+  store stock "Stock"
+  group money "Money"
+    service pay "Payments"
+    service refund "Refunds"
+
+decision there "All goods in stock?"
+
+group house "Warehouse"
+  box pick "Pick"
+  box pack "Pack"
+
+external post "Post"
+terminal done "At the customer"
+
+web -> orders "new order" strong
+orders -> stock both
+orders -> pay "asks for the money"
+pay -> there
+there -> house "yes"
+there -> refund "no"
+refund -> web "says sorry" weak
+pick -> pack
+pack -> post "parcel" strong
+post -> done strong

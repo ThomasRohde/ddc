@@ -938,6 +938,30 @@ Source: [`git-graph.dd`](../../examples/git-graph.dd)
 
 ![git-graph in the nordic style](nordic/git-graph.svg)
 
+## graph
+
+Source: [`graph.dd`](../../examples/graph.dd)
+
+**editorial**
+
+![graph in the editorial style](editorial/graph.svg)
+
+**editorial-dark**
+
+![graph in the editorial-dark style](editorial-dark/graph.svg)
+
+**blueprint**
+
+![graph in the blueprint style](blueprint/graph.svg)
+
+**signal**
+
+![graph in the signal style](signal/graph.svg)
+
+**nordic**
+
+![graph in the nordic style](nordic/graph.svg)
+
 ## heatmap
 
 Source: [`heatmap.dd`](../../examples/heatmap.dd)
@@ -1873,6 +1897,30 @@ Source: [`scorecard.dd`](../../examples/scorecard.dd)
 **nordic**
 
 ![scorecard in the nordic style](nordic/scorecard.svg)
+
+## sequence-parallel
+
+Source: [`sequence-parallel.dd`](../../examples/sequence-parallel.dd)
+
+**editorial**
+
+![sequence-parallel in the editorial style](editorial/sequence-parallel.svg)
+
+**editorial-dark**
+
+![sequence-parallel in the editorial-dark style](editorial-dark/sequence-parallel.svg)
+
+**blueprint**
+
+![sequence-parallel in the blueprint style](blueprint/sequence-parallel.svg)
+
+**signal**
+
+![sequence-parallel in the signal style](signal/sequence-parallel.svg)
+
+**nordic**
+
+![sequence-parallel in the nordic style](nordic/sequence-parallel.svg)
 
 ## sequence
 

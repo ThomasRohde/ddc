@@ -6,7 +6,7 @@ export type Box = { x: number; y: number; w: number; h: number };
 
 export const BOX_ROLES = ['input', 'service', 'store', 'external', 'security', 'managed', 'endpoint', 'step',
   'zone', 'admin', 'network', 'phase', 'fragment', 'tab', 'activation', 'total', 'increase', 'decrease', 'task', 'bar', 'table', 'header', 'chip', 'molecule', 'protein', 'process', 'sink', 'compartment', 'tag',
-  'terminal', 'decision', 'hub', 'stage', 'band', 'artifact',
+  'terminal', 'note', 'decision', 'hub', 'stage', 'band', 'artifact',
   'column', 'cell', 'tile', 'unit', 'blank', 'region', 'card', 'heading', 'leaf', 'level', 'focus', 'full', 'write', 'read', 'none', 'bead', 'track', 'backdrop', 'problem', 'gone', 'outline'] as const;
 export const LINE_ROLES = ['flow', 'return', 'async', 'private', 'peering', 'lifeline', 'grid', 'subgrid', 'axis', 'divider', 'carry', 'marker', 'rule', 'trend', 'whisker', 'median', 'spoke', 'ray', 'trace', 'branch', 'limit', 'strong', 'manual'] as const;
 export const TEXT_ROLES = ['title', 'eyebrow', 'name', 'sub', 'note', 'label', 'zone', 'lane', 'guard', 'tick', 'value', 'category', 'row', 'month', 'legend', 'legendTitle', 'chip', 'heading', 'figure', 'pointName', 'body'] as const;

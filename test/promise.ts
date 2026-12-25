@@ -30,7 +30,7 @@ export function broken(old: Language, next: Language): string[] {
   for (const [name, a] of Object.entries(old.types)) { const b = next.types[name], bad = (m: string) => out.push(`${name}: ${m}`); if (!b) { bad('the type is not there'); continue; }
     for (const s of a.stmts) for (const parent of s.in!) { const word = s.p.split(' ')[0], t = b.stmts.find(t => t.p.split(' ')[0] === word && t.in!.includes(parent)); if (!t) bad(`"${word}" is not permitted ${parent ? `in "${parent}"` : 'at the top level'}`); else line(s.p, t.p).forEach(m => bad(`"${word}": ${m}`)); }
     if (a.link !== undefined) if (b.link === undefined) bad('it has no arrows'); else line(a.link, b.link, true).forEach(m => bad(`arrow: ${m}`));
-    if (a.hints && !b.hints) bad('it has no hints'); if (!a.loop && b.loop) bad('a loop of arrows is an error'); for (const f of b.full ?? []) if (!a.full?.includes(f)) bad(`an empty "${f}" is an error`);
+    if (a.hints && !b.hints) bad('it has no hints'); if (!a.loop && b.loop) bad('a loop of arrows is an error'); for (const f of b.full ?? []) if (!a.full?.includes(f) && a.stmts.some(s => s.p.split(' ')[0].split('|').includes(f))) bad(`an empty "${f}" is an error`);
     for (const k of ['links', 'label', 'focal', 'depth', 'children'] as const) if ((b[k] ?? INF) < (a[k] ?? INF)) bad(`the limit for ${k} is smaller`);
     if (b.columns && (!a.columns || b.columns[0] > a.columns[0] || b.columns[1] < a.columns[1])) bad('the limit for the names in "columns" is smaller');
     for (const [k, v] of Object.entries(b.each ?? {})) if (v < (a.each?.[k] ?? INF)) bad(`the limit for "${k}" is smaller`);

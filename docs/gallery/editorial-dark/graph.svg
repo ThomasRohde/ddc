@@ -1,0 +1,59 @@
+<svg viewBox="0 0 996 676" width="996" height="676" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">How an order gets to a customer</title>
+<desc id="graph-desc">The web shop sends each order to a group of services, which pack it and send it, or give the money back.</desc>
+<defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="graph-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#f5f5f5"/></marker><marker id="graph-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><polygon points="0,1 8,4 0,7" fill="#bfc0c0"/></marker><marker id="graph-arrow2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polyline points="1,1 8,4 1,7" fill="none" stroke="#bfc0c0" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#2d3142"/>
+<rect x="304" y="24" width="472" height="360" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<rect x="320" y="208" width="440" height="160" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<rect x="24" y="440" width="472" height="160" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+<text x="316" y="41" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">ORDER SERVICES</text>
+<text x="332" y="225" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">MONEY</text>
+<text x="36" y="457" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">WAREHOUSE</text>
+<line x1="184" y1="112" x2="336" y2="112" stroke="#f5f5f5" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<line x1="480" y1="112" x2="632" y2="112" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#graph-arrow1)" marker-start="url(#graph-arrow1)"/>
+<path d="M 480,136 L 560,136 Q 568,136 568,144 L 568,288 Q 568,296 576,296 L 632,296" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#graph-arrow1)"/>
+<path d="M 688,328 L 688,368 Q 688,376 680,376 L 160,376 Q 152,376 152,368 L 152,336.73" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#graph-arrow1)"/>
+<line x1="128" y1="352" x2="128" y2="440" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#graph-arrow1)"/>
+<line x1="216" y1="296" x2="352" y2="296" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#graph-arrow1)"/>
+<path d="M 352,276 L 268,276 Q 260,276 260,268 L 260,140 Q 260,132 252,132 L 184,132" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="2,3" marker-end="url(#graph-arrow2)"/>
+<line x1="184" y1="528" x2="352" y2="528" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#graph-arrow1)"/>
+<line x1="464" y1="528" x2="632" y2="528" stroke="#f5f5f5" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<line x1="744" y1="528" x2="820" y2="528" stroke="#f5f5f5" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<rect x="224" y="93" width="64" height="12" rx="2" fill="#2d3142"/>
+<text x="256" y="102" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NEW ORDER</text>
+<rect x="575" y="210" width="120" height="12" rx="2" fill="#2d3142"/>
+<text x="635" y="219" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ASKS FOR THE MONEY</text>
+<rect x="93" y="386" width="28" height="12" rx="2" fill="#2d3142"/>
+<text x="107" y="395" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="226" y="303" width="24" height="12" rx="2" fill="#2d3142"/>
+<text x="238" y="312" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="181" y="198" width="72" height="12" rx="2" fill="#2d3142"/>
+<text x="217" y="207" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SAYS SORRY</text>
+<rect x="520" y="509" width="48" height="12" rx="2" fill="#2d3142"/>
+<text x="544" y="518" fill="#949eb2" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PARCEL</text>
+<rect x="72" y="80" width="112" height="64" rx="16" fill="#2d3142"/><rect x="72" y="80" width="112" height="64" rx="16" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/><text x="128" y="117" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Web shop</text>
+<rect x="336" y="72" width="144" height="80" rx="6" fill="#2d3142"/><rect x="336" y="72" width="144" height="80" rx="6" fill="rgba(240,138,89,0.18)" stroke="#f08a59" stroke-width="1.8"/><text x="408" y="102" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Orders</text><text x="408" y="120" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Checks the stock</text><text x="408" y="132" fill="#bfc0c0" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Reserves the goods</text>
+<rect x="632" y="80" width="112" height="64" rx="6" fill="#2d3142"/><rect x="632" y="80" width="112" height="64" rx="6" fill="rgba(245,245,245,0.14)" stroke="#f5f5f5" stroke-width="1"/><text x="688" y="117" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Stock</text>
+<rect x="632" y="264" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="688" y="301" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Payments</text>
+<rect x="352" y="264" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="408" y="301" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Refunds</text>
+<path d="M 128,240 L 216,296 L 128,352 L 40,296 Z" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="128" y="292" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">All goods in</text><text x="128" y="309" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stock?</text>
+<rect x="72" y="496" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="128" y="533" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pick</text>
+<rect x="352" y="496" width="112" height="64" rx="6" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/><text x="408" y="533" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pack</text>
+<rect x="632" y="496" width="112" height="64" rx="6" fill="#2d3142"/><rect x="632" y="496" width="112" height="64" rx="6" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="6,4"/><text x="688" y="533" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Post</text>
+<rect x="820" y="496" width="152" height="64" rx="32" fill="#2d3142"/><rect x="820" y="496" width="152" height="64" rx="32" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/><text x="896" y="533" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">At the customer</text>
+<text x="408" y="171" fill="#f08a59" font-size="11.5" font-weight="500" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Knows each order</text>
+<line x1="24" y1="624" x2="972" y2="624" stroke="rgba(245,245,245,0.12)" stroke-width="0.8"/>
+<text x="24" y="649" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="100" y="640" width="20" height="12" rx="3" fill="rgba(191,192,192,0.10)" stroke="#949eb2" stroke-width="1"/>
+<text x="132" y="650" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">User or client</text>
+<rect x="236" y="640" width="20" height="12" rx="3" fill="#393e53" stroke="rgba(245,245,245,0.70)" stroke-width="1"/>
+<text x="268" y="650" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Service</text>
+<rect x="340" y="640" width="20" height="12" rx="3" fill="rgba(245,245,245,0.14)" stroke="#f5f5f5" stroke-width="1"/>
+<text x="372" y="650" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Data</text>
+<rect x="428" y="640" width="20" height="12" rx="3" fill="none" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="460" y="650" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">External system</text>
+<line x1="576" y1="646" x2="604" y2="646" stroke="#f5f5f5" stroke-width="2" marker-end="url(#graph-arrow)"/>
+<text x="612" y="650" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Strong link</text>
+<line x1="696" y1="646" x2="724" y2="646" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="2,3" marker-end="url(#graph-arrow2)"/>
+<text x="732" y="650" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Weak link</text>
+</svg>

@@ -14,13 +14,14 @@ export const labelSize = (s: Style, role: TextRole, text: string) => ({ w: snap(
 /** The label of an arrow. A long one has two lines of almost the same width, so that the space between two boxes stays small. */
 export function labelLines(s: Style, text: string): string[] {
   const words = text.split(' '), all = textWidth(s, 'label', text); if (text.length <= 18 || words.length < 2) return [text];
+  if (text.length > 48) { const n = Math.min(6, Math.ceil(text.length / 26)); let max = all / n, l = wrap(s, 'label', text, max); while (l.length > n) l = wrap(s, 'label', text, max *= 1.06); return l; }
   const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]).filter(([a]) => (a.match(/[[(]/g)?.length ?? 0) === (a.match(/[\])]/g)?.length ?? 0)), wide = (l: string[]) => Math.max(...l.map(t => textWidth(s, 'label', t))), best = cuts.reduce((a, b) => wide(b) < wide(a) ? b : a, [text]); return wide(best) < all * 0.8 ? best : [text];
 }
-export const labelBox = (s: Style, text: string) => { const l = labelLines(s, text), one = labelSize(s, 'label', l[0]); return l.length < 2 ? one : { w: Math.max(one.w, labelSize(s, 'label', l[1]).w), h: snap(s.text.label.size * 2.25 + 3) }; };
+export const labelBox = (s: Style, text: string) => { const l = labelLines(s, text), one = labelSize(s, 'label', l[0]); return l.length < 2 ? one : { w: Math.max(...l.map(t => labelSize(s, 'label', t).w)), h: snap(s.text.label.size * 1.125 * l.length + 3) }; };
 /** Baseline of a text that is in the middle of `y`..`y + h`. */
 export const middle = (s: Style, role: TextRole, y: number, h: number) => Math.round(y + h / 2 + s.text[role].size * 0.35);
 export const textMark = (role: TextRole, text: string, x: number, y: number, more: Partial<Extract<Mark, { t: 'text' }>> = {}): Mark => ({ t: 'text', role, text, at: { x, y }, ...more });
-export const labelMark = (s: Style, role: TextRole, text: string, b: Box, focal?: boolean, on?: BoxRole[]): Mark => role === 'label' && b.h > s.text.label.size * 2 ? { t: 'group', data: {}, marks: labelLines(s, text).map((t, i) => { const half = b.h / 2; return textMark(role, t, b.x + b.w / 2, middle(s, role, b.y + i * half + (i ? -1 : 1), half), { anchor: 'middle', mask: { ...b, y: b.y + i * half, h: half }, focal, on }); }) } : textMark(role, text, b.x + b.w / 2, middle(s, role, b.y, b.h), { anchor: 'middle', mask: b, focal, on });
+export const labelMark = (s: Style, role: TextRole, text: string, b: Box, focal?: boolean, on?: BoxRole[]): Mark => role === 'label' && b.h > s.text.label.size * 2 ? { t: 'group', data: {}, marks: labelLines(s, text).map((t, i, all) => { const half = b.h / all.length; return textMark(role, t, b.x + b.w / 2, middle(s, role, b.y + i * half + (all.length > 2 ? 0 : i ? -1 : 1), half), { anchor: 'middle', mask: { ...b, y: b.y + i * half, h: half }, focal, on }); }) } : textMark(role, text, b.x + b.w / 2, middle(s, role, b.y, b.h), { anchor: 'middle', mask: b, focal, on });
 const DAY = 86400000;
 /** Dates as numbers of days. They do not use the time zone or the locale of the computer. */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;

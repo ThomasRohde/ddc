@@ -9,6 +9,7 @@ npm run promise     # for a release: saves the language that the next versions m
 npm run try-package # packs the package, installs it in an empty folder and uses it
 npm run site        # makes site-dist: the landing page, from the files in site
 npm run vscode      # makes the VS Code extension in editors/vscode
+npm run real        # tries ddc and Mermaid with the real diagrams: see test/real/README.md
 npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
 ```
 
@@ -53,7 +54,13 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
 
-`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`. `.github/workflows/pages.yml` publishes it at the end of each release, so the site shows the version that npm has. To publish main without a release, start that workflow by hand. The page repeats some numbers of the benchmark: if the README changes, change them there too.
+`src/mermaid.ts` changes a Mermaid diagram into a ddc text: `fromMermaid`. It writes only text, so `check.ts` still finds the errors. What the text does not keep, it says in `notes`. `test/real/diagrams.json` has the real diagrams and the results of both programs. The site and `test/real.test.ts` use it.
+
+`src/taste.ts` makes a style from words: `TASTE` has the words, and the help and the site use this list. Its last step corrects each colour that is not clear. `test/taste.test.ts` tries random tastes with all examples.
+
+`boxes.ts` draws the type `graph`. In it, an arrow can start or end at a group, also from an item in the same group.
+
+`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`, and `site/real.ts` draws the real diagrams in the browser. `.github/workflows/pages.yml` publishes it at the end of each release, so the site shows the version that npm has. To publish main without a release, start that workflow by hand. The page repeats some numbers of the benchmark: if the README changes, change them there too.
 
 ## Rules
 

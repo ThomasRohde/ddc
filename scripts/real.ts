@@ -1,0 +1,19 @@
+// The real diagrams, and the results of ddc and Mermaid. `scripts/real.mjs` makes the file.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Model } from '../src/index.ts';
+
+export const MERMAID = '13.0.0';
+/** `faults` are measured. `size` is the smallest text, in px, if the drawing is at most as wide as a README. */
+export type Result = { drawn: true; faults: string[]; size: number } | { drawn: false; error: string };
+export type Real = { name: string; version: string; license: string; /** 1: used to build the import. 2: ddc had never seen it. */ set: 1 | 2; kind: string; /** Set 2: drawn by ddc at the first try, before any correction. */ first?: boolean; /** The boxes and the arrows that Mermaid drew. */ parts?: [number, number]; mermaid: Result; ddc: Result; /** Only if the license permits a copy. */ src?: string };
+export const DIAGRAMS = path.join(import.meta.dirname, '../test/real/diagrams.json');
+export const readReal = (): Real[] => JSON.parse(fs.readFileSync(DIAGRAMS, 'utf8'));
+
+const BLOCKS = ['group', 'alt', 'else', 'opt', 'loop', 'par', 'and', 'note'];
+/** The number of boxes and arrows in a model, to compare with `parts`. */
+export function partsOf(m: Model): [number, number] {
+  // In the type `state`, a start and an end are marks of a state. Mermaid draws them as boxes with arrows.
+  const marks = m.type === 'state' ? (['initial', 'final'] as const).map(k => m.items.filter(x => x.flags.has(k)).length).filter(Boolean) : [];
+  return [m.items.filter(x => !BLOCKS.includes(x.kind) && (!x.parent || x.parent.kind === 'group')).length + marks.length, m.links.length + marks.reduce((a, b) => a + b, 0)];
+}

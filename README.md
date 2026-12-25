@@ -121,6 +121,18 @@ app -> user "Session" return
 
 The drawing is an SVG file with its fonts in it, so it looks the same on GitHub as on your computer. `ddc help markdown` tells more.
 
+## Use your Mermaid diagrams, in your own style
+
+`ddc` reads Mermaid. It draws a file as it is, or gives you the text so that you can say more with it:
+
+```sh
+ddc orders.mmd                                      # draws a Mermaid file
+ddc import README.md -o diagrams                    # changes each Mermaid diagram of a file into a ddc text
+ddc orders.mmd --style "#005f73 round dark large"   # a style from a colour and a few words
+```
+
+We tried it with 584 real diagrams from the README files of npm packages. [See them all](https://thomasrohde.github.io/ddc/real/), also the ones with a problem, and [read the method](test/real/README.md). [All the words for a style](docs/STYLES.md#write-your-taste) are in the style guide.
+
 ## Draw many files
 
 ```sh

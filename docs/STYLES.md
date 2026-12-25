@@ -15,6 +15,34 @@ ddc diagram.dd --style our-brand.json
 | `signal` | A bold look for slides: solid colours, thick lines, round corners and large text. |
 | `nordic` | A calm look: white cards, warm grey areas, deep blue and one bright blue focus. |
 
+## Write your taste
+
+A style can also be a colour and a few words. `ddc` makes a complete style from them, for all types of diagram:
+
+```sh
+ddc diagram.dd --style "#005f73 round dark"
+ddc diagram.dd --style "nordic #c2185b large"
+ddc styles "#005f73 round dark" > our-style.json
+```
+
+| Choice | Words |
+| --- | --- |
+| Colours | `#005f73` for the most important things, a second colour for the other boxes, `paper #fffaf0` and `ink #1b2a41` |
+| Boxes | `outline`, `tint`, `solid` |
+| Light | `light`, `dark` |
+| Paper | `warm`, `cool` |
+| Font | `sans`, `serif`, `mono`, `rounded`, `hand`, or `font "Avenir Next"` for a font on your computer |
+| Corners | `sharp`, `soft`, `round` |
+| Lines | `thin`, `medium`, `thick` |
+| Text size | `small`, `large` |
+| Small texts | `capitals`, `plain` |
+| Background | `blank`, `grid`, `dots` |
+| Space | `compact`, `roomy` |
+
+You can start from a built-in style: write its name with the words. If a colour is not clear for text, `ddc` changes it a little and tells you. `ddc styles "..."` writes the full style as JSON. Save it and change each part.
+
+You can try all this on [the website](https://thomasrohde.github.io/ddc/).
+
 ## Make a style
 
 Write a JSON file. `extends` names the style that you start from. Then write only the parts that change:

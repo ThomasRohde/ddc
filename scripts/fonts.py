@@ -1,12 +1,14 @@
 # Makes src/fonts-data.ts: the fonts of the styles, for `--embed-fonts` and PNG. It needs `pip install fonttools`.
 # python3 scripts/fonts.py <folder>     The folder has the files from https://github.com/google/fonts/tree/main/ofl:
-#                                       Geist[wght].ttf, GeistMono[wght].ttf, Inter[opsz,wght].ttf and InstrumentSerif-Regular.ttf
+#                                       Geist[wght].ttf, GeistMono[wght].ttf, Inter[opsz,wght].ttf, InstrumentSerif-Regular.ttf,
+#                                       Literata[opsz,wght].ttf, Nunito[wght].ttf and PatrickHand-Regular.ttf
 import base64, io, os, sys, zlib
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-FONTS = [('Geist', 'Geist[wght].ttf', [400, 500, 600, 700]), ('Geist Mono', 'GeistMono[wght].ttf', [400, 500, 600, 700]), ('Inter', 'Inter[opsz,wght].ttf', [400, 500, 600, 700]), ('Instrument Serif', 'InstrumentSerif-Regular.ttf', [400])]
+FONTS = [('Geist', 'Geist[wght].ttf', [400, 500, 600, 700]), ('Geist Mono', 'GeistMono[wght].ttf', [400, 500, 600, 700]), ('Inter', 'Inter[opsz,wght].ttf', [400, 500, 600, 700]), ('Instrument Serif', 'InstrumentSerif-Regular.ttf', [400]),
+         ('Literata', 'Literata[opsz,wght].ttf', [400, 600]), ('Nunito', 'Nunito[wght].ttf', [400, 600, 700]), ('Patrick Hand', 'PatrickHand-Regular.ttf', [400])]
 # Latin, Greek and Cyrillic letters, and the signs that the layouts write.
 CHARS = [*range(0x20, 0x7f), *range(0xa0, 0x250), *range(0x370, 0x530), *range(0x1e00, 0x1f00), *range(0x2010, 0x20d0), *range(0x2100, 0x2300), *range(0x25a0, 0x2600)]
 KEEP = {'head', 'hhea', 'maxp', 'OS/2', 'hmtx', 'cmap', 'loca', 'glyf', 'name', 'post', 'GPOS'}

@@ -4,6 +4,8 @@ import { iconGroups } from './icons.ts';
 import { near, usage } from './language/check.ts';
 import { soft, TYPES, type Type } from './language/grammar.ts';
 import { DRAWN, STYLES } from './index.ts';
+import { READS } from './mermaid.ts';
+import { TASTE } from './taste.ts';
 import { EXAMPLES } from './package.ts';
 import { BOX_ROLES, LINE_ROLES, TEXT_ROLES } from './scene.ts';
 import { PALETTE } from './style.ts';
@@ -87,8 +89,9 @@ To make a diagram:
 Commands:
   ddc <file> ...            draws the diagrams of .dd files, Markdown files and folders
   ddc check <file> ...      finds errors, and writes no file
+  ddc import <file>         makes the text of a diagram from a Mermaid file
   ddc example <name>        shows an example to start from. With no name, shows all names
-  ddc styles [name]         shows the styles, or one style as JSON
+  ddc styles [name]         shows the styles, or one style as JSON. A name can also be a taste
   ddc help [page]           shows a page of help
 
 Options to draw:
@@ -96,7 +99,8 @@ Options to draw:
                             that a person can edit) or .png. Use - to write SVG to the terminal.
                             For more than one file, give a folder
   -f, --format <name>       svg, html, pptx or png, if you do not give an output file
-  -s, --style <name>        a style name, or a JSON file with a style
+  -s, --style <name>        a style name, a taste such as "#005f73 round dark" (ddc help styles),
+                            or a JSON file with a style
   -w, --watch               draws again each time that a file changes
       --embed-fonts         puts the fonts in the SVG or HTML, so that it looks the same everywhere
       --no-legend           leaves out the legend
@@ -111,7 +115,7 @@ Use - as the file name to read from the terminal input.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
 4 a fault in the program, not in the text.
 
-Pages of help: types, <type>, language, icons, styles, markdown, json, all
+Pages of help: types, <type>, language, icons, styles, mermaid, markdown, json, all
 `;
 
 const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
@@ -160,6 +164,18 @@ Next: ddc help types, or ddc help <type>
 `;
 
 export const styleList = () => rows(Object.values(STYLES).map((s): [string, string] => [s.name, s.description]), '');
+/** The words of a taste. docs/STYLES.md uses the same table. */
+const taste = () => `To make your own style, write your taste: a colour and some words. ddc makes the full style from it:
+
+  ddc orders.dd --style "#005f73 round"
+  ddc orders.dd --style "#e4572e solid dark rounded"
+  ddc orders.dd --style "nordic #7b2cbf"
+
+The first colour is for the most important things. All of these are optional, in any order:
+${rows([['#7b2cbf #1b4965', 'the main colour, and a second colour'], ['paper #fffaf0', 'the colour of the paper. "ink #1b2a41" is the colour of the text'], ['font "Avenir Next"', 'a different font, if it is on the computer of each reader'], [Object.keys(STYLES).slice(0, 3).join(', ') + ', ...', 'the built-in style to start from'], ...Object.values(TASTE).map((w): [string, string] => [Object.keys(w).join(', '), Object.values(w).join('; ')])])}
+
+If a colour is too weak for a text, ddc makes it darker or lighter for that text and tells you.
+`;
 const styles = () => `A style controls the look. The text of the diagram does not name it. Select it when you draw:
 
   ddc orders.dd --style blueprint
@@ -167,7 +183,8 @@ const styles = () => `A style controls the look. The text of the diagram does no
 
 ${rows(Object.values(STYLES).map((s): [string, string] => [s.name, s.description]))}
 
-To make a style, write a JSON file. "extends" names the style that you start from. Write only the parts that change:
+${taste()}
+For more control, write a JSON file. "taste" or "extends" gives the style that you start from. Write only the parts that change:
 
   {
     "extends": "signal",
@@ -222,6 +239,22 @@ Run ddc README.md again after a change. It writes the SVG again, and the image k
 - ddc . draws all .dd files and Markdown files in this folder and its folders.
 `;
 
+const mermaid = `ddc reads Mermaid: ${READS.join(', ')}.
+
+  ddc orders.mmd                     draws a .mmd or .mermaid file
+  ddc import orders.mmd              shows the same diagram as ddc text
+  ddc import orders.mmd -o orders.dd   writes it to a file
+  ddc import README.md -o diagrams   does this for each Mermaid block in a Markdown file
+
+Use "ddc import" if you want to change the diagram. In the ddc text you can mark the most important item with "focal",
+give a second text to a box, and select a type that says more, such as swimlane or deployment.
+- A flowchart becomes "graph", a type for any boxes and arrows. A pie becomes a bar chart.
+- Colours, classes and links of the Mermaid text are left out, because a style gives the look. ddc tells you what it leaves out.
+- The names, the arrows, their texts and the groups are the same.
+
+Next: ddc help graph, or ddc help types
+`;
+
 const json = `With --json, ddc <file> and ddc check write one JSON object to the terminal output:
 
   {
@@ -264,10 +297,10 @@ The help for a type shows \`[icon name]\` on the lines that can have an icon. A 
 Next: ddc help types
 `;
 
-const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), mermaid, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
 
-const PAGES: Record<string, () => string> = { types, language, icons: list, styles, markdown: () => markdown, json: () => json, all };
-const ALIAS: Record<string, string> = { md: 'markdown', readme: 'markdown', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+const PAGES: Record<string, () => string> = { types, language, icons: list, styles, mermaid: () => mermaid, markdown: () => markdown, json: () => json, all };
+const ALIAS: Record<string, string> = { mmd: 'mermaid', import: 'mermaid', taste: 'styles', md: 'markdown', readme: 'markdown', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
 /** A page of help, or null if there is no such page. */
 export function page(name?: string): string | null {
   if (!name || name === 'help') return MAIN;

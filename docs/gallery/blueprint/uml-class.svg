@@ -19,19 +19,19 @@
 <rect x="24" y="180" width="208" height="72" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="25" y="181" width="206" height="43" fill="rgba(242,247,253,0.05)"/>
 <text x="128" y="194" fill="#c4d8ee" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">«interface»</text>
-<text x="128" y="212" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PAYMENTMETHOD</text>
+<text x="128" y="212" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">PaymentMethod</text>
 <line x1="24" y1="224" x2="232" y2="224" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="36" y="242" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ pay(amount: Money): Receipt</text>
 <rect x="24" y="312" width="208" height="88" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="25" y="313" width="206" height="31" fill="rgba(255,209,102,0.18)"/>
-<text x="128" y="332" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CARDPAYMENT</text>
+<text x="128" y="332" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">CardPayment</text>
 <line x1="24" y1="344" x2="232" y2="344" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="36" y="362" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">- token: string</text>
 <line x1="24" y1="372" x2="232" y2="372" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="36" y="390" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ pay(amount: Money): Receipt</text>
 <rect x="272" y="326" width="208" height="60" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="273" y="327" width="206" height="31" fill="rgba(242,247,253,0.05)"/>
-<text x="376" y="346" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">INVOICEPAYMENT</text>
+<text x="376" y="346" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">InvoicePayment</text>
 <line x1="272" y1="358" x2="480" y2="358" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
 <text x="284" y="376" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">+ pay(amount: Money): Receipt</text>
 <rect x="56" y="26" width="144" height="60" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>

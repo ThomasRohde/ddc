@@ -12,11 +12,11 @@ export type Model = { type: string; title: string; about: string; /** Where the 
 export type Problem = { line: number; msg: string };
 
 // ---------------------------------------------------------------- words
-const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\])*")|(<?[-=.]+>+)|((?:\d{4}-\d\d-\d\dT)?\d\d?:\d\d|\d{4}-\d\d(?:-\d\d)?)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
+const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\n])*")|(<?[-=.]+>+)|((?:\d{4}-\d\d-\d\dT)?\d\d?:\d\d|\d{4}-\d\d(?:-\d\d)?)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
 function tokens(text: string, fail: (m: string) => void): Tok[] | null {
   const out: Tok[] = []; let m: RegExpExecArray | null; TOKEN.lastIndex = 0;
   while (TOKEN.lastIndex < text.length && (m = TOKEN.exec(text))) {
-    if (m[1]) out.push({ k: 'text', v: m[1].slice(1, -1).replace(/\\(.)/g, '$1') });
+    if (m[1]) out.push({ k: 'text', v: m[1].slice(1, -1).replace(/\\(.)/g, (_, c) => c === 'n' ? '\n' : c) });
     else if (m[2]) out.push({ k: 'arrow', v: m[2] });
     else if (m[3]) out.push({ k: 'date', v: m[3].replace(/^(\d):|T(\d):/, (_, a, b) => a ? `0${a}:` : `T0${b}:`) });
     else if (m[4]) out.push({ k: 'num', v: m[4] });
@@ -56,6 +56,8 @@ export function usage(p: string, isLink = false) {
     ...[...x.may].map(([k, v]) => `[${k} ${v.map(show).join(' ')}${k === 'focal' ? ' ["why"]' : ''}]`), ...x.flags.map(f => f === 'focal' ? '[focal ["why"]]' : `[${f}]`)].join(' ');
 }
 
+/** Blocks of messages in a `sequence`. */
+const BLOCKS = ['alt', 'else', 'opt', 'loop', 'par', 'and'];
 /** The length of the reason after `focal`. */
 export const WHY = 40;
 type Read = { id?: string; args: any[]; props: Record<string, any>; flags: Set<string>; refs: [string, string | undefined][] };
@@ -122,6 +124,8 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     if (!Number.isInteger(depth)) return fail(`${pad.length} spaces of indent. Use 2 spaces for each level.`);
     const t = tokens(raw.trim(), fail); if (!t || !t.length) return;
     const head = t[0].v;
+    // A new line is only for the details of a box. A title or a label is one line.
+    if (t.some((x, i) => x.k === 'text' && x.v.includes('\n') && !(m.type === 'graph' && i === 3 && t[2].k === 'text' && t[1].k === 'word'))) return fail(m.type === 'graph' ? 'only the second text of an item can have "\\n".' : 'a text cannot have "\\n" in this diagram type. Write one line.');
     if (!T) {
       T = t[0].k === 'word' ? TYPES[head] : undefined;
       if (!T || t.length !== 2 || t[1].k !== 'text' || depth) { dead = true;
@@ -134,7 +138,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     if (t[1]?.k === 'arrow') {                                   // an arrow in second position: ids need no reserved words
       if (T.link === undefined) return fail(`this diagram type has no arrows. Remove this line.`);
       if (t[1].v !== '->') return fail(`"${t[1].v}" is not an arrow in this language. Write "->".${/async/.test(T.link) ? ' Add "async" at the end for an event.' : ''}${/return/.test(T.link) ? ' Add "return" for an arrow that goes back.' : ''}`);
-      if (parent && !['alt', 'else', 'opt', 'loop'].includes(parent.kind)) return fail('an arrow must not be indented here. Put the arrows after the blocks.');
+      if (parent && !BLOCKS.includes(parent.kind)) return fail('an arrow must not be indented here. Put the arrows after the blocks.');
       if (t[0].k !== 'word' || t[2]?.k !== 'word') return fail(`Write: ${usage(T.link, true)}`);
       const r = read(t.slice(3), pattern(T.link, true), usage(T.link, true), fail);
       const l: Link = { from: head, to: t[2].v, line, args: r?.args ?? [], props: r?.props ?? {}, flags: r?.flags ?? new Set(), parent };
@@ -168,7 +172,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     else if (!r && /^\w+ id/.test(form.p) && t[1]?.k === 'word') ids.set(t[1].v, item);       // do not report the arrows of a broken line again
     r?.refs.forEach(([id, kind]) => refs.push([id, kind, line]));
     m.items.push(item); parent?.children.push(item);
-    if (T.stmts.some(s => s.in!.includes(head)) || ['alt', 'else', 'opt', 'loop'].includes(head) && m.type === 'sequence') stack.push(item);
+    if (T.stmts.some(s => s.in!.includes(head)) || BLOCKS.includes(head) && m.type === 'sequence') stack.push(item);
   });
 
   if (!T) { if (!dead) err(1, 'the file is empty. Write the type and the title, such as: architecture "Payments".'); return { model: m, errors, warnings }; }
@@ -204,11 +208,11 @@ function graph(m: Model, T: Type, ids: Map<string, Item>, err: (l: number, s: st
     m.links.forEach((l, i) => { const o = m.links.slice(0, i).find(q => q.from === l.to && q.to === l.from); if (o && !l.flags.has('return') && !o.flags.has('return')) (on(l) ? o : l).props.pair = true; }); }
   // An arrow of the software is also an arrow of its host.
   for (const x of m.items) if (x.kind === 'artifact' && x.id && x.parent?.id && linked.has(x.id)) linked.add(x.parent.id);
-  if (m.type !== 'it-state') for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed' && x.kind !== 'artifact') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
+  if (!['it-state', 'graph', 'uml-class', 'er'].includes(m.type)) for (const x of nodes) if (!linked.has(x.id!) && x.kind !== 'endpoint' && x.kind !== 'managed' && x.kind !== 'artifact') err(x.line, `"${x.id}" has no arrows. Connect it or remove it.`);
   const fwd = m.links.filter(e => !e.flags.has('return') && !e.flags.has('peering') && !e.flags.has('modulates') && !e.flags.has('inhibits') && !e.flags.has('removed') && !e.props.pair);
-  const selfOk = m.type === 'state' || m.type === 'sequence';
+  const selfOk = m.type === 'state' || m.type === 'sequence' || m.type === 'graph';
   for (const e of m.links) if (e.from === e.to && !selfOk) err(e.line, 'an arrow cannot go to its own start. Remove it.');
-  const seenPair = new Map<string, number>(); if (!['sequence', 'state'].includes(m.type)) for (const e of m.links) { const k = e.from + ' ' + e.to; if (seenPair.has(k) && !e.flags.has('removed') && !e.flags.has('added')) err(e.line, `the arrow "${e.from} -> ${e.to}" is already on line ${seenPair.get(k)}. Remove one.`); seenPair.set(k, e.line); }
+  const seenPair = new Map<string, number>(); if (!['sequence', 'state', 'graph'].includes(m.type)) for (const e of m.links) { const k = [e.from, e.to, ...(['uml-class', 'er'].includes(m.type) ? e.args : [])].join(' '); if (seenPair.has(k) && !e.flags.has('removed') && !e.flags.has('added')) err(e.line, `the arrow "${e.from} -> ${e.to}" is already on line ${seenPair.get(k)}. Remove one.`); seenPair.set(k, e.line); }
   const path = (a: string, b: string, seen = new Set([a])): Link[] | null => { for (const e of fwd) if (e.from === a && e.from !== e.to && !seen.has(e.to)) { if (e.to === b) return [e]; seen.add(e.to); const r = path(e.to, b, seen); if (r) return [e, ...r]; } return null; };
   const told = new Set<Link>(), canReturn = T.link.includes('return');
   if (T.loop) {
@@ -267,6 +271,9 @@ const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(ki
 const exits: Rule = (m, err, of) => { for (const d of of('decision')) { const o = m.links.filter(l => l.from === d.id); if (o.length < 2 || o.length > 3) err(d.line, `a decision must have 2 or 3 exits. This one has ${o.length}.`); for (const l of o) if (!l.args[0]) err(l.line, 'an arrow from a decision must have a label, such as "YES".'); } };
 
 const RULES: Record<string, Rule> = {
+  graph: (m, err) => { const byId = new Map(m.items.map(x => [x.id, x]));
+    for (const l of m.links) { if (l.from === l.to && byId.get(l.from)?.kind === 'group') err(l.line, 'an arrow cannot go from a group to itself. Write the id of an item in the group, or remove this arrow.'); if (l.flags.has('both') && l.flags.has('line')) err(l.line, 'write "both" or "line", not the two words.'); if (l.flags.has('weak') && l.flags.has('strong')) err(l.line, 'write "weak" or "strong", not the two words.'); }
+    for (const h of m.hints) for (const id of h.ids) if (byId.get(id)?.kind === 'group') err(h.line, `"${id}" is a group. "${h.kind}" needs the ids of items.`); },
   architecture: (_m, err, of) => { for (const e of of('endpoint')) if (!e.parent) err(e.line, 'an endpoint must be in a network.'); },
   'high-level': (m, err) => { for (const x of m.items) if (x.id && x.kind !== 'bar') { const o = m.links.filter(l => l.from === x.id); if (o.length > 3) err(o[3].line, `"${x.id}" has ${o.length} outgoing arrows. The limit is 3. Use a hub.`); } },
   medallion: (m, err, of) => { const t = of('tier').map(x => x.id), s = of('source')[0]; for (const l of m.links) if (l.to === s?.id || (l.from === s?.id ? t.indexOf(l.to) !== 0 : t.indexOf(l.to) !== t.indexOf(l.from) + 1)) err(l.line, 'an arrow must go to the next tier. The arrow of the source goes to the first tier.');
@@ -289,14 +296,19 @@ const RULES: Record<string, Rule> = {
   'db-schema': (_m, err, of, warn) => { many(of('column').filter(c => c.props.references), [6, 12], 'foreign keys', 'Make two diagrams.', err, warn);
     for (const c of of('column')) { const r = c.props.references; if (!r) { if (c.flags.has('cascade')) err(c.line, '"cascade" needs "references".'); continue; }
       const t = of('table').find(x => x.id === r[0]); if (!t) err(c.line, `the table "${r[0]}" is not declared.${near(r[0], of('table').map(x => x.id!))}`); else { const cols = t.children.filter(x => x.kind === 'column').map(x => x.args[0]); if (!cols.includes(r[1])) err(c.line, `the table "${r[0]}" has no column "${r[1]}".${near(r[1], cols)}`); if (t === c.parent && r[1] === c.args[0]) err(c.line, `the column "${r[1]}" refers to itself. Refer to a different column.`); } } },
-  'uml-class': (_m, err, of, warn) => { for (const c of of('class', 'abstract', 'interface')) for (const k of ['field', 'method']) many(c.children.filter(x => x.kind === k), [5, 9], `${k}s`, 'Show only the important ones.', err, warn); },
+  'uml-class': (_m, err, of, warn) => { for (const c of of('class', 'abstract', 'interface')) for (const k of ['field', 'method']) many(c.children.filter(x => x.kind === k), [5, k === 'field' ? 20 : 24], `${k}s`, 'Show only the important ones.', err, warn); },
   sbgn: (m, err, of) => { const p = new Set(of('process').map(x => x.id)); for (const l of m.links) if (p.has(l.from) === p.has(l.to)) err(l.line, p.has(l.from) ? 'an arrow cannot connect two processes. Put a molecule between them.' : 'an arrow cannot connect two molecules. Put a process between them.'); },
   'schedule-network': (_m, err, of) => { for (const t of of('task')) if (!(t.args[1] > 0)) err(t.line, 'a duration must be more than 0.'); },
   wardley: all(inRange('component', ['visible', 'evolution', 'to']), (_m, err, of) => { const c = of('component').filter(x => 'to' in x.props); if (c.length > 2) err(c[2].line, 'more than 2 moving components. Show the 2 important ones.'); for (const x of c) if (x.props.to <= x.props.evolution) err(x.line, '"to" must be more than "evolution".'); }),
 
   sequence: (m, err, of, warn) => { m.links.forEach((e, i) => { if (e.flags.has('return') && !m.links.slice(0, i).some(p => !p.flags.has('return') && p.from === e.to && p.to === e.from)) err(e.line, `"${e.from} -> ${e.to}" is marked "return", but ${e.to} did not call ${e.from} before this line.`); });
-    many(of('alt', 'opt', 'loop'), [2, 4], 'blocks', 'Make an overview diagram and a detail diagram.', err, warn);
-    for (const x of of('alt', 'else')) { const next = m.items[m.items.indexOf(x) + 1], prev = m.items[m.items.indexOf(x) - 1]; if (x.kind === 'alt' && next?.kind !== 'else') err(x.line, 'an "alt" must have an "else". Use "opt" if there is only one case.'); if (x.kind === 'else' && prev?.kind !== 'alt') err(x.line, '"else" must follow an "alt" block.'); } },
+    many(of('alt', 'opt', 'loop', 'par'), [4, 12], 'blocks', 'Make an overview diagram and a detail diagram.', err, warn);
+    // The next line with the same indent, a block or an arrow, tells if the cases are together.
+    const kin = [...m.items.filter(x => BLOCKS.includes(x.kind) || x.kind === 'note'), ...m.links] as (Item | Link)[]; kin.sort((a, b) => a.line - b.line);
+    for (const x of of('alt', 'par', 'else', 'and')) { const mine = kin.filter(q => q.parent === x.parent), at = mine.indexOf(x), kind = (q?: Item | Link) => q && 'kind' in q ? q.kind : '', prev = kind(mine[at - 1]), next = kind(mine[at + 1]);
+      if (x.kind === 'alt' && next !== 'else') err(x.line, 'an "alt" must have an "else". Use "opt" if there is only one case.'); if (x.kind === 'par' && next !== 'and') err(x.line, 'a "par" must have an "and". Without a second part, nothing happens at the same time.');
+      if (x.kind === 'else' && !['alt', 'else'].includes(prev)) err(x.line, '"else" must follow an "alt" block.'); if (x.kind === 'and' && !['par', 'and'].includes(prev)) err(x.line, '"and" must follow a "par" block.'); }
+    for (const x of of('note')) if (x.args[0].length > 2) err(x.line, 'a note is for one item, or from one item to a second one. Write 1 or 2 ids.'); },
   gantt: all(ordered('task'), (_m, err, of) => { for (const k of of('marker')) { const t = of('task').find(t => t.id && t.id === k.props.after); if (t && t.props.to > k.args[1]) err(k.line, `"${t.args[0]}" ends on ${t.props.to}, after this day. Change a date, or remove "after".`); } }),
   timeline: all((_m, _err, of) => { if (of('unit').length) return;                             // a number with no unit is a year
     const year = (v: any) => Number.isInteger(v) && v >= 1000 && v < 3000 ? String(v) : v; for (const x of of('event', 'span')) x.args[1] = year(x.args[1]); for (const x of of('break')) x.args[0] = year(x.args[0]); for (const x of of('span', 'break')) x.props.to = year(x.props.to); },

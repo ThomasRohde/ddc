@@ -11,7 +11,7 @@
 <rect x="24" y="48" width="160" height="84" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="25" y="49" width="158" height="31" fill="rgba(242,247,253,0.05)"/>
 <line x1="24" y1="80" x2="184" y2="80" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="36" y="68" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.CUSTOMERS</text>
+<text x="36" y="68" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">public.customers</text>
 <text x="36" y="96" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">id</text>
 <text x="172" y="96" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
 <rect x="119" y="84" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
@@ -25,7 +25,7 @@
 <rect x="324" y="24" width="256" height="172" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="325" y="25" width="254" height="31" fill="rgba(242,247,253,0.05)"/>
 <line x1="324" y1="56" x2="580" y2="56" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="336" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.ORDERS</text>
+<text x="336" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">public.orders</text>
 <text x="336" y="72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">id</text>
 <text x="568" y="72" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
 <rect x="459" y="60" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
@@ -45,7 +45,7 @@
 <rect x="720" y="24" width="168" height="84" fill="#1f4877" stroke="#f2f7fd" stroke-width="1"/>
 <rect x="721" y="25" width="166" height="31" fill="rgba(255,209,102,0.18)"/>
 <line x1="720" y1="56" x2="888" y2="56" stroke="rgba(242,247,253,0.35)" stroke-width="0.8"/>
-<text x="732" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PUBLIC.ORDER_LINES</text>
+<text x="732" y="44" fill="#f2f7fd" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">public.order_lines</text>
 <text x="732" y="72" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">order_id</text>
 <text x="876" y="72" fill="#c4d8ee" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">uuid</text>
 <rect x="823" y="60" width="20" height="16" fill="none" stroke="#a9c4e2" stroke-width="0.8"/>
