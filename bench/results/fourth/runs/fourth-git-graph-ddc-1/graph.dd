@@ -1,0 +1,14 @@
+git-graph "Hotfix v2.0.1 goes out before the reports"
+about "The hotfix branch is merged into main first as v2.0.1, and then the reports branch is merged as v2.1."
+
+branch main "main"
+commit start "Start" on main
+commit login "Login page" on main
+branch hotfix "hotfix" from login
+branch reports "reports" from login
+commit list "Report list" on reports
+commit filter "Report filter" on reports
+commit export "Export" on reports
+commit fix "Fix password" on hotfix focal "Merged first, as v2.0.1"
+merge m1 "Merge hotfix" on main from fix tag "v2.0.1"
+merge m2 "Merge reports" on main from export tag "v2.1"

@@ -1,0 +1,33 @@
+high-level "Wind farm data platform"
+about "Data from turbines, a weather service and a repair app goes through MQTT and Airflow into Snowflake on Azure, then to operators and the energy market."
+
+source turbines "Turbines" icon energy
+source weather "Weather service" icon cloud
+source repair "Repair app" icon app
+
+platform "Azure"
+
+phase "Ingestion"
+  component mqtt "MQTT" "messages" icon stream
+  component airflow "Airflow" "data loads" icon airflow
+phase "Storage and transformation"
+  component snowflake "Snowflake" "data warehouse" icon snowflake focal "Stores all the data"
+  component dbt "dbt" "makes tables" icon transform
+phase "Delivery"
+  component powerbi "Power BI" "reports" icon powerbi
+  component api "API" "data access" icon api
+
+consumer operators "Operators" icon users
+consumer market "Energy market" icon chart
+
+turbines -> mqtt
+weather -> airflow
+repair -> airflow
+mqtt -> snowflake
+airflow -> snowflake
+snowflake -> dbt "raw data"
+dbt -> snowflake "tables"
+snowflake -> powerbi
+snowflake -> api
+powerbi -> operators
+api -> market

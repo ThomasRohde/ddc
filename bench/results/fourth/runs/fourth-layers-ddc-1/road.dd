@@ -1,0 +1,9 @@
+layers "Layers of a road"
+about "A road has six layers from asphalt down to natural soil, and the gravel layer keeps the frost away from the road."
+
+layer "Asphalt" "4 cm"
+layer "Binder" "8 cm"
+layer "Crushed stone" "20 cm"
+layer "Gravel" "30 cm" focal "Keeps the frost away from the road"
+layer "Fabric"
+layer "Natural soil"

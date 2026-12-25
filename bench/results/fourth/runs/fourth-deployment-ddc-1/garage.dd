@@ -1,0 +1,16 @@
+deployment "Parking garage"
+about "The Plate reader sends number plates to the Garage service, which writes to its database and calls the Payment service."
+
+zone "Entrance"
+  host cam "Camera computer"
+    artifact reader "Plate reader"
+zone "Office"
+  host server "Server"
+    artifact garage "Garage service" focal "Writes to PostgreSQL on this server"
+    artifact "PostgreSQL" "database"
+zone "Cloud of the payment company"
+  host cloud "Cloud host"
+    artifact pay "Payment service"
+
+reader -> garage "plate, LAN"
+garage -> pay "calls, HTTPS"

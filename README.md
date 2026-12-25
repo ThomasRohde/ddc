@@ -149,6 +149,8 @@ The mean scores, from 1 to 5, are 4.67 and 4.61 for correct, 4.23 and 4.15 for r
 
 `exploded` and `unit-grid` are not in this list. The judge gave them to `ddc` with 6 and 5 of 6, but the agent had changed the drawings of `ddc` with its own script, because the language could not do what the request needed. Without these two types, the total is 194 to 124.
 
+We then corrected `ddc`, and made a small test with new requests for 15 of the 21 types where diagram-design won all 6. For [commit 609b5dc](https://github.com/ThomasRohde/ddc/commit/609b5dc), with one drawing on each side, diagram-design won 27 of 30 verdicts and `ddc` won 3. Two of the 3 are for a radar chart that the agent drew with its own script, because `ddc` has a limit of 5 criteria. Thus the corrections did not change the result for these types.
+
 The large test has no changes to a diagram. In an earlier test, a change cost $0.33 with diagram-design and $0.20 with `ddc` (31 s and 27 s). The [method, its limits and all results](bench/README.md) are in `bench`, with the earlier tests.
 
 ## Limits of this version

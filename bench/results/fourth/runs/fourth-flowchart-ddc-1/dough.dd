@@ -1,0 +1,25 @@
+flowchart "Is the dough ready to bake?"
+about "A baker looks at the dough again after each 30-minute wait until it is two times as large, corrects it if it is too soft, then shapes and bakes the loaf."
+
+start begin "Start"
+step look "Look at the dough"
+decision size "Two times as large?"
+step wait "Wait 30 minutes"
+decision soft "Too soft?"
+step flour "Add flour and knead"
+step shape "Shape the loaf"
+step bake "Bake the loaf"
+end done "End"
+
+begin -> look
+look -> size
+size -> wait "NO"
+wait -> look "LOOK AGAIN" return focal "Look again after each wait"
+size -> soft "YES"
+soft -> flour "YES"
+soft -> shape "NO"
+flour -> shape
+shape -> bake
+bake -> done
+
+main begin -> look -> size -> soft -> shape -> bake -> done

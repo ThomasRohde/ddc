@@ -1,0 +1,23 @@
+architecture "Food delivery service"
+about "Two client apps call the Order service through a gateway; it stores orders, asks for payment and queues jobs for couriers."
+
+input customer "Customer app" icon phone
+input restaurant "Restaurant screen" icon desktop
+service gw "API gateway" icon gateway
+service order "Order service" icon cart focal "Handles every order"
+store db "Orders database" "MySQL" icon mysql
+store queue "Queue" icon queue
+service courier "Courier service" icon truck
+input capp "Courier app" icon phone
+external pay "Payment provider" "another company" icon card
+
+customer -> gw "HTTPS"
+restaurant -> gw "HTTPS"
+gw -> order "CALL"
+order -> db "WRITE"
+order -> queue "MESSAGE" async
+queue -> courier "MESSAGE" async
+courier -> capp "JOB"
+order -> pay "ASK"
+pay -> order "RESULT" return
+

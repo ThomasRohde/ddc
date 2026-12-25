@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is the dough ready to bake?</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 610px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 488px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Flowchart</p>
+<h1>Is the dough ready to bake?</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 488 1020" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dough-title dough-desc">
+<title id="dough-title">Is the dough ready to bake?</title>
+<desc id="dough-desc">A baker looks at the dough again after each 30-minute wait until it is two times as large, corrects it if it is too soft, then shapes and bakes the loaf.</desc>
+<defs><marker id="dough-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker><marker id="dough-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="360" y1="88" x2="360" y2="132" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<line x1="360" y1="196" x2="360" y2="240" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<path d="M 272,296 L 160,296 Q 152,296 152,304 L 152,420" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<path d="M 128,420 L 128,172 Q 128,164 136,164 L 264,164" fill="none" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#dough-arrow1)"/>
+<line x1="360" y1="352" x2="360" y2="412" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<line x1="360" y1="492" x2="360" y2="552" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<path d="M 284,452 L 252,452 Q 244,452 244,460 L 244,688 Q 244,696 252,696 L 264,696" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<line x1="360" y1="616" x2="360" y2="664" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<line x1="360" y1="728" x2="360" y2="772" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<line x1="360" y1="836" x2="360" y2="880" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#dough-arrow)"/>
+<rect x="198" y="277" width="24" height="12" rx="2" fill="#f5f5f5"/>
+<text x="210" y="286" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="156" y="145" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="192" y="154" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOOK AGAIN</text>
+<rect x="367" y="372" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="381" y="381" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="367" y="512" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="381" y="521" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="213" y="568" width="24" height="12" rx="2" fill="#f5f5f5"/>
+<text x="225" y="577" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="264" y="24" width="192" height="64" rx="32" fill="#f5f5f5"/><rect x="264" y="24" width="192" height="64" rx="32" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="360" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Start</text>
+<rect x="264" y="132" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="169" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Look at the dough</text>
+<path d="M 360,240 L 448,296 L 360,352 L 272,296 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="292" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Two times as</text><text x="360" y="309" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">large?</text>
+<rect x="32" y="420" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="128" y="457" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Wait 30 minutes</text>
+<path d="M 360,412 L 436,452 L 360,492 L 284,452 Z" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="457" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Too soft?</text>
+<rect x="264" y="552" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="589" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Add flour and knead</text>
+<rect x="264" y="664" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="701" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Shape the loaf</text>
+<rect x="264" y="772" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="809" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bake the loaf</text>
+<rect x="264" y="880" width="192" height="64" rx="32" fill="#f5f5f5"/><rect x="264" y="880" width="192" height="64" rx="32" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="360" y="917" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">End</text>
+<line x1="24" y1="968" x2="464" y2="968" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="993" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="990" x2="124" y2="990" stroke="#bf4520" stroke-width="1.6" marker-end="url(#dough-arrow1)"/>
+<text x="132" y="994" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Look again after each wait</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

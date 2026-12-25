@@ -1,0 +1,24 @@
+dependency "Weather station: remove the storage cycle"
+about "Module dependencies of a weather station program. Storage, files and logging depend on each other in a cycle, which must be removed."
+
+package station "station"
+package sensors "sensors"
+package storage "storage"
+package display "display"
+package units "units"
+package clock "clock"
+package files "files"
+package fonts "fonts"
+package logging "logging"
+
+station -> sensors
+station -> storage
+station -> display
+sensors -> units
+sensors -> clock
+storage -> clock
+storage -> files
+display -> units
+display -> fonts
+files -> logging
+logging -> storage "CYCLE" return focal "Closes the cycle we must remove"

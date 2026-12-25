@@ -1,0 +1,15 @@
+it-state "Hospital IT today: meals depend on a telephone call"
+about "Patient names go from the Booking system to the Patient record each hour, then by hand to the Bed list and by telephone to the Meal program."
+
+zone "Reception"
+  service booking "Booking system" "from 2004" icon server
+  store calendar "Calendar" "paper, not linked" icon calendar
+zone "Ward"
+  store record "Patient record" icon database
+  store beds "Bed list" "Excel" icon excel
+zone "Kitchen"
+  service meals "Meal program" icon app
+
+booking -> record "HOURLY"
+record -> beds "BY HAND"
+beds -> meals "PHONE" focal "Read aloud, then typed in"
