@@ -5,6 +5,7 @@ import { lineHeight, nodeSize, wrap, type Style } from '../style.ts';
 import { isFocal, items, labelMark, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { diamond, points } from './flowchart.ts';
 import { layoutPage, type Graph, type Placed } from './graph.ts';
+import { word } from '../words.ts';
 
 /** The lines and the names of the lanes. */
 export function laneMarks(style: Style, p: Placed & { down?: boolean }, names: string[]): Mark[] {
@@ -33,9 +34,9 @@ export function swimlane(m: Model, style: Style): Drawing {
   m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
   steps.forEach((x, i) => marks.push({ t: 'box', role: choice(x) ? 'decision' : 'step', box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, focal: isFocal(x) }));
   const legend: LegendEntry[] = [], used = (k: string) => m.links.some(l => !isFocal(l) && role(l.flags) === k);
-  if (steps.some(isFocal)) legend.push({ box: steps.filter(isFocal).every(choice) ? 'decision' : 'step', focal: true, text: 'Most important step' });
-  if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important handoff' });
-  if (used('return')) legend.push({ line: 'return', text: 'Return' });
-  if (used('async')) legend.push({ line: 'async', text: 'Event' });
+  if (steps.some(isFocal)) legend.push({ box: steps.filter(isFocal).every(choice) ? 'decision' : 'step', focal: true, text: word(style, 'Most important step') });
+  if (m.links.some(isFocal)) legend.push({ line: 'flow', focal: true, text: word(style, 'Most important handoff') });
+  if (used('return')) legend.push({ line: 'return', text: word(style, 'Return') });
+  if (used('async')) legend.push({ line: 'async', text: word(style, 'Event') });
   return { marks, area: p.area, legend, crowded: p.crowded, framed: true };
 }

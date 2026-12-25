@@ -1,6 +1,6 @@
 {
   "name": "diagram-design-compiler",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Makes diagrams from short text files, as SVG, HTML or editable PowerPoint. For people and AI agents. The same text always gives the same drawing.",
   "license": "MIT",
   "author": "Thomas Rohde",
@@ -20,6 +20,7 @@
     "svg",
     "powerpoint",
     "pptx",
+    "markdown",
     "architecture",
     "sequence",
     "swimlane",
@@ -36,6 +37,14 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "default": "./dist/fonts.js"
+    },
+    "./png": {
+      "types": "./dist/png.d.ts",
+      "default": "./dist/png.js"
     }
   },
   "files": [
@@ -43,8 +52,10 @@
     "examples/*.dd",
     "docs/REFERENCE.md",
     "docs/STYLES.md",
+    "docs/danish.json",
     "NOTICE.md",
-    "LICENSE-APACHE.txt"
+    "LICENSE-APACHE.txt",
+    "LICENSE-OFL.txt"
   ],
   "engines": {
     "node": ">=20"
@@ -60,8 +71,17 @@
     "prepack": "npm run build"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "typescript": "^7.1.2"
+  },
+  "peerDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "peerDependenciesMeta": {
+    "@resvg/resvg-js": {
+      "optional": true
+    }
   }
 }

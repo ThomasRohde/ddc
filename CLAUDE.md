@@ -33,6 +33,10 @@ In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so t
 
 `note.ts` puts the reason of `focal "why"` near its item, or in the legend. It finds a box with the name of the item. If your type has no such box, give the position in `notes`, or leave out `at` if the layout shows the reason itself. `strip.ts` has the scale with breaks and the texts on poles, for `timeline` and `route-strip`. The entry of the legend is the one with `focal`.
 
+Each word that a layout writes itself, such as "Not shown", comes from `word(style, ...)` and is in the list in `src/words.ts`. A new word also goes in `docs/danish.json`. A name from the file never goes through `word`.
+
+`src/fonts.ts` puts the fonts in an SVG. `src/fonts.ts`, `src/png.ts` and `src/cli.ts` need Node, so `src/index.ts` must not import them. `src/markdown.ts` finds the diagrams in a Markdown file. After a change that changes the first drawing in the README, run `node src/cli.ts README.md`.
+
 A style can write a text in capitals. Use `upper` for this, because a unit such as kWh or m² keeps its form.
 
 `src/icons.ts` has the icons. `scripts/icons.ts` makes them from the files of the icon projects. Add only an icon with a clear license, and write it in `NOTICE.md`.
@@ -46,7 +50,7 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 - The same text must give the same drawing on all computers. Do not use `Math.random`, the date, the locale or measured text. Use `textWidth`.
 - A broken limit is an error with a line number and a correction. Do not repair the text silently.
 - A limit can have two numbers, such as `[9, 16]`: above the first number there is a warning, and above the second number there is an error. Before you make a number larger, draw a text of that size and look at it in all styles.
-- No dependencies at run time.
+- No dependencies at run time. `@resvg/resvg-js` is optional: only PNG needs it, and the user installs it.
 - An agent must be able to use the command with no other source of information. Each error says what to do next. Keep each help page short.
 - LibreOffice moves the bent arrows of a PowerPoint file when it opens the file. Do not use it to examine arrows: `test/pptx.test.ts` calculates their positions.
 - A drawing can pass all tests and still read badly. Look at it.

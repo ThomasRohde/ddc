@@ -2,10 +2,11 @@ import type { Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, middle, textMark, type Drawing } from './common.ts';
+import { word } from '../words.ts';
 
 export function packetStructure(m: Model, style: Style): Drawing {
   const bits: number = items(m, 'bits')[0].args[0], fields = items(m, 'field'), W = 832, k = W / bits, nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), marks: Mark[] = [], notes: { key: string; text: string; range: string }[] = [];
-  let at = 0; const range = (from: number, n: number) => n === 1 ? `bit ${from}` : `bits ${from}\u2013${from + n - 1}`, cells = fields.map(f => { const from = at, n: number = f.args[1]; at += n; const w = n * k - 12, name = wrap(style, 'name', f.args[0], w), sub = [`${n} ${n === 1 ? 'bit' : 'bits'}`];
+  let at = 0; const range = (from: number, n: number) => n === 1 ? word(style, 'bit {number}', from) : word(style, 'bits {numbers}', `${from}\u2013${from + n - 1}`), cells = fields.map(f => { const from = at, n: number = f.args[1]; at += n; const w = n * k - 12, name = wrap(style, 'name', f.args[0], w), sub = [n === 1 ? word(style, '1 bit') : word(style, '{number} bits', n)];
     // A field that is too narrow for its name gets a letter. The names of the letters are below the drawing.
     const fits = name.length <= 3 && name.every(t => textWidth(style, 'name', t) <= w) && textWidth(style, 'sub', sub[0]) <= w; if (!fits) notes.push({ key: String.fromCharCode(65 + notes.length), text: f.args[0], range: range(from, n) });
     return { f, from, n, name: fits ? name : [notes.at(-1)!.key], sub: fits ? sub : [] }; });
@@ -17,7 +18,7 @@ export function packetStructure(m: Model, style: Style): Drawing {
   let end = y(rows - 1) + H + 16; const lh = Math.max(nh, sh) + 4;
   if (notes.length) { const col = snap(Math.max(...notes.map(n => textWidth(style, 'name', n.key) + 12 + textWidth(style, 'body', n.text) + 12 + textWidth(style, 'sub', n.range))) + 32), across = Math.max(1, Math.floor(W / col));
     notes.forEach((n, i) => { const x = i % across * col, yy = end + Math.floor(i / across) * lh, tx = x + textWidth(style, 'name', n.key) + 12, base = Math.round(yy + 0.8 * nh); marks.push(textMark('name', n.key, x, base), textMark('body', n.text, tx, base), textMark('sub', n.range, tx + textWidth(style, 'body', n.text) + 12, base)); }); end += Math.ceil(notes.length / across) * lh + 8; }
-  const source = items(m, 'source')[0]?.args[0] as string | undefined, foot = wrap(style, 'legend', `${source ? `Source: ${source}. ` : ''}${at} bits in total.`, W);
+  const source = items(m, 'source')[0]?.args[0] as string | undefined, foot = wrap(style, 'legend', `${source ? `${word(style, 'Source: {name}', source)}. ` : ''}${word(style, '{number} bits in total', at)}.`, W);
   marks.push(...block(style, 'legend', foot, 0, end)); const total = end + foot.length * lineHeight(style, 'legend');
   return { marks, area: { x: left, y: 0, w: W - left + 8, h: total }, legend: [] };
 }

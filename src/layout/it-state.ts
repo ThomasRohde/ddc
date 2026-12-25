@@ -3,6 +3,7 @@ import type { BoxRole, Mark } from '../scene.ts';
 import { lineHeight, nodeSize, textWidth, type Style } from '../style.ts';
 import { bands, isFocal, items, KINDS, kindTag, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { acyclic, arrowLegend, arrowMarks, layoutGraph, type Graph } from './graph.ts';
+import { word } from '../words.ts';
 
 const TALL = 4;                                                               // a zone with more items gets two columns or more
 export function itState(m: Model, style: Style): Drawing {
@@ -17,7 +18,7 @@ export function itState(m: Model, style: Style): Drawing {
   const p = layoutGraph(g, style), marks: Mark[] = zones.flatMap((z, i): Mark[] => [{ t: 'box', role: 'zone', box: p.groups[i] }, textMark('zone', z.args[0], p.groups[i].x + 12, p.groups[i].y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))]);
   marks.push(...arrowMarks(style, m.links, p)); nodes.forEach((x, i) => marks.push({ t: 'box', role: x.kind as BoxRole, box: p.nodes[i], name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, x.kind), icon: x.props.icon, focal: isFocal(x) }));
   const foot = bands(style, items(m, 'footer'), p.area.x, p.area.y + p.area.h, p.area.w); marks.push(...foot.marks);
-  const legend: LegendEntry[] = nodes.some(isFocal) ? [{ box: 'service', focal: true, text: 'Problem' }] : [];
-  if (!style.node.tags) for (const [k, [, text]] of Object.entries(KINDS)) if (nodes.some(x => x.kind === k && !isFocal(x))) legend.push({ box: k as BoxRole, text });
-  return { marks, area: { ...p.area, h: p.area.h + foot.h }, legend: [...legend, ...arrowLegend(m.links, nodes.some(isFocal))], crowded: p.crowded };
+  const legend: LegendEntry[] = nodes.some(isFocal) ? [{ box: 'service', focal: true, text: word(style, 'Problem') }] : [];
+  if (!style.node.tags) for (const [k, [, text]] of Object.entries(KINDS)) if (nodes.some(x => x.kind === k && !isFocal(x))) legend.push({ box: k as BoxRole, text: word(style, text) });
+  return { marks, area: { ...p.area, h: p.area.h + foot.h }, legend: [...legend, ...arrowLegend(style, m.links, nodes.some(isFocal))], crowded: p.crowded };
 }

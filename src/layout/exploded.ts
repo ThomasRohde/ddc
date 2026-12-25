@@ -5,6 +5,7 @@ import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { iso, prism, rect, type Foot } from './axonometric-plan.ts';
 import { r2 } from './chart.ts';
 import { isFocal, items, textMark, type Drawing } from './common.ts';
+import { word } from '../words.ts';
 
 type Part = { x: Item; foot: Foot; t: number; z: number; level: number };
 /** The highest and the lowest point of a part on the vertical line at `x` of the drawing, or null. */
@@ -20,7 +21,7 @@ export function exploded(m: Model, style: Style): Drawing {
   const wide = Math.max(...floors.map(l => l.reduce((a, x) => a + size(x)[0], 0) + Math.max(...l.map(x => size(x)[1])))), broad = Math.max(...all.map(x => (size(x)[0] + size(x)[1]) / 2)), tall = floors.reduce((a, l) => a + Math.max(...l.map(x => size(x)[2])), 0) + broad * (1 + (floors.length - 1) / 2), k = Math.min(Math.min(400 - 30 * Math.max(0, floors.length - 2), 400) / wide, 720 / tall), thin = (v: number) => Math.max(4, r2(v * k));
   const place = (gap: number, apart: number): Part[] => { let z = 0; return floors.flatMap((l, level) => { const w = l.reduce((a, x) => a + size(x)[0] * k, 0) + apart * (l.length - 1), high = Math.max(...l.map(x => thin(size(x)[2]))); let x0 = -w / 2;
     const out = l.map((x): Part => { const pw = size(x)[0] * k, d = size(x)[1] * k, f = { x0: r2(x0), y0: r2(-d / 2), x1: r2(x0 + pw), y1: r2(d / 2), r: r2(x.flags.has('round') ? Math.min(pw, d) / 2 : Math.min((x.props.corner ?? 0) * k, pw / 2, d / 2)) }; x0 += pw + apart; return { x, foot: f, t: thin(size(x)[2]), z: r2(z), level }; }); z += high + gap; return out; }); };
-  const text = all.map(x => { const inside = x.children.map(d => d.args[0] as string), why = x.props.why ? wrap(style, 'note', x.props.why, 230) : []; return { x, sub: x.args[1] as string | undefined, more: inside.length ? wrap(style, 'sub', `with ${inside.join(', ')}`, 230) : [], why }; }), hh = lineHeight(style, 'heading'), sh = lineHeight(style, 'sub'), nh = lineHeight(style, 'note');
+  const text = all.map(x => { const inside = x.children.map(d => d.args[0] as string), why = x.props.why ? wrap(style, 'note', x.props.why, 230) : []; return { x, sub: x.args[1] as string | undefined, more: inside.length ? wrap(style, 'sub', word(style, 'with {names}', inside.join(', ')), 230) : [], why }; }), hh = lineHeight(style, 'heading'), sh = lineHeight(style, 'sub'), nh = lineHeight(style, 'note');
   const height = (x: Item) => { const t = text.find(t => t.x === x)!; return hh / 2 + 4 + (t.sub ? sh : 0) + t.more.length * sh + t.why.length * nh; }, clean = (list: Part[]) => {
     const column = Math.max(...list.map(p => right(p).x)) + 60, by = [...list].sort((a, b) => right(a).y - right(b).y);
     if (by.some((p, i) => i && right(p).y - right(by[i - 1]).y < Math.max(36, height(by[i - 1].x) + hh / 2 + 4))) return false;

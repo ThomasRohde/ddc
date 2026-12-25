@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import { snap, type Box, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, labelMark, labelSize, lineEnd, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const R = 6;
 /** The items are on one line. The height of an arc shows how many places it goes over. */
@@ -21,8 +22,8 @@ export function arcDiagram(m: Model, style: Style): Drawing {
   for (const { q, box } of labels) marks.push(labelMark(style, 'label', q.l.args[0], box, isFocal(q.l)));
   list.forEach((item, i) => { marks.push({ t: 'circle', role: 'dot', at: { x: x(i), y: 0 }, r: R, data: { name: item.args[0] } }); names[i].forEach((t, k) => marks.push(textMark('category', t, x(i), 26 + drop(i) + k * lh, { anchor: 'middle', data: names[i].length === 1 ? { name: item.args[0] } : {} }))); });
   const y0 = Math.min(top - 4, ...labels.map(l => l.box.y)), legend: LegendEntry[] = [], some = (f: (q: typeof arcs[0]) => boolean) => arcs.some(f);
-  const top1 = arcs.find(q => isFocal(q.l)); if (top1) legend.push({ line: top1.back ? 'return' : 'flow', focal: true, text: 'Most important' });
-  if (some(q => !isFocal(q.l) && !q.back)) legend.push({ line: 'flow', bare: true, text: 'The left item uses the right item' });
-  if (some(q => !isFocal(q.l) && q.back)) legend.push({ line: 'return', text: 'Goes back' });
+  const top1 = arcs.find(q => isFocal(q.l)); if (top1) legend.push({ line: top1.back ? 'return' : 'flow', focal: true, text: word(style, 'Most important') });
+  if (some(q => !isFocal(q.l) && !q.back)) legend.push({ line: 'flow', bare: true, text: word(style, 'The left item uses the right item') });
+  if (some(q => !isFocal(q.l) && q.back)) legend.push({ line: 'return', text: word(style, 'Goes back') });
   return { marks, area: { x: -half, y: y0, w: x(list.length - 1) + 2 * half, h: 30 + (Math.max(...names.map(n => n.length)) - 1) * lh + drop(1) - y0 }, legend, notes: arcs.map(q => ({ line: q.l.line, at: { x: x(q.lo) + q.span * step / 2 - 1, y: -q.span * step / 2, w: 2, h: 2 } })) };
 }

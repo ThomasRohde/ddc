@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import { snap, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, longest, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 /** A Harvey ball: a circle that is filled from 0 to 4 quarters, clockwise from the top. */
 export function ball(at: Pt, r: number, quarters: number, focal: boolean): Mark[] {
@@ -26,6 +27,6 @@ export function comparison(m: Model, style: Style): Drawing {
     r.args[2].forEach((v: number, i: number) => marks.push(...ball({ x: i * W + W / 2, y: y + h / 2 }, R, v, isFocal(options[i])))); y += h;
   });
   line('axis');
-  const legend: LegendEntry[] = [{ chip: '\u25cf', text: 'Meets the need' }, { chip: '\u25cb', text: 'Does not meet the need' }]; if (options.some(isFocal)) legend.push({ box: 'focus', focal: true, text: 'Our choice' });
+  const legend: LegendEntry[] = [{ chip: '\u25cf', text: word(style, 'Meets the need') }, { chip: '\u25cb', text: word(style, 'Does not meet the need') }]; if (options.some(isFocal)) legend.push({ box: 'focus', focal: true, text: word(style, 'Our choice') });
   return { marks, area: { x: left, y: 0, w: right - left, h: bottom + 8 }, legend, notes };
 }

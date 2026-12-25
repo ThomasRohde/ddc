@@ -3,6 +3,7 @@ import type { Box, Mark } from '../scene.ts';
 import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { names, tooSmall, r2, show, spread, sum, textLines } from './chart.ts';
+import { word } from '../words.ts';
 
 const share = (part: number, total: number) => { const p = part / total * 100; return `${p > 0 && p < 1 ? Math.max(0.1, Math.round(p * 10) / 10) : Math.round(p)}%`; };
 /** The column that `focal "..."` names at the end of a row, or -1. */
@@ -61,7 +62,7 @@ export function treemap(m: Model, style: Style): Drawing {
       if (focal && p.props.why) { const nh = lineHeight(style, 'note'), l = wrap(style, 'note', p.props.why, b.w - 2 * pad); if (l.every(t => textLength(style, 'note', t) <= b.w - 2 * pad) && y + 10 + l.length * nh + pad <= b.y + b.h) { l.forEach((t, j) => marks.push(textMark('note', t, r2(b.x + pad), r2(y + 10 + (j + 0.78) * nh), { in: inside, focal }))); notes.push({ line: p.line }); } } return; }
     const one = `${name} ${part}`; if (textLength(style, 'tick', one) + 8 <= b.w && b.h >= lineHeight(style, 'tick') + 4) marks.push(textMark('tick', one, r2(b.x + b.w / 2), middle(style, 'tick', b.y, b.h), { anchor: 'middle', in: inside, focal }));
     legend.push({ box: 'tile', focal, level, text: `${name}: ${amount}, ${part}` }); });
-  if (!parts.some(p => /total/i.test(p.args[0]))) legend.unshift({ plain: true, text: `Total: ${show(total)} ${unit}` });
+  if (!parts.some(p => /total/i.test(p.args[0]))) legend.unshift({ plain: true, text: word(style, 'Total: {amount}', `${show(total)} ${unit}`) });
   // A long unit is above the drawing, so that the tiles have only the numbers.
   if (after) return { marks, area: { x: 0, y: 0, w: W, h: H }, legend, notes };
   const head = Math.ceil(lineHeight(style, 'zone')) + 8; marks.push(textMark('zone', unit, 0, -10)); return { marks, area: { x: 0, y: -head, w: W, h: H + head }, legend, notes };
@@ -111,12 +112,12 @@ export function unitGrid(m: Model, style: Style): Drawing {
   for (let i = 0; i < 100; i++) marks.push({ t: 'box', role: i < n ? 'unit' : 'blank', focal: i + 1 === hot || i < few, box: { x: i % 10 * (S + G), y: Math.floor(i / 10) * (S + G), w: S, h: S }, data: { 'unit-cell': i < n ? 'filled' : 'empty', 'unit-index': String(i) } });
   if (part) {                                                                  // two numbers: the part, and all the filled squares
     const big = lineHeight(style, 'figure'), lh = lineHeight(style, 'heading'), sh = lineHeight(style, 'legend'), x = side + 48, why = part.props.why as string | undefined, focal = isFocal(part), of = (v: number, t: string, sub: string[], focal: boolean) => ({ v: String(v), name: wrap(style, 'heading', t, 280), sub, focal });
-    const all = [of(few, part.args[1], [`${few} of the ${n}`, ...why ? wrap(style, 'legend', why, 280) : []], focal), of(n, f.args[1], [`${n} of 100 ${unit}`, ...(n < 100 ? [`${100 - n} others`] : [])], false)], high = (q: typeof all[0]) => big + q.name.length * lh + 6 + q.sub.length * sh, gap = Math.max(16, Math.min(36, side - high(all[0]) - high(all[1]))), h = high(all[0]) + gap + high(all[1]); let y = Math.max(0, (side - h) / 2), w = 0;
+    const all = [of(few, part.args[1], [word(style, '{part} of the {whole}', few, n), ...why ? wrap(style, 'legend', why, 280) : []], focal), of(n, f.args[1], [word(style, '{number} of 100 {unit}', n, unit), ...(n < 100 ? [word(style, '{number} others', 100 - n)] : [])], false)], high = (q: typeof all[0]) => big + q.name.length * lh + 6 + q.sub.length * sh, gap = Math.max(16, Math.min(36, side - high(all[0]) - high(all[1]))), h = high(all[0]) + gap + high(all[1]); let y = Math.max(0, (side - h) / 2), w = 0;
     all.forEach((q, i) => { const at = y; marks.push(textMark('figure', q.v, x - 3, r2(at + big * 0.78), { focal: q.focal, ...(i ? { data: { 'unit-percent': 'true' } } : {}) })); y += big; for (const t of q.name) { marks.push(textMark('heading', t, x, r2(y + lh * 0.75), { focal: q.focal })); y += lh; w = Math.max(w, textWidth(style, 'heading', t)); } y += 6; for (const t of q.sub) { marks.push(textMark('legend', t, x, r2(y + sh * 0.75))); y += sh; w = Math.max(w, textWidth(style, 'legend', t)); } y = at + high(q) + gap; });
     return { marks, area: { x: 0, y: 0, w: x + Math.ceil(w), h: Math.max(side, Math.ceil(h)) }, legend: [], notes: [{ line: part.line }], data: { 'unit-grid': 'true', 'unit-total': '100', 'unit-filled': String(n), 'unit-rows': '10', 'unit-columns': '10' } }; }
-  const x = side + 48, name = wrap(style, 'heading', f.args[1], 280), big = lineHeight(style, 'figure'), lh = lineHeight(style, 'heading'), sh = lineHeight(style, 'legend'), sub = [`${n} of 100 ${unit}`, ...(n < 100 && n > 0 ? [`${100 - n} remaining`] : [])], h = big + name.length * lh + 8 + sub.length * sh; let y = (side - h) / 2;
+  const x = side + 48, name = wrap(style, 'heading', f.args[1], 280), big = lineHeight(style, 'figure'), lh = lineHeight(style, 'heading'), sh = lineHeight(style, 'legend'), sub = [word(style, '{number} of 100 {unit}', n, unit), ...(n < 100 && n > 0 ? [word(style, '{number} remaining', 100 - n)] : [])], h = big + name.length * lh + 8 + sub.length * sh; let y = (side - h) / 2;
   marks.push(textMark('figure', `${n}%`, x - 3, r2(y + big * 0.78), { data: { 'unit-percent': 'true' } })); y += big; for (const t of name) { marks.push(textMark('heading', t, x, r2(y + lh * 0.75))); y += lh; } y += 8;
   for (const t of sub) { marks.push(textMark('legend', t, x, r2(y + sh * 0.75))); y += sh; }
   const w = Math.ceil(Math.max(textWidth(style, 'figure', `${n}%`), ...name.map(t => textWidth(style, 'heading', t)), ...sub.map(t => textWidth(style, 'legend', t))));
-  return { marks, area: { x: 0, y: 0, w: x + w, h: side }, legend: hot ? [{ box: 'unit', focal: true, text: f.props.why ? `Number ${hot}: ${f.props.why}` : `Number ${hot}` }] : [], notes: [{ line: f.line }], data: { 'unit-grid': 'true', 'unit-total': '100', 'unit-filled': String(n), 'unit-rows': '10', 'unit-columns': '10' } };
+  return { marks, area: { x: 0, y: 0, w: x + w, h: side }, legend: hot ? [{ box: 'unit', focal: true, text: `${word(style, 'Number {number}', hot)}${f.props.why ? `: ${f.props.why}` : ''}` }] : [], notes: [{ line: f.line }], data: { 'unit-grid': 'true', 'unit-total': '100', 'unit-filled': String(n), 'unit-rows': '10', 'unit-columns': '10' } };
 }

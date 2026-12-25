@@ -6,6 +6,7 @@ import { isFocal, labelBox, labelMark, labelSize, type LegendEntry } from './com
 import { placeLabels } from './labels.ts';
 import { place, type Cells, type Problem } from './place.ts';
 import { crossings, ports, route, type Port } from './route.ts';
+import { word } from '../words.ts';
 
 export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The node becomes as high as the rows of its neighbours, so that the arrows are straight. */ tall?: boolean; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
 export type GraphGroup = { parent: number; kind: string; title: string; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
@@ -210,9 +211,9 @@ export function arrowMarks(style: Style, links: Model['links'], p: Placed): Mark
   return [...links.map((l, i): Mark => ({ t: 'line', role: role(l.flags), points: p.paths[i], hops: p.hops[i], arrow: true, focal: isFocal(l) })), ...links.flatMap((l, i) => { const b = p.labels[i]; return b ? [labelMark(style, 'label', l.args[0], b, isFocal(l))] : []; })];
 }
 /** The lines of the legend for these arrows. `box`: a box in the legend explains the focal colour. */
-export function arrowLegend(links: Model['links'], box: boolean, text: { return?: string; async?: string } = {}): LegendEntry[] {
+export function arrowLegend(style: Style, links: Model['links'], box: boolean, text: { return?: string; async?: string } = {}): LegendEntry[] {
   const used = (k: string) => links.some(l => !isFocal(l) && role(l.flags) === k), out: LegendEntry[] = [];
-  if (!box && links.some(isFocal)) out.push({ line: 'flow', focal: true, text: 'Most important' });
-  if (used('return')) out.push({ line: 'return', text: text.return ?? 'Return' }); if (used('async')) out.push({ line: 'async', text: text.async ?? 'Event' }); if (used('manual')) out.push({ line: 'manual', text: 'By hand' });
+  if (!box && links.some(isFocal)) out.push({ line: 'flow', focal: true, text: word(style, 'Most important') });
+  if (used('return')) out.push({ line: 'return', text: text.return ?? word(style, 'Return') }); if (used('async')) out.push({ line: 'async', text: text.async ?? word(style, 'Event') }); if (used('manual')) out.push({ line: 'manual', text: word(style, 'By hand') });
   return out;
 }

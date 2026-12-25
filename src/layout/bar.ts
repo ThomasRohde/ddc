@@ -4,6 +4,7 @@ import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, middle, narrow, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { bottomAxis, leftAxis, names, place, r2, scale, show, spread, sum, textLines, tooSmall, valueMark } from './chart.ts';
 import { signed } from './waterfall.ts';
+import { word } from '../words.ts';
 
 const H = 320;
 /** One bar, or two bars, for each category. */
@@ -47,8 +48,8 @@ export function dumbbell(m: Model, style: Style): Drawing {
   const pitch = Math.max(48, Math.ceil(text.height + 20)), top = pitch / 2 + 4, height = pitch * rows.length + 8, axis = bottomAxis(style, s, W, height, items(m, 'unit')[0].args[0]), marks: Mark[] = [...axis.marks], size = style.text.value.size;
   // The value on the left side can be to the left of the axis. The names move to the left to give it space.
   const left = Math.max(0, ...values.map(([a, b]) => textWidth(style, 'value', show(Math.min(a, b))) + 14 - X(Math.min(a, b)))), gutter = Math.ceil(left) + 16, right = W + Math.ceil(Math.max(0, ...values.map(([a, b]) => X(Math.max(a, b)) + 14 + textWidth(style, 'value', show(Math.max(a, b))) - W))) + 20;
-  const head = Math.ceil(lineHeight(style, 'zone')) + 10, change = Math.ceil(Math.max(textWidth(style, 'zone', 'Change'), ...values.map(([a, b]) => textWidth(style, 'value', b === a ? '0' : signed(b - a)))));
-  marks.push(textMark('zone', 'Change', right + change, -10, { anchor: 'end' }));
+  const head = Math.ceil(lineHeight(style, 'zone')) + 10, change = Math.ceil(Math.max(textWidth(style, 'zone', word(style, 'Change')), ...values.map(([a, b]) => textWidth(style, 'value', b === a ? '0' : signed(b - a)))));
+  marks.push(textMark('zone', word(style, 'Change'), right + change, -10, { anchor: 'end' }));
   rows.forEach((r, i) => { const [a, b] = values[i], y = top + pitch * i, xa = Math.round(X(a)), xb = Math.round(X(b)), low = Math.min(xa, xb), high = Math.max(xa, xb), base = y + Math.round(size * 0.35), near = high - low < 14, d = sum([b, -a]);
     marks.push(...textLines(style, text.lines[i], -gutter, y, { anchor: 'end' }));
     if (a !== b) marks.push({ t: 'line', role: 'whisker', points: [{ x: low, y }, { x: high, y }] });

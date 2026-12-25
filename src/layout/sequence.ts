@@ -2,6 +2,7 @@ import type { Item, Link, Model } from '../language/check.ts';
 import { snap, near, type Box, type BoxRole, type LineRole, type Mark } from '../scene.ts';
 import { nodeSize, textWidth, type Style } from '../style.ts';
 import { isFocal, items, KINDS, kindTag, labelMark, labelSize, middle, textMark, within, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const ACTORS = ['input', 'service', 'store', 'external', 'security'] as const;
 type Bar = { who: number; y1: number; y2: number; shift: number };
@@ -74,10 +75,10 @@ export function sequence(m: Model, style: Style): Drawing {
   who.forEach((q, i) => marks.push({ t: 'box', role: q.kind as BoxRole, box: { x: x[i] - w / 2, y: 0, w, h }, name: sizes[i].name, sub: sizes[i].sub, tag: kindTag(style, q.kind), icon: q.props.icon, focal: isFocal(q) }));
 
   const legend: LegendEntry[] = [], used = (k: string) => links.some(l => !isFocal(l) && role(l) === k), kinds = ACTORS.filter(k => who.some(q => q.kind === k && !isFocal(q)));
-  if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
-  if (!style.node.tags) for (const k of ['store', 'security', 'external'] as const) if (kinds.includes(k)) legend.push({ box: k, text: KINDS[k][1] });
-  if (used('flow')) legend.push({ line: 'flow', text: 'Request' }); if (used('return')) legend.push({ line: 'return', text: 'Reply' }); if (used('async')) legend.push({ line: 'async', text: 'Event' });
-  const top = links.find(isFocal); if (top) legend.push({ line: role(top), focal: true, text: 'Most important message' });
-  for (const k of ['alt', 'opt', 'loop'] as const) if (frames.some(f => f.block.kind === k)) legend.push({ chip: k.toUpperCase(), text: { alt: 'Only one case happens', opt: 'Happens only in this case', loop: 'Happens again and again' }[k] });
+  if (who.some(isFocal)) legend.push({ box: 'service', focal: true, text: word(style, 'Most important') });
+  if (!style.node.tags) for (const k of ['store', 'security', 'external'] as const) if (kinds.includes(k)) legend.push({ box: k, text: word(style, KINDS[k][1]) });
+  if (used('flow')) legend.push({ line: 'flow', text: word(style, 'Request') }); if (used('return')) legend.push({ line: 'return', text: word(style, 'Reply') }); if (used('async')) legend.push({ line: 'async', text: word(style, 'Event') });
+  const top = links.find(isFocal); if (top) legend.push({ line: role(top), focal: true, text: word(style, 'Most important message') });
+  for (const k of ['alt', 'opt', 'loop'] as const) if (frames.some(f => f.block.kind === k)) legend.push({ chip: k.toUpperCase(), text: { alt: word(style, 'Only one case happens'), opt: word(style, 'Happens only in this case'), loop: word(style, 'Happens again and again') }[k] });
   return { marks, area: { x: left, y: 0, w: right - left, h: end }, legend };
 }

@@ -3,6 +3,7 @@ import type { Item, Model } from '../language/check.ts';
 import { near, snap, type BoxRole, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, nodeSize, textWidth, wrap, type NodeText, type Style } from '../style.ts';
 import { block, detail, isFocal, items, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const GAP = 20, INDENT = 28, PAGE = 1080;
 type Look = { role: BoxRole; optional?: boolean; sub: string | null; tag?: string };
@@ -46,11 +47,11 @@ export function tree(m: Model, style: Style): Drawing {
 const KINDS = { team: { role: 'step', tag: 'TEAM', text: 'Team' }, person: { role: 'leaf', tag: 'PERSON', text: 'Person' }, gap: { role: 'leaf', optional: true, tag: 'GAP', text: 'Nobody is responsible' }, gate: { role: 'security', tag: 'APPROVAL', text: 'Approval' } } as const;
 export function orgChart(m: Model, style: Style): Drawing {
   const all = items(m, 'team', 'person', 'gap', 'gate'), of = (x: Item) => KINDS[x.kind as keyof typeof KINDS], tags = style.node.tags;
-  const { marks, w, h } = hierarchy(all.filter(x => !x.parent), style, x => ({ role: of(x).role, optional: 'optional' in of(x), tag: tags ? of(x).tag : undefined, sub: [x.args[1], x.props.scope, x.props.why].filter(Boolean).join(' \u00b7 ') || null }));
+  const { marks, w, h } = hierarchy(all.filter(x => !x.parent), style, x => ({ role: of(x).role, optional: 'optional' in of(x), tag: tags ? word(style, of(x).tag) : undefined, sub: [x.args[1], x.props.scope, x.props.why].filter(Boolean).join(' \u00b7 ') || null }));
   // The notes are below the chart, on a strip with the full width.
   const x = left(marks), W = Math.max(w, 360); let y = h;
-  for (const n of items(m, 'note')) { const lines = wrap(style, 'legend', n.args[0], W - 32 - textWidth(style, 'zone', 'Note')), lh = lineHeight(style, 'legend'), box = { x: x - (W - w) / 2, y: y + 24, w: W, h: snap(lines.length * lh + 16) }, side = box.x + 24 + textWidth(style, 'zone', 'Note');
-    marks.push({ t: 'group', data: { role: 'note' }, marks: [{ t: 'box', role: 'fragment', box }, ...block(style, 'zone', ['Note'], box.x + 12, box.y + (lines.length === 1 ? (box.h - lineHeight(style, 'zone')) / 2 : 9)), ...block(style, 'legend', lines, side, box.y + (box.h - lines.length * lh) / 2)] }); y = box.y + box.h - (n === items(m, 'note')[0] ? 12 : 0); }
-  const legend: LegendEntry[] = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter(k => all.some(a => a.kind === k && !isFocal(a)) && (!tags || k === 'gap')).map(k => ({ box: KINDS[k].role, optional: 'optional' in KINDS[k], text: KINDS[k].text }));
+  for (const n of items(m, 'note')) { const lines = wrap(style, 'legend', n.args[0], W - 32 - textWidth(style, 'zone', word(style, 'Note'))), lh = lineHeight(style, 'legend'), box = { x: x - (W - w) / 2, y: y + 24, w: W, h: snap(lines.length * lh + 16) }, side = box.x + 24 + textWidth(style, 'zone', word(style, 'Note'));
+    marks.push({ t: 'group', data: { role: 'note' }, marks: [{ t: 'box', role: 'fragment', box }, ...block(style, 'zone', [word(style, 'Note')], box.x + 12, box.y + (lines.length === 1 ? (box.h - lineHeight(style, 'zone')) / 2 : 9)), ...block(style, 'legend', lines, side, box.y + (box.h - lines.length * lh) / 2)] }); y = box.y + box.h - (n === items(m, 'note')[0] ? 12 : 0); }
+  const legend: LegendEntry[] = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter(k => all.some(a => a.kind === k && !isFocal(a)) && (!tags || k === 'gap')).map(k => ({ box: KINDS[k].role, optional: 'optional' in KINDS[k], text: word(style, KINDS[k].text) }));
   return { marks, area: { x: x - (W - w) / 2, y: 0, w: W, h: Math.max(h, ...marks.flatMap(q => q.t === 'group' ? q.marks.flatMap(b => b.t === 'box' ? [b.box.y + b.box.h] : []) : [])) }, legend: legend.length > 1 || tags ? legend : [], notes: all.map(x => ({ line: x.line })) };
 }

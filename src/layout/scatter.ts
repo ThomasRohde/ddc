@@ -3,6 +3,7 @@ import { overlaps, type Box, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, textWidth, type Style } from '../style.ts';
 import { isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { bottomAxis, leftAxis, names, place, r2, scale, show, textLines, valueMark } from './chart.ts';
+import { word } from '../words.ts';
 
 export type Dot = { x: Item; at: Pt; r: number };
 /** Puts names next to dots, where they touch no dot and no other name. `value` is a number that comes after the name. `blocked` are places for no name. A name without a free place is left out, but the focal name is always there. */
@@ -47,18 +48,18 @@ export function scatter(m: Model, style: Style): Drawing {
   // The area of a bubble shows its value. The largest one has a radius of 44, and a very small one is still visible.
   const max = Math.max(...points.map(p => p.props.size ?? 1)), K = 44 / Math.sqrt(max), X = place(xs, W), Y = place(ys, H), radius = (p: Item) => size ? r2(K * Math.sqrt(p.props.size)) : isFocal(p) ? 7 : 6;
   const dots = points.map(p => ({ x: p, at: { x: r2(X(p.props.x)), y: r2(H - Y(p.props.y)) }, r: radius(p) })), left = leftAxis(style, ys, W, H, items(m, 'y')[0].args[0]), foot = bottomAxis(style, xs, W, H, items(m, 'x')[0].args[0]);
-  const marks: Mark[] = [...foot.marks, ...left.marks], legend: LegendEntry[] = size ? [{ dot: 'bubble', text: `Area and number: ${size}` }] : [];
+  const marks: Mark[] = [...foot.marks, ...left.marks], legend: LegendEntry[] = size ? [{ dot: 'bubble', text: word(style, 'Area and number: {name}', size) }] : [];
   // The straight line with the smallest sum of squares. The focal point is not in it, because the question is how far it is from the others.
   const rest = points.filter(p => !isFocal(p)), hot = points.find(isFocal), mean = (k: 'x' | 'y') => rest.reduce((a, p) => a + p.props[k], 0) / rest.length, mx = mean('x'), my = mean('y'), across = rest.reduce((a, p) => a + (p.props.x - mx) ** 2, 0), blocked: Box[] = [];
   if (items(m, 'trend').length && across > 0) { const slope = rest.reduce((a, p) => a + (p.props.x - mx) * (p.props.y - my), 0) / across, on = (x: number) => my + slope * (x - mx), at = (x: number): Pt => ({ x: r2(X(x)), y: r2(H - Y(on(x))) });
     let [a, b] = [xs.lo, xs.hi]; if (slope) { const [p, q] = [ys.lo, ys.hi].map(y => mx + (y - my) / slope).sort((p, q) => p - q); a = Math.max(a, p); b = Math.min(b, q); }
     const A = at(a), B = at(b); marks.push({ t: 'line', role: 'peering', points: [A, B], spoke: true });
     for (let i = 0; i < 60; i++) blocked.push({ x: A.x + (B.x - A.x) * i / 60, y: Math.min(A.y + (B.y - A.y) * i / 60, A.y + (B.y - A.y) * (i + 1) / 60), w: (B.x - A.x) / 60, h: Math.abs(B.y - A.y) / 60 });
-    legend.push({ line: 'peering', bare: true, text: hot ? 'Trend of the other points' : 'Trend' });
+    legend.push({ line: 'peering', bare: true, text: hot ? word(style, 'Trend of the other points') : word(style, 'Trend') });
     if (hot) { const d = hot.props.y - on(hot.props.x), y = at(hot.props.x).y, x = r2(X(hot.props.x)), e = r2(H - Y(hot.props.y)), digits = Math.max(0, 1 - Math.floor(Math.log10(Math.max(Math.abs(d), 1e-9)))), t = Number(Math.abs(d).toFixed(Math.min(4, digits)));
       if (Math.abs(y - e) > 12) { marks.push({ t: 'line', role: 'flow', focal: true, points: [{ x, y }, { x, y: e }] }); blocked.push({ x: x - 1, y: Math.min(y, e), w: 2, h: Math.abs(y - e) }); }
       // The distance is beside its line, if there is space.
-      const said = `${show(t)} ${d < 0 ? 'below' : 'above'} the trend`, w = Math.ceil(textWidth(style, 'note', said)), h = lineHeight(style, 'note'), spot = [x + 8, x - 8 - w].flatMap(bx => [0.5, 0.35, 0.65].map(u => ({ x: bx, y: y + (e - y) * u - h / 2, w, h }))).find(b => Math.abs(y - e) > h + 8 && b.x > 0 && b.x + w < W && !points.some(p => overlaps(b, { x: X(p.props.x) - 7, y: H - Y(p.props.y) - 7, w: 14, h: 14 }, 4)) && !blocked.slice(0, 60).some(o => overlaps(b, o, 3)));
+      const said = word(style, d < 0 ? '{number} below the trend' : '{number} above the trend', show(t)), w = Math.ceil(textWidth(style, 'note', said)), h = lineHeight(style, 'note'), spot = [x + 8, x - 8 - w].flatMap(bx => [0.5, 0.35, 0.65].map(u => ({ x: bx, y: y + (e - y) * u - h / 2, w, h }))).find(b => Math.abs(y - e) > h + 8 && b.x > 0 && b.x + w < W && !points.some(p => overlaps(b, { x: X(p.props.x) - 7, y: H - Y(p.props.y) - 7, w: 14, h: 14 }, 4)) && !blocked.slice(0, 60).some(o => overlaps(b, o, 3)));
       if (spot) { marks.push(textMark('note', said, spot.x, r2(spot.y + h * 0.78), { focal: true })); blocked.push(spot); } else legend.push({ dot: 'point', focal: true, keep: true, text: `${hot.args[0]}: ${said}` }); } }
   // The grid is not visible through a dot. The large bubbles are behind the small ones.
   marks.push(...dots.map((d): Mark => ({ t: 'circle', role: 'clear', at: d.at, r: d.r })));
@@ -84,7 +85,7 @@ export function beeswarm(m: Model, style: Style): Drawing {
   const deep = (odd: number) => { const n = rows.filter((_, k) => k % 2 === odd).length; return half + (n ? 24 + n * lh : 16); }, up = deep(0), H2 = up + deep(1), axis = bottomAxis(style, s, W, H2, items(m, 'unit')[0].args[0]), shift = (y: number) => y + up;
   const down = (q: Mark): Mark => q.t === 'line' ? { ...q, points: q.points.map(p => ({ x: p.x, y: shift(p.y) })) } : q.t === 'text' ? { ...q, at: { x: q.at.x, y: shift(q.at.y) } } : q;
   const dots = all.map((d, i): Mark => ({ t: 'circle', role: 'speck', focal: !!d.item && isFocal(d.item), at: { x: at[i].x, y: r2(shift(at[i].y)) }, r, data: { value: String(d.value), ...(d.item ? { name: d.item.args[0] } : {}) } }));
-  return { marks: [...axis.marks, ...marks.map(down), ...dots, ...text.map(down)], area: { x: -24, y: -4, w: W + 48, h: H2 + axis.foot + 4 }, legend: [{ dot: 'speck', text: `One of ${all.length} values` }], notes: marked.flatMap(({ item }) => { if (!isFocal(item)) return []; const t = text.map(down).find(q => q.t === 'text' && q.focal), w = textWidth(style, 'pointName', item.args[0]), h = lineHeight(style, 'pointName'); return t?.t === 'text' ? [{ line: item.line, at: { x: t.at.x - w / 2, y: t.at.y - h * 0.8, w, h } }] : []; }) };
+  return { marks: [...axis.marks, ...marks.map(down), ...dots, ...text.map(down)], area: { x: -24, y: -4, w: W + 48, h: H2 + axis.foot + 4 }, legend: [{ dot: 'speck', text: word(style, 'One of {number} values', all.length) }], notes: marked.flatMap(({ item }) => { if (!isFocal(item)) return []; const t = text.map(down).find(q => q.t === 'text' && q.focal), w = textWidth(style, 'pointName', item.args[0]), h = lineHeight(style, 'pointName'); return t?.t === 'text' ? [{ line: item.line, at: { x: t.at.x - w / 2, y: t.at.y - h * 0.8, w, h } }] : []; }) };
 }
 
 /** The box has the middle half of the values, and the thick line is the median. */
@@ -102,7 +103,7 @@ export function boxPlot(m: Model, style: Style): Drawing {
     const mid = textWidth(style, 'value', show(median)) / 2, tw = (v: number) => textWidth(style, 'tick', show(v)) / 2 + 3; let right = X(median) + mid;
     for (const v of [q3, high, ...out(b).filter(v => v > median).sort((p, q) => p - q)]) if (X(v) - tw(v) > right) { marks.push(textMark('tick', show(v), X(v), up - 5, { anchor: 'middle' })); right = X(v) + tw(v); }
     let edge = X(median) - mid; for (const v of [q1, low, ...out(b).filter(v => v < median).sort((p, q) => q - p)]) if (X(v) + tw(v) < edge) { marks.push(textMark('tick', show(v), X(v), up - 5, { anchor: 'middle' })); edge = X(v) - tw(v); } });
-  const legend: LegendEntry[] = [{ box: 'column', level: 0.1, text: 'Middle half of the values' }, { mark: 'median', text: 'Median' }, { mark: 'whisker', text: 'Lowest to highest' }]; if (boxes.some(b => out(b).length)) legend.push({ dot: 'point', text: 'Outlier' });
+  const legend: LegendEntry[] = [{ box: 'column', level: 0.1, text: word(style, 'Middle half of the values') }, { mark: 'median', text: word(style, 'Median') }, { mark: 'whisker', text: word(style, 'Lowest to highest') }]; if (boxes.some(b => out(b).length)) legend.push({ dot: 'point', text: word(style, 'Outlier') });
   const notes = boxes.flatMap((b, i) => { if (!isFocal(b)) return []; const x = Math.max(...[b.props.high, ...out(b)].map(X)); return [{ line: b.line, at: { x: X(b.props.low), y: 4 + pitch * (i + 0.5) - B / 2, w: x - X(b.props.low) + 4, h: B } }]; });
   return { marks, notes, area: { x: -16 - text.width, y: -8 - Math.max(0, size - 12), w: 16 + text.width + WIDE + 16, h: 8 + H + axis.foot }, legend };
 }

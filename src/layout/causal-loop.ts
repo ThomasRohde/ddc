@@ -3,6 +3,7 @@ import type { Item, Link, Model } from '../language/check.ts';
 import { overlaps, type Box, type Mark, type Path, type Pt } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const WIDE = 1.25, STEPS = 48, STARTS = 16, TURNS = 12;
 /** B if the loop has an odd number of `opposite` arrows. */
@@ -109,8 +110,8 @@ export function causalLoop(m: Model, style: Style): Drawing {
 
   let done = marks(search(150)); for (const D of [170, 195, 225]) { if (!done.crowded) break; const next = marks(search(D)); if (next.crowded < done.crowded) done = next; }
   const has = (k: string) => m.links.some(l => l.args[0] === k), legend: LegendEntry[] = [];
-  if (has('same')) legend.push({ chip: '+', text: 'Same direction' }); if (has('opposite')) legend.push({ chip: '\u2212', text: 'Opposite direction' });
-  for (const [k, text] of [['R', 'Reinforcing loop'], ['B', 'Balancing loop']]) if (rings.some(r => r.kind === k)) legend.push({ chip: k, text });
-  if (m.links.some((l: Link) => l.flags.has('delay'))) legend.push({ chip: '||', text: 'Delay' }); if (factors.some(isFocal)) legend.push({ box: 'step', focal: true, text: 'Most important' });
+  if (has('same')) legend.push({ chip: '+', text: word(style, 'Same direction') }); if (has('opposite')) legend.push({ chip: '\u2212', text: word(style, 'Opposite direction') });
+  for (const [k, text] of [['R', word(style, 'Reinforcing loop')], ['B', word(style, 'Balancing loop')]]) if (rings.some(r => r.kind === k)) legend.push({ chip: k, text });
+  if (m.links.some((l: Link) => l.flags.has('delay'))) legend.push({ chip: '||', text: word(style, 'Delay') }); if (factors.some(isFocal)) legend.push({ box: 'step', focal: true, text: word(style, 'Most important') });
   return { marks: done.marks, area: done.area, legend, crowded: done.crowded };
 }

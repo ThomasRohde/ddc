@@ -2,8 +2,9 @@ import type { Model } from '../language/check.ts';
 import { snap, type BoxRole, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { block, isFocal, items, longest, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word, type Word } from '../words.ts';
 
-const KINDS = { responsible: ['R', 'write', 'does the work'], accountable: ['A', 'full', 'answers for the result'], consulted: ['C', 'read', 'gives advice'], informed: ['I', 'none', 'is told'] } as const satisfies Record<string, [string, BoxRole, string]>;
+const KINDS = { responsible: ['R', 'write', 'Responsible: does the work'], accountable: ['A', 'full', 'Accountable: answers for the result'], consulted: ['C', 'read', 'Consulted: gives advice'], informed: ['I', 'none', 'Informed: is told'] } as const satisfies Record<string, [string, BoxRole, Word]>;
 type Kind = keyof typeof KINDS;
 export function raci(m: Model, style: Style): Drawing {
   const roles = items(m, 'role'), tasks = items(m, 'task'), nh = lineHeight(style, 'name'), sh = lineHeight(style, 'sub'), rh = lineHeight(style, 'row');
@@ -26,7 +27,7 @@ export function raci(m: Model, style: Style): Drawing {
     y += h;
   });
   line(y, 'axis');
-  const legend: LegendEntry[] = (Object.keys(KINDS) as Kind[]).filter(k => tasks.some(t => t.children.some(c => c.kind === k))).map(k => ({ chip: KINDS[k][0], text: `${k[0].toUpperCase()}${k.slice(1)}: ${KINDS[k][2]}` }));
-  if (tasks.some(isFocal)) legend.push({ box: 'full', focal: true, text: 'Most important task' });
+  const legend: LegendEntry[] = (Object.keys(KINDS) as Kind[]).filter(k => tasks.some(t => t.children.some(c => c.kind === k))).map(k => ({ chip: KINDS[k][0], text: word(style, KINDS[k][2]) }));
+  if (tasks.some(isFocal)) legend.push({ box: 'full', focal: true, text: word(style, 'Most important task') });
   return { marks, area: { x: left, y: 0, w: right - left, h: y }, legend, notes };
 }

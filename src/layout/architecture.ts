@@ -3,6 +3,7 @@ import type { Box, BoxRole, Data, LineRole, Mark } from '../scene.ts';
 import { lineHeight, nodeSize, type Style } from '../style.ts';
 import { isFocal, items, KINDS, kindTag, labelMark, textMark, within, type Drawing, type LegendEntry } from './common.ts';
 import { layoutPage, type Graph } from './graph.ts';
+import { word } from '../words.ts';
 
 const AREAS = ['zone', 'admin', 'network'];
 
@@ -41,17 +42,17 @@ export function architecture(m: Model, style: Style): Drawing {
       ...(contained ? { data: { role: 'bounds' }, group: { 'node-id': x.id!, kind, ...parent(x), ...(x.kind === 'endpoint' ? { target: x.props.for } : {}) } } : {}) }); });
 
   const legend: LegendEntry[] = [], plain = nodes.filter(x => !isFocal(x) && !x.flags.has('optional')), used = (k: string) => arrows.some(l => !isFocal(l) && role(l) === k);
-  if (nodes.some(isFocal)) legend.push({ box: 'service', focal: true, text: 'Most important' });
-  if (!style.node.tags) for (const [k, [, text]] of Object.entries(KINDS)) if (plain.some(x => x.kind === k)) legend.push({ box: k as BoxRole, text });
-  if (nodes.some(x => x.flags.has('optional') && !isFocal(x))) legend.push({ box: 'service', optional: true, text: 'Optional' });
-  if (areas.some(a => a.kind === 'admin')) legend.push({ box: 'admin', text: 'Administrative area' });
-  if (areas.some(a => a.kind === 'network')) legend.push({ box: 'network', text: 'Network' });
-  if (arrows.some(isFocal) && !nodes.some(isFocal)) legend.push({ line: 'flow', focal: true, text: 'Most important' });
+  if (nodes.some(isFocal)) legend.push({ box: 'service', focal: true, text: word(style, 'Most important') });
+  if (!style.node.tags) for (const [k, [, text]] of Object.entries(KINDS)) if (plain.some(x => x.kind === k)) legend.push({ box: k as BoxRole, text: word(style, text) });
+  if (nodes.some(x => x.flags.has('optional') && !isFocal(x))) legend.push({ box: 'service', optional: true, text: word(style, 'Optional') });
+  if (areas.some(a => a.kind === 'admin')) legend.push({ box: 'admin', text: word(style, 'Administrative area') });
+  if (areas.some(a => a.kind === 'network')) legend.push({ box: 'network', text: word(style, 'Network') });
+  if (arrows.some(isFocal) && !nodes.some(isFocal)) legend.push({ line: 'flow', focal: true, text: word(style, 'Most important') });
   // A dashed or dotted arrow has a meaning only if the reader knows the solid one.
-  if (used('flow') && (used('return') || used('async'))) legend.push({ line: 'flow', text: 'Call' });
-  if (used('return')) legend.push({ line: 'return', text: 'Return' });
-  if (used('async')) legend.push({ line: 'async', text: 'Event' });
-  if (endpoints.length) legend.push({ line: 'private', text: 'Private link' });
-  if (g.peerings.length) legend.push({ line: 'peering', text: 'Peering' });
+  if (used('flow') && (used('return') || used('async'))) legend.push({ line: 'flow', text: word(style, 'Call') });
+  if (used('return')) legend.push({ line: 'return', text: word(style, 'Return') });
+  if (used('async')) legend.push({ line: 'async', text: word(style, 'Event') });
+  if (endpoints.length) legend.push({ line: 'private', text: word(style, 'Private link') });
+  if (g.peerings.length) legend.push({ line: 'peering', text: word(style, 'Peering') });
   return { marks, area: p.area, legend, crowded: p.crowded, data: contained ? { grammar: 'architecture-containment' } : undefined };
 }

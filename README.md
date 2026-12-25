@@ -2,7 +2,7 @@
 
 `ddc` makes a diagram from a short text file. The same text always gives the same drawing.
 
-```
+```ddc
 architecture "Payments"
 about "A web client pays through one service."
 
@@ -14,11 +14,13 @@ web -> pay "HTTPS"
 pay -> db "WRITE"
 ```
 
+![A web client pays through one service.](docs/payments.svg)
+
 The text says what the diagram means. It has no colours, sizes or positions. A separate [style](docs/STYLES.md) controls the look. See the [gallery](docs/gallery/README.md) for the drawings in each style, or [try it in your browser](https://thomasrohde.github.io/ddc/).
 
-![The architecture example in the editorial style](docs/gallery/editorial/architecture.svg)
+A larger example, in the `signal` style:
 
-![The same file in the signal style](docs/gallery/signal/architecture.svg)
+![An architecture diagram in the signal style](docs/gallery/signal/architecture.svg)
 
 ## Use
 
@@ -47,6 +49,40 @@ The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for w
 
 `dist/ddc.mjs` in the package is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node.
 
+## Use in a Markdown file
+
+Write the text of a diagram in a Markdown file, and `ddc README.md` puts the drawing below it. Run it again after a change. The drawing at the top of this page is made in this way.
+
+Use a fence that starts with ` ```ddc ` if the reader must see the text, or a comment if the reader must see only the drawing:
+
+```markdown
+<!-- ddc
+sequence "Login"
+about "A user signs in."
+
+input user "User"
+service app "App"
+
+user -> app "Password"
+app -> user "Session" return
+-->
+```
+
+The drawing is an SVG file with its fonts in it, so it looks the same on GitHub as on your computer. `ddc help markdown` tells more.
+
+## Draw many files
+
+```sh
+ddc docs                          # all .dd files and Markdown files in the folder
+ddc a.dd b.dd -o drawings -f png  # in a different folder, as pictures
+ddc docs --watch                  # again, each time that you save a file
+ddc check docs                    # only finds the errors
+```
+
+A PNG picture needs one more package: `npm install -g @resvg/resvg-js`. All other formats work without it.
+
+`--embed-fonts` puts the fonts in an SVG or HTML file. Without it, the file gets the fonts from the web.
+
 ## Use with an agent
 
 An agent needs only the command. Install it, and give the agent this instruction:
@@ -61,7 +97,7 @@ The help has levels, so that the agent reads only what it needs:
 | `ddc help types` | One line for each diagram type |
 | `ddc help sequence` | The lines, the limits and an example of one type |
 | `ddc example sequence` | Only the example, to start a file |
-| `ddc help language`, `icons`, `styles`, `json` | More about one subject |
+| `ddc help language`, `icons`, `styles`, `markdown`, `json` | More about one subject |
 | `ddc help all` | All the pages. This is long. |
 
 Each error names the help page that applies. `--json` gives the result as one JSON object, and `ddc help json` describes it.
@@ -94,6 +130,10 @@ const result = compile(text, { style: 'signal' });
 if (result.ok) console.log(result.svg); // also result.html, and result.pptx() for the bytes of a PowerPoint file
 else console.log(result.errors); // [{ line, msg }]
 ```
+
+`style` can also be a small change, as in a [style file](docs/STYLES.md): `{ extends: 'signal', palette: { accent: '#005f73' } }`.
+
+Two more functions need Node and do not work in a browser. `embedFonts(result.svg).text` from `diagram-design-compiler/fonts` puts the fonts in the drawing. `await toPng(result.svg)` from `diagram-design-compiler/png` makes a picture, if `@resvg/resvg-js` is installed.
 
 ## Types
 

@@ -3,6 +3,7 @@ import type { Item, Model } from '../language/check.ts';
 import { overlaps, snap, type Box, type Mark, type Path, type Pt } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 /** A footprint on the plate, with round corners of radius `r`. */
 export type Foot = { x0: number; y0: number; x1: number; y1: number; r: number };
@@ -126,7 +127,7 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
   if (unit) for (const [n, a, b, dir] of [[W, iso(0, plate.y1 + 12, 0), iso(plate.x1, plate.y1 + 12, 0), -1], [D, iso(plate.x1 + 12, 0, 0), iso(plate.x1 + 12, plate.y1, 0), 1]] as const) {
     const t = `${n} ${unit}`, w = textWidth(style, 'sub', t), lh = style.text.sub.size + 2, x = (a.x + b.x) / 2 + dir * 8, y = (a.y + b.y) / 2 + 4, tick = (p: Pt): Path => [M({ x: p.x - dir * 6, y: p.y - 3 }), L({ x: p.x + dir * 6, y: p.y + 3 })];
     names.push({ x: dir < 0 ? x - w : x, y, w, h: lh }); ground.push({ t: 'area', role: 'edge', path: [M(a), L(b), ...tick(a), ...tick(b)] }, textMark('sub', t, x, middle(style, 'sub', y, lh), { anchor: dir < 0 ? 'end' : 'start' })); }
-  const wide = new Set(items(m, 'wall').map(w => { const [a, b] = w.props.size ?? [w.props.to[0] - w.props.at[0], w.props.to[1] - w.props.at[1]]; return r2(Math.min(Math.abs(a), Math.abs(b))); })), wall = unit && wide.size === 1 && [...wide][0] ? `${items(m, 'wall').length === 1 ? 'Wall' : 'Walls'} ${[...wide][0]} ${unit}` : ''; let named = false;
+  const wide = new Set(items(m, 'wall').map(w => { const [a, b] = w.props.size ?? [w.props.to[0] - w.props.at[0], w.props.to[1] - w.props.at[1]]; return r2(Math.min(Math.abs(a), Math.abs(b))); })), wall = unit && wide.size === 1 && [...wide][0] ? word(style, items(m, 'wall').length === 1 ? 'Wall {size}' : 'Walls {size}', `${[...wide][0]} ${unit}`) : ''; let named = false;
   if (wall && solids.filter(s => s.kind === 'wall').length === 1) solids.push({ ...solids.find(s => s.kind === 'wall')!, label: wall });
   for (const s of solids) if (s.label) { const f = s.foot, c = iso((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, s.z + s.h), role = 'sub', full = s.size ? `${s.label} ${s.size}` : s.label, lh = style.text[role].size + 2, half = Math.min(f.x1 - f.x0, f.y1 - f.y0) / 2;
     const fits = (t: string) => textWidth(style, role, t) / 4 + style.text[role].size * 0.36 + 4.5 <= half, own = cover(s), put = (t: string, x: number, y: number) => { names.push({ x: x - textWidth(style, role, t) / 2, y, w: textWidth(style, role, t), h: lh }); ground.push(textMark(role, t, x, middle(style, role, y, lh), { anchor: 'middle' })); };
@@ -147,8 +148,8 @@ function plan(m: Model, style: Style, turn: number): { drawing: Drawing; hides: 
     if (spot) { spot.lines.forEach((t, i) => put(t, spot.x, spot.y + i * lh)); if (s.size && !spot.lines.join(' ').includes(s.size)) away(); } else if (fits(s.label)) put(s.label, c.x, c.y - lh / 2); else warnings.push(`There is no space for the name "${s.label}" in the drawing. Move the item, use a shorter name, or put the name in the text of its room.`); }
 
   const boxes = [...solids.map(cover), ...tags.map(t => t.best.box), ...names, slab], x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y)), area = { x, y, w: Math.max(...boxes.map(b => b.x + b.w)) - x, h: Math.max(...boxes.map(b => b.y + b.h)) - y };
-  const legend: LegendEntry[] = []; const hot = places.find(p => isFocal(p.x)); if (hot) legend.push({ area: hot.roof ? 'right' : 'floor', focal: true, keep: true, text: hot.x.props.why ? `${hot.x.args[0]}: ${hot.x.props.why}` : hot.roof ? 'Most important building' : 'Most important room' });
-  if (items(m, 'road').length) legend.push({ area: 'road', text: 'Road' }); if (wall && !named) legend.push({ plain: true, text: wall });
+  const legend: LegendEntry[] = []; const hot = places.find(p => isFocal(p.x)); if (hot) legend.push({ area: hot.roof ? 'right' : 'floor', focal: true, keep: true, text: hot.x.props.why ? `${hot.x.args[0]}: ${hot.x.props.why}` : hot.roof ? word(style, 'Most important building') : word(style, 'Most important room') });
+  if (items(m, 'road').length) legend.push({ area: 'road', text: word(style, 'Road') }); if (wall && !named) legend.push({ plain: true, text: wall });
   for (const t of beyond) legend.push({ plain: true, text: `${t} ${unit}` });
   const hides = places.filter(p => hidden(p.foot, p.z, solids) >= 0.7).map(p => p.x.args[0] as string);
   return { drawing: { marks: [{ t: 'group', data: { 'axo-plan': '' }, origin: { x: 0, y: 0 }, marks: ground }], area, legend, warnings, notes: hot ? [{ line: hot.x.line }] : [] }, hides };

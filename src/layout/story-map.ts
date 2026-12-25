@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
 import { textWidth, wrap, lineHeight, type Style } from '../style.ts';
 import { block, column, fit, items, tallest, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 const GAP = 24, PAD = 14;
 export function storyMap(m: Model, style: Style): Drawing {
@@ -16,8 +17,8 @@ export function storyMap(m: Model, style: Style): Drawing {
     const lists = activities.map(a => a.children.filter(c => c.kind === 'story' && c.props.in === r.id)), n = Math.max(1, ...lists.map(l => l.length)), h = n * (high + 8) - 8 + 2 * PAD, lh = lineHeight(style, 'lane');
     marks.push({ t: 'box', role: 'phase', box: { x: left, y, w: right - left, h } }, ...block(style, 'lane', labels[k], left + 14, y + (h - labels[k].length * lh) / 2));
     lists.forEach((l, i) => l.forEach((s, j) => { const t = fit(style, s.args[0], s.args[1], W); marks.push({ t: 'box', role: s.flags.has('risk') ? 'problem' : 'step', box: { x: x(i), y: y + PAD + j * (high + 8), w: W, h: high }, name: t.name, sub: t.sub, align: 'start' }); }));
-    y += h; if (k === 0 && releases.length > 1) { marks.push({ t: 'line', role: 'limit', focal: true, points: [{ x: left, y: y + th + 6 }, { x: right, y: y + th + 6 }] }, textMark('note', `The first release ends here`, right, y + 2 + th * 0.8, { anchor: 'end', focal: true })); y += th + 20; } else y += 12;
+    y += h; if (k === 0 && releases.length > 1) { marks.push({ t: 'line', role: 'limit', focal: true, points: [{ x: left, y: y + th + 6 }, { x: right, y: y + th + 6 }] }, textMark('note', word(style, 'The first release ends here'), right, y + 2 + th * 0.8, { anchor: 'end', focal: true })); y += th + 20; } else y += 12;
   });
-  const legend: LegendEntry[] = stories.some(s => s.flags.has('risk')) ? [{ box: 'problem', text: 'Highest risk' }] : [];
+  const legend: LegendEntry[] = stories.some(s => s.flags.has('risk')) ? [{ box: 'problem', text: word(style, 'Highest risk') }] : [];
   return { marks, area: { x: left, y: 0, w: right - left, h: y - 12 }, legend };
 }

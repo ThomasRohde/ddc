@@ -2,8 +2,9 @@ import type { Model } from '../language/check.ts';
 import { overlaps, snap, type Box, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
 import { items, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
-const W = 800, H = 432, R = 6, BANDS = ['Genesis', 'Custom-built', 'Product', 'Commodity'];
+const W = 800, H = 432, R = 6, BANDS = ['Genesis', 'Custom-built', 'Product', 'Commodity'] as const;
 const between = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 /** Break a name into lines of about the same length, so that no word is alone. */
 function even(style: Style, text: string, max: number): string[] {
@@ -14,11 +15,11 @@ function even(style: Style, text: string, max: number): string[] {
 
 export function wardley(m: Model, style: Style): Drawing {
   const list = items(m, 'component'), index = new Map(list.map((x, i) => [x.id!, i])), at = list.map((x): Pt => ({ x: Math.round(x.props.evolution * W), y: Math.round((1 - x.props.visible) * H) })), goal = list.map((x, i) => x.props.to === undefined ? null : { x: Math.round(x.props.to * W), y: at[i].y });
-  const side = snap(Math.max(...['Visible', 'to the user', 'Invisible'].map(t => textWidth(style, 'zone', t))) + 12), marks: Mark[] = [], line = (x1: number, y1: number, x2: number, y2: number, role: 'axis' | 'divider'): Mark => ({ t: 'line', role, points: [{ x: x1, y: y1 }, { x: x2, y: y2 }] }), pad = 24, lh = lineHeight(style, 'zone');
+  const side = snap(Math.max(...[word(style, 'Visible'), word(style, 'to the user'), word(style, 'Invisible')].map(t => textWidth(style, 'zone', t))) + 12), marks: Mark[] = [], line = (x1: number, y1: number, x2: number, y2: number, role: 'axis' | 'divider'): Mark => ({ t: 'line', role, points: [{ x: x1, y: y1 }, { x: x2, y: y2 }] }), pad = 24, lh = lineHeight(style, 'zone');
   for (const k of [1, 2, 3]) marks.push(line(k * W / 4, -pad, k * W / 4, H + pad, 'divider'));
   marks.push(line(-pad, -pad, -pad, H + pad, 'axis'), line(-pad, H + pad, W + pad, H + pad, 'axis'));
-  BANDS.forEach((t, k) => marks.push(textMark('zone', t, (k + 0.5) * W / 4, H + pad + 20, { anchor: 'middle' })));
-  marks.push(textMark('zone', 'Visible', -pad - 12, -pad + lh * 0.8, { anchor: 'end' }), textMark('zone', 'to the user', -pad - 12, -pad + lh * 1.9, { anchor: 'end' }), textMark('zone', 'Invisible', -pad - 12, H + pad, { anchor: 'end' }));
+  BANDS.forEach((t, k) => marks.push(textMark('zone', word(style, t), (k + 0.5) * W / 4, H + pad + 20, { anchor: 'middle' })));
+  marks.push(textMark('zone', word(style, 'Visible'), -pad - 12, -pad + lh * 0.8, { anchor: 'end' }), textMark('zone', word(style, 'to the user'), -pad - 12, -pad + lh * 1.9, { anchor: 'end' }), textMark('zone', word(style, 'Invisible'), -pad - 12, H + pad, { anchor: 'end' }));
   // A line here can slope, because the position of a component has a meaning.
   const cut = (a: Pt, b: Pt): [Pt, Pt] => { const t = R / Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), r = (p: Pt) => ({ x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 }); return [r(between(a, b, t)), r(between(b, a, t))]; };
   const links = m.links.map(l => cut(at[index.get(l.from)!], at[index.get(l.to)!])), moves = goal.flatMap((g, i): [Pt, Pt][] => g ? [[{ x: at[i].x + R, y: at[i].y }, g]] : []);
@@ -37,6 +38,6 @@ export function wardley(m: Model, style: Style): Drawing {
     // The area behind the name hides a line that goes through it.
     text[i].name.forEach((t, k) => { marks.push(textMark('category', t, x, Math.round(y + nh * 0.78), { anchor, mask: { ...b, y: b.y + k * nh, h: nh } })); y += nh; }); for (const t of text[i].sub) { marks.push(textMark('sub', t, x, Math.round(y + sh * 0.78), { anchor })); y += sh; } });
   at.forEach((p, i) => marks.push({ t: 'circle', role: 'component', at: p, r: R, focal: !!goal[i] }));
-  const legend: LegendEntry[] = []; if (links.length) legend.push({ line: 'flow', bare: true, text: 'Needs' }); if (moves.length) legend.push({ line: 'return', focal: true, text: 'Moves to' });
+  const legend: LegendEntry[] = []; if (links.length) legend.push({ line: 'flow', bare: true, text: word(style, 'Needs') }); if (moves.length) legend.push({ line: 'return', focal: true, text: word(style, 'Moves to') });
   const top = Math.min(-pad, ...pick.map(b => b.y)); return { marks, area: { x: -pad - side, y: top, w: W + 2 * pad + side, h: H + pad + 24 - top }, legend };
 }

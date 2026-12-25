@@ -1,5 +1,17 @@
 # Changes
 
+## 0.4.0
+
+This version is for daily work. All drawings are the same as in 0.3.0.
+
+- **Markdown**: `ddc README.md` finds the diagrams in a Markdown file, and puts each drawing below its text. Run it again after a change. See `ddc help markdown`.
+- **Many files**: `ddc docs` draws a folder, and `ddc a.dd b.dd -o drawings` puts the drawings in a different folder. `--format` selects SVG, HTML, PowerPoint or PNG. `ddc check` also reads folders and Markdown files.
+- **`--watch`** draws again each time that you save a file.
+- **`--embed-fonts`** puts the fonts in the SVG or HTML file, so that it looks the same everywhere. A drawing for Markdown always has them.
+- **PNG**: `-o diagram.png` makes a picture, if the package `@resvg/resvg-js` is installed.
+- **Your own words**: `words` in a style changes the words of the program, such as those in the legend. `docs/danish.json` has all of them in Danish.
+- **Code**: `compile` accepts a small change of a style. `diagram-design-compiler/fonts` has `embedFonts`, and `diagram-design-compiler/png` has `toPng`.
+
 ## 0.3.0
 
 This version is about reliability and speed. Some flowcharts, swimlanes and sequences look a little different.

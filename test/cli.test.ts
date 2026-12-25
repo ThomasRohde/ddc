@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,7 +36,7 @@ test('uses a style from a JSON file', () => {
   assert.equal(ddc(['examples/architecture.dd', '-s', at('s.json'), '-o', at('c.svg')]).status, 0); assert.match(fs.readFileSync(at('c.svg'), 'utf8'), /#005f73/);
 });
 test('wrong use gives exit code 2', () => {
-  for (const args of [['none.dd'], ['examples/gantt.dd', '-s', 'nice'], ['examples/gantt.dd', '-o', at('a.png')], ['--no']]) assert.equal(ddc(args).status, 2, args.join(' '));
+  for (const args of [['none.dd'], ['examples/gantt.dd', '-s', 'nice'], ['examples/gantt.dd', '-o', at('a.txt')], ['examples/gantt.dd', 'examples/tree.dd', '-o', at('two.svg')], ['examples/gantt.dd', '-f', 'gif'], ['-', '--watch'], ['README.md', '-f', 'pptx'], ['--no']]) assert.equal(ddc(args).status, 2, args.join(' '));
 });
 test('the help goes from the first page to each type', () => {
   const main = ddc([]); assert.equal(main.status, 0); assert.match(main.stdout, /ddc help types/); assert.equal(ddc(['--help']).stdout, main.stdout);
@@ -46,7 +46,7 @@ test('the help goes from the first page to each type', () => {
   for (const p of ['language', 'styles', 'json', 'all']) assert.equal(ddc(['help', p]).status, 0, p);
 });
 test('each help page stays short', () => {
-  assert.ok(page()!.length < 2000); assert.ok(page('types')!.length < 6000);
+  assert.ok(page()!.length < 2600); assert.ok(page('types')!.length < 6000);
   for (const t of Object.keys(TYPES)) assert.ok(page(t)!.length < 3500, `${t}: ${page(t)!.length}`);
 });
 test('an example is a correct file to start from', () => {
@@ -76,4 +76,30 @@ test('wrong use tells you what to do next', () => {
   for (const [args, want] of [[['chek', 'a.dd'], /Did you mean "check"/], [['gantt'], /ddc help gantt/], [['help', 'sequnce'], /Did you mean "sequence"/], [['example', 'gant'], /Did you mean "gantt"/], [['examples/gantt.dd', '--json', '-o', '-'], /-o diagram\.svg/], [['check', '-o', 'x.svg', 'a.dd'], /does not use --out/]] as [string[], RegExp][]) {
     const r = ddc(args); assert.equal(r.status, 2, args.join(' ')); assert.match(r.stdout + r.stderr, want);
   }
+});
+
+test('draws a folder and many files, also into a different folder', () => {
+  const dir = at('many'); fs.mkdirSync(path.join(dir, 'in/node_modules'), { recursive: true }); const put = (f: string, text: string) => fs.writeFileSync(path.join(dir, f), text), has = (f: string) => fs.existsSync(path.join(dir, f));
+  put('a.dd', EXAMPLES.gantt); put('in/b.dd', EXAMPLES.tree); put('in/node_modules/c.dd', 'x'); put('in/plain.md', '# No diagram\n');
+  const r = ddc([dir, '--json']), j = JSON.parse(r.stdout); assert.equal(r.status, 0, r.stderr); assert.equal(j.outputs.length, 2); assert.ok(has('a.svg') && has('in/b.svg'));
+  assert.equal(ddc([dir, '-o', path.join(dir, 'out'), '-f', 'pptx']).status, 0); assert.ok(has('out/a.pptx') && has('out/in/b.pptx'));
+  put('in/a.dd', EXAMPLES.gantt); const two = ddc([path.join(dir, 'a.dd'), path.join(dir, 'in/a.dd'), '-o', path.join(dir, 'out')]); assert.equal(two.status, 2); assert.match(two.stderr, /both make/);
+  put('in/bad.dd', 'x'); const bad = ddc([dir, '--json']); assert.equal(bad.status, 1); assert.equal(JSON.parse(bad.stdout).outputs.length, 3, 'the correct files are drawn'); assert.equal(ddc(['check', dir]).status, 1);
+  assert.equal(ddc([path.join(dir, 'a.dd'), '-o', path.join(dir, 'a.png')]).status, 0); assert.equal(fs.readFileSync(path.join(dir, 'a.png')).toString('latin1', 1, 4), 'PNG');
+});
+test('draws the diagrams of a Markdown file, and keeps the files of the author', () => {
+  const dir = at('md'), file = path.join(dir, 'Notes.md'), read = () => fs.readFileSync(file, 'utf8'); fs.mkdirSync(dir);
+  fs.writeFileSync(path.join(dir, 'photo.svg'), '<svg>my own</svg>'); fs.writeFileSync(path.join(dir, 'notes-the-plan.svg'), '<svg>my own</svg>');
+  fs.writeFileSync(file, `<!-- ddc\n${EXAMPLES.gantt.replace(/^gantt ".*"/, 'gantt "The plan"')}-->\n![mine](photo.svg)\n\n\`\`\`ddc\ntree "x"\nnod\n\`\`\`\n`);
+  const r = ddc([file]); assert.equal(r.status, 1); assert.match(r.stderr, new RegExp(`Notes\\.md:${read().split('\n').indexOf('nod') + 1}: `)); assert.match(read(), /-->\n\n!\[[^\]]+\]\(notes-the-plan-2\.svg\)\n\n!\[mine\]\(photo\.svg\)/);
+  for (const f of ['photo.svg', 'notes-the-plan.svg']) assert.equal(fs.readFileSync(path.join(dir, f), 'utf8'), '<svg>my own</svg>');
+  assert.match(fs.readFileSync(path.join(dir, 'notes-the-plan-2.svg'), 'utf8'), /@font-face/); const once = read(); ddc([file]); assert.equal(read(), once);
+  // The author can give the image a different name, and can change the title.
+  fs.renameSync(path.join(dir, 'notes-the-plan-2.svg'), path.join(dir, 'p.svg')); fs.writeFileSync(file, once.replace('notes-the-plan-2.svg', 'p.svg').replace('"The plan"', '"A new plan"')); const next = read(); ddc([file]); assert.equal(read(), next); assert.match(fs.readFileSync(path.join(dir, 'p.svg'), 'utf8'), /A new plan/);
+  assert.equal(ddc(['README.md', '--json', 'none.md']).status, 2); assert.match(ddc([path.join(root, 'CHANGELOG.md')]).stderr, /has no diagram/);
+});
+test('--watch draws again after a change, and continues after an error', async () => {
+  const file = at('watch.dd'), svg = at('watch.svg'); fs.writeFileSync(file, EXAMPLES.gantt); const p = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(root, 'src/cli.ts'), file, '--watch'], { cwd: root }); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
+  const until = async (ok: () => boolean) => { for (let i = 0; i < 200 && !ok(); i++) await new Promise(r => setTimeout(r, 50)); assert.ok(ok(), out); };
+  try { await until(() => out.includes('Waiting')); fs.writeFileSync(file, 'broken text\n'); await until(() => /watch\.dd:1: /.test(out)); fs.writeFileSync(file, EXAMPLES.tree); await until(() => fs.readFileSync(svg, 'utf8').includes(EXAMPLES.tree.match(/"(.*?)"/)![1])); } finally { p.kill(); }
 });

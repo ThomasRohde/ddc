@@ -2,6 +2,7 @@ import type { Model } from '../language/check.ts';
 import type { BoxRole, Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, narrow, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { word } from '../words.ts';
 
 /** 1234567.5 becomes "1,234,567.5". */
 export const number = (v: number) => { const [i, f] = String(Math.abs(v)).split('.'); return i.replace(/\B(?=(\d{3})+$)/g, ',') + (f ? '.' + f : ''); };
@@ -28,10 +29,10 @@ export function waterfall(m: Model, style: Style): Drawing {
     // The area behind the value hides a grid line that is at the same height.
     marks.push(textMark('value', label, x(i) + w / 2, y, { anchor: 'middle', focal, mask: { x: x(i) + (w - tw) / 2, y: Math.round(y - size * 0.8) - 1, w: tw, h: Math.round(size * 0.8) + 4 } }));
     const name = wrap(style, 'category', b.args[0], pitch - 8); lines = Math.max(lines, name.length); name.forEach((t, j) => marks.push(textMark('category', t, x(i) + w / 2, H + 12 + Math.round((j + 0.8) * lineHeight(style, 'category')), { anchor: 'middle', focal }))); });
-  const legend: LegendEntry[] = [{ box: 'total', text: 'Total' }];
-  if (bars.some(b => b.kind === 'change' && b.args[1] > 0 && !isFocal(b))) legend.push({ box: 'increase', text: 'Increase' });
-  if (bars.some(b => b.kind === 'change' && b.args[1] < 0 && !isFocal(b))) legend.push({ box: 'decrease', text: 'Decrease' });
-  const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: 'Most important' });
+  const legend: LegendEntry[] = [{ box: 'total', text: word(style, 'Total') }];
+  if (bars.some(b => b.kind === 'change' && b.args[1] > 0 && !isFocal(b))) legend.push({ box: 'increase', text: word(style, 'Increase') });
+  if (bars.some(b => b.kind === 'change' && b.args[1] < 0 && !isFocal(b))) legend.push({ box: 'decrease', text: word(style, 'Decrease') });
+  const f = bars.find(isFocal); if (f) legend.push({ box: 'increase', focal: true, text: word(style, 'Most important') });
   const head = 28 + Math.ceil(style.text.category.size);
   return { marks, area: { x: -left, y: -head, w: left + W, h: head + H + 16 + Math.ceil(lines * lineHeight(style, 'category')) }, legend, notes };
 }

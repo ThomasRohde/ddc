@@ -4,10 +4,11 @@ import { lineHeight, textWidth, type Style } from '../style.ts';
 import { isFocal, items, labelMark, middle, END_SIZE, lineEnd, textMark, type Drawing, type LegendEntry, type LineEnd } from './common.ts';
 import { acyclic, layoutGraph, type Graph, type GraphEdge } from './graph.ts';
 import type { Port } from './route.ts';
+import { word, type Word } from '../words.ts';
 
 const PAD = 12;
 /** The look of each relation: the line, the symbol at its start or its end, and the text in the legend. */
-const RELATIONS: Record<string, { line: LineRole; start?: LineEnd; end?: LineEnd; text: string }> = {
+const RELATIONS: Record<string, { line: LineRole; start?: LineEnd; end?: LineEnd; text: Word }> = {
   extends: { line: 'flow', end: 'triangle', text: 'Is a kind of' }, implements: { line: 'return', end: 'triangle', text: 'Implements' }, owns: { line: 'flow', start: 'diamondFull', text: 'Owns' },
   has: { line: 'flow', start: 'diamond', text: 'Has' }, uses: { line: 'async', text: 'Uses' }, knows: { line: 'flow', text: 'Knows' } };
 
@@ -35,7 +36,7 @@ export function umlClass(m: Model, style: Style): Drawing {
     if (k) marks.push(textMark('chip', k, cx, middle(style, 'chip', b.y + 5, th), { anchor: 'middle', in: into }));
     marks.push(textMark('name', x.args[0], cx, middle(style, 'name', b.y + (k ? th : 0), q.head - (k ? th : 0)), { anchor: 'middle', in: into }));
     let y = b.y + q.head; for (const lines of q.groups) { marks.push(rule(y)); y += 4; for (const t of lines) { marks.push(textMark('sub', t, b.x + PAD, middle(style, 'sub', y, ROW))); y += ROW; } y += 4; } });
-  const legend: LegendEntry[] = Object.entries(RELATIONS).filter(([k]) => m.links.some(l => l.args[0] === k)).map(([, r]) => ({ line: r.line, end: r.start ?? r.end, text: r.text }));
-  if (list.some(isFocal)) legend.unshift({ box: 'header', focal: true, text: 'Most important' });
+  const legend: LegendEntry[] = Object.entries(RELATIONS).filter(([k]) => m.links.some(l => l.args[0] === k)).map(([, r]) => ({ line: r.line, end: r.start ?? r.end, text: word(style, r.text) }));
+  if (list.some(isFocal)) legend.unshift({ box: 'header', focal: true, text: word(style, 'Most important') });
   return { marks, area: p.area, legend, crowded: p.crowded, notes: list.map((x, i) => ({ line: x.line, at: p.nodes[i] })) };
 }

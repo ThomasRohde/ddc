@@ -3,6 +3,7 @@ import type { Item, Model } from '../language/check.ts';
 import { move, near, snap, type AreaRole, type Box, type BoxRole, type Data, type LineRole, type Mark, type Pt, type Scene, type TextRole } from '../scene.ts';
 import { lineHeight, tagSize, textLength, textWidth, wrap, type Style } from '../style.ts';
 import { symbol } from './symbol.ts';
+import { word } from '../words.ts';
 
 export type Layout = (model: Model, style: Style) => Drawing;
 /** Marks at any position, and the area that they use. `finish` adds the legend and the margins. */
@@ -22,7 +23,11 @@ export const textMark = (role: TextRole, text: string, x: number, y: number, mor
 export const labelMark = (s: Style, role: TextRole, text: string, b: Box, focal?: boolean, on?: BoxRole[]): Mark => role === 'label' && b.h > s.text.label.size * 2 ? { t: 'group', data: {}, marks: labelLines(s, text).map((t, i) => { const half = b.h / 2; return textMark(role, t, b.x + b.w / 2, middle(s, role, b.y + i * half + (i ? -1 : 1), half), { anchor: 'middle', mask: { ...b, y: b.y + i * half, h: half }, focal, on }); }) } : textMark(role, text, b.x + b.w / 2, middle(s, role, b.y, b.h), { anchor: 'middle', mask: b, focal, on });
 const DAY = 86400000;
 /** Dates as numbers of days. They do not use the time zone or the locale of the computer. */
-export const DATES = { MONTHS: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], day: (s: string) => Date.parse(s + 'T00:00:00Z') / DAY, of: (d: number) => new Date(d * DAY), first: (y: number, m: number) => Date.UTC(y, m, 1) / DAY };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+export const month = (s: Style, m: number) => word(s, MONTHS[m]);
+/** A day of a year, such as 4 Jan. */
+export const dayMonth = (s: Style, d: Date) => word(s, '{day} {month}', d.getUTCDate(), month(s, d.getUTCMonth()));
+export const DATES = { day: (s: string) => Date.parse(s + 'T00:00:00Z') / DAY, of: (d: number) => new Date(d * DAY), first: (y: number, m: number) => Date.UTC(y, m, 1) / DAY };
 export const isFocal = (x: { flags: Set<string> }) => x.flags.has('focal');
 /** The second text of an item, with the reason of its focus. For a box that has space for the two. */
 export const detail = (x: Item): string => [x.args[1], x.props.why].filter(Boolean).join('. ');
@@ -32,7 +37,7 @@ export const within = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w 
 
 /** The kinds of nodes: the tag in the node, and the text in the legend. */
 export const KINDS = { input: ['CLIENT', 'User or client'], service: ['SERVICE', 'Service'], store: ['DATA', 'Data'], external: ['EXTERNAL', 'External system'], security: ['SECURITY', 'Security'], managed: ['CLOUD', 'Cloud service'], endpoint: ['ENDPOINT', 'Private endpoint'] } as const;
-export const kindTag = (s: Style, kind: string) => s.node.tags ? KINDS[kind as keyof typeof KINDS][0] : undefined;
+export const kindTag = (s: Style, kind: string) => s.node.tags ? word(s, KINDS[kind as keyof typeof KINDS][0]) : undefined;
 
 /** Wide boxes below a drawing, for the services that all its parts use. */
 export function bands(style: Style, list: Item[], x: number, y: number, w: number): { marks: Mark[]; h: number } {
@@ -46,7 +51,7 @@ export function finish(d: Drawing, style: Style, withLegend: boolean): Scene {
   const dx = MARGIN + near((inner - d.area.w) / 2) - near(d.area.x), dy = MARGIN - near(d.area.y), width = inner + 2 * MARGIN; let height = snap(d.area.h) + 2 * MARGIN;
   const marks = d.marks.map(m => move(m, dx, dy));
   if (legend) {
-    const title = d.legendTitle ?? 'Legend', out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', title) + 28), key = 28; let x = left, y = height + 16;
+    const title = d.legendTitle ?? word(style, 'Legend'), out: Mark[] = [], lh = snap(lineHeight(style, 'legend') + 8), left = MARGIN + near(textWidth(style, 'legendTitle', title) + 28), key = 28; let x = left, y = height + 16;
     out.push({ t: 'line', role: 'rule', points: [{ x: MARGIN, y: height }, { x: width - MARGIN, y: height }] }, textMark('legendTitle', title, MARGIN, middle(style, 'legendTitle', y, 12)));
     // The rows get almost the same length, so that no entry is alone on the last row.
     const pre = (e: LegendEntry) => 'plain' in e ? 0 : 'steps' in e ? textLength(style, 'legend', e.low) + 8 + e.steps.length * 20 + 8 : key + 8, size = (e: LegendEntry) => pre(e) + textLength(style, 'legend', e.text), rows = (max: number) => { let n = 1, x = 0; for (const e of d.legend) { if (x && x + size(e) > max) { n++; x = 0; } x += snap(size(e) + 24); } return n; };

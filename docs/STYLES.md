@@ -31,6 +31,16 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 
 `ddc` examines the style first. An unknown name, a wrong colour and text that is too weak to read are errors.
 
+## Your own words
+
+The program writes some words in a drawing, such as "Most important" in the legend or "Jan" on a time scale. `words` changes them:
+
+```json
+{ "extends": "signal", "words": { "Legend": "Forklaring", "Most important": "Vigtigst", "{day} {month}": "{day}. {month}" } }
+```
+
+A name in braces is a place for a number or a name. Keep it, but you can move it. `ddc styles words` shows all the words. [danish.json](danish.json) has all of them in Danish: use it with `--style docs/danish.json`, or copy its `words` to your own style.
+
 ## Parts
 
 | Part | Controls |
@@ -40,6 +50,7 @@ Write a JSON file. `extends` names the style that you start from. Then write onl
 | `officeFonts` | One font for each of `title`, `sans` and `mono` in a PowerPoint file. PowerPoint cannot load web fonts, so use fonts that your readers have. |
 | `em` | Average width of a character for each font, in em. Change it if your font is wide or narrow. |
 | `webFonts` | Address of the web fonts for HTML pages. It can be empty. |
+| `words` | Your own words in place of the words of the program. See below. |
 | `background` | `plain`, `grid` or `dots`. |
 | `text` | Font, size, weight, tracking, capitals and colour of each text role. `note` is the reason for the focus. |
 | `boxes` | Fill, stroke, width, dash, radius and shape of each box role. In a chart, `deep` is the fill of the highest value: the same colour as `fill`, with a different opacity. `focal` is the look of the most important one. |

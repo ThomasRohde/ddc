@@ -9,7 +9,7 @@ export const editorial: Style = {
   palette: { paper: '#f5f5f5', surface: '#ffffff', ink: '#2d3142', muted: '#4f5d75', soft: '#5a6580', accent: '#bf4520', link: '#2e5aa8' },
   fonts: { title: "'Instrument Serif', serif", sans: "'Geist', system-ui, sans-serif", mono: "'Geist Mono', ui-monospace, monospace" },
   officeFonts: { title: 'Georgia', sans: 'Arial', mono: 'Consolas' }, em: { title: 0.45, sans: 0.6, mono: 0.62 },
-  webFonts: GOOGLE, background: 'plain',
+  webFonts: GOOGLE, background: 'plain', words: {},
   text: {
     title: { font: 'title', size: 32, tracking: -0.02, color: 'ink' }, eyebrow: { font: 'mono', size: 10.5, weight: 500, tracking: 0.18, upper: true, color: 'muted' },
     name: { font: 'sans', size: 13, weight: 600, color: 'ink' }, sub: { font: 'mono', size: 10, color: 'muted' },

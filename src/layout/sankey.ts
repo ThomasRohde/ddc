@@ -3,6 +3,7 @@ import { near, overlaps, type Box, type Mark, type Path } from '../scene.ts';
 import { lineHeight, textLength, textWidth, wrap, type Style } from '../style.ts';
 import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { number } from './waterfall.ts';
+import { word } from '../words.ts';
 
 const BAR = 12, PLOT = 408, THIN = 4;
 function orders(n: number): number[][] { if (!n) return [[]]; return orders(n - 1).flatMap(o => Array.from({ length: n }, (_, i) => [...o.slice(0, n - 1 - i), n - 1, ...o.slice(n - 1 - i)])); }
@@ -68,8 +69,8 @@ export function sankey(m: Model, style: Style): Drawing {
 
   const hot = flows.filter(f => isFocal(f.l) && !pass.has(f.from)).map(f => ({ ...f, to: f.l.to })), name = (id: string) => ordered.flat().find(x => x.id === id)!.args[0] as string, shared = hot.length ? ordered.flat().filter(x => hot.every(f => f.from === x.id || f.to === x.id)).map(x => x.id!) : [];
   // The name of the focal colour says which flow it is.
-  const title = hot.length === 1 ? `From ${name(hot[0].from)} to ${name(hot[0].to)}` : shared.length ? `${hot.every(f => f.from === shared[0]) ? 'From' : hot.every(f => f.to === shared[0]) ? 'To' : 'Through'} ${name(shared[0])}` : 'Most important flows';
-  const legend: LegendEntry[] = [{ area: 'ribbon', text: `${hot.length ? 'Other flows' : 'Flow'}, in ${unit}` }]; if (hot.length) legend.unshift({ area: 'ribbon', focal: true, keep: true, text: title });
+  const title = hot.length === 1 ? word(style, 'From {name} to {other}', name(hot[0].from), name(hot[0].to)) : shared.length ? word(style, hot.every(f => f.from === shared[0]) ? 'From {name}' : hot.every(f => f.to === shared[0]) ? 'To {name}' : 'Through {name}', name(shared[0])) : word(style, 'Most important flows');
+  const legend: LegendEntry[] = [{ area: 'ribbon', text: word(style, hot.length ? 'Other flows, in {unit}' : 'Flow, in {unit}', unit) }]; if (hot.length) legend.unshift({ area: 'ribbon', focal: true, keep: true, text: title });
   const notes: Drawing['notes'] = flows.filter(f => isFocal(f.l) && !pass.has(f.from)).map(f => { const h = f.v * k, x1 = X[from(f)] + BAR, w = X[from(f) + 1] - x1; return { line: f.l.line, at: { x: x1 + w / 2 - 50, y: Math.min(along(f, 0.35), along(f, 0.65)), w: 100, h: h + Math.abs(along(f, 0.65) - along(f, 0.35)) } }; });
   const thin = m.links.filter(l => l.args[0] * k < THIN).length, warnings = thin ? [`${thin} ${thin === 1 ? 'flow is' : 'flows are'} too thin to see well. Put small quantities together in one node, such as "Other".`] : [];
   return { marks, area: { x: -left, y: 0, w: left + X[last] + BAR + right, h: head + plot + 28 }, legend, warnings, notes };
