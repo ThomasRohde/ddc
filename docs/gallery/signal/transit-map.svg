@@ -44,8 +44,9 @@
 <text x="24" y="282" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">Legend</text>
 <circle cx="108" cy="278" r="6" fill="#ffffff" stroke="#0b6e8f" stroke-width="2"/>
 <text x="128" y="282" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Stop</text>
-<rect x="188" y="270" width="20" height="16" rx="4" fill="#e9edf6"/>
-<text x="198" y="281" fill="#3f4d6b" font-size="9.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">••</text>
+<path d="M 190 274 A 6 6 0 0 1 202 274 L 202 282 A 6 6 0 0 1 190 282 Z" fill="#ffffff" stroke="#0b6e8f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="196" cy="274" r="2" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
+<circle cx="196" cy="282" r="2" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1"/>
 <text x="216" y="282" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">The lines meet here</text>
 <rect x="368" y="274" width="16" height="8" rx="2" fill="#c81d4e"/>
 <text x="396" y="282" fill="#3f4d6b" font-size="11.5" font-family="'Geist', system-ui, sans-serif">Most important line</text>

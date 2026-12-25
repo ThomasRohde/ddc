@@ -2,7 +2,7 @@
 import type { Item, Model } from '../language/check.ts';
 import { near, snap, type BoxRole, type Mark, type Pt } from '../scene.ts';
 import { lineHeight, nodeSize, textWidth, wrap, type NodeText, type Style } from '../style.ts';
-import { block, detail, isFocal, items, type Drawing, type LegendEntry } from './common.ts';
+import { block, detail, isFocal, items, whyLine, type Drawing, type LegendEntry } from './common.ts';
 import { word } from '../words.ts';
 
 const GAP = 20, INDENT = 28, PAGE = 1080;
@@ -34,7 +34,7 @@ function hierarchy(tops: Item[], style: Style, look: (x: Item) => Look): { marks
     for (const n of all) for (const k of n.kids) { const x1 = n.x + W / 2, x2 = k.x + W / 2, y = k.y - 24;
       line(n.hang ? [{ x: n.x + INDENT / 2, y: n.y + n.h }, { x: n.x + INDENT / 2, y: k.y + k.h / 2 }, { x: k.x, y: k.y + k.h / 2 }] : Math.abs(x1 - x2) < 1 ? [{ x: x1, y: n.y + n.h }, { x: x1, y: k.y }] : [{ x: x1, y: n.y + n.h }, { x: x1, y }, { x: x2, y }, { x: x2, y: k.y }]); }
   }
-  for (const n of all) marks.push({ t: 'box', role: n.look.role, optional: n.look.optional, focal: isFocal(n.item), box: { x: n.x, y: n.y, w: W, h: n.h }, name: n.text.name, sub: n.text.sub, parts: n.text.parts, tag: n.look.tag });
+  for (const n of all) marks.push({ t: 'box', role: n.look.role, optional: n.look.optional, focal: isFocal(n.item), box: { x: n.x, y: n.y, w: W, h: n.h }, name: n.text.name, sub: n.text.sub, parts: n.text.parts, why: whyLine(n.item, n.text), tag: n.look.tag });
   return { marks, w: Math.max(...all.map(n => n.x)) + W - Math.min(...all.map(n => n.x)), h: Math.max(...all.map(n => n.y + n.h)) };
 }
 const left = (marks: Mark[]) => Math.min(...marks.flatMap(m => m.t === 'box' ? [m.box.x] : []));

@@ -10,7 +10,7 @@ host fw "Firewall" icon firewall
 host proxy "Web proxy" icon nginx focal
   on dmz "203.0.113.4"
   on app "10.0.1.4"
-host shop "Shop" "2 servers" icon server
+host shop "Shop" "Web pages" icon server
   on app "10.0.1.20"
 host api "Orders API" icon api
   on app "10.0.1.30"

@@ -1,11 +1,11 @@
 railroad "An arrow in ddc"
-about "The words of an arrow line in an architecture diagram."
+about "The words of an arrow line in an architecture diagram. The label is in quotation marks."
 
 name "id"
 token "->"
 name "id"
 optional
-  name "\"label\"" 
+  name "label"
 optional
   repeat
     choice

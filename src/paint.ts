@@ -70,7 +70,7 @@ export function toSvg(scene: Scene, style: Style, meta: Meta, embed = true): str
       let y = textMiddle(style, b, m) + down - total / 2 + (look.shape === 'cylinder' ? 4 : 0);
       if (sign) { const ink = c(look.name ?? style.text.name.color); s += `<path d="${path(sign.path)}"${attrs(sign.solid ? { fill: ink } : { fill: 'none', stroke: ink, 'stroke-width': sign.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })} aria-hidden="true"/>`; }
       for (const l of m.name) { s += text('name', l, x, Math.round(y + nh * 0.78), anchor, look.name); y += nh; } y += 5;
-      for (const l of sub) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, look.sub); y += sh; }
+      for (const [i, l] of sub.entries()) { s += text('sub', l, x, Math.round(y + sh * 0.78), anchor, i >= (m.why ?? Infinity) ? look.name ?? style.focal.text : look.sub); y += sh; }
       for (const { text: value, box: t } of corners(style, m)) { const chip = tagLook(style, m, look);
         s += shape(t, chip, Math.min(chip.radius ?? 0, t.h / 4), '', false) + text('chip', value, t.x + t.w / 2, Math.round((t.y + t.h / 2 + style.text.chip.size * 0.35) * 2) / 2, 'middle', chip.name); }
     }

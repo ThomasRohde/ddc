@@ -33,7 +33,7 @@ export function useCase(m: Model, style: Style): Drawing {
   // A line ends on the side of the ellipse, a little up or down in the direction of its other end, so that two lines do not end in the same point.
   const rim = (o: Pt, q: Pt): Pt => { const dx = q.x - o.x, dy = q.y - o.y; if (Math.abs(dx) < 1) return { x: o.x, y: o.y + Math.sign(dy) * H / 2 }; const t = Math.max(-0.5, Math.min(0.5, dy / Math.abs(dx) * 0.8)); return { x: Math.round((o.x + Math.sign(dx) * Math.sqrt(1 - t * t) * W / 2) * 10) / 10, y: Math.round((o.y + t * H / 2) * 10) / 10 }; };
   const wires = (p: Plan, seat: Map<string, Seat>): Wire[] => m.links.map(link => {
-    const to = center(p, link.to), s = seat.get(link.from); if (s) { const a = { x: s.x + (s.right ? -22 : 22), y: s.y - 4 }; return { link, a, b: rim(to, a) }; }
+    const to = center(p, link.to), s = seat.get(link.from); if (s) { const a = { x: s.x + (s.right ? -15 : 15), y: s.y - 7 }; return { link, a, b: rim(to, a) }; }
     const from = center(p, link.from), kind = link.flags.has('includes') ? 'includes' as const : 'extends' as const, a = rim(from, to), b = rim(to, from), size = labelSize(style, 'label', kinds[kind]);
     return { link, a, b, word: kind, label: { x: (a.x + b.x) / 2 - size.w / 2, y: (a.y + b.y) / 2 - size.h / 2, ...size } }; });
   const cost = (p: Plan): number => { const seat = seats(p), w = wires(p, seat); let sum = 0;
@@ -59,6 +59,6 @@ export function useCase(m: Model, style: Style): Drawing {
     marks.push({ t: 'circle', role: 'ring', at: { x, y: y - 23 }, r: 8 }, limb([0, -15], [0, 4]), limb([-13, -7], [13, -7]), limb([-11, 17], [0, 4], [11, 17]), ...block(style, 'category', man[i], x, y + 24, { anchor: 'middle' })); });
   const has = (k: string) => between.some(l => l.flags.has(k)), legend: LegendEntry[] = [{ line: 'flow', bare: true, text: word(style, 'Uses') }];
   if (has('includes')) legend.push({ line: 'return', text: word(style, 'includes: always does this too') }); if (has('extends')) legend.push({ line: 'return', text: word(style, 'extends: adds to it in some cases') });
-  if (cases.some((c: Item) => isFocal(c))) legend.push({ area: 'symbol', focal: true, text: word(style, 'Most important use') });
+  if (cases.some((c: Item) => isFocal(c))) legend.push({ draw: (x, y) => [{ t: 'area', role: 'symbol', focal: true, path: [['M', x - 13, y], ['A', 13, 7, 0, 0, 1, x + 13, y], ['A', 13, 7, 0, 0, 1, x - 13, y], ['Z']] }], focal: true, text: word(style, 'Most important use') });
   return { marks: [...under, ...marks], area: { x: left, y: y0, w: right - left, h: y1 - y0 }, legend, notes };
 }

@@ -9,8 +9,9 @@
 <line x1="548" y1="96" x2="548" y2="580" stroke="rgba(95,104,117,0.50)" stroke-width="1.5"/>
 <rect x="368" y="140" width="8" height="188" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
 <rect x="544" y="184" width="8" height="100" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
-<rect x="368" y="368" width="8" height="188" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="368" y="368" width="8" height="96" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
 <rect x="544" y="368" width="8" height="52" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
+<rect x="368" y="524" width="8" height="32" rx="4" fill="#003755" stroke="#003755" stroke-width="0.8"/>
 <rect x="24" y="212" width="44" height="20" rx="5" fill="#f6f4f2"/>
 <text x="46" y="226" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">ALT</text>
 <line x1="24" y1="348" x2="628" y2="348" stroke="rgba(0,55,85,0.20)" stroke-width="1.5" stroke-dasharray="4,3"/>

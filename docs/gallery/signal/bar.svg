@@ -3,7 +3,7 @@
 <desc id="bar-desc">Payments had more incidents than the other teams.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="23" y="37" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">incidents in 2026</text>
+<text x="23" y="37" fill="#3f4d6b" font-size="11.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">incidents in 2025</text>
 <line x1="48" y1="376" x2="640" y2="376" stroke="rgba(20,33,61,0.50)" stroke-width="1.5"/>
 <text x="38" y="380" fill="#3f4d6b" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end" data-tick="y" data-value="0">0</text>
 <line x1="48" y1="269.33" x2="640" y2="269.33" stroke="rgba(20,33,61,0.10)" stroke-width="1"/>

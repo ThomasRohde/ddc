@@ -19,16 +19,20 @@ export function trainGraph(m: Model, style: Style): Drawing {
 
   // The lines first, and then the names in the places where they hide the least.
   const wires = trains.flatMap(r => r.p.slice(1).map((q, i) => [X(r.p[i][0]), r.p[i][1], X(q[0]), q[1]])), taken: Box[] = [];
-  for (const f of [false, true]) for (const r of trains.filter(q => q.focal === f)) { marks.push({ t: 'area', role: 'ranks', focal: f, path: r.p.map(([x, y], i) => [i ? 'L' : 'M', X(x), y]) }); for (const [x, y] of r.p) marks.push({ t: 'circle', role: 'dot', at: { x: X(x), y }, r: 2.5, focal: f }); }
+  for (const f of [false, true]) for (const r of trains.filter(q => q.focal === f)) { marks.push({ t: 'area', role: 'ranks', focal: f, path: r.p.map(([x, y], i) => [i ? 'L' : 'M', X(x), y]) });
+    // A stop is a thick bar from the arrival to the departure.
+    for (const c of r.t.children) { const y = at.get(c.args[0])!, a = X(minutes(c.args[1])), b = c.args[2] ? X(minutes(c.args[2])) : a, R = 3; marks.push(b > a ? { t: 'area', role: 'dot', focal: f, path: [['M', a, y - R], ['L', b, y - R], ['A', R, R, 0, 0, 1, b, y + R], ['L', a, y + R], ['A', R, R, 0, 0, 1, a, y - R], ['Z']] } : { t: 'circle', role: 'dot', at: { x: a, y }, r: 2.5, focal: f }); } }
   const hits = (b: Box) => wires.reduce((n, [x1, y1, x2, y2]) => { const c = Math.max(1, Math.ceil(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) / 6)); for (let k = 0; k <= c; k++) { const x = x1 + (x2 - x1) * k / c, y = y1 + (y2 - y1) * k / c; if (x > b.x - 2 && x < b.x + b.w + 2 && y > b.y - 1 && y < b.y + b.h + 1) return n + 1; } return n; }, 0) + 3 * taken.filter(t => overlaps(b, t, 3)).length; let x0 = 0, x1 = W, y1 = H, y0 = 0;
   const put = (text: string, role: 'pointName' | 'tick', x: number, y: number, first: boolean, focal: boolean, away: number) => {
     const w = Math.ceil(textWidth(style, role, text)) + 4, h = Math.ceil(lineHeight(style, role)), list: [Box, number][] = []; for (const side of [away, -away]) for (const far of [6, 20, 34]) for (const dx of [-w / 2, first ? -w - 5 : 5, first ? 3 : -w - 3, first ? 14 : -w - 14]) list.push([{ x: x + dx, y: side < 0 ? y - far - h : y + far, w, h }, (side === away ? 0 : 1.2) + far / 24 + (dx === -w / 2 ? 0 : Math.abs(dx) === 14 ? 0.5 : 0.3)]);
     const out = (b: Box) => (b.y < high ? 9 : 0) + (b.x < -10 ? 9 : 0), best = list.map(([b, c]) => [b, c + 2 * hits(b) + out(b)] as const).reduce((p, q) => q[1] < p[1] - 1e-9 ? q : p)[0];
     taken.push(best); marks.push(textMark(role, text, best.x + w / 2, middle(style, role, best.y, h), { anchor: 'middle', focal, mask: best })); x0 = Math.min(x0, best.x); x1 = Math.max(x1, best.x + w); y0 = Math.min(y0, best.y); y1 = Math.max(y1, best.y + h); return best; };
-  const said: [number, ...Box[]][] = []; for (const f of [true, false]) for (const r of trains.filter(q => q.focal === f)) { const [s, t] = [r.p[0], r.p.at(-1)!], down = r.p.find(p => p[1] !== s[1])?.[1] ?? s[1], way = down >= s[1] ? 1 : -1, x = X(s[0]);
-    const box = put(`${r.t.args[0]} ${clock(s[0])}`, 'pointName', x, s[1], true, f, s[1] === 0 ? -1 : s[1] === H ? 1 : way > 0 ? -1 : 1); if (f) said.push([r.t.line, box]); const end = put(clock(t[0]), 'tick', X(t[0]), t[1], false, f, t[1] === 0 ? -1 : t[1] === H ? 1 : way); if (f) said[0].push(end); }
+  // The names of the departures come before those of the arrivals, because a reader starts there.
+  const said: [number, ...Box[]][] = [];
+  for (const f of [true, false]) for (const first of [true, false]) for (const r of trains.filter(q => q.focal === f)) { const [s, t] = [r.p[0], r.p.at(-1)!], down = r.p.find(p => p[1] !== s[1])?.[1] ?? s[1], way = down >= s[1] ? 1 : -1, [v, y] = first ? s : t;
+    const box = put(`${r.t.args[0]} ${clock(v)}`, first ? 'pointName' : 'tick', X(v), y, first, f, y === 0 ? -1 : y === H ? 1 : first ? -way : way); if (f) { const own = said.find(q => q[0] === r.t.line); if (own) own.push(box); else said.push([r.t.line, box]); } }
   // The reason of the focus is beside the first name, or beside the last time if there is no space.
   for (const [line, ...at] of said) notes.push({ line, at: at.find(b => !taken.some(t => t !== b && overlaps({ x: b.x + b.w, y: b.y, w: 140, h: b.h }, t, 0))) ?? at[0] });
-  const legend: LegendEntry[] = [{ line: 'trend', bare: true, text: word(style, 'Steep line: fast. Horizontal line: a stop') }]; if (trains.some(r => r.focal)) legend.push({ line: 'trend', bare: true, focal: true, text: word(style, 'Most important train') });
+  const legend: LegendEntry[] = [{ line: 'trend', bare: true, text: word(style, 'Steep line: fast. Thick line: a stop') }]; if (trains.some(r => r.focal)) legend.push({ line: 'trend', bare: true, focal: true, text: word(style, 'Most important train') });
   const top = Math.min(y0, high - 4 - th * (days ? 2 : 1)); return { marks: [...under, ...marks], area: { x: Math.min(-left, x0), y: top, w: x1 - Math.min(-left, x0) + 16, h: Math.max(y1, H + 8) - top }, legend, notes };
 }

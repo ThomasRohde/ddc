@@ -21,6 +21,7 @@ export function tornado(m: Model, style: Style): Drawing {
   });
   const left = from - 24 - name.width; factors.forEach((f, i) => marks.push(...textLines(style, name.lines[i], left, i * ROW + ROW / 2, { focal: isFocal(f) })));
   const bh = lineHeight(style, 'value'), head = bh + 12, say = `${word(style, 'Base')} ${text(base)}`, below = Math.round(H + 8 + style.text.tick.size + lineHeight(style, 'zone') + 8); marks.push(path('axis', [[0, H], [W, H]]), path('limit', [[X(base), -4], [X(base), H]]), textMark('value', say, X(base), -10, { anchor: 'middle' }), textMark('zone', unit, W, below, { anchor: 'end' }));
-  const legend: LegendEntry[] = [{ box: 'decrease', text: word(style, 'Lowest result') }, { box: 'increase', text: word(style, 'Highest result') }]; if (factors.some(isFocal)) legend.push({ box: 'increase', focal: true, text: word(style, 'Most important factor') });
+  const legend: LegendEntry[] = [{ box: 'decrease', text: word(style, 'Lowest result') }, { box: 'increase', text: word(style, 'Highest result') }]; if (factors.some(isFocal)) legend.push({ draw: (x, y) => (['decrease', 'increase'] as const).map((role, i): Mark => ({ t: 'box', role, focal: true, box: { x: x - 12 + 12 * i, y: y - 6, w: 12, h: 12 } })), focal: true, text: word(style, 'Most important factor') });
+  if (factors.some(f => f.props.from ?? f.props.to)) legend.push({ plain: true, text: word(style, 'In the bars: the change of the factor') });
   return { marks: [...under, ...marks], area: { x: left, y: -head, w: to - left, h: below + 4 + head }, legend, notes };
 }

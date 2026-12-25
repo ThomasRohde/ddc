@@ -1,7 +1,7 @@
 import type { Model } from '../language/check.ts';
 import { snap, type Mark } from '../scene.ts';
 import { lineHeight, nodeSize, textWidth, type Style } from '../style.ts';
-import { detail, isFocal, items, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { detail, isFocal, items, middle, textMark, whyLine, type Drawing, type LegendEntry } from './common.ts';
 import { arrowLegend, arrowMarks, layoutGraph, type Graph } from './graph.ts';
 import { laneMarks } from './swimlane.ts';
 import { word } from '../words.ts';
@@ -26,7 +26,7 @@ export function process(m: Model, style: Style): Drawing {
     marks.push({ t: 'box', role: 'tag', box: { x: x - 14, y: top + 2, w: 28, h }, focal }, textMark('chip', n, x, middle(style, 'chip', top + 2, h), { anchor: 'middle', in: { role: 'tag', focal } }), textMark('zone', s.args[0], x, top + h + 6 + Math.round(style.text.zone.size), { anchor: 'middle', focal })); });
   marks.push(...laneMarks(style, p, names), ...arrowMarks(style, m.links, p));
   tasks.forEach((x, i) => { const b = p.nodes[i], focal = isFocal(x), y = b.y + b.h - (extra.foot ?? 0), into = { role: 'step' as const, focal };
-    marks.push({ t: 'box', role: 'step', box: b, name: sizes[i].name, sub: sizes[i].sub, parts: sizes[i].parts, focal, ...extra }); if (!facts[i].length) return;
+    marks.push({ t: 'box', role: 'step', box: b, name: sizes[i].name, sub: sizes[i].sub, parts: sizes[i].parts, why: whyLine(x, sizes[i]), focal, ...extra }); if (!facts[i].length) return;
     marks.push({ t: 'line', role: 'rule', points: [{ x: b.x + 1, y }, { x: b.x + b.w - 1, y }] }, ...facts[i].flatMap(([k, v], j) => [textMark('zone', k, b.x + PAD, middle(style, 'zone', y + 5 + j * ROW, ROW), { in: into }), textMark('category', v, b.x + PAD + KEY, middle(style, 'category', y + 5 + j * ROW, ROW), { in: into })])); });
   const focal = tasks.some(isFocal), legend: LegendEntry[] = tasks.some(x => isFocal(x) && !x.props.why) ? [{ box: 'step', focal: true, text: word(style, 'Most important') }] : [];
   return { marks, area: { x: p.area.x, y: top, w: p.area.w, h: p.area.y + p.area.h - top }, legend: [...legend, ...arrowLegend(style, m.links, focal)], crowded: p.crowded, notes: tasks.filter(isFocal).map(x => ({ line: x.line })) };
