@@ -138,21 +138,35 @@ const strips = (p: Pt[]): Box[] => p.slice(1).map((q, i) => ({ x: Math.min(p[i].
 /** A high node also has places for arrows beside each neighbour. */
 const tallPorts = (q: GraphNode, b: Box, o: Box): Port[] | undefined => !q.tall || b.h <= q.h * 1.6 ? undefined : [...ports(b).map(p => ({ ...p, off: p.off + 20 })), ...[0, Math.min(24, o.h / 2 - 12), -Math.min(24, o.h / 2 - 12)].map(d => ({ y: o.y + o.h / 2 + d, off: Math.abs(d) })).filter(p => p.y >= b.y + 12 && p.y <= b.y + b.h - 12).flatMap(({ y, off }): Port[] => [{ p: { x: b.x + b.w, y }, dir: 0, off }, { p: { x: b.x, y }, dir: 2, off }])];
 
-export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed), page = PAGE): Placed {
+/** Arrangements that the program knows already, because it tries more than one form of the same drawing. */
+type Known = Map<string, Cells[]>;
+const arrange = (p: Problem, keep: number, known: Known): Cells[] => { const key = `${!!p.both} ${p.turns} ${keep}`; let list = known.get(key); if (!list) known.set(key, list = place(p, keep)); return list; };
+const problemOf = (g: Graph): Problem => ({ nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, cols: g.cols, both: g.down && g.main.length > 0 });
+const width = (list: Box[]) => Math.max(...list.map(b => b.x + b.w)) - Math.min(...list.map(b => b.x));
+/** The width of the boxes in the narrowest arrangement. The drawing is never narrower. */
+const smallest = (g: Graph, style: Style, known: Known) => Math.min(...arrange(problemOf(g), 6, known).map(cells => { const f = geometry(g, cells, style, 0); return width([...f.nodes, ...f.groups, ...f.lanes]); }));
+
+export function layoutGraph(real: Graph, style: Style, turning = real.groups.every(q => q.closed), page = PAGE, known: Known = new Map()): Placed {
   // The ports of a drawing that goes down are given for the real box.
   const g: Graph = !real.down ? real : { ...real, nodes: real.nodes.map(q => ({ ...q, w: q.h, h: q.w })), edges: real.edges.map(e => { const port = (f?: (b: Box, o: Box) => Port[]) => f && ((b: Box, o: Box) => f(turn(b), turn(o)).map(turnPort)); return { ...e, out: port(e.out), in: port(e.in) }; }) };
-  const problem: Problem = { nodes: g.nodes, groups: g.groups, edges: g.edges.filter(e => e.from !== e.to).map(e => g.reversed && e.kind === 'back' ? { from: e.to, to: e.from, kind: 'forward' as const } : e), main: g.main, ranks: g.ranks, lanes: g.lanes?.length, cols: g.cols, both: g.down && g.main.length > 0 };
+  const problem = problemOf(g);
   const sizes = [...g.edges.map(e => e.label ? labelBox(style, e.label) : null), ...g.peerings.map(p => p.label ? labelBox(style, p.label) : null)];
   const inGroup = (i: number, k: number) => { for (let q = g.nodes[i].group; q >= 0; q = g.groups[q].parent) if (q === k) return true; return false; };
   const arrows = g.edges.filter(e => !isLoop(e)); let best: { score: number; placed: Placed } | null = null;
   // Arrows go to the right. If that is too wide (a little more is permitted with a main path) for a page, the program also tries drawings that turn into a new row.
-  const straight = place(problem, 6), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
+  const straight = arrange(problem, 6, known), wide = (cells: Cells[]) => { const f = geometry(g, cells[0], style, 0); return Math.max(...f.nodes.map(b => b.x + b.w)) - Math.min(...f.nodes.map(b => b.x)); };
   const span = straight[0].col.reduce((a, c) => Math.max(a, c), 0) + 1, turns = !g.lanes && !g.reversed && !g.down && !g.cols && span > 4 && wide(straight) > (g.main.length ? 1.2 : 1) * page && turning;
-  const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => place({ ...problem, turns: k }, 7))] : straight;
-  for (const extra of [0, 12, 24, 56, 96]) {
-    for (const cells of all) {
+  const fits = Math.max(3, Math.min(span - 1, Math.floor(PAGE * span / wide(straight)))), all = turns ? [...straight.slice(0, 2), ...[...new Set([fits, Math.max(3, fits - 1)])].flatMap(k => arrange({ ...problem, turns: k }, 7, known))] : straight;
+  const sheet = (w: number, h: number, cells: Cells) => cells.cost + w * 0.2 + Math.max(0, w - PAGE) * 0.6 + (turns ? Math.max(0, w - 1.2 * PAGE) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + h * 0.35;
+  // If no drawing is good with the usual distances, only the best arrangements get a second try with more space.
+  let tries = all; const scores = new Map<Cells, number>();
+  for (const extra of [0, 12, 24, 56, 96]) { let useful = false;
+    for (const cells of tries) {
       const f = geometry(g, cells, style, extra); let frames = [...f.groups, ...f.lanes, ...(f.lanes.length ? [{ x: f.lanes[0].x, y: 0, w: f.laneTitle, h: f.lanes.at(-1)!.y + f.lanes.at(-1)!.h }] : [])];
-      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) });
+      // The drawing is at least as large as its boxes. That gives the largest cost that the arrows can have.
+      const sides = [...f.nodes, ...frames], W = Math.max(...sides.map(b => b.x + b.w)) - Math.min(...sides.map(b => b.x)), H = Math.max(...sides.map(b => b.y + b.h)) - Math.min(...sides.map(b => b.y));
+      const r = route({ boxes: f.nodes, edges: arrows.map(e => ({ out: e.out?.(f.nodes[e.from], f.nodes[e.to]) ?? tallPorts(g.nodes[e.from], f.nodes[e.from], f.nodes[e.to]), in: e.in?.(f.nodes[e.to], f.nodes[e.from]) ?? tallPorts(g.nodes[e.to], f.nodes[e.to], f.nodes[e.from]), from: f.nodes[e.from], to: f.nodes[e.to], back: e.kind !== 'forward', weight: e.weight, dashed: e.dashed, avoid: f.groups.filter((_, k) => !inGroup(e.from, k) && !inGroup(e.to, k)) })), walls: f.walls, frames, xs: f.xs, ys: f.ys, mids: f.mids, avoidCost: g.even ? 6 : 1, stub: Math.max(style.shape.head + 6, ...g.edges.map(e => Math.max(...e.heads ?? [0]) + 6)) }, best ? best.score - sheet(g.down ? H : W, g.down ? W : H, cells) : Infinity);
+      if (!r) continue; useful = true;
       if (g.down) { for (const k of ['nodes', 'groups', 'lanes', 'walls'] as const) f[k] = f[k].map(turn); r.paths = r.paths.map(p => p.map(turnPt)); frames = frames.map(turn); }
       const paths: Pt[][] = g.edges.map(e => r.paths[arrows.indexOf(e)] ?? []); let tight = 0;
       g.edges.forEach((e, i) => { if (!isLoop(e)) return; const q = loop(f.nodes[e.from], sizes[i], paths, f.walls); paths[i] = q.path; if (!q.clear) tight++; });
@@ -167,11 +181,13 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
       const labels = placeLabels({ paths: [...paths, ...peerings], sizes, boxes: [...f.nodes, ...ends.flat().filter(b => !!b)], walls: f.walls, frames });
       const points = [...paths.flat(), ...frames.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...f.nodes.flatMap(b => [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }]), ...labels.at.flatMap(b => b ? [{ x: b.x, y: b.y }, { x: b.x + b.w, y: b.y + b.h }] : [])];
       const x = Math.floor(Math.min(...points.map(p => p.x)) / 4) * 4, y = Math.floor(Math.min(...points.map(p => p.y)) / 4) * 4, area = { x, y, w: Math.max(...points.map(p => p.x)) - x, h: Math.max(...points.map(p => p.y)) - y };
-      const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + cells.cost + area.w * 0.2 + Math.max(0, area.w - PAGE) * 0.6 + (turns ? Math.max(0, area.w - 1.2 * PAGE) * 8 + (straight.includes(cells) ? 0 : 260) : 0) + area.h * 0.35;
+      const score = r.cost + labels.cost * 1.5 + (labels.missing + tight) * 1500 + sheet(area.w, area.h, cells);
+      if (!extra) scores.set(cells, score);
       if (!best || score < best.score) best = { score, placed: { ...f, paths, hops: crossings(paths, g.edges), labels: labels.at.slice(0, g.edges.length), ends, peerings: peerings.map((line, i) => ({ line, label: labels.at[g.edges.length + i] })), area, crowded: labels.missing, crossed: 0 } };
       (best as any).ok ||= labels.missing + tight === 0 && r.cost < 5000;
     }
-    if ((best as any).ok) break;
+    if ((best as any).ok || !useful) break;
+    if (!extra) { const limit = [...scores.values()].sort((a, b) => a - b)[3] ?? Infinity; tries = all.filter(c => (scores.get(c) ?? Infinity) <= limit); }
   }
   best!.placed.crossed = best!.placed.hops.reduce((s, h) => s + h.length, 0);
   return best!.placed;
@@ -179,11 +195,13 @@ export function layoutGraph(real: Graph, style: Style, turning = real.groups.eve
 
 /** A drawing with areas or lanes that is wider than a page goes down, not to the right, if that makes it narrower. */
 export function layoutPage(g: Graph, style: Style): Placed & { down: boolean } {
-  const right = { ...layoutGraph(g, style), down: false }; if (right.area.w <= PAGE * 1.1 || !g.groups.length && !g.lanes) return right;
+  const known: Known = new Map(), draw = (g: Graph, turning?: boolean) => ({ ...layoutGraph(g, style, turning, PAGE, known), down: !!g.down }), areas = g.groups.length > 0 || !!g.lanes;
+  // The program knows the smallest width before it draws the arrows. If a different form is certainly better, it does not draw this one.
+  const least = areas ? smallest(g, style, known) : 0, wide = least > PAGE * 1.1, right = wide ? null : draw(g); if (right && (right.area.w <= PAGE * 1.1 || !areas)) return right;
   // It can also turn into a new row, so the areas are beside each other and the nodes in them go down. The best form is near the form of a page.
-  const all = [right, { ...layoutGraph({ ...g, down: true }, style), down: true }, ...(g.lanes ? [] : [{ ...layoutGraph(g, style, true), down: false }])];
-  const least = Math.min(...all.map(p => p.crowded)), size = (p: Placed) => Math.max(p.area.w / PAGE, p.area.h / (PAGE * 0.8)) + (p.area.w > PAGE * 1.1 ? 1 : 0) + p.crossed * 0.1 + (p.crowded - least);
-  return all.reduce((a, b) => size(b) < size(a) ? b : a);
+  const form = (p: Placed) => Math.max(p.area.w / PAGE, p.area.h / (PAGE * 0.8)) + (p.area.w > PAGE * 1.1 ? 1 : 0) + p.crossed * 0.1 + p.crowded;
+  const others = [draw({ ...g, down: true }), ...(g.lanes ? [] : [draw(g, true)])], all = right ? [right, ...others] : others.some(p => form(p) < least / PAGE + 1) ? others : [draw(g), ...others];
+  return all.reduce((a, b) => form(b) < form(a) ? b : a);
 }
 
 const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : f.has('manual') ? 'manual' : 'flow';
