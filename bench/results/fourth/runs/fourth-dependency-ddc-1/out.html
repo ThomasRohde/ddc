@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather station: remove the storage cycle</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.frame { width: 100%; max-width: 770px; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; color: #4f5d75; text-transform: uppercase; margin-bottom: 8px; }
+h1 { font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400; letter-spacing: -0.02em; color: #2d3142; line-height: 1.15; margin-bottom: 24px; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 616px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Dependency</p>
+<h1>Weather station: remove the storage cycle</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 616 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="weather-title weather-desc">
+<title id="weather-title">Weather station: remove the storage cycle</title>
+<desc id="weather-desc">Module dependencies of a weather station program. Storage, files and logging depend on each other in a cycle, which must be removed.</desc>
+<defs><marker id="weather-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#4f5d75"/></marker><marker id="weather-arrow1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#2d3142"/></marker><marker id="weather-arrow2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><polygon points="0,1 8,4 0,7" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="384" y1="88" x2="384" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<path d="M 328,56 L 240,56 Q 232,56 232,64 L 232,136" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<path d="M 440,56 L 528,56 Q 536,56 536,64 L 536,136" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<line x1="384" y1="200" x2="384" y2="272" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<path d="M 360,200 L 360,228 Q 360,236 352,236 L 264,236 Q 256,236 256,244 L 256,380" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<line x1="232" y1="200" x2="232" y2="380" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<path d="M 208,200 L 208,296 Q 208,304 200,304 L 162,304 A 6,6 0 0 0 150,304 L 136,304" fill="none" stroke="#2d3142" stroke-width="2" marker-end="url(#weather-arrow1)"/>
+<path d="M 512,200 L 512,228 Q 512,236 504,236 L 416,236 Q 408,236 408,244 L 408,272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<line x1="536" y1="200" x2="536" y2="272" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<line x1="80" y1="336" x2="80" y2="380" stroke="#2d3142" stroke-width="2" marker-end="url(#weather-arrow1)"/>
+<path d="M 136,412 L 148,412 Q 156,412 156,404 L 156,176 Q 156,168 164,168 L 176,168" fill="none" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#weather-arrow2)"/>
+<rect x="163" y="284" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="183" y="293" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CYCLE</text>
+<rect x="328" y="24" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="384" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">station</text>
+<rect x="328" y="136" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="384" y="181" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sensors</text><rect x="400" y="144" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="416" y="152.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1 IN</text>
+<rect x="176" y="136" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="232" y="181" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">storage</text><rect x="248" y="144" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="264" y="152.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 IN</text>
+<rect x="480" y="136" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="536" y="181" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">display</text><rect x="552" y="144" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="568" y="152.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1 IN</text>
+<rect x="328" y="272" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="384" y="317" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">units</text><rect x="400" y="280" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="416" y="288.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 IN</text>
+<rect x="176" y="380" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="232" y="425" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">clock</text><rect x="248" y="388" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="264" y="396.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">2 IN</text>
+<rect x="24" y="272" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="80" y="317" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">files</text><rect x="96" y="280" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="112" y="288.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1 IN</text>
+<rect x="480" y="272" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="536" y="317" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">fonts</text><rect x="552" y="280" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="568" y="288.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1 IN</text>
+<rect x="24" y="380" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="80" y="425" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">logging</text><rect x="96" y="388" width="32" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/><text x="112" y="396.5" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1 IN</text>
+<line x1="24" y1="468" x2="592" y2="468" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="24" y="493" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<line x1="96" y1="490" x2="124" y2="490" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#weather-arrow)"/>
+<text x="132" y="494" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Uses</text>
+<line x1="340" y1="490" x2="368" y2="490" stroke="#2d3142" stroke-width="2" marker-end="url(#weather-arrow1)"/>
+<text x="376" y="494" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Part of the loop</text>
+<line x1="96" y1="514" x2="124" y2="514" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#weather-arrow2)"/>
+<text x="132" y="518" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Closes the cycle we must remove</text>
+<rect x="348" y="506" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="358" y="517" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IN</text>
+<text x="376" y="518" fill="#4f5d75" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Number of items that use it</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+scatter "More weekly training, faster marathon"
+about "Ten runners: marathon time falls from 262 to 199 minutes as weekly training rises from 30 to 82 km. Runner K is an exception: 208 minutes with only 44 km, because K was a cyclist before."
+x "Training, km per week"
+y "Marathon time, minutes"
+
+point "A" x 30 y 262
+point "B" x 38 y 251
+point "C" x 42 y 247
+point "D" x 50 y 236
+point "E" x 55 y 229
+point "F" x 62 y 221
+point "G" x 68 y 214
+point "H" x 75 y 206
+point "J" x 82 y 199
+point "K" x 44 y 208 focal "Fast for 44 km: K was a cyclist before"

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bicycle rental · data model</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER · Data model</p>
+    <h1>Bicycle rental</h1>
+
+    
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Bicycle rental</title>
+        <desc id="out-desc">Each rental has one customer and one bicycle and starts at one station, and a bicycle is at zero or one station.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        
+
+        <!-- Relationships -->
+<line x1="240" y1="168" x2="360" y2="168" stroke="#4f5d75" stroke-width="1"/>
+<line x1="600" y1="168" x2="720" y2="168" stroke="#4f5d75" stroke-width="1"/>
+<line x1="480" y1="224" x2="480" y2="368" stroke="#4f5d75" stroke-width="1"/>
+<path d="M 820,216 V 408 Q 820,416 812,416 H 580" fill="none" stroke="#4f5d75" stroke-width="1"/>
+<rect x="248" y="146" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="256" y="156" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+<rect x="278" y="146" width="44" height="14" rx="2" fill="#f5f5f5"/>
+<text x="300" y="156" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">MAKES</text>
+<rect x="336" y="146" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="344" y="156" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+<rect x="608" y="146" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="616" y="156" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+<rect x="640" y="146" width="40" height="14" rx="2" fill="#f5f5f5"/>
+<text x="660" y="156" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">USES</text>
+<rect x="696" y="146" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="704" y="156" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+<rect x="488" y="234" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="496" y="244" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+<rect x="488" y="289" width="64" height="14" rx="2" fill="#f5f5f5"/>
+<text x="520" y="299" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">STARTS AT</text>
+<rect x="488" y="344" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="496" y="354" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+<rect x="828" y="226" width="16" height="14" rx="2" fill="#f5f5f5"/>
+<text x="836" y="236" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+<rect x="678" y="394" width="44" height="14" rx="2" fill="#f5f5f5"/>
+<text x="700" y="404" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">IS AT</text>
+<rect x="588" y="394" width="32" height="14" rx="2" fill="#f5f5f5"/>
+<text x="604" y="404" fill="#4f5d75" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">0..1</text>
+<!-- Customer -->
+<rect x="40" y="120" width="200" height="96" rx="6" fill="#ffffff"/>
+<rect x="40" y="120" width="200" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<path d="M 40,160 V 126 Q 40,120 46,120 H 234 Q 240,120 240,126 V 160 Z" fill="rgba(45,49,66,0.04)"/>
+<line x1="40" y1="160" x2="240" y2="160" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="56" y="135" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY</text>
+<text x="56" y="152" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Customer</text>
+<text x="56" y="181" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+<text x="56" y="201" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">phone number</text>
+<!-- Rental -->
+<rect x="360" y="112" width="240" height="112" rx="6" fill="#ffffff"/>
+<rect x="360" y="112" width="240" height="112" rx="6" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+<path d="M 360,152 V 118 Q 360,112 366,112 H 594 Q 600,112 600,118 V 152 Z" fill="rgba(191,69,32,0.1)"/>
+<line x1="360" y1="152" x2="600" y2="152" stroke="rgba(191,69,32,0.4)" stroke-width="1"/>
+<text x="376" y="127" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · SUBJECT</text>
+<text x="376" y="144" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Rental</text>
+<text x="376" y="173" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">start time</text>
+<text x="376" y="193" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">end time</text>
+<text x="376" y="213" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">price</text>
+<!-- Bicycle -->
+<rect x="720" y="120" width="200" height="96" rx="6" fill="#ffffff"/>
+<rect x="720" y="120" width="200" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<path d="M 720,160 V 126 Q 720,120 726,120 H 914 Q 920,120 920,126 V 160 Z" fill="rgba(45,49,66,0.04)"/>
+<line x1="720" y1="160" x2="920" y2="160" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="736" y="135" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY</text>
+<text x="736" y="152" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Bicycle</text>
+<text x="736" y="181" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">frame number</text>
+<text x="736" y="201" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">size</text>
+<!-- Station -->
+<rect x="380" y="368" width="200" height="96" rx="6" fill="#ffffff"/>
+<rect x="380" y="368" width="200" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<path d="M 380,408 V 374 Q 380,368 386,368 H 574 Q 580,368 580,374 V 408 Z" fill="rgba(45,49,66,0.04)"/>
+<line x1="380" y1="408" x2="580" y2="408" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="396" y="383" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY</text>
+<text x="396" y="400" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Station</text>
+<text x="396" y="429" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">address</text>
+<text x="396" y="449" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">number of places</text>
+<!-- Legend -->
+<line x1="40" y1="520" x2="920" y2="520" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="549" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="112" y="541" width="14" height="10" rx="2" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+<text x="132" y="549" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Subject</text>
+<rect x="192" y="541" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="212" y="549" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Entity</text>
+<text x="272" y="549" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', monospace">1</text>
+<text x="284" y="549" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Exactly one</text>
+<text x="364" y="549" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', monospace">N</text>
+<text x="376" y="549" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Many</text>
+<text x="428" y="549" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', monospace">0..1</text>
+<text x="460" y="549" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Zero or one</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

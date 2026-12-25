@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City water readings: data flow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · City water readings</p>
+    <h1>The Laboratory confirms each high water reading</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">The Laboratory confirms each high water reading</title>
+        <desc id="out-desc">Data flow of city water readings: the Field team measures with a Probe, the Data team loads the raw readings into a Database with Python and compares them with the Limit table, the Laboratory confirms each high value, and the Press office publishes a weekly report on the Website.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect x="0" y="288" width="960" height="120" fill="rgba(45,49,66,0.03)"/>
+        <line x1="0" y1="48" x2="960" y2="48" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <line x1="0" y1="168" x2="960" y2="168" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <line x1="0" y1="288" x2="960" y2="288" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <line x1="0" y1="408" x2="960" y2="408" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <line x1="0" y1="528" x2="960" y2="528" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <line x1="136" y1="48" x2="136" y2="528" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="220" y="4" width="32" height="16" rx="8" fill="rgba(45,49,66,0.12)"/>
+        <text x="236" y="15" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500">01</text>
+        <text x="236" y="37" fill="#2d3142" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.1em">MEASURE</text>
+        <rect x="420" y="4" width="32" height="16" rx="8" fill="rgba(45,49,66,0.12)"/>
+        <text x="436" y="15" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500">02</text>
+        <text x="436" y="37" fill="#2d3142" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.1em">COLLECT</text>
+        <rect x="620" y="4" width="32" height="16" rx="8" fill="#bf4520"/>
+        <text x="636" y="15" fill="#f5f5f5" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500">03</text>
+        <text x="636" y="37" fill="#bf4520" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.1em">CHECK</text>
+        <rect x="820" y="4" width="32" height="16" rx="8" fill="rgba(45,49,66,0.12)"/>
+        <text x="836" y="15" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500">04</text>
+        <text x="836" y="37" fill="#2d3142" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.1em">PUBLISH</text>
+        <text x="68" y="112" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.06em">FIELD TEAM</text>
+        <text x="68" y="232" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.06em">DATA TEAM</text>
+        <text x="68" y="352" fill="#2d3142" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.06em">LABORATORY</text>
+        <text x="68" y="472" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.06em">PRESS OFFICE</text>
+        <path d="M316 108 H428 Q436 108 436 116 V188" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M516 228 H556" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M716 348 H828 Q836 348 836 356 V428" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M636 268 V308" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="644" y="272" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="678" y="281" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HIGH VALUES</text>
+        <rect x="156" y="68" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="156" y="68" width="160" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="236" y="96" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Measure water</text>
+        <text x="236" y="114" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">water → raw readings</text>
+        <text x="236" y="131" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">with Probe</text>
+        <rect x="356" y="188" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="356" y="188" width="160" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="436" y="216" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Load readings</text>
+        <text x="436" y="234" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">raw readings → Database</text>
+        <text x="436" y="251" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">with Python</text>
+        <rect x="556" y="188" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="188" width="160" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="636" y="216" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Compare readings</text>
+        <text x="636" y="234" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">readings → high values</text>
+        <text x="636" y="251" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">with Limit table</text>
+        <rect x="556" y="308" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="308" width="160" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="636" y="344" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Confirm value</text>
+        <text x="636" y="362" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">each high value</text>
+        <rect x="756" y="428" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="756" y="428" width="160" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="836" y="456" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Publish report</text>
+        <text x="836" y="474" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">weekly report</text>
+        <text x="836" y="491" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">on Website</text>
+        <line x1="156" y1="560" x2="188" y2="560" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="200" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">Data hand-off</text>
+        <line x1="356" y1="560" x2="388" y2="560" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="400" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">High values, sent for confirmation</text>
+        <text x="68" y="563" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">FLOW</text>
+        </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+timeline "Rescue at sea"
+about "A boat sends an emergency call at 06:10, a helicopter finds it at 07:02, and it lands at the hospital with all six people at 08:05."
+unit "min"
+
+event "06:10 The boat sends an emergency call" 0
+event "06:14 The coast guard answers" 4
+event "06:25 The helicopter takes off" 15
+event "07:02 The helicopter finds the boat" 52 focal "52 minutes after the emergency call"
+event "07:20 All six people are in the helicopter" 70
+event "08:05 The helicopter lands at the hospital" 115

@@ -1,0 +1,8 @@
+radar "Three apples, scored from 0 to 10"
+about "Granny is the apple that we want to plant. It scores 9 for sour, firm and storage, but only 3 for sweet."
+scale 10
+columns "Sweet" "Sour" "Firm" "Juicy" "Storage" "Colour"
+
+series "Elstar" 7 6 6 8 4 7
+series "Granny" 3 9 9 6 9 5 focal "The one we want to plant"
+series "Aroma" 6 7 5 7 6 8

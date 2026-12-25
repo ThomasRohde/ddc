@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toys has too many guests on Sunday</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Museum guests by day and room</p>
+    <h1>Toys has too many guests on Sunday</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out-title out-desc">
+        <title id="out-title">Toys has too many guests on Sunday</title>
+        <desc id="out-desc">Heatmap of museum guests by day and room: Toys on Sunday is highest at 310 guests, ahead of Toys on Saturday at 260, while Coins stays between 18 and 25.</desc>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text x="172" y="32" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle" data-col="Ships">Ships</text>
+        <text x="344" y="32" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle" data-col="Maps">Maps</text>
+        <text x="516" y="32" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle" data-col="Coins">Coins</text>
+        <text x="688" y="32" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle" data-col="Toys">Toys</text>
+        <text x="860" y="32" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle" data-col="Garden">Garden</text>
+        <!-- Ink opacity is linear, 0.07 at 18 guests to 0.64 at 260. Focal cell is outside the ramp. Value text takes the color with the better contrast. -->
+        <text x="76" y="105" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end" data-row-label="Friday">Friday</text>
+        <rect x="88" y="48" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Friday" data-col="Ships" data-value="120" x="88" y="48" width="168" height="104" fill="rgba(45,49,66,0.31)"/>
+        <text x="172" y="110" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">120</text>
+        <rect x="260" y="48" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Friday" data-col="Maps" data-value="45" x="260" y="48" width="168" height="104" fill="rgba(45,49,66,0.134)"/>
+        <text x="344" y="110" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">45</text>
+        <rect x="432" y="48" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Friday" data-col="Coins" data-value="18" x="432" y="48" width="168" height="104" fill="rgba(45,49,66,0.07)"/>
+        <text x="516" y="110" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">18</text>
+        <rect x="604" y="48" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Friday" data-col="Toys" data-value="90" x="604" y="48" width="168" height="104" fill="rgba(45,49,66,0.24)"/>
+        <text x="688" y="110" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">90</text>
+        <rect x="776" y="48" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Friday" data-col="Garden" data-value="60" x="776" y="48" width="168" height="104" fill="rgba(45,49,66,0.169)"/>
+        <text x="860" y="110" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">60</text>
+        <text x="76" y="213" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end" data-row-label="Saturday">Saturday</text>
+        <rect x="88" y="156" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Saturday" data-col="Ships" data-value="210" x="88" y="156" width="168" height="104" fill="rgba(45,49,66,0.522)"/>
+        <text x="172" y="218" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">210</text>
+        <rect x="260" y="156" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Saturday" data-col="Maps" data-value="80" x="260" y="156" width="168" height="104" fill="rgba(45,49,66,0.216)"/>
+        <text x="344" y="218" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">80</text>
+        <rect x="432" y="156" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Saturday" data-col="Coins" data-value="25" x="432" y="156" width="168" height="104" fill="rgba(45,49,66,0.086)"/>
+        <text x="516" y="218" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">25</text>
+        <rect x="604" y="156" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Saturday" data-col="Toys" data-value="260" x="604" y="156" width="168" height="104" fill="rgba(45,49,66,0.64)"/>
+        <text x="688" y="218" fill="#f5f5f5" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">260</text>
+        <rect x="776" y="156" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Saturday" data-col="Garden" data-value="140" x="776" y="156" width="168" height="104" fill="rgba(45,49,66,0.357)"/>
+        <text x="860" y="218" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">140</text>
+        <text x="76" y="321" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end" data-row-label="Sunday">Sunday</text>
+        <rect x="88" y="264" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Sunday" data-col="Ships" data-value="190" x="88" y="264" width="168" height="104" fill="rgba(45,49,66,0.475)"/>
+        <text x="172" y="326" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">190</text>
+        <rect x="260" y="264" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Sunday" data-col="Maps" data-value="75" x="260" y="264" width="168" height="104" fill="rgba(45,49,66,0.204)"/>
+        <text x="344" y="326" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">75</text>
+        <rect x="432" y="264" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Sunday" data-col="Coins" data-value="22" x="432" y="264" width="168" height="104" fill="rgba(45,49,66,0.079)"/>
+        <text x="516" y="326" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">22</text>
+        <rect x="604" y="264" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Sunday" data-col="Toys" data-value="310" data-focal="true" x="604" y="264" width="168" height="104" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="688" y="320" fill="#111111" font-size="40" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">310</text>
+        <text x="688" y="344" fill="#111111" font-size="16" font-weight="500" font-family="'Geist', sans-serif" text-anchor="middle">too many guests</text>
+        <rect x="776" y="264" width="168" height="104" fill="#f5f5f5"/>
+        <rect data-row="Sunday" data-col="Garden" data-value="175" x="776" y="264" width="168" height="104" fill="rgba(45,49,66,0.44)"/>
+        <text x="860" y="326" fill="#2d3142" font-size="28" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">175</text>
+        <!-- Legend -->
+        <text x="88" y="413" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">Fewer, 18</text>
+        <rect x="152" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="152" y="400" width="28" height="16" fill="rgba(45,49,66,0.07)"/>
+        <rect x="180" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="180" y="400" width="28" height="16" fill="rgba(45,49,66,0.184)"/>
+        <rect x="208" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="208" y="400" width="28" height="16" fill="rgba(45,49,66,0.298)"/>
+        <rect x="236" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="236" y="400" width="28" height="16" fill="rgba(45,49,66,0.412)"/>
+        <rect x="264" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="264" y="400" width="28" height="16" fill="rgba(45,49,66,0.526)"/>
+        <rect x="292" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="292" y="400" width="28" height="16" fill="rgba(45,49,66,0.64)"/>
+        <text x="332" y="413" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">More, 260</text>
+        <rect x="604" y="400" width="28" height="16" fill="#f5f5f5"/><rect x="604" y="400" width="28" height="16" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1"/>
+        <text x="644" y="413" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', sans-serif" text-anchor="start">Toys on Sunday, 310 (not on the gray scale)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

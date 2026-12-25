@@ -1,0 +1,22 @@
+data-flow "Water readings of a city"
+about "The Field team measures the water, the Data team loads and compares the readings, the Laboratory confirms each high value, and the Press office publishes a weekly report."
+
+stage measure "Measure"
+stage collect "Collect"
+stage check "Check"
+stage publish "Publish"
+
+lane "Field team"
+  task probe "Measure the water" at measure tool "Probe" out "Raw readings"
+lane "Data team"
+  task load "Load the readings" "into the Database" at collect tool "Python" in "Raw readings" out "Database"
+  task compare "Compare the readings" "with the Limit table" at check in "Readings, limits" out "High values"
+lane "Laboratory"
+  task confirm "Confirm high values" at check in "High values" out "Confirmed values" focal "Confirms each high value"
+lane "Press office"
+  task report "Publish the report" "every week" at publish tool "Website" in "Confirmed values" out "Weekly report"
+
+probe -> load
+load -> compare
+compare -> confirm "HIGH VALUES"
+confirm -> report "CONFIRMED"

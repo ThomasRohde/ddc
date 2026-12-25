@@ -1,0 +1,13 @@
+axonometric-plan "Small workshop"
+about "A workshop floor of 800 by 500 cm, where a 12 cm wall separates the Paint room on the right from the Work area on the left."
+unit "cm"
+plate 800 500
+
+room "Work area" "500 × 500 cm" at 0 0 size 500 500
+  box "Workbench" at 200 40 size 240 80
+  rack "Cupboard" at 40 40 size 100 50
+  box "Saw" at 200 340 size 120 90
+room "Paint room" "288 × 500 cm" at 512 0 size 288 500 focal "Behind a 12 cm wall"
+  rack "Drying rack" at 556 40 size 200 60
+  box "Sink" at 700 360 size 60 50
+wall at 500 0 to 512 500

@@ -1,0 +1,10 @@
+heatmap "Too many guests in Toys on Sunday"
+about "Number of guests in five museum rooms from Friday to Sunday; Toys on Sunday has too many, with 310."
+unit "guests"
+columns "Friday" "Saturday" "Sunday"
+
+row "Ships" 120 210 190
+row "Maps" 45 80 75
+row "Coins" 18 25 22
+row "Toys" 90 260 310 focal "Sunday" "Too many guests"
+row "Garden" 60 140 175
