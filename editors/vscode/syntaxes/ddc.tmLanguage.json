@@ -1,0 +1,11 @@
+{
+  "scopeName": "source.ddc",
+  "patterns": [
+    { "match": "#.*$", "name": "comment.line.number-sign.ddc" },
+    { "begin": "\"", "end": "\"|$", "name": "string.quoted.double.ddc", "patterns": [{ "match": "\\\\[\"\\\\]", "name": "constant.character.escape.ddc" }] },
+    { "match": "<?[-=.]+>+", "name": "keyword.operator.arrow.ddc" },
+    { "match": "\\b(focal|return|async)\\b", "name": "keyword.control.ddc" },
+    { "match": "^\\s*([a-z][a-z-]*)(?=\\s+[^\\s<=.-]|\\s*$)", "name": "storage.type.ddc" },
+    { "match": "(?<=\\s)[+-]?\\d[\\d.:-]*(?=\\s|$)", "name": "constant.numeric.ddc" }
+  ]
+}

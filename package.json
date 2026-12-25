@@ -63,19 +63,22 @@
   },
   "scripts": {
     "build": "node scripts/build.ts",
-    "typecheck": "tsc -p tsconfig.json && tsc -p site/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p site/tsconfig.json && tsc -p editors/vscode/tsconfig.json",
     "test": "node --test \"test/*.test.ts\"",
     "try-package": "node scripts/try-package.mjs",
     "reference": "node scripts/reference.ts > docs/REFERENCE.md",
     "promise": "node scripts/promise.ts",
     "gallery": "node scripts/gallery.ts",
     "site": "node scripts/site.ts",
+    "vscode": "node scripts/vscode.ts",
     "prepack": "npm run build"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.12",
+    "@types/vscode": "1.90",
     "esbuild": "^0.28.2",
+    "markdown-it": "^15.2.1",
     "typescript": "^7.1.2"
   },
   "peerDependencies": {

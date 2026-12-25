@@ -1,0 +1,10 @@
+**
+!dist/extension.cjs
+!syntaxes/**
+!language-configuration.json
+!icon.png
+!README.md
+!LICENSE
+!NOTICE.md
+!LICENSE-APACHE.txt
+!package.json

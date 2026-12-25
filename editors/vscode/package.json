@@ -1,0 +1,42 @@
+{
+  "name": "ddc-diagrams",
+  "displayName": "ddc: diagrams from text",
+  "description": "Write what a diagram means and see the drawing next to it. 100 types of diagrams and charts, five styles, SVG and editable PowerPoint.",
+  "version": "0.1.0",
+  "publisher": "ThomasRohde",
+  "type": "module",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://thomasrohde.github.io/ddc/",
+  "repository": { "type": "git", "url": "https://github.com/ThomasRohde/ddc.git", "directory": "editors/vscode" },
+  "bugs": "https://github.com/ThomasRohde/ddc/issues",
+  "categories": ["Visualization", "Programming Languages"],
+  "keywords": ["diagram", "diagram-as-code", "chart", "architecture", "powerpoint", "markdown"],
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./dist/extension.cjs",
+  "activationEvents": [],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "languages": [{ "id": "ddc", "aliases": ["ddc diagram"], "extensions": [".dd"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "ddc", "scopeName": "source.ddc", "path": "./syntaxes/ddc.tmLanguage.json" }],
+    "markdown.markdownItPlugins": true,
+    "commands": [
+      { "command": "ddc.preview", "title": "Show the drawing", "category": "ddc", "icon": "$(open-preview)" },
+      { "command": "ddc.style", "title": "Select a style", "category": "ddc" },
+      { "command": "ddc.save", "title": "Save the drawing as SVG, HTML or PowerPoint", "category": "ddc" }
+    ],
+    "menus": {
+      "editor/title": [{ "command": "ddc.preview", "when": "editorLangId == ddc", "group": "navigation" }],
+      "commandPalette": [
+        { "command": "ddc.preview", "when": "editorLangId == ddc" },
+        { "command": "ddc.save", "when": "editorLangId == ddc" }
+      ]
+    },
+    "configuration": {
+      "title": "ddc",
+      "properties": {
+        "ddc.style": { "type": "string", "default": "editorial", "markdownDescription": "The style of the drawings: `editorial`, `editorial-dark`, `blueprint`, `signal`, `nordic`, or the path of a JSON file with a style, from the first folder of the workspace." }
+      }
+    }
+  }
+}

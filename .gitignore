@@ -4,3 +4,8 @@ site-dist/
 *.tgz
 .DS_Store
 bench-out/
+editors/vscode/LICENSE
+editors/vscode/LICENSE-APACHE.txt
+editors/vscode/NOTICE.md
+editors/vscode/icon.png
+*.vsix
