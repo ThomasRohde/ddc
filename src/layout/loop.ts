@@ -1,7 +1,7 @@
 import type { Model } from '../language/check.ts';
 import { overlaps, snap, type Box, type Mark, type Pt } from '../scene.ts';
 import { nodeSize, type Style } from '../style.ts';
-import { detail, isFocal, items, labelMark, labelSize, type Drawing, type LegendEntry } from './common.ts';
+import { detail, isFocal, items, labelMark, labelSize, whyLine, type Drawing, type LegendEntry } from './common.ts';
 import { word } from '../words.ts';
 
 const WIDE = 1.25;                                                            // the ring is wider than it is high, because the boxes are too
@@ -35,7 +35,7 @@ export function loop(m: Model, style: Style): Drawing {
   list.forEach((_, k) => marks.push({ t: 'line', role: 'flow', points: arrow(b, r, k), arc: { rx: r * WIDE, ry: r }, arrow: true }));
   spokes.forEach(points => { if (points) marks.push({ t: 'line', role: 'return', points, arrow: true, spoke: true }); });
   label(b, spokes).out.forEach((q, k) => { if (q) marks.push(labelMark(style, 'label', list[k].props.writes, q)); });
-  list.forEach((x, k) => marks.push({ t: 'box', role: 'step', box: b[k], name: sizes[k].name, sub: sizes[k].sub, parts: sizes[k].parts, focal: isFocal(x) }));
+  list.forEach((x, k) => marks.push({ t: 'box', role: 'step', box: b[k], name: sizes[k].name, sub: sizes[k].sub, parts: sizes[k].parts, why: whyLine(x, sizes[k]), focal: isFocal(x) }));
   marks.push({ t: 'box', role: 'hub', box: H, name: core.name, sub: core.sub });
   const legend: LegendEntry[] = [];
   if (list.some(x => isFocal(x) && !x.props.why)) legend.push({ box: 'step', focal: true, text: word(style, 'Most important') });

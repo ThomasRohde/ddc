@@ -13,7 +13,7 @@
 <path d="M 344 309 L 341 301 L 347 301 Z" fill="#3f4d6b" stroke="#3f4d6b" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 488 309 L 485 301 L 491 301 Z" fill="#3f4d6b" stroke="#3f4d6b" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 632 309 L 629 301 L 635 301 Z" fill="#3f4d6b" stroke="#3f4d6b" stroke-width="1" stroke-linejoin="round"/>
-<path d="M 632 309 L 629 301 L 635 301 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 632 299 L 629 291 L 635 291 Z" fill="#c81d4e" stroke="#c81d4e" stroke-width="1" stroke-linejoin="round"/>
 <circle cx="56" cy="316" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-name="checkout"/>
 <text x="56" y="342" fill="#14213d" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" data-name="checkout">checkout</text>
 <circle cx="200" cy="316" r="6" fill="#0b6e8f" stroke="#0b6e8f" stroke-width="1" data-name="cart"/>

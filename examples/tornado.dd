@@ -6,6 +6,6 @@ base 42
 factor "Price" low 24 high 58 from "-5%" to "+5%" focal
 factor "Number of customers" low 31 high 50 from "-10%" to "+8%"
 factor "Energy cost" low 35 high 46 from "+30%" to "-15%"
-factor "Exchange rate" low 38 high 47
-factor "Salaries" low 39 high 44
-factor "Rent" low 41 high 43
+factor "Exchange rate" low 38 high 47 from "-10%" to "+10%"
+factor "Salaries" low 39 high 44 from "+6%" to "-4%"
+factor "Rent" low 41 high 43 from "+10%" to "-10%"

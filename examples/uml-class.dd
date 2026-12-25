@@ -1,5 +1,5 @@
 uml-class "Payment methods"
-about "Card and invoice are two kinds of payment method. A checkout uses one of them."
+about "Card and invoice are two kinds of payment method. Each checkout has one of them."
 
 interface method "PaymentMethod"
   method "+ pay(amount: Money): Receipt"
@@ -13,4 +13,4 @@ class checkout "Checkout"
 
 card -> method implements
 invoice -> method implements
-checkout -> method uses "PAYS WITH" from "1" to "1"
+checkout -> method has "PAYS WITH" from "1" to "1"

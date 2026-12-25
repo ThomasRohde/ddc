@@ -6,6 +6,7 @@
 <rect x="24" y="24" width="432" height="56" rx="8" fill="#e2eff4"/>
 <rect x="464" y="24" width="112" height="56" rx="8" fill="#003755" stroke="#003755" stroke-width="1"/>
 <rect x="24" y="82" width="552" height="32" rx="8" fill="rgba(0,119,164,0.06)" stroke="#0077a4" stroke-width="2.5"/>
+<line x1="64" y1="116" x2="176" y2="116" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
 <line x1="64" y1="188" x2="176" y2="188" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
 <line x1="176" y1="116" x2="344" y2="116" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
 <line x1="176" y1="152" x2="344" y2="152" stroke="rgba(0,55,85,0.10)" stroke-width="1"/>
@@ -36,10 +37,11 @@
 <text x="40" y="210" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">4</text>
 <text x="40" y="246" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">5</text>
 <text x="40" y="282" fill="#4b5563" font-size="11" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">6</text>
-<text x="80" y="103" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Business</text>
+<text x="80" y="103" fill="#0077a4" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Business</text>
+<text x="80" y="139" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Business</text>
 <text x="80" y="211" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Private</text>
 <text x="192" y="103" fill="#0077a4" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">≥ 5000</text>
-<text x="192" y="139" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1000 to 5000</text>
+<text x="192" y="139" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">1000 to &lt; 5000</text>
 <text x="192" y="175" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">&lt; 1000</text>
 <text x="192" y="211" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">≥ 500</text>
 <text x="192" y="283" fill="#222222" font-size="13" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">&lt; 500</text>
@@ -60,8 +62,7 @@
 <rect x="108" y="338" width="16" height="16" rx="4" fill="#f6f4f2"/>
 <text x="116" y="349" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">–</text>
 <text x="132" y="350" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">All values</text>
-<text x="252" y="350" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">The last number of a range is not in it</text>
-<text x="132" y="374" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Each case has exactly one result</text>
-<rect x="356" y="364" width="20" height="12" rx="3" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
-<text x="388" y="374" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important rule</text>
+<text x="312" y="350" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Each case has exactly one result</text>
+<rect x="100" y="364" width="20" height="12" rx="3" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
+<text x="132" y="374" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important rule</text>
 </svg>

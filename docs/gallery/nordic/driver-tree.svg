@@ -48,7 +48,7 @@
 <text x="500" y="269" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">2.5</text>
 <text x="532.2" y="269" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">%</text>
 <text x="500" y="293" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">▼ 0.5 points</text>
-<text x="644" y="293" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 3</text>
+<text x="644" y="293" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 3%</text>
 <rect x="256" y="328" width="168" height="80" rx="8" fill="#0077a4" stroke="#0077a4" stroke-width="1.8" data-driver="Value of an order"/>
 <text x="268" y="351" fill="#ffffff" font-size="13" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Value of an order</text>
 <text x="268" y="373" fill="#ffffff" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">64</text>
@@ -57,11 +57,11 @@
 <text x="412" y="397" fill="#ffffff" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="end">was 60</text>
 <line x1="24" y1="432" x2="888" y2="432" stroke="rgba(0,55,85,0.12)" stroke-width="0.8"/>
 <text x="24" y="458" fill="#4b5563" font-size="11.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Legend</text>
-<rect x="108" y="446" width="16" height="16" rx="4" fill="#f6f4f2"/>
-<text x="116" y="457" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">×</text>
+<circle cx="112" cy="454" r="8" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="112" y="458" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">×</text>
 <text x="132" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Multiply the parts</text>
-<rect x="276" y="446" width="16" height="16" rx="4" fill="#f6f4f2"/>
-<text x="284" y="457" fill="#4b5563" font-size="9.5" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">+</text>
+<circle cx="280" cy="454" r="8" fill="#ffffff" stroke="#305a76" stroke-width="2.5"/>
+<text x="280" y="458" fill="#003755" font-size="14" font-weight="600" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">+</text>
 <text x="300" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Add the parts</text>
 <rect x="408" y="448" width="20" height="12" rx="3" fill="#0077a4" stroke="#0077a4" stroke-width="1.8"/>
 <text x="440" y="458" fill="#4b5563" font-size="11.5" font-family="'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif">Most important driver</text>

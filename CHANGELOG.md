@@ -8,7 +8,13 @@
 - **Four new icons** for networks: `switch`, `nat`, `proxy` and `jump-host`.
 - **The website** now changes with a release, so it always shows the version that npm has.
 
-The drawings of all other types are the same as in 1.0.0.
+Two inspections of all example drawings found small faults, and this version corrects them. These drawings of older types are different from 1.0.0:
+
+- **sequence**: after an `alt` in which an item answers in both cases, the item is not active until its next message.
+- **loop**, **tree**, **org-chart**, **high-level**, **process**, **data-flow**, **event-modeling** and **nested**: the reason of `focal` in a box has the colour of the focus.
+- **marimekko**: the last group has the names in its parts, if they have space.
+- **radar**: all numbers of the scale are beside one line, if they have space.
+- **arc-diagram**: two arrowheads at the same item do not cover each other.
 
 ## 1.0.0
 

@@ -5,12 +5,12 @@
 <rect width="100%" height="100%" fill="#2d3142"/>
 <rect x="144" y="24" width="492" height="350.63" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
 <text x="164" y="47" fill="#949eb2" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">LIBRARY SYSTEM</text>
-<line x1="78" y1="165" x2="176.5" y2="101.5" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
-<line x1="78" y1="165" x2="172" y2="168.2" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
-<line x1="78" y1="165" x2="177.5" y2="234.9" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
-<line x1="78" y1="279" x2="173" y2="248.8" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
-<line x1="78" y1="279" x2="173.5" y2="315.5" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
-<line x1="702" y1="241" x2="608" y2="244.2" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="71" y1="162" x2="175.8" y2="100.8" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="71" y1="162" x2="172" y2="167.8" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="71" y1="162" x2="177.5" y2="234.9" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="71" y1="276" x2="172.8" y2="248.3" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="71" y1="276" x2="173.6" y2="315.4" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
+<line x1="709" y1="238" x2="608" y2="243.8" class="spoke" stroke="#bfc0c0" stroke-width="1.2"/>
 <line x1="324" y1="168.6" x2="456" y2="168.6" class="spoke" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
 <line x1="456" y1="244.6" x2="324" y2="244.6" class="spoke" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
 <rect x="360" y="162.6" width="60" height="12" rx="2" fill="#2d3142"/>
@@ -55,6 +55,6 @@
 <text x="376" y="426" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">includes: always does this too</text>
 <line x1="96" y1="446" x2="124" y2="446" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#use-case-arrow)"/>
 <text x="132" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">extends: adds to it in some cases</text>
-<rect x="348" y="442" width="16" height="8" fill="rgba(240,138,89,0.12)"/>
+<path d="M 343 446 A 13 7 0 0 1 369 446 A 13 7 0 0 1 343 446 Z" fill="rgba(240,138,89,0.12)" stroke="#f08a59" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="376" y="450" fill="#bfc0c0" font-size="10.5" font-family="'Geist', system-ui, sans-serif">Most important use</text>
 </svg>

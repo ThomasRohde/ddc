@@ -48,7 +48,10 @@ export function sequence(m: Model, style: Style): Drawing {
   for (let i = 0; i < bars.length; i++) for (let j = bars.length - 1; j > i; j--) if (bars[i].who === bars[j].who && bars[i].shift === bars[j].shift && bars[j].y1 <= bars[i].y2 + 4 && bars[i].y1 <= bars[j].y2 + 4) { bars[i].y1 = Math.min(bars[i].y1, bars[j].y1); bars[i].y2 = Math.max(bars[i].y2, bars[j].y2); bars.splice(j, 1); }
   // In an `alt`, an item that has answered in the first case is not active until the second case starts.
   for (const f of frames) if (f.divider) { const d = f.divider, inside = (b: Item, who: number) => links.filter(l => l.parent === b && [l.from, l.to].some(x => at.get(x) === who));
-    for (const b of [...bars]) { const last = b.y1 < d.y && b.y2 > d.y ? inside(f.block, b.who).at(-1) : undefined; if (last?.flags.has('return') && at.get(last.from) === b.who) { bars.push({ ...b, y1: d.y + tab }); b.y2 = ys.get(last)! + 4; } } }
+    for (const b of [...bars]) { const last = b.y1 < d.y && b.y2 > d.y ? inside(f.block, b.who).at(-1) : undefined; if (last?.flags.has('return') && at.get(last.from) === b.who) { bars.push({ ...b, y1: d.y + tab }); b.y2 = ys.get(last)! + 4; } }
+    // If it has answered in both cases, it is also not active between the block and its next message.
+    const end = f.box.y + f.box.h, answer = (q: Item, who: number) => { const l = inside(q, who).at(-1); return l?.flags.has('return') && at.get(l.from) === who ? l : undefined; };
+    for (const b of [...bars]) { const l = b.y1 < end && b.y2 > end && answer(f.block, b.who) ? answer(d.block, b.who) : undefined; if (!l) continue; const next = links.find(q => ys.get(q)! > end && [q.from, q.to].some(x => at.get(x) === b.who)); if (next && ys.get(next)! <= b.y2) bars.push({ ...b, y1: ys.get(next)! - 4 }); b.y2 = ys.get(l)! + 4; } }
   const edge = (i: number, y: number, side: number) => { const b = bars.filter(b => b.who === i && b.y1 <= y && b.y2 >= y); return x[i] + side * 4 * (b.length ? 1 : 0) + (b.length ? Math.max(...b.map(q => side > 0 ? q.shift : 0)) : 0); };
 
   const marks: Mark[] = [], labels: Mark[] = []; let right = x.at(-1)! + w / 2, left = 0;

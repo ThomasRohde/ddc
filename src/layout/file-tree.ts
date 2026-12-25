@@ -18,5 +18,5 @@ export function fileTree(m: Model, style: Style): Drawing {
     marks.push(...block(style, folder ? 'row' : 'body', names[i], fx + 22, c - nh / 2, { focal })); if (k) marks.push(textMark('value', SIGN[k][0], sign, middle(style, 'value', c - 8, 16), { anchor: 'middle', focal })); marks.push(...block(style, 'legend', notes[i], col, c - ch / 2));
     if (x.children.length) { const at = (q: Item) => Math.round(first(all.indexOf(q))), v = fx + 7; under.push(path('branch', [[v, c + 8], [v, at(x.children.at(-1)!)]])); for (const q of x.children) under.push(path('branch', [[v, at(q)], [fx + IN - (q.kind === 'folder' ? 3 : 1), at(q)]])); }
   });
-  return { marks: [...under, ...marks], area: { x: -8, y: 0, w: W + 8, h: y.at(-1)! + h.at(-1)! }, legend: (Object.keys(SIGN) as (keyof typeof SIGN)[]).filter(k => all.some(x => x.flags.has(k))).map(k => ({ chip: SIGN[k][0], text: word(style, SIGN[k][1]) })), notes: why };
+  return { marks: [...under, ...marks], area: { x: -8, y: 0, w: W + 8, h: y.at(-1)! + h.at(-1)! }, legend: [...(Object.keys(SIGN) as (keyof typeof SIGN)[]).filter(k => all.some(x => x.flags.has(k))).map(k => ({ chip: SIGN[k][0], text: word(style, SIGN[k][1]) })), ...(all.some(isFocal) ? [{ box: 'focus' as const, focal: true, text: word(style, 'Most important') }] : [])], notes: why };
 }

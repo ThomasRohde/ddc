@@ -38,7 +38,7 @@
 <text x="454" y="193" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">Trino</text>
 <text x="414" y="212" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">OUT</text>
 <text x="454" y="213" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">TABLE</text>
-<rect x="648" y="280" width="160" height="124" rx="6" fill="#f5f5f5"/><rect x="648" y="280" width="160" height="124" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="728" y="303" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Publish findings</text><text x="728" y="321" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">No names in the data</text>
+<rect x="648" y="280" width="160" height="124" rx="6" fill="#f5f5f5"/><rect x="648" y="280" width="160" height="124" rx="6" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/><text x="728" y="303" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Publish findings</text><text x="728" y="321" fill="#bf4520" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">No names in the data</text>
 <line x1="649" y1="334" x2="807" y2="334" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
 <text x="662" y="352" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">IN</text>
 <text x="702" y="353" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif">TABLE</text>

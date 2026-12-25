@@ -102,11 +102,24 @@ test('the reason for the focus is near its item or in the legend', () => {
   for (const { name, text } of examples) { const why = text.match(/focal "([^"]+)"/)?.[1]; if (!why) continue; for (const style of Object.keys(STYLES)) for (const word of why.split(' ')) assert.ok(draw(text, { style, slug: name }).svg.split('</desc>')[1].includes(word), `${name} in ${style} does not show "${why}"`); }
   assert.match(check(plan.replace('Decides the date', 'x'.repeat(41))).errors[0].msg, /41 characters/);
 });
+test('the corrected faults of the drawing inspections stay corrected', () => {
+  const texts = (d: string) => { const out: string[] = [], walk = (l: Mark[]) => { for (const m of l) if (m.t === 'text') out.push(m.text); else if (m.t === 'group') walk(m.marks); }; walk(draw(d).scene.marks); return out; }, example = (name: string) => examples.find(e => e.name === name)!.text;
+  // The week of 29 March belongs to March, and a marker has its date.
+  const calendar = draw(example('calendar')).scene.marks, at = (t: string) => { const m = calendar.find(q => q.t === 'text' && q.text === t); assert.ok(m?.t === 'text', t); return m.at.x; };
+  assert.ok(at('Apr') > at('29 Mar: New pipeline')); const outline = calendar.filter(q => q.t === 'box' && q.role === 'outline'); assert.equal(outline.length, 2);
+  // The rule after the focal one repeats the values that are the same.
+  assert.equal(texts(example('decision-table')).filter(t => t === 'Business').length, 2);
+  // In a sequence, an item that answered in both cases is not active until its next message.
+  const pay = draw(example('sequence')).scene.marks, frame = pay.find(q => q.t === 'box' && q.role === 'fragment'); assert.ok(frame?.t === 'box');
+  for (const b of pay) if (b.t === 'box' && b.role === 'activation') assert.ok(b.box.y + b.box.h <= frame.box.y + frame.box.h || b.box.y >= frame.box.y + frame.box.h, 'a bar goes out of the block');
+  // The reason of the focus has a different colour from the description in the same box.
+  const colour = (t: string) => draw(example('tree')).svg.match(new RegExp(`<text[^>]*fill="([^"]+)"[^>]*>${t}`))![1]; assert.notEqual(colour('books all money'), colour('The only part'));
+});
 test('a drawing shows each text that the author gives', () => {
   const flat = (t: string) => t.replace(/\s+/g, '').toLowerCase();
   for (const d of [...examples, ...cases]) { const out: string[] = [], walk = (marks: Mark[]) => { for (const m of marks) { if (m.t === 'text') out.push(m.text); if (m.t === 'group') walk(m.marks); if (m.t === 'box') out.push(...m.name ?? [], ...m.sub ?? [], m.tag ?? '', m.badge ?? ''); } }; walk(draw(d.text).scene.marks);
     // The title and the text after "about" are outside the drawing. "n/a" in a service blueprint is a dash. A decision table has the signs of mathematics.
-    const sign = (t: string) => d.type === 'decision-table' ? t.replace(/^-$/, '\u2013').replace(/^>=/, '\u2265').replace(/^<=/, '\u2264') : t;
+    const sign = (t: string) => d.type === 'decision-table' ? t.replace(/^-$/, '\u2013').replace(/^>=/, '\u2265').replace(/^<=/, '\u2264').replace(/^(\S+) to (?=\d)/, '$1 to < ') : t;
     const all = flat(out.join(' ')); for (const line of d.text.split('\n').slice(1)) if (!/^about /.test(line)) for (const [, t] of line.matchAll(/"((?:\\.|[^"\\])+)"/g)) assert.ok(t === 'n/a' && all.includes('\u2014') || all.includes(flat(sign(t.replace(/\\(.)/g, '$1')))), `${d.name}: "${t}" is not in the drawing`); }
 });
 test('a schedule network has the correct times', () => {

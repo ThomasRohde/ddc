@@ -4,7 +4,7 @@
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="recipe-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>
 <rect width="100%" height="100%" fill="url(#recipe-bg)"/>
-<rect x="24" y="24" width="837" height="32" fill="rgba(242,247,253,0.05)"/>
+<rect x="24" y="24" width="837" height="32" fill="none" stroke="rgba(169,196,226,0.35)" stroke-width="0.8"/>
 <text x="38" y="44" fill="#f2f7fd" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">Heat the oven to 200 °C</text>
 <rect x="24" y="64" width="237" height="33" fill="#173a63" stroke="#f2f7fd" stroke-width="0.8"/>
 <text x="38" y="85" fill="#f2f7fd" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">Olive oil</text>
