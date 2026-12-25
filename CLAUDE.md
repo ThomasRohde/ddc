@@ -8,6 +8,7 @@ npm run reference   # after a change to src/language/grammar.ts or src/help.ts
 npm run promise     # for a release: saves the language that the next versions must keep
 npm run try-package # packs the package, installs it in an empty folder and uses it
 npm run site        # makes site-dist: the landing page, from the files in site
+npm run vscode      # makes the VS Code extension in editors/vscode
 npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
 ```
 
@@ -43,6 +44,8 @@ Each word that a layout writes itself, such as "Not shown", comes from `word(sty
 `src/fonts.ts` puts the fonts in an SVG. `src/fonts.ts`, `src/png.ts` and `src/cli.ts` need Node, so `src/index.ts` must not import them. `src/markdown.ts` finds the diagrams in a Markdown file. After a change that changes the first drawing in the README, run `node src/cli.ts README.md`.
 
 `scripts/hero.ts` makes the moving picture at the top of the README (it needs `ffmpeg`). Run it after a change to a built-in style. `skills/ddc` and `.claude-plugin` give the program to agents, and `action.yml` with `scripts/action.sh` is the GitHub Action. All three get the program from npm as version 1, so they must not name something that is only on main.
+
+`editors/vscode` is the VS Code extension. `render.ts` has the part that does not need VS Code. To make the package: `npm run vscode`, then `npx @vscode/vsce package --no-dependencies` in that folder. It has its own version number, and a person publishes it by hand.
 
 A style can write a text in capitals. Use `upper` for this, because a unit such as kWh or m² keeps its form.
 
