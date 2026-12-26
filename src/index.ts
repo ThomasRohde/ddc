@@ -60,10 +60,12 @@ export function compile(source: string, options: Options = {}): Result {
   const layout = Object.hasOwn(LAYOUTS, model.type) ? LAYOUTS[model.type] : undefined;
   if (!layout) return { ok: false, errors: [{ line: 1, msg: cannotDraw(model.type) }], warnings };
   let style = styleOf(options.style); if (options.webFonts === false) style = { ...style, webFonts: '' };
+  /** The line with a name from a message, so that the author finds the item. */
+  const lines = source.split(/\r?\n/), at = (msg: string) => { for (const [, name] of msg.matchAll(/"([^"]+)"/g)) for (const text of [`"${name}"`, name]) { const k = lines.findIndex((l, i) => i > 0 && !/^\s*(#|about\b)/.test(l) && l.includes(text)); if (k >= 0) return k + 1; } return 1; };
   const drawing = layout(model, style); if (drawing.crowded) warnings.push({ line: 1, msg: `there is no clear space for ${drawing.crowded} arrow ${drawing.crowded === 1 ? 'label' : 'labels'}. Use shorter labels or fewer arrows.` });
-  for (const msg of drawing.warnings ?? []) warnings.push({ line: 1, msg });
+  for (const msg of drawing.warnings ?? []) warnings.push({ line: at(msg), msg });
   const scene = finish(explain(drawing, model, style), style, options.legend !== false, model.source);
-  for (const text of outside(scene, style)) warnings.push({ line: 1, msg: `the text "${text}" is longer than its space, so a side of the drawing cuts it. Make it shorter.` });
+  for (const text of outside(scene, style)) warnings.push({ line: at(`"${text}"`), msg: `the text "${text}" is longer than its space, so a side of the drawing cuts it. Make it shorter.` });
   const meta: Meta = { type: model.type, title: model.title, about: model.about, slug: slugOf(options.slug ?? model.title) };
   return { ok: true, errors: [], warnings, scene, svg: toSvg(scene, style, meta), html: toHtml(scene, style, meta), pptx: () => toPptx(scene, style, meta) };
 }

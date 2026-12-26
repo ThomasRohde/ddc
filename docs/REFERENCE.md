@@ -127,7 +127,7 @@ from -> to ["text"] [async] [focal ["why"]] [return]
 
 Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
 
-A `consumer` is a user or a team, on the right of the platform. A tool that reads a store and writes back to it goes in the phase of the store, with two arrows: `store -> tool "raw data"` and `tool -> store "tables"`. `platform` is the name on the frame. Give each item an icon, if there is one that fits. `bar` is one wide item below all phases, such as a store that all of them use. `crosscut` is a subject for the whole platform, such as "Security".
+A `consumer` is a user or a team, on the right of the platform. A tool that reads a store and writes back to it goes in the phase of the store, with two arrows: `store -> tool "raw data"` and `tool -> store "tables"`. `platform` is the name on the frame. Give each item an icon, if there is one that fits. `bar` is one wide item above all phases, such as a store that all of them use. `crosscut` is a subject for the whole platform, such as "Security", below the phases.
 
 An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
@@ -416,11 +416,11 @@ entity id "text" [focal ["why"]]
 from -> to ["text"] [from "text"] [to "text"] [focal ["why"]]
 ```
 
-Necessary: at least 2 `entity`.
+Necessary: at least 1 `entity`.
 
 A key field has `key`, and a field that points to an entity has `ref`. The texts in `from` and `to` are the quantities at each end, such as "1", "0..1", "N" and "1..*". Use `db-schema` if SQL types or deletes are important.
 
-Limits: entity: 2 to 12 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); arrow label: 28 characters (more than 18 gives a warning); focal: up to 1. Each item with an id has an arrow. This type has **hints**.
+Limits: entity: 1 to 12 (more than 8 gives a warning); arrows: up to 20 (more than 12 gives a warning); arrow label: 28 characters (more than 18 gives a warning); focal: up to 1. Each item with an id has an arrow. This type has **hints**.
 
 Examples: [er.dd](../examples/er.dd)
 
@@ -790,11 +790,11 @@ commit id ["text"] on branch-id [tag "text"] [focal ["why"]]
 merge id ["text"] on branch-id from commit-id [tag "text"] [focal ["why"]]
 ```
 
-Necessary: at least 2 `branch`; at least 4 of `commit`, `merge`.
+Necessary: at least 1 `branch`; at least 2 of `commit`, `merge`.
 
 `from` needs the id of a commit or a merge, not of a branch. The order of the lines is the order in time. A merge goes on the receiving branch. The text of a commit says what it does, and `tag` is a version, such as `tag "v1.2"`.
 
-Limits: branch: 2 to 7 (more than 5 gives a warning); commits: 4 to 20 (more than 16 gives a warning); focal: up to 2.
+Limits: branch: 1 to 7 (more than 5 gives a warning); commits: 2 to 20 (more than 16 gives a warning); focal: up to 2.
 
 Examples: [git-graph.dd](../examples/git-graph.dd)
 
@@ -990,7 +990,7 @@ stage "text" feeling high|good|neutral|poor|low [mood "text"]
 
 Necessary: 1 `persona`; at least 3 `stage`.
 
-`feeling` is the height of the curve: `high` is happy, `good` is satisfied, `poor` is a little annoyed, and `low` is very unhappy. `mood` is the word at that point, such as `feeling poor mood "A little annoyed"`. `pain` names the problem, and `need` says what must change, such as `need "Show the price first"`. `note` is an observation about the stage.
+`feeling` is the height of the curve: `high` is happy, `good` is satisfied, `poor` is a little annoyed, and `low` is very unhappy. `mood` is the word at that point, such as `feeling poor mood "A little annoyed"`. `pain` names the problem, and `need` says what must change, such as `need "Show the price first"`. `note` is an observation about the stage. A stage has one line or more in it.
 
 Limits: stage: 3 to 8 (more than 6 gives a warning); pain: up to 2; need: up to 3; in one `stage`: 1 `action`, 1 `touchpoint`, 1 `note`, 1 `need`.
 
@@ -1101,6 +1101,8 @@ category "text" [focal ["why"]]
 ```
 
 Necessary: 1 `effect`; at least 2 `category`.
+
+Each category has one cause or more.
 
 Limits: category: 2 to 8 (more than 6 gives a warning); in one `category`: up to 5 `cause` (more than 3 gives a warning); focal: up to 1.
 

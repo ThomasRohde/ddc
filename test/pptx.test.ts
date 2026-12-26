@@ -69,6 +69,18 @@ test('each shape has its own number, and all texts are on the slide', () => {
   }
 });
 
+/** All words of the texts, sorted. A text on more than one line in the SVG is one text on the slide. */
+const wordsOf = (xml: string, tag: string) => [...xml.matchAll(new RegExp(`<${tag}(?: [^>]*)?>([^<]*)</${tag}>`, 'g'))].flatMap(m => m[1].toUpperCase().split(/\s+/)).filter(Boolean).sort();
+test('the slide has the same texts and icons as the SVG, no more and no fewer', () => {
+  for (const d of all) {
+    // The first text on the slide is the title, which an SVG has in its own element.
+    const xml = slides[d.file].replace(/<p:sp>(?:(?!<\/p:sp>).)*type="title".*?<\/p:sp>/, ''); assert.deepEqual(wordsOf(xml, 'a:t'), wordsOf(d.svg, 'text'), d.name);
+    assert.equal(xml.match(/name="Icon /g)?.length ?? 0, d.svg.match(/aria-hidden="true"/g)?.length ?? 0, `${d.name}: icons`);
+    // An empty line above a text moves the text down.
+    assert.doesNotMatch(xml, /<a:t><\/a:t><\/a:r><\/a:p><a:p>/, d.name);
+  }
+});
+
 test('the same text gives the same file', () => { const { text } = examples[0]; assert.deepEqual(draw(text).pptx(), draw(text).pptx()); });
 test('a table moves with its rows', () => assert.match(slides[all.find(d => d.name === 'db-schema-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="public\.orders"/));
 test('a node moves with its badge', () => assert.match(slides[all.find(d => d.name === 'dependency-editorial')!.file], /<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\d+" name="core"/));

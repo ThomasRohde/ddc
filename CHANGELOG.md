@@ -1,5 +1,22 @@
 # Changes
 
+## 1.3.3
+
+This version corrects the faults that a second test from the outside found.
+
+- **PlantUML**: a description of a state, such as `Idle : waits here`, is below the name. Before, it took the place of the name. The half circle in `[Web] --( HTTP` does not make a second box.
+- **Parallel work** (`fork`) after a decision starts from its own box, so it does not look like a choice.
+- **Import tells you more.** There is a note for the types, `UK` and the comments of columns, `{static}` and `{abstract}`, `critical` and `break`, types in `<< >>`, icons, links, create and destroy, and more. A `cherry-pick` does not stop the import of a git graph.
+- **Import keeps your work.** If the `.dd` file is there with a different text, `saydraw import -o` keeps the old text in a second file, such as `orders.dd.old`.
+- **PowerPoint**: a host with software in it has its kind and its number of copies. The text of a note in a `sequence` is in the middle of its box.
+- **bar, stacked-bar and waterfall**: long words below the bars do not touch.
+- **loop**: a station at the side with `writes` does not make the drawing very large.
+- **treemap**: with the unit `%`, each number shows one time.
+- **git-graph** can have one branch and two commits, and **er** can have one entity.
+- **Messages**: clear corrections for `50%`, `.5`, `01/02/2027`, `b <- a` and a backslash in a text. One mistake in an indent or one weak colour gives one message. A warning about a text is on the line of that text.
+- **Command**: clear messages for a command after the file, a wrong style name and an option without a value. A Markdown file with diagrams in other languages gives a note about them. A very large drawing says that it takes time. `saydraw help check` is a new page.
+- **D2**: a table keeps its keys if they are in a list, or if a class is in the same drawing.
+
 ## 1.3.2
 
 This version corrects the faults that a test from the outside found.

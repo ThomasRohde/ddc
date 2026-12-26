@@ -24,17 +24,20 @@ export function loop(m: Model, style: Style): Drawing {
   const arrow = (b: Box[], r: number, k: number): [Pt, Pt] => { const next = b[(k + 1) % n], step = 2 * Math.PI / n / 400; let i = 0, j = 400; while (i < 400 && has(b[k], at(angle(k) + i * step, r))) i++; while (j > 0 && has(grow(next, 1), at(angle(k) + j * step, r))) j--; return [round(inside(b[k], at(angle(k) + i * step, r))), round(inside(grow(next, 1), at(angle(k) + j * step, r)))]; };
   // A label goes beside its line, on the side that has the most space.
   const near = (q: Box, [s, e]: [Pt, Pt]) => { for (let i = 0; i <= 20; i++) if (has(grow(q, 5), { x: s.x + (e.x - s.x) * i / 20, y: s.y + (e.y - s.y) * i / 20 })) return true; return false; };
-  const label = (b: Box[], spokes: ([Pt, Pt] | null)[]) => { const taken: Box[] = [...b, H], out: (Box | null)[] = []; let clear = true;
+  const label = (b: Box[], spokes: ([Pt, Pt] | null)[], level: boolean) => { const taken: Box[] = [...b, H], out: (Box | null)[] = []; let clear = true;
     for (const [k, size] of tags.entries()) { if (!size) { out.push(null); continue; } const [s, e] = spokes[k]!, options: Box[] = [];
       for (const t of [0.5, 0.35, 0.65]) for (const far of [8, 16, 28, 44]) for (const side of [1, -1]) { const c = { x: s.x + (e.x - s.x) * t, y: s.y + (e.y - s.y) * t }; options.push({ x: Math.round(side > 0 ? c.x + far : c.x - far - size.w), y: Math.round(c.y - size.h / 2), ...size }); }
+      if (level) for (const t of [0.5, 0.35, 0.65]) for (const far of [6, 12, 20]) for (const side of [-1, 1]) { const c = { x: s.x + (e.x - s.x) * t, y: s.y + (e.y - s.y) * t }; options.push({ x: Math.round(c.x - size.w / 2), y: Math.round(side < 0 ? c.y - far - size.h : c.y + far), ...size }); }
       const q = options.find(o => !taken.some(z => overlaps(o, z, 4)) && !spokes.some(z => z && near(o, z))); if (!q) clear = false; taken.push(q ?? options[0]); out.push(q ?? options[0]); }
     return { out, clear }; };
   // The smallest ring that has space for the boxes, the arrows and the labels.
-  let r = 120; for (; r < 600; r += 8) { const b = boxes(r); if (b.some(q => overlaps(q, H, 52)) || b.some((q, i) => b.some((o, j) => j < i && overlaps(q, o, 20)))) continue; if (list.every((_, k) => { const [p, q] = arrow(b, r, k); return Math.hypot(q.x - p.x, q.y - p.y) >= 44; }) && label(b, lines(b)).clear) break; }
+  const ring = (level: boolean) => { let r = 120; for (; r < 600; r += 8) { const b = boxes(r); if (b.some(q => overlaps(q, H, 52)) || b.some((q, i) => b.some((o, j) => j < i && overlaps(q, o, 20)))) continue; if (list.every((_, k) => { const [p, q] = arrow(b, r, k); return Math.hypot(q.x - p.x, q.y - p.y) >= 44; }) && label(b, lines(b), level).clear) break; } return r; };
+  // There is no space beside a line that is almost level. Then the label goes above or below it, if this makes the ring much smaller.
+  const wide = ring(false), low = ring(true), level = wide - low > 48, r = level ? low : wide;
   const b = boxes(r), marks: Mark[] = [], spokes = lines(b);
   list.forEach((_, k) => marks.push({ t: 'line', role: 'flow', points: arrow(b, r, k), arc: { rx: r * WIDE, ry: r }, arrow: true }));
   spokes.forEach(points => { if (points) marks.push({ t: 'line', role: 'return', points, arrow: true, spoke: true }); });
-  label(b, spokes).out.forEach((q, k) => { if (q) marks.push(labelMark(style, 'label', list[k].props.writes, q)); });
+  label(b, spokes, level).out.forEach((q, k) => { if (q) marks.push(labelMark(style, 'label', list[k].props.writes, q)); });
   list.forEach((x, k) => marks.push({ t: 'box', role: 'step', box: b[k], name: sizes[k].name, sub: sizes[k].sub, parts: sizes[k].parts, why: whyLine(x, sizes[k]), focal: isFocal(x) }));
   marks.push({ t: 'box', role: 'hub', box: H, name: core.name, sub: core.sub });
   const legend: LegendEntry[] = [];

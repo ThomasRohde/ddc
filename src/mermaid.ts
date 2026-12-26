@@ -78,8 +78,8 @@ function flowchart(h: Head, notes: Note[]): string[] {
       const sub = rest.match(/^subgraph\b\s*(.*?)\s*;?$/s); if (sub) { const m = sub[1].match(/^([^["]+?)\s*\[(.*)\]$/s), g: FGroup = m ? { name: m[1], raw: m[2], parent: open, order: order++ } : { name: sub[1].replace(/^"|"$/g, ''), raw: sub[1], parent: open, order: order++ }; groups.push(g); open = g; break; }
       if (/^end\s*;?$/.test(rest)) { if (!open) bad('there is no subgraph to close.'); open = open!.parent; break; }
       const list = (): string[] => { const out: string[] = []; for (;;) { skip(); const id = take(ID); if (!id) bad('an id must be here.'); const name = id![0]; let raw: string | undefined, shape: Shape = 'box';
-        if (s.startsWith('@{', i)) { i += 2; const [t] = until(['}']); shape = NEW_SHAPES[t.match(/shape\s*:\s*["']?([\w-]+)/)?.[1] ?? ''] ?? 'box'; const old = nodes.get(name); if (!/shape\s*:/.test(t) && old) shape = old.shape; raw = t.match(/label\s*:\s*("[^"]*"|'[^']*'|[^,]+)/)?.[1].replace(/^'|'$/g, '') ?? old?.raw ?? name; }
-        else { const starts = SHAPES.filter(q => s.startsWith(q[0], i)), long = starts[0]?.[0]; if (long) { const same = starts.filter(q => q[0] === long); i += long.length; const [t, end] = until(same.map(q => q[1])); raw = t; shape = same.find(q => q[1] === end)![2]; } }
+        if (s.startsWith('@{', i)) { i += 2; const [t] = until(['}']); shape = NEW_SHAPES[t.match(/shape\s*:\s*["']?([\w-]+)/)?.[1] ?? ''] ?? 'box'; const old = nodes.get(name); if (!/shape\s*:/.test(t) && old) shape = old.shape; if (/(^|,)\s*(icon|img)\s*:/.test(t)) lose('icons and pictures', n); raw = t.match(/label\s*:\s*("[^"]*"|'[^']*'|[^,]+)/)?.[1].replace(/^'|'$/g, '') ?? old?.raw ?? name; }
+        else { const starts = SHAPES.filter(q => s.startsWith(q[0], i)), long = starts[0]?.[0]; if (long) { const same = starts.filter(q => q[0] === long); i += long.length; const [t, end] = until(same.map(q => q[1])); raw = t; if (/\bfa[bsrl]?:fa-/.test(t)) lose('icons and pictures', n); shape = same.find(q => q[1] === end)![2]; } }
         if (take(/:::[\w-]+(?:,[\w-]+)*/y)) lose('colours', n); out.push(node(name, raw, shape)); skip(); if (s[i] !== '&') return out; i++; } };
       let from = list();
       for (;;) { skip(); const a = take(ARROW); if (!a) break; let [, tail, body, head] = a, label = '';
@@ -115,19 +115,24 @@ export function writeGraph(nodes: Map<string, FNode>, groups: FGroup[], edges: F
 
 // ---------------------------------------------------------------- sequence
 const MESSAGE = /^(.+?)\s*(<<-->>|<<->>|--?>>|--?>|--?x|--?\)|--?X)\s*([+-]?)\s*([^:]+?)\s*(?::\s*(.*))?$/;
+const LIFE = 'where a participant starts or ends (create and destroy) is not in the result.';
+/** A block that has no frame in the result. The reader of a different language writes this line, and gives its own note. */
+export const FRAME = '\u0001frame';
 /** `kinds`: the kinds of participants that Mermaid does not have, such as a store. */
 export function sequence(h: Head, notes: Note[], kinds?: Map<string, string>): string[] {
   const id = naming(), who = new Map<string, { raw: string; kind: string }>(), body: string[] = [], stack: string[] = [], calls: [string, string][] = [], lost = new Set<string>(); let pad = '';
   const known = (name: string) => { if (!who.has(name)) who.set(name, { raw: name, kind: 'service' }); return id(name); }, lose = (n: number, msg: string) => { if (!lost.has(msg)) { lost.add(msg); notes.push({ line: n, msg }); } };
   const isMessage = (s: string) => MESSAGE.test(s) && !/^note\b/i.test(s);
   for (const { n, s: raw } of h.lines) { const s = raw.replace(/;$/, ''); let m: RegExpMatchArray | null;
-    if (m = s.match(/^(?:create\s+)?(participant|actor)\s+(.+?)(?:\s*@\{.*\})?(?:\s+as\s+(.+))?$/i)) { who.set(m[2], { raw: m[3] ?? m[2], kind: kinds?.get(m[2]) ?? (m[1].toLowerCase() === 'actor' ? 'input' : 'service') }); id(m[2]); continue; }
+    if (m = s.match(/^(create\s+)?(participant|actor)\s+(.+?)(?:\s*@\{(.*)\})?(?:\s+as\s+(.+))?$/i)) { const type = m[4]?.match(/["']?type["']?\s*:\s*["']?(\w+)/)?.[1].toLowerCase(), alias = m[4]?.match(/["']?alias["']?\s*:\s*"([^"]*)"/)?.[1]; if (m[1]) lose(n, LIFE);
+      who.set(m[3], { raw: m[5] ?? alias ?? m[3], kind: kinds?.get(m[3]) ?? (type === 'actor' || m[2].toLowerCase() === 'actor' ? 'input' : /^(database|collections|queue)$/.test(type ?? '') ? 'store' : 'service') }); id(m[3]); continue; }
     if (/^autonumber\b/i.test(s) && !isMessage(s)) { lose(n, 'the numbers of the messages are not in the result.'); continue; }
-    if (/^(activate|deactivate|destroy|links?|properties|details)\b/i.test(s) && !isMessage(s)) continue;
-    if (m = s.match(/^note\s+(over|left of|right of)\s+([^:]+):\s*(.+)$/i)) { const names = m[2].split(',').map(x => x.trim()), ids = names.map(known); body.push(`${pad}note ${[...new Set(ids)].slice(0, 2).join(' ')} ${quote(one(m[3]))}`); continue; }
+    if (m = s.match(/^(activate|deactivate|destroy|links?|properties|details)\b/i)) if (!isMessage(s)) { if (/^destroy/i.test(m[1])) lose(n, LIFE); else if (!/activate/i.test(m[1])) lose(n, 'the links and the details of a participant are not in the result.'); continue; }
+    if (m = s.match(/^note\s+(over|left of|right of)\s+([^:]+):\s*(.+)$/i)) { const names = m[2].split(',').map(x => x.trim()), ids = names.map(known); body.push(`${pad}note ${[...new Set([ids[0], ids.at(-1)])].join(' ')} ${quote(one(m[3]))}`); continue; }
     if (m = s.match(/^box\b(.*)$/i)) { stack.push('box'); lose(n, 'the boxes around participants are not in the result.'); continue; }
+    if (s === FRAME) { stack.push('box'); continue; }
     if (m = s.match(/^rect\b/i)) { stack.push('box'); lose(n, 'colours are not in the result.'); continue; }
-    if ((m = s.match(/^(loop|alt|opt|par|critical|break)\b\s*(.*)$/i)) && !isMessage(s)) { const k = m[1].toLowerCase(), kind = k === 'critical' || k === 'break' ? 'opt' : k; stack.push(kind); body.push(`${pad}${kind} ${quote(one(m[2]) || k)}`); pad += '  '; continue; }
+    if ((m = s.match(/^(loop|alt|opt|par|critical|break)\b\s*(.*)$/i)) && !isMessage(s)) { const k = m[1].toLowerCase(), kind = k === 'critical' || k === 'break' ? 'opt' : k; if (k === 'critical') lose(n, 'saydraw has no "critical" block. It is "opt" in the result, or "alt" if it has an "option", but its first part always happens.'); if (k === 'break') lose(n, 'saydraw has no "break" block. It is "opt" in the result, but the sequence stops after it.'); stack.push(kind); body.push(`${pad}${kind} ${quote(one(m[2]) || k)}`); pad += '  '; continue; }
     if ((m = s.match(/^(else|and|option)\b\s*(.*)$/i)) && !isMessage(s)) { const top = stack.at(-1); if (!top || top === 'box') throw new Stop(n, `"${m[1]}" is not in a block.`); if (top === 'opt') { const at = body.findLastIndex(l => l.startsWith(`${pad.slice(2)}opt `)); body[at] = body[at].replace('opt ', 'alt '); stack[stack.length - 1] = 'alt'; } body.push(`${pad.slice(2)}${stack.at(-1) === 'par' ? 'and' : 'else'} ${quote(one(m[2]) || m[1].toLowerCase())}`); continue; }
     if (/^end$/i.test(s)) { const top = stack.pop(); if (!top) throw new Stop(n, 'there is no block to close.'); if (top !== 'box') pad = pad.slice(2); continue; }
     if (m = s.match(MESSAGE)) { const [, a, sign, , b, text] = m, from = known(a.trim()), to = known(b.trim()), back = sign.startsWith('--') && calls.some(([x, y]) => x === to && y === from); if (!back) calls.push([from, to]);
@@ -144,28 +149,33 @@ export function sequence(h: Head, notes: Note[], kinds?: Map<string, string>): s
 }
 
 // ---------------------------------------------------------------- state
+const COLOURS = 'colours are not in the result. A style gives the colours: saydraw help styles.';
+export const PARALLEL = 'the line between parts that run at the same time is not in the result.', BARS = 'the bar of a fork or a join is a box in the result.';
 export function state(h: Head, notes: Note[]): string[] {
   type S = { name: string; raw?: string; extra: string[]; shape: Shape; group: FGroup | null; order: number; /** The item that a note is about. */ about?: string }; const all = new Map<string, S>(), groups: FGroup[] = [], links: { from: string; to: string; label: string; line: number }[] = []; let open: FGroup | null = null, order = 0, note: S | null = null; const id = naming();
+  const lost = new Set<string>(), lose = (n: number, msg: string) => { if (!lost.has(msg)) { lost.add(msg); notes.push({ line: n, msg }); } };
   const get = (name: string, end = false): string => { const key = name === '[*]' ? `${end ? 'end' : 'start'} ${open?.name ?? ''}`.trim() : name; if (!all.has(key)) all.set(key, { name: key, raw: name === '[*]' ? (end ? 'End' : 'Start') : undefined, extra: [], shape: name === '[*]' ? 'terminal' : 'box', group: open, order: order++ }); return key; };
   for (const { n, s: raw } of h.lines) { const s = raw.replace(/;$/, ''); let m: RegExpMatchArray | null;
-    if (note) { if (/^end note$/i.test(s)) note = null; else note.extra.push(s); continue; } if (/^(direction|classDef|class|hide|scale)\b/i.test(s) || s === '--') continue;
+    if (note) { if (/^end note$/i.test(s)) note = null; else note.extra.push(s); continue; } if (/^(direction|classDef|class|hide|scale)\b/i.test(s) && !/-->|^\w+\s*:/.test(s)) { if (/^class/i.test(s)) lose(n, COLOURS); continue; } if (s === '--') { lose(n, PARALLEL); continue; } if (/:::\w/.test(s)) lose(n, COLOURS);
     if (/^note\b/i.test(s)) { const m = s.match(/^note\s+(?:left|right)\s+of\s+([^\s:]+)\s*(?::\s*(.*))?$/i); if (!m) throw new Stop(n, `saydraw cannot read this line: ${s}`);
       const name = `note ${order}`, x: S = { name, raw: 'Note', extra: m[2] ? [m[2]] : [], shape: 'box', group: open, order: order++, about: m[1] }; all.set(name, x); if (m[2] === undefined) note = x; continue; }
     if (m = s.match(/^state\s+"([^"]*)"\s+as\s+([^\s{]+)\s*(\{)?$/)) { if (m[3]) { const g: FGroup = { name: m[2], raw: m[1], parent: open, order: order++ }; groups.push(g); open = g; } else all.get(get(m[2]))!.raw = m[1]; continue; }
     if (m = s.match(/^state\s+([^\s{]+)\s*\{$/)) { const g: FGroup = { name: m[1], raw: m[1], parent: open, order: order++ }; groups.push(g); open = g; continue; }
-    if (m = s.match(/^state\s+([^\s{]+)\s*(?:<<(\w+)>>)?$/)) { const x = all.get(get(m[1]))!; if (m[2] === 'choice') x.shape = 'decision'; continue; }
+    if (m = s.match(/^state\s+([^\s{]+)\s*(?:<<(\w+)>>)?$/)) { const x = all.get(get(m[1]))!; if (m[2] === 'choice') x.shape = 'decision'; else if (m[2]) lose(n, BARS); continue; }
     if (s === '}') { if (!open) throw new Stop(n, 'there is no block to close.'); open = open.parent; continue; }
     if (m = s.match(/^(\[\*\]|[^\s:]+)\s*-->\s*(\[\*\]|[^\s:]+)\s*(?::\s*(.*))?$/)) { const from = get(m[1].replace(/:::\w+$/, '')), to = get(m[2].replace(/:::\w+$/, ''), true); links.push({ from, to, label: one(m[3] ?? ''), line: n }); continue; }
     if (m = s.match(/^([^\s:]+)\s*:\s*(.+)$/)) { const x = all.get(get(m[1]))!; if (x.raw === undefined) x.raw = m[2]; else x.extra.push(m[2]); continue; }
     if (/^[^\s:]+$/.test(s)) { get(s); continue; }
     throw new Stop(n, `saydraw cannot read this line: ${s}`); }
-  for (const g of groups) { const x = all.get(g.name); if (!x) continue; all.delete(g.name); if (x.raw !== undefined && g.raw === g.name) g.raw = [x.raw, ...x.extra].join(' '); }
+  for (const g of groups) { const x = all.get(g.name); if (!x) continue; all.delete(g.name); if (x.raw !== undefined) g.raw = [...(g.raw === g.name || x.raw === g.name ? [] : [g.raw]), x.raw, ...x.extra].join(' '); }
   // A plain state diagram has its own type. With blocks or questions, the general type fits better.
   const starts = links.filter(l => l.from === 'start'), simple = !groups.length && [...all.values()].every(x => x.shape !== 'decision' && !x.about) && all.size <= 15 && starts.length === 1 && !starts[0].label && links.length <= 24 && links.every(l => l.label.length <= 36);
   const text = (x: S) => parts([x.raw ?? x.name.replace(/_/g, ' '), ...x.extra].join('\n'), x.name);
   if (simple) { const first = starts[0].to, ends = new Set(links.filter(l => l.to === 'end').map(l => l.from)), own = links.filter(l => l.from !== 'start' && l.to !== 'end'), final = (x: string) => ends.has(x) && !own.some(l => l.from === x), real = [...all.values()].filter(x => x.name !== 'start' && x.name !== 'end');
     if ([...ends].every(final) && real.length > 1) { const fwd: typeof own = [], reach = (a: string, b: string, seen = new Set<string>()): boolean => a === b || !seen.has(a) && (seen.add(a), fwd.some(l => l.from === a && reach(l.to, b, seen))), rows = own.map(l => { const back = l.from !== l.to && reach(l.to, l.from); if (!back) fwd.push(l); return `${id(l.from)} -> ${id(l.to)}${l.label ? ' ' + quote(l.label) : ''}${back ? ' return' : ''}`; });
-      return ['state', ...real.map(x => `state ${id(x.name)} ${text(x)}${x.name === first ? ' initial' : ''}${final(x.name) ? ' final' : ''}`), '', ...rows]; } }
+      // In this type a text has one line.
+      const flat = (x: S) => { const [name, ...rest] = plain([x.raw ?? x.name.replace(/_/g, ' '), ...x.extra].join('\n')); return quote(name ?? x.name) + (rest.length ? ' ' + quote(rest.join(', ')) : ''); };
+      return ['state', ...real.map(x => `state ${id(x.name)} ${flat(x)}${x.name === first ? ' initial' : ''}${final(x.name) ? ' final' : ''}`), '', ...rows]; } }
   const out: string[] = [], write = (parent: FGroup | null, pad: string) => { for (const x of [...[...all.values()].filter(q => q.group === parent), ...groups.filter(q => q.parent === parent)].sort((a, b) => a.order - b.order)) if ('shape' in x) out.push(`${pad}${x.shape} ${id(x.name)} ${text(x)}`); else { out.push(`${pad}group ${id(x.name)} ${quote(one(x.raw))}`); write(x, pad + '  '); } };
   write(null, ''); return ['graph', ...out, '', ...links.map(l => `${id(l.from)} -> ${id(l.to)}${l.label ? ' ' + quote(l.label) : ''}`), ...[...all.values()].filter(x => x.about && (all.has(x.about) || groups.some(g => g.name === x.about))).map(x => `${id(x.name)} -> ${id(x.about!)} weak line`)];
 }
@@ -179,7 +189,7 @@ export function classes(h: Head, notes: Note[]): string[] {
     c.members.push(generic(one(text)).replace(/^([+\-#~])\s*/, '$1 ')); };
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null;
     if (open) { if (s === '}') open = null; else member(open, s.replace(/;$/, ''), n); continue; }
-    if (/^(direction|classDef|style|cssClass|callback|link|click|note)\b/.test(s) && !RELATION.test(s)) { if (/^note\b/.test(s)) notes.push({ line: n, msg: 'a note is not in the result.' }); continue; }
+    if (/^(direction|classDef|style|cssClass|callback|link|click|note)\b/.test(s) && !RELATION.test(s)) { const msg = /^note\b/.test(s) ? 'a note is not in the result.' : /^(callback|link|click)\b/.test(s) ? 'links are not in the result.' : /^direction\b/.test(s) ? '' : COLOURS; if (msg && !notes.some(q => q.msg === msg)) notes.push({ line: n, msg }); continue; }
     if (/^namespace\s/.test(s)) { space = true; notes.push({ line: n, msg: 'the frame of a namespace is not in the result.' }); continue; } if (s === '}' && space) { space = false; continue; }
     if (m = s.match(/^class\s+([^\s[{:]+)(?::::\w+)?\s*(?:\["?(.*?)"?\])?\s*(?:<<(.+?)>>)?\s*(\{)?\s*(\})?$/)) { const c = get(m[1]); if (m[2]) c.raw = m[2]; if (m[3]) member(c, `<<${m[3]}>>`, n); if (m[4] && !m[5]) open = c; continue; }
     if (m = s.match(/^<<(.+?)>>\s+(\S+)$/)) { member(get(m[2]), `<<${m[1]}>>`, n); continue; }
@@ -194,13 +204,15 @@ export function classes(h: Head, notes: Note[]): string[] {
 
 // ---------------------------------------------------------------- er
 const MANY: Record<string, string> = { '||': '1', '|o': '0..1', 'o|': '0..1', '}|': '1..*', '|{': '1..*', '}o': '0..*', 'o{': '0..*' };
-export function er(h: Head): string[] {
-  const all = new Map<string, { raw: string; fields: string[] }>(), links: string[] = [], id = naming(); let open = '';
+export const TYPES = 'the types of the columns are not in the result. The type db-schema shows them: saydraw help db-schema.', UNIQUE = 'which columns are unique is not in the result. The type db-schema shows it: saydraw help db-schema.';
+/** A column without a type has the type "-" here. */
+export function er(h: Head, notes: Note[]): string[] {
+  const all = new Map<string, { raw: string; fields: string[] }>(), links: string[] = [], id = naming(), lose = (line: number, msg: string) => { if (!notes.some(q => q.msg === msg)) notes.push({ line, msg }); }; let open = '';
   const get = (raw: string) => { const m = raw.trim().match(/^"?([^"[]+?)"?\s*(?:\["?(.*?)"?\])?$/)!, x = all.get(m[1]); if (!x) all.set(m[1], { raw: m[2] ?? m[1], fields: [] }); else if (m[2]) x.raw = m[2]; return m[1]; };
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null;
-    if (open) { if (s === '}') { open = ''; continue; } m = s.match(/^(\S+)\s+(\S+)\s*([PFU]K(?:\s*,\s*[PFU]K)*)?/); if (!m) throw new Stop(n, `saydraw cannot read this line: ${s}`); all.get(open)!.fields.push(`  field ${quote(m[2])}${m[3]?.includes('PK') ? ' key' : ''}${m[3]?.includes('FK') ? ' ref' : ''}`); continue; }
-    if (/^(direction|classDef|class|style)\b/.test(s)) continue;
-    if (m = s.match(/^(.+?)\s*(\|\||\|o|\}\||\}o)(--|\.\.)(\|\||o\||\|\{|o\{)\s*(.+?)\s*(?::\s*(.*))?$/)) { const a = get(m[1]), b = get(m[5]), t = one(m[6] ?? ''); links.push(`${id(a)} -> ${id(b)}${t ? ' ' + quote(t) : ''} from "${MANY[m[2]]}" to "${MANY[m[4]]}"`); continue; }
+    if (open) { if (s === '}') { open = ''; continue; } m = s.match(/^(\S+)\s+(\S+)\s*([PFU]K(?:\s*,\s*[PFU]K)*)?\s*(".*")?/); if (!m) throw new Stop(n, `saydraw cannot read this line: ${s}`); if (m[1] !== '-') lose(n, TYPES); if (m[3]?.includes('UK')) lose(n, UNIQUE); if (m[4]) lose(n, 'the comments of the columns are not in the result.'); all.get(open)!.fields.push(`  field ${quote(m[2])}${m[3]?.includes('PK') ? ' key' : ''}${m[3]?.includes('FK') ? ' ref' : ''}`); continue; }
+    if (/^(direction|classDef|class|style)\b/.test(s) && !/--|\.\.|\{/.test(s)) { if (!/^direction/.test(s)) lose(n, COLOURS); continue; }
+    if (m = s.match(/^(.+?)\s*(\|\||\|o|\}\||\}o)(--|\.\.)(\|\||o\||\|\{|o\{)\s*(.+?)\s*(?::\s*(.*))?$/)) { const a = get(m[1]), b = get(m[5]), t = one(m[6] ?? ''); if (m[3] === '..') lose(n, 'which relations have a dashed line (non-identifying) is not in the result.'); links.push(`${id(a)} -> ${id(b)}${t ? ' ' + quote(t) : ''} from "${MANY[m[2]]}" to "${MANY[m[4]]}"`); continue; }
     if (m = s.match(/^(.+?)\s*\{\s*(\})?$/)) { const name = get(m[1]); if (!m[2]) open = name; continue; }
     if (/^\S+$/.test(s)) { get(s); continue; } throw new Stop(n, `saydraw cannot read this line: ${s}`); }
   return [...[...all].flatMap(([name, x]) => [`entity ${id(name)} ${quote(x.raw)}`, ...x.fields]), '', ...links];
@@ -227,7 +239,7 @@ function quadrant(h: Head, notes: Note[]): string[] {
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null;
     if (m = s.match(/^([xy])-axis\s+(.+?)(?:\s*-->\s*(.+))?$/i)) { const [a, b] = [one(m[2]), one(m[3] ?? '')]; axis[m[1].toLowerCase()] = `${m[1].toLowerCase()} ${b ? `${quote(a)} ${quote(b)}` : `"Low" "High" ${quote(a)}`}`; continue; }
     if (/^quadrant-[1-4]\b/i.test(s)) { if (!notes.some(q => /corners/.test(q.msg))) notes.push({ line: n, msg: 'the names of the four corners are not in the result.' }); continue; } if (/^classDef\b/.test(s)) continue;
-    if (m = s.match(/^(.+?)(?::::\w+)?\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]/)) { out.push(`item ${quote(one(m[1]))} x ${+m[2]} y ${+m[3]}`); continue; }
+    if (m = s.match(/^(.+?)(?::::\w+)?\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]\s*(.*)$/)) { if ((m[4] || s.includes(':::')) && !notes.some(q => /sizes/.test(q.msg))) notes.push({ line: n, msg: 'the colours and the sizes of the points are not in the result.' }); out.push(`item ${quote(one(m[1]))} x ${+m[2]} y ${+m[3]}`); continue; }
     throw new Stop(n, `saydraw cannot read this line: ${s}`); }
   return [axis.x, axis.y, '', ...out];
 }
@@ -238,7 +250,7 @@ function gantt(h: Head, notes: Note[]): string[] {
   const date = (s: string): number | undefined => { const keys = form.match(/YYYY|MM|DD/g) ?? [], m = s.match(new RegExp(`^${form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('YYYY', '(\\d{4})').replace(/MM|DD/g, '(\\d{1,2})')}$`)); if (!m || keys.length !== 3) return undefined; const v = (k: string) => +m[keys.indexOf(k) + 1]; return Date.UTC(v('YYYY'), v('MM') - 1, v('DD')); };
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null;
     if (m = s.match(/^dateFormat\s+(\S+)/i)) { form = m[1]; if (!/^(?=.*YYYY)(?=.*MM)(?=.*DD)[^Hhms]*$/.test(form)) throw new Stop(n, `saydraw reads only days in a gantt, such as YYYY-MM-DD, and not "${form}".`); continue; } if (/^inclusiveEndDates/i.test(s)) { whole = DAY; continue; }
-    if (/^(excludes|includes)\b/i.test(s)) { notes.push({ line: n, msg: 'saydraw does not know the free days, so a task with a length can end too early. Examine its dates.' }); continue; } if (/^(axisFormat|tickInterval|todayMarker|weekday|weekend|topAxis|click)\b/i.test(s)) continue;
+    if (/^(excludes|includes)\b/i.test(s)) { notes.push({ line: n, msg: 'saydraw does not know the free days, so a task with a length can end too early. Examine its dates.' }); continue; } if (/^(axisFormat|tickInterval|todayMarker|weekday|weekend|topAxis|click)\b/i.test(s)) { if (/^click/i.test(s) && !notes.some(q => /^links/.test(q.msg))) notes.push({ line: n, msg: 'links are not in the result.' }); continue; }
     if (m = s.match(/^section\s+(.+)$/i)) { out.push(...(out.length ? [''] : []), `phase ${quote(one(m[1]))}`); phase = true; continue; }
     if (!(m = s.match(/^(.+?)\s*:\s*(.+)$/))) throw new Stop(n, `saydraw cannot read this line: ${s}`);
     let f = m[2].split(',').map(t => t.trim()); const tags = f.filter(t => /^(done|active|crit|milestone|vert)$/.test(t)); f = f.filter(t => !tags.includes(t)); const isTime = (t: string) => date(t) !== undefined || /^(after|until)\s/.test(t) || /^[\d.]+\s*(ms|[smhdwMy])$/.test(t), name = f.length === 3 || f.length === 2 && !isTime(f[0]) ? f.shift()! : '', at = f.length > 1 ? f[0] : '', end = f.at(-1) ?? '';
@@ -249,10 +261,13 @@ function gantt(h: Head, notes: Note[]): string[] {
   return [...out, ...(marks.length ? ['', ...marks] : [])];
 }
 
-function git(h: Head): string[] {
+function git(h: Head, notes: Note[]): string[] {
   const id = naming(), out: string[] = [], tip = new Map<string, string>(); let on = 'main', k = 0; out.push('branch main "main"'); id('\u0001main');
   const b = (name: string) => id('\u0001' + name), clean = (s: string) => s.replace(/^"|"$/g, '');
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null; const v = (key: string) => s.match(new RegExp(`\\b${key}:\\s*"([^"]*)"`))?.[1], own = v('id'), key = () => own ? id(own) : `c${++k}`, more = () => (own || v('msg') ? ' ' + quote(v('msg') ?? own!) : ''), tag = v('tag') ? ` tag ${quote(v('tag')!)}` : '';
+    const lose = (msg: string) => { if (!notes.some(q => q.msg === msg)) notes.push({ line: n, msg }); }; if (/\btype:\s*(REVERSE|HIGHLIGHT)/.test(s)) lose('the type of a commit (REVERSE or HIGHLIGHT) is not in the result.');
+    // A copy of a commit is a commit with the same text.
+    if (/^cherry-pick\b/.test(s)) { if (!own) throw new Stop(n, 'cherry-pick needs the id of a commit.'); const c = `c${++k}`; out.push(`commit ${c} ${quote(`Copy of ${own}`)} on ${b(on)}${tag}`); tip.set(on, c); lose('the line from a commit to its copy (cherry-pick) is not in the result.'); continue; }
     if (/^commit\b/.test(s)) { const c = key(); out.push(`commit ${c}${more()} on ${b(on)}${tag}`); tip.set(on, c); continue; }
     if (m = s.match(/^branch\s+("[^"]+"|\S+)/)) { const name = clean(m[1]), from = tip.get(on); if (from) tip.set(name, from); out.push(`branch ${b(name)} ${quote(name)}${from ? ` from ${from}` : ''}`); on = name; continue; }
     if (m = s.match(/^(?:checkout|switch)\s+("[^"]+"|\S+)/)) { on = clean(m[1]); if (on !== 'main' && !tip.has(on) && !out.some(l => l.startsWith(`branch ${b(on)} `))) throw new Stop(n, `there is no branch "${on}".`); continue; }

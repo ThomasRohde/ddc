@@ -18,9 +18,19 @@ const single = (noun: string) => noun.replace(/\w+/g, w => /^(series|process|axi
 /** The message for a character that cannot be there. */
 function strange(text: string, at: number, c: string): string {
   if (/[\u201c-\u201f\u00ab\u00bb\u2033\uff02]/.test(c)) return `${c} is a curly quote. Use straight quotes: "text".`;
+  const start = text.lastIndexOf(' ', at) + 1, w = /\S*/y; w.lastIndex = start; const all = w.exec(text)![0];
+  if (/^(<[-=.]*|[-=.]+|[-=.]*[\u2010-\u2015]+>?|[\u2190-\u21ff])$/.test(all) && start) { const [, a, b] = /^(\S+) \S+ (\S+)/.exec(text) ?? []; return `"${all}" is not an arrow in this language. Write "->"${/^<|\u2190/.test(all) && b ? `, and turn the two names: ${b} -> ${a}` : ''}.`; }
+  if (/^\d{1,4}([/.])\d{1,2}\1\d{1,4}$/.test(all)) return `"${all}" is not a date here. Write the year, the month and the day, such as 2027-01-15.`;
+  if (/^[+-]?\.\d+$/.test(all)) return `"${all}" is not a number here. Write ${all.replace('.', '0.')}.`;
+  const unit = /^([+-]?\d+(?:\.\d+)?)[^\d\s.,'"-]+$/.exec(all); if (unit) return `"${all}" is not a number here. Write ${unit[1]} for a number, or "${all}" in double quotes for a text.`;
   const number = /[+-]?\d[\d.,'eE+-]*(?!\S)/y; number.lastIndex = text.lastIndexOf(' ', at) + 1; const n = number.exec(text)?.[0];
   if (n && number.lastIndex > at) { const plain = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(n) ? n.replace(/,/g, '') : /^[+-]?\d+(\.\d+)?e[+-]?\d+$/i.test(n) && /^-?\d+(\.\d+)?$/.test(String(+n)) ? String(+n) : ''; return `"${n}" is not a number here. ${plain ? `Write ${n.startsWith('+') && !plain.startsWith('+') ? '+' : ''}${plain}.` : 'Write only digits, and a point for decimals, such as 1250.5.'}`; }
   return `unexpected "${c}". Put texts in double quotes.`;
+}
+/** The message for a text that does not end, or that has a backslash with no meaning. */
+function unclosed(rest: string): string {
+  const whole = /^"(?:[^"\\]|\\.)*"/.exec(rest)?.[0]; if (whole) return `a backslash in a text needs a second one. Write: ${whole.replace(/\\(["\\])|\\/g, (_, c) => c ? `\\${c}` : '\\\\')}`;
+  return `a text has no closing quote. Add ".${/\\"\s*$/.test(rest) ? ' The sign \\" is a quote in the text. If the text ends with a backslash, write two.' : ''}`;
 }
 function tokens(text: string, fail: (m: string) => void): Tok[] | null {
   const out: Tok[] = []; let m: RegExpExecArray | null; TOKEN.lastIndex = 0;
@@ -30,7 +40,7 @@ function tokens(text: string, fail: (m: string) => void): Tok[] | null {
     else if (m[3]) out.push({ k: 'date', v: m[3].replace(/^(\d):|T(\d):/, (_, a, b) => a ? `0${a}:` : `T0${b}:`) });
     else if (m[4]) out.push({ k: 'num', v: m[4] });
     else if (m[5]) out.push({ k: 'word', v: m[5] });
-    else if (m[6]) { fail(m[6] === '"' ? 'a text has no closing quote. Add ".' : strange(text, m.index, m[6])); return null; }
+    else if (m[6]) { fail(m[6] === '"' ? unclosed(text.slice(m.index)) : strange(text, m.index, m[6])); return null; }
   }
   return out;
 }
@@ -131,9 +141,12 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     const line = n0 + 1, fail = (msg: string) => err(line, msg);
     if (dead || /^\s*(#|$)/.test(raw)) return;
     const pad = raw.match(/^\s*/)![0], depth = pad.length / 2;
+    // The line is not in the model. Its id is not an unknown id, and its keyword is not a missing one.
+    const skip = () => { lost.push(raw.trim().split(/\s/)[0]); const id = /^\w+\s+([A-Za-z][\w-]*)/.exec(raw.trim())?.[1]; if (id) broken.add(id); };
+    if (pad.includes('\t') || !Number.isInteger(depth) || depth > stack.length) skip();
     if (pad.includes('\t')) return fail('a tab is not allowed. Indent with 2 spaces.');
     if (!Number.isInteger(depth)) return fail(`${pad.length} spaces of indent. Use 2 spaces for each level.`);
-    const t = tokens(raw.trim(), fail); if (!t) lost.push(raw.trim().split(' ')[0]); if (!t || !t.length) return;
+    const t = tokens(raw.trim(), fail); if (!t) skip(); if (!t || !t.length) return;
     const head = t[0].v;
     // A new line is only for the details of a box. A title or a label is one line.
     if (t.some((x, i) => x.k === 'text' && x.v.includes('\n') && !(m.type === 'graph' && i === 3 && t[2].k === 'text' && t[1].k === 'word'))) return fail(m.type === 'graph' ? 'only the second text of an item can have "\\n".' : 'a text cannot have "\\n" in this diagram type. Write one line.');
@@ -203,7 +216,9 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     if (L.min && x.length < L.min) { enough = false; if (x.length + lost.filter(k => L.of.includes(k)).length < L.min) err(1, x.length ? `${x.length} ${x.length === 1 ? single(noun) : noun}. The minimum is ${L.min}.` : `there is no "${L.of[0]}" line. Add: ${usage(T.stmts.find(s => s.p.split(' ')[0] === L.of[0])!.p)}`); } }
   const arrows = soft(T.links ?? Infinity); if (m.links.length > arrows.max) err(m.links[arrows.max].line, `${m.links.length} arrows. The limit is ${arrows.max}. Make an overview diagram and a detail diagram.`);
   else if (m.links.length > arrows.good) warn(m.links[arrows.good].line, `${m.links.length} arrows. ${arrows.good} or fewer are easier to read.`);
-  for (const x of of(...(T.full ?? []))) if (!x.children.length && !(x as any).messages) err(x.line, `this "${x.kind}" block is empty. Add lines below it, with an indent, or remove it.`);
+  /** The line below a block has an error, so the block is perhaps not empty. */
+  const all = src.split(/\r?\n/), hidden = (line: number) => { let k = line; while (k < all.length && /^\s*(#|$)/.test(all[k])) k++; return k < all.length && /^\s/.test(all[k]) && errors.some(e => e.line === k + 1); };
+  for (const x of of(...(T.full ?? []))) if (!x.children.length && !(x as any).messages && !hidden(x.line)) err(x.line, `this "${x.kind}" block is empty. Add lines below it, with an indent, or remove it.`);
 
   if (bound) { graph(m, T, ids, err); if (T.each) each(m, T.each, err, warn); if (T.depth) depthMax(m, T.depth, T.children, err); if (enough) RULES[m.type]?.(m, err, of, warn); }
   for (const list of [errors, warnings]) list.sort((a, b) => a.line - b.line);
@@ -275,7 +290,7 @@ const many = (list: { line: number }[], limit: number | Soft, noun: string, fix:
   if (n > max) err(list[max].line, `${n} ${noun}. The limit is ${max}. ${fix}`.trim()); else if (n > good) warn(list[good].line, `${n} ${noun}. ${good} or fewer are easier to read.`); };
 const each = (m: Model, limits: Record<string, number | Soft>, err: Fail, warn: Fail) => { for (const [k, limit] of Object.entries(limits)) { const [parent, kind] = k.split(' ');
   for (const p of m.items.filter(x => x.kind === parent)) many(p.children.filter(c => c.kind === kind), limit, kind === 'column' ? 'columns' : `"${kind}" lines in one ${parent}`, kind === 'column' ? 'Write "more 5" for five others that are not shown.' : '', err, warn); } };
-const depthMax = (m: Model, max: number, breadth: number | undefined, err: Fail) => { for (const x of m.items) { if (x.depth >= max) err(x.line, `this is level ${x.depth + 1}. The limit is ${max} levels.`); if (breadth && x.children.length > breadth) err(x.children[breadth].line, `${x.children.length} children. The limit is ${breadth}. Put them in groups.`); } };
+const depthMax = (m: Model, max: number, breadth: number | undefined, err: Fail) => { for (const x of m.items) { if (x.depth === max && x.parent?.children[0] === x) err(x.line, `this is level ${x.depth + 1}. The limit is ${max} levels. Move these lines and the lines in them to a higher level.`); if (breadth && x.children.length > breadth) err(x.children[breadth].line, `${x.children.length} children. The limit is ${breadth}. Put them in groups.`); } };
 const roots = (kind: string[]): Rule => (_m, err, of) => { const r = of(...kind).filter(x => !x.parent); if (r.length > 1) err(r[1].line, 'there can be only one item at the top. Indent this line below another item.'); };
 const ordered = (kind: string): Rule => (_m, err, of) => { for (const x of of(kind)) { const a = kind === 'task' || (kind === 'span' && typeof x.args[1] !== 'undefined') ? x.args[1] : x.args[0]; if (x.props.to <= a && !(kind === 'task' && x.props.to === a)) err(x.line, `the end is before the start, or equal to it.${String(a).length === 5 && String(a).includes(':') ? ' If it is after midnight, write the day in each time: 2027-01-15T23:50.' : ''}`); } };
 

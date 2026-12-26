@@ -1,7 +1,7 @@
 import type { Item, Model } from '../language/check.ts';
 import type { Mark } from '../scene.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, items, middle, narrow, textMark, type Drawing, type LegendEntry } from './common.ts';
+import { isFocal, items, middle, narrow, textMark, wordRoom, type Drawing, type LegendEntry } from './common.ts';
 import { bottomAxis, bracket, growthArrow, growthText, percent, leftAxis, names, place, r2, scale, show, spread, sum, textLines, tooSmall, valueMark } from './chart.ts';
 import { signed } from './waterfall.ts';
 import { word } from '../words.ts';
@@ -10,7 +10,7 @@ const H = 320;
 /** One bar, or two bars, for each category. */
 export function bar(m: Model, style: Style): Drawing {
   const bars = items(m, 'bar'), two: string[] | undefined = items(m, 'columns')[0]?.args[0], values = bars.map(b => b.args[1] as number[]), limits = items(m, 'limit'), s = scale([...values.flat(), ...limits.map(l => l.args[0])]), at = place(s, H);
-  const lineAt = (l: Item) => Math.round(H - at(l.args[0])), pitch = Math.max(narrow(style, bars, 104), Math.min(two ? 176 : 144, Math.round(840 / bars.length / 8) * 8)), each = Math.round(pitch * (two ? 0.74 : 0.62) / (two ? 2 : 1) / 4) * 4, gap = two ? 4 : 0, W = pitch * bars.length + 16;
+  const lineAt = (l: Item) => Math.round(H - at(l.args[0])), pitch = Math.max(narrow(style, bars, 104), wordRoom(style, bars), Math.min(two ? 176 : 144, Math.round(840 / bars.length / 8) * 8)), each = Math.round(pitch * (two ? 0.74 : 0.62) / (two ? 2 : 1) / 4) * 4, gap = two ? 4 : 0, W = pitch * bars.length + 16;
   const axis = leftAxis(style, s, W, H, items(m, 'unit')[0].args[0]), marks: Mark[] = [...axis.marks]; const notes: Drawing['notes'] = []; let lines = 1;
   bars.forEach((b, i) => { const mid = 8 + pitch * (i + 0.5), focal = isFocal(b), all = values[i].length * each + (values[i].length - 1) * gap;
     values[i].forEach((v, k) => { const x = Math.round(mid - all / 2 + k * (each + gap)), y = Math.round(H - at(v)), hot = focal && k === values[i].length - 1;
@@ -43,7 +43,7 @@ function extras(m: Model, style: Style, bars: Item[], values: number[], tops: nu
 /** The first column is at the bottom of each bar. The names of the parts are next to the last bar. */
 export function stackedBar(m: Model, style: Style): Drawing {
   const bars = items(m, 'bar'), parts: string[] = items(m, 'columns')[0].args[0], share = items(m, 'share').length > 0, facts = bars.map(b => b.args[1] as number[]), totals = facts.map(sum), values = share ? facts.map((v, i) => v.map(q => q / totals[i] * 100)) : facts, s = share ? { lo: 0, hi: 100, ticks: [0, 25, 50, 75, 100] } : scale(totals), at = place(s, H), n = parts.length;
-  const pitch = Math.max(narrow(style, bars, 104), Math.min(152, Math.round(800 / bars.length / 8) * 8)), w = Math.round(pitch * 0.62 / 8) * 8, W = pitch * bars.length + 16, level = (k: number) => (n - 1 - k) / (n - 1);
+  const pitch = Math.max(narrow(style, bars, 104), wordRoom(style, bars), Math.min(152, Math.round(800 / bars.length / 8) * 8)), w = Math.round(pitch * 0.62 / 8) * 8, W = pitch * bars.length + 16, level = (k: number) => (n - 1 - k) / (n - 1);
   const axis = leftAxis(style, s, W, H, share ? '%' : items(m, 'unit')[0].args[0]), marks: Mark[] = [...axis.marks], size = style.text.value.size, hidden: string[] = []; let lines = 1;
   bars.forEach((b, i) => { const mid = 8 + pitch * (i + 0.5), x = mid - w / 2; let run = 0;
     values[i].forEach((v, k) => { const y2 = Math.round(H - at(run)); run = sum([run, v]); const y1 = Math.round(H - at(run)), h = y2 - y1, text = share ? percent(facts[i][k], totals[i]) : show(v); if (!v) return;
