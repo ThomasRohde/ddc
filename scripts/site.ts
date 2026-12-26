@@ -5,11 +5,12 @@ import { build } from 'esbuild';
 import { draw } from '../site/draw.ts';
 import { FIRST_EXAMPLE, FIRST_STYLE, LOOKS, looksCss, TASTES, TILES } from '../site/looks.ts';
 import { examplesOf } from '../src/help.ts';
-import { DRAWN, fromMermaid, makeStyle, TASTE } from '../src/index.ts';
+import { check, DRAWN, fromMermaid, makeStyle, TASTE } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
 import { EXAMPLES } from '../src/package.ts';
 import { examples } from './drawable.ts';
-import { MERMAID, readReal, type Real } from './real.ts';
+import { MERMAID, MERMAID_TYPES, readReal, type Real } from './real.ts';
+import { broken, SUBJECTS } from '../site/subjects.ts';
 
 const root = path.join(import.meta.dirname, '..'), from = (f: string) => path.join(root, 'site', f), to = (f: string) => path.join(root, 'site-dist', f);
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -51,11 +52,15 @@ page('real.html', 'real/index.html', {
   setCount: String(real.length - fresh.length), freshCount: String(fresh.length), freshFirst: String(fresh.filter(x => x.first).length), mermaid: MERMAID,
 });
 fs.writeFileSync(to('real/real.json'), JSON.stringify(shown.map(x => { const r = fromMermaid(x.src); return { source: x.src, text: r.ok ? r.text : undefined }; })));
-fs.cpSync(path.join(root, 'test/real/mermaid'), to('real/mermaid'), { recursive: true });
+// The folder is there only if Mermaid has a drawing with a fault that we can show.
+const faulty = path.join(root, 'test/real/mermaid'); if (fs.existsSync(faulty)) fs.cpSync(faulty, to('real/mermaid'), { recursive: true });
 
+// The errors on the page are what the program says about the mistakes.
+const subjects = SUBJECTS.map(s => { const text = EXAMPLES[s.example], error = check(broken(text, s)).errors[0]; if (!text.includes(s.from) || !error) throw new Error(`site/subjects.ts: ${s.example} has no mistake`); return { s, error }; });
 page('index.html', 'index.html', {
   results, realCount: String(real.length), realPackages: String(packages),
   tastes: TASTES.map(([taste, name], i) => `<button type="button" data-wear="${escape(taste)}" style="background:${paperOf(taste)}"><span class="drawing" aria-hidden="true">${svg(name, `taste-${i}`, taste)}</span><code>${escape(taste)}</code></button>`).join('\n'),
+  mermaid: MERMAID, mermaidTypes: MERMAID_TYPES.join(', '), subjects: subjects.map(({ s, error }) => `<article><button type="button" data-open="${s.example}" aria-label="Open ${s.example} in the editor"><span class="drawing">${svg(s.example, `tile-${s.example}`)}</span></button><h3>${escape(s.task)}</h3><p>${escape(s.does)}</p><div class="mistake"><button type="button" data-mistake="${s.example}">${escape(s.mistake)}</button><p><span>Saydraw then says</span><span class="mono">Line ${error.line}: ${escape(error.msg)}</span></p></div></article>`).join('\n'),
   options: groups.map(g => `<optgroup label="${g.name}">${g.items.map(e => `<option${e.name === FIRST_EXAMPLE ? ' selected' : ''}>${e.name}</option>`).join('')}</optgroup>`).join(''),
   source: escape(EXAMPLES[FIRST_EXAMPLE]), drawing: svg(FIRST_EXAMPLE, 'live'),
   tiles: TILES.map(n => `<button type="button" data-open="${n}"><span class="drawing" aria-hidden="true">${svg(n, `tile-${n}`)}</span>${n}</button>`).join('\n'),

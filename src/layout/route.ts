@@ -2,7 +2,7 @@
 // takes the cheapest path in a grid of tracks: it goes around the boxes, and stays away from the others.
 import { overlaps, type Box, type Pt } from '../scene.ts';
 
-export type REdge = { from: Box; to: Box; back: boolean; weight: number; dashed: boolean; /** Groups that this arrow does not belong to. It goes around them if possible. */ avoid: Box[]; /** The places where the arrow can start and end, if they are not the usual ones. */ out?: Port[]; in?: Port[] };
+export type REdge = { /** Arrows with the same number can share a line. */ bundle?: number; from: Box; to: Box; back: boolean; weight: number; dashed: boolean; /** Groups that this arrow does not belong to. It goes around them if possible. */ avoid: Box[]; /** The places where the arrow can start and end, if they are not the usual ones. */ out?: Port[]; in?: Port[] };
 export type RInput = {
   boxes: Box[]; edges: REdge[];
   /** Areas that no line can go through, such as the name of a group. */ walls: Box[];
@@ -10,6 +10,7 @@ export type RInput = {
   xs: number[]; ys: number[];
   /** Middle of each corridor. A bend looks best there. */ mids: { x: number[]; y: number[] };
   stub: number;
+  /** For a very large drawing: a faster search, which gives a good way but not always the best one. */ quick?: boolean;
   /** How bad it is to go through a group in `avoid`. */ avoidCost?: number;
 };
 export type Routed = { paths: Pt[][]; cost: number };
@@ -46,7 +47,7 @@ class Heap {
   }
 }
 /** The memory of the search. A value is correct only if `seen` has the number of the current run, so nothing has to be erased. */
-const memory = (n: number) => ({ dist: new Float64Array(n), seen: new Int32Array(n), piece: new Float64Array(n), pieceSeen: new Int32Array(n), heap: new Heap(), run: 0 });
+const memory = (n: number) => ({ dist: new Float64Array(n), seen: new Int32Array(n), left: new Float64Array(n), prev: new Int32Array(n), piece: new Float64Array(n), pieceSeen: new Int32Array(n), heap: new Heap(), run: 0 });
 let work = memory(1 << 14);
 
 /** The program does not need a result that costs more than `limit`. The result is then `null`, so that it does not lose time. */
@@ -64,7 +65,7 @@ export function route(inp: RInput, limit = Infinity): Routed | null {
 
   const paths: Pt[][] = inp.edges.map(() => []), costs = inp.edges.map(() => 0), lines: Seg[][] = inp.edges.map(() => []);       // `lines`: the pieces of each path
   const N = X * Y * 4; if (work.dist.length < N) work = memory(N * 2);
-  const { dist, seen, piece, pieceSeen, heap } = work;
+  const { dist, seen, left, prev, piece, pieceSeen, heap } = work;
 
   // The place where a port meets the grid, at a distance that has room for the arrowhead.
   const meet = (q: Port): number => {
@@ -87,7 +88,7 @@ export function route(inp: RInput, limit = Infinity): Routed | null {
   });
 
   const one = (e: number): void => {
-    const E = inp.edges[e], H: Seg[] = [], V: Seg[] = []; lines.forEach((l, i) => { if (i !== e) for (const s of l) (s.h ? H : V).push(s); });
+    const E = inp.edges[e], H: Seg[] = [], V: Seg[] = []; lines.forEach((l, i) => { if (i !== e && (E.bundle === undefined || inp.edges[i].bundle !== E.bundle)) for (const s of l) (s.h ? H : V).push(s); });
     // The extra cost of one piece of line, because of the arrows that are there now. Each row and each column of the grid has its own short list of arrows.
     type Lane = { near: Seg[]; cross: Seg[]; avoid: Box[] };
     const laneOf = (h: boolean, c: number): Lane => ({ near: (h ? H : V).filter(s => Math.abs(s.c - c) < GAP), cross: (h ? V : H).filter(s => s.a < c && s.b > c), avoid: E.avoid.filter(g => h ? c > g.y && c < g.y + g.h : c > g.x && c < g.x + g.w) });
@@ -110,19 +111,19 @@ export function route(inp: RInput, limit = Infinity): Routed | null {
         const t = gt[k], on = dx * ox + dy * oy, turn = (t - dir) & 3, turns = turn === 2 ? 2 : turn ? (on >= 0 && dx * DX[t] + dy * DY[t] >= 0 ? 1 : 3) : on < 0 ? 4 : (ox ? dy : dx) ? 2 : 0;
         const all = far + turns * TURN; if (all < least) least = all; }
       return least; };
-    heap.size = 0; const reach = (s: number, d: number) => { if (seen[s] === run && dist[s] <= d) return; seen[s] = run; dist[s] = d; heap.push(d + rest(s), d, s); };
-    if (G) for (const [s, [, d]] of from) reach(s, d);
+    heap.size = 0; const reach = (s: number, d: number, back: number) => { if (seen[s] !== run) { seen[s] = run; left[s] = rest(s) * (inp.quick ? 1.5 : 1); } else if (dist[s] <= d) return; dist[s] = d; prev[s] = back; heap.push(d + left[s], d, s); };
+    if (G) for (const [s, [, d]] of from) reach(s, d, -1);
     let best = Infinity, end = -1;
-    while (heap.size && heap.least() <= best + 1e-6) { const d = heap.pop(), s = heap.state; if (d > dist[s]) continue;
+    while (heap.size && heap.least() <= best + 1e-6) { const d = heap.pop(), s = heap.state; if (d > dist[s]) continue; if (inp.quick && end >= 0) break;
       const g = goal.get(s); if (g) { const all = d + g[1]; if (all < best || all === best && (d < dist[end] || d === dist[end] && s < end)) { best = all; end = s; } }
       const v = s >> 2, dir = s & 3, i = v % X, j = (v / X) | 0;
-      const turned = d + (TURN + (dir % 2 ? offY[j] : offX[i])); reach(v * 4 + (dir + 1) % 4, turned); reach(v * 4 + (dir + 3) % 4, turned);
+      const turned = d + (TURN + (dir % 2 ? offY[j] : offX[i])); reach(v * 4 + (dir + 1) % 4, turned, s); reach(v * 4 + (dir + 3) % 4, turned, s);
       const a = i + DX[dir], b = j + DY[dir]; if (a < 0 || b < 0 || a >= X || b >= Y) continue;
-      if (dir % 2 === 0) { const k = Math.min(i, a); if (!blockedH[j * X + k]) reach((b * X + a) * 4 + dir, d + xs[k + 1] - xs[k] + pieceCost(true, k, j)); }
-      else { const k = Math.min(j, b); if (!blockedV[k * X + i]) reach((b * X + a) * 4 + dir, d + ys[k + 1] - ys[k] + pieceCost(false, i, k)); } }
+      if (dir % 2 === 0) { const k = Math.min(i, a); if (!blockedH[j * X + k]) reach((b * X + a) * 4 + dir, d + xs[k + 1] - xs[k] + pieceCost(true, k, j), s); }
+      else { const k = Math.min(j, b); if (!blockedV[k * X + i]) reach((b * X + a) * 4 + dir, d + ys[k + 1] - ys[k] + pieceCost(false, i, k), s); } }
     if (end < 0) { paths[e] = []; costs[e] = 5000; return; }
     // Go back from the end. If two ways have the same cost, the one with the smallest number is the best, so the search order has no effect.
-    const before = (s: number): number => { const v = s >> 2, dir = s & 3, i = v % X, j = (v / X) | 0, d = dist[s]; if (from.get(s)?.[1] === d) return -1; let found = -1;
+    const before = (s: number): number => { if (inp.quick) return prev[s]; const v = s >> 2, dir = s & 3, i = v % X, j = (v / X) | 0, d = dist[s]; if (from.get(s)?.[1] === d) return -1; let found = -1;
       const take = (p: number, step: (d: number) => number) => { if (seen[p] === run && step(dist[p]) === d && (found < 0 || dist[p] < dist[found] || dist[p] === dist[found] && p < found)) found = p; };
       const turned = (q: number) => q + (TURN + (dir % 2 ? offX[i] : offY[j])); take(v * 4 + (dir + 1) % 4, turned); take(v * 4 + (dir + 3) % 4, turned);
       const a = i - DX[dir], b = j - DY[dir]; if (a < 0 || b < 0 || a >= X || b >= Y) return found;
@@ -141,9 +142,9 @@ export function route(inp: RInput, limit = Infinity): Routed | null {
   const attempt = (list: number[]) => { paths.fill([]); lines.fill([]); costs.fill(0); done.fill(0); moved.fill(0); let sum = 0;
     for (const e of list) { again(e); sum += costs[e]; if (sum * 0.9 > limit) return null; }                 // the later rounds almost never make it more than 10% better
     let total = costs.reduce((a, b) => a + b, 0), kept = [...paths], each = [...costs];
-    for (let round = 0; round < 3; round++) { for (const e of list) again(e); const now = costs.reduce((a, b) => a + b, 0); if (now >= total - 0.01) break; total = now; kept = [...paths]; each = [...costs]; }
+    for (let round = 0; round < (inp.quick ? 1 : 3); round++) { for (const e of list) again(e); const now = costs.reduce((a, b) => a + b, 0); if (now >= total - 0.01) break; total = now; kept = [...paths]; each = [...costs]; }
     return { paths: kept, cost: total, each }; };
-  const first = attempt(order); if (!first) return null;
+  const first = attempt(order); if (!first || inp.quick) return first;
   // An arrow can take the place that a different one needs more. So the arrow with the longest way round is the first one in a second attempt.
   const round = first.each.map((c, e) => c - len(inp.edges[e])), worst = order.reduce((a, e) => round[e] > round[a] ? e : a, order[0]); if (worst === undefined || worst === order[0] || round[worst] < 120 || first.cost * 0.95 > limit) return first;
   const second = attempt([worst, ...order.filter(e => e !== worst)]); return second && second.cost < first.cost - 0.01 ? second : first;
@@ -156,9 +157,9 @@ function simple(p: Pt[]): Pt[] {
 }
 
 /** The points where two arrows cross. The less important arrow gets the small arc. */
-export function crossings(paths: Pt[][], edges: { weight: number; dashed: boolean }[]): Pt[][] {
+export function crossings(paths: Pt[][], edges: { weight: number; dashed: boolean }[], bundles: (number | undefined)[] = []): Pt[][] {
   const hops: Pt[][] = paths.map(() => []), all = paths.flatMap((p, i) => segs(p, i));
-  for (const h of all) if (h.h) for (const v of all) if (!v.h && v.edge !== h.edge && v.c > h.a && v.c < h.b && h.c > v.a && h.c < v.b) {
+  for (const h of all) if (h.h) for (const v of all) if (!v.h && v.edge !== h.edge && (bundles[h.edge] === undefined || bundles[h.edge] !== bundles[v.edge]) && v.c > h.a && v.c < h.b && h.c > v.a && h.c < v.b) {
     const rank = (i: number) => (edges[i].dashed ? 0 : 1) + edges[i].weight, room = (s: Seg, c: number) => c - s.a >= 14 && s.b - c >= 14;
     const first = rank(h.edge) <= rank(v.edge) ? h : v, second = first === h ? v : h, other = (s: Seg) => s === h ? v.c : h.c;
     const pick = room(first, other(first)) ? first : room(second, other(second)) ? second : null; if (pick) hops[pick.edge].push({ x: v.c, y: h.c }); }

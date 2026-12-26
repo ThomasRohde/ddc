@@ -1,4 +1,6 @@
 // Each wrong change must give the expected error, and a damaged file must never stop the checker with a crash.
+import { MERMAID_TYPES } from '../scripts/real.ts';
+import { broken, SUBJECTS } from '../site/subjects.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
@@ -170,4 +172,8 @@ test('the marks on a chart have rules', () => {
 test('each type can have one line with its source', () => {
   for (const f of names) { const text = example(f), more = text.trimEnd() + '\nsource "Annual report 2026"\n', own = /\nsource "/.test(text); if (!own) assert.deepEqual(check(more).errors, [], f); }
   assert.match(chart('bar', 'unit "DKK"', 'bar "A" 1', 'bar "B" 1', 'source "C"', 'source "D"'), /already a "source" line/);
+});
+
+test('Saydraw finds each mistake of the site, and Mermaid has no type for the task', () => {
+  for (const s of SUBJECTS) { const text = example(s.example); assert.deepEqual(check(text).errors, []); assert.ok(text.includes(s.from), s.example); assert.ok(check(broken(text, s)).errors.length, s.example); assert.ok(!MERMAID_TYPES.includes(s.example)); }
 });

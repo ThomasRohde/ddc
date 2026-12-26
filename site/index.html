@@ -45,7 +45,7 @@
 </div>
 {{taste}}
 <div class="panes">
-<div class="pane text"><label for="source">The text, in Saydraw or in Mermaid. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
+<div class="pane text"><label for="source">The text, in Saydraw, Mermaid, PlantUML or Graphviz. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
 {{source}}</textarea></div>
 <div class="pane picture"><div class="caption"><p>The drawing, <span id="style-name">in the {{firstStyle}} style</span></p><div class="save" role="group" aria-label="Save the drawing" data-needs-script hidden><span>Save as</span><button type="button" data-save="svg">SVG</button><button type="button" data-save="pptx">PowerPoint</button></div></div><div class="scroll" tabindex="0" role="group" aria-label="The drawing"><div class="drawing" id="stage">{{drawing}}</div></div></div>
 </div>
@@ -62,8 +62,16 @@
 
 <section class="band two" id="real">
 <div class="wrap">
-<div><h2>Tried with {{realCount}} real diagrams</h2><p class="muted lead">People wrote these in Mermaid for the README files of {{realPackages}} npm packages. Saydraw reads Mermaid, so you can also try your own: put it in the editor above. Each problem is on the page, for both programs. <a href="real/" data-keep-style>See them all, drawn in your browser</a></p></div>
+<div><h2>Tried with {{realCount}} real diagrams</h2><p class="muted lead">People wrote these in Mermaid for the README files of {{realPackages}} npm packages. Saydraw reads Mermaid, PlantUML, Graphviz and D2. Try your own: put a text of the first three in the editor above, or give any file to the command. Each problem is on the page, for both programs. <a href="real/" data-keep-style>See them all, drawn in your browser</a></p></div>
 {{results}}
+</div>
+</section>
+
+<section class="band subjects" id="subjects">
+<div class="wrap">
+<div class="head"><h2>It knows the subject, not only the shapes</h2><p class="muted">Mermaid {{mermaid}} has no type of diagram for these six tasks. You can draw similar boxes with it, but it cannot find these mistakes for you. Make one, and see what Saydraw says.</p></div>
+<div class="cases">{{subjects}}</div>
+<details class="list"><summary>The types of diagram in Mermaid {{mermaid}}</summary><p class="muted">{{mermaidTypes}}. We read this list from the program itself.</p></details>
 </div>
 </section>
 

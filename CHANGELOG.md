@@ -4,11 +4,13 @@
 
 - **A new name: Saydraw.** The package on npm is now `saydraw`, and the command is `saydraw`. The package `diagram-design-compiler` stops at version 1.2.0: install `saydraw` in its place. The command `ddc`, blocks with the word `ddc` in Markdown and all `.dd` files still work. The website is https://thomasrohde.github.io/saydraw/.
 - **Saydraw reads Mermaid.** `saydraw orders.mmd` draws it, and `saydraw import` changes it into a Saydraw text. It reads flowcharts, sequence, state, class and entity diagrams, mindmaps, pies, Gantt charts, quadrants and git graphs. We tried it with 584 real diagrams from npm packages: Saydraw draws 579. See `test/real/README.md`.
+- **Saydraw also reads PlantUML, Graphviz and D2.** `saydraw plan.puml`, `saydraw graph.dot` and `saydraw cloud.d2` draw the file, and `saydraw import` gives the Saydraw text. From PlantUML it reads sequence, class, entity, state, activity, component, deployment and use case diagrams, mindmaps, WBS and C4. A note tells you what is not in the result. See `saydraw help import`.
+- **Large drawings are better and faster.** A node with 8 or more arrows in one direction gets one line with branches. A `graph` with more than 24 boxes takes less than half of the time.
 - **A style from your taste.** Write a colour and a few words, such as `--style "#005f73 round dark"`. `saydraw` makes a complete style for all types, and corrects a colour that is not clear. The word `large` gives larger texts. See `docs/STYLES.md`.
 - **A new type, `graph`**, for boxes, arrows and groups of any kind. A drawing that is wider than a README on GitHub turns, so that its texts keep their size there. `saydraw` now draws 101 types.
 - **sequence**: a `note` on one or two lifelines, `par` with `and` for things that happen at the same time, blocks in blocks, and more messages. The text of a message is optional.
 - **uml-class** and **er**: two items can have more than one arrow, if the arrows have different texts. A class diagram can have 36 classes.
-- **The website** has your own style, the real diagrams, and an editor that also reads Mermaid.
+- **The website** has your own style, the real diagrams, six tasks with a mistake that Saydraw finds, and an editor that also reads Mermaid, PlantUML and Graphviz.
 
 An arrow with two heads is now also correct in a PNG file. A text in capitals now keeps a name from a program, such as `getUser()`, as it is. Other drawings of older texts are the same as in 1.2.0.
 

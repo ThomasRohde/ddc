@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { examplesOf, page, pageNames, styleList, suggest } from './help.ts';
-import { cannotDraw, check, checkStyle, compile, DRAWN, fromMermaid, resolveStyle, STYLES, type Problem, type Style } from './index.ts';
+import { cannotDraw, check, checkStyle, compile, DRAWN, resolveStyle, STYLES, type Problem, type Style } from './index.ts';
 import { embedFonts } from './fonts.ts';
+import { byFence, byFile, byText, FOREIGN, type Foreign } from './foreign.ts';
 import { TYPES } from './language/grammar.ts';
 import { findBlocks, putImages, type Block } from './markdown.ts';
 import { EXAMPLES, VERSION } from './package.ts';
@@ -41,7 +42,7 @@ function show(list: Report[]) {
   const help = [...new Set(list.flatMap(r => r.help ?? []))]; if (help.length) console.error(`More help: ${help.join(', ')}`);
 }
 
-const MARKDOWN = /\.(md|markdown)$/i, MERMAID = /\.(mmd|mermaid)$/i, FORMATS = ['svg', 'html', 'pptx', 'png'];
+const MARKDOWN = /\.(md|markdown)$/i, FORMATS = ['svg', 'html', 'pptx', 'png'];
 type Input = { file: string; /** The place in the output folder. */ rel: string; markdown: boolean };
 const isFolder = (f: string) => fs.statSync(f, { throwIfNoEntry: false })?.isDirectory() ?? false;
 /** The files that the names stand for. In a folder these are all .dd files, and the Markdown files that have a diagram. */
@@ -57,18 +58,19 @@ function inputs(names: string[]): Input[] {
 
 /** The name of a file as a title: order-flow.mmd becomes "Order flow". */
 const titleOf = (file: string) => { const t = path.basename(file).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim(); return t && t !== '' ? t[0].toUpperCase() + t.slice(1) : 'Diagram'; };
-const mermaidErrors = (file: string, text: string, list: Problem[], first = 0): Report[] => list.map(p => ({ file, line: p.line + first, level: 'error', message: p.msg, source: (text.split(/\r?\n/)[p.line - 1] ?? '').trim(), help: 'saydraw help mermaid' }));
-type Diagram = { text: string; /** The first line of the diagram in its file. */ line: number; block?: Block; /** The author wrote Mermaid, so the lines of this text are not in the file. */ mermaid?: boolean };
+const foreignErrors = (file: string, text: string, list: Problem[], first = 0): Report[] => list.map(p => ({ file, line: p.line + first, level: 'error', message: p.msg, source: (text.split(/\r?\n/)[p.line - 1] ?? '').trim(), help: 'saydraw help import' }));
+type Diagram = { text: string; /** The first line of the diagram in its file. */ line: number; block?: Block; /** The author wrote a different language, such as Mermaid, so the lines of this text are not in the file. */ foreign?: boolean };
 /** The diagrams in a file: one in a .dd file, any number in a Markdown file. */
 function diagrams(i: Input): { text: string; list: Diagram[]; errors: Report[] } {
   const text = read(i.file);
-  if (MERMAID.test(i.file)) { const r = fromMermaid(text, titleOf(i.file)); return r.ok ? { text, list: [{ text: r.text, line: 1, mermaid: true }], errors: [] } : { text, list: [], errors: mermaidErrors(i.file, text, r.errors) }; }
+  const other = i.file === '-' ? byText(text) : byFile(i.file);
+  if (other) { const r = other.read(text, titleOf(i.file === '-' ? '' : i.file)); return r.ok ? { text, list: [{ text: r.text, line: 1, foreign: true }], errors: [] } : { text, list: [], errors: foreignErrors(i.file, text, r.errors) }; }
   if (!i.markdown) return { text, list: [{ text, line: 1 }], errors: [] };
   const { blocks, errors } = findBlocks(text); if (!blocks.length && !errors.length) throw new Misuse(`${i.file} has no diagram. Write one in a block that starts with ${'```'}saydraw.`, 'saydraw help markdown');
   return { text, list: blocks.map(b => ({ text: b.source, line: b.line + 1, block: b })), errors: errors.map(e => ({ file: i.file, line: e.line, level: 'error', message: e.msg, source: (text.split(/\r?\n/)[e.line - 1] ?? '').trim(), help: 'saydraw help markdown' })) };
 }
 /** A problem of a full diagram is on its first line. */
-const placed = (d: Diagram, list: Problem[]) => list.map(p => d.mermaid ? { line: 1, msg: `${p.msg} This is line ${p.line} of the text from "saydraw import". Save that text, and correct it there.` } : { ...p, line: Math.max(p.line, d.line) });
+const placed = (d: Diagram, list: Problem[]) => list.map(p => d.foreign ? { line: 1, msg: `${p.msg} This is line ${p.line} of the text from "saydraw import". Save that text, and correct it there.` } : { ...p, line: Math.max(p.line, d.line) });
 
 function runCheck(names: string[], json?: boolean): number {
   if (!names.length) throw new Misuse('write the name of a file or a folder. For example: saydraw check diagram.dd');
@@ -82,17 +84,17 @@ function runCheck(names: string[], json?: boolean): number {
   return ok ? 0 : 1;
 }
 
-/** Writes the text of a diagram from Mermaid. The author can then change it. */
+/** Writes the text of a diagram from Mermaid, PlantUML, Graphviz or D2. The author can then change it. */
 function runImport(names: string[], v: Values): number {
-  if (names.length !== 1) throw new Misuse('write the name of one file. For example: saydraw import diagram.mmd -o diagram.dd', 'saydraw help mermaid');
-  const [file] = names, text = read(file), lines = text.split(/\r?\n/), found: { text: string; first: number }[] = [];
-  if (MARKDOWN.test(file)) { let from = -1, end = ''; lines.forEach((l, i) => { const m = /^\s*(`{3,}|~{3,})\s*(\S*)/.exec(l); if (from < 0 && m && /^mermaid$/i.test(m[2])) { from = i + 1; end = m[1]; } else if (from >= 0 && m && !m[2] && m[1].startsWith(end)) { found.push({ text: lines.slice(from, i).join('\n'), first: from }); from = -1; } });
-    if (!found.length) throw new Misuse(`${file} has no Mermaid diagram. saydraw looks for blocks that start with ${'```'}mermaid.`, 'saydraw help mermaid'); }
-  else found.push({ text, first: 0 });
-  const many = found.length > 1; if (many && (v.out === undefined || v.out === '-' || /\.\w+$/.test(v.out) && !isFolder(v.out))) throw new Misuse(`${file} has ${found.length} Mermaid diagrams. Give a folder for the files, such as -o diagrams.`, 'saydraw help mermaid');
-  if (v.out !== undefined && v.out !== '-' && !many && !/\.dd$/i.test(v.out)) throw new Misuse('the output file must end with .dd.', 'saydraw help mermaid');
+  if (names.length !== 1) throw new Misuse('write the name of one file. For example: saydraw import diagram.mmd -o diagram.dd', 'saydraw help import');
+  const [file] = names, text = read(file), lines = text.split(/\r?\n/), found: { text: string; first: number; from: Foreign }[] = [];
+  if (MARKDOWN.test(file)) { let from = -1, end = '', kind: Foreign | undefined; lines.forEach((l, i) => { const m = /^\s*(`{3,}|~{3,})\s*(\S*)/.exec(l); if (from < 0 && m && m[2]) { from = i + 1; end = m[1]; kind = byFence(m[2]); } else if (from >= 0 && m && !m[2] && m[1].startsWith(end)) { if (kind) found.push({ text: lines.slice(from, i).join('\n'), first: from, from: kind }); from = -1; } });
+    if (!found.length) throw new Misuse(`${file} has no diagram to import. saydraw looks for blocks that start with ${'```'} and one of these words: ${FOREIGN.flatMap(f => f.fences).join(', ')}.`, 'saydraw help import'); }
+  else found.push({ text, first: 0, from: byFile(file) ?? byText(text) ?? FOREIGN[0] });
+  const many = found.length > 1; if (many && (v.out === undefined || v.out === '-' || /\.\w+$/.test(v.out) && !isFolder(v.out))) throw new Misuse(`${file} has ${found.length} diagrams to import. Give a folder for the files, such as -o diagrams.`, 'saydraw help import');
+  if (v.out !== undefined && v.out !== '-' && !many && !/\.dd$/i.test(v.out)) throw new Misuse('the output file must end with .dd.', 'saydraw help import');
   let bad = false;
-  found.forEach((d, i) => { const r = fromMermaid(d.text, titleOf(file === '-' ? '' : file) + (many ? ` ${i + 1}` : '')); if (!r.ok) { bad = true; show(mermaidErrors(file, d.text, r.errors, d.first)); return; }
+  found.forEach((d, i) => { const r = d.from.read(d.text, titleOf(file === '-' ? '' : file) + (many ? ` ${i + 1}` : '')); if (!r.ok) { bad = true; show(foreignErrors(file, d.text, r.errors, d.first)); return; }
     for (const n of r.notes) console.error(`${file}:${n.line + d.first}: note: ${n.msg}`);
     const { model, errors } = check(r.text), out = many ? path.join(v.out!, `${nameOf(path.basename(file).replace(/\.[^.]+$/, ''))}-${i + 1}.dd`) : v.out;
     if (out === undefined || out === '-') say(r.text); else { write(out, r.text, many); say(out); }

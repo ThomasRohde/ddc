@@ -8,9 +8,12 @@ import type { Scene } from './scene.ts';
 import { checkStyle, extend, type Style, type StyleChange } from './style.ts';
 import { STYLES } from './styles/index.ts';
 import { makeStyle, TASTE, type Taste } from './taste.ts';
+import { fromD2 } from './d2.ts';
+import { fromGraphviz } from './graphviz.ts';
 import { fromMermaid } from './mermaid.ts';
+import { fromPlantuml } from './plantuml.ts';
 
-export { check, extend, checkStyle, STYLES, makeStyle, TASTE, fromMermaid };
+export { check, extend, checkStyle, STYLES, makeStyle, TASTE, fromMermaid, fromPlantuml, fromGraphviz, fromD2 };
 export type { Model, Problem, Scene, Style, StyleChange, Taste };
 /** The diagram types that the program can draw. `check` knows all types of the language. */
 export const DRAWN: string[] = Object.keys(LAYOUTS);

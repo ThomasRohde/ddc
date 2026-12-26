@@ -151,6 +151,32 @@ function normal(p: Problem, col: number[], row: number[]): { col: number[]; row:
   return { col: col.map(c => cs.indexOf(c)), row };
 }
 
+/** A start for a drawing with many nodes: the nodes of each column are in the order that gives few crossings, and each node is near the middle of its neighbours. An arrow that goes past a column keeps a row free there. */
+function layered(p: Problem, col: number[]): number[] {
+  const n = p.nodes.length, at = [...col], next: number[][] = at.map(() => []), last: number[][] = at.map(() => []);
+  const join = (a: number, b: number) => { next[a].push(b); last[b].push(a); };
+  for (const e of p.edges) { let [a, b] = col[e.from] <= col[e.to] ? [e.from, e.to] : [e.to, e.from]; if (col[a] === col[b]) continue;
+    for (let x = col[a] + 1; x < col[b]; x++) { const k = at.length; at.push(x); next.push([]); last.push([]); join(a, k); a = k; } join(a, b); }
+  const layers: number[][] = Array.from({ length: Math.max(...at) + 1 }, () => []), y = at.map(() => 0);
+  // The first order follows the arrows, so the parts of one branch are together.
+  const seen = new Set<number>(), visit = (i: number) => { if (seen.has(i)) return; seen.add(i); layers[at[i]].push(i); next[i].forEach(visit); last[i].forEach(visit); };
+  [...at.keys()].filter(i => !last[i].length).forEach(visit);
+  const number = () => layers.forEach(l => l.forEach((i, k) => { y[i] = k; }));
+  const crossings = () => { let c = 0; for (const l of layers) { const ends = l.flatMap(i => next[i].map(j => [y[i], y[j]])); for (let a = 0; a < ends.length; a++) for (let b = 0; b < a; b++) if ((ends[a][0] - ends[b][0]) * (ends[a][1] - ends[b][1]) < 0) c++; } return c; };
+  const mean = (list: number[], own: number) => list.length ? list.reduce((s, j) => s + y[j], 0) / list.length : own;
+  number(); let least = crossings(), best = layers.map(l => [...l]);
+  for (let sweep = 0; sweep < 24 && least; sweep++) {
+    for (let k = 1; k < layers.length; k++) { const x = sweep % 2 ? layers.length - 1 - k : k, l = layers[x], key = new Map(l.map(i => [i, mean(sweep % 2 ? next[i] : last[i], y[i])])); l.sort((a, b) => key.get(a)! - key.get(b)! || y[a] - y[b]); l.forEach((i, q) => { y[i] = q; }); }
+    const c = crossings(); if (c < least) { least = c; best = layers.map(l => [...l]); } }
+  best.forEach((l, x) => { layers[x] = l; }); number();
+  // Each node goes to the middle of its neighbours. Nodes that want the same place share the distance.
+  for (let sweep = 0; sweep < 12; sweep++) for (let k = 0; k < layers.length; k++) { const l = layers[sweep % 2 ? layers.length - 1 - k : k], blocks: { sum: number; size: number }[] = [];
+    l.forEach((i, q) => { blocks.push({ sum: mean([...next[i], ...last[i]], y[i]) - q, size: 1 }); while (blocks.length > 1) { const b = blocks.at(-1)!, a = blocks.at(-2)!; if (a.sum / a.size <= b.sum / b.size) break; a.sum += b.sum; a.size += b.size; blocks.pop(); } });
+    let q = 0; for (const b of blocks) for (let k = 0; k < b.size; k++, q++) y[l[q]] = b.sum / b.size + q; }
+  const row = Array.from({ length: n }, (_, i) => Math.round(y[i])), used = [...new Set(row)].sort((a, b) => a - b);
+  return row.map(v => used.indexOf(v));
+}
+
 /** The best arrangements, with the best one first. */
 export function place(p: Problem, keep: number): Cells[] {
   const n = p.nodes.length, start = p.cols ?? columns(p), low = p.cols ? 0 : Math.min(...start), base = start.map(c => c - low), span = Math.max(...base) + 1;
@@ -158,10 +184,13 @@ export function place(p: Problem, keep: number): Cells[] {
   const laneRow = (i: number, sub: number) => p.lanes ? p.nodes[i].lane! * rowsPerLane + sub : sub;
   const seen = new Set<number>(), save = (col: number[], row: number[]) => { let a = 0, b = 0; for (let i = 0; i < n; i++) { const v = col[i] * 64 + row[i]; a = (a * 8191 + v) % 67108859; b = (b * 131071 + v) % 67108837; } const id = a * 67108864 + b; if (seen.has(id)) return; seen.add(id); const q = normal(p, col, row), key = q.col.join() + '/' + q.row.join(); if (!found.has(key)) found.set(key, { ...q, cost: exact(q.col, q.row) }); };
   // Most searches find the best arrangement early. After three runs with nothing better, the program stops. A drawing that turns is more difficult, so it gets all runs.
-  let least = Infinity, dull = 0;
-  for (let run = 0; run < 10 && (p.turns || dull < 3); run++) {
+  let least = Infinity, dull = 0; const first = n > 24 && !p.lanes ? layered(p, base) : null;
+  // With many nodes each run is long, so there are fewer of them.
+  const large = n > 24 && !p.groups.length, runs = large ? 4 : 10, calm = large ? 1 : 3;
+  for (let run = 0; run < runs && (p.turns && !large || dull < calm); run++) {
     const rnd = random(101 + run * 7919), col = [...base], row = p.nodes.map((_, i) => laneRow(i, p.lanes ? 0 : 0));
     const taken = new Set<string>(); for (let i = 0; i < n; i++) { let r = p.main.includes(i) ? (run % 3) : 0; if (p.lanes) r = 0; while (taken.has(col[i] + ' ' + laneRow(i, r)) && r < (p.lanes ? rowsPerLane - 1 : 9)) r++; row[i] = laneRow(i, r); taken.add(col[i] + ' ' + row[i]); }
+    if (first && !p.turns && cost(base, first) < cost(col, row)) row.splice(0, n, ...first);
     // A drawing that turns starts as a snake: each second row goes back to the left.
     if (p.turns) { const L = p.turns, tall = 1 + Math.max(...row); for (let i = 0; i < n; i++) { const r = Math.floor(col[i] / L), c = col[i] % L; row[i] += r * tall; col[i] = r % 2 ? L - 1 - c : c; } }
     let now = cost(col, row), best = now; save(col, row);

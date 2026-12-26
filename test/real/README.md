@@ -24,7 +24,7 @@ The script draws each diagram with both programs, and measures the drawings in C
 - a line goes through a box that it does not connect;
 - a line goes through the text of a different arrow;
 - a box is on a box, or the text of an arrow is on a box or on a different text;
-- two arrows are on one line for more than 30 px;
+- two arrows that do not start or end at the same box are on one line for more than 30 px;
 - a text is outside its box or outside the drawing.
 
 `size` is the smallest text in px, if the drawing is at most 830 px wide, as in a README on GitHub. `parts` has the number of boxes and arrows that Mermaid drew. `test/real.test.ts` compares them with Saydraw.

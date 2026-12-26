@@ -40,7 +40,7 @@ Its first name was `ddc`. A file or a block with that name still works.
 | A diagram in a README or in documentation | Put the text in the Markdown file, then run `saydraw README.md`. See `saydraw help markdown` |
 | A different look | `saydraw orders.dd --style signal`. `saydraw styles` shows all styles |
 | The colours of their company, or a certain taste | Give a colour and a few words: `saydraw orders.dd --style "#005f73 round dark"`. For full control, write a style file. See `saydraw help styles` |
-| A better drawing of a Mermaid diagram | `saydraw import old.mmd -o orders.dd` changes it into a text for this program. See `saydraw help mermaid` |
+| A better drawing of a Mermaid, PlantUML, Graphviz or D2 diagram | `saydraw import old.mmd -o orders.dd` changes it into a text for this program. See `saydraw help import` |
 | A different language in the legend | The style file has `words`. See `saydraw help styles` |
 | A change to a diagram | Change the `.dd` file and draw it again. Do not edit the SVG |
 

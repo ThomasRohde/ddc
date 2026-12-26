@@ -1,12 +1,13 @@
 import { start } from './ask.ts';
 import { FIRST_EXAMPLE, TILES } from './looks.ts';
 import { onStyle, styleNow } from './pick.ts';
+import { broken, SUBJECTS } from './subjects.ts';
 
 declare const SITE_EXAMPLES: Record<string, string>;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const source = get<HTMLTextAreaElement>('source'), example = get<HTMLSelectElement>('example'), stage = get('stage'), status = get('status'), breaker = get<HTMLButtonElement>('break'), convert = get<HTMLButtonElement>('convert');
-let written = ''; // the Saydraw text of a Mermaid diagram
+let written = ''; // the Saydraw text of a diagram in a different language, such as Mermaid
 const savers = [...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
 let before: string | undefined; // the correct text, while the text has the error of the button
 let turn = 0;
@@ -25,14 +26,14 @@ async function show() {
   stage.classList.toggle('old', bad);
   status.classList.toggle('error', bad);
   status.textContent = !r ? FAULT : r.error ? `Line ${r.error.line}: ${r.error.msg}` : r.warning ? `Warning, line ${r.warning.line}: ${r.warning.msg}` : 'The text is correct.';
-  written = r?.svg !== undefined && r.text || ''; convert.hidden = !written; breaker.hidden = !!written; if (written) status.textContent = 'This is Mermaid, and Saydraw can draw it.';
+  written = r?.svg !== undefined && r.text || ''; convert.hidden = !written; breaker.hidden = !!written; if (written) status.textContent = `This is ${r?.svg !== undefined && r.from}, and Saydraw can draw it.`;
   for (const b of savers) b.disabled = bad;
 }
 
 /** Draws the small drawings one by one, so that a change of the text does not wait for all of them. */
 async function showTiles() {
   const mine = ++turn, style = styleNow();
-  for (const name of TILES) {
+  for (const name of [...SUBJECTS.map(s => s.example), ...TILES]) {
     const { drawing: r } = await ask({ kind: 'draw', text: SITE_EXAMPLES[name], style, slug: `tile-${name}` }); if (mine !== turn) return;
     if (r?.svg) document.querySelector(`[data-open="${name}"] .drawing`)!.innerHTML = r.svg;
   }
@@ -40,6 +41,11 @@ async function showTiles() {
 
 function open(name: string) {
   example.value = name; source.value = SITE_EXAMPLES[name]; source.scrollTop = 0; before = undefined; show();
+}
+
+function goToBench() {
+  get('bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  example.focus({ preventScroll: true });
 }
 
 let wait: ReturnType<typeof setTimeout> | undefined;
@@ -66,9 +72,13 @@ breaker.addEventListener('click', () => {
 convert.addEventListener('click', () => { source.value = written; source.scrollTop = 0; show(); });
 
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-open]')) b.addEventListener('click', () => {
-  open(b.dataset.open!);
-  get('bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  example.focus({ preventScroll: true });
+  open(b.dataset.open!); goToBench();
+});
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-mistake]')) b.addEventListener('click', async () => {
+  // The correct drawing comes first, so that it stays behind the error.
+  const s = SUBJECTS.find(x => x.example === b.dataset.mistake)!, text = SITE_EXAMPLES[s.example]; open(s.example); goToBench(); await show();
+  if (source.value !== text) return;
+  before = text; source.value = broken(text, s); show();
 });
 
 get('copy').addEventListener('click', async e => {

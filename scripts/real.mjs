@@ -10,11 +10,12 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { check, compile, fromMermaid } from '../src/index.ts';
 import { embedFonts } from '../src/fonts.ts';
-import { DIAGRAMS, MERMAID, partsOf, readReal } from './real.ts';
+import { DIAGRAMS, MERMAID, MERMAID_TYPES, partsOf, readReal } from './real.ts';
 
 const need = createRequire(path.join(process.env.TOOLS ?? import.meta.dirname, 'x.js')), { chromium } = need('playwright'), root = path.join(path.dirname(need.resolve('mermaid')), '..');
 const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version; if (version !== MERMAID) throw new Error(`this script needs mermaid@${MERMAID}, and not ${version}.`);
 const { default: mermaid } = await import(pathToFileURL(path.join(root, 'dist/index.js')).href);
+const missing = mermaid.getRegisteredDiagramsMetadata().map(d => d.id).filter(id => !['error', '---', 'info'].includes(id) && !MERMAID_TYPES.some(t => id.startsWith(t))); if (missing.length) throw new Error(`scripts/real.ts does not have these types of Mermaid: ${missing.join(', ')}`);
 
 const PAGE = 830; // the width of a README on GitHub, in px
 const OPEN = /^\(?(MIT|Apache-2\.0|ISC|BSD-[23]-Clause|Unlicense|0BSD|CC0-1\.0)\b/;
@@ -23,6 +24,8 @@ const OPEN = /^\(?(MIT|Apache-2\.0|ISC|BSD-[23]-Clause|Unlicense|0BSD|CC0-1\.0)\
 // A drawing is { boxes: [{ name, at }], lines: [{ points, pair }], labels: [{ name, at, line }], texts: [{ name, at, size, box }], w, h, seq }.
 const hit = (a, b, g) => a.x < b.x + b.w - g && b.x < a.x + a.w - g && a.y < b.y + b.h - g && b.y < a.y + a.h - g;
 const inside = (p, b, g) => p.x > b.x + g && p.x < b.x + b.w - g && p.y > b.y + g && p.y < b.y + b.h - g;
+// Arrows that start at the same box, or end at the same box, can share a line: it is one line with branches.
+const together = (a, b) => { const [p, q] = [a, b].map(x => String(x).split(/-->|->|>/)); return a === b || p.length > 1 && q.length > 1 && (p[0] === q[0] || p.at(-1) === q.at(-1)); };
 function measure({ boxes, lines, labels, texts, w, h, seq }) {
   const out = new Set();
   boxes.forEach((a, i) => { for (const b of boxes.slice(0, i)) if (hit(a.at, b.at, 3)) out.add(`box on box: ${a.name} / ${b.name}`); });
@@ -31,7 +34,7 @@ function measure({ boxes, lines, labels, texts, w, h, seq }) {
     const ends = [l.points[0], l.points.at(-1)], through = at => l.points.filter(p => inside(p, at, 4)).length > 2;
     for (const b of boxes) if (!ends.some(p => inside(p, b.at, -14)) && through(b.at)) out.add(`line through a box: ${b.name}`);
     for (const t of labels) if (t.line !== l && through(t.at)) out.add(`line through a label: ${t.name}`);
-    for (const o of lines.slice(0, i)) if (o.pair !== l.pair && l.points.filter(p => o.points.some(q => Math.abs(p.x - q.x) < 1.6 && Math.abs(p.y - q.y) < 1.6)).length > 10) out.add('two arrows on one line');
+    for (const o of lines.slice(0, i)) if (!together(o.pair, l.pair) && l.points.filter(p => o.points.some(q => Math.abs(p.x - q.x) < 1.6 && Math.abs(p.y - q.y) < 1.6)).length > 10) out.add('two arrows on one line');
   }
   labels.forEach((a, i) => { for (const b of labels.slice(0, i)) if (hit(a.at, b.at, 3)) out.add(`label on a label: ${a.name} / ${b.name}`); for (const b of boxes) if (hit(a.at, b.at, 3)) out.add(`label on a box: ${a.name} / ${b.name}`); });
   for (const t of texts) {
