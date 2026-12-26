@@ -64,10 +64,25 @@ nav .out{font-weight:600;text-decoration:underline}
 .save button:disabled{opacity:.45;cursor:default}
 .text{flex:1 1 min(340px,100%);border-right:1px solid var(--line)}
 .picture{flex:2.1 1 min(520px,100%)}
-textarea{flex:1;width:100%;min-height:430px;padding:10px 18px 18px;border:0;resize:none;background:transparent;color:inherit;font-size:14px;line-height:1.6;white-space:pre;overflow:auto}
+.prose{margin:4px 18px 10px;padding:14px 16px;border:2px solid var(--accent);border-radius:var(--radius);font-size:15px;line-height:1.5}
+.prose p{margin:0}
+.prose .small{font-size:14px;color:var(--muted);margin-top:10px}
+.prose div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.prose button{min-height:44px;padding:8px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);font-weight:600}
+.prose button:first-child{background:var(--field);color:var(--on-field);border-color:var(--field)}
+.prose:not([hidden])~#source{white-space:pre-wrap}
+.prose output{display:block;font-weight:600}
+.prose output:not(:empty){margin-top:10px}
+.prose textarea{min-height:140px;margin-top:10px;border:1px solid var(--line)}
+.key{padding:12px 18px 14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted)}
+.key dl{display:grid;gap:8px;margin:0 0 8px}
+.key dt{font:500 13px/1.5 'Geist Mono',ui-monospace,monospace;color:var(--ink);overflow-wrap:anywhere}
+.key dd{margin:0}
+textarea{flex:1;width:100%;min-height:300px;padding:10px 18px 18px;border:0;resize:none;background:transparent;color:inherit;font-size:14px;line-height:1.6;white-space:pre;overflow:auto}
 textarea:focus-visible{outline-offset:-3px}
 .scroll{flex:1;min-height:430px;display:grid;align-items:center;padding:10px 18px 18px;overflow:auto}
 .scroll .drawing{min-width:520px;height:460px;transition:opacity .15s}
+.scroll .narrow{min-width:0}
 .old{opacity:.35}
 .status{background:var(--surface)}
 .status output{flex:1 1 320px;font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:14px;line-height:1.5;overflow-wrap:anywhere}

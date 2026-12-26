@@ -1,6 +1,6 @@
 {
   "name": "saydraw",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Makes diagrams from short text files, as SVG, HTML or editable PowerPoint. For people and AI agents. The same text always gives the same drawing.",
   "license": "MIT",
   "author": "Thomas Rohde",
