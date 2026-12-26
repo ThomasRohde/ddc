@@ -130,3 +130,5 @@ export function heads(s: Style, titles: string[], x: (i: number) => number, w: n
 
 /** The smallest space for one bar. With more than 8 bars it can be less than usual, but each word of a name must fit. */
 export const narrow = (style: Style, bars: { args: any[] }[], usual: number): number => bars.length > 8 ? Math.min(usual, Math.max(56, snap(longest(style, 'category', bars.map(b => b.args[0])) + 12, 8))) : usual;
+/** The space that the longest word below a bar needs. A word does not break, so it must not touch its neighbour. */
+export const wordRoom = (style: Style, bars: { args: any[] }[]): number => Math.ceil(longest(style, 'category', bars.map(b => b.args[0]))) + 8;

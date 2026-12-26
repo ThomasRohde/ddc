@@ -80,7 +80,7 @@ function diagrams(i: Input): { text: string; list: Diagram[]; errors: Report[] }
   const other = i.file === '-' ? byText(text) : byFile(i.file);
   if (other) { const r = other.read(text, titleOf(i.file === '-' ? '' : i.file)); return r.ok ? { text, list: [{ text: r.text, line: 1, foreign: true }], errors: [] } : { text, list: [], errors: foreignErrors(i.file, text, r.errors) }; }
   if (!i.markdown) return { text, list: [{ text, line: 1 }], errors: [] };
-  const { blocks, errors } = findBlocks(text); if (!blocks.length && !errors.length) { const other = foreignBlocks(text); throw other.length ? new Misuse(`${i.file} has ${other.length} ${other[0].from.name} ${other.length === 1 ? 'diagram' : 'diagrams'}, but no diagram of saydraw. To change ${other.length === 1 ? 'it' : 'them'} into Saydraw text: saydraw import ${i.file} -o diagrams`, 'saydraw help import') : new Misuse(`${i.file} has no diagram. Write one in a block that starts with ${'```'}saydraw.`, 'saydraw help markdown'); }
+  const { blocks, errors } = findBlocks(text); if (!blocks.length && !errors.length) { const other = foreignBlocks(text); throw other.length ? new Misuse(`${i.file} has ${counted(other)}, but no diagram of saydraw. To change ${other.length === 1 ? 'it' : 'them'} into Saydraw text: saydraw import ${i.file} -o diagrams`, 'saydraw help import') : new Misuse(`${i.file} has no diagram. Write one in a block that starts with ${'```'}saydraw.`, 'saydraw help markdown'); }
   return { text, list: blocks.map(b => ({ text: b.source, line: b.line + 1, block: b })), errors: errors.map(e => ({ file: i.file, line: e.line, level: 'error', message: e.msg, source: (text.split(/\r?\n/)[e.line - 1] ?? '').trim(), help: 'saydraw help markdown' })) };
 }
 /** A problem of a full diagram is on its first line. */
@@ -105,10 +105,21 @@ function foreignBlocks(text: string): { text: string; first: number; from: Forei
   return found;
 }
 
+/** Such as "2 Mermaid diagrams and 1 D2 diagram". */
+function counted(list: { from: Foreign }[]): string {
+  const all = [...new Set(list.map(d => d.from))].map(f => { const n = list.filter(d => d.from === f).length; return `${n} ${f.name} ${n === 1 ? 'diagram' : 'diagrams'}`; }); return all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all.at(-1)}` : all[0];
+}
+/** Keeps the text of a file that is not the same as the new one. A person can have work in it. Gives the name of the copy. */
+function keepOld(out: string, text: string): string {
+  if (!fs.existsSync(out)) return ''; const old = fs.readFileSync(out); if (old.equals(Buffer.from(text))) return '';
+  for (let n = 1; ; n++) { const copy = `${out}.old${n > 1 ? n : ''}`; if (!fs.existsSync(copy)) { write(copy, old, false); return copy; } if (fs.readFileSync(copy).equals(old)) return copy; }
+}
+
 /** Writes the text of a diagram from Mermaid, PlantUML, Graphviz or D2. The author can then change it. */
 function runImport(names: string[], v: Values): number {
   if (names.length !== 1) throw new Misuse('write the name of one file. For example: saydraw import diagram.mmd -o diagram.dd', 'saydraw help import');
-  const [file] = names, text = read(file), found = MARKDOWN.test(file) ? foreignBlocks(text) : [{ text, first: 0, from: byFile(file) ?? byText(text) ?? FOREIGN[0] }], lost = lostLetters(file, text);
+  const [file] = names, text = read(file); if (/\.dd$/i.test(file) || !MARKDOWN.test(file) && !byFile(file) && Object.hasOwn(TYPES, /^(?:\s*#.*\n|\s*\n)*\s*([\w-]+) +"[^"\n]*"\s*(?:\n|$)/.exec(text)?.[1] ?? '')) throw new Misuse(`${file === '-' ? 'the input' : file} is Saydraw text already, so there is nothing to import. To draw it: saydraw ${file}`, 'saydraw help import');
+  const found = MARKDOWN.test(file) ? foreignBlocks(text) : [{ text, first: 0, from: byFile(file) ?? byText(text) ?? FOREIGN[0] }], lost = lostLetters(file, text);
   if (lost.length) { show(lost); return 1; }
   if (!found.length) throw new Misuse(`${file} has no diagram to import. saydraw looks for blocks that start with ${'```'} and one of these words: ${FOREIGN.flatMap(f => f.fences).join(', ')}.`, 'saydraw help import');
   // Without the end .dd, the name is a folder. Then the file in it has the name of the source.
@@ -118,8 +129,8 @@ function runImport(names: string[], v: Values): number {
   found.forEach((d, i) => { const r = d.from.read(d.text, titleOf(file === '-' ? '' : file) + (many ? ` ${i + 1}` : '')); if (!r.ok) { bad = true; show(foreignErrors(file, d.text, r.errors, d.first)); return; }
     for (const n of r.notes) console.error(`${file}:${n.line + d.first}: note: ${n.msg}`);
     const { model, errors } = check(r.text), out = folder ? path.join(v.out!, `${base}${many ? `-${i + 1}` : ''}.dd`) : v.out;
-    if (out === undefined || out === '-') say(r.text); else { write(out, r.text, folder); say(out); }
-    if (errors.length) { bad = true; show(reports(out && out !== '-' ? out : 'the new text', r.text, model.type, 'error', errors)); } });
+    if (out === undefined || out === '-') say(r.text); else { const copy = keepOld(out, r.text); if (copy) console.error(`${out}: note: this file was there with a different text. The old text is now in ${copy}.`); write(out, r.text, folder); say(out); }
+    if (errors.length) { bad = true; if (out && out !== '-') show(reports(out, r.text, model.type, 'error', errors)); else { const lines = r.text.split('\n'); console.error('The new text has errors. Correct them in it:'); show(reports('line', r.text, model.type, 'error', errors.map(e => ({ ...e, msg: `${e.msg}${e.line > 1 ? ` The line is: ${lines[e.line - 1].trim()}` : ''}` })))); } } });
   return bad ? 1 : 0;
 }
 
@@ -128,7 +139,9 @@ type Values = { out?: string; format?: string; style?: string; watch?: boolean; 
 const lineOf = (text: string, message: string) => { const key = message.split(' ')[0].split('.').at(-1)!; return Math.max(0, text.split(/\r?\n/).findIndex(l => l.includes(`"${key}"`))) + 1; };
 /** Finds the style. `notes` gets the parts of a style file that change nothing. */
 function styleOf(name: string, notes?: Report[]): Style {
-  let style; try { if (/\.json$/i.test(name)) { const text = read(name); if (damaged.has(name)) throw new Error(`${name} is not UTF-8 text. Save the file as UTF-8.`); const change = JSON.parse(text); style = resolveStyle(change); if (typeof change === 'object') notes?.push(...unusedParts(change).map((message): Report => ({ file: name, line: lineOf(text, message), level: 'warning', message, source: (text.split(/\r?\n/)[lineOf(text, message) - 1] ?? '').trim() }))); } else style = resolveStyle(name); } catch (e) { throw new Misuse(e instanceof SyntaxError ? `${name} is not correct JSON: ${e.message}` : (e as Error).message, 'saydraw help styles'); }
+  let style; try { if (/\.json$/i.test(name)) { const text = read(name); if (damaged.has(name)) throw new Error(`${name} is not UTF-8 text. Save the file as UTF-8.`); const change = JSON.parse(text); style = resolveStyle(change); if (typeof change === 'object') notes?.push(...unusedParts(change).map((message): Report => ({ file: name, line: lineOf(text, message), level: 'warning', message, source: (text.split(/\r?\n/)[lineOf(text, message) - 1] ?? '').trim() }))); } else style = resolveStyle(name); } catch (e) {
+    const like = /^[\w-]+$/.test(name) ? suggest(name, Object.keys(STYLES)) : ''; if (like) throw new Misuse(`the style "${name}" is not known.${like} "saydraw styles" shows all names.`, 'saydraw help styles');
+    throw new Misuse(e instanceof SyntaxError ? `${name} is not correct JSON: ${e.message}` : (e as Error).message, 'saydraw help styles'); }
   if (!Object.hasOwn(STYLES, name) && !/\.json$/i.test(name)) for (const n of makeStyle(name).notes) console.error(`note: ${n}`);
   const weak = checkStyle(style); if (weak.length) throw new Misuse(`the style "${name}" is not correct:\n${weak.map(p => '  ' + p).join('\n')}`, 'saydraw help styles');
   return style;
@@ -157,7 +170,9 @@ async function draw(files: Input[], v: Values, single: boolean): Promise<Run> {
   for (const i of files) for (let again = true; again;) {
     again = false; const kept = run.list.length, before = run.drawn.length, { text, list, errors } = diagrams(i), images: Parameters<typeof putImages>[1] = [], base = baseOf(i.file), used = new Set<string>(); run.list.push(...errors);
     const folder = single ? path.dirname(i.file) : folderOf(i, v);
+    if (i.markdown && list.length && !v.json && !v.watch) { const other = foreignBlocks(text); if (other.length) console.error(`${i.file}: note: ${counted(other)} ${other.length === 1 ? 'is' : 'are'} not drawn. To change ${other.length === 1 ? 'it' : 'them'} into Saydraw text: saydraw import ${i.file} -o diagrams`); }
     for (const d of list) {
+      if (!v.json) { const { model: { items, links } } = check(d.text), boxes = items.filter(x => x.id).length; if (boxes >= 40 && links.length >= 60) console.error(`${i.file}: ${boxes} items and ${links.length} arrows. This can take up to 30 seconds.`); }
       const result = compile(d.text, { style, legend: !v['no-legend'], webFonts: !v['no-web-fonts'], ...(i.markdown ? {} : { slug: i.file === '-' ? 'diagram' : base }) }), { model } = check(d.text), problem = (level: Report['level'], p: Problem[]) => reports(i.file, d.text, model.type, level, placed(d, p));
       run.list.push(...problem('error', result.errors), ...problem('warning', result.warnings)); if (!result.ok) { if (!check(d.text).errors.length) run.undrawn = true; continue; }
       let out: string, format = v.format ?? 'svg';
@@ -224,7 +239,7 @@ function runExample(name?: string): number {
 function runStyles(name?: string): number {
   if (!name) { say(`${styleList()}\n\nNext: saydraw styles <name> (all parts as JSON), or saydraw help styles (how to make a style)`); return 0; }
   if (name === 'words') { say(JSON.stringify({ words: Object.fromEntries(WORDS.map(w => [w, w])) }, null, 2)); return 0; }
-  if (/^[\w-]+$/.test(name) && !Object.hasOwn(STYLES, name)) try { resolveStyle(name); } catch { throw new Misuse(`there is no style "${name}".${suggest(name, Object.keys(STYLES))}`, 'saydraw styles'); }
+  if (/^[\w-]+$/.test(name) && !Object.hasOwn(STYLES, name)) try { resolveStyle(name); } catch { throw new Misuse(`there is no style "${name}".${suggest(name, Object.keys(STYLES)) || ` The styles are: ${Object.keys(STYLES).join(', ')}.`}`, 'saydraw styles'); }
   say(JSON.stringify(styleOf(name), null, 2)); return 0;
 }
 function runHelp(name?: string): number {
@@ -232,10 +247,17 @@ function runHelp(name?: string): number {
   say(text); return 0;
 }
 
+/** The words of Node about an option, in the words of this program. */
+function optionFault(e: NodeJS.ErrnoException): string {
+  const name = /--([\w-]+)/.exec(e.message)?.[1] ?? '', example: Record<string, string> = { out: 'drawing.svg', format: 'pptx', style: 'signal' };
+  if (e.code !== 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE' || !Object.hasOwn(OPTIONS, name)) return e.message;
+  return Object.hasOwn(example, name) ? `the option --${name} needs a value. For example: --${name} ${example[name]}` : `the option --${name} has no value. Write only --${name}.`;
+}
+
 async function main(argv: string[]): Promise<number> {
   let parsed; try { parsed = parseArgs({ args: argv, allowPositionals: true, options: OPTIONS }); } catch (e) {
     const bad = (e as NodeJS.ErrnoException).code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION' && argv.find(a => /^-./.test(a) && (e as Error).message.includes(`'${a.split('=')[0]}'`));
-    throw new Misuse(bad ? `the option "${bad}" is not known.${suggest(bad.replace(/^-+/, ''), Object.keys(OPTIONS)).replace('"', '"--')}` : (e as Error).message);
+    throw new Misuse(bad ? `the option "${bad}" is not known.${suggest(bad.replace(/^-+/, ''), Object.keys(OPTIONS)).replace('"', '"--')}` : optionFault(e as NodeJS.ErrnoException));
   }
   const { values: v, positionals: [first, ...rest] } = parsed;
   if (v.version) { say(VERSION); return 0; }
@@ -248,6 +270,7 @@ async function main(argv: string[]): Promise<number> {
   if (command === 'import') return runImport(rest, v);
   if (command && rest.length > 1) throw new Misuse(`write one name after "saydraw ${command}".`);
   if (!command && rest.length && !/[./\\]/.test(first) && !fs.existsSync(first)) throw new Misuse(`"${first}" is not a command.${suggest(first, COMMANDS)}`);
+  const late = command ? undefined : rest.find(a => ['check', 'import'].includes(a) && !fs.existsSync(a)); if (late) throw new Misuse(`the command comes before the file. Write: saydraw ${late} ${[first, ...rest].filter(a => a !== late).join(' ')}`);
   return command === 'example' ? runExample(rest[0]) : command === 'styles' ? runStyles(rest[0]) : command === 'help' ? runHelp(rest[0]) : runDraw([first, ...rest], v);
 }
 

@@ -48,21 +48,23 @@ function tiles(weights: number[], area: Box): Box[] {
 /** The area of each tile is its part of the total. The largest is at the top left. */
 export function treemap(m: Model, style: Style): Drawing {
   const parts = items(m, 'part').filter(p => p.args[1] > 0).sort((a, b) => b.args[1] - a.args[1] || a.line - b.line), values = parts.map(p => p.args[1] as number), total = sum(values), unit: string = items(m, 'unit')[0].args[0], after = unit.length <= 14, W = 760, H = 400, G = 4, marks: Mark[] = [], legend: LegendEntry[] = [], notes: Drawing['notes'] = [];
+  // If the numbers are percentages of the whole, the share is the same number.
+  const same = unit.trim() === '%' && Math.abs(total - 100) < 0.5;
   // The space between the tiles takes more from a small tile than from a large one. This changes the sizes until the visible areas are correct.
   let weights = values, boxes: Box[] = [];
   for (let k = 0; k < 24; k++) { boxes = tiles(weights, { x: 0, y: 0, w: W + G, h: H + G }).map(b => ({ x: r2(b.x), y: r2(b.y), w: r2(Math.max(1, b.w - G)), h: r2(Math.max(1, b.h - G)) })); const seen = boxes.reduce((a, b) => a + b.w * b.h, 0), next = weights.map((w, i) => Math.max(total / 1e6, w * Math.min(4, Math.max(0.25, values[i] / total / (boxes[i].w * boxes[i].h / seen))))); if (next.some((w, i) => i && w > next[i - 1])) break; weights = next; }
-  parts.forEach((p, i) => { const b = boxes[i], focal = isFocal(p), level = Math.sqrt(values[i] / values[0]), name: string = p.args[0], amount = after ? `${show(values[i])} ${unit}` : show(values[i]), part = share(values[i], total), inside = { role: 'tile', focal, level } as const;
+  parts.forEach((p, i) => { const b = boxes[i], focal = isFocal(p), level = Math.sqrt(values[i] / values[0]), name: string = p.args[0], amount = after ? `${show(values[i])} ${unit}` : show(values[i]), part = same ? '' : share(values[i], total), inside = { role: 'tile', focal, level } as const;
     marks.push({ t: 'box', role: 'tile', focal, level, box: b, data: { share: String(r2(values[i] / total * 100)), name } });
     // A large tile has large text. A tile without space for its text is in the legend.
     const pad = b.w > 90 ? 14 : 8, fits = (role: 'heading' | 'row', sub: 'legend' | 'tick') => { const l = wrap(style, role, name, b.w - 2 * pad), h = l.length * lineHeight(style, role); return l.every(t => textLength(style, role, t) <= b.w - 2 * pad) && textLength(style, sub, amount) <= b.w - 2 * pad && h + 2 * lineHeight(style, sub) + 2 * pad <= b.h ? l : null; };
     const big = b.w * b.h > 24000 ? fits('heading', 'legend') : null, small = big ?? fits('row', 'tick');
     if (small) { const role = big ? 'heading' : 'row', sub = big || Math.max(textLength(style, 'legend', amount), textLength(style, 'legend', part)) <= b.w - 2 * pad && b.h >= 2 * pad + small.length * lineHeight(style, role) + 2 * lineHeight(style, 'legend') ? 'legend' : 'tick', lh = lineHeight(style, role); let y = b.y + pad; small.forEach(t => { marks.push(textMark(role, t, r2(b.x + pad), r2(y + lh * 0.75), { in: inside, focal })); y += lh; });
-      const one = `${amount} \u00b7 ${part}`;
+      const one = part ? `${amount} \u00b7 ${part}` : amount;
       for (const t of textLength(style, sub, one) <= b.w - 2 * pad ? [one] : [part, amount]) { marks.push(textMark(sub, t, r2(b.x + pad), r2(y + 2 + lineHeight(style, sub) * 0.75), { in: inside, focal })); y += lineHeight(style, sub); }
       // The reason for the focus is in the tile, if it fits.
       if (focal && p.props.why) { const nh = lineHeight(style, 'note'), l = wrap(style, 'note', p.props.why, b.w - 2 * pad); if (l.every(t => textLength(style, 'note', t) <= b.w - 2 * pad) && y + 10 + l.length * nh + pad <= b.y + b.h) { l.forEach((t, j) => marks.push(textMark('note', t, r2(b.x + pad), r2(y + 10 + (j + 0.78) * nh), { in: inside, focal }))); notes.push({ line: p.line }); } } return; }
-    const one = `${name} ${part}`; if (textLength(style, 'tick', one) + 8 <= b.w && b.h >= lineHeight(style, 'tick') + 4) marks.push(textMark('tick', one, r2(b.x + b.w / 2), middle(style, 'tick', b.y, b.h), { anchor: 'middle', in: inside, focal }));
-    legend.push({ box: 'tile', focal, level, text: `${name}: ${amount}, ${part}` }); });
+    const one = `${name} ${part || amount}`; if (textLength(style, 'tick', one) + 8 <= b.w && b.h >= lineHeight(style, 'tick') + 4) marks.push(textMark('tick', one, r2(b.x + b.w / 2), middle(style, 'tick', b.y, b.h), { anchor: 'middle', in: inside, focal }));
+    legend.push({ box: 'tile', focal, level, text: `${name}: ${amount}${part && `, ${part}`}` }); });
   // If the total is the only entry, its name takes the place of "Legend".
   const alone = !legend.length, sumText = `${show(total)} ${unit}`, legendTitle = alone ? word(style, 'Total') : undefined; if (alone || !parts.some(p => /total/i.test(p.args[0]))) legend.unshift({ plain: true, text: alone ? sumText : word(style, 'Total: {amount}', sumText) });
   // A long unit is above the drawing, so that the tiles have only the numbers.

@@ -1,5 +1,5 @@
 // Reads a D2 diagram and writes the same diagram in the language of saydraw: `sequence`, `uml-class`, `er` or `graph`.
-import { assemble, naming, one, plain, quote, reading, sequence, Stop, writeGraph, type FEdge, type FGroup, type FNode, type Imported, type Line, type Note, type Shape } from './mermaid.ts';
+import { assemble, naming, one, plain, quote, reading, sequence, Stop, TYPES, UNIQUE, writeGraph, type FEdge, type FGroup, type FNode, type Imported, type Line, type Note, type Shape } from './mermaid.ts';
 
 type Item = { /** The name, as its author wrote it. */ name: string; path: string; label?: string; shape?: string; near?: boolean; group: Item | null; items: Item[]; /** The lines of a table or a class. */ rows: [string, string, string][]; line: number };
 type Link = { from: Item; to: Item; label: string; flags: string[]; line: number; group: Item };
@@ -26,7 +26,7 @@ function tree(source: string): Entry[] {
       for (;;) { const c = source[i]; if (!more() || /[\n;:{}]/.test(c) || c === '#' && /\s$/.test(key)) break; if ((c === '"' || c === "'") && !key.trim().replace(/.*\.$/, '')) { key += quoted().replace(/\./g, '\u0001'); continue; } if (c === '\\') { step(); if (source[i] === '\n') { step(); space(); } else key += step(); continue; }
         const arrow = /(<?)-{1,}(>?)/y; arrow.lastIndex = i; const a = arrow.exec(source); if (a && (a[1] || a[2] || a[0].length > 1)) { for (let k = 0; k < a[0].length; k++) step(); e.keys.push(key.trim()); e.ops.push(`${a[1]}-${a[2]}`); key = ''; space(); continue; } key += step(); }
       e.keys.push(key.trim()); space();
-      if (source[i] === ':') { step(); space(); if (source[i] === '|') e.value = blockText(); else if (source[i] === '"' || source[i] === "'") e.value = quoted(); else if (source[i] === '[') { while (more() && source[i] !== ']') step(); step(); e.value = ''; } else if (source[i] !== '{') e.value = value(); space(); }
+      if (source[i] === ':') { step(); space(); if (source[i] === '|') e.value = blockText(); else if (source[i] === '"' || source[i] === "'") e.value = quoted(); else if (source[i] === '[') { const first = i + 1; while (more() && source[i] !== ']') step(); e.value = e.keys[0] === 'constraint' ? source.slice(first, i).replace(/\s*;\s*/g, ', ') : ''; step(); } else if (source[i] !== '{') e.value = value(); space(); }
       if (source[i] === '{') { const first = n; step(); e.block = list(true, first); } space(); if (source[i] === '#') comment(); if (more() && !/[\n;}]/.test(source[i])) throw new Stop(n, `saydraw cannot read this line from "${source.slice(i, i + 24).split('\n')[0]}".`);
       if (e.keys.some(k => !k)) throw new Stop(e.line, e.ops.length ? 'an arrow must have a name at each end.' : 'a name must be before ":".'); out.push(e); } };
   return list(false, 1);
@@ -75,11 +75,12 @@ export function fromD2(source: string, title = 'Diagram'): Imported {
     }
     const tables = all.filter(table), kind = tables.length && all.every(x => table(x) || x.items.some(q => tables.includes(q))) ? tables.every(x => x.shape === 'class') ? 'uml-class' : tables.every(x => x.shape === 'sql_table') ? 'er' : null : null;
     if (kind && links.every(l => table(l.from) && table(l.to))) { const out: string[] = [], rows = new Set<string>(); if (all.length > tables.length) lose('the frames around tables', all.find(x => !table(x))!.line);
+      if (kind === 'er') for (const [msg, has] of [[TYPES, (r: string[]) => !!r[1]], [UNIQUE, (r: string[]) => /unique/.test(r[2])]] as const) { const at = tables.find(x => x.rows.some(has)); if (at) notes.push({ line: at.line, msg }); }
       for (const x of tables) { out.push(`${kind === 'er' ? 'entity' : 'class'} ${id(x.path)} ${quote(one(text(x)))}`); for (const [k, v, c] of kind === 'er' ? x.rows : [...x.rows].sort((a, b) => +a[0].includes('(') - +b[0].includes('('))) out.push(kind === 'er' ? `  field ${quote(k)}${/primary/.test(c) ? ' key' : ''}${/foreign/.test(c) ? ' ref' : ''}` : `  ${k.includes('(') ? 'method' : 'field'} ${quote(v ? `${k}: ${v}` : k)}`); }
       for (const l of links) rows.add(kind === 'er' ? `${id(l.from.path)} -> ${id(l.to.path)}${one(l.label) ? ' ' + quote(one(l.label)) : ''}` : `${id(l.from.path)} -> ${id(l.to.path)} knows${one(l.label) ? ' ' + quote(one(l.label)) : ''}`); told(); return assemble(kind, [...out, '', ...rows], head, title, notes); }
 
     const nodes = new Map<string, FNode>(), groups: FGroup[] = [], made = new Map<Item, FGroup>(), edges: FEdge[] = []; let k = 0;
-    const put = (x: Item) => { const up = made.get(x.group!) ?? null; if (x.items.length) { const g: FGroup = { name: x.path, raw: text(x), parent: up, order: k++ }; groups.push(g); made.set(x, g); x.items.forEach(put); } else nodes.set(x.path, { name: x.path, raw: [text(x), ...x.rows.map(([k, v]) => v ? `${k}: ${v}` : k)].join('\n'), shape: SHAPE[x.shape ?? ''] ?? 'box', group: up, order: k++ }); }; root.items.forEach(put);
+    const put = (x: Item) => { const up = made.get(x.group!) ?? null; if (x.items.length) { const g: FGroup = { name: x.path, raw: text(x), parent: up, order: k++ }; groups.push(g); made.set(x, g); x.items.forEach(put); } else nodes.set(x.path, { name: x.path, raw: [text(x), ...x.rows.map(([k, v, c]) => (v ? `${k}: ${v}` : k) + (c ? ` (${/primary/.test(c) ? 'PK' : /foreign/.test(c) ? 'FK' : c.replace(/_/g, ' ')})` : ''))].join('\n'), shape: SHAPE[x.shape ?? ''] ?? 'box', group: up, order: k++ }); }; root.items.forEach(put);
     for (const l of links) edges.push({ from: l.from.path, to: l.to.path, label: one(l.label), flags: l.flags, line: l.line });
     const body = writeGraph(nodes, groups, edges, notes); told(); return assemble('graph', body, head, title, notes);
   });

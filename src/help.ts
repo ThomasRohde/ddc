@@ -116,7 +116,7 @@ Use - as the file name to read from the terminal input.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
 4 a fault in the program, not in the text.
 
-Pages of help: types, <type>, language, icons, styles, output, import, markdown, json, all
+Pages of help: types, <type>, language, icons, styles, output, import, markdown, check, json, all
 `;
 
 const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
@@ -282,9 +282,24 @@ Use "saydraw import" if you want to change the diagram. In the Saydraw text you 
 give a second text to a box, and select a type that says more, such as swimlane or deployment.
 - A flowchart, a digraph or a component diagram becomes "graph", a type for any boxes and arrows. A pie becomes a bar chart.
 - Colours, classes and links of the text are left out, because a style gives the look. saydraw tells you what it leaves out.
+- If the .dd file is there with a different text, saydraw keeps the old text in a second file, such as orders.dd.old.
 - The names, the arrows, their texts and the groups are the same.
 
 Next: saydraw help graph, or saydraw help types
+`;
+
+const checking = `saydraw check orders.dd finds the errors in a text. It writes no file.
+
+  saydraw check orders.dd          one file
+  saydraw check README.md          the diagrams in a Markdown file
+  saydraw check .                  all .dd files and Markdown files in this folder and its folders
+  saydraw check orders.dd --json   the result as JSON: see saydraw help json
+
+Each message has the file, the line, what is wrong and what to write. A warning does not stop the drawing.
+saydraw orders.dd finds the same errors. It also gives a warning if there is no space for a text, because it draws.
+Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use.
+
+Next: saydraw help language, or saydraw help <type>
 `;
 
 const json = `With --json, saydraw <file> and saydraw check write one JSON object to the terminal output:
@@ -329,10 +344,10 @@ The help for a type shows \`[icon name]\` on the lines that can have an icon. A 
 Next: saydraw help types
 `;
 
-const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), output, foreign, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), output, foreign, markdown, checking, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
 
-const PAGES: Record<string, () => string> = { types, language, icons: list, styles, output: () => output, import: () => foreign, markdown: () => markdown, json: () => json, all };
-const ALIAS: Record<string, string> = { mermaid: 'import', mmd: 'import', plantuml: 'import', puml: 'import', graphviz: 'import', dot: 'import', d2: 'import', taste: 'styles', md: 'markdown', readme: 'markdown', png: 'output', svg: 'output', html: 'output', pptx: 'output', powerpoint: 'output', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+const PAGES: Record<string, () => string> = { types, language, icons: list, styles, output: () => output, import: () => foreign, markdown: () => markdown, check: () => checking, json: () => json, all };
+const ALIAS: Record<string, string> = { mermaid: 'import', mmd: 'import', plantuml: 'import', puml: 'import', graphviz: 'import', dot: 'import', d2: 'import', taste: 'styles', md: 'markdown', readme: 'markdown', png: 'output', svg: 'output', html: 'output', pptx: 'output', powerpoint: 'output', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'check', example: 'types', examples: 'types' };
 /** A page of help, or null if there is no such page. */
 export function page(name?: string): string | null {
   if (!name || name === 'help') return MAIN;

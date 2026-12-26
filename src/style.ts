@@ -146,7 +146,9 @@ export function checkStyle(style: Style): string[] {
     else if (typeof v !== 'string' || !v.trim()) out.push(`words: "${k}" has no text.`); else if (!same(k, v)) out.push(`words: "${k}" and "${v}" must have the same names in braces.`); }
   if (out.length) return out;
 
-  const paper = style.palette.paper, weak = (path: string, fg: string, bg: string, min: number) => { const c = contrast(fg, bg); if (c < min) out.push(`${path} is too weak: contrast ${c.toFixed(1)}, and the minimum is ${min}. Make it darker or lighter.`); };
+  // One weak colour is in many parts, so there is one message for each colour.
+  const found = new Map<string, { paths: string[]; c: number; min: number }>();
+  const paper = style.palette.paper, weak = (path: string, fg: string, bg: string, min: number) => { const c = contrast(fg, bg); if (c >= min) return; const x = found.get(fg); if (!x) found.set(fg, { paths: [path], c, min }); else { if (!x.paths.includes(path)) x.paths.push(path); if (c / min < x.c / x.min) { x.c = c; x.min = min; } } };
   for (const [k, t] of Object.entries(style.text)) weak(`text.${k}`, solid(style, t.color, paper), paper, 4.5);
   weak('focal.text', solid(style, style.focal.text, paper), paper, 4.5);
   for (const role of NODE_ROLES) for (const focal of role === 'hub' || role === 'stage' ? [false] : [false, true]) { const b = boxLook(style, role, focal), bg = solid(style, b.fill, paper), p = `boxes.${role}${focal ? ' (focal)' : ''}`;
@@ -154,6 +156,7 @@ export function checkStyle(style: Style): string[] {
   style.series.slice(0, 5).forEach((c, i) => weak(`series[${i}]`, solid(style, c, paper), paper, 2.6));
   for (const role of ['column', 'cell', 'tile', 'unit', 'card'] as const) for (const [focal, level] of [[false, 0], [false, 1], [true, 0]] as const) { const b = boxLook(style, role, focal, false, level), bg = solid(style, b.fill, paper); if (b.name) weak(`boxes.${role} name`, solid(style, b.name, bg), bg, 4.2); }
   for (const role of ['flow', 'return', 'async', 'private', 'peering'] as const) for (const focal of [false, true]) weak(`lines.${role}${focal ? ' (focal)' : ''}`, solid(style, lineLook(style, role, focal).stroke, paper), paper, 3);
+  for (const [colour, { paths: p, c, min }] of found) out.push(`${p.length > 4 ? `${p.slice(0, 3).join(', ')} and ${p.length - 3} more` : p.join(', ')} ${p.length > 1 ? 'are' : 'is'} too weak${p.length > 1 ? ` with the colour ${colour}` : ''}: contrast ${c.toFixed(1)}, and the minimum is ${min}. Make it darker or lighter.`);
   return out;
 }
 

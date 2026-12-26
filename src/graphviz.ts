@@ -61,7 +61,7 @@ export function fromGraphviz(source: string, title = 'Diagram'): Imported {
         const head = e.arrowhead === 'none', tail = !!e.arrowtail && e.arrowtail !== 'none', dir = e.dir ?? (directed ? 'forward' : 'none'), both = dir === 'both' && !head, back = dir === 'back' || dir === 'both' && head && tail, bare = dir === 'none' || dir === 'forward' && head;
         const flags = [/dashed|dotted/.test(e.style ?? '') ? 'weak' : /bold/.test(e.style ?? '') || +(e.penwidth ?? 1) >= 2 ? 'strong' : '', both ? 'both' : bare ? 'line' : ''].filter(Boolean), text = one(label(e.label ?? e.xlabel ?? '', ''));
         chain.slice(1).forEach((to, i) => { for (const x of chain[i]) for (const y of to) { const p = e.ltail ?? x, q = e.lhead ?? y; edges.push({ from: back ? q : p, to: back ? p : q, label: text, flags, line: n }); } });
-        if (e.headlabel || e.taillabel) { if (!lost.has('the texts at the ends of an arrow')) lost.set('the texts at the ends of an arrow', n); }
+        if (e.color || e.fontcolor) { if (!lost.has('colours')) lost.set('colours', n); } if (e.URL || e.href) { if (!lost.has('links')) lost.set('links', n); } if (e.headlabel || e.taillabel) { if (!lost.has('the texts at the ends of an arrow')) lost.set('the texts at the ends of an arrow', n); }
       }
     }
     const root: Scope = { group: null, node: {}, edge: {}, own: top, all: new Set() }; statements(root);
@@ -69,7 +69,7 @@ export function fromGraphviz(source: string, title = 'Diagram'): Imported {
     const round = [...look.values()].every(a => SHAPE[a.shape ?? 'ellipse'] === 'terminal');
     for (const [id, a] of look) { const x = nodes.get(id)!; if (/invis/.test(a.style ?? '')) { nodes.delete(id); for (let i = edges.length - 1; i >= 0; i--) if (edges[i].from === id || edges[i].to === id) edges.splice(i, 1); if (!lost.has('invisible boxes')) lost.set('invisible boxes', 1); continue; }
       const text = a.label === undefined ? id : label(/record/i.test(a.shape ?? '') && !a['label html'] ? fields(a.label) : a.label, id); x.raw = text.trim() ? text : id; const s = a.shape ? SHAPE[a.shape] ?? 'box' : 'box'; x.shape = s === 'terminal' && round ? 'box' : s;
-      if (a.color || a.fillcolor || a.fontcolor) { if (!lost.has('colours')) lost.set('colours', 1); } if (a.URL || a.href) { if (!lost.has('links')) lost.set('links', 1); } if (a.image) { if (!lost.has('pictures')) lost.set('pictures', 1); } }
+      if (a.color || a.fillcolor || a.fontcolor) { if (!lost.has('colours')) lost.set('colours', 1); } if (a.tooltip) { if (!lost.has('tooltips')) lost.set('tooltips', 1); } if (a.xlabel) { if (!lost.has('the texts beside a box (xlabel)')) lost.set('the texts beside a box (xlabel)', 1); } if (a.URL || a.href) { if (!lost.has('links')) lost.set('links', 1); } if (a.image) { if (!lost.has('pictures')) lost.set('pictures', 1); } }
     // An arrow to a cluster needs its name. A name that does not exist is not used.
     for (const e of edges) for (const k of ['from', 'to'] as const) if (!nodes.has(e[k]) && !groups.some(g => g.name === e[k])) throw new Stop(e.line, `there is no cluster "${e[k]}".`);
     const body = writeGraph(nodes, groups, edges, notes); for (const [what, n] of lost) notes.push({ line: n, msg: `${what} are not in the result.${what === 'colours' ? ' A style gives the colours: saydraw help styles.' : ''}` });
