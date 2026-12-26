@@ -164,7 +164,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px
 footer div div{display:flex;flex-wrap:wrap;gap:0 32px;align-content:start}
 footer div div>*{padding:10px 0}
 @media(max-width:700px){
-nav .extra{display:none}
+nav .extra{display:none} nav{gap:12px} nav div{gap:16px;font-size:14px} nav a{white-space:nowrap} .name{font-size:20px}
 .text{border-right:0;border-bottom:1px solid var(--line)}
 textarea{min-height:300px}.scroll{min-height:300px}
 .cards .drawing{height:250px}

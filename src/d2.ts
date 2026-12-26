@@ -1,4 +1,4 @@
-// Reads a D2 diagram and writes the same diagram in the language of ddc: `sequence`, `uml-class`, `er` or `graph`.
+// Reads a D2 diagram and writes the same diagram in the language of saydraw: `sequence`, `uml-class`, `er` or `graph`.
 import { assemble, naming, one, plain, quote, reading, sequence, Stop, writeGraph, type FEdge, type FGroup, type FNode, type Imported, type Line, type Note, type Shape } from './mermaid.ts';
 
 type Item = { /** The name, as its author wrote it. */ name: string; path: string; label?: string; shape?: string; near?: boolean; group: Item | null; items: Item[]; /** The lines of a table or a class. */ rows: [string, string, string][]; line: number };
@@ -27,12 +27,12 @@ function tree(source: string): Entry[] {
         const arrow = /(<?)-{1,}(>?)/y; arrow.lastIndex = i; const a = arrow.exec(source); if (a && (a[1] || a[2] || a[0].length > 1)) { for (let k = 0; k < a[0].length; k++) step(); e.keys.push(key.trim()); e.ops.push(`${a[1]}-${a[2]}`); key = ''; space(); continue; } key += step(); }
       e.keys.push(key.trim()); space();
       if (source[i] === ':') { step(); space(); if (source[i] === '|') e.value = blockText(); else if (source[i] === '"' || source[i] === "'") e.value = quoted(); else if (source[i] === '[') { while (more() && source[i] !== ']') step(); step(); e.value = ''; } else if (source[i] !== '{') e.value = value(); space(); }
-      if (source[i] === '{') { const first = n; step(); e.block = list(true, first); } space(); if (source[i] === '#') comment(); if (more() && !/[\n;}]/.test(source[i])) throw new Stop(n, `ddc cannot read this line from "${source.slice(i, i + 24).split('\n')[0]}".`);
+      if (source[i] === '{') { const first = n; step(); e.block = list(true, first); } space(); if (source[i] === '#') comment(); if (more() && !/[\n;}]/.test(source[i])) throw new Stop(n, `saydraw cannot read this line from "${source.slice(i, i + 24).split('\n')[0]}".`);
       if (e.keys.some(k => !k)) throw new Stop(e.line, e.ops.length ? 'an arrow must have a name at each end.' : 'a name must be before ":".'); out.push(e); } };
   return list(false, 1);
 }
 
-/** Changes a D2 diagram into a ddc text. `title` is for a diagram that has no title. */
+/** Changes a D2 diagram into a Saydraw text. `title` is for a diagram that has no title. */
 export function fromD2(source: string, title = 'Diagram'): Imported {
   return reading(() => {
     const notes: Note[] = [], lost = new Map<string, number>(), lose = (what: string, n: number) => { if (!lost.has(what)) lost.set(what, n); }, links: Link[] = [], vars = new Map<string, string>(); let name = '';
@@ -60,7 +60,7 @@ export function fromD2(source: string, title = 'Diagram'): Imported {
     const all: Item[] = [], collect = (x: Item) => { for (const q of x.items) { all.push(q); collect(q); } }; collect(root);
     // A text with a fixed place, or an item with the name "title", is the title of the diagram.
     const used = new Set(links.flatMap(l => [l.from, l.to])); for (const x of [...all]) if (x.group === root && !x.items.length && !used.has(x) && (x.near || /^title$/i.test(x.name)) && !name) { name = plain(x.label ?? x.name)[0]; root.items.splice(root.items.indexOf(x), 1); all.splice(all.indexOf(x), 1); }
-    const head = { title: one(name), about: '', first: { n: 1, s: '' } as Line }, told = () => { for (const [what, n] of lost) notes.push({ line: n, msg: `${what} are not in the result.${/^colours/.test(what) ? ' A style gives the look: ddc help styles.' : ''}` }); }, id = naming(), text = (x: Item) => x.label ?? x.name;
+    const head = { title: one(name), about: '', first: { n: 1, s: '' } as Line }, told = () => { for (const [what, n] of lost) notes.push({ line: n, msg: `${what} are not in the result.${/^colours/.test(what) ? ' A style gives the look: saydraw help styles.' : ''}` }); }, id = naming(), text = (x: Item) => x.label ?? x.name;
     if (!all.length) throw new Stop(1, 'the diagram is empty.');
 
     if (root.shape === 'sequence_diagram' && all.every(x => x.group === root || used.has(x) || !x.items.length)) {

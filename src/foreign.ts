@@ -3,12 +3,12 @@ import { fromGraphviz } from './graphviz.ts';
 import { fromMermaid, type Imported } from './mermaid.ts';
 import { fromPlantuml } from './plantuml.ts';
 
-/** A language of a different program that ddc can read. */
+/** A language of a different program that saydraw can read. */
 export type Foreign = {
   name: string; read: (source: string, title?: string) => Imported;
   /** The names of its files. */ files: string[];
   /** The words at the start of its blocks in Markdown. */ fences: string[];
-  /** Finds a text of this language when there is no name of a file. No ddc text looks like this: a ddc text has a title in quotes after its type, and then a new line. */ starts?: RegExp;
+  /** Finds a text of this language when there is no name of a file. No Saydraw text looks like this: a Saydraw text has a title in quotes after its type, and then a new line. */ starts?: RegExp;
 };
 
 export const FOREIGN: Foreign[] = [

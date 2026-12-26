@@ -114,7 +114,7 @@ export function checkStyle(style: Style): string[] {
   for (const [k, b] of Object.entries(style.boxes)) if (b.deep && b.deep.split('@')[0] !== b.fill.split('@')[0]) out.push(`boxes.${k}.deep must have the same colour as its fill, with a different opacity.`);
   if (style.webFonts && !/^https:\/\/[^\s"'<>]+$/.test(style.webFonts)) out.push('webFonts must be an https address.');
   for (const [k, v] of Object.entries(style.words)) { const same = (a: string, b: string) => places(a).sort().join() === places(b).sort().join();
-    if (!(WORDS as readonly string[]).includes(k)) out.push(`words: the program does not write "${k}".${near(k, WORDS)} "ddc styles words" shows all words.`);
+    if (!(WORDS as readonly string[]).includes(k)) out.push(`words: the program does not write "${k}".${near(k, WORDS)} "saydraw styles words" shows all words.`);
     else if (typeof v !== 'string' || !v.trim()) out.push(`words: "${k}" has no text.`); else if (!same(k, v)) out.push(`words: "${k}" and "${v}" must have the same names in braces.`); }
   if (out.length) return out;
 

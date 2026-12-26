@@ -1,4 +1,4 @@
-// Reads a PlantUML diagram and writes the same diagram in the language of ddc.
+// Reads a PlantUML diagram and writes the same diagram in the language of saydraw.
 //
 // The lines of sequence, class, state and mindmap diagrams become the lines that the readers in mermaid.ts know.
 // Components, use cases, C4 and activities have their own readers here. They make a `graph`, or a `use-case`.
@@ -7,7 +7,7 @@ import { assemble, classes, er, mindmap, naming, one, plain, quote, reading, seq
 
 type Body = [string, string[]];
 type Told = (n: number, msg: string) => void;
-const COLOURS = 'colours are not in the result. A style gives the colours: ddc help styles.', cannot = (n: number, s: string): never => { throw new Stop(n, `ddc cannot read this line: ${s}`); };
+const COLOURS = 'colours are not in the result. A style gives the colours: saydraw help styles.', cannot = (n: number, s: string): never => { throw new Stop(n, `saydraw cannot read this line: ${s}`); };
 
 type Source = { start: string; title: string; lines: Line[]; first: Line; /** The text between the first and the last line, as it is. */ raw: string; macros: boolean };
 /** Takes out the comments, the settings and the title. */
@@ -21,7 +21,7 @@ function clean(source: string, tell: Told): Source {
     if (/^<style>/i.test(t)) { skip = /<\/style>/i; tell(l.n, COLOURS); continue; } if (/^(skinparam|skin)\b/i.test(t)) { deep = (t.match(/\{/g)?.length ?? 0) - (t.match(/\}/g)?.length ?? 0); tell(l.n, COLOURS); continue; }
     if (m = t.match(/^!(?:define|\$?\w+\s*=)\s*(.*)$/)) { const d = t.match(/^!define\s+(\w+)\s+(.+)$/) ?? t.match(/^!\$?(\w+)\s*=\s*"?(.*?)"?$/); if (d) names.set(d[1], d[2]); continue; }
     if (/^!(include|import)/i.test(t)) { if (/c4|awspuml|azure|gcp|elastic|k8s/i.test(t)) macros = true; else if (!/theme/i.test(t)) tell(l.n, 'the text of a different file (!include) is not in the result.'); continue; } if (/^!(theme|pragma|assume)/i.test(t)) continue;
-    if (/^!/.test(t)) throw new Stop(l.n, `ddc does not read "${t.split(/\s/)[0]}". Write the lines that it makes.`);
+    if (/^!/.test(t)) throw new Stop(l.n, `saydraw does not read "${t.split(/\s/)[0]}". Write the lines that it makes.`);
     if (/^title\s*$/i.test(t)) { titles = []; continue; } if (m = t.match(/^title\s+(.+)$/i)) { title = m[1]; continue; }
     if (m = t.match(/^(?:(?:left|right|center|top|bottom)\s+)*(header|footer|legend|caption)\b\s*(.*)$/i)) { if (/^(legend)$/i.test(m[1]) || !m[2]) skip = new RegExp(`^\\s*end ?${m[1]}`, 'i'); tell(l.n, `the ${m[1].toLowerCase()} is not in the result.`); continue; }
     if (/^(scale|hide|show|remove|restore|set|left to right direction|top to bottom direction|page|allow_?mixing|sprite|LAYOUT_\w+|SHOW_\w+|HIDE_\w+|Update\w+|Add\w+Tag|SetProp\w*|AddProp\w*)\b/i.test(t) && !/->|^set\w/i.test(t)) continue;
@@ -208,7 +208,7 @@ function readMindmap(d: Source, notes: Note[]): Body {
 function kindOf(d: Source): 'sequence' | 'class' | 'state' | 'parts' | 'activity' {
   const has = (r: RegExp) => d.lines.some(l => r.test(l.s));
   if (has(/^(start|stop|repeat|fork|split)$/i) || has(/^(if|while)\s*\(.*\)\s*(then|is)?\b/i) || has(/^:.*;$/)) return 'activity';
-  if (has(/^\(\*\)|(?:->|-->)\s*\(\*\)/)) throw new Stop(d.lines.find(l => /\(\*\)/.test(l.s))!.n, 'ddc does not read the old form of an activity diagram. Use the form with "start" and ":step;".');
+  if (has(/^\(\*\)|(?:->|-->)\s*\(\*\)/)) throw new Stop(d.lines.find(l => /\(\*\)/.test(l.s))!.n, 'saydraw does not read the old form of an activity diagram. Use the form with "start" and ":step;".');
   if (d.macros || has(C4) || has(/^(Bi)?Rel(_\w+)?\s*\(/)) return 'parts'; if (has(/^state\b(?!\s*[-<])/i) || has(/(^|\s)\[\*\](\s|$)/)) return 'state';
   if (has(/^(participant|autonumber|activate|alt|loop|opt|return|create\s+(participant|actor)|box|collections|==.*==)\b/i) || has(/^==/)) return 'sequence';
   if (has(/^(abstract|class|enum|annotation|struct|object|record|exception)\b(?!\s*(?::|[-<}|*.]|o--))/i) || has(/^(interface|entity)\b.*\{$/i) || has(/<\|[-.]|[-.]\|>|\s\*[-.]|[-.]\*\s|\so--|--o\s|[|}][|o]--|--[|o][|{]/) && !has(/^(usecase|component|node)\b|^\(|\s\(|^:|\{$/i)) return 'class';
@@ -216,13 +216,13 @@ function kindOf(d: Source): 'sequence' | 'class' | 'state' | 'parts' | 'activity
   return has(/^[\w.]+\s+-\s+[\w.]+/) || has(/^note\s+"[^"]*"\s+as\s/i) ? 'class' : 'sequence';
 }
 
-/** Changes a PlantUML diagram into a ddc text. `title` is for a diagram that has no title. */
+/** Changes a PlantUML diagram into a Saydraw text. `title` is for a diagram that has no title. */
 export function fromPlantuml(source: string, title = 'Diagram'): Imported {
   return reading(() => {
     const notes: Note[] = [], said = new Set<string>(), tell: Told = (line, msg) => { if (!said.has(msg)) { said.add(msg); notes.push({ line, msg }); } }, d = clean(source, tell), given = { title: d.title, about: '', first: d.first };
     if (d.start === 'dot') return fromGraphviz(d.raw, d.title || title);
     if (d.start === 'mindmap' || d.start === 'wbs') { const [type, body] = readMindmap(d, notes); return assemble(type, body, given, title, notes); }
-    if (d.start !== 'uml' && d.start !== 'c4') throw new Stop(1, `ddc does not read "@start${d.start}". It reads @startuml, @startmindmap, @startwbs and @startdot. For others, write the diagram again: ddc help types.`);
+    if (d.start !== 'uml' && d.start !== 'c4') throw new Stop(1, `saydraw does not read "@start${d.start}". It reads @startuml, @startmindmap, @startwbs and @startdot. For others, write the diagram again: saydraw help types.`);
     const [type, body] = { sequence: readSequence, class: readClasses, state: readState, parts: readParts, activity: readActivity }[kindOf(d)](d, notes, tell); return assemble(type, body, given, title, notes);
   });
 }

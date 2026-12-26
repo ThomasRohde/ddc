@@ -99,7 +99,7 @@ function read(toks: Tok[], p: Pattern, form: string, fail: (m: string) => void):
     const reason = () => { if (t.v !== 'focal' || toks[i]?.k !== 'text') return true; const why = toks[i++].v; out.props.why = why; return !!why.trim() && [...why].length <= WHY || bad(`the reason after "focal" has ${[...why].length} characters. Use 1 to ${WHY}.`); };
     const atoms = p.need.get(t.v) ?? p.may.get(t.v); if (!atoms) { out.flags.add(t.v); if (!reason()) return null; continue; }
     const vals: any[] = []; for (const a of atoms) { const v = one(a); if (v === null) return null; if (v === undefined) return wrong(a); vals.push(v); }
-    if (t.v === 'icon' && !iconName(vals[0])) { fail(`there is no icon "${vals[0]}".${near(vals[0].toLowerCase(), [...Object.values(iconGroups()).flat(), ...Object.keys(ALIASES)])} "ddc help icons" shows all names. If no icon fits, leave it out.`); return null; }
+    if (t.v === 'icon' && !iconName(vals[0])) { fail(`there is no icon "${vals[0]}".${near(vals[0].toLowerCase(), [...Object.values(iconGroups()).flat(), ...Object.keys(ALIASES)])} "saydraw help icons" shows all names. If no icon fits, leave it out.`); return null; }
     out.props[t.v] = atoms.length > 1 ? vals : vals[0]; if (!reason()) return null;
   }
   for (const k of p.need.keys()) if (!(k in out.props)) return bad(`"${k}" is missing.`);

@@ -174,6 +174,6 @@ test('each type can have one line with its source', () => {
   assert.match(chart('bar', 'unit "DKK"', 'bar "A" 1', 'bar "B" 1', 'source "C"', 'source "D"'), /already a "source" line/);
 });
 
-test('ddc finds each mistake of the site, and Mermaid has no type for the task', () => {
+test('Saydraw finds each mistake of the site, and Mermaid has no type for the task', () => {
   for (const s of SUBJECTS) { const text = example(s.example); assert.deepEqual(check(text).errors, []); assert.ok(text.includes(s.from), s.example); assert.ok(check(broken(text, s)).errors.length, s.example); assert.ok(!MERMAID_TYPES.includes(s.example)); }
 });

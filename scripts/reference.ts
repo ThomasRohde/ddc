@@ -2,7 +2,7 @@
 import { examplesOf, forms, HINTS, icons, limits, necessary, NOTATION, RULES, SAMPLE } from '../src/help.ts';
 import { TYPES } from '../src/language/grammar.ts';
 
-const o: string[] = ['# Language reference', '', 'This file is made from `src/language/grammar.ts`. The command shows the same information in small parts: start with `ddc help`.', '',
+const o: string[] = ['# Language reference', '', 'This file is made from `src/language/grammar.ts`. The command shows the same information in small parts: start with `saydraw help`.', '',
   '## Rules', '', RULES, '', NOTATION, '', `Types with **hints** ${HINTS}`, '', '```', SAMPLE, '```', ''];
 let family = '';
 const types = Object.entries(TYPES), families = [...new Set(types.map(([, t]) => t.family))];

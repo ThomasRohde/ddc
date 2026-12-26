@@ -1,6 +1,6 @@
 # Language reference
 
-This file is made from `src/language/grammar.ts`. The command shows the same information in small parts: start with `ddc help`.
+This file is made from `src/language/grammar.ts`. The command shows the same information in small parts: start with `saydraw help`.
 
 ## Rules
 
@@ -60,7 +60,7 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`, `m
 
 A queue or a cache is a `store`. A `managed` item is a cloud service in an `admin` area. An `endpoint` is its private address in a network. If a service reads and writes the same store, use two arrows, so that the reader sees both directions: `worker -> files "WRITE"` and `files -> worker "READ"`. If it only reads, both directions are correct: `queue -> worker "jobs"` or `worker -> queue "reads jobs"`. The text must fit the direction. `optional` is an item that the system can work without. `peering` is a line between two networks.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: nodes: 2 to 16 (more than 9 gives a warning); zone: up to 5 (more than 3 gives a warning); admin: up to 2; network: up to 4; arrows: up to 24 (more than 12 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. Each item with an id has an arrow, but a `managed` or an `endpoint` item can be without one. This type has **hints**.
 
@@ -82,7 +82,7 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`; 1 
 
 `before` and `after` are the names of the two versions. An item with no flag did not change. If an arrow goes to a new place, mark the old arrow `removed` and the new arrow `added`. `moved` is an item that is now in a different place in the flow: the drawing shows the old place and the new one.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: nodes: 2 to 10 (more than 8 gives a warning); arrows: up to 14 (more than 10 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. Each item with an id has an arrow. `was` is the old second text of an item, or the old text of an arrow. The new text is in its usual place. This type has **hints**.
 
@@ -104,7 +104,7 @@ Necessary: at least 2 `zone`; at least 2 of `input`, `service`, `store`, `extern
 
 A system with no known connection needs no arrow. Put it in its zone. `manual` is an arrow that a person does by hand. Its label can say who does it and how often: `sheet -> erp "Anna types it, daily" manual`. `footer` is only for something that all zones use.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: zone: 2 to 5 (more than 4 gives a warning); nodes: 2 to 20; footer: up to 3; arrows: up to 24 (more than 12 gives a warning); arrow label: 36 characters (more than 28 gives a warning); focal: up to 2.
 
@@ -129,7 +129,7 @@ Necessary: at least 1 `source`; at least 2 `phase`; at least 2 `component`.
 
 A `consumer` is a user or a team, on the right of the platform. A tool that reads a store and writes back to it goes in the phase of the store, with two arrows: `store -> tool "raw data"` and `tool -> store "tables"`. `platform` is the name on the frame. Give each item an icon, if there is one that fits. `bar` is one wide item below all phases, such as a store that all of them use. `crosscut` is a subject for the whole platform, such as "Security".
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: source: 1 to 6 (more than 4 gives a warning); phase: 2 to 6; component: 2 to 16 (more than 9 gives a warning); consumer: up to 6 (more than 4 gives a warning); platform: up to 1; bar: up to 1; crosscut: up to 3; arrows: up to 24 (more than 14 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. Each item with an id has an arrow. An item can have up to 3 outgoing arrows.
 
@@ -153,7 +153,7 @@ Necessary: 1 `platform`; at least 1 of `bar`, `component`.
 
 A `component` is one part of the platform. A `bar` is a part that all the others use, or the only way in: it is as wide as the platform. `footer` is something that the whole platform uses. The text of an arrow is the protocol.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: source: up to 6; consumer: up to 6; platform items: 1 to 9 (more than 6 gives a warning); footer: up to 3; arrows: up to 24; arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. Each item with an id has an arrow.
 
@@ -199,7 +199,7 @@ Necessary: at least 1 `zone`; at least 1 `host`.
 
 A `zone` can be in a different zone, such as a cluster in a region. `copies` is the number of equal hosts. An `artifact` is a program on the host. Give it an id if it has its own arrows, such as `artifact api "Orders API"`. Two programs on the same host can have an arrow, if their lines are one after the other. Put `focal` on the program if the program is important, not its host. Start an arrow at the host or program that acts, and let its text say what it does: `worker -> queue "reads jobs"`. A zone in a zone counts as a zone.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: zone: 1 to 5 (more than 3 gives a warning); host: 1 to 10 (more than 6 gives a warning); artifact: up to 18 (more than 9 gives a warning); arrows: up to 16 (more than 8 gives a warning); arrow label: 32 characters (more than 24 gives a warning); focal: up to 2. Each item with an id has an arrow, but an `artifact` can be without one. This type has **hints**.
 
@@ -261,7 +261,7 @@ Necessary: at least 1 of `box`, `input`, `service`, `store`, `external`, `securi
 
 Look first for a type with the right meaning, such as `architecture`, `flowchart` or `dependency`: it knows more about its subject. A `box` is any item. `store` is data, `decision` is a question, and `terminal` is a start or an end. A `group` can be in a group. Loops need no special word. `weak` is a dotted arrow for something indirect or optional, and `strong` is a thick one. `both` has an arrowhead at each end, and `line` has none. In the second text, `\n` starts a new line.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: nodes: 1 to 60 (more than 12 gives a warning); group: up to 14 (more than 5 gives a warning); arrows: up to 100 (more than 16 gives a warning); arrow label: 240 characters (more than 28 gives a warning); focal: up to 2. Each item with an id has an arrow. An arrow can start or end at a group, but not go from a group to itself. This type has **hints**.
 
@@ -584,7 +584,7 @@ Necessary: at least 1 `net`; at least 1 `host`.
 
 The second text of a `net` is its range, such as "10.0.1.0/24". Leave it out if you do not know it, or if the network is the internet. A host that is `on` two or more networks connects them. Write the networks in the order from the outside to the inside.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: net: 1 to 6 (more than 4 gives a warning); host: 1 to 16 (more than 10 gives a warning); in one `host`: up to 4 `on` (more than 3 gives a warning); focal: up to 1. An address is in the range of its network, and no two hosts have the same address in a network. A host is on a network one time only.
 
@@ -696,7 +696,7 @@ Necessary: at least 2 of `input`, `service`, `store`, `external`, `security`.
 
 An arrow from an item to itself is a step that it does alone, such as `door -> door "open"`. Do not draw such a step as an answer to a different item. An item is active from a call until its answer, so give each call its `return`. Only an answer is a `return`: a command, such as "show red light", is a new call, also if it goes back. A line with no indent after a block is not in the block. `else` lines have the same indent as `alt` lines, and there can be more than one. `par` with `and` is for things that happen at the same time. A block can be in a block. `note shop "Waits 30 s"` is a text on one lifeline, and `note shop bank "Uses TLS"` goes from one to the other.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: participants: 2 to 12 (more than 5 gives a warning); note: up to 20 (more than 4 gives a warning); arrows: up to 60 (more than 12 gives a warning); arrow label: 240 characters (more than 28 gives a warning); focal: up to 2. Each item with an id has an arrow.
 
@@ -773,7 +773,7 @@ step "text" ["text"] [icon name] [focal ["why"]]
 
 Necessary: at least 3 `step`.
 
-An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.
+An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.
 
 Limits: step: 3 to 10 (more than 7 gives a warning); focal: up to 1. Exactly one step has `focal`.
 

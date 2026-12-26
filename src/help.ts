@@ -69,38 +69,38 @@ export function limits(name: string): string {
   return `Limits: ${out.join('; ') || 'none'}.${t.columns && t.stmts.some(s => /nums/.test(s.p)) && !['forecast', 'scorecard', 'combo'].includes(name) ? ` Each line has one number for each name in \`columns\`, in the same order.` : ''}${t.link !== undefined && name !== 'it-state' ? ` Each item with an id has an arrow${NO_ARROW[name] ?? ''}.` : ''}${t.rules ? ` ${t.rules}` : ''}`;
 }
 /** One line about icons, for a type that can have them. */
-export const icons = (name: string) => TYPES[name].stmts.some(s => s.p.includes('icon:')) ? 'An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `ddc help icons` shows the names.' : '';
+export const icons = (name: string) => TYPES[name].stmts.some(s => s.p.includes('icon:')) ? 'An icon is optional, such as `icon database`. Use icons for all nodes of a diagram, or for none. `saydraw help icons` shows the names.' : '';
 const typeOf = (text: string) => text.slice(0, text.indexOf(' '));
 /** The names of the examples of a type. The example with the name of the type is first. */
 export const examplesOf = (type: string) => Object.keys(EXAMPLES).filter(n => typeOf(EXAMPLES[n]) === type).sort((a, b) => +(b === type) - +(a === type));
 
 // ---------------------------------------------------------------- pages
-export const MAIN = `ddc: makes a diagram from a short text file. The text says what the diagram means, and the program draws it.
+export const MAIN = `saydraw: makes a diagram from a short text file. The text says what the diagram means, and the program draws it.
 ${DRAWN.length === Object.keys(TYPES).length ? '' : `
-This version draws ${DRAWN.length} of the ${Object.keys(TYPES).length} types. It only checks the other types. ddc help types shows which.
+This version draws ${DRAWN.length} of the ${Object.keys(TYPES).length} types. It only checks the other types. saydraw help types shows which.
 `}
 To make a diagram:
-  1. ddc help types         choose a diagram type
-  2. ddc help <type>        see its lines, its limits and an example. ddc help language has the rules for all types
+  1. saydraw help types         choose a diagram type
+  2. saydraw help <type>        see its lines, its limits and an example. saydraw help language has the rules for all types
   3. Write the text in a file, such as orders.dd. Use only facts that you know: the program cannot find an invented one.
-  4. ddc orders.dd          writes orders.svg, or gives a line number and a correction for each error
+  4. saydraw orders.dd          writes orders.svg, or gives a line number and a correction for each error
      A warning does not stop the drawing. Follow it if you can do so without a loss of facts.
   5. Look at the drawing. A correct text can still make a drawing that is not clear.
 
 Commands:
-  ddc <file> ...            draws the diagrams of .dd files, Markdown files and folders
-  ddc check <file> ...      finds errors, and writes no file
-  ddc import <file>         makes the text of a diagram from Mermaid, PlantUML, Graphviz or D2
-  ddc example <name>        shows an example to start from. With no name, shows all names
-  ddc styles [name]         shows the styles, or one style as JSON. A name can also be a taste
-  ddc help [page]           shows a page of help
+  saydraw <file> ...            draws the diagrams of .dd files, Markdown files and folders
+  saydraw check <file> ...      finds errors, and writes no file
+  saydraw import <file>         makes the text of a diagram from Mermaid, PlantUML, Graphviz or D2
+  saydraw example <name>        shows an example to start from. With no name, shows all names
+  saydraw styles [name]         shows the styles, or one style as JSON. A name can also be a taste
+  saydraw help [page]           shows a page of help
 
 Options to draw:
   -o, --out <file>          .svg, .html (a page that also shows the title), .pptx (PowerPoint shapes
                             that a person can edit) or .png. Use - to write SVG to the terminal.
                             For more than one file, give a folder
   -f, --format <name>       svg, html, pptx or png, if you do not give an output file
-  -s, --style <name>        a style name, a taste such as "#005f73 round dark" (ddc help styles),
+  -s, --style <name>        a style name, a taste such as "#005f73 round dark" (saydraw help styles),
                             or a JSON file with a style
   -w, --watch               draws again each time that a file changes
       --embed-fonts         puts the fonts in the SVG or HTML, so that it looks the same everywhere
@@ -108,7 +108,7 @@ Options to draw:
       --no-web-fonts        uses only the fonts on the computer of the reader
 
 Other options:
-      --json                gives the result as JSON, for ddc <file> and ddc check
+      --json                gives the result as JSON, for saydraw <file> and saydraw check
   -v, --version
   -h, --help
 
@@ -131,7 +131,7 @@ ${rest.length ? `
 Types that this version only checks. It finds their errors, but it cannot draw them:
 ${list(rest)}
 ` : ''}
-Next: ddc help <type>
+Next: saydraw help <type>
 `;
 }
 
@@ -143,9 +143,9 @@ function type(name: string): string {
     `Lines:\n${forms(name).map((l, i) => '  ' + l + (i ? '' : '\n  about "One sentence that describes the diagram."')).join('\n')}`,
     '`[ ]` means optional, and `a|b` means one of these words. Do not write the brackets.\nPut texts in double quotes. Indent with 2 spaces for each level. Nothing closes a block.',
     DETAIL(t), t.hints ? `This type ${HINTS}` : '', necessary(name), limits(name), t.note ?? '', icons(name),
-    first ? `Example (ddc example ${first}):\n\n${EXAMPLES[first].trimEnd()}` : '',
-    others.length ? `More examples: ${others.map(n => `ddc example ${n}`).join(', ')}` : '',
-    'Rules for all types: ddc help language',
+    first ? `Example (saydraw example ${first}):\n\n${EXAMPLES[first].trimEnd()}` : '',
+    others.length ? `More examples: ${others.map(n => `saydraw example ${n}`).join(', ')}` : '',
+    'Rules for all types: saydraw help language',
   ].filter(Boolean).join('\n\n') + '\n';
 }
 
@@ -161,26 +161,26 @@ Example:
 
 ${SAMPLE}
 
-Next: ddc help types, or ddc help <type>
+Next: saydraw help types, or saydraw help <type>
 `;
 
 export const styleList = () => rows(Object.values(STYLES).map((s): [string, string] => [s.name, s.description]), '');
 /** The words of a taste. docs/STYLES.md uses the same table. */
-const taste = () => `To make your own style, write your taste: a colour and some words. ddc makes the full style from it:
+const taste = () => `To make your own style, write your taste: a colour and some words. saydraw makes the full style from it:
 
-  ddc orders.dd --style "#005f73 round"
-  ddc orders.dd --style "#e4572e solid dark rounded"
-  ddc orders.dd --style "nordic #7b2cbf"
+  saydraw orders.dd --style "#005f73 round"
+  saydraw orders.dd --style "#e4572e solid dark rounded"
+  saydraw orders.dd --style "nordic #7b2cbf"
 
 The first colour is for the most important things. All of these are optional, in any order:
 ${rows([['#7b2cbf #1b4965', 'the main colour, and a second colour'], ['paper #fffaf0', 'the colour of the paper. "ink #1b2a41" is the colour of the text'], ['font "Avenir Next"', 'a different font, if it is on the computer of each reader'], [Object.keys(STYLES).slice(0, 3).join(', ') + ', ...', 'the built-in style to start from'], ...Object.values(TASTE).map((w): [string, string] => [Object.keys(w).join(', '), Object.values(w).join('; ')])])}
 
-If a colour is too weak for a text, ddc makes it darker or lighter for that text and tells you.
+If a colour is too weak for a text, saydraw makes it darker or lighter for that text and tells you.
 `;
 const styles = () => `A style controls the look. The text of the diagram does not name it. Select it when you draw:
 
-  ddc orders.dd --style blueprint
-  ddc orders.dd --style our-brand.json
+  saydraw orders.dd --style blueprint
+  saydraw orders.dd --style our-brand.json
 
 ${rows(Object.values(STYLES).map((s): [string, string] => [s.name, s.description]))}
 
@@ -204,22 +204,22 @@ Boxes: ${BOX_ROLES.join(', ')}
 Lines: ${LINE_ROLES.join(', ')}
 Texts: ${TEXT_ROLES.join(', ')}
 
-ddc finds unknown names, wrong colours and text that is too weak to read.
+saydraw finds unknown names, wrong colours and text that is too weak to read.
 
-The drawing also has words from ddc, such as "Most important" in the legend. "words" changes them, for example to Danish:
+The drawing also has words from saydraw, such as "Most important" in the legend. "words" changes them, for example to Danish:
 
   { "extends": "signal", "words": { "Legend": "Forklaring", "Most important": "Vigtigst" } }
 
-ddc styles words shows all of them. docs/danish.json in the package has the Danish words.
+saydraw styles words shows all of them. docs/danish.json in the package has the Danish words.
 
-Next: ddc styles editorial (shows all parts of a style as JSON)
+Next: saydraw styles editorial (shows all parts of a style as JSON)
 `;
 
-const markdown = `ddc README.md draws the diagrams in a Markdown file, and puts each drawing below its text.
+const markdown = `saydraw README.md draws the diagrams in a Markdown file, and puts each drawing below its text.
 
 The text of a diagram is in a comment, if the reader must see only the drawing:
 
-  <!-- ddc
+  <!-- saydraw
   sequence "Login"
   about "A user signs in."
   ...
@@ -227,20 +227,21 @@ The text of a diagram is in a comment, if the reader must see only the drawing:
 
 It is in a fence, if the reader must see the text too:
 
-  \`\`\`ddc
+  \`\`\`saydraw
   sequence "Login"
   ...
   \`\`\`
 
-Run ddc README.md again after a change. It writes the SVG again, and the image keeps its place and its name.
+Run saydraw README.md again after a change. It writes the SVG again, and the image keeps its place and its name.
 - The drawing is an SVG file with the fonts in it, in the same folder. -o drawings puts the files in a folder.
 - --format png makes pictures.
-- You can write <img src="..." width="600"> in place of the image line. ddc keeps your line.
-- ddc check README.md finds errors. The line numbers are those of the Markdown file.
-- ddc . draws all .dd files and Markdown files in this folder and its folders.
+- Blocks with the word ddc, the first name of this program, work too.
+- You can write <img src="..." width="600"> in place of the image line. saydraw keeps your line.
+- saydraw check README.md finds errors. The line numbers are those of the Markdown file.
+- saydraw . draws all .dd files and Markdown files in this folder and its folders.
 `;
 
-const foreign = `ddc reads four other languages. The name of the file, or the word at the start of a Markdown block, tells which one:
+const foreign = `saydraw reads four other languages. The name of the file, or the word at the start of a Markdown block, tells which one:
 
 ${FOREIGN.map(f => `  ${f.name.padEnd(9)} ${f.files.map(e => '.' + e).join(' ')}`).join('\n')}
 
@@ -248,27 +249,27 @@ Mermaid: ${READS.join(', ')}.
 PlantUML: sequence, class, entity, state, activity, component, deployment and use case diagrams, mindmaps, WBS and C4.
 Graphviz: graph and digraph, with clusters and records. D2: boxes, containers, sequence diagrams, tables and classes.
 
-  ddc orders.mmd                     draws the file as it is
-  ddc import orders.mmd              shows the same diagram as ddc text
-  ddc import orders.mmd -o orders.dd   writes it to a file
-  ddc import README.md -o diagrams   does this for each block of these languages in a Markdown file
+  saydraw orders.mmd                     draws the file as it is
+  saydraw import orders.mmd              shows the same diagram as Saydraw text
+  saydraw import orders.mmd -o orders.dd   writes it to a file
+  saydraw import README.md -o diagrams   does this for each block of these languages in a Markdown file
 
-In a pipe there is no name of a file. ddc then knows Mermaid, PlantUML (from its @start line) and Graphviz, but not D2.
+In a pipe there is no name of a file. saydraw then knows Mermaid, PlantUML (from its @start line) and Graphviz, but not D2.
 
-Use "ddc import" if you want to change the diagram. In the ddc text you can mark the most important item with "focal",
+Use "saydraw import" if you want to change the diagram. In the Saydraw text you can mark the most important item with "focal",
 give a second text to a box, and select a type that says more, such as swimlane or deployment.
 - A flowchart, a digraph or a component diagram becomes "graph", a type for any boxes and arrows. A pie becomes a bar chart.
-- Colours, classes and links of the text are left out, because a style gives the look. ddc tells you what it leaves out.
+- Colours, classes and links of the text are left out, because a style gives the look. saydraw tells you what it leaves out.
 - The names, the arrows, their texts and the groups are the same.
 
-Next: ddc help graph, or ddc help types
+Next: saydraw help graph, or saydraw help types
 `;
 
-const json = `With --json, ddc <file> and ddc check write one JSON object to the terminal output:
+const json = `With --json, saydraw <file> and saydraw check write one JSON object to the terminal output:
 
   {
     "ok": false,                    true if there are no errors
-    "output": null,                 the file that ddc wrote. ddc check does not have this field
+    "output": null,                 the file that saydraw wrote. saydraw check does not have this field
     "problems": [
       {
         "file": "orders.dd",
@@ -276,7 +277,7 @@ const json = `With --json, ddc <file> and ddc check write one JSON object to the
         "level": "error",           or "warning". A warning does not stop the drawing
         "message": "...",           what is wrong, and a correction
         "source": "worker -> queue",  the text of that line
-        "help": "ddc help architecture"
+        "help": "saydraw help architecture"
       }
     ]
   }
@@ -285,13 +286,13 @@ For a folder, a Markdown file or more than one file, "output" is not there. "out
   [{ "file": "README.md", "line": 5, "output": "readme-login.svg" }]
 A file with an error is not drawn, but the others are.
 
-Wrong use, such as an unknown option, gives { "ok": false, "error": "...", "help": "ddc help" }.
+Wrong use, such as an unknown option, gives { "ok": false, "error": "...", "help": "saydraw help" }.
 A fault in the program also has "fault": true. Then the text is not the cause. "help" is the address for a report.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
 4 a fault in the program, not in the text.
-ddc check gives 0 and a warning for such a text.
+saydraw check gives 0 and a warning for such a text.
 
---json needs an output file if you read from the terminal input: ddc - --json -o orders.svg
+--json needs an output file if you read from the terminal input: saydraw - --json -o orders.svg
 `;
 
 const list = () => `An icon goes on the line of a node, as one word without quotes:
@@ -303,7 +304,7 @@ ${Object.entries(iconGroups()).map(([group, names]) => `${group}: ${names.join('
 Use icons for all nodes of a diagram, or for none. If there is no logo for a product, use a general icon, such as database, server or api.
 The help for a type shows \`[icon name]\` on the lines that can have an icon. A style sets the colour and the size.
 
-Next: ddc help types
+Next: saydraw help types
 `;
 
 const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), foreign, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';

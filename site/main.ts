@@ -7,7 +7,7 @@ declare const SITE_EXAMPLES: Record<string, string>;
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const source = get<HTMLTextAreaElement>('source'), example = get<HTMLSelectElement>('example'), stage = get('stage'), status = get('status'), breaker = get<HTMLButtonElement>('break'), convert = get<HTMLButtonElement>('convert');
-let written = ''; // the ddc text of a diagram in a different language, such as Mermaid
+let written = ''; // the Saydraw text of a diagram in a different language, such as Mermaid
 const savers = [...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
 let before: string | undefined; // the correct text, while the text has the error of the button
 let turn = 0;
@@ -26,7 +26,7 @@ async function show() {
   stage.classList.toggle('old', bad);
   status.classList.toggle('error', bad);
   status.textContent = !r ? FAULT : r.error ? `Line ${r.error.line}: ${r.error.msg}` : r.warning ? `Warning, line ${r.warning.line}: ${r.warning.msg}` : 'The text is correct.';
-  written = r?.svg !== undefined && r.text || ''; convert.hidden = !written; breaker.hidden = !!written; if (written) status.textContent = `This is ${r?.svg !== undefined && r.from}, and ddc can draw it.`;
+  written = r?.svg !== undefined && r.text || ''; convert.hidden = !written; breaker.hidden = !!written; if (written) status.textContent = `This is ${r?.svg !== undefined && r.from}, and Saydraw can draw it.`;
   for (const b of savers) b.disabled = bad;
 }
 

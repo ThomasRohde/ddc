@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 {{early}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{realCount}} real diagrams, drawn by ddc</title>
-<meta name="description" content="{{realCount}} Mermaid diagrams from the README files of npm packages. ddc draws each one in your browser, in your style. The page shows each problem too.">
+<title>{{realCount}} real diagrams, drawn by Saydraw</title>
+<meta name="description" content="{{realCount}} Mermaid diagrams from the README files of npm packages. Saydraw draws each one in your browser, in your style. The page shows each problem too.">
 <link rel="canonical" href="{{address}}real/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{address}}real/">
-<meta property="og:title" content="{{realCount}} real diagrams, drawn by ddc">
+<meta property="og:title" content="{{realCount}} real diagrams, drawn by Saydraw">
 <meta property="og:image" content="{{address}}preview.png">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 {{fonts}}
@@ -19,10 +19,10 @@
 <body>
 <header class="field" id="top">
 <nav class="wrap" aria-label="Main">
-<a class="name" href="../" data-keep-style>ddc</a>
-<div><a href="../" data-keep-style>Editor</a><a href="../gallery/" data-keep-style>Gallery</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
+<a class="name" href="../" data-keep-style>Saydraw</a>
+<div><a href="../" data-keep-style>Editor</a><a href="../gallery/" data-keep-style>Gallery</a><a class="out" href="https://github.com/ThomasRohde/saydraw">GitHub</a></div>
 </nav>
-<div class="wrap hero"><h1>{{realCount}} diagrams from other people</h1><div><p>People wrote these in Mermaid, for the README files of {{realPackages}} npm packages. ddc now draws each one in your browser. Change the style, and they all change.</p></div></div>
+<div class="wrap hero"><h1>{{realCount}} diagrams from other people</h1><div><p>People wrote these in Mermaid, for the README files of {{realPackages}} npm packages. Saydraw now draws each one in your browser. Change the style, and they all change.</p></div></div>
 </header>
 <main class="band gallery real">
 <div class="wrap">
@@ -31,23 +31,23 @@
 <div class="styles" role="group" aria-label="Style">{{styles}}</div>
 </div>
 {{taste}}
-<div class="proof">{{results}}<p class="muted">We gave the same diagrams to ddc and to the newest Mermaid. The two are almost equal here. We show each problem of both: use the last two buttons. <a href="#method">How we made this list</a></p></div>
+<div class="proof">{{results}}<p class="muted">We gave the same diagrams to Saydraw and to the newest Mermaid. The two are almost equal here. We show each problem of both: use the last two buttons. <a href="#method">How we made this list</a></p></div>
 <div class="cards">
 {{cards}}
 </div>
 <section class="method" id="method">
 <h2>How we made this list</h2>
 <p>We took the Mermaid diagrams from the README files of npm packages. We left out packages for Mermaid tools, and took at most a few from each package and owner. We did not select them by hand.</p>
-<p>We used the first {{setCount}} diagrams to build the import. Then we took {{freshCount}} more, from other owners, and tried them one time: ddc drew {{freshFirst}} of the {{freshCount}}. After that we corrected what we found, so the numbers above are higher.</p>
-<p>A script measures the drawings of both programs in the same way. A fault is a line through a box or a label, a label on a box or a label, two boxes on each other, two arrows of different boxes on one line, or a text outside its box. It does not say which drawing is better to look at. You can judge that yourself. The text size is for a drawing at the width of a README on GitHub, which is 830 px. Mermaid is better there. The word <code>large</code> in your own style makes the texts of ddc larger.</p>
-<p>ddc does not keep the colours that an author gave to single boxes, because the style gives the colours. <a href="https://github.com/ThomasRohde/ddc/blob/main/test/real/README.md">Read the method, and run it again</a>.</p>
+<p>We used the first {{setCount}} diagrams to build the import. Then we took {{freshCount}} more, from other owners, and tried them one time: Saydraw drew {{freshFirst}} of the {{freshCount}}. After that we corrected what we found, so the numbers above are higher.</p>
+<p>A script measures the drawings of both programs in the same way. A fault is a line through a box or a label, a label on a box or a label, two boxes on each other, two arrows of different boxes on one line, or a text outside its box. It does not say which drawing is better to look at. You can judge that yourself. The text size is for a drawing at the width of a README on GitHub, which is 830 px. Mermaid is better there. The word <code>large</code> in your own style makes the texts of Saydraw larger.</p>
+<p>Saydraw does not keep the colours that an author gave to single boxes, because the style gives the colours. <a href="https://github.com/ThomasRohde/saydraw/blob/main/test/real/README.md">Read the method, and run it again</a>.</p>
 <details><summary>{{hiddenCount}} diagrams have a license that does not permit a copy here</summary><ul>
 {{hidden}}
 </ul></details>
 </section>
 </div>
 </main>
-<dialog aria-label="One diagram"><div class="inside"><div class="caption"><strong data-part="title"></strong><div><a data-part="open" href="../">Change it in the editor</a> <button type="button" data-part="close">Close</button></div></div><div class="drawing" data-part="drawing"></div><figure data-part="other" hidden><figcaption>The drawing of Mermaid {{mermaid}}</figcaption><img alt="The same diagram, drawn by Mermaid"></figure><div class="two-texts"><div><h3>The Mermaid text</h3><pre tabindex="0" data-part="source"></pre></div><div><h3>The same in ddc</h3><pre tabindex="0" data-part="text"></pre></div></div></div></dialog>
+<dialog aria-label="One diagram"><div class="inside"><div class="caption"><strong data-part="title"></strong><div><a data-part="open" href="../">Change it in the editor</a> <button type="button" data-part="close">Close</button></div></div><div class="drawing" data-part="drawing"></div><figure data-part="other" hidden><figcaption>The drawing of Mermaid {{mermaid}}</figcaption><img alt="The same diagram, drawn by Mermaid"></figure><div class="two-texts"><div><h3>The Mermaid text</h3><pre tabindex="0" data-part="source"></pre></div><div><h3>The same in Saydraw</h3><pre tabindex="0" data-part="text"></pre></div></div></div></dialog>
 {{footer}}
 </body>
 </html>

@@ -9,8 +9,8 @@ npm run promise     # for a release: saves the language that the next versions m
 npm run try-package # packs the package, installs it in an empty folder and uses it
 npm run site        # makes site-dist: the landing page, from the files in site
 npm run vscode      # makes the VS Code extension in editors/vscode
-npm run real        # tries ddc and Mermaid with the real diagrams: see test/real/README.md
-npm run build       # makes dist: the library, and the command as one file (dist/ddc.mjs)
+npm run real        # tries saydraw and Mermaid with the real diagrams: see test/real/README.md
+npm run build       # makes dist: the library, and the command as one file (dist/saydraw.mjs)
 ```
 
 `npm test` also tries 1,200 random changes of the examples (`test/changes.ts`). Before a release, try more: `DDC_CHANGES=10000 node --test test/changes.test.ts`.
@@ -46,7 +46,7 @@ Each word that a layout writes itself, such as "Not shown", comes from `word(sty
 
 `src/fonts.ts` puts the fonts in an SVG. `src/fonts.ts`, `src/png.ts` and `src/cli.ts` need Node, so `src/index.ts` must not import them. `src/markdown.ts` finds the diagrams in a Markdown file. After a change that changes the first drawing in the README, run `node src/cli.ts README.md`.
 
-`scripts/hero.ts` makes the moving picture at the top of the README (it needs `ffmpeg`). Run it after a change to a built-in style. `skills/ddc` and `.claude-plugin` give the program to agents, and `action.yml` with `scripts/action.sh` is the GitHub Action. All three get the program from npm as version 1, so they must not name something that is only on main.
+`scripts/hero.ts` makes the moving picture at the top of the README (it needs `ffmpeg`). Run it after a change to a built-in style. `skills/saydraw` and `.claude-plugin` give the program to agents, and `action.yml` with `scripts/action.sh` is the GitHub Action. All three get the program from npm as version 1, so they must not name something that is only on main.
 
 `editors/vscode` is the VS Code extension. `render.ts` has the part that does not need VS Code. To make the package: `npm run vscode`, then `npx @vscode/vsce package --no-dependencies` in that folder. It has its own version number, and a person publishes it by hand.
 
@@ -56,15 +56,15 @@ A style can write a text in capitals. Use `upper` for this, because a unit such 
 
 `src/capviz` is a copy of the layout engine of CapViz. Only `capability-map` uses it. Do not change it here: see its README. `causal-loop.ts` has its own search, because its arrows are curves.
 
-`src/mermaid.ts` changes a Mermaid diagram into a ddc text: `fromMermaid`. It writes only text, so `check.ts` still finds the errors. What the text does not keep, it says in `notes`. `test/real/diagrams.json` has the real diagrams and the results of both programs. The site and `test/real.test.ts` use it.
+`src/mermaid.ts` changes a Mermaid diagram into a Saydraw text: `fromMermaid`. It writes only text, so `check.ts` still finds the errors. What the text does not keep, it says in `notes`. `test/real/diagrams.json` has the real diagrams and the results of both programs. The site and `test/real.test.ts` use it.
 
-`src/plantuml.ts`, `src/graphviz.ts` and `src/d2.ts` do the same for three more languages. They use the parts of `mermaid.ts`: `writeGraph` for boxes and arrows, and `sequence`, `classes`, `er` and `state`. `src/foreign.ts` has the list of the languages: the names of their files and blocks, and how ddc knows a text without a name. The command, the help and the site use it. Nothing may go away silently: call `tell` or add a note. To check a change, compare the result with the program itself (`@viz-js/viz`, `@terrastruct/d2`, `plantuml.jar -syntax`).
+`src/plantuml.ts`, `src/graphviz.ts` and `src/d2.ts` do the same for three more languages. They use the parts of `mermaid.ts`: `writeGraph` for boxes and arrows, and `sequence`, `classes`, `er` and `state`. `src/foreign.ts` has the list of the languages: the names of their files and blocks, and how Saydraw knows a text without a name. The command, the help and the site use it. Nothing may go away silently: call `tell` or add a note. To check a change, compare the result with the program itself (`@viz-js/viz`, `@terrastruct/d2`, `plantuml.jar -syntax`).
 
 `src/taste.ts` makes a style from words: `TASTE` has the words, and the help and the site use this list. Its last step corrects each colour that is not clear. `test/taste.test.ts` tries random tastes with all examples.
 
 `boxes.ts` draws the type `graph`. In it, an arrow can start or end at a group, also from an item in the same group.
 
-`site` has the landing page (https://thomasrohde.github.io/ddc/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. `site/subjects.ts` has the six tasks with a mistake: the error on the page comes from the program. If a new version of Mermaid gets a type for one of them, take a different task. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`, and `site/real.ts` draws the real diagrams in the browser. `.github/workflows/pages.yml` publishes it at the end of each release, so the site shows the version that npm has. To publish main without a release, start that workflow by hand. The page repeats some numbers of the benchmark: if the README changes, change them there too.
+`site` has the landing page (https://thomasrohde.github.io/saydraw/). `scripts/site.ts` puts the first drawings in the HTML and bundles the program, so `src/index.ts` must also work in a browser. `site/worker.ts` draws in the background. `site/subjects.ts` has the six tasks with a mistake: the error on the page comes from the program. If a new version of Mermaid gets a type for one of them, take a different task. The colours come from the styles. The gallery page of the site shows the files of `docs/gallery`, and `site/real.ts` draws the real diagrams in the browser. `.github/workflows/pages.yml` publishes it at the end of each release, so the site shows the version that npm has. To publish main without a release, start that workflow by hand. The page repeats some numbers of the benchmark: if the README changes, change them there too.
 
 ## Rules
 
@@ -91,7 +91,7 @@ If diagram-design has a `verify-*` script for the type, copy it to `test/vendor`
 
 The tag starts `.github/workflows/release.yml`. It tests the package on Linux, macOS and Windows, publishes it on npm, and puts the notes and the file in the GitHub release. Then `pages.yml` publishes the site from the same commit.
 
-A version with a hyphen, such as `1.0.0-rc.1`, is a test version: npm gives it only for `diagram-design-compiler@next`, and GitHub marks it as a pre-release.
+A version with a hyphen, such as `1.0.0-rc.1`, is a test version: npm gives it only for `saydraw@next`, and GitHub marks it as a pre-release.
 
 There is no npm token. npm trusts `release.yml` in this repository, so do not rename that file. If a step fails, run its failed jobs again. npm does not permit a second file for the same version.
 

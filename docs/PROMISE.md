@@ -1,6 +1,6 @@
 # What stays the same
 
-From version 1.0.0, these things stay in all versions 1.x.
+From version 1.0.0, these things stay in all versions 1.x. Before version 1.3.0, the package had the name `diagram-design-compiler` and the command `ddc`. The command `ddc` and blocks with the word `ddc` stay too.
 
 | Part | What we promise |
 | --- | --- |
@@ -15,7 +15,7 @@ From version 1.0.0, these things stay in all versions 1.x.
 - A version such as 1.2.**1** changes a drawing only to correct a fault.
 - A version such as 1.**3**.0 can improve drawings. [CHANGELOG.md](../CHANGELOG.md) then names the diagram types.
 
-If a drawing must never change, keep the SVG file, or use one exact version: `npx diagram-design-compiler@1.0.0`.
+If a drawing must never change, keep the SVG file, or use one exact version: `npx saydraw@1.3.0`.
 
 ## What can change at any time
 

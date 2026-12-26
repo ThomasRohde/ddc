@@ -32,7 +32,7 @@ async function draw(text: string, style: string): Promise<Drawing | undefined> {
   return drawings.get(key);
 }
 
-const out = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-hero-')), list: string[] = []; let count = 0;
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'saydraw-hero-')), list: string[] = []; let count = 0;
 async function frame(typed: string, commands: string[], drawing: Drawing | undefined, seconds: number, cursor = true) {
   const lines = typed.split('\n'), at = lines.length - 1;
   const scale = drawing ? Math.min(1, (W - 2 * PAD) / drawing.w, (H - TOP - 16) / drawing.h) : 1;
@@ -47,14 +47,14 @@ ${drawing ? `<image x="${(W - drawing.w * scale) / 2}" y="${TOP + (H - TOP - dra
   list.push(`file '${name}'`, `duration ${seconds}`);
 }
 
-const watch = `ddc ${file} --watch`; let shown: Drawing | undefined;
+const watch = `saydraw ${file} --watch`; let shown: Drawing | undefined;
 for (let n = 0; n < source.length; n += 4) {
   const typed = source.slice(0, n), whole = typed.slice(0, typed.lastIndexOf('\n') + 1);
   shown = await draw(whole, 'editorial') ?? shown; await frame(typed, [watch], shown, 0.05);
 }
 shown = await draw(source, 'editorial'); await frame(source, [watch], shown, 1.6);
-for (let i = 0; i < LOOKS.length; i++) await frame(source, [watch, ...LOOKS.slice(0, i + 1).map(s => `ddc ${file} -s ${s}`)], await draw(source, LOOKS[i]), 1.3, false);
-await frame(source, [watch, ...LOOKS.map(s => `ddc ${file} -s ${s}`), `ddc ${file} -o shop.pptx`], shown, 2.4, false);
+for (let i = 0; i < LOOKS.length; i++) await frame(source, [watch, ...LOOKS.slice(0, i + 1).map(s => `saydraw ${file} -s ${s}`)], await draw(source, LOOKS[i]), 1.3, false);
+await frame(source, [watch, ...LOOKS.map(s => `saydraw ${file} -s ${s}`), `saydraw ${file} -o shop.pptx`], shown, 2.4, false);
 fs.writeFileSync(path.join(out, 'list.txt'), [...list, list[list.length - 2]].join('\n'));
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(out, 'list.txt'), '-vf', 'fps=20,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', path.join(dir, 'demo.gif')], { stdio: 'inherit' });
 fs.rmSync(out, { recursive: true, force: true });

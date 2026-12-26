@@ -13,7 +13,7 @@ const tasteOf = () => [colour!.value, ...words.map(w => w.value).filter(Boolean)
 function dress(taste: string) {
   const made = makeStyle(taste); root.dataset.style = 'taste'; root.dataset.taste = taste;
   for (const [k, v] of Object.entries(varsOf(made.style, fieldOf(made.style)))) root.style.setProperty(k, v);
-  if (command) command.textContent = `ddc diagram.dd --style "${taste}"`; if (note) note.textContent = made.notes.join(' ');
+  if (command) command.textContent = `saydraw diagram.dd --style "${taste}"`; if (note) note.textContent = made.notes.join(' ');
 }
 /** Puts the words of a taste in the controls. */
 function fill(taste: string) {

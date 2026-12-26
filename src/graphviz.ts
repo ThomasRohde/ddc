@@ -1,4 +1,4 @@
-// Reads a Graphviz diagram (DOT) and writes the same diagram in the language of ddc, as the type `graph`.
+// Reads a Graphviz diagram (DOT) and writes the same diagram in the language of saydraw, as the type `graph`.
 import { assemble, one, reading, Stop, writeGraph, type FEdge, type FGroup, type FNode, type Imported, type Note, type Shape } from './mermaid.ts';
 
 type Token = { t: 'id' | 'text' | 'html' | 'sign'; v: string; n: number };
@@ -24,7 +24,7 @@ function tokens(source: string): Token[] {
     WORD.lastIndex = i; const w = WORD.exec(source); if (w) { out.push({ t: 'id', v: w[0], n }); move(i + w[0].length); continue; }
     if ('{}[]=;,:+'.includes(c)) { out.push({ t: 'sign', v: c, n }); move(i + 1); continue; }
     if (out.length && !out.reduce((k, x) => k + (x.t !== 'sign' ? 0 : x.v === '{' ? 1 : x.v === '}' ? -1 : 0), 0) && out.at(-1)!.v === '}') break;   // the graph is complete
-    throw new Stop(n, `ddc cannot read this line from "${source.slice(i, i + 24).split('\n')[0]}".`);
+    throw new Stop(n, `saydraw cannot read this line from "${source.slice(i, i + 24).split('\n')[0]}".`);
   }
   return out;
 }
@@ -35,7 +35,7 @@ const html = (s: string) => s.replace(/<\/t[dr]>|<br\s*[^<>]*>/gi, '\n').replace
 /** `\N` is the name of the node. `\l` and `\r` end a line, as `\n` does. */
 const label = (s: string, name: string) => s.replace(/\\([NGELTlrn\\])/g, (_, c: string) => c === 'N' ? name : 'lrn'.includes(c) ? '\n' : c === '\\' ? '\\' : '');
 
-/** Changes a Graphviz diagram into a ddc text. `title` is for a diagram that has no title. */
+/** Changes a Graphviz diagram into a Saydraw text. `title` is for a diagram that has no title. */
 export function fromGraphviz(source: string, title = 'Diagram'): Imported {
   return reading(() => {
     const list = tokens(source.replace(/^\uFEFF/, '')), notes: Note[] = [], nodes = new Map<string, FNode>(), look = new Map<string, Attrs>(), groups: FGroup[] = [], edges: FEdge[] = [], top: Attrs = {}; let at = 0, order = 0;
@@ -72,7 +72,7 @@ export function fromGraphviz(source: string, title = 'Diagram'): Imported {
       if (a.color || a.fillcolor || a.fontcolor) { if (!lost.has('colours')) lost.set('colours', 1); } if (a.URL || a.href) { if (!lost.has('links')) lost.set('links', 1); } if (a.image) { if (!lost.has('pictures')) lost.set('pictures', 1); } }
     // An arrow to a cluster needs its name. A name that does not exist is not used.
     for (const e of edges) for (const k of ['from', 'to'] as const) if (!nodes.has(e[k]) && !groups.some(g => g.name === e[k])) throw new Stop(e.line, `there is no cluster "${e[k]}".`);
-    const body = writeGraph(nodes, groups, edges, notes); for (const [what, n] of lost) notes.push({ line: n, msg: `${what} are not in the result.${what === 'colours' ? ' A style gives the colours: ddc help styles.' : ''}` });
+    const body = writeGraph(nodes, groups, edges, notes); for (const [what, n] of lost) notes.push({ line: n, msg: `${what} are not in the result.${what === 'colours' ? ' A style gives the colours: saydraw help styles.' : ''}` });
     return assemble('graph', body, { title: one(label(top.label ?? '', '')), about: '', first: { n: 1, s: '' } }, title, notes);
   });
 }

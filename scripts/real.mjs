@@ -1,4 +1,4 @@
-// Tries ddc and Mermaid with the same real diagrams, and measures both drawings in the same way in Chromium. It writes test/real/diagrams.json.
+// Tries saydraw and Mermaid with the same real diagrams, and measures both drawings in the same way in Chromium. It writes test/real/diagrams.json.
 //
 //   npm install --no-save mermaid@13.0.0 playwright && node scripts/real.mjs
 //
@@ -44,7 +44,7 @@ function measure({ boxes, lines, labels, texts, w, h, seq }) {
   return { drawn: true, faults: [...out], size: +(Math.min(...texts.map(t => t.size)) * Math.min(1, PAGE / w)).toFixed(1) };
 }
 
-/** Runs in the page. It reads the parts of an SVG of Mermaid. For an SVG of ddc it reads only the texts. */
+/** Runs in the page. It reads the parts of an SVG of Mermaid. For an SVG of saydraw it reads only the texts. */
 function readSvg() {
   const svg = document.querySelector('svg'), view = svg.viewBox.baseVal; svg.style.maxWidth = 'none'; svg.setAttribute('width', view.width); svg.setAttribute('height', view.height);
   const zero = svg.getBoundingClientRect(), at = e => { const b = e.getBoundingClientRect(); return { x: b.x - zero.x, y: b.y - zero.y, w: b.width, h: b.height }; }, name = e => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 50);
@@ -69,7 +69,7 @@ async function ofMermaid(page, src, id) {
   await page.setContent(`<body style="margin:0">${svg}`); const d = await page.evaluate(readSvg); for (const l of d.labels) l.line = d.lines.find(q => q.id === l.id);
   return { result: measure(d), parts: d.boxes.length ? [d.boxes.length, new Set(d.lines.map(l => l.id)).size] : undefined, svg };
 }
-async function ofDdc(page, src) {
+async function ofSaydraw(page, src) {
   const text = fromMermaid(src); if (!text.ok) return { drawn: false, error: text.errors[0].msg }; const r = compile(text.text, { style: 'editorial' }); if (!r.ok) return { drawn: false, error: r.errors[0].msg };
   await page.setContent(`<body style="margin:0">${embedFonts(r.svg, 'editorial').text}`); await page.evaluate(() => document.fonts.ready); const { texts, w, h } = await page.evaluate(readSvg), marks = flat(r.scene.marks), { links } = check(text.text).model;
   const all = marks.filter(m => m.t === 'box'), boxes = all.filter(m => m.role !== 'zone' && (m.name?.length || m.role === 'note')).map(m => ({ name: (m.name?.length ? m.name : m.sub ?? []).join(' '), at: m.box }));
@@ -87,9 +87,9 @@ fs.rmSync(pictures, { recursive: true, force: true }); fs.mkdirSync(pictures, { 
 const work = [...list.entries()];
 await Promise.all(Array.from({ length: 4 }, async () => { const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   for (let next = work.shift(); next; next = work.shift()) { const [i, x] = next; if (!x.src) { out[i] = x; continue; }
-    const m = await ofMermaid(page, x.src, `m${i}`), ddc = await ofDdc(page, x.src), open = OPEN.test(x.license ?? '');
-    out[i] = { name: x.name, version: x.version, license: x.license, set: x.set, kind: x.kind, ...(x.first !== undefined && { first: x.first }), ...(m.parts && { parts: m.parts }), mermaid: m.result, ddc, ...(open && { src: x.src }) };
+    const m = await ofMermaid(page, x.src, `m${i}`), saydraw = await ofSaydraw(page, x.src), open = OPEN.test(x.license ?? '');
+    out[i] = { name: x.name, version: x.version, license: x.license, set: x.set, kind: x.kind, ...(x.first !== undefined && { first: x.first }), ...(m.parts && { parts: m.parts }), mermaid: m.result, saydraw, ...(open && { src: x.src }) };
     if (open && m.result.faults?.length) fs.writeFileSync(path.join(pictures, `${i}.svg`), m.svg); } }));
 await browser.close(); fs.writeFileSync(DIAGRAMS, `[\n${out.map(x => JSON.stringify(x)).join(',\n')}\n]\n`);
-for (const who of ['ddc', 'mermaid']) { const drawn = out.filter(x => x[who].drawn), kinds = {}; for (const x of drawn) for (const f of new Set(x[who].faults.map(f => f.split(':')[0]))) kinds[f] = (kinds[f] ?? 0) + 1; console.log(`${who}: ${drawn.length} of ${out.length} drawn, ${drawn.filter(x => !x[who].faults.length).length} with no fault, smallest text ${drawn.map(x => x[who].size).sort((a, b) => a - b)[drawn.length >> 1]} px (median)`, kinds); }
-for (const [i, x] of out.entries()) if (x.src && x.ddc.drawn && x.parts) { const mine = partsOf(check(fromMermaid(x.src).text).model); if (mine.join() !== x.parts.join()) console.log(`${i}: other parts: Mermaid ${x.parts}, ddc ${mine}`); }
+for (const who of ['saydraw', 'mermaid']) { const drawn = out.filter(x => x[who].drawn), kinds = {}; for (const x of drawn) for (const f of new Set(x[who].faults.map(f => f.split(':')[0]))) kinds[f] = (kinds[f] ?? 0) + 1; console.log(`${who}: ${drawn.length} of ${out.length} drawn, ${drawn.filter(x => !x[who].faults.length).length} with no fault, smallest text ${drawn.map(x => x[who].size).sort((a, b) => a - b)[drawn.length >> 1]} px (median)`, kinds); }
+for (const [i, x] of out.entries()) if (x.src && x.saydraw.drawn && x.parts) { const mine = partsOf(check(fromMermaid(x.src).text).model); if (mine.join() !== x.parts.join()) console.log(`${i}: other parts: Mermaid ${x.parts}, saydraw ${mine}`); }

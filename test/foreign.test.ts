@@ -11,7 +11,7 @@ import { TYPES } from '../src/language/grammar.ts';
 import { EXAMPLES } from '../src/package.ts';
 
 type Read = ReturnType<typeof fromPlantuml>;
-/** The type, the items and the arrows of the result, in short form. The text must be correct, and ddc must draw it. */
+/** The type, the items and the arrows of the result, in short form. The text must be correct, and saydraw must draw it. */
 function parts(r: Read) {
   assert.ok(r.ok, JSON.stringify(r)); const c = compile(r.text); assert.ok(c.ok, `${JSON.stringify(c.errors)}\n${r.text}`); const { model } = check(r.text), name = (id: string) => model.items.find(x => x.id === id)?.args[0] ?? id;
   return { type: model.type, title: model.title, items: model.items.map(x => `${x.kind} ${String(x.args[0]).replace(/\n/g, ' / ')}`), links: model.links.map(l => `${name(l.from)} > ${name(l.to)}${l.args[0] ? ': ' + l.args[0] : ''}`), notes: r.notes.map(n => `${n.line} ${n.msg}`) };
@@ -59,18 +59,18 @@ test('PlantUML: classes, entities, states, activities, parts and mindmaps', () =
 });
 
 test('PlantUML: an error has the line of the text, and says what to do', () => {
-  fails(fromPlantuml('@startgantt\n[A] lasts 3 days\n@endgantt'), 1, /ddc help types/); fails(fromPlantuml('@startuml\nA -> B\nwhat is this\n@enduml'), 3, /cannot read/); fails(fromPlantuml('@startuml\n@enduml'), 1, /empty/);
+  fails(fromPlantuml('@startgantt\n[A] lasts 3 days\n@endgantt'), 1, /saydraw help types/); fails(fromPlantuml('@startuml\nA -> B\nwhat is this\n@enduml'), 3, /cannot read/); fails(fromPlantuml('@startuml\n@enduml'), 1, /empty/);
 });
 
-test('the name, the block or the text tells the language, and a ddc text is never one of them', () => {
+test('the name, the block or the text tells the language, and a Saydraw text is never one of them', () => {
   assert.equal(byFile('a/b.PUML')?.name, 'PlantUML'); assert.equal(byFile('x.gv')?.name, 'Graphviz'); assert.equal(byFile('x.d2')?.name, 'D2'); assert.equal(byFile('x.dd'), undefined); assert.equal(byFile('dot'), undefined);
-  assert.equal(byFence('PlantUML')?.name, 'PlantUML'); assert.equal(byFence('ddc'), undefined);
+  assert.equal(byFence('PlantUML')?.name, 'PlantUML'); assert.equal(byFence('saydraw'), undefined);
   assert.equal(byText("' a comment\n@startuml\nA -> B\n@enduml")?.name, 'PlantUML'); assert.equal(byText('/* x */ digraph "G" {a}')?.name, 'Graphviz'); assert.equal(byText('graph TD\r\n  A{x}')?.name, 'Mermaid');
   for (const type of Object.keys(TYPES)) for (const e of examplesOf(type)) assert.equal(byText(EXAMPLES[e]), undefined, e);
 });
 
 test('the command draws and imports the files of the other languages', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ddc-')), run = (...args: string[]) => execFileSync(process.execPath, [path.resolve(import.meta.dirname, '../src/cli.ts'), ...args], { cwd: dir, encoding: 'utf8' });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'saydraw-')), run = (...args: string[]) => execFileSync(process.execPath, [path.resolve(import.meta.dirname, '../src/cli.ts'), ...args], { cwd: dir, encoding: 'utf8' });
   fs.writeFileSync(path.join(dir, 'a.dot'), 'digraph { a -> b }'); assert.match(run('a.dot'), /a\.svg/); assert.match(run('import', 'a.dot'), /^graph "A"/);
   fs.writeFileSync(path.join(dir, 'x.md'), '```js\n```\n\n```plantuml\nA -> B : hi\n```\n\n```d2\na -> b\n```\n'); assert.deepEqual(run('import', 'x.md', '-o', 'out').trim().split('\n').map(f => path.basename(f)), ['x-1.dd', 'x-2.dd']);
   fs.rmSync(dir, { recursive: true });

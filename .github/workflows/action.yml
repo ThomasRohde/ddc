@@ -1,4 +1,4 @@
-# Tries the GitHub Action in action.yml. It uses the version on npm, as a user does.
+# Tries the GitHub Action in action.yml. It uses the package of this commit, so it also works before the package is on npm.
 name: Action
 on:
   pull_request:
@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Pack this commit
+        run: npm ci && npm pack --pack-destination "$RUNNER_TEMP" && echo "PACKED=file:$(ls "$RUNNER_TEMP"/saydraw-*.tgz)" >> "$GITHUB_ENV"
       - name: Make a small repository with one diagram
         run: |
           mkdir docs/try && cp docs/hero/shop.dd docs/try/
@@ -16,12 +20,12 @@ jobs:
           git add -A && git commit -qm "A diagram"
       - id: draw
         uses: ./
-        with: { files: docs/try, mode: draw }
+        with: { files: docs/try, mode: draw, version: '${{ env.PACKED }}' }
       - name: The drawing is new
         run: test "${{ steps.draw.outputs.changed }}" = true && test -s docs/try/shop.svg && git add -A && git commit -qm "Its drawing"
       - id: check
         uses: ./
-        with: { files: docs/try }
+        with: { files: docs/try, version: '${{ env.PACKED }}' }
       - name: The drawing is up to date
         run: |
           test "${{ steps.check.outputs.changed }}" = false
@@ -29,6 +33,6 @@ jobs:
       - id: old
         continue-on-error: true
         uses: ./
-        with: { files: docs/try }
+        with: { files: docs/try, version: '${{ env.PACKED }}' }
       - name: The check finds the old drawing
         run: test "${{ steps.old.outcome }}" = failure

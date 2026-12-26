@@ -1,7 +1,7 @@
 import { byText } from '../src/foreign.ts';
 import { check, compile, type Problem } from '../src/index.ts';
 
-export type Drawing = { svg: string; error?: undefined; warning?: Problem; /** The ddc text and the name of the other language, if the reader wrote one, such as Mermaid. */ text?: string; from?: string } | { svg?: undefined; error: Problem };
+export type Drawing = { svg: string; error?: undefined; warning?: Problem; /** The Saydraw text and the name of the other language, if the reader wrote one, such as Mermaid. */ text?: string; from?: string } | { svg?: undefined; error: Problem };
 
 /** Draws a text for the page. The page loads the fonts itself and gives the drawing its size. */
 export function draw(text: string, style: string, slug: string): Drawing {

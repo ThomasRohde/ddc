@@ -1,10 +1,10 @@
 {
-  "name": "ddc",
-  "displayName": "ddc: diagrams from text",
-  "description": "Draws 100 types of diagrams and charts from a short text, as SVG, HTML, PNG or editable PowerPoint. The agent writes what the diagram means, and a program makes the layout.",
+  "name": "saydraw",
+  "displayName": "Saydraw: diagrams from text",
+  "description": "Draws 101 types of diagrams and charts from a short text, as SVG, HTML, PNG or editable PowerPoint. The agent writes what the diagram means, and a program makes the layout.",
   "author": { "name": "Thomas Rohde", "url": "https://github.com/ThomasRohde" },
-  "homepage": "https://thomasrohde.github.io/ddc/",
-  "repository": "https://github.com/ThomasRohde/ddc",
+  "homepage": "https://thomasrohde.github.io/saydraw/",
+  "repository": "https://github.com/ThomasRohde/saydraw",
   "license": "MIT",
   "keywords": ["diagram", "chart", "architecture", "sequence", "flowchart", "svg", "powerpoint", "pptx", "diagram-as-code"]
 }
