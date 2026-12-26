@@ -1327,11 +1327,11 @@ branch "text" [focal ["why"]]
   branch "text" [focal ["why"]]
 ```
 
-Necessary: 1 `centre`; at least 3 `branch`.
+Necessary: 1 `centre`; at least 2 `branch`.
 
 The order of the branches is clockwise from the top right. Write one to three words for each branch.
 
-Limits: branches: 3 to 40; levels: up to 4; items below one item: up to 8; focal: up to 1. There are 2 to 8 main branches, which have no indent.
+Limits: branches: 2 to 40; levels: up to 4; items below one item: up to 8; focal: up to 1. There are 2 to 8 main branches, which have no indent.
 
 Examples: [mindmap.dd](../examples/mindmap.dd)
 

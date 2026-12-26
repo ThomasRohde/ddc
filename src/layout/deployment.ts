@@ -3,7 +3,7 @@ import { snap, type Box, type Mark } from '../scene.ts';
 import { lineHeight, nodeSize, tagSize, textWidth, type Style } from '../style.ts';
 import { isFocal, items, labelBox, labelLines, middle, textMark, type Drawing, type LegendEntry } from './common.ts';
 import { ports, type Port } from './route.ts';
-import { acyclic, arrowLegend, arrowMarks, layoutGraph, type Graph } from './graph.ts';
+import { acyclic, arrowLegend, arrowMarks, fitTitles, layoutGraph, titleMarks, type Graph } from './graph.ts';
 import { word } from '../words.ts';
 
 const EDGE = 10, GAP = 6;
@@ -34,7 +34,7 @@ export function deployment(m: Model, style: Style): Drawing {
   // A long chain is too wide. Then each zone is a column.
   const depth = hosts.map(() => 0); for (const _ of hosts) for (const e of order) if (e.kind === 'forward') depth[e.to] = Math.max(depth[e.to], depth[e.from] + 1);
   if (Math.max(...depth) > 3 && zones.length > 1 && zones.every(z => !z.parent) && !main.length && !g.ranks.length) { g.cols = g.nodes.map(q => q.group); g.even = true; for (const e of g.edges) if (e.kind !== 'back') e.kind = g.cols[e.to] > g.cols[e.from] ? 'forward' : 'free'; }
-  const p = layoutGraph(g, style), notes: Drawing['notes'] = [], marks: Mark[] = zones.flatMap((z, i): Mark[] => [{ t: 'box', role: 'zone', box: p.groups[i] }, textMark('zone', z.args[0], p.groups[i].x + 12, p.groups[i].y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))]);
+  const p = fitTitles(g, style, g => layoutGraph(g, style)), notes: Drawing['notes'] = [], marks: Mark[] = zones.flatMap((z, i): Mark[] => [{ t: 'box', role: 'zone', box: p.groups[i] }, ...titleMarks(style, g.groups[i], p.groups[i])]);
   // The arrow starts at the software, over the border of the host. It also ends at the software, but not in a focal host, because a strong colour can hide an arrow head.
   const inside = (id: string) => owner.has(id) && !isFocal(owner.get(id)!.parent!);
   far.forEach((l, i) => { const q = p.paths[i], [a, b] = q, [y, z] = q.slice(-2); if (owner.has(l.from) && b && a.y === b.y) q[0] = { x: a.x - Math.sign(b.x - a.x) * EDGE, y: a.y }; if (inside(l.to) && z && y.y === z.y) q[q.length - 1] = { x: z.x + Math.sign(z.x - y.x) * EDGE, y: z.y }; });

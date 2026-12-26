@@ -13,6 +13,15 @@ export type Problem = { line: number; msg: string };
 
 // ---------------------------------------------------------------- words
 const TOKEN = /\s+|#.*|("(?:[^"\\]|\\["\\n])*")|(<?[-=.]+>+)|((?:\d{4}-\d\d-\d\dT)?\d\d?:\d\d|\d{4}-\d\d(?:-\d\d)?)(?!\S)|([+-]?\d+(?:\.\d+)?)(?!\S)|([A-Za-z]\w*(?:-[A-Za-z0-9]\w*)*)|(.)/y;
+/** One of the things that a noun names: "classes" becomes "class". */
+const single = (noun: string) => noun.replace(/\w+/g, w => /^(series|process|axis|class|serves)$/.test(w) ? w : w.replace(/ies$/, 'y').replace(/(ss|x|ch)es$/, '$1').replace(/([^s])s$/, '$1'));
+/** The message for a character that cannot be there. */
+function strange(text: string, at: number, c: string): string {
+  if (/[\u201c-\u201f\u00ab\u00bb\u2033\uff02]/.test(c)) return `${c} is a curly quote. Use straight quotes: "text".`;
+  const number = /[+-]?\d[\d.,'eE+-]*(?!\S)/y; number.lastIndex = text.lastIndexOf(' ', at) + 1; const n = number.exec(text)?.[0];
+  if (n && number.lastIndex > at) { const plain = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(n) ? n.replace(/,/g, '') : /^[+-]?\d+(\.\d+)?e[+-]?\d+$/i.test(n) && /^-?\d+(\.\d+)?$/.test(String(+n)) ? String(+n) : ''; return `"${n}" is not a number here. ${plain ? `Write ${n.startsWith('+') && !plain.startsWith('+') ? '+' : ''}${plain}.` : 'Write only digits, and a point for decimals, such as 1250.5.'}`; }
+  return `unexpected "${c}". Put texts in double quotes.`;
+}
 function tokens(text: string, fail: (m: string) => void): Tok[] | null {
   const out: Tok[] = []; let m: RegExpExecArray | null; TOKEN.lastIndex = 0;
   while (TOKEN.lastIndex < text.length && (m = TOKEN.exec(text))) {
@@ -21,15 +30,16 @@ function tokens(text: string, fail: (m: string) => void): Tok[] | null {
     else if (m[3]) out.push({ k: 'date', v: m[3].replace(/^(\d):|T(\d):/, (_, a, b) => a ? `0${a}:` : `T0${b}:`) });
     else if (m[4]) out.push({ k: 'num', v: m[4] });
     else if (m[5]) out.push({ k: 'word', v: m[5] });
-    else if (m[6]) { fail(m[6] === '"' ? 'a text has no closing quote. Add ".' : `unexpected "${m[6]}". Put texts in double quotes.`); return null; }
+    else if (m[6]) { fail(m[6] === '"' ? 'a text has no closing quote. Add ".' : strange(text, m.index, m[6])); return null; }
   }
   return out;
 }
-function distance(a: string, b: string) { let p = [...Array(b.length + 1).keys()];
-  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; }
+/** The number of typing errors between two words. Two letters in the wrong order are one error. */
+function distance(a: string, b: string) { let old: number[] = [], p = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? old[j - 2] + 1 : 99); old = p; p = q; } return p[b.length]; }
 export const near = (w: string, list: Iterable<string>) => {
   const [best] = [...list].map(x => [w.length > 2 && x.length > 2 && (x.startsWith(w) || w.startsWith(x)) ? 1 : distance(w, x), x] as const).sort((a, b) => a[0] - b[0]);
-  return best && best[0] <= Math.min(3, Math.ceil(w.length / 2)) ? ` Did you mean "${best[1]}"?` : '';
+  return best && best[0] <= Math.min(3, Math.ceil(w.length / 3)) ? ` Did you mean "${best[1]}"?` : '';
 };
 const isDate = (x: string): boolean => { if (x.includes(':')) { const [d, t] = x.includes('T') ? x.split('T') : [null, x], [h, m] = t.split(':').map(Number); return h < 24 && m < 60 && (!d || isDate(d)); } const full = x.length === 7 ? x + '-01' : x, d = new Date(full + 'T00:00:00Z'); return !isNaN(+d) && d.toISOString().slice(0, 10) === full; };
 
@@ -114,6 +124,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
   const m: Model = { type: '', title: '', about: '', items: [], links: [], hints: [] };
   const ids = new Map<string, Item>(), refs: [string, string | undefined, number][] = [];
   const broken = new Set<string>();                               // ids from lines with an unknown keyword
+  const lost: string[] = [];                                      // the keywords of lines that are not in the model, if the author's word is almost right
   let T: Type | undefined, stack: Item[] = [], dead = false;
 
   src.split(/\r?\n/).forEach((raw, n0) => {
@@ -122,7 +133,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     const pad = raw.match(/^\s*/)![0], depth = pad.length / 2;
     if (pad.includes('\t')) return fail('a tab is not allowed. Indent with 2 spaces.');
     if (!Number.isInteger(depth)) return fail(`${pad.length} spaces of indent. Use 2 spaces for each level.`);
-    const t = tokens(raw.trim(), fail); if (!t || !t.length) return;
+    const t = tokens(raw.trim(), fail); if (!t) lost.push(raw.trim().split(' ')[0]); if (!t || !t.length) return;
     const head = t[0].v;
     // A new line is only for the details of a box. A title or a label is one line.
     if (t.some((x, i) => x.k === 'text' && x.v.includes('\n') && !(m.type === 'graph' && i === 3 && t[2].k === 'text' && t[1].k === 'word'))) return fail(m.type === 'graph' ? 'only the second text of an item can have "\\n".' : 'a text cannot have "\\n" in this diagram type. Write one line.');
@@ -162,7 +173,7 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
       if (forms.length) { const where = [...new Set(forms.flatMap(s => s.in!))];
         return fail(`"${head}" cannot be ${parent ? `in "${here}"` : 'at the top level'}. Put it ${where.map(w => w ? `in "${w}"` : 'at the top level, with no indent').join(' or ')}.`); }
       const words = [...new Set(['about', ...T.stmts.map(s => s.p.split(' ')[0]), ...(T.hints ? ['main', 'rank'] : [])])];
-      if (t[1]?.k === 'word') broken.add(t[1].v);
+      if (t[1]?.k === 'word') broken.add(t[1].v); const meant = near(head, words).split('"')[1]; if (meant) lost.push(meant);
       return fail(`"${head}" is not a keyword in this diagram type.${near(head, words)} Keywords: ${words.join(', ')}.`);
     }
     const r = read(t.slice(1), pattern(form.p), usage(form.p), fail);
@@ -175,21 +186,21 @@ export function check(src: string): { model: Model; errors: Problem[]; warnings:
     if (T.stmts.some(s => s.in!.includes(head)) || BLOCKS.includes(head) && m.type === 'sequence') stack.push(item);
   });
 
-  if (!T) { if (!dead) err(1, 'the file is empty. Write the type and the title, such as: architecture "Payments".'); return { model: m, errors, warnings }; }
+  if (!T) { if (!dead && !errors.length) err(1, 'the file is empty. Write the type and the title, such as: architecture "Payments".'); return { model: m, errors, warnings }; }
   if (dead) return { model: m, errors, warnings };
 
   // ---- rules for all types
   if (!m.about) mild++, err(1, 'there is no "about" line. Add: about "One sentence that describes the diagram."');
   const of = (...k: string[]) => m.items.filter(x => k.includes(x.kind));
-  for (const [id, kind, line] of refs) { const x = ids.get(id), kinds = kind?.split('+'), pool = [...ids].filter(([, v]) => !kinds || kinds.includes(v.kind)).map(([k]) => k);
-    if (!x) broken.has(id) || err(line, `"${id}" is not declared.${near(id, pool)}`); else if (kinds && !kinds.includes(x.kind)) err(line, `"${id}" is a ${x.kind}, but this must be the id of a ${kinds.join(' or a ')}.${near(id, pool) || (pool.some(k => ids.get(k)!.line < line) ? ` For example: ${pool.filter(k => ids.get(k)!.line < line).slice(-3).join(', ')}.` : '')}`); }
+  for (const [id, kind, line] of refs) { const x = ids.get(id), kinds = kind?.split('+'); if (x ? !kinds || kinds.includes(x.kind) : broken.has(id)) continue; const pool = [...ids].filter(([, v]) => !kinds || kinds.includes(v.kind)).map(([k]) => k);
+    if (!x) err(line, `"${id}" is not declared.${near(id, pool)}`); else err(line, `"${id}" is a ${x.kind}, but this must be the id of a ${kinds!.join(' or a ')}.${near(id, pool) || (pool.some(k => ids.get(k)!.line < line) ? ` For example: ${pool.filter(k => ids.get(k)!.line < line).slice(-3).join(', ')}.` : '')}`); }
   const bound = errors.length === mild; let enough = true;
   const focal = [...m.items, ...m.links].filter(x => x.flags.has('focal')), fmax = T.focal ?? 2;
   if (focal.length > fmax) err(focal[fmax].line, `${focal.length} focal items. The limit is ${fmax}. Remove "focal" from the less important items.`);
   for (const L of T.limits ?? []) { const x = of(...L.of), noun = L.noun ?? (L.of[0] + (x.length === 1 || /s$/.test(L.of[0]) ? '' : 's'));
     if (L.max !== undefined && x.length > L.max) err(x[L.max].line, `${x.length} ${noun}. The limit is ${L.max}. ${L.max === 1 ? 'Remove one.' : L.fix}`);
     else if (L.good !== undefined && x.length > L.good) warn(x[L.good].line, `${x.length} ${noun}. ${L.good} or fewer are easier to read. If the reader does not need them all in one picture: ${L.fix![0].toLowerCase()}${L.fix!.slice(1)}`);
-    if (L.min && x.length < L.min) enough = false, err(1, x.length ? `${x.length} ${noun}. The minimum is ${L.min}.` : `there is no "${L.of[0]}" line. Add: ${usage(T.stmts.find(s => s.p.split(' ')[0] === L.of[0])!.p)}`); }
+    if (L.min && x.length < L.min) { enough = false; if (x.length + lost.filter(k => L.of.includes(k)).length < L.min) err(1, x.length ? `${x.length} ${x.length === 1 ? single(noun) : noun}. The minimum is ${L.min}.` : `there is no "${L.of[0]}" line. Add: ${usage(T.stmts.find(s => s.p.split(' ')[0] === L.of[0])!.p)}`); } }
   const arrows = soft(T.links ?? Infinity); if (m.links.length > arrows.max) err(m.links[arrows.max].line, `${m.links.length} arrows. The limit is ${arrows.max}. Make an overview diagram and a detail diagram.`);
   else if (m.links.length > arrows.good) warn(m.links[arrows.good].line, `${m.links.length} arrows. ${arrows.good} or fewer are easier to read.`);
   for (const x of of(...(T.full ?? []))) if (!x.children.length && !(x as any).messages) err(x.line, `this "${x.kind}" block is empty. Add lines below it, with an indent, or remove it.`);

@@ -43,6 +43,34 @@ export type Style = {
   words: Partial<Record<Word, string>>;
 };
 
+/** The names in each part of a style. TypeScript finds a name that is missing here. */
+const names = <T>(o: Record<keyof T, true>) => Object.keys(o), FONTS = names<Record<FontRole, 0>>({ title: true, sans: true, mono: true });
+const BOX = names<BoxLook>({ fill: true, stroke: true, width: true, dash: true, radius: true, shape: true, name: true, sub: true, deep: true, focal: true });
+const LINE = names<LineLook>({ stroke: true, width: true, dash: true, arrow: true, focalWidth: true });
+const PARTS: Record<string, string[]> = {
+  '': names<Style>({ name: true, description: true, palette: true, fonts: true, officeFonts: true, em: true, webFonts: true, background: true, text: true, boxes: true, lines: true, areas: true, tones: true, series: true, focal: true, optional: true, shape: true, node: true, words: true }),
+  fonts: FONTS, officeFonts: FONTS, em: FONTS, 'text.*': names<TextLook>({ font: true, size: true, weight: true, tracking: true, upper: true, color: true }), 'boxes.*': BOX, 'boxes.*.focal': BOX, 'lines.*': LINE,
+  'areas.*': names<AreaLook>({ fill: true, stroke: true, width: true, focal: true, focalStroke: true, focalWidth: true }), focal: names<Style['focal']>({ box: true, line: true, text: true }), 'focal.box': BOX, 'focal.line': LINE, optional: BOX,
+  shape: names<Style['shape']>({ radius: true, bend: true, head: true }), node: names<Style['node']>({ width: true, height: true, pad: true, maxText: true, icon: true, align: true, tags: true }),
+};
+const SHAPES: Record<NonNullable<BoxLook['shape']>, true> = { rect: true, pill: true, cylinder: true, cut: true, diamond: true, chevron: true }, GROUNDS: Record<Style['background'], true> = { plain: true, grid: true, dots: true };
+/** The parts of a style file that change nothing, because the program does not know their name or their value. A file with such a part still draws, so these are not errors. The names of colours, roles and words are in `checkStyle`. */
+export function unusedParts(change: object): string[] {
+  const out: string[] = [];
+  const walk = (o: Record<string, unknown>, path: string) => { const form = path.replace(/^(boxes|lines|text|areas)\.[^.]+/, '$1.*'), known = PARTS[form] && [...PARTS[form], ...path ? [] : ['extends', 'taste']];
+    for (const [k, v] of Object.entries(o)) { const p = path ? `${path}.${k}` : k;
+      if (known && !known.includes(k)) { if (path || !k.startsWith('$')) out.push(`${p} is not a part of a style, so it changes nothing.${near(k, known) || ` Use: ${known.join(', ')}.`}`); continue; }
+      const values = k === 'shape' && path ? SHAPES : p === 'background' ? GROUNDS : null; if (values && !(typeof v === 'string' && Object.hasOwn(values, v))) out.push(`${p} is ${JSON.stringify(v)}, so it changes nothing. Use: ${Object.keys(values).join(', ')}.`);
+      if (isObject(v) && p !== 'taste') walk(v, p); } };
+  walk(change as Record<string, unknown>, ''); return out;
+}
+/** Stops if a style file or one of its parts is not an object. */
+export function objects(change: unknown): void {
+  if (!isObject(change)) throw new Error('a style file must have a JSON object, such as { "extends": "signal", "palette": { "accent": "#005f73" } }.');
+  for (const k of ['palette', 'fonts', 'officeFonts', 'em', 'text', 'boxes', 'lines', 'areas', 'focal', 'optional', 'shape', 'node', 'words']) { const v = change[k]; if (v === undefined) continue; if (!isObject(v)) throw new Error(`${k} must be an object, such as "${k}": { ... }.`);
+    if (['text', 'boxes', 'lines', 'areas'].includes(k)) for (const [r, look] of Object.entries(v)) if (look !== undefined && !isObject(look)) throw new Error(`${k}.${r} must be an object, such as "${r}": { ... }.`); }
+}
+
 type Deep<T> = { [K in keyof T]?: T[K] extends object ? Deep<T[K]> : T[K] };
 export type StyleChange = Deep<Style>;
 

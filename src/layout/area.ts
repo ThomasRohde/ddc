@@ -5,7 +5,8 @@ import { isFocal, items, middle, textMark, type Drawing, type LegendEntry } from
 import { names, tooSmall, r2, show, spread, sum, textLines } from './chart.ts';
 import { word } from '../words.ts';
 
-const share = (part: number, total: number) => { const p = part / total * 100; return `${p > 0 && p < 1 ? Math.max(0.1, Math.round(p * 10) / 10) : Math.round(p)}%`; };
+/** A small part has one decimal, and so has a part that is almost everything. A part of the total is never "0%", and it is "100%" only if it is all of it. */
+const share = (part: number, total: number) => { const p = part / total * 100, one = Math.round(p * 10) / 10; return p > 0 && p < 0.1 ? '<0.1%' : p < 100 && p > 99.9 ? '>99.9%' : `${p < 1 || p > 99 ? one : Math.round(p)}%`; };
 /** The column that `focal "..."` names at the end of a row, or -1. */
 const focalColumn = (r: Item, columns: string[]) => r.props.focal === undefined ? -1 : columns.indexOf(r.props.focal);
 

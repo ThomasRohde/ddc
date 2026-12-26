@@ -1,9 +1,9 @@
 // The general type `graph`: boxes, arrows and groups of any kind.
 import type { Item, Model } from '../language/check.ts';
 import type { BoxRole, LineRole, Mark, Pt } from '../scene.ts';
-import { lineHeight, nodeSize, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, items, KINDS, kindTag, labelMark, textMark, type Drawing, type LegendEntry } from './common.ts';
-import { acyclic, layoutPage, type Graph } from './graph.ts';
+import { nodeSize, type Style } from '../style.ts';
+import { isFocal, items, KINDS, kindTag, labelMark, type Drawing, type LegendEntry } from './common.ts';
+import { acyclic, fitTitles, layoutPage, titleMarks, type Graph } from './graph.ts';
 import { diamond, points } from './flowchart.ts';
 import { word } from '../words.ts';
 
@@ -30,15 +30,12 @@ export function boxes(m: Model, style: Style): Drawing {
     edges: acyclic(m.links.map(l => { const i = main.indexOf(l.from), a = rim(l.from), b = rim(l.to); return { from: agent(l.from, true, l.to), to: agent(l.to, false, l.from), label: l.args[0] || null, weight: i >= 0 && main[i + 1] === l.to ? 3 : isFocal(l) ? 2 : 1, dashed: l.flags.has('weak'), answer: nodes[index.get(l.from)!]?.kind === 'decision', ...(l.from === l.to ? {} : { out: port(l.from), in: port(l.to) }), ...(a !== undefined || b !== undefined ? { rim: [a, b] as [number | undefined, number | undefined] } : {}) }; })),
     main: id(main), ranks: m.hints.filter(h => h.kind === 'rank').map(h => id(h.ids)),
   };
-  let p = layoutPage(g, style, PAGE);
-  // A title that is wider than its group gets more lines. The group is at least as wide as its widest item.
-  const long = groups.map((a, i) => textWidth(style, 'zone', a.args[0]) > p.groups[i].w - 20);
-  if (long.some(Boolean)) { g.groups.forEach((q, i) => { if (long[i]) q.lines = wrap(style, 'zone', q.title, Math.max(100, ...nodes.map((x, k) => inside(x, groups[i]) ? own[k].w + 8 : 0))); }); p = layoutPage(g, style, PAGE); }
+  const p = fitTitles(g, style, g => layoutPage(g, style, PAGE));
   // An arrow from a question to itself must touch the diamond, which is lower than its box there.
   m.links.forEach((l, i) => { const at = index.get(l.from); if (l.from !== l.to || at === undefined || nodes[at].kind !== 'decision') return; const b = p.nodes[at], down = (q: Pt): Pt => ({ x: q.x, y: Math.round(b.y + b.h / 2 * Math.abs(q.x - b.x - b.w / 2) / (b.w / 2)) }); p.paths[i] = [down(p.paths[i][0]), ...p.paths[i].slice(1, -1), down(p.paths[i].at(-1)!)]; });
   const marks: Mark[] = [], legend: LegendEntry[] = [];
   // The outer groups are below the inner ones.
-  groups.forEach((a, i) => marks.push({ t: 'box', role: 'zone', box: p.groups[i] })); groups.forEach((a, i) => (g.groups[i].lines ?? [a.args[0]]).forEach((t, k) => marks.push(textMark('zone', t, p.groups[i].x + 12, p.groups[i].y + 8 + Math.round(lineHeight(style, 'zone') * (k + 0.8))))));
+  groups.forEach((a, i) => marks.push({ t: 'box', role: 'zone', box: p.groups[i] })); groups.forEach((a, i) => marks.push(...titleMarks(style, g.groups[i], p.groups[i])));
   m.links.forEach((l, i) => marks.push({ t: 'line', role: role(l), points: p.paths[i], hops: p.hops[i], arrow: !l.flags.has('line'), head: l.flags.has('both') ? 'both' : undefined, focal: isFocal(l) }));
   m.links.forEach((l, i) => { const b = p.labels[i]; if (b) marks.push(labelMark(style, 'label', l.args[0], b, isFocal(l))); });
   nodes.forEach((x, i) => marks.push({ t: 'box', role: ROLE[x.kind] ?? x.kind as BoxRole, box: p.nodes[i], name: own[i].name, sub: own[i].sub, parts: own[i].parts, tag: tag(x), icon: x.props.icon, focal: isFocal(x) }));

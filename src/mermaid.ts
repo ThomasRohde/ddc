@@ -122,7 +122,8 @@ export function sequence(h: Head, notes: Note[], kinds?: Map<string, string>): s
   const isMessage = (s: string) => MESSAGE.test(s) && !/^note\b/i.test(s);
   for (const { n, s: raw } of h.lines) { const s = raw.replace(/;$/, ''); let m: RegExpMatchArray | null;
     if (m = s.match(/^(?:create\s+)?(participant|actor)\s+(.+?)(?:\s*@\{.*\})?(?:\s+as\s+(.+))?$/i)) { who.set(m[2], { raw: m[3] ?? m[2], kind: kinds?.get(m[2]) ?? (m[1].toLowerCase() === 'actor' ? 'input' : 'service') }); id(m[2]); continue; }
-    if (/^(activate|deactivate|destroy|autonumber|links?|properties|details)\b/i.test(s) && !isMessage(s)) continue;
+    if (/^autonumber\b/i.test(s) && !isMessage(s)) { lose(n, 'the numbers of the messages are not in the result.'); continue; }
+    if (/^(activate|deactivate|destroy|links?|properties|details)\b/i.test(s) && !isMessage(s)) continue;
     if (m = s.match(/^note\s+(over|left of|right of)\s+([^:]+):\s*(.+)$/i)) { const names = m[2].split(',').map(x => x.trim()), ids = names.map(known); body.push(`${pad}note ${[...new Set(ids)].slice(0, 2).join(' ')} ${quote(one(m[3]))}`); continue; }
     if (m = s.match(/^box\b(.*)$/i)) { stack.push('box'); lose(n, 'the boxes around participants are not in the result.'); continue; }
     if (m = s.match(/^rect\b/i)) { stack.push('box'); lose(n, 'colours are not in the result.'); continue; }
@@ -172,18 +173,19 @@ export function state(h: Head, notes: Note[]): string[] {
 // ---------------------------------------------------------------- class
 const RELATION = /^([^\s"]+?)\s*(?:"([^"]*)")?\s*(<\|--|<\|\.\.|--\|>|\.\.\|>|\*--|--\*|o--|--o|<--|-->|<\.\.|\.\.>|--|\.\.)\s*(?:"([^"]*)")?\s*([^\s":]+)\s*(?::\s*(.*))?$/;
 export function classes(h: Head, notes: Note[]): string[] {
-  type C = { name: string; raw?: string; kind: string; members: string[] }; const all = new Map<string, C>(), links: string[] = [], id = naming(), kinds: string[] = []; let open: C | null = null, space = false;
+  type C = { name: string; raw?: string; kind: string; members: string[] }; const all = new Map<string, C>(), links: string[] = [], id = naming(), kinds: string[] = []; let open: C | null = null, space = false, marks = false;
   const generic = (s: string) => s.replace(/~([^~]+)~/g, '<$1>'), clean = (s: string) => s.replace(/`/g, '').replace(/:::\w+$/, ''), get = (raw: string) => { const name = clean(raw), key = name.replace(/~.*~$/, ''); let c = all.get(key); if (!c) all.set(key, c = { name: key, raw: generic(name), kind: 'class', members: [] }); return c; };
-  const member = (c: C, s: string) => { const k = s.match(/^<<\s*(.+?)\s*>>$/); if (k) { if (/^interface$/i.test(k[1])) c.kind = 'interface'; else if (/^abstract$/i.test(k[1])) c.kind = 'abstract'; else c.raw = `${c.raw} «${k[1]}»`; return; } c.members.push(generic(one(s)).replace(/^([+\-#~])\s*/, '$1 ')); };
+  const member = (c: C, s: string, n: number) => { const k = s.match(/^<<\s*(.+?)\s*>>$/); if (k) { if (/^interface$/i.test(k[1])) c.kind = 'interface'; else if (/^abstract$/i.test(k[1])) c.kind = 'abstract'; else c.raw = `${c.raw} «${k[1]}»`; return; } const text = s.replace(/\)\s*[$*](?=\s|$)/, ')').replace(/\$\s*$/, '').replace(/^([^\s(]*\([^)]*\).*\S)\*\s*$/, '$1'); if (text !== s && !marks) { marks = true; notes.push({ line: n, msg: 'the marks for static ($) and abstract (*) are not in the result.' }); }
+    c.members.push(generic(one(text)).replace(/^([+\-#~])\s*/, '$1 ')); };
   for (const { n, s } of h.lines) { let m: RegExpMatchArray | null;
-    if (open) { if (s === '}') open = null; else member(open, s.replace(/;$/, '')); continue; }
+    if (open) { if (s === '}') open = null; else member(open, s.replace(/;$/, ''), n); continue; }
     if (/^(direction|classDef|style|cssClass|callback|link|click|note)\b/.test(s) && !RELATION.test(s)) { if (/^note\b/.test(s)) notes.push({ line: n, msg: 'a note is not in the result.' }); continue; }
     if (/^namespace\s/.test(s)) { space = true; notes.push({ line: n, msg: 'the frame of a namespace is not in the result.' }); continue; } if (s === '}' && space) { space = false; continue; }
-    if (m = s.match(/^class\s+([^\s[{:]+)(?::::\w+)?\s*(?:\["?(.*?)"?\])?\s*(?:<<(.+?)>>)?\s*(\{)?\s*(\})?$/)) { const c = get(m[1]); if (m[2]) c.raw = m[2]; if (m[3]) member(c, `<<${m[3]}>>`); if (m[4] && !m[5]) open = c; continue; }
-    if (m = s.match(/^<<(.+?)>>\s+(\S+)$/)) { member(get(m[2]), `<<${m[1]}>>`); continue; }
+    if (m = s.match(/^class\s+([^\s[{:]+)(?::::\w+)?\s*(?:\["?(.*?)"?\])?\s*(?:<<(.+?)>>)?\s*(\{)?\s*(\})?$/)) { const c = get(m[1]); if (m[2]) c.raw = m[2]; if (m[3]) member(c, `<<${m[3]}>>`, n); if (m[4] && !m[5]) open = c; continue; }
+    if (m = s.match(/^<<(.+?)>>\s+(\S+)$/)) { member(get(m[2]), `<<${m[1]}>>`, n); continue; }
     if (m = s.match(RELATION)) { const left = /^(<\|)/.test(m[3]) || m[3] === '<--' || m[3] === '<..' || m[3] === '--*' || m[3] === '--o', a = get(m[1]), b = get(m[5]), [from, to] = left ? [b, a] : [a, b], [q0, q1] = left ? [m[4], m[2]] : [m[2], m[4]], sign = m[3];
       const kind = sign.includes('|') ? (sign.includes('.') ? 'implements' : 'extends') : sign.includes('*') ? 'owns' : sign.includes('o') ? 'has' : sign.includes('.') ? 'uses' : 'knows', text = one(m[6] ?? ''); links.push(`${id(from.name)} -> ${id(to.name)} ${kind}${text ? ' ' + quote(text) : ''}${q0 ? ` from ${quote(q0)}` : ''}${q1 ? ` to ${quote(q1)}` : ''}`); continue; }
-    if (m = s.match(/^([^\s:]+)\s*:\s*(.+)$/)) { member(get(m[1]), m[2]); continue; }
+    if (m = s.match(/^([^\s:]+)\s*:\s*(.+)$/)) { member(get(m[1]), m[2], n); continue; }
     throw new Stop(n, `saydraw cannot read this line: ${s}`); }
   for (const c of all.values()) { const fields = c.kind === 'interface' ? [] : c.members.filter(t => !t.includes('(')), rest = c.members.filter(t => c.kind === 'interface' || t.includes('(')); kinds.push(`${c.kind} ${id(c.name)} ${quote(c.raw ?? c.name)}`, ...fields.map(t => `  field ${quote(t)}`), ...rest.map(t => `  method ${quote(t)}`)); }
   if (new Set(links).size < links.length) notes.push({ line: h.first.n, msg: 'a relation that is there two times is there once in the result.' });
@@ -262,7 +264,9 @@ function git(h: Head): string[] {
 
 /** Writes the first lines of a text around its body. */
 export function assemble(type: string, body: string[], given: { title: string; about: string; first: Line }, title: string, notes: Note[]): Imported {
-  const names = body.flatMap(l => /^\s*(?!(?:unit|x|y|columns|commit|merge|phase) )[\w-]+(?: [\w-]+)? "((?:[^"\\]|\\.)*)"/.exec(l)?.[1] ?? []).map(t => t.trim()).filter(Boolean), about = given.about ? quote(given.about) : `"${names.length > 1 ? `${names[0]}, ${names.length > 3 ? `${names.length - 2} more parts` : names.slice(1, -1).join(', ') || 'then'} and ${names.at(-1)}.`.replace(', then and ', ' and ') : `${names[0] ?? title}.`}"`;
+  // A mindmap has branches on two sides, so it needs two. With one branch, a tree shows the same.
+  if (type === 'mindmap' && body.filter(l => l.startsWith('branch ')).length === 1) { type = 'tree'; body = body.filter(Boolean).map(l => l.startsWith('centre ') ? l.replace('centre', 'node') : '  ' + l.replace('branch', 'node')); }
+  const names = body.flatMap(l => /^\s*(?!(?:unit|x|y|columns|commit|merge|phase|alt|else|opt|loop|par|and|note|field|method) )[\w-]+(?: [\w-]+)? "((?:[^"\\]|\\.)*)"/.exec(l)?.[1] ?? []).map(t => t.trim()).filter(Boolean), some = names.length > 6 ? [...names.slice(0, 5), `${names.length - 5} more`] : names, about = given.about ? quote(given.about) : `"${some.length > 1 ? `${some.slice(0, -1).join(', ')} and ${some.at(-1)}.` : `${names[0] ?? title}.`}"`;
   if (!names.length) throw new Stop(given.first.n, 'the diagram is empty.');
   return { ok: true, text: `${type} ${quote(given.title || title)}\nabout ${about}\n\n${body.join('\n').trim()}\n`, notes: notes.sort((a, b) => a.line - b.line) };
 }

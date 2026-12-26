@@ -82,6 +82,11 @@ export function finish(d: Drawing, style: Style, withLegend: boolean, source?: s
   if (source) { const lines = wrap(style, 'legend', word(style, 'Source: {name}', source), width - 2 * MARGIN), top = legend ? height - 8 : height - 4; marks.push(...block(style, 'legend', lines, MARGIN, top)); height = top + Math.ceil(lines.length * lineHeight(style, 'legend')) + 16; }
   return { width, height: snap(height), marks, data: typeof d.data === 'function' ? d.data(dx, dy) : d.data, background: d.background };
 }
+/** The texts that a side of the drawing cuts. */
+export function outside(scene: Scene, style: Style): string[] {
+  const out = new Set<string>(), walk = (marks: Mark[]) => { for (const m of marks) if (m.t === 'group') walk(m.marks); else if (m.t === 'text') { const w = textLength(style, m.role, m.text), x = m.at.x - (m.anchor === 'middle' ? w / 2 : m.anchor === 'end' ? w : 0); if (x < -2 || x + w > scene.width + 2 || m.at.y < style.text[m.role].size * 0.7 || m.at.y > scene.height) out.add(m.text); } };
+  walk(scene.marks); return [...out];
+}
 /** The symbols at the end of a line that have a meaning: a hollow triangle, a diamond, a full arrowhead, and a short bar across the line. */
 export type LineEnd = 'triangle' | 'diamond' | 'diamondFull' | 'arrow' | 'bar';
 export const END_SIZE: Record<LineEnd, number> = { triangle: 12, diamond: 16, diamondFull: 16, arrow: 8, bar: 4 };
