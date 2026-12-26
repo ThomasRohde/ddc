@@ -40,6 +40,6 @@ jobs:
         shell: powershell
         run: |
           npm install -g (Get-ChildItem tgz\*.tgz).FullName
-          ddc example sequence > sequence.dd
-          ddc sequence.dd
+          saydraw example sequence > sequence.dd
+          saydraw sequence.dd
           exit $LASTEXITCODE

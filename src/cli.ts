@@ -18,22 +18,22 @@ const OPTIONS = {
 } as const;
 const COMMANDS = ['check', 'import', 'example', 'styles', 'help'];
 /** Wrong use of the command. `help` is the command that shows more. */
-class Misuse extends Error { help: string; constructor(message: string, help = 'ddc help') { super(message); this.help = help; } }
+class Misuse extends Error { help: string; constructor(message: string, help = 'saydraw help') { super(message); this.help = help; } }
 
 const say = (text: string) => { process.stdout.write(text.endsWith('\n') ? text : text + '\n'); };
 const reason = (e: unknown) => (e as NodeJS.ErrnoException).code === 'ENOENT' ? 'there is no such file' : (e as Error).message;
-/** The text of a file. Windows PowerShell 5 writes UTF-16 for `ddc example sequence > sequence.dd`. */
+/** The text of a file. Windows PowerShell 5 writes UTF-16 for `saydraw example sequence > sequence.dd`. */
 const decode = (b: Buffer) => b.toString(b[0] === 0xff && b[1] === 0xfe ? 'utf16le' : 'utf8').replace(/^\uFEFF/, '');
 function read(file: string): string {
   try { return decode(fs.readFileSync(file === '-' ? 0 : file)); } catch (e) {
-    if (Object.hasOwn(TYPES, file)) throw new Misuse(`"${file}" is a diagram type, not a file.`, `ddc help ${file}`);
+    if (Object.hasOwn(TYPES, file)) throw new Misuse(`"${file}" is a diagram type, not a file.`, `saydraw help ${file}`);
     const command = /[./\\]/.test(file) ? '' : suggest(file, COMMANDS); throw new Misuse(`cannot read ${file}: ${reason(e)}.${command}`);
   }
 }
 
 type Report = { file: string; line: number; level: 'error' | 'warning'; message: string; source: string; help?: string };
 function reports(file: string, text: string, type: string, level: Report['level'], list: Problem[]): Report[] {
-  const lines = text.split(/\r?\n/), help = Object.hasOwn(TYPES, type) && DRAWN.includes(type) ? `ddc help ${type}` : 'ddc help types';
+  const lines = text.split(/\r?\n/), help = Object.hasOwn(TYPES, type) && DRAWN.includes(type) ? `saydraw help ${type}` : 'saydraw help types';
   return list.map(p => ({ file, line: p.line, level, message: p.msg, source: (lines[p.line - 1] ?? '').trim(), ...(level === 'error' ? { help } : {}) }));
 }
 function show(list: Report[]) {
@@ -51,29 +51,29 @@ function inputs(names: string[]): Input[] {
     if (e.isDirectory()) { if (!e.name.startsWith('.') && e.name !== 'node_modules') walk(file, r); }
     else if (/\.dd$/i.test(e.name)) add(file, r); else if (MARKDOWN.test(e.name)) { const b = findBlocks(read(file)); if (b.blocks.length || b.errors.length) add(file, r); } } };
   for (const f of names) { if (f === '-') { out.set('-', { file: f, rel: 'diagram', markdown: false }); continue; } if (!isFolder(f)) { add(f, path.basename(f)); continue; }
-    const before = out.size; walk(f, ''); if (out.size === before) throw new Misuse(`the folder ${f} has no .dd file, and no Markdown file with a diagram.`, 'ddc help markdown'); }
+    const before = out.size; walk(f, ''); if (out.size === before) throw new Misuse(`the folder ${f} has no .dd file, and no Markdown file with a diagram.`, 'saydraw help markdown'); }
   return [...out.values()];
 }
 
 /** The name of a file as a title: order-flow.mmd becomes "Order flow". */
 const titleOf = (file: string) => { const t = path.basename(file).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim(); return t && t !== '' ? t[0].toUpperCase() + t.slice(1) : 'Diagram'; };
-const mermaidErrors = (file: string, text: string, list: Problem[], first = 0): Report[] => list.map(p => ({ file, line: p.line + first, level: 'error', message: p.msg, source: (text.split(/\r?\n/)[p.line - 1] ?? '').trim(), help: 'ddc help mermaid' }));
+const mermaidErrors = (file: string, text: string, list: Problem[], first = 0): Report[] => list.map(p => ({ file, line: p.line + first, level: 'error', message: p.msg, source: (text.split(/\r?\n/)[p.line - 1] ?? '').trim(), help: 'saydraw help mermaid' }));
 type Diagram = { text: string; /** The first line of the diagram in its file. */ line: number; block?: Block; /** The author wrote Mermaid, so the lines of this text are not in the file. */ mermaid?: boolean };
 /** The diagrams in a file: one in a .dd file, any number in a Markdown file. */
 function diagrams(i: Input): { text: string; list: Diagram[]; errors: Report[] } {
   const text = read(i.file);
   if (MERMAID.test(i.file)) { const r = fromMermaid(text, titleOf(i.file)); return r.ok ? { text, list: [{ text: r.text, line: 1, mermaid: true }], errors: [] } : { text, list: [], errors: mermaidErrors(i.file, text, r.errors) }; }
   if (!i.markdown) return { text, list: [{ text, line: 1 }], errors: [] };
-  const { blocks, errors } = findBlocks(text); if (!blocks.length && !errors.length) throw new Misuse(`${i.file} has no diagram. Write one in a block that starts with ${'```'}ddc.`, 'ddc help markdown');
-  return { text, list: blocks.map(b => ({ text: b.source, line: b.line + 1, block: b })), errors: errors.map(e => ({ file: i.file, line: e.line, level: 'error', message: e.msg, source: (text.split(/\r?\n/)[e.line - 1] ?? '').trim(), help: 'ddc help markdown' })) };
+  const { blocks, errors } = findBlocks(text); if (!blocks.length && !errors.length) throw new Misuse(`${i.file} has no diagram. Write one in a block that starts with ${'```'}saydraw.`, 'saydraw help markdown');
+  return { text, list: blocks.map(b => ({ text: b.source, line: b.line + 1, block: b })), errors: errors.map(e => ({ file: i.file, line: e.line, level: 'error', message: e.msg, source: (text.split(/\r?\n/)[e.line - 1] ?? '').trim(), help: 'saydraw help markdown' })) };
 }
 /** A problem of a full diagram is on its first line. */
-const placed = (d: Diagram, list: Problem[]) => list.map(p => d.mermaid ? { line: 1, msg: `${p.msg} This is line ${p.line} of the text from "ddc import". Save that text, and correct it there.` } : { ...p, line: Math.max(p.line, d.line) });
+const placed = (d: Diagram, list: Problem[]) => list.map(p => d.mermaid ? { line: 1, msg: `${p.msg} This is line ${p.line} of the text from "saydraw import". Save that text, and correct it there.` } : { ...p, line: Math.max(p.line, d.line) });
 
 function runCheck(names: string[], json?: boolean): number {
-  if (!names.length) throw new Misuse('write the name of a file or a folder. For example: ddc check diagram.dd');
+  if (!names.length) throw new Misuse('write the name of a file or a folder. For example: saydraw check diagram.dd');
   let undrawn = 0, count = 0; const files = inputs(names), list = files.flatMap(i => { const { list, errors } = diagrams(i); return [...errors, ...list.flatMap(d => {
-    count++; const { model, errors, warnings } = check(d.text); if (errors.length) return reports(i.file, d.text, model.type, 'error', placed(d, errors)).map(r => Object.hasOwn(TYPES, model.type) ? { ...r, help: `ddc help ${model.type}` } : r);
+    count++; const { model, errors, warnings } = check(d.text); if (errors.length) return reports(i.file, d.text, model.type, 'error', placed(d, errors)).map(r => Object.hasOwn(TYPES, model.type) ? { ...r, help: `saydraw help ${model.type}` } : r);
     return DRAWN.includes(model.type) ? reports(i.file, d.text, model.type, 'warning', placed(d, warnings)) : (undrawn++, reports(i.file, d.text, model.type, 'warning', [{ line: d.line, msg: cannotDraw(model.type) }]));
   })]; });
   const ok = !list.some(r => r.level === 'error'), some = files.some(i => i.markdown) ? 'diagram' : 'file';
@@ -84,13 +84,13 @@ function runCheck(names: string[], json?: boolean): number {
 
 /** Writes the text of a diagram from Mermaid. The author can then change it. */
 function runImport(names: string[], v: Values): number {
-  if (names.length !== 1) throw new Misuse('write the name of one file. For example: ddc import diagram.mmd -o diagram.dd', 'ddc help mermaid');
+  if (names.length !== 1) throw new Misuse('write the name of one file. For example: saydraw import diagram.mmd -o diagram.dd', 'saydraw help mermaid');
   const [file] = names, text = read(file), lines = text.split(/\r?\n/), found: { text: string; first: number }[] = [];
   if (MARKDOWN.test(file)) { let from = -1, end = ''; lines.forEach((l, i) => { const m = /^\s*(`{3,}|~{3,})\s*(\S*)/.exec(l); if (from < 0 && m && /^mermaid$/i.test(m[2])) { from = i + 1; end = m[1]; } else if (from >= 0 && m && !m[2] && m[1].startsWith(end)) { found.push({ text: lines.slice(from, i).join('\n'), first: from }); from = -1; } });
-    if (!found.length) throw new Misuse(`${file} has no Mermaid diagram. ddc looks for blocks that start with ${'```'}mermaid.`, 'ddc help mermaid'); }
+    if (!found.length) throw new Misuse(`${file} has no Mermaid diagram. saydraw looks for blocks that start with ${'```'}mermaid.`, 'saydraw help mermaid'); }
   else found.push({ text, first: 0 });
-  const many = found.length > 1; if (many && (v.out === undefined || v.out === '-' || /\.\w+$/.test(v.out) && !isFolder(v.out))) throw new Misuse(`${file} has ${found.length} Mermaid diagrams. Give a folder for the files, such as -o diagrams.`, 'ddc help mermaid');
-  if (v.out !== undefined && v.out !== '-' && !many && !/\.dd$/i.test(v.out)) throw new Misuse('the output file must end with .dd.', 'ddc help mermaid');
+  const many = found.length > 1; if (many && (v.out === undefined || v.out === '-' || /\.\w+$/.test(v.out) && !isFolder(v.out))) throw new Misuse(`${file} has ${found.length} Mermaid diagrams. Give a folder for the files, such as -o diagrams.`, 'saydraw help mermaid');
+  if (v.out !== undefined && v.out !== '-' && !many && !/\.dd$/i.test(v.out)) throw new Misuse('the output file must end with .dd.', 'saydraw help mermaid');
   let bad = false;
   found.forEach((d, i) => { const r = fromMermaid(d.text, titleOf(file === '-' ? '' : file) + (many ? ` ${i + 1}` : '')); if (!r.ok) { bad = true; show(mermaidErrors(file, d.text, r.errors, d.first)); return; }
     for (const n of r.notes) console.error(`${file}:${n.line + d.first}: note: ${n.msg}`);
@@ -102,9 +102,9 @@ function runImport(names: string[], v: Values): number {
 
 type Values = { out?: string; format?: string; style?: string; watch?: boolean; json?: boolean; 'embed-fonts'?: boolean; 'no-legend'?: boolean; 'no-web-fonts'?: boolean };
 function styleOf(name: string): Style {
-  let style; try { style = /\.json$/i.test(name) ? resolveStyle(JSON.parse(read(name))) : resolveStyle(name); } catch (e) { throw new Misuse(e instanceof SyntaxError ? `${name} is not correct JSON: ${e.message}` : (e as Error).message, 'ddc help styles'); }
+  let style; try { style = /\.json$/i.test(name) ? resolveStyle(JSON.parse(read(name))) : resolveStyle(name); } catch (e) { throw new Misuse(e instanceof SyntaxError ? `${name} is not correct JSON: ${e.message}` : (e as Error).message, 'saydraw help styles'); }
   if (!Object.hasOwn(STYLES, name) && !/\.json$/i.test(name)) for (const n of makeStyle(name).notes) console.error(`note: ${n}`);
-  const weak = checkStyle(style); if (weak.length) throw new Misuse(`the style "${name}" is not correct:\n${weak.map(p => '  ' + p).join('\n')}`, 'ddc help styles');
+  const weak = checkStyle(style); if (weak.length) throw new Misuse(`the style "${name}" is not correct:\n${weak.map(p => '  ' + p).join('\n')}`, 'saydraw help styles');
   return style;
 }
 /** Writes a file, and its folder if it is in the output folder. A file that has the same bytes already is not written again. */
@@ -138,7 +138,7 @@ async function draw(files: Input[], v: Values, single: boolean): Promise<Run> {
         if (!keep && at && isOwn(at) && d.block!.image) d.block!.image = { ...d.block!.image, file };
       } else out = single && v.out !== undefined ? v.out : path.join(folder, `${base}.${format}`);
       if (single && out !== '-') format = path.extname(out).slice(1).toLowerCase(); claim(out, i.file);
-      const embed = v['embed-fonts'] || i.markdown, own = (drawing: string) => { if (!embed) return drawing; const e = embedFonts(drawing); if (e.missing.length) run.list.push(...problem('warning', [{ line: d.line, msg: `ddc does not have the font ${e.missing.join(' or ')}, so it is not in the drawing. A reader sees it only if their computer has it.` }])); return e.text; };
+      const embed = v['embed-fonts'] || i.markdown, own = (drawing: string) => { if (!embed) return drawing; const e = embedFonts(drawing); if (e.missing.length) run.list.push(...problem('warning', [{ line: d.line, msg: `saydraw does not have the font ${e.missing.join(' or ')}, so it is not in the drawing. A reader sees it only if their computer has it.` }])); return e.text; };
       if (out === '-') { run.svg = own(result.svg); continue; }
       write(out, format === 'pptx' ? result.pptx() : format === 'png' ? await toPng(result.svg) : own(format === 'html' ? result.html : result.svg), !single && (v.out !== undefined || i.markdown)); run.drawn.push({ file: i.file, line: d.line, output: out });
     }
@@ -158,9 +158,9 @@ async function runDraw(names: string[], v: Values): Promise<number> {
   if (file && !one) throw new Misuse(`-o ${v.out} is one file, but this command can make more than one. Give a folder, such as -o drawings, and --format if you do not want SVG.`);
   if (v.format && file) throw new Misuse('--format is for a folder. The end of the name in -o gives the format of one file.');
   if (names.includes('-') && names.length > 1) throw new Misuse('- must be the only file name.');
-  if (v.format && ['html', 'pptx'].includes(v.format) && names.some(n => MARKDOWN.test(n))) throw new Misuse(`Markdown cannot show a .${v.format} file. Use --format svg or png.`, 'ddc help markdown');
+  if (v.format && ['html', 'pptx'].includes(v.format) && names.some(n => MARKDOWN.test(n))) throw new Misuse(`Markdown cannot show a .${v.format} file. Use --format svg or png.`, 'saydraw help markdown');
   const out = v.out ?? (names[0] === '-' ? v.format ? `diagram.${v.format}` : '-' : undefined), values = { ...v, out }, single = one && out !== undefined && (file || out === '-' || names[0] === '-' && v.out === undefined);
-  if (out === '-' && v.json) throw new Misuse('--json and the SVG cannot both go to the terminal. Add an output file, such as -o diagram.svg.', 'ddc help json');
+  if (out === '-' && v.json) throw new Misuse('--json and the SVG cannot both go to the terminal. Add an output file, such as -o diagram.svg.', 'saydraw help json');
   if (v.watch && (names.includes('-') || out === '-' || v.json)) throw new Misuse('--watch needs files, and cannot be used with - or --json.');
 
   const round = async (files: Input[]): Promise<number> => {
@@ -178,21 +178,21 @@ async function runDraw(names: string[], v: Values): Promise<number> {
     try { const { files, seen } = times(), all = first || !!v.style && seen.get(v.style) !== old.get(v.style), changed = files.filter(i => all || seen.get(i.file) !== old.get(i.file)); old = seen;
       if (changed.length) { await round(changed); for (const i of changed) if (i.markdown) old.set(i.file, fs.statSync(i.file).mtimeMs); if (first) say('Waiting for changes. Stop with Ctrl+C.'); }
       first = false;
-    } catch (e) { if (first || !(e instanceof Misuse)) throw e; console.error(`ddc: ${e.message}`); }
+    } catch (e) { if (first || !(e instanceof Misuse)) throw e; console.error(`saydraw: ${e.message}`); }
     await new Promise(r => setTimeout(r, 300));
   }
 }
 
 function runExample(name?: string): number {
-  if (!name) { say(`${Object.keys(TYPES).flatMap(t => examplesOf(t).map(n => `${n}${n === t ? '' : ` (${t})`}${DRAWN.includes(t) ? '' : ' - cannot be drawn'}`)).join('\n')}\n\nNext: ddc example <name>, or ddc example <name> > diagram.dd`); return 0; }
+  if (!name) { say(`${Object.keys(TYPES).flatMap(t => examplesOf(t).map(n => `${n}${n === t ? '' : ` (${t})`}${DRAWN.includes(t) ? '' : ' - cannot be drawn'}`)).join('\n')}\n\nNext: saydraw example <name>, or saydraw example <name> > diagram.dd`); return 0; }
   const found = Object.hasOwn(EXAMPLES, name) ? name : examplesOf(name)[0];
-  if (!found) throw new Misuse(`there is no example "${name}".${suggest(name, Object.keys(EXAMPLES))}`, 'ddc example');
+  if (!found) throw new Misuse(`there is no example "${name}".${suggest(name, Object.keys(EXAMPLES))}`, 'saydraw example');
   say(EXAMPLES[found]); return 0;
 }
 function runStyles(name?: string): number {
-  if (!name) { say(`${styleList()}\n\nNext: ddc styles <name> (all parts as JSON), or ddc help styles (how to make a style)`); return 0; }
+  if (!name) { say(`${styleList()}\n\nNext: saydraw styles <name> (all parts as JSON), or saydraw help styles (how to make a style)`); return 0; }
   if (name === 'words') { say(JSON.stringify({ words: Object.fromEntries(WORDS.map(w => [w, w])) }, null, 2)); return 0; }
-  if (/^[\w-]+$/.test(name) && !Object.hasOwn(STYLES, name)) try { resolveStyle(name); } catch { throw new Misuse(`there is no style "${name}".${suggest(name, Object.keys(STYLES))}`, 'ddc styles'); }
+  if (/^[\w-]+$/.test(name) && !Object.hasOwn(STYLES, name)) try { resolveStyle(name); } catch { throw new Misuse(`there is no style "${name}".${suggest(name, Object.keys(STYLES))}`, 'saydraw styles'); }
   say(JSON.stringify(styleOf(name), null, 2)); return 0;
 }
 function runHelp(name?: string): number {
@@ -208,13 +208,13 @@ async function main(argv: string[]): Promise<number> {
   const { values: v, positionals: [first, ...rest] } = parsed;
   if (v.version) { say(VERSION); return 0; }
   if (v.help) { const name = first === 'help' ? rest[0] : first; return runHelp(name && page(name) !== null ? name : undefined); }
-  if (!first) { if (argv.length) throw new Misuse('write the name of a file. For example: ddc diagram.dd'); return runHelp(); }
+  if (!first) { if (argv.length) throw new Misuse('write the name of a file. For example: saydraw diagram.dd'); return runHelp(); }
 
   const command = COMMANDS.includes(first) ? first : '';
-  const extra = Object.keys(v).filter(k => command && !(command === 'check' && k === 'json') && !(command === 'import' && k === 'out')); if (extra.length) throw new Misuse(`"ddc ${command}" does not use --${extra[0]}. Remove it.`);
+  const extra = Object.keys(v).filter(k => command && !(command === 'check' && k === 'json') && !(command === 'import' && k === 'out')); if (extra.length) throw new Misuse(`"saydraw ${command}" does not use --${extra[0]}. Remove it.`);
   if (command === 'check') return runCheck(rest, v.json);
   if (command === 'import') return runImport(rest, v);
-  if (command && rest.length > 1) throw new Misuse(`write one name after "ddc ${command}".`);
+  if (command && rest.length > 1) throw new Misuse(`write one name after "saydraw ${command}".`);
   if (!command && rest.length && !/[./\\]/.test(first) && !fs.existsSync(first)) throw new Misuse(`"${first}" is not a command.${suggest(first, COMMANDS)}`);
   return command === 'example' ? runExample(rest[0]) : command === 'styles' ? runStyles(rest[0]) : command === 'help' ? runHelp(rest[0]) : runDraw([first, ...rest], v);
 }
@@ -226,11 +226,11 @@ const argv = process.argv.slice(2);
 try { process.exitCode = await main(argv); } catch (e) {
   const json = argv.includes('--json');
   if (e instanceof NoPngPackage) e = new Misuse(e.message);
-  if (e instanceof Misuse) { if (json) say(JSON.stringify({ ok: false, error: e.message, help: e.help }, null, 2)); else console.error(`ddc: ${e.message}\nMore help: ${e.help}`); process.exitCode = 2; }
+  if (e instanceof Misuse) { if (json) say(JSON.stringify({ ok: false, error: e.message, help: e.help }, null, 2)); else console.error(`saydraw: ${e.message}\nMore help: ${e.help}`); process.exitCode = 2; }
   else { // A fault in this program. An author must not look for it in the text.
     const lines = (e instanceof Error && e.stack || String(e)).split('\n'), detail = [lines[0], ...lines.filter(l => /^\s+at /.test(l)).slice(0, 3).map(l => l.trim().replace(/\(?file:.*\//, '('))].join(' ');
-    const error = 'the program has a fault. It is not an error in your text. To continue now, try a different order of the lines, or a smaller diagram.', help = 'https://github.com/ThomasRohde/ddc/issues';
-    if (json) say(JSON.stringify({ ok: false, fault: true, error, detail, help }, null, 2)); else console.error(`ddc: ${error}\nReport it, with your text and these words: ${help}\n  ddc ${VERSION}, ${detail}`);
+    const error = 'the program has a fault. It is not an error in your text. To continue now, try a different order of the lines, or a smaller diagram.', help = 'https://github.com/ThomasRohde/saydraw/issues';
+    if (json) say(JSON.stringify({ ok: false, fault: true, error, detail, help }, null, 2)); else console.error(`saydraw: ${error}\nReport it, with your text and these words: ${help}\n  saydraw ${VERSION}, ${detail}`);
     process.exitCode = 4;
   }
 }

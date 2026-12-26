@@ -138,7 +138,7 @@ export function makeStyle(choice: Taste | string): Made {
   const face = t.face ? { css: `'${t.face}', system-ui, sans-serif`, office: t.face, em: 0.62, web: '' } : t.font && FONT[t.font];
   if (face) {
     s.fonts = { title: face.css, sans: face.css, mono: face.css }; s.officeFonts = { title: face.office, sans: face.office, mono: face.office }; s.em = { title: face.em, sans: face.em, mono: face.em };
-    s.webFonts = face.web && `https://fonts.googleapis.com/css2?family=${face.web}&display=swap`; if (t.face) notes.push(`ddc does not have the font ${t.face}. A reader sees it only if it is on their computer.`);
+    s.webFonts = face.web && `https://fonts.googleapis.com/css2?family=${face.web}&display=swap`; if (t.face) notes.push(`saydraw does not have the font ${t.face}. A reader sees it only if it is on their computer.`);
     // Small texts in a usual font can be a little larger than in a font for code. A written font has small letters, so all its texts are larger.
     const grow = t.font === 'hand' ? 1.22 : t.font === 'mono' ? 1 : 1.06; s.text = each(s.text, (x, k) => ({ size: Math.round((k === 'title' && base.fonts.title.includes('Instrument') ? 27 : x.size) * (k === 'title' ? 1 : grow) * 2) / 2, tracking: k === 'title' || k === 'figure' ? x.tracking : 0 })) as Style['text'];
   }

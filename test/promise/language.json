@@ -671,6 +671,104 @@
     }
    ]
   },
+  "graph": {
+   "stmts": [
+    {
+     "p": "group id text",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "box id text text? [icon:word] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "input id text text? [icon:word] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "service id text text? [icon:word] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "store id text text? [icon:word] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "external id text text? [icon:word] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "security id text text? [icon:word] {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "decision id text text? {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    },
+    {
+     "p": "terminal id text text? {focal}",
+     "in": [
+      "",
+      "group"
+     ]
+    }
+   ],
+   "link": "[text] {weak strong both line focal}",
+   "hints": true,
+   "full": [
+    "group"
+   ],
+   "focal": 2,
+   "links": 100,
+   "label": 240,
+   "limits": [
+    {
+     "of": [
+      "box",
+      "input",
+      "service",
+      "store",
+      "external",
+      "security",
+      "decision",
+      "terminal"
+     ],
+     "min": 1,
+     "max": 60
+    },
+    {
+     "of": [
+      "group"
+     ],
+     "min": 0,
+     "max": 14
+    }
+   ]
+  },
   "flowchart": {
    "stmts": [
     {
@@ -1118,14 +1216,14 @@
    "link": "extends|implements|owns|has|uses|knows [text] [from:text] [to:text]",
    "hints": true,
    "focal": 1,
-   "links": 18,
-   "label": 14,
+   "links": 48,
+   "label": 48,
    "each": {
-    "class field": 9,
-    "class method": 9,
-    "abstract field": 9,
-    "abstract method": 9,
-    "interface method": 9
+    "class field": 20,
+    "class method": 24,
+    "abstract field": 20,
+    "abstract method": 24,
+    "interface method": 24
    },
    "limits": [
     {
@@ -1134,8 +1232,8 @@
       "abstract",
       "interface"
      ],
-     "min": 2,
-     "max": 12
+     "min": 1,
+     "max": 36
     }
    ]
   },
@@ -1333,38 +1431,100 @@
     {
      "p": "alt text",
      "in": [
-      ""
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
      ]
     },
     {
      "p": "else text",
      "in": [
-      ""
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
      ]
     },
     {
      "p": "opt text",
      "in": [
-      ""
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
      ]
     },
     {
      "p": "loop text",
      "in": [
-      ""
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
+     ]
+    },
+    {
+     "p": "par text",
+     "in": [
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
+     ]
+    },
+    {
+     "p": "and text",
+     "in": [
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
+     ]
+    },
+    {
+     "p": "note refs text",
+     "in": [
+      "",
+      "alt",
+      "else",
+      "opt",
+      "loop",
+      "par",
+      "and"
      ]
     }
    ],
-   "link": "text {async focal return}",
+   "link": "[text] {async focal return}",
    "full": [
     "alt",
     "else",
     "opt",
-    "loop"
+    "loop",
+    "par",
+    "and"
    ],
    "focal": 2,
-   "links": 24,
-   "label": 28,
+   "links": 60,
+   "label": 240,
    "limits": [
     {
      "of": [
@@ -1375,7 +1535,14 @@
       "security"
      ],
      "min": 2,
-     "max": 8
+     "max": 12
+    },
+    {
+     "of": [
+      "note"
+     ],
+     "min": 0,
+     "max": 20
     }
    ]
   },

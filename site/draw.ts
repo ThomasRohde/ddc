@@ -1,8 +1,8 @@
 import { check, compile, fromMermaid, type Problem } from '../src/index.ts';
 
-export type Drawing = { svg: string; error?: undefined; warning?: Problem; /** The ddc text, if the reader wrote Mermaid. */ text?: string } | { svg?: undefined; error: Problem };
+export type Drawing = { svg: string; error?: undefined; warning?: Problem; /** The Saydraw text, if the reader wrote Mermaid. */ text?: string } | { svg?: undefined; error: Problem };
 
-/** The first word of a Mermaid diagram. In ddc a title in quotes comes after the type, so `graph TD` is Mermaid. */
+/** The first word of a Mermaid diagram. In Saydraw a title in quotes comes after the type, so `graph TD` is Mermaid. */
 const MERMAID = /^\s*(?:---\n[^]*?\n---\s*\n)?(?:\s*%%[^\n]*\n)*\s*(?:(?:flowchart|graph)(?:\s+(?:TD|TB|BT|RL|LR)\b|\s*(?:;|\n))|(?:sequenceDiagram|stateDiagram(?:-v2)?|classDiagram(?:-v2)?|erDiagram|quadrantChart|gitGraph|pie\s+(?:showData|title))\b|(?:mindmap|gantt|pie)[ \t]*\n)/;
 
 /** Draws a text for the page. The page loads the fonts itself and gives the drawing its size. */

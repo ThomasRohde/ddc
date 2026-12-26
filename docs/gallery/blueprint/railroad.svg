@@ -1,5 +1,5 @@
 <svg viewBox="0 0 644 284" width="644" height="284" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="railroad-title railroad-desc">
-<title id="railroad-title">An arrow in ddc</title>
+<title id="railroad-title">An arrow in saydraw</title>
 <desc id="railroad-desc">The words of an arrow line in an architecture diagram. The label is in quotation marks.</desc>
 <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><pattern id="railroad-bg" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 16,0 V 80 M 32,0 V 80 M 48,0 V 80 M 64,0 V 80 M 0,16 H 80 M 0,32 H 80 M 0,48 H 80 M 0,64 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.05" stroke-width="1"/><path d="M 0,0 V 80 M 0,0 H 80" fill="none" stroke="#f2f7fd" stroke-opacity="0.12" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="#173a63"/>

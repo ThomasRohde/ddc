@@ -13,16 +13,16 @@ const { values: o } = parseArgs({ options: {
 const fail = (m: string): never => { console.error(m); process.exit(2); };
 if (!o.original || !fs.existsSync(path.join(o.original, '.claude-plugin/plugin.json'))) fail('Give --original <folder>: a clone of https://github.com/cathrynlavery/diagram-design');
 if (!o['max-usd'] && !o['dry-run']) fail('Give --max-usd <amount>: the run stops when the sum of the API prices reaches it.');
-const built = path.join(here, '../dist/ddc.mjs'); if (!fs.existsSync(built)) fail('Run `npm run build` first.');
+const built = path.join(here, '../dist/saydraw.mjs'); if (!fs.existsSync(built)) fail('Run `npm run build` first.');
 
 const out = path.resolve(o.out), original = path.resolve(o.original!), bin = path.join(out, 'bin'), only = o.only?.split(',');
 fs.mkdirSync(bin, { recursive: true });
-fs.copyFileSync(built, path.join(bin, 'ddc.mjs'));
-fs.writeFileSync(path.join(bin, 'ddc'), `#!/bin/sh\nexec node "$(dirname "$0")/ddc.mjs" "$@"\n`, { mode: 0o755 });
-fs.writeFileSync(path.join(bin, 'ddc.cmd'), `@node "%~dp0ddc.mjs" %*\r\n`);
+fs.copyFileSync(built, path.join(bin, 'saydraw.mjs'));
+fs.writeFileSync(path.join(bin, 'saydraw'), `#!/bin/sh\nexec node "$(dirname "$0")/saydraw.mjs" "$@"\n`, { mode: 0o755 });
+fs.writeFileSync(path.join(bin, 'saydraw.cmd'), `@node "%~dp0saydraw.mjs" %*\r\n`);
 
 const rules = 'Put all your files in the current folder. The finished diagram must be out.html in this folder. Nobody can answer a question during this work. When you are done, reply in at most 3 sentences.';
-const tool = { original: 'Use the diagram-design:diagram-design skill, and follow it.', ddc: 'To draw a diagram, run `ddc help` and follow the steps.' };
+const tool = { original: 'Use the diagram-design:diagram-design skill, and follow it.', ddc: 'To draw a diagram, run `saydraw help` and follow the steps.' };
 
 function claude(cwd: string, prompt: string, side: Run['side']) {
   const args = ['-p', '--model', o.model, '--effort', o.effort, '--output-format', 'stream-json', '--verbose', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',

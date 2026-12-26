@@ -1,17 +1,17 @@
 <div align="center">
 
-# ddc
+# Saydraw
 
 **Write what a diagram means. Get a drawing that you can show.**
 
-100 types of diagrams and charts, from a short text to SVG, HTML, PNG or PowerPoint shapes that you can edit.<br>
+101 types of diagrams and charts, from a short text to SVG, HTML, PNG or PowerPoint shapes that you can edit.<br>
 For people and for AI agents.
 
-[![npm](https://img.shields.io/npm/v/diagram-design-compiler?label=npm&color=bf4520)](https://www.npmjs.com/package/diagram-design-compiler)
-[![Tests](https://img.shields.io/github/actions/workflow/status/ThomasRohde/ddc/test.yml?branch=main&label=tests)](https://github.com/ThomasRohde/ddc/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/saydraw?label=npm&color=bf4520)](https://www.npmjs.com/package/saydraw)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ThomasRohde/saydraw/test.yml?branch=main&label=tests)](https://github.com/ThomasRohde/saydraw/actions/workflows/test.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
 
-**[Try it in your browser](https://thomasrohde.github.io/ddc/)** · [Gallery](https://thomasrohde.github.io/ddc/gallery/) · [Language](docs/REFERENCE.md) · [Styles](docs/STYLES.md)
+**[Try it in your browser](https://thomasrohde.github.io/saydraw/)** · [Gallery](https://thomasrohde.github.io/saydraw/gallery/) · [Language](docs/REFERENCE.md) · [Styles](docs/STYLES.md)
 
 <img src="docs/hero/demo.gif" width="900" alt="A person types a text of 14 lines. An architecture diagram grows below it, and then changes its look five times, while the text stays the same.">
 
@@ -22,7 +22,7 @@ For people and for AI agents.
 **With an agent** (Claude Code, Codex, Cursor, Copilot, Gemini CLI and others):
 
 ```sh
-npx skills add ThomasRohde/ddc
+npx skills add ThomasRohde/saydraw
 ```
 
 Then ask for a diagram in your own words: *"Draw how an order goes from the web shop to the warehouse, as a slide that I can edit."* Claude Code can also install it [as a plugin](#use-with-an-agent).
@@ -30,16 +30,18 @@ Then ask for a diagram in your own words: *"Draw how an order goes from the web 
 **In a terminal**, with [Node](https://nodejs.org) 20 or later:
 
 ```sh
-npm install -g diagram-design-compiler
-ddc example architecture > payments.dd
-ddc payments.dd
+npm install -g saydraw
+saydraw example architecture > payments.dd
+saydraw payments.dd
 ```
 
 The second line writes an example file, so that you have something to change. The third line writes `payments.svg`.
 
-Do not write `npx ddc`: on npm, the name `ddc` is a different package. Without an installation, write `npx diagram-design-compiler` in place of `ddc`.
+Without an installation, write `npx saydraw` in place of `saydraw`.
 
-## Why ddc
+Before version 1.3, this project had the name ddc, and its package was `diagram-design-compiler`. The command `ddc`, blocks with the word `ddc` and `.dd` files still work.
+
+## Why Saydraw
 
 - **You write the meaning, not the look.** The text has no colours, sizes or positions. It says which part is most important, and the drawing shows it.
 - **One text, many looks.** A [style](docs/STYLES.md) is a separate file. Five are built in, and ten lines of JSON give you the colours of your company.
@@ -70,7 +72,7 @@ Click a drawing to see its text. The [gallery](docs/gallery/README.md) has all t
 
 ## The text
 
-```ddc
+```saydraw
 architecture "Payments"
 about "A web client pays through one service."
 
@@ -85,9 +87,9 @@ pay -> db "WRITE"
 ![A web client pays through one service.](docs/payments.svg)
 
 ```sh
-ddc payments.dd -o payments.html --style blueprint
-ddc payments.dd -o payments.pptx --style signal
-ddc check payments.dd
+saydraw payments.dd -o payments.html --style blueprint
+saydraw payments.dd -o payments.pptx --style signal
+saydraw check payments.dd
 ```
 
 An error has a file name, a line number and a correction that a person or an agent can make:
@@ -98,16 +100,16 @@ orders.dd:10: these arrows make a loop: queue -> worker -> queue (lines 9, 10). 
 
 The exit code is 0 for a correct diagram, 1 for an error in the diagram, 2 for wrong use, 3 for a correct text that this version cannot draw, and 4 for a fault in the program itself.
 
-`dist/ddc.mjs` in the package is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node.
+`dist/saydraw.mjs` in the package is the full command in one file. It has the language, the help, the examples and the styles in it. You can copy it to a computer that has only Node.
 
 ## Use in a Markdown file
 
-Write the text of a diagram in a Markdown file, and `ddc README.md` puts the drawing below it. Run it again after a change. The Payments drawing [above](#the-text) is made in this way.
+Write the text of a diagram in a Markdown file, and `saydraw README.md` puts the drawing below it. Run it again after a change. The Payments drawing [above](#the-text) is made in this way.
 
-Use a fence that starts with ` ```ddc ` if the reader must see the text, or a comment if the reader must see only the drawing:
+Use a fence that starts with ` ```saydraw ` if the reader must see the text, or a comment if the reader must see only the drawing:
 
 ```markdown
-<!-- ddc
+<!-- saydraw
 sequence "Login"
 about "A user signs in."
 
@@ -119,27 +121,27 @@ app -> user "Session" return
 -->
 ```
 
-The drawing is an SVG file with its fonts in it, so it looks the same on GitHub as on your computer. `ddc help markdown` tells more.
+The drawing is an SVG file with its fonts in it, so it looks the same on GitHub as on your computer. `saydraw help markdown` tells more.
 
 ## Use your Mermaid diagrams, in your own style
 
-`ddc` reads Mermaid. It draws a file as it is, or gives you the text so that you can say more with it:
+`saydraw` reads Mermaid. It draws a file as it is, or gives you the text so that you can say more with it:
 
 ```sh
-ddc orders.mmd                                      # draws a Mermaid file
-ddc import README.md -o diagrams                    # changes each Mermaid diagram of a file into a ddc text
-ddc orders.mmd --style "#005f73 round dark large"   # a style from a colour and a few words
+saydraw orders.mmd                                      # draws a Mermaid file
+saydraw import README.md -o diagrams                    # changes each Mermaid diagram of a file into a Saydraw text
+saydraw orders.mmd --style "#005f73 round dark large"   # a style from a colour and a few words
 ```
 
-We tried it with 584 real diagrams from the README files of npm packages. [See them all](https://thomasrohde.github.io/ddc/real/), also the ones with a problem, and [read the method](test/real/README.md). [All the words for a style](docs/STYLES.md#write-your-taste) are in the style guide.
+We tried it with 584 real diagrams from the README files of npm packages. [See them all](https://thomasrohde.github.io/saydraw/real/), also the ones with a problem, and [read the method](test/real/README.md). [All the words for a style](docs/STYLES.md#write-your-taste) are in the style guide.
 
 ## Draw many files
 
 ```sh
-ddc docs                          # all .dd files and Markdown files in the folder
-ddc a.dd b.dd -o drawings -f png  # in a different folder, as pictures
-ddc docs --watch                  # again, each time that you save a file
-ddc check docs                    # only finds the errors
+saydraw docs                          # all .dd files and Markdown files in the folder
+saydraw a.dd b.dd -o drawings -f png  # in a different folder, as pictures
+saydraw docs --watch                  # again, each time that you save a file
+saydraw check docs                    # only finds the errors
 ```
 
 A PNG picture needs one more package: `npm install -g @resvg/resvg-js`. All other formats work without it.
@@ -159,7 +161,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ThomasRohde/ddc@main
+      - uses: ThomasRohde/saydraw@main
         with:
           files: docs
 ```
@@ -168,28 +170,28 @@ jobs:
 
 ## Use with an agent
 
-`npx skills add ThomasRohde/ddc` puts a short [skill](skills/ddc/SKILL.md) in the agents that you select. For Claude Code, you can also install it as a plugin:
+`npx skills add ThomasRohde/saydraw` puts a short [skill](skills/saydraw/SKILL.md) in the agents that you select. For Claude Code, you can also install it as a plugin:
 
 ```text
-/plugin install ddc --marketplace ThomasRohde/ddc
+/plugin install saydraw --marketplace ThomasRohde/saydraw
 ```
 
 The agent needs Node, and gets the program with `npx`. For an agent without skills, install the command and give the agent this instruction:
 
-> To draw a diagram, run `ddc help` and follow the steps.
+> To draw a diagram, run `saydraw help` and follow the steps.
 
 The help has levels, so that the agent reads only what it needs:
 
 | Command | Shows |
 | --- | --- |
-| `ddc help` | The steps, the commands and the options |
-| `ddc help types` | One line for each diagram type |
-| `ddc help sequence` | The lines, the limits and an example of one type |
-| `ddc example sequence` | Only the example, to start a file |
-| `ddc help language`, `icons`, `styles`, `markdown`, `json` | More about one subject |
-| `ddc help all` | All the pages. This is long. |
+| `saydraw help` | The steps, the commands and the options |
+| `saydraw help types` | One line for each diagram type |
+| `saydraw help sequence` | The lines, the limits and an example of one type |
+| `saydraw example sequence` | Only the example, to start a file |
+| `saydraw help language`, `icons`, `styles`, `markdown`, `json` | More about one subject |
+| `saydraw help all` | All the pages. This is long. |
 
-Each error names the help page that applies. `--json` gives the result as one JSON object, and `ddc help json` describes it.
+Each error names the help page that applies. `--json` gives the result as one JSON object, and `saydraw help json` describes it.
 
 ## Edit a diagram in PowerPoint
 
@@ -212,7 +214,7 @@ PowerPoint has its own rules for connectors, so some details are different from 
 From TypeScript or JavaScript:
 
 ```ts
-import { compile } from 'diagram-design-compiler';
+import { compile } from 'saydraw';
 
 const text = 'architecture "Payments"\n...'; // the text of a diagram
 const result = compile(text, { style: 'signal' });
@@ -222,7 +224,7 @@ else console.log(result.errors); // [{ line, msg }]
 
 `style` can also be a small change, as in a [style file](docs/STYLES.md): `{ extends: 'signal', palette: { accent: '#005f73' } }`.
 
-Two more functions need Node and do not work in a browser. `embedFonts(result.svg).text` from `diagram-design-compiler/fonts` puts the fonts in the drawing. `await toPng(result.svg)` from `diagram-design-compiler/png` makes a picture, if `@resvg/resvg-js` is installed.
+Two more functions need Node and do not work in a browser. `embedFonts(result.svg).text` from `saydraw/fonts` puts the fonts in the drawing. `await toPng(result.svg)` from `saydraw/png` makes a picture, if `@resvg/resvg-js` is installed.
 
 ## Types
 
@@ -283,19 +285,19 @@ Charts can also have marks that say what the reader must see: `growth` (an arrow
 
 ## Benchmark against diagram-design
 
-Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `ddc`. `ddc` costs about a quarter as much and takes about a third of the time for a new diagram.
+Claude Opus 5.6 made the same diagrams with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill and with `saydraw`. `saydraw` costs about a quarter as much and takes about a third of the time for a new diagram.
 
-The test has 55 requests: one for each of the 54 types of diagram-design, and one for the streamgraph. Each request was drawn 3 times on each side, with `ddc` at [commit 72cf383](https://github.com/ThomasRohde/ddc/commit/72cf383). All 330 runs made a drawing.
+The test has 55 requests: one for each of the 54 types of diagram-design, and one for the streamgraph. Each request was drawn 3 times on each side, with `saydraw` at [commit 72cf383](https://github.com/ThomasRohde/saydraw/commit/72cf383). All 330 runs made a drawing.
 
-| Median for a new diagram | diagram-design | ddc |
+| Median for a new diagram | diagram-design | Saydraw |
 | --- | --- | --- |
 | API price | $0.55 | $0.15 |
 | Time | 56 s | 20 s |
 | Output tokens | 5,780 | 1,103 |
 
-For a change to a diagram, the difference is smaller. An earlier test had 7 changes, with `ddc` at [commit 7cbf32b](https://github.com/ThomasRohde/ddc/commit/7cbf32b):
+For a change to a diagram, the difference is smaller. An earlier test had 7 changes, with `saydraw` at [commit 7cbf32b](https://github.com/ThomasRohde/saydraw/commit/7cbf32b):
 
-| Median for a change | diagram-design | ddc |
+| Median for a change | diagram-design | Saydraw |
 | --- | --- | --- |
 | API price | $0.34 | $0.19 |
 | Time | 30 s | 23 s |
@@ -304,7 +306,7 @@ This benchmark does not compare how good the drawings look. The [method, its lim
 
 ### Can an agent write the language?
 
-Twelve new agents (Claude Sonnet) each got only the command `ddc` and a list of diagrams to make: 74 texts, one for each type. With version 0.5.0, 73 of the 74 texts were correct at the first try, and all 74 after one correction. With version 0.4.0, 67 were correct at the first try. This test tells only that the text is correct, not that the drawing is good.
+Twelve new agents (Claude Sonnet) each got only the command `saydraw` and a list of diagrams to make: 74 texts, one for each type. With version 0.5.0, 73 of the 74 texts were correct at the first try, and all 74 after one correction. With version 0.4.0, 67 were correct at the first try. This test tells only that the text is correct, not that the drawing is good.
 
 ## What stays the same
 
@@ -313,7 +315,7 @@ From version 1.0.0, a correct text stays correct in all versions 1.x. The option
 ## Limits of this version
 
 - The fonts of the built-in styles come from Google Fonts. An SVG contains them only if you use `--embed-fonts`. If the reader does not have the fonts, the text has a different look, but it still has sufficient space. An HTML page loads them, unless you use `--no-web-fonts`.
-- More than 9 nodes, or many arrows, give a warning: such a drawing is correct, but slower to read. There is an error only when the drawing becomes difficult to read, for example above 16 nodes. `ddc help <type>` shows both numbers.
+- More than 9 nodes, or many arrows, give a warning: such a drawing is correct, but slower to read. There is an error only when the drawing becomes difficult to read, for example above 16 nodes. `saydraw help <type>` shows both numbers.
 - `axonometric-plan` uses real heights. If something high hides a room, the program looks from a different corner. If each view hides something, it gives a warning.
 
 Some limits stay, because a larger drawing does not read well:
@@ -329,7 +331,7 @@ You need Node 22.18 or later:
 ```sh
 npm install
 npm run build
-node dist/ddc.mjs examples/architecture.dd -o architecture.svg
+node dist/saydraw.mjs examples/architecture.dd -o architecture.svg
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to help, and [CLAUDE.md](CLAUDE.md) for the structure, the steps to add a diagram type and the steps to make a release.

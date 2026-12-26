@@ -1,7 +1,7 @@
 file-tree "Where to add a diagram type"
 about "Four files change, and two are new."
 
-folder "ddc"
+folder "saydraw"
   folder "src"
     folder "language"
       file "grammar.ts" "The words of the language" changed

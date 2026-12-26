@@ -8,7 +8,7 @@ import { embedFonts, fontFiles } from './fonts.ts';
 
 const NAME = '@resvg/resvg-js';
 type Resvg = { Resvg: new (svg: string, options: object) => { render(): { asPng(): Uint8Array } } };
-export class NoPngPackage extends Error { constructor() { super(`a PNG file needs the package ${NAME}. Install it: npm install ${NAME} (or npm install -g ${NAME}, if ddc is installed with -g). SVG, HTML and PowerPoint do not need it.`); } }
+export class NoPngPackage extends Error { constructor() { super(`a PNG file needs the package ${NAME}. Install it: npm install ${NAME} (or npm install -g ${NAME}, if saydraw is installed with -g). SVG, HTML and PowerPoint do not need it.`); } }
 
 /** The package can be near this program, or in the project of the user. */
 async function load(): Promise<Resvg> {
@@ -19,7 +19,7 @@ async function load(): Promise<Resvg> {
   throw new NoPngPackage();
 }
 
-/** Names this program in the file, so that it later knows its own pictures. The bytes at the end are the check value of the block. */
+/** Names this program in the file, so that it later knows its own pictures. It is the first name of the program: older pictures have it too. The bytes at the end are the check value of the block. */
 const MARK = Buffer.from('tEXtSoftware\0ddc'), crc = MARK.reduce((c, b) => { c ^= b; for (let k = 0; k < 8; k++) c = c & 1 ? c >>> 1 ^ 0xedb88320 : c >>> 1; return c; }, -1) ^ -1;
 /** True if this program made the picture. */
 export const isOwnPng = (b: Buffer) => b.subarray(37, 37 + MARK.length).equals(MARK);
@@ -27,7 +27,7 @@ const sign = (png: Uint8Array) => { const block = Buffer.alloc(8 + MARK.length);
 
 /** The bytes of a PNG file. `scale` is the number of pixels for each unit of the drawing. */
 export async function toPng(svg: string, scale = 2): Promise<Uint8Array> {
-  const { Resvg } = await load(), { missing, letters } = embedFonts(svg), dir = mkdtempSync(path.join(tmpdir(), 'ddc-fonts-'));
+  const { Resvg } = await load(), { missing, letters } = embedFonts(svg), dir = mkdtempSync(path.join(tmpdir(), 'saydraw-fonts-'));
   // The fonts of the computer are used only if the drawing needs them, because they are different on each computer.
   try { const fonts = fontFiles().map((b, i) => { const f = path.join(dir, `${i}.ttf`); writeFileSync(f, b); return f; });
     return sign(new Resvg(svg, { fitTo: { mode: 'zoom', value: scale }, font: { fontFiles: fonts, loadSystemFonts: missing.length + letters.length > 0, defaultFontFamily: 'Geist' } }).render().asPng());

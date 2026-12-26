@@ -1,12 +1,12 @@
 {
-  "name": "ddc",
+  "name": "saydraw",
   "description": "Diagrams and charts from a short text",
   "owner": { "name": "Thomas Rohde" },
   "plugins": [
     {
-      "name": "ddc",
+      "name": "saydraw",
       "source": "./",
-      "description": "Draws 100 types of diagrams and charts from a short text, as SVG, HTML, PNG or editable PowerPoint."
+      "description": "Draws 101 types of diagrams and charts from a short text, as SVG, HTML, PNG or editable PowerPoint."
     }
   ]
 }

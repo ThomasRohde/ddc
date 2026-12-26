@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 {{early}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ddc: diagrams from a short text file</title>
-<meta name="description" content="ddc makes a diagram from a short text file, as SVG, HTML or editable PowerPoint. The same text always gives the same drawing. Try it on this page.">
+<title>Saydraw: diagrams from a short text file</title>
+<meta name="description" content="Saydraw makes a diagram from a short text file, as SVG, HTML or editable PowerPoint. The same text always gives the same drawing. Try it on this page.">
 <link rel="canonical" href="{{address}}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{address}}">
-<meta property="og:title" content="ddc: diagrams from a short text file">
+<meta property="og:title" content="Saydraw: diagrams from a short text file">
 <meta property="og:description" content="Write what it means. Get the diagram. For people and AI agents.">
 <meta property="og:image" content="{{address}}preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ddc: a short text on the left, and its diagram on the right">
+<meta property="og:image:alt" content="Saydraw: a short text on the left, and its diagram on the right">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 {{fonts}}
@@ -24,20 +24,20 @@
 <body>
 <header class="field top" id="top">
 <nav class="wrap" aria-label="Main">
-<a class="name" href="#top">ddc</a>
-<div><a href="gallery/" data-keep-style>Gallery</a><a href="real/" data-keep-style>Real diagrams</a><a class="extra" href="#agents">For agents</a><a class="extra" href="#cost">Benchmark</a><a class="out" href="https://github.com/ThomasRohde/ddc">GitHub</a></div>
+<a class="name" href="#top">Saydraw</a>
+<div><a href="gallery/" data-keep-style>Gallery</a><a href="real/" data-keep-style>Real diagrams</a><a class="extra" href="#agents">For agents</a><a class="extra" href="#cost">Benchmark</a><a class="out" href="https://github.com/ThomasRohde/saydraw">GitHub</a></div>
 </nav>
 <div class="wrap hero">
 <h1>Write what it means.<br>Get the diagram.</h1>
 <div>
-<p>ddc makes a diagram from a short text file. The same text always gives the same drawing. You can try it here: this is the real program.</p>
-<div class="install"><code id="command">npx diagram-design-compiler help</code><button id="copy" type="button" data-needs-script hidden>Copy</button></div>
+<p>Saydraw makes a diagram from a short text file. The same text always gives the same drawing. You can try it here: this is the real program.</p>
+<div class="install"><code id="command">npx saydraw help</code><button id="copy" type="button" data-needs-script hidden>Copy</button></div>
 </div>
 </div>
 </header>
 
 <main>
-<section class="band bench-band" aria-label="Try ddc">
+<section class="band bench-band" aria-label="Try Saydraw">
 <div class="wrap bench" id="bench">
 <div class="bar" data-needs-script hidden>
 <label for="example">Example <select id="example" autocomplete="off">{{options}}</select></label>
@@ -45,31 +45,31 @@
 </div>
 {{taste}}
 <div class="panes">
-<div class="pane text"><label for="source">The text, in ddc or in Mermaid. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
+<div class="pane text"><label for="source">The text, in Saydraw or in Mermaid. Change it.</label><textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off">
 {{source}}</textarea></div>
 <div class="pane picture"><div class="caption"><p>The drawing, <span id="style-name">in the {{firstStyle}} style</span></p><div class="save" role="group" aria-label="Save the drawing" data-needs-script hidden><span>Save as</span><button type="button" data-save="svg">SVG</button><button type="button" data-save="pptx">PowerPoint</button></div></div><div class="scroll" tabindex="0" role="group" aria-label="The drawing"><div class="drawing" id="stage">{{drawing}}</div></div></div>
 </div>
-<div class="bar status" data-needs-script hidden><output id="status" for="source">The text is correct.</output><button id="convert" type="button" hidden>Show the ddc text</button><button id="break" type="button">Make an error</button></div>
+<div class="bar status" data-needs-script hidden><output id="status" for="source">The text is correct.</output><button id="convert" type="button" hidden>Show the Saydraw text</button><button id="break" type="button">Make an error</button></div>
 </div>
 </section>
 
 <section class="band tastes" id="taste">
 <div class="wrap">
-<div class="head"><h2>One text, your taste</h2><p class="muted">Write a colour and a few words. ddc makes a complete style from them for all {{typeCount}} types, and corrects a colour that is not clear. Select one, and this page wears it too.</p></div>
+<div class="head"><h2>One text, your taste</h2><p class="muted">Write a colour and a few words. Saydraw makes a complete style from them for all {{typeCount}} types, and corrects a colour that is not clear. Select one, and this page wears it too.</p></div>
 <div class="tiles wide">{{tastes}}</div>
 </div>
 </section>
 
 <section class="band two" id="real">
 <div class="wrap">
-<div><h2>Tried with {{realCount}} real diagrams</h2><p class="muted lead">People wrote these in Mermaid for the README files of {{realPackages}} npm packages. ddc reads Mermaid, so you can also try your own: put it in the editor above. Each problem is on the page, for both programs. <a href="real/" data-keep-style>See them all, drawn in your browser</a></p></div>
+<div><h2>Tried with {{realCount}} real diagrams</h2><p class="muted lead">People wrote these in Mermaid for the README files of {{realPackages}} npm packages. Saydraw reads Mermaid, so you can also try your own: put it in the editor above. Each problem is on the page, for both programs. <a href="real/" data-keep-style>See them all, drawn in your browser</a></p></div>
 {{results}}
 </div>
 </section>
 
 <section class="band points">
 <div class="wrap">
-<div><h2>The text has no colours</h2><p class="muted">It also has no sizes and no positions. The text says what each part is and how the parts connect. A separate style controls the look, and you can <a href="https://github.com/ThomasRohde/ddc/blob/main/docs/STYLES.md">make your own</a>.</p></div>
+<div><h2>The text has no colours</h2><p class="muted">It also has no sizes and no positions. The text says what each part is and how the parts connect. A separate style controls the look, and you can <a href="https://github.com/ThomasRohde/saydraw/blob/main/docs/STYLES.md">make your own</a>.</p></div>
 <div><h2>An error tells you the correction</h2><p class="muted">Each error has a line number and says what to do next. A person can correct it, and an agent can too. The program does not change your text silently.</p></div>
 <div><h2>PowerPoint gets real shapes</h2><p class="muted">Write SVG, HTML or .pptx. In PowerPoint, each node is a shape that you can edit. Move a node, and its arrows follow.</p></div>
 </div>
@@ -84,21 +84,21 @@
 
 <section class="band two" id="agents">
 <div class="wrap">
-<div><h2>Your agent needs one sentence</h2><p class="muted lead">Install the command, and give the agent this instruction. The help has levels, so the agent reads only the pages that it needs.</p><p class="field say">To draw a diagram, run <span class="mono">ddc help</span> and follow the steps.</p></div>
-<pre class="shell" tabindex="0">$ npm install -g diagram-design-compiler
-$ ddc help types
-$ ddc help sequence
-$ ddc example sequence &gt; login.dd
-$ ddc login.dd -o login.pptx --style signal</pre>
+<div><h2>Your agent needs one sentence</h2><p class="muted lead">Install the command, and give the agent this instruction. The help has levels, so the agent reads only the pages that it needs.</p><p class="field say">To draw a diagram, run <span class="mono">saydraw help</span> and follow the steps.</p></div>
+<pre class="shell" tabindex="0">$ npm install -g saydraw
+$ saydraw help types
+$ saydraw help sequence
+$ saydraw example sequence &gt; login.dd
+$ saydraw login.dd -o login.pptx --style signal</pre>
 </div>
 </section>
 
 <section class="band two cost" id="cost">
 <div class="wrap">
-<div><h2>A quarter of the price, a third of the time</h2><p class="muted lead">Claude made 55 diagrams with ddc, and the same 55 with the diagram-design skill. Each diagram was made 3 times on each side. <a href="https://github.com/ThomasRohde/ddc/blob/main/bench/README.md">Read the method and the results</a></p></div>
+<div><h2>A quarter of the price, a third of the time</h2><p class="muted lead">Claude made 55 diagrams with Saydraw, and the same 55 with the diagram-design skill. Each diagram was made 3 times on each side. <a href="https://github.com/ThomasRohde/saydraw/blob/main/bench/README.md">Read the method and the results</a></p></div>
 <div class="bars">
-<div><h3>API price of a new diagram, median</h3><dl><dt>ddc</dt><dd class="ours" style="--part:.2727">$0.15</dd><dt>diagram-design</dt><dd style="--part:1">$0.55</dd></dl></div>
-<div><h3>Time for a new diagram, median</h3><dl><dt>ddc</dt><dd class="ours" style="--part:.3571">20 s</dd><dt>diagram-design</dt><dd style="--part:1">56 s</dd></dl></div>
+<div><h3>API price of a new diagram, median</h3><dl><dt>Saydraw</dt><dd class="ours" style="--part:.2727">$0.15</dd><dt>diagram-design</dt><dd style="--part:1">$0.55</dd></dl></div>
+<div><h3>Time for a new diagram, median</h3><dl><dt>Saydraw</dt><dd class="ours" style="--part:.3571">20 s</dd><dt>diagram-design</dt><dd style="--part:1">56 s</dd></dl></div>
 </div>
 </div>
 </section>
