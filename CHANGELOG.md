@@ -1,5 +1,23 @@
 # Changes
 
+## 1.3.2
+
+This version corrects the faults that a test from the outside found.
+
+- **architecture, deployment and db-schema**: a long name of a zone, an administrative area, a network or a schema has more lines. Before, it went out of its box.
+- **transit-map**: a long name of a line does not touch the name of its first stop.
+- **treemap and marimekko**: a very small part shows `<0.1%`, and a part that is almost everything shows `99.7%`, not `100%`.
+- A text that a side of the drawing cuts now gives a warning.
+- **mindmap**: two branches are sufficient. A PlantUML or Mermaid source with one branch becomes a `tree`.
+- **`saydraw import file.md -o folder`** also works for a file with one diagram.
+- **PNG**: the help says that a PNG needs one more package, and how to install it. See `saydraw help output`.
+- **Styles**: a part of a style file with an unknown name or value gives a warning. A file with no JSON object gives a clear error.
+- **Files**: a file with letters that are not UTF-8 gives an error with the line. Before, these letters were lost, and in a Markdown file `saydraw` wrote the loss back to the file. UTF-16 of both kinds and the line ends of old Mac files work.
+- **More than one file**: `saydraw` finds a missing file, or one name for two drawings, before it writes the first drawing.
+- **Messages**: clear corrections for curly quotes and for numbers such as `1,000` and `1e3`. A typing error in a keyword does not give a second error about a missing item. `--format` can agree with the end of the name in `-o`.
+- **Import**: the hidden description has the names of the first parts. A note tells you that the numbers of messages and the marks for static and abstract are not in the result.
+- A file that is far over the limits is refused in less than a second.
+
 ## 1.3.1
 
 - **An easier first step on the website.** The editor starts with a small example in common words. A key below the text shows how to write a box, an arrow and the most important part.

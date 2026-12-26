@@ -2,13 +2,13 @@
 import { near, overlaps, snap, type Box, type LineRole, type Mark, type Pt } from '../scene.ts';
 import type { Model } from '../language/check.ts';
 import { lineHeight, textWidth, wrap, type Style } from '../style.ts';
-import { isFocal, labelBox, labelMark, labelSize, type LegendEntry } from './common.ts';
+import { isFocal, labelBox, labelMark, labelSize, textMark, type LegendEntry } from './common.ts';
 import { placeLabels } from './labels.ts';
 import { place, type Cells, type Problem } from './place.ts';
 import { crossings, ports, route, type Port } from './route.ts';
 import { word } from '../words.ts';
 
-export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The node becomes as high as the rows of its neighbours, so that the arrows are straight. */ tall?: boolean; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
+export type GraphNode = { id: string; w: number; h: number; group: number; lane?: number; /** Keep the own size of the node, in the middle or at the top of its cell. */ fit?: 'middle' | 'top'; /** The least size of its cell from left to right, for the title of its group. */ room?: number; /** The node becomes as high as the rows of its neighbours, so that the arrows are straight. */ tall?: boolean; /** The last column of a wide node, and if it is above all the others. */ to?: number; top?: boolean };
 export type GraphGroup = { parent: number; kind: string; title: string; /** The lines of a title that is wider than the group. */ lines?: string[]; /** All nodes are in this group, and an arrow cannot leave it. */ closed?: boolean };
 export type GraphEdge = { from: number; to: number; kind: 'forward' | 'back' | 'free'; label: string | null; weight: number; dashed: boolean; next?: boolean; /** The end is in the next column, in the same row, if there is space. */ after?: boolean; /** Two nodes that send each other an arrow can be above each other. */ detour?: boolean; /** One node has no other neighbour, so it can be above or below the other node. */ side?: boolean; /** The end can be in any direction from the start. */ loose?: boolean; /** The label is the answer to a question at the start. */ answer?: boolean; /** Places where the arrow can start and end. */ out?: (b: Box, other: Box) => Port[]; in?: (b: Box, other: Box) => Port[]; /** The texts at the start and at the end, such as a quantity. */ ends?: [string | null, string | null]; /** Space for the symbols at the start and at the end. */ heads?: [number, number]; /** The arrow starts or ends at the border of this group, and not at the node. The node is only for the position. */ rim?: [number | undefined, number | undefined] };
 export type Graph = { nodes: GraphNode[]; groups: GraphGroup[]; edges: GraphEdge[]; main: number[]; ranks: number[][]; lanes?: string[]; /** The end of an arrow is on the left, for example a table that others refer to. */ reversed?: boolean; /** The arrows go down, not to the right. */ down?: boolean; /** The column of each node, if the type gives it, and the smallest width of each column. */ cols?: number[]; widths?: number[]; /** All groups are as high as the drawing. */ even?: boolean; peerings: { a: number; b: number; label: string | null }[] };
@@ -21,11 +21,11 @@ const turn = (b: Box): Box => ({ x: b.y, y: b.x, w: b.h, h: b.w }), turnPt = (p:
 
 /** `g` always goes to the right here. If the drawing goes down, x and y change places after the arrows have their paths. */
 function geometry(g: Graph, cells: Cells, style: Style, extra: number): Frame {
-  const { col, row } = cells, n = g.nodes.length, last = col.map((c, i) => Math.max(c, g.nodes[i].to ?? 0)), C = Math.max(g.widths?.length ?? 0, ...last.map(c => c + 1)), grid = g.nodes.some(x => x.fit === 'middle') ? 8 : 4, h = snap(Math.max(...g.nodes.map(x => x.h)), grid), loops = g.edges.some(isLoop), header = snap(lineHeight(style, 'zone') + 18);
+  const { col, row } = cells, n = g.nodes.length, last = col.map((c, i) => Math.max(c, g.nodes[i].to ?? 0)), C = Math.max(g.widths?.length ?? 0, ...last.map(c => c + 1)), grid = g.nodes.some(x => x.fit === 'middle') ? 8 : 4, h = snap(Math.max(...g.nodes.map(x => Math.max(x.h, g.down ? x.room ?? 0 : 0))), grid), loops = g.edges.some(isLoop), header = snap(lineHeight(style, 'zone') + 18);
   // Rows. With lanes, each lane has one row or more.
   const laneOf = (r: number) => g.lanes ? Math.floor(r / 3) : 0;
   const rows = [...new Set(g.lanes ? [...row, ...g.lanes.map((_, l) => l * 3)].filter(r => row.includes(r) || !row.some(q => laneOf(q) === laneOf(r))) : row)].sort((a, b) => a - b), R = rows.length, ri = row.map(r => rows.indexOf(r));
-  const colW = Array.from({ length: C }, (_, c) => snap(Math.max(g.widths?.[c] ?? 0, ...g.nodes.filter((x, i) => col[i] === c && x.to === undefined).map(x => x.w)), grid)), size = (text: string) => labelBox(style, text)[g.down ? 'h' : 'w'];
+  const colW = Array.from({ length: C }, (_, c) => snap(Math.max(g.widths?.[c] ?? 0, ...g.nodes.filter((x, i) => col[i] === c && x.to === undefined).map(x => Math.max(x.w, g.down ? 0 : x.room ?? 0))), grid)), size = (text: string) => labelBox(style, text)[g.down ? 'h' : 'w'];
 
   // Tables in one row move down a little, so that the arrow between two neighbours is straight.
   const down = g.nodes.map(() => 0), tops = g.nodes.some(x => x.fit === 'top');
@@ -223,6 +223,17 @@ export function layoutPage(g: Graph, style: Style, size?: { w: number; h: number
   const others = [draw({ ...g, down: true }), ...(g.lanes ? [] : [draw(g, true)])], all = right ? [right, ...others] : others.some(p => form(p) < least / PW + 1) ? others : [draw(g), ...others];
   return all.reduce((a, b) => form(b) < form(a) ? b : a);
 }
+
+/** Draws, and gives more lines to each title that is wider than its group. A group is at least as wide as its widest node, or as the longest word of its title. */
+export function fitTitles<T extends Placed>(g: Graph, style: Style, draw: (g: Graph) => T): T {
+  const p = draw(g), long = g.groups.map((q, i) => !!q.title && textWidth(style, 'zone', q.title) > p.groups[i].w - 20); if (!long.some(Boolean)) return p;
+  const inside = (x: GraphNode, i: number) => { for (let k = x.group; k >= 0; k = g.groups[k].parent) if (k === i) return true; return false; };
+  g.groups.forEach((q, i) => { if (!long[i]) return; const mine = g.nodes.filter(x => inside(x, i)); q.lines = wrap(style, 'zone', q.title, Math.max(100, ...mine.map(x => x.w + 8)));
+    const most = Math.max(...q.lines.map(t => textWidth(style, 'zone', t))) - 8; if (mine.length && most > Math.max(...mine.map(x => x.w))) mine[0].room = Math.max(mine[0].room ?? 0, snap(most, 8)); });
+  return draw(g);
+}
+/** The title of a group, in the top left corner of its box. */
+export const titleMarks = (style: Style, q: GraphGroup, b: Box): Mark[] => (q.lines ?? [q.title]).map((t, k) => textMark('zone', t, b.x + 12, b.y + 8 + Math.round(lineHeight(style, 'zone') * (k + 0.8))));
 
 const role = (f: Set<string>): LineRole => f.has('return') ? 'return' : f.has('async') ? 'async' : f.has('manual') ? 'manual' : 'flow';
 /** The arrows of a type with the usual words `async`, `return` and `focal`, and their labels. */

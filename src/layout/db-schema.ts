@@ -2,7 +2,7 @@ import type { Item, Model } from '../language/check.ts';
 import { overlaps, snap, type Box, type BoxRole, type Mark } from '../scene.ts';
 import { lineHeight, textWidth, type Style } from '../style.ts';
 import { chip, chipWidth, items, labelMark, middle, textMark, within, type Drawing, type LegendEntry } from './common.ts';
-import { layoutGraph, type Graph, type GraphEdge } from './graph.ts';
+import { fitTitles, layoutGraph, titleMarks, type Graph, type GraphEdge } from './graph.ts';
 import type { Port } from './route.ts';
 import { word } from '../words.ts';
 
@@ -32,8 +32,8 @@ export function dbSchema(m: Model, style: Style): Drawing {
   for (const k of keys) edges.push({ from: k.from, to: k.to, kind: k.from === k.to || side(k) || reaches(k.from, k.to, edges) ? 'free' : 'back', after: side(k), label: k.c.flags.has('cascade') ? CASCADE : null, weight: k.c.flags.has('cascade') ? 2 : 1, dashed: false, out: ports(k.from, k.row), in: ports(k.to, k.toRow) });
   const g: Graph = { nodes: tables.map((t, i) => ({ id: t.id!, w: parts[i].w, h: parts[i].h, group: t.parent ? schemas.indexOf(t.parent) : -1, fit: 'top' })), groups: schemas.map(s => ({ parent: -1, kind: 'zone', title: s.args[0] })), edges, main: [], ranks: [], peerings: [], reversed: true };
 
-  const p = layoutGraph(g, style), marks: Mark[] = [];
-  schemas.forEach((s, i) => { const b = p.groups[i]; marks.push({ t: 'box', role: 'admin', box: b }, textMark('zone', s.args[0], b.x + 12, b.y + 8 + Math.round(lineHeight(style, 'zone') * 0.8))); });
+  const p = fitTitles(g, style, g => layoutGraph(g, style)), marks: Mark[] = [];
+  schemas.forEach((s, i) => { const b = p.groups[i]; marks.push({ t: 'box', role: 'admin', box: b }, ...titleMarks(style, g.groups[i], b)); });
   const deletes = (k: typeof keys[0]) => k.c.flags.has('cascade'), on = (b: Box): BoxRole[] => p.groups.some(q => within(b, q)) ? ['admin'] : [];
   keys.forEach((k, i) => marks.push({ t: 'line', role: 'flow', points: p.paths[i], hops: p.hops[i], arrow: true, focal: deletes(k) }));
   // A label without clear space is not drawn. Then the legend explains the colour.

@@ -8,7 +8,7 @@ import { embedFonts, fontFiles } from './fonts.ts';
 
 const NAME = '@resvg/resvg-js';
 type Resvg = { Resvg: new (svg: string, options: object) => { render(): { asPng(): Uint8Array } } };
-export class NoPngPackage extends Error { constructor() { super(`a PNG file needs the package ${NAME}. Install it: npm install ${NAME} (or npm install -g ${NAME}, if saydraw is installed with -g). SVG, HTML and PowerPoint do not need it.`); } }
+export class NoPngPackage extends Error { constructor() { super(`a PNG file needs the package ${NAME}. Install it: npm install ${NAME} (or npm install -g ${NAME}, if saydraw is installed with -g, and npx -p saydraw -p ${NAME} saydraw ... with npx). SVG, HTML and PowerPoint do not need it.`); } }
 
 /** The package can be near this program, or in the project of the user. */
 async function load(): Promise<Resvg> {

@@ -36,6 +36,8 @@ In `graph.ts`, arrows with the same `bundle` can share a line: these are the arr
 
 In `graph.ts`, a `tall` node becomes as high as the rows of its neighbours, so that the arrows are straight. A node with `side` on its only arrow can be above or below its neighbour.
 
+Draw a graph that has groups with names through `fitTitles`, and the names with `titleMarks`: a long name then has more lines. `outside` in `common.ts` finds the texts that a side of the drawing cuts, and `compile` gives a warning for them.
+
 `src/language/address.ts` reads the addresses of a `network`, and `cases.ts` finds the cases with no rule in a `decision-table`. `driver-tree`, `trace`, `value-stream`, `recipe`, `scorecard`, `forecast`, `cost-curve`, `issue-tree`, `risk-matrix`, `survey` and `pareto` calculate their numbers in the layout: the text has only the facts.
 
 `chart.ts` has the scale, the axis and the marks on a chart: `growthArrow` with `growthText`, and `bracket` for a difference. `extras` in `bar.ts` puts them on bars. The line `source` is `Model.source`, and `finish` in `common.ts` draws it.

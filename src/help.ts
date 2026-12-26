@@ -97,8 +97,8 @@ Commands:
 
 Options to draw:
   -o, --out <file>          .svg, .html (a page that also shows the title), .pptx (PowerPoint shapes
-                            that a person can edit) or .png. Use - to write SVG to the terminal.
-                            For more than one file, give a folder
+                            that a person can edit) or .png (needs one more package: see
+                            saydraw help output). - writes SVG to the terminal
   -f, --format <name>       svg, html, pptx or png, if you do not give an output file
   -s, --style <name>        a style name, a taste such as "#005f73 round dark" (saydraw help styles),
                             or a JSON file with a style
@@ -116,7 +116,7 @@ Use - as the file name to read from the terminal input.
 Exit codes: 0 correct, 1 errors in a diagram, 2 wrong use, 3 a correct text that this version cannot draw,
 4 a fault in the program, not in the text.
 
-Pages of help: types, <type>, language, icons, styles, import, markdown, json, all
+Pages of help: types, <type>, language, icons, styles, output, import, markdown, json, all
 `;
 
 const rows = (list: [string, string][], pad = '  ') => { const w = Math.max(...list.map(([a]) => a.length)) + 2; return list.map(([a, b]) => pad + a.padEnd(w) + b).join('\n'); };
@@ -204,7 +204,8 @@ Boxes: ${BOX_ROLES.join(', ')}
 Lines: ${LINE_ROLES.join(', ')}
 Texts: ${TEXT_ROLES.join(', ')}
 
-saydraw finds unknown names, wrong colours and text that is too weak to read.
+saydraw finds unknown names, wrong colours and text that is too weak to read. A part with an unknown name or value that
+changes nothing gives a warning.
 
 The drawing also has words from saydraw, such as "Most important" in the legend. "words" changes them, for example to Danish:
 
@@ -234,11 +235,32 @@ It is in a fence, if the reader must see the text too:
 
 Run saydraw README.md again after a change. It writes the SVG again, and the image keeps its place and its name.
 - The drawing is an SVG file with the fonts in it, in the same folder. -o drawings puts the files in a folder.
-- --format png makes pictures.
+- --format png makes pictures. It needs one more package: see saydraw help output.
 - Blocks with the word ddc, the first name of this program, work too.
 - You can write <img src="..." width="600"> in place of the image line. saydraw keeps your line.
 - saydraw check README.md finds errors. The line numbers are those of the Markdown file.
 - saydraw . draws all .dd files and Markdown files in this folder and its folders.
+`;
+
+const output = `saydraw orders.dd writes orders.svg in the same folder. A drawing with the same name is replaced.
+
+  -o orders.html            the end of the name gives the format: .svg, .html, .pptx or .png
+  -o drawings               a folder, for one file or for more files
+  -f pptx                   the format, if you do not name the file
+  -o -                      writes SVG to the terminal
+
+saydraw - reads the terminal input and writes SVG to the terminal. With -f it writes a file in this folder, such as
+diagram.pptx for -f pptx. To give the file a different name, use -o orders.pptx.
+
+PNG needs the package @resvg/resvg-js, because npm does not install it with saydraw. Install it in the same way as saydraw:
+
+  npm install -g @resvg/resvg-js      if saydraw is installed with -g
+  npm install @resvg/resvg-js         in a project
+  npx -p saydraw -p @resvg/resvg-js saydraw orders.dd -f png      with npx
+
+SVG, HTML and PowerPoint do not need it.
+
+If there is no space for a text, saydraw gives a warning when it draws. saydraw check does not draw, so it does not find this.
 `;
 
 const foreign = `saydraw reads four other languages. The name of the file, or the word at the start of a Markdown block, tells which one:
@@ -252,7 +274,7 @@ Graphviz: graph and digraph, with clusters and records. D2: boxes, containers, s
   saydraw orders.mmd                     draws the file as it is
   saydraw import orders.mmd              shows the same diagram as Saydraw text
   saydraw import orders.mmd -o orders.dd   writes it to a file
-  saydraw import README.md -o diagrams   does this for each block of these languages in a Markdown file
+  saydraw import README.md -o diagrams   does this for each block of these languages in a Markdown file. diagrams is a folder
 
 In a pipe there is no name of a file. saydraw then knows Mermaid, PlantUML (from its @start line) and Graphviz, but not D2.
 
@@ -307,10 +329,10 @@ The help for a type shows \`[icon name]\` on the lines that can have an icon. A 
 Next: saydraw help types
 `;
 
-const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), foreign, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
+const all = () => [language(), types(), ...Object.keys(TYPES).map(type), list(), styles(), output, foreign, markdown, json].map(p => p.trimEnd()).join(`\n\n${'='.repeat(60)}\n\n`) + '\n';
 
-const PAGES: Record<string, () => string> = { types, language, icons: list, styles, import: () => foreign, markdown: () => markdown, json: () => json, all };
-const ALIAS: Record<string, string> = { mermaid: 'import', mmd: 'import', plantuml: 'import', puml: 'import', graphviz: 'import', dot: 'import', d2: 'import', taste: 'styles', md: 'markdown', readme: 'markdown', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
+const PAGES: Record<string, () => string> = { types, language, icons: list, styles, output: () => output, import: () => foreign, markdown: () => markdown, json: () => json, all };
+const ALIAS: Record<string, string> = { mermaid: 'import', mmd: 'import', plantuml: 'import', puml: 'import', graphviz: 'import', dot: 'import', d2: 'import', taste: 'styles', md: 'markdown', readme: 'markdown', png: 'output', svg: 'output', html: 'output', pptx: 'output', powerpoint: 'output', words: 'styles', fonts: 'styles', icon: 'icons', type: 'types', style: 'styles', syntax: 'language', rules: 'language', errors: 'json', check: 'json', example: 'types', examples: 'types' };
 /** A page of help, or null if there is no such page. */
 export function page(name?: string): string | null {
   if (!name || name === 'help') return MAIN;
