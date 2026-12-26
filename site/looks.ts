@@ -11,7 +11,7 @@ const PAGE: Record<string, { label: string; field: string; on: string; code: str
   blueprint: { label: 'blueprint', field: '#0f2a4a', on: '#f2f7fd', code: '#08192e', line: '#54789f', weight: 600 },
 };
 
-export const FIRST_STYLE = 'signal', FIRST_EXAMPLE = 'architecture';
+export const FIRST_STYLE = 'signal', FIRST_EXAMPLE = 'start';
 export const LOOKS = Object.entries(PAGE).map(([name, page]) => ({ name, ...page, style: STYLES[name] }));
 /** One text in many tastes. A click gives the page the same look. */
 export const TASTES: [string, string][] = [['#e4572e warm serif outline soft', 'sequence'], ['#0a7d5a tint round sans plain large', 'sequence'], ['#7c5cff dark solid round rounded', 'sequence'], ['#ffb000 dark mono sharp grid thin', 'sequence'], ['#c2185b hand thick paper #fff7e6', 'sequence'], ['#111111 sharp thick capitals mono', 'sequence']];

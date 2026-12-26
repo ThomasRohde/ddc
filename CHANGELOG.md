@@ -1,5 +1,12 @@
 # Changes
 
+## 1.3.1
+
+- **An easier first step on the website.** The editor starts with a small example in common words. A key below the text shows how to write a box, an arrow and the most important part.
+- The editor draws arrows alone, such as `Customer -> Web shop`, and shows the full Saydraw text.
+- If you paste ordinary sentences, the page says that Saydraw does not read them. It gives you a request for your AI assistant, with your sentences and the rules of the language. The page sends your text nowhere.
+- The command and the drawings are the same as in 1.3.0.
+
 ## 1.3.0
 
 - **A new name: Saydraw.** The package on npm is now `saydraw`, and the command is `saydraw`. The package `diagram-design-compiler` stops at version 1.2.0: install `saydraw` in its place. The command `ddc`, blocks with the word `ddc` in Markdown and all `.dd` files still work. The website is https://thomasrohde.github.io/saydraw/.

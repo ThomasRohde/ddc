@@ -4,21 +4,29 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { draw } from '../site/draw.ts';
 import { FIRST_EXAMPLE, FIRST_STYLE, LOOKS, looksCss, TASTES, TILES } from '../site/looks.ts';
-import { examplesOf } from '../src/help.ts';
+import { examplesOf, NOTATION, page as helpPage, RULES } from '../src/help.ts';
 import { check, DRAWN, fromMermaid, makeStyle, TASTE } from '../src/index.ts';
 import { TYPES } from '../src/language/grammar.ts';
-import { EXAMPLES } from '../src/package.ts';
+import { EXAMPLES as FILES } from '../src/package.ts';
 import { examples } from './drawable.ts';
 import { MERMAID, MERMAID_TYPES, readReal, type Real } from './real.ts';
+import { keyOf, START } from '../site/first.ts';
 import { broken, SUBJECTS } from '../site/subjects.ts';
 
 const root = path.join(import.meta.dirname, '..'), from = (f: string) => path.join(root, 'site', f), to = (f: string) => path.join(root, 'site-dist', f);
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const EXAMPLES: Record<string, string> = { start: START, ...FILES };
 const svg = (name: string, slug: string, style = FIRST_STYLE) => { const r = draw(EXAMPLES[name], style, slug); if (r.error) throw new Error(`${name}:${r.error.line}: ${r.error.msg}`); return r.svg; };
 
 const questions: Record<string, string> = { 'Boxes and arrows': 'How it connects', 'Time and order': 'What happens when', 'Blocks and boards': 'Who does what', 'Hierarchy and sets': 'What is part of what', Charts: 'How much', 'Positions and shapes': 'Where it is' };
 const groups = [...new Set(Object.values(TYPES).map(t => t.family))].map(name => ({ name, question: questions[name], items: Object.keys(TYPES).filter(t => TYPES[t].family === name).flatMap(t => examplesOf(t)).map(n => examples.find(e => e.name === n)!) }));
 for (const g of groups) if (!g.question) throw new Error(`scripts/site.ts: write a question for "${g.name}"`);
+
+/** The key below the text, for each type. */
+const keys = Object.fromEntries(Object.keys(TYPES).filter(t => DRAWN.includes(t)).map(t => { const key = keyOf(t === 'graph' ? START : EXAMPLES[examplesOf(t)[0]], TYPES[t].family === 'Boxes and arrows' ? 'A box' : undefined); return [t, `${key.length ? `<dl>${key.map(k => `<div><dt>${escape(k.line)}</dt><dd>${escape(k.says)}</dd></div>`).join('')}</dl>` : ''}<a href="https://github.com/ThomasRohde/saydraw/blob/main/docs/REFERENCE.md#${t}">All lines of ${t}</a>`]; }));
+
+/** The help that goes in the request for an AI assistant: the rules, and three types that fit most stories. */
+const RULES_FOR_AI = [RULES, NOTATION, 'Use the type `graph`. Use `sequence` only if the order of the messages in time is the subject, and `gantt` only for a plan with dates. The type `graph` does not have `async` and `return`: use `weak` for a dotted arrow, and nothing special for a loop.', ...['graph', 'sequence', 'gantt'].map(t => helpPage(t))].join('\n\n');
 
 fs.rmSync(to(''), { recursive: true, force: true }); for (const f of ['gallery', 'real']) fs.mkdirSync(to(f), { recursive: true });
 const common: Record<string, string> = {
@@ -61,7 +69,7 @@ page('index.html', 'index.html', {
   results, realCount: String(real.length), realPackages: String(packages),
   tastes: TASTES.map(([taste, name], i) => `<button type="button" data-wear="${escape(taste)}" style="background:${paperOf(taste)}"><span class="drawing" aria-hidden="true">${svg(name, `taste-${i}`, taste)}</span><code>${escape(taste)}</code></button>`).join('\n'),
   mermaid: MERMAID, mermaidTypes: MERMAID_TYPES.join(', '), subjects: subjects.map(({ s, error }) => `<article><button type="button" data-open="${s.example}" aria-label="Open ${s.example} in the editor"><span class="drawing">${svg(s.example, `tile-${s.example}`)}</span></button><h3>${escape(s.task)}</h3><p>${escape(s.does)}</p><div class="mistake"><button type="button" data-mistake="${s.example}">${escape(s.mistake)}</button><p><span>Saydraw then says</span><span class="mono">Line ${error.line}: ${escape(error.msg)}</span></p></div></article>`).join('\n'),
-  options: groups.map(g => `<optgroup label="${g.name}">${g.items.map(e => `<option${e.name === FIRST_EXAMPLE ? ' selected' : ''}>${e.name}</option>`).join('')}</optgroup>`).join(''),
+  key: keys.graph, options: `<option selected value="start">start here</option>` + groups.map(g => `<optgroup label="${g.name}">${g.items.map(e => `<option>${e.name}</option>`).join('')}</optgroup>`).join(''),
   source: escape(EXAMPLES[FIRST_EXAMPLE]), drawing: svg(FIRST_EXAMPLE, 'live'),
   tiles: TILES.map(n => `<button type="button" data-open="${n}"><span class="drawing" aria-hidden="true">${svg(n, `tile-${n}`)}</span>${n}</button>`).join('\n'),
 });
@@ -75,5 +83,5 @@ fs.writeFileSync(to('style.css'), `${looksCss()}\n${fs.readFileSync(from('style.
 for (const f of ['icon.svg', 'preview.png']) fs.copyFileSync(from(f), to(f));
 await build({
   entryPoints: [from('main.ts'), from('worker.ts'), from('gallery.ts'), from('real.ts')], outdir: to(''), bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'warning',
-  define: { SITE_EXAMPLES: JSON.stringify(EXAMPLES) },
+  define: { SITE_EXAMPLES: JSON.stringify(EXAMPLES), SITE_KEYS: JSON.stringify(keys), SITE_RULES: JSON.stringify(RULES_FOR_AI) },
 });
